@@ -5,13 +5,19 @@ frozen in `content/planning/local-completion-plan.json`. It does not
 push to GitHub, update PR #13 or publish the live site. The application remains
 an unreleased 0.34.0 draft; the last published 0.33.0 site is unchanged.
 
+The subsequent [essential-lessons extension](ESSENTIAL_LESSONS_MATRIX.md) adds
+ten dedicated quantitative cards outside that frozen guide-authoring scope.
+The current local catalog therefore has 350 cards; the 192-guide checkpoint
+and all 295 supplied book-subject mappings retain their original boundaries.
+
 | Content area | New guided drafts | New worked examples | State |
 |---|---:|---:|---|
 | Language, numbers, algebra, geometry, analysis, discrete mathematics, logic, order and dynamics | 66 | 330 | Authored and integrated |
 | Computation, neuroscience, information and history/philosophy | 57 | 285 | Authored and integrated |
 | Statistics, experimental design, thermodynamics and physics | 69 | 345 | Authored and integrated |
 | **Added locally** | **192** | **960** | **Draft introductions** |
-| **Complete local catalog** | **340** | **1,704** | **148 quantitative lessons plus 192 guided introductions** |
+| **Catalog at the 192-guide checkpoint** | **340** | **1,704** | **148 quantitative lessons plus 192 guided introductions** |
+| **Current local catalog, including the later extension** | **350** | **1,754** | **158 quantitative lessons plus 192 guided introductions** |
 
 The guides have five selectable worked examples, three connected explanation stages,
 prebuilt mathematical notation, a worked path and a distinct labeled
@@ -35,23 +41,25 @@ A bounded introduction must not be counted as completion of an entire subject. T
 | Release check | State | Evidence or remaining work |
 |---|---|---|
 | Exact 192-guide scope, five examples and declared glossary per card | Implemented | Frozen-plan and authoring-projection gates |
-| Atlas placement and learner sequence | Implemented | Every new card has an explicit neighborhood and browse position |
-| Searchable terms and symbols | Pass | 3,226 entries; scoped readers and canonical glossary links; all 146,275 audited notation occurrences resolved |
-| Shared player and module isolation | Pass | Full 1,351-test JavaScript suite, including controller, stage, port, view, route and private-state checks |
-| Schema, numeric and export contracts | Pass | Full 34-test Python pipeline; 2,879 numerical fixtures and 2,880 separate navigation fixtures; 2,044 exports |
-| Startup budget | Pass for Node proxy | Three fixed attempts: 821.5, 766.3 and 756.0 ms; maximum 821.5 ms under the unchanged 1,500 ms gate |
-| SVG references and static proofs | Pass within stated scope | 3,088 scene/preview fragments and 1,374 two-slot pairs; raster boards inspected; CSS and device layout remain open |
+| Atlas placement and learner sequence | Pass | Current catalog: 350 direct cards; every new card has an explicit neighborhood and browse position |
+| Searchable terms and symbols | Pass | Current prepared cache: 3,351 entries across 350 cards; scoped readers and canonical glossary links |
+| Shared player and module isolation | Pass | 1,390 JavaScript tests; the current automated scope is recorded in the essential-lesson validation |
+| Schema, numeric and export contracts | Pass | Current inventory: 3,247 numerical fixtures, 2,880 separate navigation fixtures and 2,104 written exports |
+| Startup budget | Pass: 3/3 Node proxy attempts | Maximum 809.2 ms; unchanged 1,500 ms gate. Actual browser/phone timing remains open. |
+| SVG references and static proofs | Pass within finite static scope | [Essential-lesson proof boards](ESSENTIAL_LESSONS_MATRIX.md#validation-and-remaining-review) are generated from local source; browser and device layout remain open |
 | Browser, real phone and assistive technology | **Open** | No device or browser control was authorized for this work |
 | Independent mathematical and teaching review | **Open** | Offline finite-example checks do not certify the general theories |
 | Primary sources, historical claims and exact-edition book pages | **Open** | No online verification performed in this checkpoint |
-| Legacy atlas placeholders | Reconciled; **10 dedicated gaps open** | 41 bounded introductory paths and 10 related starting points across the original 51 labels; see the [route matrix](ATLAS_ROUTE_MATRIX.md). Routes add no canonical cards. |
+| Legacy atlas placeholders | Reconciled; **zero related-only gaps in the reviewed scope** | 10 dedicated quantitative cards and 41 bounded introductory routes retain the original 51 identities; see the [route matrix](ATLAS_ROUTE_MATRIX.md). Routes add no canonical cards or duplicate terrain counts. |
 | Dedicated quantitative experiments for the guided topics | **Future extension** | The current guides animate authored worked cases; their navigation controls do not simulate mathematical variables |
 | Remote branch, PR and publication | **Unchanged** | Local Git only |
 
-Final validation results and artifact identifiers are recorded in
-[LOCAL_ROADMAP_VALIDATION.md](LOCAL_ROADMAP_VALIDATION.md).
+Historical validation results and artifact identifiers for the 192-guide
+checkpoint remain in [LOCAL_ROADMAP_VALIDATION.md](LOCAL_ROADMAP_VALIDATION.md).
 The subsequent [atlas/reference validation](ATLAS_ROUTE_VALIDATION.md) records
-the route reconciliation against its own current artifact.
+its own earlier route-reconciliation artifact. Current extension checks and
+artifact identifiers belong in [ESSENTIAL_LESSONS_VALIDATION.md](ESSENTIAL_LESSONS_VALIDATION.md);
+automated release checks pass within the documented scope; independent and device review remain open.
 
 To edit these guides, change the six authored `local-*-completion.json`
 datasets or the shared `local-notation-readers.json`, then run:

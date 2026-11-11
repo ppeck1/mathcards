@@ -13,16 +13,16 @@ const Flow = require('../src/calculation-flow.js');
 const Scenes = require('../src/story-scenes.js');
 
 test('the continuation metadata supplies exact new identities, actual bindings and typed quantities', () => {
-  assert.equal(Metadata.ids.length, 256);
-  assert.equal(new Set(Metadata.ids).size, 256);
+  assert.equal(Metadata.ids.length, 266);
+  assert.equal(new Set(Metadata.ids).size, 266);
   assert.ok(Object.isFrozen(Metadata) && Object.isFrozen(Metadata.ids));
   assert.deepEqual(
     Modules.list()
-      .slice(-256)
+      .slice(-266)
       .map(m => m.id),
     Metadata.ids
   );
-  assert.deepEqual(Previews.list().slice(-256), Metadata.ids);
+  assert.deepEqual(Previews.list().slice(-266), Metadata.ids);
   for (const id of Metadata.ids) {
     const card = JSON.parse(
       fs.readFileSync(new URL('../content/cards/' + id + '.json', import.meta.url), 'utf8')

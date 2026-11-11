@@ -1,0 +1,175 @@
+{
+  "slugs": [
+    "vector-space",
+    "path-cycle",
+    "phase-space"
+  ],
+  "bindings": {
+    "vector-space": {
+      "a": [
+        "a"
+      ],
+      "b": [
+        "b"
+      ],
+      "z": [
+        "sample"
+      ],
+      "c_0": [
+        "constant",
+        "x"
+      ],
+      "c_1": [
+        "linear",
+        "y"
+      ],
+      "L_z(w)": [
+        "output"
+      ],
+      "p(z)": [
+        "valueAtSample"
+      ]
+    },
+    "path-cycle": {
+      "n": [
+        "prefix",
+        "edgeCount"
+      ],
+      "K": [
+        "output",
+        "uniqueVertices"
+      ],
+      "r": [
+        "repeatedEdges"
+      ]
+    },
+    "phase-space": {
+      "t": [
+        "time"
+      ],
+      "A": [
+        "amplitude"
+      ],
+      "ω": [
+        "frequency"
+      ],
+      "x(t)": [
+        "output",
+        "position"
+      ],
+      "v(t)": [
+        "velocity"
+      ],
+      "Δt": [
+        "lookAhead"
+      ]
+    }
+  },
+  "ports": {
+    "vector-space": [
+      {
+        "id": "input:a",
+        "direction": "input",
+        "key": "a",
+        "label": "a",
+        "type": "scalar-coefficient",
+        "unit": "dimensionless",
+        "description": "A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions."
+      },
+      {
+        "id": "input:b",
+        "direction": "input",
+        "key": "b",
+        "label": "b",
+        "type": "scalar-coefficient",
+        "unit": "dimensionless",
+        "description": "A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions."
+      },
+      {
+        "id": "input:sample",
+        "direction": "input",
+        "key": "sample",
+        "label": "sample",
+        "type": "scalar-coefficient",
+        "unit": "dimensionless",
+        "description": "A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Vector spaces: vectors and linear functions primary result",
+        "type": "linear-functional-value",
+        "unit": "dimensionless",
+        "description": "A real vector space is a nonempty set with addition and real scalar multiplication. Addition forms an abelian group: it is closed, associative and commutative, with a zero vector and additive inverses. Scalar multiplication is closed, has identity one, is associative with scalar products, and distributes over vector addition and scalar addition. R² and the space P₁ of polynomials of degree at most one satisfy these rules. A positive quadrant is not a vector space over all real scalars. The live model combines two basis vectors or basis functions and reads a chosen linear functional; it does not claim its bounded control box is the whole space."
+      }
+    ],
+    "path-cycle": [
+      {
+        "id": "input:prefix",
+        "direction": "input",
+        "key": "prefix",
+        "label": "prefix",
+        "type": "edge-count",
+        "unit": "edges",
+        "description": "A courier follows links among five stations A,B,C,D,E. The only undirected edges are AB,BC,CD,DA and DE. Choose a full four-edge itinerary and reveal its integer prefix. Repeated traversals use separate numbered lanes; drawn edge lengths carry no distance or cost meaning."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Walks, simple paths and cycles primary result",
+        "type": "distinct-vertex-count",
+        "unit": "vertices",
+        "description": "A walk in a graph is a vertex sequence whose consecutive vertices are joined by edges. A simple path has no repeated vertex. A closed walk returns to its first vertex; in a simple undirected graph a simple cycle has at least three edges and repeats no vertex except its start at the end. Reusing an edge or backtracking can make a closed walk fail to be a simple cycle. The model traces actual edge prefixes and counts distinct visited vertices."
+      }
+    ],
+    "phase-space": [
+      {
+        "id": "input:time",
+        "direction": "input",
+        "key": "time",
+        "label": "time",
+        "type": "time",
+        "unit": "s",
+        "description": "An ideal harmonic cart slides along one straight rail. Change amplitude, angular frequency and elapsed time. Compare the green state (x,v) with the gold state (x,−v), then compare their positions after the same 0.25 seconds. The rail shows physical position, while the phase plane combines position and velocity."
+      },
+      {
+        "id": "input:amplitude",
+        "direction": "input",
+        "key": "amplitude",
+        "label": "amplitude",
+        "type": "length",
+        "unit": "m",
+        "description": "An ideal harmonic cart slides along one straight rail. Change amplitude, angular frequency and elapsed time. Compare the green state (x,v) with the gold state (x,−v), then compare their positions after the same 0.25 seconds. The rail shows physical position, while the phase plane combines position and velocity."
+      },
+      {
+        "id": "input:frequency",
+        "direction": "input",
+        "key": "frequency",
+        "label": "frequency",
+        "type": "angular-frequency",
+        "unit": "rad/s",
+        "description": "An ideal harmonic cart slides along one straight rail. Change amplitude, angular frequency and elapsed time. Compare the green state (x,v) with the gold state (x,−v), then compare their positions after the same 0.25 seconds. The rail shows physical position, while the phase plane combines position and velocity."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Phase space: position and velocity primary result",
+        "type": "position",
+        "unit": "m",
+        "description": "A phase space is a space of complete system states for a declared dynamical model. A harmonic cart needs position x and velocity v; position alone does not determine its future. The phase plane (x,v) has axes with different physical units. For the stated initial state (A,0), x=A cos(ωt) and v=−Aω sin(ωt). The ellipse is a diagram of states, not the physical orbit of a cart moving on a line."
+      },
+      {
+        "id": "output:velocity",
+        "direction": "output",
+        "key": "velocity",
+        "label": "Cart velocity v",
+        "type": "velocity",
+        "unit": "m/s",
+        "description": "Signed harmonic cart velocity; distinct from position."
+      }
+    ]
+  }
+}

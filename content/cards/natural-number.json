@@ -1,0 +1,770 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:natural-number",
+  "slug": "natural-number",
+  "type": "concept",
+  "title": "Natural numbers and whole counting rules",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-11T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline derivations with independent numeric fixtures; independent mathematical and teaching review pending.",
+    "history": "No origin or priority claims; external source review pending.",
+    "interaction": "Quantitative Geometry and Graph views with fixed scales and pinned comparisons; browser and phone review pending."
+  },
+  "source_policy": "Original offline explanations, fictional stories and code-native diagrams. No external-source verification or exact-edition book coverage is claimed.",
+  "aliases": ["natural number"],
+  "branches": ["number-theory"],
+  "expressive_job": ["evaluate", "visualize", "compare"],
+  "purpose": "How do whole counters show a successor, a sum and equal groups?",
+  "meaning": "Natural numbers describe whole counts. This lesson uses the explicit convention N0={0,1,2,...}; some authors reserve N for positive integers instead. Successor adds one, addition combines two whole counts, and multiplication counts equal groups. These operations stay within the nonnegative integers. The live model uses small exact whole counts, not a continuous approximation to counters.",
+  "prerequisites": {
+    "required": [],
+    "helpful": ["math:concept:zero", "math:concept:arithmetic-operators"],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A classroom arranges whole counters. Choose successor, addition or equal groups. Every filled dot is one counter; the fixed frame holds at most sixty. This lesson explicitly uses the zero-including natural numbers.",
+    "formal_latex": "n,m\\in\\mathbb N_0,\\quad r=\\begin{cases}n+1&\\text{successor}\\\\n+m&\\text{addition}\\\\nm&\\text{multiplication}\\end{cases}",
+    "signature": {
+      "n": "First exact whole count",
+      "m": "Other whole count: addend or group size; unused by successor",
+      "r": "Exact result count of the selected operation"
+    },
+    "conditions": [
+      "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+    ],
+    "domain_notes": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero.",
+    "proof_status": "Bounded original mathematical derivation; independent numeric fixtures do not certify the general subject.",
+    "source_refs": ["source:essential-number:natural-number"]
+  },
+  "grammar": {
+    "pronunciation": "Natural numbers and whole counting rules",
+    "expression_latex": "n,m\\in\\mathbb N_0,\\quad r=\\begin{cases}n+1&\\text{successor}\\\\n+m&\\text{addition}\\\\nm&\\text{multiplication}\\end{cases}",
+    "formation_rule": "Natural numbers describe whole counts. This lesson uses the explicit convention N0={0,1,2,...}; some authors reserve N for positive integers instead. Successor adds one, addition combines two whole counts, and multiplication counts equal groups. These operations stay within the nonnegative integers. The live model uses small exact whole counts, not a continuous approximation to counters.",
+    "precedence": "Use the selected rule and declared input domain; powers precede multiplication and addition.",
+    "symbols": [
+      {
+        "token": "n",
+        "role": "First exact whole count",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      },
+      {
+        "token": "m",
+        "role": "Other whole count: addend or group size; unused by successor",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      },
+      {
+        "token": "r",
+        "role": "Exact result count of the selected operation",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      }
+    ],
+    "ast": {
+      "id": "ast:natural-number:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:count",
+          "kind": "variable",
+          "type": "Exact integer input",
+          "symbol": "n",
+          "scope_ref": "scope:natural-number"
+        },
+        {
+          "id": "n:second",
+          "kind": "variable",
+          "type": "Exact integer input",
+          "symbol": "m",
+          "scope_ref": "scope:natural-number"
+        },
+        {
+          "id": "n:operation",
+          "kind": "variable",
+          "type": "Declared operation selection",
+          "symbol": "operation",
+          "scope_ref": "scope:natural-number"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried bounded numerical rule",
+          "ref": "n,m\\in\\mathbb N_0,\\quad r=\\begin{cases}n+1&\\text{successor}\\\\n+m&\\text{addition}\\\\nm&\\text{multiplication}\\end{cases}"
+        },
+        {
+          "id": "n:bound-count",
+          "kind": "apply",
+          "type": "Partially specified numerical rule",
+          "function": "n:rule",
+          "argument": "n:count"
+        },
+        {
+          "id": "n:bound-second",
+          "kind": "apply",
+          "type": "Partially specified numerical rule",
+          "function": "n:bound-count",
+          "argument": "n:second"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Selected numeric result",
+          "function": "n:bound-second",
+          "argument": "n:operation"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:natural-number",
+          "kind": "modelExpression",
+          "free_variables": ["n", "m", "operation"],
+          "domain_condition": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Fractional input for a whole-count control",
+        "status": "invalid_parameters",
+        "reason": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      }
+    ],
+    "ast_coverage": "Curried typed application of every actual model input; the numerical evaluator implements the stated bounded rule.",
+    "output_symbol_bindings": {
+      "n": "count",
+      "m": "second",
+      "r": "output"
+    }
+  },
+  "properties": [
+    {
+      "claim": "Convention matters",
+      "conditions": "Zero belongs to the explicitly chosen zero-including set, not to the positive integers.",
+      "derivation": "0\\in\\mathbb N_0,\\quad0\\notin\\mathbb N_+",
+      "status": "Original exact algebra or definition under the stated conditions; independent review pending.",
+      "example_ref": "math:example:natural-number:case-1"
+    },
+    {
+      "claim": "Closure of the selected rules",
+      "conditions": "Successor, addition and multiplication preserve nonnegative whole counts.",
+      "derivation": "n,m\\in\\mathbb N_0\\implies n+1,n+m,nm\\in\\mathbb N_0",
+      "status": "Original exact algebra or definition under the stated conditions; independent review pending.",
+      "example_ref": "math:example:natural-number:case-1"
+    },
+    {
+      "claim": "Other operations need another domain",
+      "conditions": "Subtraction and division are not closed on nonnegative integers.",
+      "derivation": "1-2=-1\\notin\\mathbb N_0,\\quad1/2\\notin\\mathbb N_0",
+      "status": "Original exact algebra or definition under the stated conditions; independent review pending.",
+      "example_ref": "math:example:natural-number:case-1"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Review independent mathematical sources before adding historical or exact-edition claims."
+    ],
+    "reader_text": "Original offline introduction; no historical priority assertions."
+  },
+  "examples": [
+    {
+      "id": "math:example:natural-number:case-1",
+      "title": "An empty tray and no additions",
+      "role": "original_applied_model",
+      "question": "An empty tray and no additions",
+      "setting": "A classroom arranges whole counters. Choose successor, addition or equal groups. Every filled dot is one counter; the fixed frame holds at most sixty. This lesson explicitly uses the zero-including natural numbers.",
+      "assumptions": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ],
+      "inputs": {
+        "count": 0,
+        "second": 0,
+        "operation": "add"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0\\in\\mathbb N_0",
+          "reason": "The convention explicitly allows an empty count."
+        },
+        {
+          "index": 2,
+          "expression": "0+0=0",
+          "reason": "Combining two empty collections leaves an empty collection."
+        }
+      ],
+      "result": {
+        "exact": "0 items"
+      },
+      "interpretation": "The zero result is an exact count, not a missing reading.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 0"
+      },
+      "limits": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero.",
+      "preset": {
+        "count": 0,
+        "second": 0,
+        "operation": "add"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ]
+    },
+    {
+      "id": "math:example:natural-number:case-2",
+      "title": "One new counter after ten",
+      "role": "original_applied_model",
+      "question": "One new counter after ten",
+      "setting": "A classroom arranges whole counters. Choose successor, addition or equal groups. Every filled dot is one counter; the fixed frame holds at most sixty. This lesson explicitly uses the zero-including natural numbers.",
+      "assumptions": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ],
+      "inputs": {
+        "count": 10,
+        "second": 0,
+        "operation": "successor"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "r=n+1",
+          "reason": "Choose successor rather than using the other-count input."
+        },
+        {
+          "index": 2,
+          "expression": "10+1=11",
+          "reason": "Append exactly one new counter."
+        }
+      ],
+      "result": {
+        "exact": "11 items"
+      },
+      "interpretation": "The result may exceed the first-count input bound while still fitting the result frame.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 11"
+      },
+      "limits": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero.",
+      "preset": {
+        "count": 10,
+        "second": 0,
+        "operation": "successor"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ]
+    },
+    {
+      "id": "math:example:natural-number:case-3",
+      "title": "Combine two trays",
+      "role": "original_applied_model",
+      "question": "Combine two trays",
+      "setting": "A classroom arranges whole counters. Choose successor, addition or equal groups. Every filled dot is one counter; the fixed frame holds at most sixty. This lesson explicitly uses the zero-including natural numbers.",
+      "assumptions": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ],
+      "inputs": {
+        "count": 3,
+        "second": 2,
+        "operation": "add"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "r=n+m",
+          "reason": "Choose addition of the two counted collections."
+        },
+        {
+          "index": 2,
+          "expression": "3+2=5",
+          "reason": "Count the first three and the two appended counters."
+        }
+      ],
+      "result": {
+        "exact": "5 items"
+      },
+      "interpretation": "The two colors show which collection contributed each item.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 5"
+      },
+      "limits": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero.",
+      "preset": {
+        "count": 3,
+        "second": 2,
+        "operation": "add"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ]
+    },
+    {
+      "id": "math:example:natural-number:case-4",
+      "title": "Four equal groups",
+      "role": "original_applied_model",
+      "question": "Four equal groups",
+      "setting": "A classroom arranges whole counters. Choose successor, addition or equal groups. Every filled dot is one counter; the fixed frame holds at most sixty. This lesson explicitly uses the zero-including natural numbers.",
+      "assumptions": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ],
+      "inputs": {
+        "count": 4,
+        "second": 3,
+        "operation": "multiply"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "r=nm",
+          "reason": "Each of four groups contains the same three counters."
+        },
+        {
+          "index": 2,
+          "expression": "4\\times3=3+3+3+3=12",
+          "reason": "Count every group once."
+        }
+      ],
+      "result": {
+        "exact": "12 items"
+      },
+      "interpretation": "The columns mark groups and the filled rows mark each group size.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 12"
+      },
+      "limits": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero.",
+      "preset": {
+        "count": 4,
+        "second": 3,
+        "operation": "multiply"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ]
+    },
+    {
+      "id": "math:example:natural-number:case-5",
+      "title": "No groups to fill",
+      "role": "original_applied_model",
+      "question": "No groups to fill",
+      "setting": "A classroom arranges whole counters. Choose successor, addition or equal groups. Every filled dot is one counter; the fixed frame holds at most sixty. This lesson explicitly uses the zero-including natural numbers.",
+      "assumptions": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ],
+      "inputs": {
+        "count": 0,
+        "second": 6,
+        "operation": "multiply"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "r=0\\times6",
+          "reason": "There are no groups, even though a group size is specified."
+        },
+        {
+          "index": 2,
+          "expression": "0\\times6=0",
+          "reason": "The Cartesian collection of positions is empty."
+        }
+      ],
+      "result": {
+        "exact": "0 items"
+      },
+      "interpretation": "Group size cannot create items when the number of groups is zero.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 0"
+      },
+      "limits": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero.",
+      "preset": {
+        "count": 0,
+        "second": 6,
+        "operation": "multiply"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "essential-number-natural-number-natural-number-convention",
+      "title": "Natural-number convention",
+      "definition": "The explicit choice whether the name natural numbers includes zero.",
+      "example": "This lesson uses N0 for zero and all positive integers.",
+      "symbols": []
+    },
+    {
+      "id": "essential-number-natural-number-successor",
+      "title": "Successor",
+      "definition": "The next whole number obtained by adding one.",
+      "example": "The successor of ten is eleven.",
+      "symbols": []
+    },
+    {
+      "id": "essential-number-natural-number-closure-of-an-operation",
+      "title": "Closure of an operation",
+      "definition": "The requirement that allowed inputs always give an output inside the stated set.",
+      "example": "Adding two nonnegative integers gives another nonnegative integer.",
+      "symbols": []
+    },
+    {
+      "id": "essential-number-natural-number-equal-groups",
+      "title": "Equal groups",
+      "definition": "A counting arrangement with the same whole count in every group.",
+      "example": "Four groups of three contain twelve counters.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Actual measured marks share the story quantities on fixed scales."
+    },
+    {
+      "kind": "graph",
+      "description": "The complete selected bounded rule and pinned rule use fixed axes; whole domains are discrete dots."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:zero",
+      "type": "uses_definition",
+      "conditions": "Use the linked lesson under its own stated conditions.",
+      "reason": "Preparation for the quantities and notation used in this lesson.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:arithmetic-operators",
+      "type": "uses_definition",
+      "conditions": "Use the linked lesson under its own stated conditions.",
+      "reason": "Preparation for the quantities and notation used in this lesson.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:natural-number",
+    "renderer_id": "natural-number-visual-model",
+    "renderer_version": "1",
+    "model_id": "natural-number-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:natural-number:expression",
+    "interaction_status": "implemented",
+    "description": "A classroom arranges whole counters. Choose successor, addition or equal groups. Every filled dot is one counter; the fixed frame holds at most sixty. This lesson explicitly uses the zero-including natural numbers.",
+    "controls": [
+      {
+        "id": "count",
+        "type": "number",
+        "default": 3,
+        "min": 0,
+        "max": 10,
+        "step": 1
+      },
+      {
+        "id": "second",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "id": "operation",
+        "type": "enum",
+        "default": "add",
+        "values": ["successor", "add", "multiply"],
+        "value_labels": {
+          "successor": "Successor: n + 1",
+          "add": "Addition: n + m",
+          "multiply": "Multiplication: n × m"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "count": 3,
+          "second": 2,
+          "operation": "add"
+        },
+        "status": "valid",
+        "output": 5
+      },
+      {
+        "input": {
+          "count": 0,
+          "second": 0,
+          "operation": "add"
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "count": 10,
+          "second": 0,
+          "operation": "successor"
+        },
+        "status": "valid",
+        "output": 11
+      },
+      {
+        "input": {
+          "count": 4,
+          "second": 3,
+          "operation": "multiply"
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "count": 0,
+          "second": 6,
+          "operation": "multiply"
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "count": 0,
+          "second": 2,
+          "operation": "add"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "count": 10,
+          "second": 2,
+          "operation": "add"
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "count": -1,
+          "second": 2,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": 11,
+          "second": 2,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": true,
+          "second": 2,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": "2",
+          "second": 2,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": null,
+          "second": 2,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": 0.5,
+          "second": 2,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": 0,
+          "operation": "add"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": 6,
+          "operation": "add"
+        },
+        "status": "valid",
+        "output": 9
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": -1,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": 7,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": true,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": "2",
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": null,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": 0.5,
+          "operation": "add"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": 2,
+          "operation": "successor"
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": 2,
+          "operation": "multiply"
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "count": 3,
+          "second": 2,
+          "operation": "unknown"
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The plotted axes remain fixed for every valid input and pinned value.",
+      "Computed output agrees with the declared exact rule up to stated floating precision."
+    ],
+    "limits": [
+      "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero."
+    ],
+    "fallback": "Read the values, calculation, fixed-scale descriptions and five worked examples without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How do whole counters show a successor, a sum and equal groups?",
+      "answer": "Choose an operation on whole counts. Successor appends one, addition appends the other count, and multiplication arranges equal groups. Zero is an allowed count here."
+    }
+  ],
+  "applications": [
+    {
+      "context": "An empty tray and no additions",
+      "mapping": "The zero result is an exact count, not a missing reading.",
+      "limitations": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:natural-number:case-1"
+    },
+    {
+      "context": "One new counter after ten",
+      "mapping": "The result may exceed the first-count input bound while still fitting the result frame.",
+      "limitations": "The live counts are n=0–10 and m=0–6. Only exact whole-number inputs are accepted. Successor always adds one and ignores m; addition and multiplication use both counts. All results fit the fixed sixty-counter frame. Some authors use natural numbers to mean only positive integers; the stated convention here includes zero.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:natural-number:case-2"
+    }
+  ],
+  "source_refs": ["source:essential-number:natural-number"],
+  "review_gaps": [
+    "Independent source and teaching review remains pending.",
+    "Compact static proofs do not replace browser, keyboard, assistive-technology or phone review."
+  ],
+  "change_log": [
+    "Dedicated local quantitative lesson with exact domain checks, connected story quantities and Geometry/Graph views."
+  ]
+}

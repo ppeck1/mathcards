@@ -173,6 +173,7 @@ function build(catalog, checkpoint = loadCheckpoint()) {
     '',
     '## Dedicated introductions still missing',
     '',
+    ...(!gaps.length ? ['Every reviewed legacy gap now has a dedicated draft card.', ''] : []),
     ...gaps.map(
       ({ record, concept }) =>
         '- **' + cell(concept.title) + '** (`' + record.slug + '`): ' + cell(record.note)

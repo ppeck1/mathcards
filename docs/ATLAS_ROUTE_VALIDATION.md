@@ -1,5 +1,9 @@
 # Local atlas and reference validation
 
+This historical record qualifies the route-navigation checkpoint at `bdcec12`.
+The later [ten dedicated lessons](ESSENTIAL_LESSONS_MATRIX.md) close its listed
+lesson gaps and have their own [validation record](ESSENTIAL_LESSONS_VALIDATION.md).
+
 Date: 2026-11-11. Branch: `codex/local-roadmap-completion`.
 This pass follows the eight-book draft completion at `dce7404`. It updates
 navigation and reference coverage locally; it does not publish or use online
@@ -7,11 +11,15 @@ sources, a browser, desktop control or a phone.
 
 ## Result and boundaries
 
-The [generated route matrix](ATLAS_ROUTE_MATRIX.md) reconciles all 51 legacy
-regional labels: 41 have an explicit path into bounded existing introductions,
-and 10 retain planned status with related preparation. Each path states its
+At this checkpoint, all 51 legacy regional labels were reconciled: 41 had an
+explicit path into bounded existing introductions, and 10 retained planned
+status with related preparation. Each path stated its
 scope. Canonical cards take precedence if a dedicated card is later added;
 missing targets do not become introductions in partial collections.
+
+The [generated route matrix](ATLAS_ROUTE_MATRIX.md) reflects the current catalog,
+including the later ten dedicated-card promotions; its present counts differ
+from this historical checkpoint.
 
 Real card counts and lesson-count topography remain separate from route counts.
 The catalog still contains 340 draft cards, 1,704 worked examples and 687 views.

@@ -1,0 +1,168 @@
+{
+  "slugs": ["constant", "natural-number", "integer", "polynomial"],
+  "bindings": {
+    "constant": {
+      "x": ["x"],
+      "c": ["c"],
+      "y": ["output"]
+    },
+    "natural-number": {
+      "n": ["count"],
+      "m": ["second"],
+      "r": ["output"]
+    },
+    "integer": {
+      "a": ["a"],
+      "b": ["b"],
+      "s": ["output"],
+      "D": ["distance"],
+      "k": ["cancelledPairs"]
+    },
+    "polynomial": {
+      "a": ["a"],
+      "b": ["b"],
+      "c": ["c", "constantTerm"],
+      "x": ["x"],
+      "Q": ["quadraticTerm"],
+      "L": ["linearTerm"],
+      "p(x)": ["output"],
+      "x^2": ["square"]
+    }
+  },
+  "ports": {
+    "constant": [
+      {
+        "id": "input:x",
+        "direction": "input",
+        "key": "x",
+        "label": "Visit length x",
+        "type": "real-scalar",
+        "unit": "h",
+        "description": "A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule."
+      },
+      {
+        "id": "input:c",
+        "direction": "input",
+        "key": "c",
+        "label": "Entry fee c (selects the rule)",
+        "type": "real-scalar",
+        "unit": "credits",
+        "description": "A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Fixed fee y",
+        "type": "entry-fee",
+        "unit": "credits",
+        "description": "A constant is held fixed in the stated setting. A constant function returns the same value at every input in its domain. Here the workshop entry fee c stays fixed while the visit input x changes. Editing c chooses another constant function; it does not make the old function depend on x."
+      }
+    ],
+    "natural-number": [
+      {
+        "id": "input:count",
+        "direction": "input",
+        "key": "count",
+        "label": "First whole count n",
+        "type": "whole-count",
+        "unit": "items",
+        "description": "A classroom arranges whole counters. Choose successor, addition or equal groups. Every filled dot is one counter; the fixed frame holds at most sixty. This lesson explicitly uses the zero-including natural numbers."
+      },
+      {
+        "id": "input:second",
+        "direction": "input",
+        "key": "second",
+        "label": "Other count m (add or multiply)",
+        "type": "whole-count",
+        "unit": "items",
+        "description": "A classroom arranges whole counters. Choose successor, addition or equal groups. Every filled dot is one counter; the fixed frame holds at most sixty. This lesson explicitly uses the zero-including natural numbers."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Result count r",
+        "type": "whole-count",
+        "unit": "items",
+        "description": "Natural numbers describe whole counts. This lesson uses the explicit convention N0={0,1,2,...}; some authors reserve N for positive integers instead. Successor adds one, addition combines two whole counts, and multiplication counts equal groups. These operations stay within the nonnegative integers. The live model uses small exact whole counts, not a continuous approximation to counters."
+      }
+    ],
+    "integer": [
+      {
+        "id": "input:a",
+        "direction": "input",
+        "key": "a",
+        "label": "First signed move a",
+        "type": "signed-whole-step",
+        "unit": "steps",
+        "description": "A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum."
+      },
+      {
+        "id": "input:b",
+        "direction": "input",
+        "key": "b",
+        "label": "Second signed move b",
+        "type": "signed-whole-step",
+        "unit": "steps",
+        "description": "A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Final position s",
+        "type": "signed-whole-step",
+        "unit": "steps",
+        "description": "Integers are whole numbers extending in both directions from zero. Their signs can encode a reference direction or a deficit. This model uses signed whole steps on an aisle: start at zero, move by a and then by b, and finish at s=a+b. Opposite movements cancel in displacement, while total travelled distance remains nonnegative. A negative coordinate is not a negative count of physical objects."
+      }
+    ],
+    "polynomial": [
+      {
+        "id": "input:a",
+        "direction": "input",
+        "key": "a",
+        "label": "Square coefficient a",
+        "type": "real-scalar",
+        "unit": "dimensionless",
+        "description": "A drawing controller combines a square term, a straight-line term and a fixed offset. Move x to evaluate one rule; edit a coefficient to change the complete curve. Signed term bars and the curve use fixed scales."
+      },
+      {
+        "id": "input:b",
+        "direction": "input",
+        "key": "b",
+        "label": "Linear coefficient b",
+        "type": "real-scalar",
+        "unit": "dimensionless",
+        "description": "A drawing controller combines a square term, a straight-line term and a fixed offset. Move x to evaluate one rule; edit a coefficient to change the complete curve. Signed term bars and the curve use fixed scales."
+      },
+      {
+        "id": "input:c",
+        "direction": "input",
+        "key": "c",
+        "label": "Constant coefficient c",
+        "type": "real-scalar",
+        "unit": "dimensionless",
+        "description": "A drawing controller combines a square term, a straight-line term and a fixed offset. Move x to evaluate one rule; edit a coefficient to change the complete curve. Signed term bars and the curve use fixed scales."
+      },
+      {
+        "id": "input:x",
+        "direction": "input",
+        "key": "x",
+        "label": "Input x",
+        "type": "real-scalar",
+        "unit": "dimensionless",
+        "description": "A drawing controller combines a square term, a straight-line term and a fixed offset. Move x to evaluate one rule; edit a coefficient to change the complete curve. Signed term bars and the curve use fixed scales."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Polynomial value p(x)",
+        "type": "polynomial-value",
+        "unit": "dimensionless",
+        "description": "A polynomial expression is a finite sum of coefficient-weighted nonnegative integer powers of its variables. The degree of a nonzero one-variable polynomial is its highest power with a nonzero coefficient. A nonzero constant has degree zero; the zero polynomial has no defined degree here. The live family p(x)=ax squared+bx+c has degree at most two, with real coefficients. Moving x evaluates the selected rule, while editing a coefficient changes that rule."
+      }
+    ]
+  }
+}

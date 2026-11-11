@@ -94,7 +94,7 @@
     for (let index = 0; index <= intervals; index++) {
       const t = index / intervals, x = R.x + t * R.width, y = R.y + R.height - t * R.height;
       body += line(x, R.y, x, R.y + R.height, C.grid, 'stroke-opacity=".65"');
-      body += text(x, 348, axisNumber(interpolate(spec.x.min, spec.x.max, t), compact), {anchor:'middle',size:compact ? 26 : 16});
+      body += text(x, compact ? 354 : 348, axisNumber(interpolate(spec.x.min, spec.x.max, t), compact), {anchor:'middle',size:compact ? 26 : 16});
       body += line(R.x, y, R.x + R.width, y, C.grid, 'stroke-opacity=".65"');
       const yTick = !logY || t === 0 || t === 1 ? interpolate(spec.y.min, spec.y.max, t) : Math.expm1(interpolate(yLow, yHigh, t));
       body += text(R.x - 12, y + 4, axisNumber(yTick, compact), {anchor:'end',size:compact ? 26 : 16});

@@ -1,0 +1,710 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:integer",
+  "slug": "integer",
+  "type": "concept",
+  "title": "Integers, directed steps and cancellation",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-11T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline derivations with independent numeric fixtures; independent mathematical and teaching review pending.",
+    "history": "No origin or priority claims; external source review pending.",
+    "interaction": "Quantitative Geometry and Graph views with fixed scales and pinned comparisons; browser and phone review pending."
+  },
+  "source_policy": "Original offline explanations, fictional stories and code-native diagrams. No external-source verification or exact-edition book coverage is claimed.",
+  "aliases": ["integer"],
+  "branches": ["number-theory"],
+  "expressive_job": ["evaluate", "visualize", "compare"],
+  "purpose": "Where does the cart finish when the second move reverses direction?",
+  "meaning": "Integers are whole numbers extending in both directions from zero. Their signs can encode a reference direction or a deficit. This model uses signed whole steps on an aisle: start at zero, move by a and then by b, and finish at s=a+b. Opposite movements cancel in displacement, while total travelled distance remains nonnegative. A negative coordinate is not a negative count of physical objects.",
+  "prerequisites": {
+    "required": [],
+    "helpful": ["math:concept:negative-numbers", "math:concept:zero"],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum.",
+    "formal_latex": "a,b\\in\\mathbb Z,\\quad s=a+b,\\quad D=|a|+|b|",
+    "signature": {
+      "a": "First signed whole-step movement from zero",
+      "b": "Second signed whole-step movement",
+      "s": "Final signed coordinate after both moves",
+      "D": "Nonnegative total travelled distance in steps",
+      "k": "Length travelled once in each opposing direction"
+    },
+    "conditions": [
+      "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+    ],
+    "domain_notes": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.",
+    "proof_status": "Bounded original mathematical derivation; independent numeric fixtures do not certify the general subject.",
+    "source_refs": ["source:essential-number:integer"]
+  },
+  "grammar": {
+    "pronunciation": "Integers, directed steps and cancellation",
+    "expression_latex": "a,b\\in\\mathbb Z,\\quad s=a+b,\\quad D=|a|+|b|",
+    "formation_rule": "Integers are whole numbers extending in both directions from zero. Their signs can encode a reference direction or a deficit. This model uses signed whole steps on an aisle: start at zero, move by a and then by b, and finish at s=a+b. Opposite movements cancel in displacement, while total travelled distance remains nonnegative. A negative coordinate is not a negative count of physical objects.",
+    "precedence": "Use the selected rule and declared input domain; powers precede multiplication and addition.",
+    "symbols": [
+      {
+        "token": "a",
+        "role": "First signed whole-step movement from zero",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      },
+      {
+        "token": "b",
+        "role": "Second signed whole-step movement",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      },
+      {
+        "token": "s",
+        "role": "Final signed coordinate after both moves",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      },
+      {
+        "token": "D",
+        "role": "Nonnegative total travelled distance in steps",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      },
+      {
+        "token": "k",
+        "role": "Length travelled once in each opposing direction",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      }
+    ],
+    "ast": {
+      "id": "ast:integer:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:a",
+          "kind": "variable",
+          "type": "Exact integer input",
+          "symbol": "a",
+          "scope_ref": "scope:integer"
+        },
+        {
+          "id": "n:b",
+          "kind": "variable",
+          "type": "Exact integer input",
+          "symbol": "b",
+          "scope_ref": "scope:integer"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried bounded numerical rule",
+          "ref": "a,b\\in\\mathbb Z,\\quad s=a+b,\\quad D=|a|+|b|"
+        },
+        {
+          "id": "n:bound-a",
+          "kind": "apply",
+          "type": "Partially specified numerical rule",
+          "function": "n:rule",
+          "argument": "n:a"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Selected numeric result",
+          "function": "n:bound-a",
+          "argument": "n:b"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:integer",
+          "kind": "modelExpression",
+          "free_variables": ["a", "b"],
+          "domain_condition": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Fractional input for a whole-count control",
+        "status": "invalid_parameters",
+        "reason": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      }
+    ],
+    "ast_coverage": "Curried typed application of every actual model input; the numerical evaluator implements the stated bounded rule.",
+    "output_symbol_bindings": {
+      "a": "a",
+      "b": "b",
+      "s": "output",
+      "D": "distance",
+      "k": "cancelledPairs"
+    }
+  },
+  "properties": [
+    {
+      "claim": "Additive inverses cancel",
+      "conditions": "A signed value and its opposite have zero sum.",
+      "derivation": "a+(-a)=0",
+      "status": "Original exact algebra or definition under the stated conditions; independent review pending.",
+      "example_ref": "math:example:integer:case-1"
+    },
+    {
+      "claim": "Travel and displacement differ",
+      "conditions": "The path length need not equal the magnitude of the endpoint.",
+      "derivation": "6+(-4)=2,\\quad |6|+|-4|=10",
+      "status": "Original exact algebra or definition under the stated conditions; independent review pending.",
+      "example_ref": "math:example:integer:case-1"
+    },
+    {
+      "claim": "Changing order preserves the endpoint",
+      "conditions": "The intermediate stopping point may differ even when the sum agrees.",
+      "derivation": "a+b=b+a",
+      "status": "Original exact algebra or definition under the stated conditions; independent review pending.",
+      "example_ref": "math:example:integer:case-1"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Review independent mathematical sources before adding historical or exact-edition claims."
+    ],
+    "reader_text": "Original offline introduction; no historical priority assertions."
+  },
+  "examples": [
+    {
+      "id": "math:example:integer:case-1",
+      "title": "Keep moving right",
+      "role": "original_applied_model",
+      "question": "Keep moving right",
+      "setting": "A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum.",
+      "assumptions": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ],
+      "inputs": {
+        "a": 5,
+        "b": 3
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0+5=5",
+          "reason": "Follow the first positive move."
+        },
+        {
+          "index": 2,
+          "expression": "5+3=8",
+          "reason": "Start the second rightward move at five."
+        }
+      ],
+      "result": {
+        "exact": "8 steps"
+      },
+      "interpretation": "Both movements contribute in the same direction.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 8"
+      },
+      "limits": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.",
+      "preset": {
+        "a": 5,
+        "b": 3
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ]
+    },
+    {
+      "id": "math:example:integer:case-2",
+      "title": "Return part of the way",
+      "role": "original_applied_model",
+      "question": "Return part of the way",
+      "setting": "A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum.",
+      "assumptions": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ],
+      "inputs": {
+        "a": 6,
+        "b": -4
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "6+(-4)=2",
+          "reason": "The second move is four steps left from six."
+        },
+        {
+          "index": 2,
+          "expression": "D=6+4=10",
+          "reason": "Both arrow lengths contribute to travelled distance."
+        }
+      ],
+      "result": {
+        "exact": "2 steps"
+      },
+      "interpretation": "Four opposing steps cancel in displacement, and the cart still travelled ten steps.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 2"
+      },
+      "limits": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.",
+      "preset": {
+        "a": 6,
+        "b": -4
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ]
+    },
+    {
+      "id": "math:example:integer:case-3",
+      "title": "Remain left of zero",
+      "role": "original_applied_model",
+      "question": "Remain left of zero",
+      "setting": "A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum.",
+      "assumptions": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ],
+      "inputs": {
+        "a": -5,
+        "b": 2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0+(-5)=-5",
+          "reason": "First move five steps left."
+        },
+        {
+          "index": 2,
+          "expression": "-5+2=-3",
+          "reason": "Then move two steps back to the right."
+        }
+      ],
+      "result": {
+        "exact": "-3 steps"
+      },
+      "interpretation": "A positive second move need not bring the coordinate above zero.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: -3"
+      },
+      "limits": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.",
+      "preset": {
+        "a": -5,
+        "b": 2
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ]
+    },
+    {
+      "id": "math:example:integer:case-4",
+      "title": "Return exactly to the start",
+      "role": "original_applied_model",
+      "question": "Return exactly to the start",
+      "setting": "A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum.",
+      "assumptions": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ],
+      "inputs": {
+        "a": 4,
+        "b": -4
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "4+(-4)=0",
+          "reason": "The moves are additive inverses."
+        },
+        {
+          "index": 2,
+          "expression": "D=|4|+|-4|=8",
+          "reason": "Returning to the start does not erase the travel."
+        }
+      ],
+      "result": {
+        "exact": "0 steps"
+      },
+      "interpretation": "The endpoint is zero and the travelled distance is eight.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 0"
+      },
+      "limits": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.",
+      "preset": {
+        "a": 4,
+        "b": -4
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ]
+    },
+    {
+      "id": "math:example:integer:case-5",
+      "title": "Two leftward boundary moves",
+      "role": "original_applied_model",
+      "question": "Two leftward boundary moves",
+      "setting": "A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum.",
+      "assumptions": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ],
+      "inputs": {
+        "a": -8,
+        "b": -8
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "-8+(-8)=-(8+8)",
+          "reason": "Both signed changes point left."
+        },
+        {
+          "index": 2,
+          "expression": "-(8+8)=-16",
+          "reason": "The endpoint reaches the fixed ruler boundary."
+        }
+      ],
+      "result": {
+        "exact": "-16 steps"
+      },
+      "interpretation": "Negative signed movements combine without inventing a negative collection of objects.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: -16"
+      },
+      "limits": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.",
+      "preset": {
+        "a": -8,
+        "b": -8
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "essential-number-integer-signed-coordinate",
+      "title": "Signed coordinate",
+      "definition": "A position relative to a chosen zero and positive direction.",
+      "example": "Minus three steps means three steps left of zero when right is positive.",
+      "symbols": []
+    },
+    {
+      "id": "essential-number-integer-integer-additive-inverse",
+      "title": "Integer additive inverse",
+      "definition": "The integer that cancels a given integer under addition.",
+      "example": "Minus four cancels four.",
+      "symbols": []
+    },
+    {
+      "id": "essential-number-integer-opposite-step-cancellation",
+      "title": "Opposite-step cancellation",
+      "definition": "Equal-length movement in opposite directions contributing zero net displacement.",
+      "example": "Four rightward and four leftward steps return to zero.",
+      "symbols": []
+    },
+    {
+      "id": "essential-number-integer-travelled-distance",
+      "title": "Travelled distance",
+      "definition": "The nonnegative sum of the lengths of the movements actually followed.",
+      "example": "Six rightward and four leftward steps travel ten steps but finish at two.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Actual measured marks share the story quantities on fixed scales."
+    },
+    {
+      "kind": "graph",
+      "description": "The complete selected bounded rule and pinned rule use fixed axes; whole domains are discrete dots."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:negative-numbers",
+      "type": "uses_definition",
+      "conditions": "Use the linked lesson under its own stated conditions.",
+      "reason": "Preparation for the quantities and notation used in this lesson.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:zero",
+      "type": "uses_definition",
+      "conditions": "Use the linked lesson under its own stated conditions.",
+      "reason": "Preparation for the quantities and notation used in this lesson.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:integer",
+    "renderer_id": "integer-visual-model",
+    "renderer_version": "1",
+    "model_id": "integer-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:integer:expression",
+    "interaction_status": "implemented",
+    "description": "A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum.",
+    "controls": [
+      {
+        "id": "a",
+        "type": "number",
+        "default": 5,
+        "min": -8,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "id": "b",
+        "type": "number",
+        "default": -3,
+        "min": -8,
+        "max": 8,
+        "step": 1
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "a": 5,
+          "b": -3
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "a": 5,
+          "b": 3
+        },
+        "status": "valid",
+        "output": 8
+      },
+      {
+        "input": {
+          "a": 6,
+          "b": -4
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "a": -5,
+          "b": 2
+        },
+        "status": "valid",
+        "output": -3
+      },
+      {
+        "input": {
+          "a": 4,
+          "b": -4
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "a": -8,
+          "b": -8
+        },
+        "status": "valid",
+        "output": -16
+      },
+      {
+        "input": {
+          "a": -8,
+          "b": -3
+        },
+        "status": "valid",
+        "output": -11
+      },
+      {
+        "input": {
+          "a": 8,
+          "b": -3
+        },
+        "status": "valid",
+        "output": 5
+      },
+      {
+        "input": {
+          "a": -9,
+          "b": -3
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": 9,
+          "b": -3
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": true,
+          "b": -3
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": "2",
+          "b": -3
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": null,
+          "b": -3
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": 0.5,
+          "b": -3
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": 5,
+          "b": -8
+        },
+        "status": "valid",
+        "output": -3
+      },
+      {
+        "input": {
+          "a": 5,
+          "b": 8
+        },
+        "status": "valid",
+        "output": 13
+      },
+      {
+        "input": {
+          "a": 5,
+          "b": -9
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": 5,
+          "b": 9
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": 5,
+          "b": true
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": 5,
+          "b": "2"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": 5,
+          "b": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "a": 5,
+          "b": 0.5
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The plotted axes remain fixed for every valid input and pinned value.",
+      "Computed output agrees with the declared exact rule up to stated floating precision."
+    ],
+    "limits": [
+      "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative."
+    ],
+    "fallback": "Read the values, calculation, fixed-scale descriptions and five worked examples without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Where does the cart finish when the second move reverses direction?",
+      "answer": "Trace the signed first move, then start the second arrow at that endpoint. The final coordinate is the sum; overlapping opposite steps cancel in displacement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Keep moving right",
+      "mapping": "Both movements contribute in the same direction.",
+      "limitations": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:integer:case-1"
+    },
+    {
+      "context": "Return part of the way",
+      "mapping": "Four opposing steps cancel in displacement, and the cart still travelled ten steps.",
+      "limitations": "Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:integer:case-2"
+    }
+  ],
+  "source_refs": ["source:essential-number:integer"],
+  "review_gaps": [
+    "Independent source and teaching review remains pending.",
+    "Compact static proofs do not replace browser, keyboard, assistive-technology or phone review."
+  ],
+  "change_log": [
+    "Dedicated local quantitative lesson with exact domain checks, connected story quantities and Geometry/Graph views."
+  ]
+}

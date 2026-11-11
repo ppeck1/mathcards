@@ -1,6 +1,17 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
-- Reconcile 51 legacy atlas labels through one explicit route provider:
+- Finish the ten remaining dedicated regional lessons in three pure families:
+  constants, natural numbers, integers, polynomials, vector spaces, paths and
+  cycles, phase space, complex logarithms, continuity, and local/global optima.
+  Add 50 connected worked cases, fixed-scale Geometry/Graph views, previews and
+  independent numerical references. The local catalog reaches 350 draft cards.
+- Reuse the shared host, readable values, story/calculation links and quantity
+  ports. Keep discrete counts exact, logarithm cuts unconnected, continuity
+  window inequalities strict where required, and real state-space axes distinct.
+- Prepare quantitative worked TeX through the same build-only native MathML
+  cache as guided cards. Separate compact corner tick labels without moving
+  mathematical marks. Keep source and device qualification open and work local.
+- At the route-navigation checkpoint, reconcile 51 legacy atlas labels through one explicit route provider:
   41 point to bounded introductions and 10 retain planned status with related
   starting points. Keep real card counts, original coverage evidence and
   lesson-count topography separate from these introductory paths. Add missing

@@ -38,7 +38,7 @@ function compile(cards) {
       )
         throw new Error('Compiler did not produce annotated native MathML.');
       bySlug[slug] = mathml;
-      if (card.interactive?.mode === 'guided') {
+      {
         byExpression[tex] = mathml;
         const expressions = [
           ...(card.properties || []).map(p => p.derivation),
@@ -46,7 +46,9 @@ function compile(cards) {
           ...(card.glossary || []).map(entry => entry.example),
           ...(card.examples || []).flatMap(e => [
             ...e.steps.map(s => s.expression),
-            e.result.conclusion
+            e.result.conclusion,
+            e.result.exact,
+            e.result.approximate
           ])
         ];
         for (const expression of expressions) {

@@ -2,8 +2,8 @@
 
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
-shape or graph. This local branch prepares 0.34.0 with **340 draft cards**:
-148 quantitative lessons and 192 guided worked-case introductions. Every one
+shape or graph. This local branch prepares 0.34.0 with **350 draft cards**:
+158 quantitative lessons and 192 guided worked-case introductions. Every one
 of the 295 eight-book roadmap subjects now has a bounded draft introduction.
 
 Each new guide lets you choose among five worked examples. The givens, three
@@ -13,8 +13,8 @@ philosophy use honest conceptual examples. Their stage control changes reading
 emphasis, not a mathematical quantity. Every new card declares a glossary and
 links its terms and symbols to the searchable index.
 
-The local catalog contains 1,704 examples, 2,879 numerical model fixtures,
-2,880 separate navigation fixtures, 2,044 written exports and 687 declared
+The local catalog contains 1,754 examples, 3,247 numerical model fixtures,
+2,880 separate navigation fixtures, 2,104 written exports and 707 declared
 views. The 295-subject inventory now has 295 bounded draft introductions and no preparation-only or unstarted planned
 rows. Those categories
 describe editorial coverage, not independent qualification of a subject.
@@ -24,10 +24,10 @@ See the [local completion matrix](docs/LOCAL_ROADMAP_COMPLETION_MATRIX.md) and
 push, pull-request update, deployment or online source verification is part
 of this checkpoint.
 
-The atlas now distinguishes existing concept introductions from topics that
-still need their own lessons. Its 51 legacy labels have 41 introductory paths
-and 10 remaining dedicated-lesson gaps; those paths share the existing cards.
-See the [atlas route matrix](docs/ATLAS_ROUTE_MATRIX.md).
+The ten remaining legacy atlas gaps now have dedicated quantitative cards.
+The original 51 labels have 41 bounded introductory paths and 10 dedicated
+lessons. See the [essential lesson matrix](docs/ESSENTIAL_LESSONS_MATRIX.md) and
+[atlas route matrix](docs/ATLAS_ROUTE_MATRIX.md).
 
 **[Open the live atlas](https://ppeck.me/mathcards/)** ·
 [Project story](https://ppeck.me/projects/mathematical-expression-atlas/) ·
@@ -40,6 +40,10 @@ The release version comes from [package.json](package.json). The generated
 [build manifest](dist/build-manifest.json) records built card and example counts,
 source hash and review status; [content/cards/](content/cards/) contains the
 canonical lessons. Dated validation records describe the release they tested.
+
+![The ten dedicated atlas lessons.](docs/presentation-essential-lessons/overview.png)
+
+[Essential lesson validation](docs/ESSENTIAL_LESSONS_VALIDATION.md)
 
 ![A selection of the new guided introductions.](docs/presentation-local-roadmap/guide-previews.png)
 
@@ -133,8 +137,10 @@ actual card-use links remain separately derived from canonical evidence.
 | [Book roadmap](docs/BOOK_CONCEPT_ROADMAP.md) | Original 214 topic IDs, prerequisites and honest coverage |
 | [Eight-book expansion](docs/EIGHT_BOOK_EXPANSION.md) | 295 supplied subjects, evidence boundaries and actual lesson links |
 | [Complete roadmap progress](docs/ROADMAP_PROGRESS.md) | All 18 subject areas and every remaining planned subject |
-| [Branch matrix](docs/SIGNAL_PHYSICS_EXPANSION_MATRIX_0_34_0.md) | Current six-lesson gap expansion and remaining concepts/qualification |
-| [Branch validation](docs/VALIDATION_0_34_0_SIGNAL_PHYSICS.md) | Current artifact checks and explicit qualification limits |
+| [Branch matrix](docs/ESSENTIAL_LESSONS_MATRIX.md) | Ten dedicated quantitative lessons, current inventory and remaining review |
+| [Branch validation](docs/ESSENTIAL_LESSONS_VALIDATION.md) | Current artifact checks and explicit qualification limits |
+| [Signal/physics checkpoint](docs/SIGNAL_PHYSICS_EXPANSION_MATRIX_0_34_0.md) | Earlier six-lesson neural, information and physics extension |
+| [Signal/physics validation](docs/VALIDATION_0_34_0_SIGNAL_PHYSICS.md) | Checks and qualification limits for that earlier artifact |
 | [Insight checkpoint](docs/INSIGHT_EXPANSION_MATRIX_0_34_0.md) | Previous 142-card number and geometry continuation |
 | [Number/geometry checkpoint](docs/NUMBER_GEOMETRY_EXPANSION_MATRIX_0_34_0.md) | Previous 130-card common-multiple, divisor and measurement continuation |
 | [Comparison checkpoint](docs/COMPARISON_EXPANSION_MATRIX_0_34_0.md) | Previous 126-card covariance-matrix and rank-comparison continuation |
@@ -156,10 +162,13 @@ open. Finite demonstrations do not establish general theorems, and constructed
 stories are not empirical measurements. Written examples that require a different
 function or data type stay distinct from executable presets.
 
-The expansion scope is the entire eight-book roadmap. The current crosswalk
-has 103 bounded introductions, 58 subjects with preparation only and 134 planned
-subjects. The [complete progress matrix](docs/ROADMAP_PROGRESS.md) keeps those
-remaining subjects visible as work continues across the atlas.
+The expansion scope is the entire eight-book roadmap. All 295 supplied subjects
+now have bounded draft introductions; the crosswalk has no preparation-only or
+unstarted planned rows. The [complete progress matrix](docs/ROADMAP_PROGRESS.md)
+preserves their source-evidence and review boundaries. The 192 guided cards
+select authored cases; broader quantitative experiments remain a separate
+extension. The ten new dedicated regional lessons add such experiments without
+claiming completion of their whole subjects.
 
 The neural pair illustrates dimensionless signed computation, without claiming
 membrane voltages or biological firing rates. Binary-channel capacity is a
@@ -192,7 +201,7 @@ Both finite comparisons include ties in their two-sided tails; neither supplies
 a general median-only or causal interpretation.
 
 Startup removes duplicate reference-authoring data and repeated metadata work.
-The [current validation](docs/VALIDATION_0_34_0_SIGNAL_PHYSICS.md) tracks this
+The [current validation](docs/ESSENTIAL_LESSONS_VALIDATION.md) tracks this
 artifact's checks and remaining review under the unchanged 1500 ms gate. The
 [paired optimization checkpoint](docs/STARTUP_OPTIMIZATION_0_34_0.md) retains its
 baseline comparison and earlier slow samples. Browser and device qualification

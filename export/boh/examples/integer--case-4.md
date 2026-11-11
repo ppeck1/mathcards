@@ -1,0 +1,217 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:integer:case-4", "id": "math:example:integer:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:integer", "example_id": "math:example:integer:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "cc72d4df44d8c5c6f04bec5947f1feffcd0dde084e271a11432dc00c971a55aa", "source_revision": "0.1.0-draft", "upstream_content_sha256": "bbd4672634b0bbab9193eb41f4b5952a27776164c9be4e7b567c71b11f67ad6d"}, "purpose": "Where does the cart finish when the second move reverses direction?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "bbd4672634b0bbab9193eb41f4b5952a27776164c9be4e7b567c71b11f67ad6d", "status": "draft", "title": "Return exactly to the start", "topics": ["mathematics", "number-theory", "integer"], "type": "reference", "updated": "2026-11-11T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Return exactly to the start
+
+Parent card: math:concept:integer; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:integer; revision 0.1.0-draft. Setting: A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum. Expression: $a,b\in\mathbb Z,\quad s=a+b,\quad D=|a|+|b|$. Conditions required for a defined value (a case may test their violation): Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative. Scope: Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.
+
+Case unit math:example:integer:case-4. Setting: A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum. Inputs: {"a": 4, "b": -4}. Result: {"exact": "0 steps"}. Limits: Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.
+
+## Complete worked case
+
+- id: math:example:integer:case-4
+- title: Return exactly to the start
+- role: original_applied_model
+- question: Return exactly to the start
+- setting: A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum.
+- assumptions:
+  - Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.
+- inputs:
+  - a: 4
+  - b: -4
+- steps:
+  - Item:
+    - index: 1
+    - expression: 4+(-4)=0
+    - reason: The moves are additive inverses.
+  - Item:
+    - index: 2
+    - expression: D=|4|+|-4|=8
+    - reason: Returning to the start does not erase the travel.
+- result:
+  - exact: 0 steps
+- interpretation: The endpoint is zero and the travelled distance is eight.
+- independent check:
+  - method: Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.
+  - expected: Independent numeric result: 0
+- limits: Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.
+- preset:
+  - a: 4
+  - b: -4
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent teaching and source review pending
+  - external source refs:
+    []
+- conditions to check:
+  - Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.
+
+## Written exploration recipe
+
+- component id: component:integer
+- renderer id: integer-visual-model
+- renderer version: 1
+- model id: integer-visual-model
+- model revision: 1
+- expression id: ast:integer:expression
+- interaction status: implemented
+- description: A cart starts at zero on a straight marked aisle. Rightward steps are positive and leftward steps negative. Follow the first move a and then the signed change b; the endpoint is their sum.
+- controls:
+  - Item:
+    - id: a
+    - type: number
+    - default: 5
+    - min: -8
+    - max: 8
+    - step: 1
+  - Item:
+    - id: b
+    - type: number
+    - default: -3
+    - min: -8
+    - max: 8
+    - step: 1
+- expected cases:
+  - Item:
+    - input:
+      - a: 5
+      - b: -3
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - a: 5
+      - b: 3
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - a: 6
+      - b: -4
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - a: -5
+      - b: 2
+    - status: valid
+    - output: -3
+  - Item:
+    - input:
+      - a: 4
+      - b: -4
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - a: -8
+      - b: -8
+    - status: valid
+    - output: -16
+  - Item:
+    - input:
+      - a: -8
+      - b: -3
+    - status: valid
+    - output: -11
+  - Item:
+    - input:
+      - a: 8
+      - b: -3
+    - status: valid
+    - output: 5
+  - Item:
+    - input:
+      - a: -9
+      - b: -3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 9
+      - b: -3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: true
+      - b: -3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 2
+      - b: -3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: null
+      - b: -3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 0.5
+      - b: -3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 5
+      - b: -8
+    - status: valid
+    - output: -3
+  - Item:
+    - input:
+      - a: 5
+      - b: 8
+    - status: valid
+    - output: 13
+  - Item:
+    - input:
+      - a: 5
+      - b: -9
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 5
+      - b: 9
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 5
+      - b: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 5
+      - b: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 5
+      - b: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 5
+      - b: 0.5
+    - status: invalid_parameters
+- invariants:
+  - The plotted axes remain fixed for every valid input and pinned value.
+  - Computed output agrees with the declared exact rule up to stated floating precision.
+- limits:
+  - Both inputs are integers from −8 to 8; endpoints remain on the fixed −16 to 16 ruler. These are signed positions and directed movements, not negative counts of objects. Overlapping opposite moves cancel in the net displacement, while travelled distance remains nonnegative.
+- fallback: Read the values, calculation, fixed-scale descriptions and five worked examples without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:essential-number:integer. [Original offline lesson: Integers, directed steps and cancellation](). Locator: content/cards/integer.json; src/essential-number.js; tools/essential_number_reference.py. Verification: unverified-offline; original author derivations and independent numeric fixtures, not independent source verification. Rights: Original fictional scenarios, calculations and code-native diagrams. No external source material reproduced.

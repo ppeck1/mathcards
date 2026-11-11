@@ -1,6 +1,6 @@
 id,title,domain,status,wave,math_review,history_review,interactive_status
 math:concept:variable,Variable,language-foundations,planned,expansion,pending,pending,planned
-math:concept:constant,Constant,language-foundations,planned,expansion,pending,pending,planned
+math:concept:constant,Constant,language-foundations,draft,expansion,pending,pending,implemented
 math:concept:expression,Expression,language-foundations,planned,expansion,pending,pending,planned
 math:concept:equality,Equality,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
 math:concept:equivalence,Logical Equivalence,language-foundations,draft_specimen,book-expansion,pending,pending,implemented
@@ -9,8 +9,8 @@ math:concept:relation,Predicates and Relations,language-foundations,draft_specim
 math:concept:function,Function,language-foundations,draft_specimen,first-eight,pending,pending,implemented
 math:concept:quantifier,Quantifier,language-foundations,draft_specimen,expansion,pending,pending,implemented
 math:concept:proof,Formal proof and derivation,language-foundations,draft_specimen,book-expansion,pending,pending,implemented
-math:concept:natural-number,Natural Number,number-arithmetic,planned,expansion,pending,pending,planned
-math:concept:integer,Integer,number-arithmetic,planned,expansion,pending,pending,planned
+math:concept:natural-number,Natural Number,number-arithmetic,draft,expansion,pending,pending,implemented
+math:concept:integer,Integer,number-arithmetic,draft,expansion,pending,pending,implemented
 math:concept:rational-number,Rational numbers and fractions,numbers-number-theory,draft_specimen,expansion,pending,pending,implemented
 math:concept:real-number,Real Number,number-arithmetic,planned,expansion,pending,pending,planned
 math:concept:complex-number,"Complex numbers, conjugates and modulus",algebra,draft_specimen,atlas-gap-continuation,pending,pending,implemented
@@ -22,7 +22,7 @@ math:concept:infinity,Infinity,number-arithmetic,planned,expansion,pending,pendi
 math:concept:function-composition,Function Composition,algebra-functions,draft_specimen,first-eight,pending,pending,implemented
 math:concept:domain-codomain,Domain Codomain,algebra-functions,planned,expansion,pending,pending,planned
 math:concept:inverse-function,Inverse functions and calibration,algebra-functions,draft_specimen,roadmap-gaps,pending,pending,implemented
-math:concept:polynomial,Polynomial,algebra-functions,planned,expansion,pending,pending,planned
+math:concept:polynomial,Polynomial,algebra-functions,draft,expansion,pending,pending,implemented
 math:concept:equation,Equation,algebra-functions,planned,expansion,pending,pending,planned
 math:concept:inequality,Inequality,algebra-functions,planned,expansion,pending,pending,planned
 math:concept:linear-affine,Linear Affine,algebra-functions,planned,expansion,pending,pending,planned
@@ -50,7 +50,7 @@ math:concept:trigonometric-identity,Trigonometric Identity,trigonometry,planned,
 math:concept:polar-coordinate,Polar Coordinate,trigonometry,planned,expansion,pending,pending,planned
 math:concept:fourier-series,Fourier Series,trigonometry,planned,expansion,pending,pending,planned
 math:concept:limit,Limit,calculus,draft_specimen,first-eight,pending,pending,implemented
-math:concept:continuity,Continuity,calculus,planned,expansion,pending,pending,planned
+math:concept:continuity,Continuity,calculus,draft,expansion,pending,pending,implemented
 math:concept:derivative,Derivative,calculus,draft_specimen,first-eight,pending,pending,implemented
 math:concept:chain-rule,Chain Rule,calculus,draft_specimen,expansion,pending,pending,implemented
 math:concept:partial-derivative,Partial Derivative,calculus,draft_specimen,expansion,pending,pending,implemented
@@ -60,7 +60,7 @@ math:concept:fundamental-theorem-calculus,Fundamental Theorem Calculus,calculus,
 math:concept:series-convergence,Series Convergence,calculus,planned,expansion,pending,pending,planned
 math:concept:taylor-approximation,Taylor Approximation,calculus,planned,expansion,pending,pending,planned
 math:concept:vector,Vector,linear-algebra,draft_specimen,expansion,pending,pending,implemented
-math:concept:vector-space,Vector Space,linear-algebra,planned,expansion,pending,pending,planned
+math:concept:vector-space,Vector Space,linear-algebra,draft,expansion,pending,pending,implemented
 math:concept:basis,Basis,linear-algebra,draft_specimen,expansion,pending,pending,implemented
 math:concept:linear-map,Linear Map,linear-algebra,planned,expansion,pending,pending,planned
 math:concept:matrix-linear-map,Matrix Linear Map,linear-algebra,draft_specimen,expansion,pending,pending,implemented
@@ -93,7 +93,7 @@ math:concept:counting-principle,Counting Principle,discrete-computation,planned,
 math:concept:permutation,Permutation,discrete-computation,planned,expansion,pending,pending,planned
 math:concept:combination,Combination,discrete-computation,planned,expansion,pending,pending,planned
 math:concept:graph,Graph,discrete-computation,planned,expansion,pending,pending,planned
-math:concept:path-cycle,Path Cycle,discrete-computation,planned,expansion,pending,pending,planned
+math:concept:path-cycle,Path Cycle,discrete-computation,draft,expansion,pending,pending,implemented
 math:concept:tree,Tree,discrete-computation,planned,expansion,pending,pending,planned
 math:concept:recurrence,Recurrence,discrete-computation,draft_specimen,expansion,pending,pending,implemented
 math:concept:algorithm,Algorithm,discrete-computation,planned,expansion,pending,pending,planned
@@ -132,7 +132,7 @@ math:concept:homotopy,Homotopy,topology-space,planned,expansion,pending,pending,
 math:concept:discrete-difference,Discrete Difference,dynamics,planned,expansion,pending,pending,planned
 math:concept:differential-equation,Differential Equation,dynamics,planned,expansion,pending,pending,planned
 math:concept:initial-condition,Initial Condition,dynamics,planned,expansion,pending,pending,planned
-math:concept:phase-space,Phase Space,dynamics,planned,expansion,pending,pending,planned
+math:concept:phase-space,Phase Space,dynamics,draft,expansion,pending,pending,implemented
 math:concept:equilibrium,Equilibrium,dynamics,planned,expansion,pending,pending,planned
 math:concept:stability,Stability,dynamics,draft_specimen,expansion,pending,pending,implemented
 math:concept:feedback,Feedback,dynamics,planned,expansion,pending,pending,planned
@@ -142,7 +142,7 @@ math:concept:sensitivity-initial-conditions,Sensitivity Initial Conditions,dynam
 math:concept:objective-function,Objective Function,optimization,planned,expansion,pending,pending,planned
 math:concept:constraint,Constraint,optimization,planned,expansion,pending,pending,planned
 math:concept:feasible-set,Feasible Set,optimization,planned,expansion,pending,pending,planned
-math:concept:local-global-optimum,Local Global Optimum,optimization,planned,expansion,pending,pending,planned
+math:concept:local-global-optimum,Local Global Optimum,optimization,draft,expansion,pending,pending,implemented
 math:concept:convexity,Convexity,optimization,planned,expansion,pending,pending,planned
 math:concept:lagrange-multiplier,Lagrange Multiplier,optimization,planned,expansion,pending,pending,planned
 math:concept:linear-programming,Linear programming and feasible choices,algebra,draft_specimen,atlas-gap-continuation,pending,pending,implemented
@@ -170,7 +170,7 @@ math:concept:channel-capacity,Channel capacity: a binary symmetric link,informat
 math:concept:error-correcting-code,Error Correcting Code,information,planned,expansion,pending,pending,planned
 math:concept:minimum-description-length,Minimum Description Length,information,planned,expansion,pending,pending,planned
 math:concept:category,Category,abstract-structure,planned,expansion,pending,pending,planned
-math:concept:complex-logarithm,Complex Logarithm,advanced-bridges,planned,expansion,pending,pending,planned
+math:concept:complex-logarithm,Complex Logarithm,advanced-bridges,draft,expansion,pending,pending,implemented
 math:concept:ratio-scale,Ratio & Scale,number-arithmetic,draft_specimen,expansion,pending,pending,implemented
 math:concept:linear-model,Linear Models,algebra-functions,draft_specimen,expansion,pending,pending,implemented
 math:concept:exponential-change,Exponential Change,algebra-functions,draft_specimen,expansion,pending,pending,implemented

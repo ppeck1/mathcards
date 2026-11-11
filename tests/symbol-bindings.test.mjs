@@ -20,6 +20,38 @@ const cards = fs
   );
 const quantityKeys = html =>
   new Set([...html.matchAll(/data-quantity="([^"]+)"/g)].flatMap(([, keys]) => keys.split(/\s+/)));
+const essentialChangeTextOnly = {
+  'complex-logarithm': ['i', 'Arg', 'π'],
+  continuity: ['f', 'x'],
+  'local-global-optimum': ['V', 'V′']
+};
+const essentialChangeIntegration = JSON.parse(
+  fs.readFileSync(
+    new URL('../content/planning/essential-change-integration.json', import.meta.url),
+    'utf8'
+  )
+);
+
+test('essential-change text-only exceptions exactly match declared fixed or bound symbols', () => {
+  assert.deepEqual(
+    Object.fromEntries(
+      Object.entries(essentialChangeIntegration.bindings).map(([slug, bindings]) => [
+        slug,
+        Object.entries(bindings)
+          .filter(([, keys]) => keys.length === 0)
+          .map(([token]) => token)
+      ])
+    ),
+    essentialChangeTextOnly,
+    'Only these explicitly reviewed symbols lack a numerical scene quantity.'
+  );
+  for (const [slug, bindings] of Object.entries(essentialChangeIntegration.bindings)) {
+    for (const [token, keys] of Object.entries(bindings)) {
+      assert.deepEqual(Symbols.keysFor(slug, token), keys, slug + ' ' + token);
+      assert.deepEqual(Metadata.bindings[slug][token], keys, slug + ' ' + token);
+    }
+  }
+});
 
 test('symbol bindings load offline, remain immutable and reject unknown inputs', () => {
   const context = vm.createContext({});
@@ -111,6 +143,8 @@ test('every mapped canonical grammar token resolves to an actual rendered quanti
       'X ⟂ Y'
     ]
   }))
+    for (const token of tokens) textOnly.add(slug + ':' + token);
+  for (const [slug, tokens] of Object.entries(essentialChangeTextOnly))
     for (const token of tokens) textOnly.add(slug + ':' + token);
   let mapped = 0,
     unmapped = 0,

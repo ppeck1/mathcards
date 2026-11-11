@@ -1,0 +1,210 @@
+{
+  "slugs": [
+    "complex-logarithm",
+    "continuity",
+    "local-global-optimum"
+  ],
+  "sources": [
+    {
+      "id": "source:essential-change:complex-logarithm",
+      "title": "Original offline derivation: Complex logarithm and its cut",
+      "url": "",
+      "kind": "original-offline",
+      "verification": "unverified-offline",
+      "locator": "content/cards/complex-logarithm.json; tools/essential_change_reference.py",
+      "rights": "Original scenarios, calculations and code-native quantitative diagrams; no book exercise, illustration or chapter text reproduced.",
+      "note": "Offline author-derived. Independent source, pedagogical and exact-edition checks remain pending."
+    },
+    {
+      "id": "source:essential-change:continuity",
+      "title": "Original offline derivation: Continuity at a single point",
+      "url": "",
+      "kind": "original-offline",
+      "verification": "unverified-offline",
+      "locator": "content/cards/continuity.json; tools/essential_change_reference.py",
+      "rights": "Original scenarios, calculations and code-native quantitative diagrams; no book exercise, illustration or chapter text reproduced.",
+      "note": "Offline author-derived. Independent source, pedagogical and exact-edition checks remain pending."
+    },
+    {
+      "id": "source:essential-change:local-global-optimum",
+      "title": "Original offline derivation: Local wells and the global minimum",
+      "url": "",
+      "kind": "original-offline",
+      "verification": "unverified-offline",
+      "locator": "content/cards/local-global-optimum.json; tools/essential_change_reference.py",
+      "rights": "Original scenarios, calculations and code-native quantitative diagrams; no book exercise, illustration or chapter text reproduced.",
+      "note": "Offline author-derived. Independent source, pedagogical and exact-edition checks remain pending."
+    }
+  ],
+  "bindings": {
+    "complex-logarithm": {
+      "z": [
+        "zReal",
+        "zImag"
+      ],
+      "r": [
+        "radius"
+      ],
+      "θ": [
+        "angle"
+      ],
+      "u": [
+        "realPart"
+      ],
+      "v": [
+        "output",
+        "imaginary"
+      ],
+      "k": [
+        "sheet"
+      ],
+      "i": [],
+      "Arg": [],
+      "π": []
+    },
+    "continuity": {
+      "c": [
+        "pointValue"
+      ],
+      "B": [
+        "bound",
+        "output"
+      ],
+      "δ": [
+        "delta"
+      ],
+      "ε": [
+        "epsilon"
+      ],
+      "f": [],
+      "x": []
+    },
+    "local-global-optimum": {
+      "V(x)": [
+        "cost",
+        "output"
+      ],
+      "t": [
+        "tilt"
+      ],
+      "x": [
+        "probeX"
+      ],
+      "V": [],
+      "V′": []
+    }
+  },
+  "ports": {
+    "complex-logarithm": [
+      {
+        "id": "input:radius",
+        "direction": "input",
+        "key": "radius",
+        "label": "Radius r",
+        "type": "complex-modulus",
+        "unit": "1",
+        "description": "Distance of the input point from zero; changing r moves the input radius and the real log coordinate."
+      },
+      {
+        "id": "input:angle",
+        "direction": "input",
+        "key": "angle",
+        "label": "Unwrapped angle θ",
+        "type": "unwrapped-angle",
+        "unit": "rad",
+        "description": "The input angle includes turn history, while its principal representative resets at the cut."
+      },
+      {
+        "id": "input:sheet",
+        "direction": "input",
+        "key": "sheet",
+        "label": "Log sheet k",
+        "type": "integer-log-sheet",
+        "unit": "1",
+        "description": "An integer adding a full imaginary turn to the selected logarithm; it is not input winding history."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Imaginary log coordinate v",
+        "type": "imaginary-log-coordinate",
+        "unit": "rad",
+        "description": "A complex logarithm of a nonzero input z is any complex value whose exponential is z. If z has positive modulus r and principal argument in (−π,π], all its logarithms are ln r plus i times that argument plus an integer number of full turns. The real log coordinate therefore measures log-radius, and the imaginary coordinate measures an angle representative. A single-valued continuous logarithm branch can be chosen on suitable specified domains; the principal holomorphic branch excludes zero and the negative real axis. Assigning the principal boundary value on that axis does not extend the holomorphic branch there. A winding lift follows path history and is not a single-valued function on the whole punctured plane."
+      }
+    ],
+    "continuity": [
+      {
+        "id": "input:pointValue",
+        "direction": "input",
+        "key": "pointValue",
+        "label": "Center value c",
+        "type": "function-center-value",
+        "unit": "1",
+        "description": "The filled value f(0); the surrounding rule need not approach it."
+      },
+      {
+        "id": "input:delta",
+        "direction": "input",
+        "key": "delta",
+        "label": "Neighborhood radius δ",
+        "type": "input-neighborhood-radius",
+        "unit": "1",
+        "description": "Positive half-width of the punctured input window; its endpoints are excluded."
+      },
+      {
+        "id": "input:epsilon",
+        "direction": "input",
+        "key": "epsilon",
+        "label": "Output tolerance ε",
+        "type": "output-tolerance",
+        "unit": "1",
+        "description": "Positive radius of the output band centered at c; its boundary is excluded."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Punctured-window supremum B",
+        "type": "punctured-window-supremum",
+        "unit": "1",
+        "description": "A real function is continuous at a point when it is defined there and, for every positive output tolerance, some positive input radius makes all sufficiently nearby function values stay within that tolerance of the point value. The punctured form tests nearby inputs other than the point itself. This lesson separates the full quantified definition from one supplied window. For a line away from zero with assigned value c at zero, the window-distance supremum is delta plus the absolute value of c and is not attained. For a two-sided jump from minus one to plus one, it is one plus the absolute value of c and is attained. Equality with the tolerance therefore passes the open line window but fails the jump window. Only the line with c equal to zero is continuous at zero."
+      }
+    ],
+    "local-global-optimum": [
+      {
+        "id": "input:tilt",
+        "direction": "input",
+        "key": "tilt",
+        "label": "Score tilt t",
+        "type": "quartic-score-tilt",
+        "unit": "1",
+        "description": "Coefficient tilting the two preferred wells of the declared quartic."
+      },
+      {
+        "id": "input:probeX",
+        "direction": "input",
+        "key": "probeX",
+        "label": "Chosen setting x",
+        "type": "quartic-setting",
+        "unit": "1",
+        "description": "The horizontal location of the blue probe within the closed feasible interval."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Current objective V(x)",
+        "type": "quartic-objective-value",
+        "unit": "1",
+        "description": "A local minimum has no smaller feasible values sufficiently nearby; a global minimum has no smaller values anywhere in the stated feasible domain. The live model is the continuous score V(x)=(x²−1)²+tx on the whole closed interval from minus two to two. For tilt between minus one half and plus one half, it has two local minima separated by a local maximum. All three stationary values and both endpoint values are compared to find the global minimum. Zero tilt makes both wells equally global; nonzero tilt favors one well. The derivative graph measures slope, whereas the landscape measures score. These quantities and the minimizing input must be read separately."
+      }
+    ]
+  },
+  "policy": "Local offline draft. No online publishing or external source verification.",
+  "reviewRemaining": [
+    "Independent mathematical and teaching review",
+    "Exact-edition source checks",
+    "Desktop and phone visual review"
+  ]
+}

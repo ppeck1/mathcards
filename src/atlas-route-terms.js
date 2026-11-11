@@ -172,8 +172,18 @@
       'Graph paths and cycles',
       'discrete',
       'A simple path follows edges without repeating a vertex. In a simple undirected graph, a cycle follows at least three edges back to its starting vertex without repeating any other vertex. A walk can repeat vertices or edges; these conventions distinguish the terms.',
-      'The positive-weight route model uses simple shortest paths; the four-session conflict ring supplies a graph cycle.',
-      ['shortest path', 'shortest paths', 'complete path', 'four-session cycle', 'graph cycle'],
+      'The courier’s five-station route visits each station once, while its four-edge ring returns only to the start. The shortest-route model and four-session conflict ring supply other path and cycle examples.',
+      [
+        'shortest path',
+        'shortest paths',
+        'complete path',
+        'four-session cycle',
+        'graph cycle',
+        'simple path',
+        'simple paths',
+        'simple cycle',
+        'simple cycles'
+      ],
       ['graph-node-label', 'minimum-spanning-tree', 'graph-coloring', 'graph', 'tree'],
       ['graph path', 'graph cycle', 'path and cycle', 'simple path']
     ),

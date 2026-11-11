@@ -18,6 +18,9 @@ const authorFiles = [
   'algorithm-extension-terms.js',
   'distribution-extension-terms.js',
   'atlas-route-terms.js',
+  'essential-number-terms.js',
+  'essential-space-terms.js',
+  'essential-change-terms.js',
   'expansion-terms.js',
   'math-terms.js'
 ];
@@ -63,19 +66,47 @@ test('browser reference hydration is complete without authoring globals and neve
   for (const name of ['math-notation.js', 'math-index.js', 'math-index-data.js']) {
     vm.runInContext(read(name), context, { filename: name });
   }
-  assert.equal(context.AtlasMathTerms, undefined);
-  assert.equal(context.AtlasExpansionTerms, undefined);
+  for (const name of [
+    'AtlasSystemsTerms',
+    'AtlasInferenceTerms',
+    'AtlasNumberFoundationTerms',
+    'AtlasSpatialFoundationTerms',
+    'AtlasDynamicsExtensionTerms',
+    'AtlasAlgebraExtensionTerms',
+    'AtlasAlgorithmExtensionTerms',
+    'AtlasDistributionExtensionTerms',
+    'AtlasRouteTerms',
+    'AtlasEssentialNumberTerms',
+    'AtlasEssentialSpaceTerms',
+    'AtlasEssentialChangeTerms',
+    'AtlasExpansionTerms',
+    'AtlasMathTerms'
+  ])
+    assert.equal(context[name], undefined, name + ' is excluded from prepared reference hydration');
   const api = context.AtlasMathIndex;
   assert.throws(() => api.compile({ cards: [] }), /requires authoring data/);
   assert.throws(() => api.create({ cards: [] }), /requires authoring data/);
   const browser = api.hydrate(context.AtlasMathIndexData);
   const node = Index.hydrate(plain(context.AtlasMathIndexData));
-  assert.equal(browser.entries.length, 3226);
+  assert.equal(browser.entries.length, 3351);
   assert.deepEqual(plain(browser.entries), node.entries);
   assert.deepEqual(plain(browser.categories), node.categories);
   assert.deepEqual(plain(browser.symbolCatalog()), node.symbolCatalog());
-  assert.equal(browser.symbolCatalog().forms.length, 1338);
-  assert.equal(browser.symbolCatalog().meanings, 2015);
+  assert.equal(browser.symbolCatalog().forms.length, 1364);
+  assert.equal(browser.symbolCatalog().meanings, 2093);
+  const visibleForms = new Set(browser.symbolCatalog().forms.map(form => form.symbol));
+  for (const word of [
+    'successor',
+    'addition',
+    'multiplication',
+    'linear',
+    'jump',
+    'rule',
+    'leftValue',
+    'sampleSum/n'
+  ]) {
+    assert.equal(visibleForms.has(word), false, word + ' is not a visible mathematical glyph');
+  }
   for (const query of [
     'δ',
     'μ',

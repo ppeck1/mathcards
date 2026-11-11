@@ -1,0 +1,366 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:polynomial:case-4", "id": "math:example:polynomial:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:polynomial", "example_id": "math:example:polynomial:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "cc72d4df44d8c5c6f04bec5947f1feffcd0dde084e271a11432dc00c971a55aa", "source_revision": "0.1.0-draft", "upstream_content_sha256": "0223e6d482d362bafa8231d8591192c4299e98f20514390e7444f6559b29aa08"}, "purpose": "Which term moves the point, and which edit changes the whole curve?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "0223e6d482d362bafa8231d8591192c4299e98f20514390e7444f6559b29aa08", "status": "draft", "title": "Every coefficient is zero", "topics": ["mathematics", "algebra", "polynomial"], "type": "reference", "updated": "2026-11-11T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Every coefficient is zero
+
+Parent card: math:concept:polynomial; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:polynomial; revision 0.1.0-draft. Setting: A drawing controller combines a square term, a straight-line term and a fixed offset. Move x to evaluate one rule; edit a coefficient to change the complete curve. Signed term bars and the curve use fixed scales. Expression: $p(x)=ax^2+bx+c,\quad Q=ax^2,\quad L=bx$. Conditions required for a defined value (a case may test their violation): The live family has degree at most two: a∈[−2,2], b∈[−3,3], c∈[−4,4], x∈[−3,3]. All values and signed terms fit the fixed −32 to 32 value scale. General polynomials are finite sums with nonnegative integer exponents; the live family is a subset. The zero polynomial has no defined degree. Computed values are floating approximations. A nonzero product that underflows or falls below the normal floating-point range returns a precision failure instead of an unreliable term drawing. Scope: The live family has degree at most two: a∈[−2,2], b∈[−3,3], c∈[−4,4], x∈[−3,3]. All values and signed terms fit the fixed −32 to 32 value scale. General polynomials are finite sums with nonnegative integer exponents; the live family is a subset. The zero polynomial has no defined degree. Computed values are floating approximations. A nonzero product that underflows or falls below the normal floating-point range returns a precision failure instead of an unreliable term drawing.
+
+Case unit math:example:polynomial:case-4. Setting: A drawing controller combines a square term, a straight-line term and a fixed offset. Move x to evaluate one rule; edit a coefficient to change the complete curve. Signed term bars and the curve use fixed scales. Inputs: {"a": 0, "b": 0, "c": 0, "x": 3}. Result: {"exact": "0"}. Limits: The live family has degree at most two: a∈[−2,2], b∈[−3,3], c∈[−4,4], x∈[−3,3]. All values and signed terms fit the fixed −32 to 32 value scale. General polynomials are finite sums with nonnegative integer exponents; the live family is a subset. The zero polynomial has no defined degree. Computed values are floating approximations. A nonzero product that underflows or falls below the normal floating-point range returns a precision failure instead of an unreliable term drawing.
+
+## Complete worked case
+
+- id: math:example:polynomial:case-4
+- title: Every coefficient is zero
+- role: original_applied_model
+- question: Every coefficient is zero
+- setting: A drawing controller combines a square term, a straight-line term and a fixed offset. Move x to evaluate one rule; edit a coefficient to change the complete curve. Signed term bars and the curve use fixed scales.
+- assumptions:
+  - The live family has degree at most two: a∈[−2,2], b∈[−3,3], c∈[−4,4], x∈[−3,3]. All values and signed terms fit the fixed −32 to 32 value scale. General polynomials are finite sums with nonnegative integer exponents; the live family is a subset. The zero polynomial has no defined degree. Computed values are floating approximations. A nonzero product that underflows or falls below the normal floating-point range returns a precision failure instead of an unreliable term drawing.
+- inputs:
+  - a: 0
+  - b: 0
+  - c: 0
+  - x: 3
+- steps:
+  - Item:
+    - index: 1
+    - expression: Q=0,\quad L=0,\quad c=0
+    - reason: There is no nonzero term.
+  - Item:
+    - index: 2
+    - expression: p(3)=0+0+0=0
+    - reason: Evaluation gives zero without assigning the rule degree zero.
+- result:
+  - exact: 0
+- interpretation: The selected zero polynomial has no defined degree.
+- independent check:
+  - method: Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.
+  - expected: Independent numeric result: 0
+- limits: The live family has degree at most two: a∈[−2,2], b∈[−3,3], c∈[−4,4], x∈[−3,3]. All values and signed terms fit the fixed −32 to 32 value scale. General polynomials are finite sums with nonnegative integer exponents; the live family is a subset. The zero polynomial has no defined degree. Computed values are floating approximations. A nonzero product that underflows or falls below the normal floating-point range returns a precision failure instead of an unreliable term drawing.
+- preset:
+  - a: 0
+  - b: 0
+  - c: 0
+  - x: 3
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent teaching and source review pending
+  - external source refs:
+    []
+- conditions to check:
+  - The live family has degree at most two: a∈[−2,2], b∈[−3,3], c∈[−4,4], x∈[−3,3]. All values and signed terms fit the fixed −32 to 32 value scale. General polynomials are finite sums with nonnegative integer exponents; the live family is a subset. The zero polynomial has no defined degree. Computed values are floating approximations. A nonzero product that underflows or falls below the normal floating-point range returns a precision failure instead of an unreliable term drawing.
+
+## Written exploration recipe
+
+- component id: component:polynomial
+- renderer id: polynomial-visual-model
+- renderer version: 1
+- model id: polynomial-visual-model
+- model revision: 1
+- expression id: ast:polynomial:expression
+- interaction status: implemented
+- description: A drawing controller combines a square term, a straight-line term and a fixed offset. Move x to evaluate one rule; edit a coefficient to change the complete curve. Signed term bars and the curve use fixed scales.
+- controls:
+  - Item:
+    - id: a
+    - type: number
+    - default: 1
+    - min: -2
+    - max: 2
+    - step: 0.25
+  - Item:
+    - id: b
+    - type: number
+    - default: -2
+    - min: -3
+    - max: 3
+    - step: 0.25
+  - Item:
+    - id: c
+    - type: number
+    - default: 1
+    - min: -4
+    - max: 4
+    - step: 0.25
+  - Item:
+    - id: x
+    - type: number
+    - default: 2
+    - min: -3
+    - max: 3
+    - step: 0.05
+- expected cases:
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 1
+      - x: 2
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 1
+      - x: 3
+    - status: valid
+    - output: 4.0
+  - Item:
+    - input:
+      - a: 0
+      - b: 2
+      - c: -1
+      - x: 2
+    - status: valid
+    - output: 3.0
+  - Item:
+    - input:
+      - a: 0
+      - b: 0
+      - c: 3
+      - x: -3
+    - status: valid
+    - output: 3.0
+  - Item:
+    - input:
+      - a: 0
+      - b: 0
+      - c: 0
+      - x: 3
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - a: -1
+      - b: 0
+      - c: 2
+      - x: -2
+    - status: valid
+    - output: -2.0
+  - Item:
+    - input:
+      - a: -2
+      - b: -2
+      - c: 1
+      - x: 2
+    - status: valid
+    - output: -11.0
+  - Item:
+    - input:
+      - a: 2
+      - b: -2
+      - c: 1
+      - x: 2
+    - status: valid
+    - output: 5.0
+  - Item:
+    - input:
+      - a: -3
+      - b: -2
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 3
+      - b: -2
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: true
+      - b: -2
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 2
+      - b: -2
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: null
+      - b: -2
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -3
+      - c: 1
+      - x: 2
+    - status: valid
+    - output: -1.0
+  - Item:
+    - input:
+      - a: 1
+      - b: 3
+      - c: 1
+      - x: 2
+    - status: valid
+    - output: 11.0
+  - Item:
+    - input:
+      - a: 1
+      - b: -4
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: 4
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: true
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: 2
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: null
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: -4
+      - x: 2
+    - status: valid
+    - output: -4.0
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 4
+      - x: 2
+    - status: valid
+    - output: 4.0
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: -5
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 5
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: true
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 2
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: null
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 1
+      - x: -3
+    - status: valid
+    - output: 16.0
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 1
+      - x: -4
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 1
+      - x: 4
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 1
+      - x: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 1
+      - x: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: -2
+      - c: 1
+      - x: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - a: 1
+      - b: 0
+      - c: 0
+      - x: 1e-200
+    - status: precision_failure
+- invariants:
+  - The plotted axes remain fixed for every valid input and pinned value.
+  - Computed output agrees with the declared exact rule up to stated floating precision.
+- limits:
+  - The live family has degree at most two: a∈[−2,2], b∈[−3,3], c∈[−4,4], x∈[−3,3]. All values and signed terms fit the fixed −32 to 32 value scale. General polynomials are finite sums with nonnegative integer exponents; the live family is a subset. The zero polynomial has no defined degree. Computed values are floating approximations. A nonzero product that underflows or falls below the normal floating-point range returns a precision failure instead of an unreliable term drawing.
+- fallback: Read the values, calculation, fixed-scale descriptions and five worked examples without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:essential-number:polynomial. [Original offline lesson: Polynomials, terms and degree](). Locator: content/cards/polynomial.json; src/essential-number.js; tools/essential_number_reference.py. Verification: unverified-offline; original author derivations and independent numeric fixtures, not independent source verification. Rights: Original fictional scenarios, calculations and code-native diagrams. No external source material reproduced.

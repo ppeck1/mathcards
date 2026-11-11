@@ -182,6 +182,12 @@
   function unitIds(query,{slug}={}){
     const q=normalize(query),unit=String(query).trim().toLowerCase();
     if(unit==='stage')return['local-explanation-stage'];
+    if(['h','hour','hours'].includes(unit)&&['constant','reference:essential-number-unit-hours'].includes(slug))return['essential-number-unit-hours'];
+    if(unit==='credits'&&['constant','reference:essential-number-unit-credits'].includes(slug))return['essential-number-unit-credits'];
+    if(['item','items'].includes(unit)&&['natural-number','reference:essential-number-unit-items'].includes(slug))return['essential-number-unit-items'];
+    if(unit==='steps'&&['integer','reference:essential-number-unit-steps'].includes(slug))return['essential-number-unit-steps'];
+    if(['edge','edges'].includes(unit)&&['path-cycle','reference:essential-space-edge-count-unit'].includes(slug))return['essential-space-edge-count-unit'];
+    if(['vertex','vertices'].includes(unit)&&['path-cycle','reference:essential-space-vertex-count-unit'].includes(slug))return['essential-space-vertex-count-unit'];
     if(unit==='bit/use'&&['channel-capacity','reference:bridge-information-rate-unit'].includes(slug))return['bridge-information-rate-unit'];
     if(unit==='position'&&['hamming-code','reference:bridge-code-position-unit'].includes(slug))return['bridge-code-position-unit'];
     if(unit==='word choice'&&['hamming-code','reference:bridge-data-word-unit'].includes(slug))return['bridge-data-word-unit'];

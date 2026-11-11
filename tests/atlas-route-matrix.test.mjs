@@ -15,6 +15,17 @@ const gapSection = markdown =>
   markdown
     .split('## Dedicated introductions still missing\n')[1]
     .split('## Remaining qualification')[0];
+const scopedCounts = source => {
+  const areas = Regions.create(source);
+  return Routes.records.reduce(
+    (counts, row) => {
+      const concept = areas.getConcept('math:concept:' + row.slug);
+      counts[concept.available ? 'dedicated' : concept.introduced ? 'introduced' : 'gap']++;
+      return counts;
+    },
+    { dedicated: 0, introduced: 0, gap: 0 }
+  );
+};
 
 test('current route matrix stdout stays byte-identical to its generated document', () => {
   const script = new URL('../tools/build_atlas_route_matrix.cjs', import.meta.url);
@@ -34,6 +45,21 @@ test('a dedicated canonical card supersedes its former route and unavailable old
   );
   const obsoleteDestination = route.cards.find(slug => !otherDestinations.has(slug));
   assert.ok(obsoleteDestination, 'The fixture withholds an old destination unique to this route.');
+  const withoutDedicated = {
+    ...catalog,
+    cards: catalog.cards.filter(card => card.slug !== 'phase-space')
+  };
+  const before = scopedCounts(withoutDedicated);
+  const oldConcept = Regions.create(withoutDedicated).getConcept('math:concept:phase-space');
+  assert.equal(oldConcept.available, false);
+  assert.equal(oldConcept.introduced, false);
+  assert.equal(oldConcept.coverageStatus, 'draft');
+  assert.equal(
+    oldConcept.status,
+    'unavailable',
+    'Withholding a draft card preserves its evidence.'
+  );
+  assert.ok(gapSection(Matrix.build(withoutDedicated, checkpoint)).includes('(`phase-space`)'));
   const promoted = {
     id: 'math:concept:phase-space',
     slug: 'phase-space',
@@ -43,9 +69,11 @@ test('a dedicated canonical card supersedes its former route and unavailable old
     publication_status: 'draft'
   };
   const future = {
-    ...catalog,
-    cards: [...catalog.cards.filter(card => card.slug !== obsoleteDestination), promoted]
+    ...withoutDedicated,
+    cards: [...withoutDedicated.cards.filter(card => card.slug !== obsoleteDestination), promoted]
   };
+  assert.equal(future.cards.filter(card => card.slug === promoted.slug).length, 1);
+  assert.ok(!future.cards.some(card => card.slug === obsoleteDestination));
   const markdown = Matrix.build(future, checkpoint);
   const row = markdown.split('\n').find(line => line.startsWith('| ' + promoted.title + ' |'));
   assert.ok(row);
@@ -59,8 +87,21 @@ test('a dedicated canonical card supersedes its former route and unavailable old
       'The old route no longer supplies ' + slug + '.'
     );
   assert.ok(!gapSection(markdown).includes('(`phase-space`)'));
-  assert.ok(markdown.includes('| Legacy concepts with related preparation only | 9 |'));
-  assert.ok(markdown.includes('| Reviewed legacy concepts promoted to dedicated cards | 1 |'));
+  assert.ok(
+    markdown.includes(
+      '| Legacy concepts with related preparation only | ' + (before.gap - 1) + ' |'
+    )
+  );
+  assert.ok(
+    markdown.includes(
+      '| Reviewed legacy concepts promoted to dedicated cards | ' + (before.dedicated + 1) + ' |'
+    )
+  );
+  assert.deepEqual(scopedCounts(future), {
+    ...before,
+    dedicated: before.dedicated + 1,
+    gap: before.gap - 1
+  });
 });
 
 test('an unrelated planned regional reference does not enlarge or invalidate the reviewed route scope', () => {
@@ -78,12 +119,29 @@ test('an unrelated planned regional reference does not enlarge or invalidate the
   };
   const before = Regions.create(catalog);
   const after = Regions.create(future);
+  const scope = scopedCounts(catalog);
   assert.equal(after.getConcept('math:concept:' + slug).status, 'planned');
   assert.equal(after.plannedCount, before.plannedCount + 1);
   const markdown = Matrix.build(future, checkpoint);
-  assert.ok(markdown.includes('| Direct canonical lesson cards | 339 |'));
-  assert.ok(markdown.includes('| Legacy concepts with bounded introductions | 41 |'));
-  assert.ok(markdown.includes('| Legacy concepts with related preparation only | 10 |'));
+  assert.ok(
+    markdown.includes('| Direct canonical lesson cards | ' + (catalog.cards.length - 1) + ' |')
+  );
+  assert.ok(
+    markdown.includes('| Legacy concepts with bounded introductions | ' + scope.introduced + ' |')
+  );
+  assert.ok(
+    markdown.includes('| Legacy concepts with related preparation only | ' + scope.gap + ' |')
+  );
+  assert.ok(
+    markdown.includes(
+      '| Reviewed legacy concepts promoted to dedicated cards | ' + scope.dedicated + ' |'
+    )
+  );
   assert.ok(markdown.includes('| Reviewed legacy regional references | 51 |'));
+  assert.deepEqual(
+    scopedCounts(future),
+    scope,
+    'An unrelated gap does not change the reviewed 51 references.'
+  );
   assert.ok(!gapSection(markdown).includes('(`photon-energy`)'));
 });

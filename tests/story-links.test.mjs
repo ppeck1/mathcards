@@ -41,12 +41,17 @@ test('story links load offline and describe the actual variable and authored ste
         name.endsWith('-stories.js') ||
         name === 'local-completion-data.js' ||
         name === 'local-completion.js' ||
+        name === 'plot-view.js' ||
+        /^essential-(?:number|space|change)\.js$/.test(name) ||
         name === 'story-library.js' ||
         name === 'story-links.js'
     );
   for (const [dependency, consumer] of [
     ['local-completion-data.js', 'local-completion.js'],
     ['local-completion.js', 'story-library.js'],
+    ['essential-number.js', 'essential-number-stories.js'],
+    ['essential-space.js', 'essential-space-stories.js'],
+    ['essential-change.js', 'essential-change-stories.js'],
     ['story-library.js', 'story-links.js']
   ]) {
     assert.ok(
@@ -80,9 +85,12 @@ test('story links load offline and describe the actual variable and authored ste
     const offline = context.AtlasStoryLinks.forSlug(story.slug);
     assert.ok(linked, story.slug + ' links available through Node');
     assert.ok(offline, story.slug + ' links available through classic scripts');
-    assert.equal(linked.variableKey, story.variables[0].key);
-    assert.equal(offline.variableKey, story.variables[0].key);
-    assert.equal(linked.symbol, story.variables[0].symbol);
+    const primaryKey = story.timeline?.key || story.variables[0].key;
+    const primaryVariable = story.variables.find(variable => variable.key === primaryKey);
+    assert.ok(primaryVariable, story.slug + ' declares the animated mathematical input');
+    assert.equal(linked.variableKey, primaryKey);
+    assert.equal(offline.variableKey, primaryKey);
+    assert.equal(linked.symbol, primaryVariable.symbol);
     assert.ok(linked.effectLabel.length > 20);
     assert.equal(linked.steps.length, story.steps.length);
     assert.deepEqual(

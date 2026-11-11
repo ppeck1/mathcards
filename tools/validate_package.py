@@ -108,6 +108,9 @@ def compute(model,p):
     guide = guide_compute(model, p)
     if guide is not NotImplemented:
         return guide
+    from essential_number_reference import compute as essentialnumber_compute
+    from essential_space_reference import compute as essentialspace_compute
+    from essential_change_reference import compute as essentialchange_compute
     from systems_reference import compute as systems_compute
     from inference_reference import compute as inference_compute
     from number_foundation_reference import compute as number_compute
@@ -130,9 +133,9 @@ def compute(model,p):
     from neural_bridge_reference import compute as neural_bridge_compute
     from information_bridge_reference import compute as information_bridge_compute
     from physics_bridge_reference import compute as physics_bridge_compute
-    for oracle in (systems_compute, inference_compute, number_compute, spatial_compute, dynamics_compute, algebra_compute, algorithm_compute, distribution_compute, analysis_compute, discrete_compute, estimation_compute, sampling_compute, design_compute, comparison_compute, number_extension_compute, geometry_extension_compute, number_insight_compute, plane_geometry_compute, spatial_insight_compute, neural_bridge_compute, information_bridge_compute, physics_bridge_compute):
+    for oracle in (essentialnumber_compute, essentialspace_compute, essentialchange_compute, systems_compute, inference_compute, number_compute, spatial_compute, dynamics_compute, algebra_compute, algorithm_compute, distribution_compute, analysis_compute, discrete_compute, estimation_compute, sampling_compute, design_compute, comparison_compute, number_extension_compute, geometry_extension_compute, number_insight_compute, plane_geometry_compute, spatial_insight_compute, neural_bridge_compute, information_bridge_compute, physics_bridge_compute):
         result=oracle(model,p)
-        if result is not None:return result
+        if result is not None and result is not NotImplemented:return result
     if model=='turing-machine-visual-model':
         if set(p)!={'steps','word'} or type(p['word']) is not str or p['word'] not in {'0101','1011','1111','0000'} or type(p['steps']) not in (int,float) or not math.isfinite(p['steps']) or not 0<=p['steps']<=10 or p['steps']!=int(p['steps']):
             return {'status':'invalid_parameters'}

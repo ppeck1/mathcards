@@ -51,7 +51,7 @@ test('concept routes retain original identities without manufacturing cards or c
   }
 });
 
-test('existing canonical cards win, while missing route destinations remain honest planned gaps', () => {
+test('canonical cards win, while missing destinations retain their original coverage evidence', () => {
   const actual = {
     id: 'math:concept:variable',
     slug: 'variable',
@@ -71,10 +71,28 @@ test('existing canonical cards win, while missing route destinations remain hone
   });
   for (const row of Routes.records) {
     const concept = partial.getConcept('math:concept:' + row.slug);
+    const evidence = catalog.coverage.find(item => item.id === concept.id);
+    assert.ok(evidence, 'The fixture retains a real coverage row for ' + row.slug + '.');
+    assert.equal(concept.available, false);
     assert.equal(concept.introduced, false);
-    assert.equal(concept.status, 'planned');
+    assert.equal(concept.coverageStatus, evidence.status);
+    assert.equal(concept.status, evidence.status === 'planned' ? 'planned' : 'unavailable');
+    assert.equal(
+      concept.domain,
+      evidence.domain,
+      'Partial catalogs preserve the original subject domain.'
+    );
+    assert.equal(concept.href, null);
+    assert.equal(concept.slug, null);
     assert.deepEqual(concept.startingPoints, []);
   }
+  const phase = partial.getConcept('math:concept:phase-space');
+  assert.equal(phase.coverageStatus, 'draft');
+  assert.equal(
+    phase.status,
+    'unavailable',
+    'A missing implemented draft is not silently relabeled as planned.'
+  );
   for (const id of ['__proto__', 'constructor', null, {}]) assert.equal(model.getConcept(id), null);
 });
 

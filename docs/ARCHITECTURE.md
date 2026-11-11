@@ -243,8 +243,9 @@ upgrade source evidence or independent teaching review.
 
 `neural-bridges.js`, `information-bridges.js` and `physics-bridges.js` add
 three more explicitly installed providers, with their own story, preview,
-reference and integration files. The continuation registry now supplies
-64 modules in twenty families. The host still owns controls, time,
+reference and integration files. At that 148-card signal/physics checkpoint,
+the continuation registry supplied 64 modules in twenty families. The host still
+owns controls, time,
 readable-value pacing, pins and independent slots; no family installs a new
 animation clock, storage format or runtime package.
 
@@ -264,8 +265,8 @@ slugs. Actual lesson-use evidence remains a separate projection. This helper
 does not ship in the runtime or change the public index API, and passing it
 does not establish mathematical or teaching review.
 
-The [current signal/physics matrix](SIGNAL_PHYSICS_EXPANSION_MATRIX_0_34_0.md)
-and [validation](VALIDATION_0_34_0_SIGNAL_PHYSICS.md) record the next checkpoint.
+The [signal/physics matrix](SIGNAL_PHYSICS_EXPANSION_MATRIX_0_34_0.md)
+and [validation](VALIDATION_0_34_0_SIGNAL_PHYSICS.md) record that 148-card checkpoint.
 The earlier matrices retain their own quantities and evidence.
 
 `plot-view.js` also accepts an optional nonnegative vertical `log1p` scale.
@@ -289,3 +290,16 @@ Each file replacement is atomic; the complete multi-file build is not a
 transaction and still requires manifest/parity validation. These tools serve
 generated catalogs, formulas, subject data, written exports and offline builds;
 personal browser notebooks and backups use their separate persistence contracts.
+
+## Dedicated essential lessons
+
+The essential-number, essential-space and essential-change families implement
+the ten dedicated regional lessons through the existing model, story, preview,
+reference and integration boundaries. Their Python oracles independently check
+actual numerical quantities. The shared host owns controls, paced values,
+animation and cleanup; the new providers introduce no clocks or runtime loader.
+
+Quantitative and guided worked expressions share the build-only native MathML
+cache. The page selects prepared notation and escapes uncached text; it never
+compiles user strings. Introducing a dedicated canonical card supersedes its
+legacy route automatically, including in the generated route matrix.

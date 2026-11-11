@@ -157,14 +157,15 @@ const alternative = (module, card) => {
 };
 
 test('the thirty-seven roadmap-gap lessons join the host in explicit family order with independent slots', () => {
-  const priorFamilies = Metadata.ids.slice(0, -Guides.ids.length);
+  const guideStart = Metadata.ids.indexOf(Guides.ids[0]);
+  const priorFamilies = Metadata.ids.slice(0, guideStart);
   assert.deepEqual(
     priorFamilies.slice(-ids.length),
     ids,
     'The original thirty-seven lessons retain their contiguous family order before the guided expansion'
   );
   assert.deepEqual(
-    Metadata.ids.slice(-Guides.ids.length),
+    Metadata.ids.slice(guideStart, guideStart + Guides.ids.length),
     Guides.ids,
     'The full guided catalog follows the prior families in its declared order'
   );

@@ -150,13 +150,14 @@ test('compact graphs reduce tick density and enlarge labels without changing mat
   const regular = Plot.render(spec, {id:'regular'}), compact = Plot.render(spec, {id:'compact',compact:true});
   const textTags = html => [...html.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)].map(([,properties,content]) => ({...attributes('<text ' + properties + '>'),content}));
   const regularLabels = textTags(regular), compactLabels = textTags(compact);
-  const xTicks = values => values.filter(label => label.y === '348');
+  const xTicks = values => values.filter(label => label.y === '348' || label.y === '354');
   const yTicks = values => values.filter(label => label.x === '70');
   assert.equal(xTicks(regularLabels).length, 5);
   [...xTicks(regularLabels), ...yTicks(regularLabels)].forEach(label => assert.ok(Number(label['font-size']) >= 16));
   assert.ok(Number(regularLabels.find(label => label.content === 'Time (minutes)')['font-size']) >= 18);
   assert.ok(Number(regularLabels.find(label => label.y === '34')['font-size']) >= 22);
   assert.equal(xTicks(compactLabels).length, 3);
+  assert.ok(xTicks(compactLabels).every(label => Number(label.y) === 354), 'Large compact labels clear the lower-left vertical tick.');
   assert.equal(yTicks(compactLabels).length, 3);
   [...xTicks(compactLabels), ...yTicks(compactLabels)].forEach(label => assert.ok(Number(label['font-size']) >= 26));
   assert.ok(Number(compactLabels.find(label => label.content === 'Time (minutes)')['font-size']) >= 28);

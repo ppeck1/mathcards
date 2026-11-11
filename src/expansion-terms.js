@@ -25,7 +25,10 @@
       node ? require('./information-bridge-terms.js') : root.AtlasInformationBridgeTerms,
       node ? require('./physics-bridge-terms.js') : root.AtlasPhysicsBridgeTerms,
       node ? require('./local-completion-terms.js') : root.AtlasLocalCompletionTerms,
-      node ? require('./atlas-route-terms.js') : root.AtlasRouteTerms
+      node ? require('./atlas-route-terms.js') : root.AtlasRouteTerms,
+      node ? require('./essential-number-terms.js') : root.AtlasEssentialNumberTerms,
+      node ? require('./essential-space-terms.js') : root.AtlasEssentialSpaceTerms,
+      node ? require('./essential-change-terms.js') : root.AtlasEssentialChangeTerms
     );
   if (node) module.exports = api;
   root.AtlasExpansionTerms = api;
@@ -55,7 +58,10 @@
     InformationBridges,
     PhysicsBridges,
     LocalCompletion,
-    AtlasRoutes
+    AtlasRoutes,
+    EssentialNumber,
+    EssentialSpace,
+    EssentialChange
   ) {
     'use strict';
     const entries = new Map(),
@@ -84,7 +90,10 @@
       InformationBridges,
       PhysicsBridges,
       LocalCompletion,
-      AtlasRoutes
+      AtlasRoutes,
+      EssentialNumber,
+      EssentialSpace,
+      EssentialChange
     ].filter(Boolean)) {
       for (const entry of provider.entries) {
         const previous = entries.get(entry.id),

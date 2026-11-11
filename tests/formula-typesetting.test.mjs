@@ -28,6 +28,14 @@ test('fractions, indices, sums, matrices and quantifiers retain mathematical str
  assert.match(data.bySlug['joint-distribution'],/<msub>/);assert.doesNotMatch(data.bySlug['joint-distribution'],/<mtext>p_X\(x\)<\/mtext>/);
 });
 
+test('quantitative worked expressions use the same prepared native mathematics as guided cards',()=>{
+ const fixture={slug:'quantitative-example',definition:{formal_latex:'y=\\sqrt{x}'},interactive:{mode:'quantitative'},grammar:{symbols:[{token:'\\delta'}]},properties:[{derivation:'\\frac{a}{b}=c'}],examples:[{steps:[{expression:'\\sqrt{4}=2'}],result:{exact:'\\frac{1}{2}'}}]};
+ const compiled=Compiler.compile([fixture]);
+ for(const tex of ['y=\\sqrt{x}','\\delta','\\frac{a}{b}=c','\\sqrt{4}=2','\\frac{1}{2}'])assert.match(compiled.byExpression[tex],/^<math /,tex);
+ const bad={...fixture,examples:[{steps:[{expression:'\\unknowncommand{x}'}],result:{exact:'1'}}]};
+ assert.throws(()=>Compiler.compile([bad]),/Cannot typeset quantitative-example/);
+});
+
 test('bad definitions fail the build with the card identity instead of a red text fallback',()=>{
  const card=tex=>({slug:'broken-example',definition:{formal_latex:tex}});
  for(const tex of ['\\unknowncommand','\\frac{a}{','\\href{javascript:alert(1)}{x}','\\includegraphics{https://example.test/image}'])assert.throws(()=>Compiler.compile([card(tex)]),/Cannot typeset broken-example/);
