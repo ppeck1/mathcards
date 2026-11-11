@@ -1,5 +1,10 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Reconcile 51 legacy atlas labels through one explicit route provider:
+  41 point to bounded introductions and 10 retain planned status with related
+  starting points. Keep real card counts, original coverage evidence and
+  lesson-count topography separate from these introductory paths. Add missing
+  reference definitions without inventing mathematical symbol bindings.
 - Complete the local eight-book editorial crosswalk: add 192 guided
   introductions for 134 planned and 58 preparation-only subjects. All 295
   supplied subjects now link to bounded draft introductions. The local catalog

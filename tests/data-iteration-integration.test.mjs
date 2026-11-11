@@ -34,7 +34,7 @@ test('the three gap introductions extend the same canonical module, preview and 
 });
 
 test('gap-driven placement deepens probability, statistics, algorithms and dynamics without adding territories',()=>{
-  const atlas=Regions.create({cards,coverage});assert.equal(atlas.regions.length,8);assert.equal(atlas.topics.length,24);assert.equal(atlas.availableCount,340);assert.equal(atlas.plannedCount,51);
+  const atlas=Regions.create({cards,coverage});assert.equal(atlas.regions.length,8);assert.equal(atlas.topics.length,24);assert.equal(atlas.availableCount,340);assert.equal(atlas.plannedCount,10);assert.equal(atlas.introducedCount,41);assert.equal(atlas.plannedCount+atlas.introducedCount,51);
   for(const [topic,slug]of [['uncertainty:probability','conditional-probability'],['uncertainty:bayesian-inference','conditional-probability'],['uncertainty:probability','variance'],['uncertainty:statistics','variance'],['computation:algorithms','recurrence'],['change:dynamical-systems','recurrence']]){
     assert.ok(atlas.getTopic(topic).availableCards.some(c=>c.slug===slug),topic+' exposes '+slug);
     assert.ok(!atlas.getTopic(topic).plannedConcepts.some(c=>c.id==='math:concept:'+slug));

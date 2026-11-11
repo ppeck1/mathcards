@@ -24,6 +24,11 @@ See the [local completion matrix](docs/LOCAL_ROADMAP_COMPLETION_MATRIX.md) and
 push, pull-request update, deployment or online source verification is part
 of this checkpoint.
 
+The atlas now distinguishes existing concept introductions from topics that
+still need their own lessons. Its 51 legacy labels have 41 introductory paths
+and 10 remaining dedicated-lesson gaps; those paths share the existing cards.
+See the [atlas route matrix](docs/ATLAS_ROUTE_MATRIX.md).
+
 **[Open the live atlas](https://ppeck.me/mathcards/)** ·
 [Project story](https://ppeck.me/projects/mathematical-expression-atlas/) ·
 [Release history](CHANGELOG.md)

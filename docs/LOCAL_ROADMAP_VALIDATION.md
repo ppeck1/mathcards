@@ -1,5 +1,9 @@
 # Local eight-book completion validation
 
+This is the validation record for the eight-book completion at `dce7404`.
+The subsequent [atlas/reference pass](ATLAS_ROUTE_VALIDATION.md) records its
+own artifact and observations without replacing this checkpoint's evidence.
+
 Validation date: 2026-11-11. Branch: `codex/local-roadmap-completion`.
 Application: unreleased 0.34.0. This record qualifies a local draft artifact,
 not a published release. No network, browser, desktop or phone was used.

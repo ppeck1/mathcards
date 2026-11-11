@@ -24,7 +24,8 @@
       node ? require('./neural-bridge-terms.js') : root.AtlasNeuralBridgeTerms,
       node ? require('./information-bridge-terms.js') : root.AtlasInformationBridgeTerms,
       node ? require('./physics-bridge-terms.js') : root.AtlasPhysicsBridgeTerms,
-      node ? require('./local-completion-terms.js') : root.AtlasLocalCompletionTerms
+      node ? require('./local-completion-terms.js') : root.AtlasLocalCompletionTerms,
+      node ? require('./atlas-route-terms.js') : root.AtlasRouteTerms
     );
   if (node) module.exports = api;
   root.AtlasExpansionTerms = api;
@@ -53,7 +54,8 @@
     NeuralBridges,
     InformationBridges,
     PhysicsBridges,
-    LocalCompletion
+    LocalCompletion,
+    AtlasRoutes
   ) {
     'use strict';
     const entries = new Map(),
@@ -81,7 +83,8 @@
       NeuralBridges,
       InformationBridges,
       PhysicsBridges,
-      LocalCompletion
+      LocalCompletion,
+      AtlasRoutes
     ].filter(Boolean)) {
       for (const entry of provider.entries) {
         const previous = entries.get(entry.id),

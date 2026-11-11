@@ -36,20 +36,22 @@ A bounded introduction must not be counted as completion of an entire subject. T
 |---|---|---|
 | Exact 192-guide scope, five examples and declared glossary per card | Implemented | Frozen-plan and authoring-projection gates |
 | Atlas placement and learner sequence | Implemented | Every new card has an explicit neighborhood and browse position |
-| Searchable terms and symbols | Implemented | Scoped readers and canonical glossary links; notation audit recorded below |
-| Shared player and module isolation | Pass | Full 1,336-test JavaScript suite, including controller, stage, port, view and private-state checks |
+| Searchable terms and symbols | Pass | 3,226 entries; scoped readers and canonical glossary links; all 146,275 audited notation occurrences resolved |
+| Shared player and module isolation | Pass | Full 1,351-test JavaScript suite, including controller, stage, port, view, route and private-state checks |
 | Schema, numeric and export contracts | Pass | Full 34-test Python pipeline; 2,879 numerical fixtures and 2,880 separate navigation fixtures; 2,044 exports |
-| Startup budget | Pass for Node proxy | Three fixed attempts: 875.5, 799.0 and 778.5 ms; maximum 875.5 ms under the unchanged 1,500 ms gate |
+| Startup budget | Pass for Node proxy | Three fixed attempts: 821.5, 766.3 and 756.0 ms; maximum 821.5 ms under the unchanged 1,500 ms gate |
 | SVG references and static proofs | Pass within stated scope | 3,088 scene/preview fragments and 1,374 two-slot pairs; raster boards inspected; CSS and device layout remain open |
 | Browser, real phone and assistive technology | **Open** | No device or browser control was authorized for this work |
 | Independent mathematical and teaching review | **Open** | Offline finite-example checks do not certify the general theories |
 | Primary sources, historical claims and exact-edition book pages | **Open** | No online verification performed in this checkpoint |
-| Legacy atlas placeholders | **Open** | 51 older map references outside the completed eight-book crosswalk still need scope/alias reconciliation or their own future lessons |
+| Legacy atlas placeholders | Reconciled; **10 dedicated gaps open** | 41 bounded introductory paths and 10 related starting points across the original 51 labels; see the [route matrix](ATLAS_ROUTE_MATRIX.md). Routes add no canonical cards. |
 | Dedicated quantitative experiments for the guided topics | **Future extension** | The current guides animate authored worked cases; their navigation controls do not simulate mathematical variables |
 | Remote branch, PR and publication | **Unchanged** | Local Git only |
 
 Final validation results and artifact identifiers are recorded in
 [LOCAL_ROADMAP_VALIDATION.md](LOCAL_ROADMAP_VALIDATION.md).
+The subsequent [atlas/reference validation](ATLAS_ROUTE_VALIDATION.md) records
+the route reconciliation against its own current artifact.
 
 To edit these guides, change the six authored `local-*-completion.json`
 datasets or the shared `local-notation-readers.json`, then run:

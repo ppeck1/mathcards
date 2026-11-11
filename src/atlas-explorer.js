@@ -60,18 +60,25 @@
       return topic?['map',topic.regionId,topic.shortId]:[];
     }
     function selectedBounds(state){return cameraBox(Landscape.boundsForTopic(state.topicId)||Landscape.boundsForRegion(state.regionId)||Landscape.overviewBounds());}
+    const scopeCounts=scope=>scope.availableCount+' lessons'+(scope.introducedCount?' · '+scope.introducedCount+' introductions':'')+' · '+scope.plannedCount+' planned';
     function topicButton(topic,selected=false){
-      return'<button type="button" class="world-topic-choice'+(selected?' is-selected':'')+'" data-world-topic="'+esc(topic.id)+'" aria-pressed="'+selected+'"><span><strong>'+esc(topic.title)+'</strong><small>'+topic.availableCount+' available · '+topic.plannedCount+' planned</small></span><span aria-hidden="true">↗</span></button>';
+      return'<button type="button" class="world-topic-choice'+(selected?' is-selected':'')+'" data-world-topic="'+esc(topic.id)+'" aria-pressed="'+selected+'"><span><strong>'+esc(topic.title)+'</strong><small>'+scopeCounts(topic)+'</small></span><span aria-hidden="true">↗</span></button>';
+    }
+    function conceptPath(concept){
+      const links=(concept.startingPoints||[]).map(card=>'<a href="'+esc(card.href)+'">'+esc(card.title)+' <span aria-hidden="true">↗</span></a>');
+      if(concept.definitionHref)links.push('<a href="'+esc(concept.definitionHref)+'">Read the definition <span aria-hidden="true">↗</span></a>');
+      return'<li><strong>'+esc(concept.title)+'</strong>'+(concept.description?'<p>'+esc(concept.description)+'</p>':'')+(links.length?'<div class="world-concept-links" aria-label="'+(concept.introduced?'Introductory':'Related')+' lessons for '+esc(concept.title)+'">'+links.join('')+'</div>':'<span>Planned</span>')+'</li>';
     }
     function panelMarkup(value){
       const state=normalize(value),region=areas.getRegion(state.regionId),topic=areas.getTopic(state.topicId);
-      if(!region)return'<h2>Choose a territory.</h2><p>Tap a name on the landscape, search, or use Find a place.</p><details class="world-place-list"><summary>All eight territories <span>'+areas.availableCount+' lessons</span></summary><div class="world-region-index">'+areas.regions.map(item=>'<button type="button" data-world-region="'+esc(item.id)+'"><strong>'+esc(item.title)+'</strong><span>'+item.availableCount+' available · '+item.plannedCount+' planned <span aria-hidden="true">↗</span></span></button>').join('')+'</div></details>';
+      if(!region)return'<h2>Choose a territory.</h2><p>Tap a name on the landscape, search, or use Find a place.</p><details class="world-place-list"><summary>All eight territories <span>'+areas.availableCount+' lessons</span></summary><div class="world-region-index">'+areas.regions.map(item=>'<button type="button" data-world-region="'+esc(item.id)+'"><strong>'+esc(item.title)+'</strong><span>'+scopeCounts(item)+' <span aria-hidden="true">↗</span></span></button>').join('')+'</div></details>';
       const scope=topic||region;
       const cards=scope.availableCards;
       return'<div class="world-panel-trail"><button type="button" data-world-home>Whole map</button>'+ (topic?' <span aria-hidden="true">/</span> <button type="button" data-world-region="'+esc(region.id)+'">'+esc(region.shortTitle)+'</button>':'')+'</div><p class="eyebrow">'+esc(topic?region.title:'Explore a territory')+'</p><h2>'+esc(scope.title)+'</h2><p>'+esc(scope.description)+'</p>'+
         (!topic?'<h3>Choose an area</h3><div class="world-topic-choices">'+region.topics.map(item=>topicButton(item)).join('')+'</div>':'<div class="world-topic-siblings">'+region.topics.map(item=>'<button type="button" data-world-topic="'+esc(item.id)+'" aria-pressed="'+(topic.id===item.id)+'">'+esc(item.shortTitle)+'</button>').join('')+'</div>')+
-        '<details class="world-lessons"'+(topic?' open':'')+'><summary>Available lessons <span>'+cards.length+'</span></summary>'+(cards.length?'<ul class="world-card-list">'+cards.map(card=>'<li><a href="'+esc(card.href)+'">'+esc(card.title)+' <span aria-hidden="true">↗</span></a><button type="button" data-world-trace="'+esc(card.slug)+'">See connections</button></li>').join('')+'</ul>':'<p class="world-coming">There is no lesson here yet. The planned topics below show where this area can grow.</p>')+'</details>'+
-        (scope.plannedConcepts.length?'<details class="world-planned"><summary>Planned concepts <span>'+scope.plannedConcepts.length+'</span></summary><ul>'+scope.plannedConcepts.map(concept=>'<li>'+esc(concept.title)+' <span>Planned</span></li>').join('')+'</ul></details>':'');
+        '<details class="world-lessons"'+(topic?' open':'')+'><summary>Available lessons <span>'+cards.length+'</span></summary>'+(cards.length?'<ul class="world-card-list">'+cards.map(card=>'<li><a href="'+esc(card.href)+'">'+esc(card.title)+' <span aria-hidden="true">↗</span></a><button type="button" data-world-trace="'+esc(card.slug)+'">See connections</button></li>').join('')+'</ul>':'<p class="world-coming">'+(scope.introducedCount?'Start with an introduction below.':'No lesson is listed for this area yet.')+'</p>')+'</details>'+
+        (scope.introducedConcepts.length?'<details class="world-introduced"><summary>Introductions by concept <span>'+scope.introducedConcepts.length+'</span></summary><p>Follow an existing lesson into the part of the concept it teaches.</p><ul class="world-concept-paths">'+scope.introducedConcepts.map(conceptPath).join('')+'</ul></details>':'')+
+        (scope.plannedConcepts.length?'<details class="world-planned"><summary>Planned concepts <span>'+scope.plannedConcepts.length+'</span></summary><p>These topics still need a dedicated introduction. Related lessons offer a starting point.</p><ul class="world-concept-paths">'+scope.plannedConcepts.map(conceptPath).join('')+'</ul></details>':'');
     }
     function markup(options={}){
       const state=options.path?stateFromPath(options.path):normalize(options.state),id='world-'+String(options.id||'atlas').replace(/[^A-Za-z0-9_-]/g,'-');
@@ -170,7 +177,7 @@
         if(event.target!==search)return;
         const matches=areas.search(search.value).slice(0,8);
         if(!search.value.trim()){results.hidden=true;results.replaceChildren();return;}
-        results.innerHTML='<p>'+matches.length+' matching areas</p>'+(matches.length?'<ul>'+matches.map(topic=>'<li><button type="button" data-world-topic="'+esc(topic.id)+'"><strong>'+esc(topic.title)+'</strong><span>'+esc(areas.getRegion(topic.regionId).title)+' · '+topic.availableCount+' available</span></button></li>').join('')+'</ul>':'<p>Try a field, an idea, or an application.</p>');results.hidden=false;
+        results.innerHTML='<p>'+matches.length+' matching areas</p>'+(matches.length?'<ul>'+matches.map(topic=>'<li><button type="button" data-world-topic="'+esc(topic.id)+'"><strong>'+esc(topic.title)+'</strong><span>'+esc(areas.getRegion(topic.regionId).title)+' · '+scopeCounts(topic)+'</span></button></li>').join('')+'</ul>':'<p>Try a field, an idea, or an application.</p>');results.hidden=false;
       }
       function keys(event){
         if(event.target===search&&event.key==='Escape'){closeResults();return;}

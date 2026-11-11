@@ -94,6 +94,15 @@ authoring data fails explicitly rather than scanning the corpus.
 Query-local search reuse avoids repeated normalization without keeping an
 unbounded history of unrelated queries.
 
+`atlas-concept-routes.js` owns explicit paths from legacy map labels to
+existing cards. Regions project these into separate introductory and planned
+concept lists. A route never creates a canonical card, rewrites source coverage
+or increases lesson-count elevation. A missing target remains a gap in partial
+collections. Scope notes explain what an introduction covers; related starting
+points remain distinct from a dedicated lesson. The route matrix is a build
+projection. `atlas-route-terms.js` contributes reference definitions at build
+time, without assigning their words to unrelated numerical glyphs.
+
 Module registration reuses only immutable metadata branches verified by a full
 descriptor/child walk. Mutable input, parameter validation and instance state
 still use independent copies; registration still validates defaults and numeric

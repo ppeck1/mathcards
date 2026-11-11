@@ -2,10 +2,10 @@
    Search aliases are navigation hints, not claims of mathematical equivalence. */
 (function(root,factory){
   'use strict';
-  const api=factory();
+  const api=factory(typeof module==='object'&&module.exports?require('./atlas-concept-routes.js'):root.AtlasConceptRoutes);
   if(typeof module==='object'&&module.exports)module.exports=api;
   root.AtlasRegions=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(){
+})(typeof globalThis!=='undefined'?globalThis:this,function(Routes){
   'use strict';
   const definitions=[
     {id:'foundations',title:'Foundations',shortTitle:'Foundations',description:'The language used to state a rule, describe a collection, and justify a claim.',topics:[
@@ -52,9 +52,10 @@
   const freeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
   const normalize=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const unique=records=>[...new Map(records.map(record=>[record.id,record])).values()];
+  const routes=new Map((Routes?.records||[]).map(record=>[record.slug,record]));
   function create({cards=[],coverage=[]}={}){
     if(!Array.isArray(cards)||!Array.isArray(coverage))throw new TypeError('Map cards and coverage must be arrays.');
-    const cardById=new Map(),coverageById=new Map(),regionById=new Map(),topicById=new Map();
+    const cardById=new Map(),coverageById=new Map(),regionById=new Map(),topicById=new Map(),conceptById=new Map();
     for(const card of cards){
       if(!card||typeof card.id!=='string'||typeof card.slug!=='string'||!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).test(card.slug))throw new TypeError('A map card needs a canonical ID and safe slug.');
       if(cardById.has(card.id))throw new RangeError('Duplicate map card: '+card.id);
@@ -70,27 +71,30 @@
       if(cardById.has(id))return cardById.get(id);
       const row=coverageById.get(id);
       if(!row)return null;
-      return freeze({id,slug:null,title:String(row.title||slug),description:'',href:null,status:row.status==='planned'?'planned':'unavailable',coverageStatus:String(row.status||'planned'),available:false,domain:String(row.domain||'')});
+      const route=routes.get(slug),startingPoints=(route?.cards||[]).map(target=>cardById.get('math:concept:'+target)).filter(Boolean);
+      const introduced=route?.level==='introduction'&&startingPoints.length>0;
+      return freeze({id,slug:null,title:String(row.title||slug),description:route?.note||'',href:null,status:introduced?'introduced':row.status==='planned'?'planned':'unavailable',coverageStatus:String(row.status||'planned'),available:false,introduced,startingPoints,definitionHref:route?.definitionId?'#index/'+route.definitionId:null,domain:String(row.domain||'')});
     }
     const regions=definitions.map(definition=>{
       const topics=definition.topics.map(def=>{
-        const concepts=unique(def.refs.map(resolve).filter(Boolean)),availableCards=concepts.filter(concept=>concept.available),plannedConcepts=concepts.filter(concept=>!concept.available);
-        const topic=freeze({id:definition.id+':'+def.id,shortId:def.id,regionId:definition.id,kind:'topic',title:def.title,shortTitle:def.shortTitle,description:def.description,aliases:[...def.aliases],conceptIds:concepts.map(concept=>concept.id),availableCards,plannedConcepts,availableCount:availableCards.length,plannedCount:plannedConcepts.length});
+        const concepts=unique(def.refs.map(resolve).filter(Boolean)),availableCards=concepts.filter(concept=>concept.available),introducedConcepts=concepts.filter(concept=>concept.introduced),plannedConcepts=concepts.filter(concept=>!concept.available&&!concept.introduced);
+        for(const concept of concepts)conceptById.set(concept.id,concept);
+        const topic=freeze({id:definition.id+':'+def.id,shortId:def.id,regionId:definition.id,kind:'topic',title:def.title,shortTitle:def.shortTitle,description:def.description,aliases:[...def.aliases],conceptIds:concepts.map(concept=>concept.id),availableCards,introducedConcepts,plannedConcepts,availableCount:availableCards.length,introducedCount:introducedConcepts.length,plannedCount:plannedConcepts.length});
         topicById.set(topic.id,topic);return topic;
       });
-      const availableCards=unique(topics.flatMap(topic=>topic.availableCards)),plannedConcepts=unique(topics.flatMap(topic=>topic.plannedConcepts));
-      const region=freeze({id:definition.id,kind:'region',title:definition.title,shortTitle:definition.shortTitle,description:definition.description,topics,availableCards,plannedConcepts,availableCount:availableCards.length,plannedCount:plannedConcepts.length});
+      const availableCards=unique(topics.flatMap(topic=>topic.availableCards)),introducedConcepts=unique(topics.flatMap(topic=>topic.introducedConcepts)),plannedConcepts=unique(topics.flatMap(topic=>topic.plannedConcepts));
+      const region=freeze({id:definition.id,kind:'region',title:definition.title,shortTitle:definition.shortTitle,description:definition.description,topics,availableCards,introducedConcepts,plannedConcepts,availableCount:availableCards.length,introducedCount:introducedConcepts.length,plannedCount:plannedConcepts.length});
       regionById.set(region.id,region);return region;
     });
     const topics=regions.flatMap(region=>region.topics);
-    const searchRows=topics.map((topic,index)=>({topic,index,title:normalize(topic.title),shortTitle:normalize(topic.shortTitle),aliases:topic.aliases.map(normalize),text:normalize([topic.title,topic.shortTitle,...topic.aliases,regionById.get(topic.regionId).title,...topic.availableCards.map(card=>card.title),...topic.plannedConcepts.map(concept=>concept.title)].join(' '))}));
+    const searchRows=topics.map((topic,index)=>({topic,index,title:normalize(topic.title),shortTitle:normalize(topic.shortTitle),aliases:topic.aliases.map(normalize),text:normalize([topic.title,topic.shortTitle,...topic.aliases,regionById.get(topic.regionId).title,...topic.availableCards.map(card=>card.title),...topic.introducedConcepts.map(concept=>concept.title),...topic.plannedConcepts.map(concept=>concept.title)].join(' '))}));
     function search(query){
       if(typeof query!=='string')return[];
       const q=normalize(query.slice(0,160));if(!q)return[];
       const words=q.split(' ');
       return searchRows.map(row=>({row,score:row.title===q||row.shortTitle===q?100:row.aliases.includes(q)?95:words.every(word=>row.text.includes(word))?65:row.title.includes(q)||row.aliases.some(alias=>alias.includes(q))?45:0})).filter(match=>match.score>0).sort((a,b)=>b.score-a.score||a.row.index-b.row.index).map(match=>match.row.topic);
     }
-    return Object.freeze({regions:freeze(regions),topics:freeze(topics),availableCount:unique(topics.flatMap(topic=>topic.availableCards)).length,plannedCount:unique(topics.flatMap(topic=>topic.plannedConcepts)).length,getRegion:id=>typeof id==='string'?regionById.get(id)||null:null,getTopic:id=>typeof id==='string'?topicById.get(id)||null:null,search});
+    return Object.freeze({regions:freeze(regions),topics:freeze(topics),availableCount:unique(topics.flatMap(topic=>topic.availableCards)).length,introducedCount:unique(topics.flatMap(topic=>topic.introducedConcepts)).length,plannedCount:unique(topics.flatMap(topic=>topic.plannedConcepts)).length,getRegion:id=>typeof id==='string'?regionById.get(id)||null:null,getTopic:id=>typeof id==='string'?topicById.get(id)||null:null,getConcept:id=>typeof id==='string'?conceptById.get(id)||null:null,search});
   }
   return Object.freeze({create});
 });
