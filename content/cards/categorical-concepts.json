@@ -1,0 +1,640 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:categorical-concepts",
+  "slug": "categorical-concepts",
+  "type": "concept",
+  "title": "Categorical concepts",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "categorical concepts"
+  ],
+  "branches": [
+    "algebra"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What is shared by functions, ordered comparisons, and composable actions?",
+  "meaning": "A category has objects and arrows with specified sources and targets. Composable arrows have an associative composition, and every object has an identity arrow. Arrows need not be functions between sets; an ordered set or a monoid can also supply categorical examples.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:function-composition",
+      "math:concept:relation"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A processing chain changes an input in two stages. Record the intermediate type, compose only compatible stages, and then compare this chain with a hierarchy of ordered levels.",
+    "formal_latex": "f:A\\to B,\\quad g:B\\to C\\implies g\\circ f:A\\to C",
+    "signature": {
+      "\\circ": "composition, with the right-hand arrow applied first",
+      "\\mathrm{id}_A": "identity arrow at object A",
+      "\\to": "typed arrow in a category"
+    },
+    "conditions": [
+      "An arrow has a specified source and target.",
+      "Composition requires the first arrow’s target to equal the second arrow’s source.",
+      "Composition is associative and identities act on the appropriate sides.",
+      "The category is named for each example; not every arrow is a set function."
+    ],
+    "domain_notes": "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:categorical-concepts"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Categorical concepts",
+    "expression_latex": "f:A\\to B,\\quad g:B\\to C\\implies g\\circ f:A\\to C",
+    "formation_rule": "A category has objects and arrows with specified sources and targets. Composable arrows have an associative composition, and every object has an identity arrow. Arrows need not be functions between sets; an ordered set or a monoid can also supply categorical examples.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\circ",
+        "role": "composition, with the right-hand arrow applied first",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathrm{id}_A",
+        "role": "identity arrow at object A",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\to",
+        "role": "typed arrow in a category",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:categorical-concepts:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "f:A\\to B,\\quad g:B\\to C\\implies g\\circ f:A\\to C",
+          "scope_ref": "scope:categorical-concepts"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:categorical-concepts",
+          "kind": "guidedConcept",
+          "domain_condition": "An arrow has a specified source and target. Composition requires the first arrow’s target to equal the second arrow’s source. Composition is associative and identities act on the appropriate sides. The category is named for each example; not every arrow is a set function."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "The output type of f matches the input type of g.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "An arrow has a specified source and target. Composition requires the first arrow’s target to equal the second arrow’s source. Composition is associative and identities act on the appropriate sides. The category is named for each example; not every arrow is a set function.",
+      "derivation": "A\\xrightarrow{f}B\\xrightarrow{g}C"
+    },
+    {
+      "claim": "For real functions f(x)=x+1 and g(y)=2y, apply f first.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "An arrow has a specified source and target. Composition requires the first arrow’s target to equal the second arrow’s source. Composition is associative and identities act on the appropriate sides. The category is named for each example; not every arrow is a set function.",
+      "derivation": "(g\\circ f)(x)=2(x+1)"
+    },
+    {
+      "claim": "Doing nothing before or after a compatible arrow leaves it unchanged.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "An arrow has a specified source and target. Composition requires the first arrow’s target to equal the second arrow’s source. Composition is associative and identities act on the appropriate sides. The category is named for each example; not every arrow is a set function.",
+      "derivation": "\\mathrm{id}_B\\circ f=f=f\\circ\\mathrm{id}_A"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:categorical-concepts:case-1",
+      "title": "Compose two functions",
+      "role": "original_guided_example",
+      "question": "Compose two functions",
+      "setting": "A processing chain changes an input in two stages. Record the intermediate type, compose only compatible stages, and then compare this chain with a hierarchy of ordered levels.",
+      "assumptions": [
+        "Use exactly the stated case givens: In the category of sets, use f(x)=x+1 and g(y)=2y on real numbers."
+      ],
+      "inputs": {
+        "description": "In the category of sets, use f(x)=x+1 and g(y)=2y on real numbers."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(g\\circ f)(3)=g(4)=8",
+          "reason": "Substitute the intermediate output into g."
+        },
+        {
+          "index": 2,
+          "expression": "(g\\circ f)(x)=2x+2",
+          "reason": "The right-hand function is applied first."
+        }
+      ],
+      "result": {
+        "conclusion": "(g\\circ f)(x)=2x+2"
+      },
+      "interpretation": "The right-hand function is applied first.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(g\\circ f)(x)=2x+2"
+      },
+      "limits": "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An arrow has a specified source and target.",
+        "Composition requires the first arrow’s target to equal the second arrow’s source.",
+        "Composition is associative and identities act on the appropriate sides.",
+        "The category is named for each example; not every arrow is a set function."
+      ]
+    },
+    {
+      "id": "math:example:categorical-concepts:case-2",
+      "title": "Use the correct identity",
+      "role": "original_guided_example",
+      "question": "Use the correct identity",
+      "setting": "A processing chain changes an input in two stages. Record the intermediate type, compose only compatible stages, and then compare this chain with a hierarchy of ordered levels.",
+      "assumptions": [
+        "Use exactly the stated case givens: For f:{1,2}->{a,b} with f(1)=a and f(2)=b."
+      ],
+      "inputs": {
+        "description": "For f:{1,2}->{a,b} with f(1)=a and f(2)=b."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(\\mathrm{id}_{\\{a,b\\}}\\circ f)(1)=a,\\quad(f\\circ\\mathrm{id}_{\\{1,2\\}})(2)=b",
+          "reason": "Apply each identity on its own object."
+        },
+        {
+          "index": 2,
+          "expression": "\\mathrm{id}_{\\{a,b\\}}\\circ f=f=f\\circ\\mathrm{id}_{\\{1,2\\}}",
+          "reason": "Source and target identities have different types even when they play the same role."
+        }
+      ],
+      "result": {
+        "conclusion": "\\mathrm{id}_{\\{a,b\\}}\\circ f=f=f\\circ\\mathrm{id}_{\\{1,2\\}}"
+      },
+      "interpretation": "Source and target identities have different types even when they play the same role.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\mathrm{id}_{\\{a,b\\}}\\circ f=f=f\\circ\\mathrm{id}_{\\{1,2\\}}"
+      },
+      "limits": "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An arrow has a specified source and target.",
+        "Composition requires the first arrow’s target to equal the second arrow’s source.",
+        "Composition is associative and identities act on the appropriate sides.",
+        "The category is named for each example; not every arrow is a set function."
+      ]
+    },
+    {
+      "id": "math:example:categorical-concepts:case-3",
+      "title": "An ordered-set category",
+      "role": "original_guided_example",
+      "question": "An ordered-set category",
+      "setting": "A processing chain changes an input in two stages. Record the intermediate type, compose only compatible stages, and then compare this chain with a hierarchy of ordered levels.",
+      "assumptions": [
+        "Use exactly the stated case givens: Objects are 1,2,3; there is one arrow x->y exactly when x <= y."
+      ],
+      "inputs": {
+        "description": "Objects are 1,2,3; there is one arrow x->y exactly when x <= y."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1\\le2,\\quad2\\le3\\implies1\\le3",
+          "reason": "Read arrows as ordered comparisons."
+        },
+        {
+          "index": 2,
+          "expression": "(2\\to3)\\circ(1\\to2)=(1\\to3)",
+          "reason": "Transitivity supplies composition and reflexivity supplies identities."
+        }
+      ],
+      "result": {
+        "conclusion": "(2\\to3)\\circ(1\\to2)=(1\\to3)"
+      },
+      "interpretation": "Transitivity supplies composition and reflexivity supplies identities.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(2\\to3)\\circ(1\\to2)=(1\\to3)"
+      },
+      "limits": "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An arrow has a specified source and target.",
+        "Composition requires the first arrow’s target to equal the second arrow’s source.",
+        "Composition is associative and identities act on the appropriate sides.",
+        "The category is named for each example; not every arrow is a set function."
+      ]
+    },
+    {
+      "id": "math:example:categorical-concepts:case-4",
+      "title": "A one-object category",
+      "role": "original_guided_example",
+      "question": "A one-object category",
+      "setting": "A processing chain changes an input in two stages. Record the intermediate type, compose only compatible stages, and then compare this chain with a hierarchy of ordered levels.",
+      "assumptions": [
+        "Use exactly the stated case givens: A single object has arrows e,t with multiplication t composed with t = e."
+      ],
+      "inputs": {
+        "description": "A single object has arrows e,t with multiplication t composed with t = e."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "t\\circ e=t=e\\circ t,\\quad t\\circ t=e",
+          "reason": "Use its identity and multiplication table."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{this is a one-object category}",
+          "reason": "The two-element group gives associative arrow composition."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{this is a one-object category}"
+      },
+      "interpretation": "The two-element group gives associative arrow composition.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{this is a one-object category}"
+      },
+      "limits": "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An arrow has a specified source and target.",
+        "Composition requires the first arrow’s target to equal the second arrow’s source.",
+        "Composition is associative and identities act on the appropriate sides.",
+        "The category is named for each example; not every arrow is a set function."
+      ]
+    },
+    {
+      "id": "math:example:categorical-concepts:case-5",
+      "title": "An invertible arrow",
+      "role": "original_guided_example",
+      "question": "An invertible arrow",
+      "setting": "A processing chain changes an input in two stages. Record the intermediate type, compose only compatible stages, and then compare this chain with a hierarchy of ordered levels.",
+      "assumptions": [
+        "Use exactly the stated case givens: On set {0,1}, f swaps 0 and 1."
+      ],
+      "inputs": {
+        "description": "On set {0,1}, f swaps 0 and 1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f(f(0))=0,\\quad f(f(1))=1",
+          "reason": "Check both elements of the set."
+        },
+        {
+          "index": 2,
+          "expression": "f\\circ f=\\mathrm{id}_{\\{0,1\\}}",
+          "reason": "The swap is an isomorphism whose inverse is itself."
+        }
+      ],
+      "result": {
+        "conclusion": "f\\circ f=\\mathrm{id}_{\\{0,1\\}}"
+      },
+      "interpretation": "The swap is an isomorphism whose inverse is itself.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "f\\circ f=\\mathrm{id}_{\\{0,1\\}}"
+      },
+      "limits": "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An arrow has a specified source and target.",
+        "Composition requires the first arrow’s target to equal the second arrow’s source.",
+        "Composition is associative and identities act on the appropriate sides.",
+        "The category is named for each example; not every arrow is a set function."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-categorical-concepts-morphism",
+      "title": "Morphism",
+      "definition": "An arrow with a specified source and target in a category.",
+      "example": "A set function is a morphism in the category of sets.",
+      "symbols": []
+    },
+    {
+      "id": "local-categorical-concepts-identity-arrow",
+      "title": "Identity arrow",
+      "definition": "The arrow at an object that leaves compatible compositions unchanged.",
+      "example": "The identity function sends each element to itself.",
+      "symbols": []
+    },
+    {
+      "id": "local-categorical-concepts-categorical-composition",
+      "title": "Categorical composition",
+      "definition": "The category’s associative operation combining compatible arrows.",
+      "example": "A comparison 1→2 followed by 2→3 composes to 1→3.",
+      "symbols": []
+    },
+    {
+      "id": "local-categorical-concepts-isomorphism",
+      "title": "Isomorphism",
+      "definition": "An arrow having an inverse arrow on both sides.",
+      "example": "A two-element swap is its own inverse.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:function-composition",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:relation",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:categorical-concepts",
+    "renderer_id": "categorical-concepts-visual-model",
+    "renderer_version": "1",
+    "model_id": "categorical-concepts-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:categorical-concepts:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Compose two functions",
+          "case-2": "Use the correct identity",
+          "case-3": "An ordered-set category",
+          "case-4": "A one-object category",
+          "case-5": "An invertible arrow"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What is shared by functions, ordered comparisons, and composable actions?",
+      "answer": "A category has objects and arrows with specified sources and targets. Composable arrows have an associative composition, and every object has an identity arrow. Arrows need not be functions between sets; an ordered set or a monoid can also supply categorical examples."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Compose two functions",
+      "mapping": "The right-hand function is applied first.",
+      "limitations": "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:categorical-concepts:case-1"
+    },
+    {
+      "context": "Use the correct identity",
+      "mapping": "Source and target identities have different types even when they play the same role.",
+      "limitations": "These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:categorical-concepts:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:categorical-concepts"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

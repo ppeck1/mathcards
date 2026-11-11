@@ -1,0 +1,646 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:fourier-analysis",
+  "slug": "fourier-analysis",
+  "type": "concept",
+  "title": "Fourier analysis",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "fourier analysis"
+  ],
+  "branches": [
+    "analysis"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can a short list of samples be separated into frequency components?",
+  "meaning": "The discrete Fourier transform rewrites a finite complex-valued sample vector in a basis of discrete oscillations. Each coefficient measures one basis pattern. This card fixes a four-sample convention so signs and normalization can be checked exactly.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:complex-number",
+      "math:concept:summation-notation"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A device records four equally spaced samples during a repeating observation window. Compare a steady reading, one oscillation, an impulse, and an alternating signal by expanding their transform coefficients.",
+    "formal_latex": "X_k=\\sum_{j=0}^{3}x_j e^{-2\\pi i jk/4},\\qquad x_j=\\frac14\\sum_{k=0}^{3}X_k e^{2\\pi i jk/4}",
+    "signature": {
+      "i": "complex unit",
+      "j": "sample index from zero through three",
+      "k": "frequency-bin index from zero through three",
+      "X_k": "unnormalized forward-transform coefficient"
+    },
+    "conditions": [
+      "The forward transform uses the negative exponential and no normalization.",
+      "The inverse uses the positive exponential and a factor 1/4.",
+      "Samples are equally spaced.",
+      "A transform of four samples does not uniquely recover every continuous signal that could produce them."
+    ],
+    "domain_notes": "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:fourier-analysis"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Fourier analysis",
+    "expression_latex": "X_k=\\sum_{j=0}^{3}x_j e^{-2\\pi i jk/4},\\qquad x_j=\\frac14\\sum_{k=0}^{3}X_k e^{2\\pi i jk/4}",
+    "formation_rule": "The discrete Fourier transform rewrites a finite complex-valued sample vector in a basis of discrete oscillations. Each coefficient measures one basis pattern. This card fixes a four-sample convention so signs and normalization can be checked exactly.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "i",
+        "role": "complex unit",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "j",
+        "role": "sample index from zero through three",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "k",
+        "role": "frequency-bin index from zero through three",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "X_k",
+        "role": "unnormalized forward-transform coefficient",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:fourier-analysis:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "X_k=\\sum_{j=0}^{3}x_j e^{-2\\pi i jk/4},\\qquad x_j=\\frac14\\sum_{k=0}^{3}X_k e^{2\\pi i jk/4}",
+          "scope_ref": "scope:fourier-analysis"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:fourier-analysis",
+          "kind": "guidedConcept",
+          "domain_condition": "The forward transform uses the negative exponential and no normalization. The inverse uses the positive exponential and a factor 1/4. Samples are equally spaced. A transform of four samples does not uniquely recover every continuous signal that could produce them."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "The fourth roots of unity provide the discrete phase factors.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The forward transform uses the negative exponential and no normalization. The inverse uses the positive exponential and a factor 1/4. Samples are equally spaced. A transform of four samples does not uniquely recover every continuous signal that could produce them.",
+      "derivation": "e^{-2\\pi i/4}=-i"
+    },
+    {
+      "claim": "For each k, multiply every sample by its corresponding phase and sum.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The forward transform uses the negative exponential and no normalization. The inverse uses the positive exponential and a factor 1/4. Samples are equally spaced. A transform of four samples does not uniquely recover every continuous signal that could produce them.",
+      "derivation": "X_0=x_0+x_1+x_2+x_3"
+    },
+    {
+      "claim": "The inverse combination recovers the original finite vector.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The forward transform uses the negative exponential and no normalization. The inverse uses the positive exponential and a factor 1/4. Samples are equally spaced. A transform of four samples does not uniquely recover every continuous signal that could produce them.",
+      "derivation": "x_j=\\tfrac14\\sum_{k=0}^{3}X_k e^{2\\pi i jk/4}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:fourier-analysis:case-1",
+      "title": "A steady signal",
+      "role": "original_guided_example",
+      "question": "A steady signal",
+      "setting": "A device records four equally spaced samples during a repeating observation window. Compare a steady reading, one oscillation, an impulse, and an alternating signal by expanding their transform coefficients.",
+      "assumptions": [
+        "Use exactly the stated case givens: x = (1,1,1,1)."
+      ],
+      "inputs": {
+        "description": "x = (1,1,1,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "X_0=4,\\quad X_1=1-i-1+i=0",
+          "reason": "Use cancellation of equally spaced phase factors."
+        },
+        {
+          "index": 2,
+          "expression": "X=(4,0,0,0)",
+          "reason": "Only the constant component remains."
+        }
+      ],
+      "result": {
+        "conclusion": "X=(4,0,0,0)"
+      },
+      "interpretation": "Only the constant component remains.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "X=(4,0,0,0)"
+      },
+      "limits": "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The forward transform uses the negative exponential and no normalization.",
+        "The inverse uses the positive exponential and a factor 1/4.",
+        "Samples are equally spaced.",
+        "A transform of four samples does not uniquely recover every continuous signal that could produce them."
+      ]
+    },
+    {
+      "id": "math:example:fourier-analysis:case-2",
+      "title": "A cosine pattern",
+      "role": "original_guided_example",
+      "question": "A cosine pattern",
+      "setting": "A device records four equally spaced samples during a repeating observation window. Compare a steady reading, one oscillation, an impulse, and an alternating signal by expanding their transform coefficients.",
+      "assumptions": [
+        "Use exactly the stated case givens: x = (1,0,-1,0)."
+      ],
+      "inputs": {
+        "description": "x = (1,0,-1,0)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "X_0=0,\\quad X_1=1+1=2,\\quad X_2=0,\\quad X_3=2",
+          "reason": "Expand the transform with the stated sign convention."
+        },
+        {
+          "index": 2,
+          "expression": "X=(0,2,0,2)",
+          "reason": "The real cosine occupies a conjugate pair of nonzero frequency bins."
+        }
+      ],
+      "result": {
+        "conclusion": "X=(0,2,0,2)"
+      },
+      "interpretation": "The real cosine occupies a conjugate pair of nonzero frequency bins.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "X=(0,2,0,2)"
+      },
+      "limits": "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The forward transform uses the negative exponential and no normalization.",
+        "The inverse uses the positive exponential and a factor 1/4.",
+        "Samples are equally spaced.",
+        "A transform of four samples does not uniquely recover every continuous signal that could produce them."
+      ]
+    },
+    {
+      "id": "math:example:fourier-analysis:case-3",
+      "title": "A sine pattern",
+      "role": "original_guided_example",
+      "question": "A sine pattern",
+      "setting": "A device records four equally spaced samples during a repeating observation window. Compare a steady reading, one oscillation, an impulse, and an alternating signal by expanding their transform coefficients.",
+      "assumptions": [
+        "Use exactly the stated case givens: x = (0,1,0,-1)."
+      ],
+      "inputs": {
+        "description": "x = (0,1,0,-1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "X_1=-i-i=-2i,\\quad X_3=i+i=2i",
+          "reason": "Evaluate the two nonzero sample contributions."
+        },
+        {
+          "index": 2,
+          "expression": "X=(0,-2i,0,2i)",
+          "reason": "The phase appears in imaginary coefficients."
+        }
+      ],
+      "result": {
+        "conclusion": "X=(0,-2i,0,2i)"
+      },
+      "interpretation": "The phase appears in imaginary coefficients.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "X=(0,-2i,0,2i)"
+      },
+      "limits": "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The forward transform uses the negative exponential and no normalization.",
+        "The inverse uses the positive exponential and a factor 1/4.",
+        "Samples are equally spaced.",
+        "A transform of four samples does not uniquely recover every continuous signal that could produce them."
+      ]
+    },
+    {
+      "id": "math:example:fourier-analysis:case-4",
+      "title": "One impulse",
+      "role": "original_guided_example",
+      "question": "One impulse",
+      "setting": "A device records four equally spaced samples during a repeating observation window. Compare a steady reading, one oscillation, an impulse, and an alternating signal by expanding their transform coefficients.",
+      "assumptions": [
+        "Use exactly the stated case givens: x = (1,0,0,0)."
+      ],
+      "inputs": {
+        "description": "x = (1,0,0,0)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "X_k=1\\cdot e^0=1\\quad(k=0,1,2,3)",
+          "reason": "Only the sample at j = 0 survives."
+        },
+        {
+          "index": 2,
+          "expression": "X=(1,1,1,1)",
+          "reason": "A single sample impulse contributes equally to all four basis components."
+        }
+      ],
+      "result": {
+        "conclusion": "X=(1,1,1,1)"
+      },
+      "interpretation": "A single sample impulse contributes equally to all four basis components.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "X=(1,1,1,1)"
+      },
+      "limits": "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The forward transform uses the negative exponential and no normalization.",
+        "The inverse uses the positive exponential and a factor 1/4.",
+        "Samples are equally spaced.",
+        "A transform of four samples does not uniquely recover every continuous signal that could produce them."
+      ]
+    },
+    {
+      "id": "math:example:fourier-analysis:case-5",
+      "title": "An alternating signal",
+      "role": "original_guided_example",
+      "question": "An alternating signal",
+      "setting": "A device records four equally spaced samples during a repeating observation window. Compare a steady reading, one oscillation, an impulse, and an alternating signal by expanding their transform coefficients.",
+      "assumptions": [
+        "Use exactly the stated case givens: x = (1,-1,1,-1)."
+      ],
+      "inputs": {
+        "description": "x = (1,-1,1,-1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "X_2=1+1+1+1=4,\\quad X_0=X_1=X_3=0",
+          "reason": "Multiply by the alternating phase factors."
+        },
+        {
+          "index": 2,
+          "expression": "X=(0,0,4,0)",
+          "reason": "The alternating pattern occupies the Nyquist bin, k = 2, in this four-sample basis."
+        }
+      ],
+      "result": {
+        "conclusion": "X=(0,0,4,0)"
+      },
+      "interpretation": "The alternating pattern occupies the Nyquist bin, k = 2, in this four-sample basis.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "X=(0,0,4,0)"
+      },
+      "limits": "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The forward transform uses the negative exponential and no normalization.",
+        "The inverse uses the positive exponential and a factor 1/4.",
+        "Samples are equally spaced.",
+        "A transform of four samples does not uniquely recover every continuous signal that could produce them."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-fourier-analysis-discrete-fourier-transform",
+      "title": "Discrete Fourier transform",
+      "definition": "A finite linear change of basis from indexed samples to discrete oscillation coefficients.",
+      "example": "A constant four-sample input has only its zero-frequency coefficient nonzero.",
+      "symbols": []
+    },
+    {
+      "id": "local-fourier-analysis-frequency-bin",
+      "title": "Frequency bin",
+      "definition": "One indexed oscillation in a finite transform basis.",
+      "example": "k = 2 is the alternating bin for four samples.",
+      "symbols": []
+    },
+    {
+      "id": "local-fourier-analysis-normalization-convention",
+      "title": "Normalization convention",
+      "definition": "The chosen scale factors assigned to a transform and its inverse.",
+      "example": "This inverse includes a factor one quarter.",
+      "symbols": []
+    },
+    {
+      "id": "local-fourier-analysis-nyquist-bin",
+      "title": "Nyquist bin",
+      "definition": "For an even number of equally spaced samples, the frequency bin at half the sample count, representing an alternating-sign pattern.",
+      "example": "The four-sample transform has Nyquist bin k = 2.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:complex-number",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:summation-notation",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:fourier-analysis",
+    "renderer_id": "fourier-analysis-visual-model",
+    "renderer_version": "1",
+    "model_id": "fourier-analysis-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:fourier-analysis:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A steady signal",
+          "case-2": "A cosine pattern",
+          "case-3": "A sine pattern",
+          "case-4": "One impulse",
+          "case-5": "An alternating signal"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can a short list of samples be separated into frequency components?",
+      "answer": "The discrete Fourier transform rewrites a finite complex-valued sample vector in a basis of discrete oscillations. Each coefficient measures one basis pattern. This card fixes a four-sample convention so signs and normalization can be checked exactly."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A steady signal",
+      "mapping": "Only the constant component remains.",
+      "limitations": "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:fourier-analysis:case-1"
+    },
+    {
+      "context": "A cosine pattern",
+      "mapping": "The real cosine occupies a conjugate pair of nonzero frequency bins.",
+      "limitations": "This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:fourier-analysis:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:fourier-analysis"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

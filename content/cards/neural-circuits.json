@@ -1,0 +1,652 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:neural-circuits",
+  "slug": "neural-circuits",
+  "type": "concept",
+  "title": "Neural circuits",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "neural circuits"
+  ],
+  "branches": [
+    "computational-neuroscience"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How does a pathway’s arrangement change its combined effect?",
+  "meaning": "A circuit model specifies which units influence which other units and how those influences combine. In a simple linear feedforward circuit, gains multiply along a path and contributions add where paths meet. Signs and connectivity therefore matter even before more realistic nonlinear dynamics are introduced.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:linear-model",
+      "math:concept:artificial-neuron"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A laboratory sketch has a sensory input, an intermediate unit, and an output indicator. Trace one positive path and one negative path to see how the final signal can reinforce or cancel.",
+    "formal_latex": "h=ax,\\qquad y=bh+cx=(ab+c)x",
+    "signature": {
+      "x": "input signal",
+      "h": "intermediate signal",
+      "y": "output signal",
+      "a": "first pathway gain",
+      "b": "second pathway gain",
+      "c": "direct pathway gain"
+    },
+    "conditions": [
+      "Signals add linearly and there are no delays or saturation.",
+      "Negative gains represent inhibitory influence in this abstract model.",
+      "No parameter is claimed to be a measured synaptic strength."
+    ],
+    "domain_notes": "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:neural-circuits"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Neural circuits",
+    "expression_latex": "h=ax,\\qquad y=bh+cx=(ab+c)x",
+    "formation_rule": "A circuit model specifies which units influence which other units and how those influences combine. In a simple linear feedforward circuit, gains multiply along a path and contributions add where paths meet. Signs and connectivity therefore matter even before more realistic nonlinear dynamics are introduced.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "x",
+        "role": "input signal",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "h",
+        "role": "intermediate signal",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "y",
+        "role": "output signal",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "a",
+        "role": "first pathway gain",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "b",
+        "role": "second pathway gain",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "c",
+        "role": "direct pathway gain",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:neural-circuits:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "h=ax,\\qquad y=bh+cx=(ab+c)x",
+          "scope_ref": "scope:neural-circuits"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:neural-circuits",
+          "kind": "guidedConcept",
+          "domain_condition": "Signals add linearly and there are no delays or saturation. Negative gains represent inhibitory influence in this abstract model. No parameter is claimed to be a measured synaptic strength."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Multiply the input by the first gain.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Signals add linearly and there are no delays or saturation. Negative gains represent inhibitory influence in this abstract model. No parameter is claimed to be a measured synaptic strength.",
+      "derivation": "h=ax"
+    },
+    {
+      "claim": "A two-connection path multiplies both gains.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Signals add linearly and there are no delays or saturation. Negative gains represent inhibitory influence in this abstract model. No parameter is claimed to be a measured synaptic strength.",
+      "derivation": "bh=abx"
+    },
+    {
+      "claim": "The output sums the indirect and direct contributions.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Signals add linearly and there are no delays or saturation. Negative gains represent inhibitory influence in this abstract model. No parameter is claimed to be a measured synaptic strength.",
+      "derivation": "y=abx+cx"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:neural-circuits:case-1",
+      "title": "Serial amplification",
+      "role": "original_guided_example",
+      "question": "Serial amplification",
+      "setting": "A laboratory sketch has a sensory input, an intermediate unit, and an output indicator. Trace one positive path and one negative path to see how the final signal can reinforce or cancel.",
+      "assumptions": [
+        "Use exactly the stated case givens: x=1,a=2,b=3,c=0."
+      ],
+      "inputs": {
+        "description": "x=1,a=2,b=3,c=0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h=2×1=2",
+          "reason": "Apply the first connection."
+        },
+        {
+          "index": 2,
+          "expression": "y=3×2=6",
+          "reason": "Apply the second connection."
+        }
+      ],
+      "result": {
+        "conclusion": "Output6."
+      },
+      "interpretation": "Two serial gains multiply.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Output6."
+      },
+      "limits": "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Signals add linearly and there are no delays or saturation.",
+        "Negative gains represent inhibitory influence in this abstract model.",
+        "No parameter is claimed to be a measured synaptic strength."
+      ]
+    },
+    {
+      "id": "math:example:neural-circuits:case-2",
+      "title": "An inhibitory second stage",
+      "role": "original_guided_example",
+      "question": "An inhibitory second stage",
+      "setting": "A laboratory sketch has a sensory input, an intermediate unit, and an output indicator. Trace one positive path and one negative path to see how the final signal can reinforce or cancel.",
+      "assumptions": [
+        "Use exactly the stated case givens: x=2,a=1,b=−1,c=0."
+      ],
+      "inputs": {
+        "description": "x=2,a=1,b=−1,c=0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h=1×2=2",
+          "reason": "The first stage preserves the signal."
+        },
+        {
+          "index": 2,
+          "expression": "y=−1×2=−2",
+          "reason": "The second stage reverses the sign."
+        }
+      ],
+      "result": {
+        "conclusion": "Output−2."
+      },
+      "interpretation": "Pathway sign depends on all its connections.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Output−2."
+      },
+      "limits": "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Signals add linearly and there are no delays or saturation.",
+        "Negative gains represent inhibitory influence in this abstract model.",
+        "No parameter is claimed to be a measured synaptic strength."
+      ]
+    },
+    {
+      "id": "math:example:neural-circuits:case-3",
+      "title": "Parallel cancellation",
+      "role": "original_guided_example",
+      "question": "Parallel cancellation",
+      "setting": "A laboratory sketch has a sensory input, an intermediate unit, and an output indicator. Trace one positive path and one negative path to see how the final signal can reinforce or cancel.",
+      "assumptions": [
+        "Use exactly the stated case givens: x=3,a=1,b=2,c=−2."
+      ],
+      "inputs": {
+        "description": "x=3,a=1,b=2,c=−2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Indirect contribution=1×2×3=6",
+          "reason": "The two-stage path adds six."
+        },
+        {
+          "index": 2,
+          "expression": "Direct contribution=−2×3=−6; y=0",
+          "reason": "The paths cancel exactly in this linear case."
+        }
+      ],
+      "result": {
+        "conclusion": "Output0."
+      },
+      "interpretation": "No output does not imply no internal activity.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Output0."
+      },
+      "limits": "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Signals add linearly and there are no delays or saturation.",
+        "Negative gains represent inhibitory influence in this abstract model.",
+        "No parameter is claimed to be a measured synaptic strength."
+      ]
+    },
+    {
+      "id": "math:example:neural-circuits:case-4",
+      "title": "Double inhibition",
+      "role": "original_guided_example",
+      "question": "Double inhibition",
+      "setting": "A laboratory sketch has a sensory input, an intermediate unit, and an output indicator. Trace one positive path and one negative path to see how the final signal can reinforce or cancel.",
+      "assumptions": [
+        "Use exactly the stated case givens: x=1,a=−2,b=−3,c=0."
+      ],
+      "inputs": {
+        "description": "x=1,a=−2,b=−3,c=0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h=−2",
+          "reason": "The intermediate signal is negative."
+        },
+        {
+          "index": 2,
+          "expression": "y=(−3)(−2)=6",
+          "reason": "A second negative influence reverses it again."
+        }
+      ],
+      "result": {
+        "conclusion": "Output6."
+      },
+      "interpretation": "Two negative path gains have a positive product.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Output6."
+      },
+      "limits": "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Signals add linearly and there are no delays or saturation.",
+        "Negative gains represent inhibitory influence in this abstract model.",
+        "No parameter is claimed to be a measured synaptic strength."
+      ]
+    },
+    {
+      "id": "math:example:neural-circuits:case-5",
+      "title": "Remove one path",
+      "role": "original_guided_example",
+      "question": "Remove one path",
+      "setting": "A laboratory sketch has a sensory input, an intermediate unit, and an output indicator. Trace one positive path and one negative path to see how the final signal can reinforce or cancel.",
+      "assumptions": [
+        "Use exactly the stated case givens: x=2,a=0,b=5,c=1."
+      ],
+      "inputs": {
+        "description": "x=2,a=0,b=5,c=1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h=0×2=0",
+          "reason": "The indirect path is disconnected at its first gain."
+        },
+        {
+          "index": 2,
+          "expression": "y=5×0+1×2=2",
+          "reason": "The direct path still contributes."
+        }
+      ],
+      "result": {
+        "conclusion": "Output2."
+      },
+      "interpretation": "Circuit arrangement determines which signals remain after a connection is removed.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Output2."
+      },
+      "limits": "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Signals add linearly and there are no delays or saturation.",
+        "Negative gains represent inhibitory influence in this abstract model.",
+        "No parameter is claimed to be a measured synaptic strength."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-neural-circuits-pathway",
+      "title": "Pathway",
+      "definition": "An ordered route through the connections of a model circuit.",
+      "example": "Input to intermediate to output is one pathway.",
+      "symbols": []
+    },
+    {
+      "id": "local-neural-circuits-feedforward",
+      "title": "Feedforward",
+      "definition": "An arrangement whose signals pass forward without a directed feedback cycle.",
+      "example": "The output does not return to the input here.",
+      "symbols": []
+    },
+    {
+      "id": "local-neural-circuits-inhibitory-influence",
+      "title": "Inhibitory influence",
+      "definition": "A negative contribution under a stated signal convention.",
+      "example": "A gain of −1 subtracts the incoming signal.",
+      "symbols": []
+    },
+    {
+      "id": "local-neural-circuits-parallel-paths",
+      "title": "Parallel paths",
+      "definition": "Distinct routes that connect a source to a common destination.",
+      "example": "Direct and indirect paths both reach the output.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:linear-model",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:artificial-neuron",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:neural-circuits",
+    "renderer_id": "neural-circuits-visual-model",
+    "renderer_version": "1",
+    "model_id": "neural-circuits-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:neural-circuits:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Serial amplification",
+          "case-2": "An inhibitory second stage",
+          "case-3": "Parallel cancellation",
+          "case-4": "Double inhibition",
+          "case-5": "Remove one path"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does a pathway’s arrangement change its combined effect?",
+      "answer": "A circuit model specifies which units influence which other units and how those influences combine. In a simple linear feedforward circuit, gains multiply along a path and contributions add where paths meet. Signs and connectivity therefore matter even before more realistic nonlinear dynamics are introduced."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Serial amplification",
+      "mapping": "Two serial gains multiply.",
+      "limitations": "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:neural-circuits:case-1"
+    },
+    {
+      "context": "An inhibitory second stage",
+      "mapping": "Pathway sign depends on all its connections.",
+      "limitations": "Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:neural-circuits:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:neural-circuits"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

@@ -991,6 +991,8 @@
     extend('scalar-projection','formulaCards',['vector-projection']);
     extend('time-derivative-dot','formulaCards',['gradient-flow','structural-stability']);
     extend('differential','formulaCards',['gradient-flow']);
+    extend('binomial-coefficient','formulaCards',['sign-test']);
+    extend('binomial-distribution','formulaCards',['sign-test']);
   }
   const freeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
   return freeze({entries,sources});

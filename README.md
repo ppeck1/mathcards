@@ -2,16 +2,27 @@
 
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
-shape or graph. This branch prepares 0.34.0 with 148 draft lessons. The newest
-six connect signed neural inputs and spatial receptive fields, noisy binary
-communication and Hamming error correction, photon energy and relativistic
-clock intervals. Each fills a roadmap gap through the existing shared playground.
+shape or graph. This local branch prepares 0.34.0 with **340 draft cards**:
+148 quantitative lessons and 192 guided worked-case introductions. Every one
+of the 295 eight-book roadmap subjects now has a bounded draft introduction.
 
-The branch adds 87 lessons to the 61-card published baseline. It now contains
-744 original examples, 2,879 numeric fixtures, 892 written exports, 303 declared
-views and 148 MathML definitions. Sixty-four continuation lessons use twenty
-explicit local families. Earlier number/geometry, inference, algebra, dynamics,
-order and modeling checkpoints retain their own records and source proofs.
+Each new guide lets you choose among five worked examples. The givens, three
+reasoning stages, native mathematical formulas and explanation change together;
+a separate relationship map explains the broader concept. Proof, history and
+philosophy use honest conceptual examples. Their stage control changes reading
+emphasis, not a mathematical quantity. Every new card declares a glossary and
+links its terms and symbols to the searchable index.
+
+The local catalog contains 1,704 examples, 2,879 numerical model fixtures,
+2,880 separate navigation fixtures, 2,044 written exports and 687 declared
+views. The 295-subject inventory now has 295 bounded draft introductions and no preparation-only or unstarted planned
+rows. Those categories
+describe editorial coverage, not independent qualification of a subject.
+
+See the [local completion matrix](docs/LOCAL_ROADMAP_COMPLETION_MATRIX.md) and
+[full subject matrix](docs/ROADMAP_PROGRESS.md). This branch stays local: no
+push, pull-request update, deployment or online source verification is part
+of this checkpoint.
 
 **[Open the live atlas](https://ppeck.me/mathcards/)** ·
 [Project story](https://ppeck.me/projects/mathematical-expression-atlas/) ·
@@ -24,6 +35,11 @@ The release version comes from [package.json](package.json). The generated
 [build manifest](dist/build-manifest.json) records built card and example counts,
 source hash and review status; [content/cards/](content/cards/) contains the
 canonical lessons. Dated validation records describe the release they tested.
+
+![A selection of the new guided introductions.](docs/presentation-local-roadmap/guide-previews.png)
+
+[Worked-case scenes](docs/presentation-local-roadmap/selected-case-scenes.png) ·
+[Local validation and remaining review](docs/LOCAL_ROADMAP_VALIDATION.md)
 
 ![Signed artificial-unit inputs and a five-site center-surround filter.](docs/presentation-0-34-signal-physics/neural-bridge-previews.png)
 
@@ -88,7 +104,12 @@ attempts remain in the JSON report and make the command fail.
 
 ## Contribute a lesson
 
-Edit canonical records in `content/` and add the model, connected story,
+For these 192 guided cards, edit the six `content/planning/local-*-completion.json`
+authoring datasets, then run `python tools/build_local_completion.py` before
+`python tools/build.py`. The compiler preserves other coverage and source rows.
+`python tools/build_local_completion.py --check` verifies the projection.
+
+For quantitative lessons, edit canonical records in `content/` and add the model, connected story,
 representations and reference entries through the shared playground contract.
 Rebuild and commit generated files alongside source changes. CI rejects drift
 in the offline app, index, formula projection and written exports before publishing.

@@ -2,7 +2,7 @@ id,title,domain,status,wave,math_review,history_review,interactive_status
 math:concept:variable,Variable,language-foundations,planned,expansion,pending,pending,planned
 math:concept:constant,Constant,language-foundations,planned,expansion,pending,pending,planned
 math:concept:expression,Expression,language-foundations,planned,expansion,pending,pending,planned
-math:concept:equality,Equality,language-foundations,planned,expansion,pending,pending,planned
+math:concept:equality,Equality,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
 math:concept:equivalence,Logical Equivalence,language-foundations,draft_specimen,book-expansion,pending,pending,implemented
 math:concept:set,Set,language-foundations,draft_specimen,expansion,pending,pending,implemented
 math:concept:relation,Predicates and Relations,language-foundations,draft_specimen,book-expansion,pending,pending,implemented
@@ -16,7 +16,7 @@ math:concept:real-number,Real Number,number-arithmetic,planned,expansion,pending
 math:concept:complex-number,"Complex numbers, conjugates and modulus",algebra,draft_specimen,atlas-gap-continuation,pending,pending,implemented
 math:concept:ratio,Ratio,number-arithmetic,planned,first-eight,pending,pending,planned
 math:concept:proportion,Proportion,number-arithmetic,planned,expansion,pending,pending,planned
-math:concept:absolute-value,Absolute Value,number-arithmetic,planned,expansion,pending,pending,planned
+math:concept:absolute-value,Absolute value,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
 math:concept:order,Order,number-arithmetic,planned,expansion,pending,pending,planned
 math:concept:infinity,Infinity,number-arithmetic,planned,expansion,pending,pending,planned
 math:concept:function-composition,Function Composition,algebra-functions,draft_specimen,first-eight,pending,pending,implemented
@@ -38,7 +38,7 @@ math:concept:congruence,Congruence,geometry,planned,expansion,pending,pending,pl
 math:concept:similarity,Similarity,geometry,planned,expansion,pending,pending,planned
 math:concept:coordinate-system,Coordinate System,geometry,planned,expansion,pending,pending,planned
 math:concept:geometric-transformation,Geometric Transformation,geometry,planned,expansion,pending,pending,planned
-math:concept:non-euclidean-geometry,Non Euclidean Geometry,geometry,planned,expansion,pending,pending,planned
+math:concept:non-euclidean-geometry,Non-Euclidean geometry,geometry,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
 math:concept:radian,Radian,trigonometry,planned,expansion,pending,pending,planned
 math:concept:sine-cosine,Sine Cosine,trigonometry,planned,expansion,pending,pending,planned
 math:concept:tangent-function,Tangent Function,trigonometry,planned,expansion,pending,pending,planned
@@ -73,7 +73,7 @@ math:concept:sample-space,Sample Space,probability,planned,expansion,pending,pen
 math:concept:event,Event,probability,planned,expansion,pending,pending,planned
 math:concept:probability-measure,Probability Measure,probability,planned,expansion,pending,pending,planned
 math:concept:conditional-probability,Conditional Probability,probability,draft_specimen,expansion,pending,pending,implemented
-math:concept:independence,Independence,probability,planned,expansion,pending,pending,planned
+math:concept:independence,Independence,probability,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
 math:concept:bayes-rule,Bayes Rule,probability,planned,expansion,pending,pending,planned
 math:concept:random-variable,Random Variable,probability,planned,expansion,pending,pending,planned
 math:concept:expected-value,Expected Value,probability,draft_specimen,expansion,pending,pending,implemented
@@ -118,7 +118,7 @@ math:concept:ring,Ring,abstract-structure,planned,expansion,pending,pending,plan
 math:concept:field,Field,abstract-structure,planned,expansion,pending,pending,planned
 math:concept:homomorphism,Homomorphism,abstract-structure,planned,expansion,pending,pending,planned
 math:concept:isomorphism,Isomorphism,abstract-structure,planned,expansion,pending,pending,planned
-math:concept:duality,Duality,abstract-structure,planned,expansion,pending,pending,planned
+math:concept:duality,Duality,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
 math:concept:open-set,Open Sets and Neighborhoods,topology-space,draft_specimen,book-expansion,pending,pending,implemented
 math:concept:topological-space,Topological Space,topology-space,planned,expansion,pending,pending,planned
 math:concept:topological-continuity,Topological Continuity,topology-space,planned,expansion,pending,pending,planned
@@ -164,8 +164,8 @@ math:concept:entropy,Entropy,information,draft_specimen,expansion,pending,pendin
 math:concept:conditional-entropy,Conditional Entropy,information,draft_specimen,expansion,pending,pending,implemented
 math:concept:mutual-information,Mutual Information,information,draft_specimen,expansion,pending,pending,implemented
 math:concept:relative-entropy,Relative Entropy,information,draft_specimen,expansion,pending,pending,implemented
-math:concept:coding,Coding,information,planned,expansion,pending,pending,planned
-math:concept:compression,Compression,information,planned,expansion,pending,pending,planned
+math:concept:coding,Coding,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:compression,Compression,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
 math:concept:channel-capacity,Channel capacity: a binary symmetric link,information,draft_specimen,signal-physics-bridge,pending,pending,implemented
 math:concept:error-correcting-code,Error Correcting Code,information,planned,expansion,pending,pending,planned
 math:concept:minimum-description-length,Minimum Description Length,information,planned,expansion,pending,pending,planned
@@ -275,3 +275,188 @@ math:concept:receptive-field,Receptive fields: center versus surround,neuroscien
 math:concept:hamming-code,Hamming code: locating one flipped bit,information,draft_specimen,signal-physics-bridge,pending,pending,implemented
 math:concept:photon-energy,Photon energy and vacuum wavelength,physics,draft_specimen,signal-physics-bridge,pending,pending,implemented
 math:concept:time-dilation,Time dilation between two clock events,physics,draft_specimen,signal-physics-bridge,pending,pending,implemented
+math:concept:matrix-regression,Matrix regression,algebra,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:symbol-history,Symbol history,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:greek-letters,Greek letters,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:variables,Variables,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:decimal-notation,Decimal notation,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:arithmetic-operators,Arithmetic operators,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:inequalities,Inequalities,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:grouping-symbols,Grouping symbols,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:delta-notation,Delta notation,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:infinity-notation,Infinity notation,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:summation-notation,Summation notation,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:einstein-summation,Einstein summation,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:proof-completion-notation,Proof-completion notation,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:real-numbers,Real numbers,numbers,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:euler-number,Euler number,numbers,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:algebraic-symbolism,Algebraic symbolism,algebra,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:roots,Roots,analysis,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:cubic-equations,Cubic equations,algebra,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:quartic-equations,Quartic equations,algebra,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:quintic-equations,Quintic equations,algebra,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:galois-theory,Galois theory,algebra,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:transcendence,Transcendence,numbers,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:fermat-problems,Fermat problems,numbers,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:parallel-postulate,Parallel postulate,geometry,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:space-filling-curves,Space-filling curves,geometry,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:fourier-analysis,Fourier analysis,analysis,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:combinatorial-designs,Combinatorial designs,discrete,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:mathematical-paradoxes,Mathematical paradoxes,logic,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:set-theoretic-foundations,Set-theoretic foundations,logic,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:incompleteness,Incompleteness,logic,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:intuitionism,Intuitionism,logic,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:game-of-life,Game of Life,dynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:game-theory,Game theory,dynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:free-lattices,Free lattices,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:sublattices,Sublattices,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:ideals-and-filters,Ideals and filters,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:lattice-homomorphisms,Lattice homomorphisms,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:congruences,Congruences,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:lattice-identities,Lattice identities,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:representation-theorems,Representation theorems,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:free-distributive-products,Free distributive products,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:pseudocomplements,Pseudocomplements,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:stone-algebras,Stone algebras,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:injective-algebras,Injective algebras,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:algebraic-structures,Algebraic structures,algebra,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:categorical-concepts,Categorical concepts,algebra,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:topological-representation,Topological representation,algebra,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:linear-associators,Linear associators,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:hopfield-networks,Hopfield networks,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:boltzmann-machines,Boltzmann machines,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:competitive-learning,Competitive learning,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:recurrent-networks,Recurrent networks,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:mechanical-computation,Mechanical computation,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:electronic-computation,Electronic computation,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:historical-cryptography,Historical cryptography,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:public-key-cryptography,Public-key cryptography,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:computing-history,Computing history,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:membrane-potentials,Membrane potentials,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:neural-circuits,Neural circuits,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:distributed-representation,Distributed representation,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:stereo-vision,Stereo vision,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:vector-coding,Vector coding,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:hippocampus,Hippocampus,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:sensorimotor-integration,Sensorimotor integration,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:vestibulo-ocular-reflex,Vestibulo-ocular reflex,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:neural-oscillators,Neural oscillators,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:neurobiological-measurement,Neurobiological measurement,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:levels-of-organization,Levels of organization,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:communication-history,Communication history,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:oral-communication,Oral communication,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:writing-systems,Writing systems,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:dictionaries,Dictionaries,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:telegraphy,Telegraphy,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:biological-information,Biological information,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:memes,Memes,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:randomness,Randomness,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:physical-information,Physical information,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:information-overload,Information overload,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:knowledge-organization,Knowledge organization,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:algorithmic-information,Algorithmic information,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:maxwell-demon,Maxwell’s demon,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:landauer-principle,Landauer principle,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:genetic-code,Genetic code,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:scientific-publishing,Scientific publishing,history,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:notation-development,Notation development,history,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:mathematical-platonism,Mathematical Platonism,history,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:history-of-mathematics,History of mathematics,history,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:degrees-of-freedom,Degrees of freedom,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:multiple-comparisons,Multiple comparisons,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:split-plot-designs,Split-plot designs,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:covariance-analysis,Covariance analysis,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:unbalanced-designs,Unbalanced designs,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:multiple-regression,Multiple regression,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:partial-correlation,Partial correlation,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:orthogonal-comparisons,Orthogonal comparisons,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:latin-square-designs,Latin-square designs,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:statistical-quality-control,Statistical quality control,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:reaction-heat,Reaction heat,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:third-law,Third law,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:chemical-potential,Chemical potential,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:fugacity,Fugacity,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:equilibrium-constants,Equilibrium constants,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:solutions,Solutions,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:ideal-solutions,Ideal solutions,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:dilute-solutions,Dilute solutions,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:activity,Activity,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:activity-coefficients,Activity coefficients,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:nonelectrolytes,Nonelectrolytes,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:electrolytes,Electrolytes,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:electrode-potentials,Electrode potentials,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:galvanic-cells,Galvanic cells,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:solution-thermal-properties,Solution thermal properties,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:solid-liquid-equilibria,Solid-liquid equilibria,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:near-equilibrium-irreversibility,Near-equilibrium irreversibility,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:steady-states,Steady states,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:surface-effects,Surface effects,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:external-fields,External fields,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:vaporization,Vaporization,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:multicomponent-systems,Multicomponent systems,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:low-temperature-substances,Low-temperature substances,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:fluid-properties,Fluid properties,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:debye-functions,Debye functions,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:statistical-mechanics,Statistical mechanics,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:heat-engines,Heat engines,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:heat-pumps,Heat pumps,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:thermodynamic-cycles,Thermodynamic cycles,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:flow-processes,Flow processes,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:gravitational-fields,Gravitational fields,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:centrifugal-fields,Centrifugal fields,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:electromagnetism,Electromagnetism,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:electric-and-magnetic-fields,Electric and magnetic fields,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:observations,Observations,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:normal-sampling,Normal sampling,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:two-sample-comparisons,Two-sample comparisons,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:categorical-data,Categorical data,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:finite-population-sampling,Finite-population sampling,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:experimental-design,Experimental design,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:replication,Replication,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:multiway-classification,Multiway classification,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:factorial-experiments,Factorial experiments,design,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:computable-functions,Computable functions,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:network-learning,Network learning,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:optimization,Optimization,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:neurons,Neurons,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:synapses,Synapses,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:visual-perception,Visual perception,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:learning-and-memory,Learning and memory,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:synaptic-plasticity,Synaptic plasticity,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:neuron-models,Neuron models,neuroscience,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:descriptive-statistics,Descriptive statistics,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:point-estimation,Point estimation,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:paired-comparisons,Paired comparisons,statistics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:sample-spaces,Sample spaces,probability,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:events,Events,probability,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:central-limit-theorem,Central limit theorem,probability,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:powers-and-subscripts,Powers and subscripts,notation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:zero,Zero,numbers,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:negative-numbers,Negative numbers,numbers,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:vector-calculus,Vector calculus,analysis,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:cardinality,Cardinality,logic,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:infinite-sets,Infinite sets,logic,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:trigonometry,Trigonometry,geometry,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:euclidean-geometry,Euclidean geometry,geometry,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:prime-conjectures,Prime conjectures,numbers,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:calculus,Calculus,analysis,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:analytic-geometry,Analytic geometry,geometry,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:topology,Topology,geometry,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:catastrophe-theory,Catastrophe theory,dynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:complexity,Complexity,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:mechanics,Mechanics,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:quantum-theory,Quantum theory,physics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:order-diagrams,Order diagrams,order,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:boolean-algebras,Boolean algebras,logic,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:state-functions,State functions,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:first-law,First law,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:heat-and-work,Heat and work,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:second-law,Second law,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:real-gases,Real gases,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:molecular-thermodynamics,Molecular thermodynamics,thermodynamics,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:entropy-and-probability,Entropy and probability,probability,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:information-theory,Information theory,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:information-and-entropy,Information and entropy,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:symbolic-logic,Symbolic logic,computation,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:bits,Bits,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction
+math:concept:noise,Noise,information,draft,local-roadmap-completion,pending independent review,offline source gap,guided introduction

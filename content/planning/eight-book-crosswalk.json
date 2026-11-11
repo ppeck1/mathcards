@@ -4,12 +4,11 @@
   "links": [
     {
       "concept_id": "observations",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "population-sample",
-        "variance"
+        "observations"
       ],
-      "scope_note": "A fixed finite population illustrates description; sampling designs and inferential guarantees require their own lessons."
+      "scope_note": "Original offline guided introduction with five worked examples. This guide organizes records; it does not establish measurement validity, random selection, causation or independent replication. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "mean",
@@ -29,24 +28,19 @@
     },
     {
       "concept_id": "normal-sampling",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "sampling-distribution",
-        "normal-distribution",
-        "normal-mean-interval",
-        "student-mean-interval",
-        "normal-variance-interval",
-        "normal-test-power"
+        "normal-sampling"
       ],
-      "scope_note": "Finite sample-mean and normal-model interval/power examples prepare for sampling theory. Summary statistics and planning assumptions are entered rather than sampled; general sample generation, central-limit theorems and distributional diagnostics remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "two-sample-comparisons",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "factorial-interaction"
+        "two-sample-comparisons"
       ],
-      "scope_note": "A descriptive contrast compares fixed group means; independent and paired sampling tests are not implemented."
+      "scope_note": "Original offline guided introduction with five worked examples. No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "confidence-intervals",
@@ -74,9 +68,11 @@
     },
     {
       "concept_id": "degrees-of-freedom",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "degrees-of-freedom"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This is a mean-only linear-algebra count, not a rule that every model loses exactly one degree of freedom. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "chi-square-methods",
@@ -88,12 +84,11 @@
     },
     {
       "concept_id": "categorical-data",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "chi-square-association",
-        "joint-distribution"
+        "categorical-data"
       ],
-      "scope_note": "Finite category counts and binary laws prepare for general categorical data and independence methods; no general inferential p-value is supplied."
+      "scope_note": "Original offline guided introduction with five worked examples. A frequency table does not prove representative sampling. Nominal codes and ordered classes must not be treated as measured amounts without justification. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "contingency-tables",
@@ -115,12 +110,11 @@
     },
     {
       "concept_id": "finite-population-sampling",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "population-sample",
-        "variance"
+        "finite-population-sampling"
       ],
-      "scope_note": "A fixed finite population illustrates description; sampling designs and inferential guarantees require their own lessons."
+      "scope_note": "Original offline guided introduction with five worked examples. The model requires a true simple random subset of the declared population. It does not correct nonresponse, convenience selection or changing population labels. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "probability",
@@ -157,12 +151,11 @@
     },
     {
       "concept_id": "experimental-design",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "factorial-interaction",
-        "randomized-block-design"
+        "experimental-design"
       ],
-      "scope_note": "Constructed two-factor interaction and complete-block comparisons prepare for designed experiments. General design selection, replication, allocation and error-model inference remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. This finite design example does not model noncompliance, interference, measurement validity or a real treatment effect. Randomization-unit and outcome definitions remain essential. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "randomization",
@@ -176,12 +169,11 @@
     },
     {
       "concept_id": "replication",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "one-way-anova",
-        "normal-test-power"
+        "replication"
       ],
-      "scope_note": "Three constructed readings per group and a separate known-spread two-group power model illustrate the roles of independent replication. The power model enters n per group, distinguishes total 2n, and assumes a true planning effect. Broader design, pseudoreplication diagnostics, empirical data generation and unknown-spread power remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. Real repeated-measures designs can contain several variance components. This guide illustrates the unit distinction rather than estimating a general hierarchical model. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "blocking",
@@ -202,25 +194,27 @@
     },
     {
       "concept_id": "multiple-comparisons",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "multiple-comparisons"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "multiway-classification",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "factorial-interaction"
+        "multiway-classification"
       ],
-      "scope_note": "The four cell means illustrate one interaction contrast; ANOVA decomposition, sampling error and inferential F tests remain planned."
+      "scope_note": "Original offline guided introduction with five worked examples. Descriptive table sums do not establish independent observations, factor effects or an appropriate multiway statistical test. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "factorial-experiments",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "factorial-interaction"
+        "factorial-experiments"
       ],
-      "scope_note": "A descriptive two-by-two interaction prepares for designed experiments; randomization, replication and an error model are not implemented."
+      "scope_note": "Original offline guided introduction with five worked examples. The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "interactions",
@@ -232,21 +226,27 @@
     },
     {
       "concept_id": "split-plot-designs",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "split-plot-designs"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This card counts assignment units. It does not supply a mixed-model fit, variance-component estimate, or universal split-plot degrees-of-freedom formula. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "covariance-analysis",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "covariance-analysis"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "unbalanced-designs",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "unbalanced-designs"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Weighted descriptive means do not solve missing-data bias or specify the correct inferential sums of squares for a multifactor unbalanced design. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "linear-regression",
@@ -266,15 +266,19 @@
     },
     {
       "concept_id": "multiple-regression",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "multiple-regression"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This arithmetic introduction does not fit coefficients, measure prediction error, diagnose collinearity, or establish causal effects. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "partial-correlation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "partial-correlation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Zero partial correlation excludes a remaining linear correlation in this adjustment, not every nonlinear dependence. A causal interpretation needs additional design and model assumptions. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "curve-fitting",
@@ -294,15 +298,19 @@
     },
     {
       "concept_id": "orthogonal-comparisons",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "orthogonal-comparisons"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Uncorrelated contrasts are not automatically independent for arbitrary error distributions, and post hoc selection changes the inferential problem. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "latin-square-designs",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "latin-square-designs"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. An attractive arrangement is not itself evidence of successful randomization. Latin squares cannot estimate every treatment-by-block interaction from one observation per cell. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "matrix-notation",
@@ -316,89 +324,99 @@
     },
     {
       "concept_id": "matrix-regression",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "matrix-regression"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "computable-functions",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "turing-machine",
-        "finite-state-machine"
+        "computable-functions"
       ],
-      "scope_note": "Two fixed machines introduce computation; no arbitrary programs, computability classification or universal interpreter."
+      "scope_note": "Original offline guided introduction with five worked examples. These examples do not decide termination for arbitrary programs or prove the general halting theorem. Treating integer addition as one primitive step is a declared model convention, not a hardware-time claim. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "linear-associators",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "linear-associators"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "hopfield-networks",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "hopfield-networks"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "boltzmann-machines",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "boltzmann-machines"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. A Boltzmann machine also requires a specified architecture and a learning procedure; this card introduces its finite probability law. This dimensionless model is not a measured thermodynamic or neural system. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "network-learning",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "hebbian-learning"
+        "network-learning"
       ],
-      "scope_note": "One local correlation-based weight update introduces a mathematical learning rule; it is not a physiological model or complete theory of memory."
+      "scope_note": "Original offline guided introduction with five worked examples. A one-example linear update is not a complete neural-network training method, a guarantee of generalization, or evidence of a physiological plasticity rule. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "competitive-learning",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "competitive-learning"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This online rule does not guarantee an optimal clustering for arbitrary data or update schedules. A nearest prototype is not automatically a meaningful biological category. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "recurrent-networks",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "recurrent-networks"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Nonlinear, multidimensional, trained recurrent networks can behave differently from this scalar case. No claim is made that a particular biological memory follows this recurrence. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "optimization",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "gradient-descent",
-        "quadratic-optimization",
-        "gradient-flow",
-        "linear-programming"
+        "optimization"
       ],
-      "scope_note": "Declared quadratic descent/flow and a bounded two-variable linear program introduce different objectives and feasible choices. Exact polygon vertices and tied optima do not supply general optimization algorithms or convergence theory."
+      "scope_note": "Original offline guided introduction with five worked examples. This closed-form one-dimensional result does not establish a general optimization algorithm, handle arbitrary nonconvex objectives, or guarantee a unique optimum after changing the feasible set. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "neurons",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "artificial-neuron"
+        "neurons"
       ],
-      "scope_note": "One stipulated scalar sigmoid unit illustrates an artificial computational model; anatomy and biological membrane mechanisms are not implemented."
+      "scope_note": "Original offline guided introduction with five worked examples. This rate-like toy cannot predict an individual cell’s firing, membrane voltage, physiology, disease, or treatment response. Biological statements require original-source review. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "synapses",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "hebbian-learning"
+        "synapses"
       ],
-      "scope_note": "One local correlation-based weight update introduces a mathematical learning rule; it is not a physiological model or complete theory of memory."
+      "scope_note": "Original offline guided introduction with five worked examples. The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "membrane-potentials",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "membrane-potentials"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This passive relaxation is not an action-potential model or a diagnostic interpretation. A formula fit does not identify an actual membrane mechanism without experimental evidence. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "excitation-and-inhibition",
@@ -410,29 +428,35 @@
     },
     {
       "concept_id": "neural-circuits",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "neural-circuits"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "distributed-representation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "distributed-representation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. A toy code does not establish how real neurons represent objects. This overlap rule has no error-correction guarantee and can produce ties or misleading scores. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "visual-perception",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "receptive-field"
+        "visual-perception"
       ],
-      "scope_note": "A finite linear contrast filter provides preparation for visual representations. It does not establish perceptual appearance, neural mechanisms, color vision or biological validity."
+      "scope_note": "Original offline guided introduction with five worked examples. Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "stereo-vision",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "stereo-vision"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "receptive-fields",
@@ -444,78 +468,91 @@
     },
     {
       "concept_id": "vector-coding",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "vector-coding"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Weights, tuning curves, and neural noise would require a different declared model. The chosen decoder does not prove how a biological population encodes movement or perception. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "learning-and-memory",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "hebbian-learning"
+        "learning-and-memory"
       ],
-      "scope_note": "One local correlation-based weight update introduces a mathematical learning rule; it is not a physiological model or complete theory of memory."
+      "scope_note": "Original offline guided introduction with five worked examples. The distinction is a modeling aid, not an exhaustive taxonomy of biological learning or memory. The trace is neither a measured cell process nor a prediction of real retention time. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "synaptic-plasticity",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "hebbian-learning"
+        "synaptic-plasticity"
       ],
-      "scope_note": "One local correlation-based weight update introduces a mathematical learning rule; it is not a physiological model or complete theory of memory."
+      "scope_note": "Original offline guided introduction with five worked examples. This rule omits weakening, spike timing, biochemical mechanisms, and cell-type differences. It is not evidence that a measured synapse learns from this product or saturates at the chosen numerical bound. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "hippocampus",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "hippocampus"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The lesson does not model hippocampal cells, anatomy, plasticity, disease, or treatment. General memory and spatial associations need original-source review; the toy score is not claimed as a biological theory. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "sensorimotor-integration",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "sensorimotor-integration"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "vestibulo-ocular-reflex",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "vestibulo-ocular-reflex"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "neural-oscillators",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "neural-oscillators"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Real neural oscillations can be noisy, transient, nonsinusoidal, and spatially mixed. Matching frequency or phase alone does not prove functional significance or causal coupling. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "neuron-models",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "artificial-neuron"
+        "neuron-models"
       ],
-      "scope_note": "One stipulated scalar sigmoid unit illustrates an artificial computational model; anatomy and biological membrane mechanisms are not implemented."
+      "scope_note": "Original offline guided introduction with five worked examples. This discrete model omits action-potential waveform, refractory behavior, ion channels, conductance dynamics, spatial structure, and a physical time calibration. It must not be interpreted as a validated cell or clinical model. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "neurobiological-measurement",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "neurobiological-measurement"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "levels-of-organization",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "levels-of-organization"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "descriptive-statistics",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "population-sample",
-        "variance"
+        "descriptive-statistics"
       ],
-      "scope_note": "A fixed finite population illustrates description; sampling designs and inferential guarantees require their own lessons."
+      "scope_note": "Original offline guided introduction with five worked examples. These statistics do not identify the sampling process, remove outlier sensitivity or establish an unobserved population distribution. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "populations-and-samples",
@@ -535,22 +572,19 @@
     },
     {
       "concept_id": "point-estimation",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "linear-regression",
-        "confidence-interval",
-        "normal-mean-interval",
-        "student-mean-interval"
+        "point-estimation"
       ],
-      "scope_note": "Specific fitted coefficients and observed sample-mean/proportion interval centers prepare for estimator theory. Bias, consistency, sufficiency and broad efficiency results remain planned."
+      "scope_note": "Original offline guided introduction with five worked examples. No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "paired-comparisons",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "factorial-interaction"
+        "paired-comparisons"
       ],
-      "scope_note": "A descriptive contrast compares fixed group means; independent and paired sampling tests are not implemented."
+      "scope_note": "Original offline guided introduction with five worked examples. Pairing does not remove time trends, order effects, confounding or measurement error. No causal treatment effect or p value is established by these summaries. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "variance-inference",
@@ -562,27 +596,27 @@
     },
     {
       "concept_id": "statistical-quality-control",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "statistical-quality-control"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. These introductory limits are not a full quality-control procedure, a process-capability estimate, or evidence that an inside point guarantees acceptable quality. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "sample-spaces",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "probability",
-        "conditional-probability"
+        "sample-spaces"
       ],
-      "scope_note": "Finite chance and conditioning models use events; a dedicated general treatment remains planned."
+      "scope_note": "Original offline guided introduction with five worked examples. A finite outcome list does not prove equal likelihood or describe every possible real-world detail. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "events",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "probability",
-        "conditional-probability"
+        "events"
       ],
-      "scope_note": "Finite chance and conditioning models use events; a dedicated general treatment remains planned."
+      "scope_note": "Original offline guided introduction with five worked examples. The union identity does not assume independence. The probabilities must refer to compatible events in the same model. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "counting-methods",
@@ -605,12 +639,11 @@
     },
     {
       "concept_id": "independence",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "chi-square-association",
-        "joint-distribution"
+        "independence"
       ],
-      "scope_note": "Finite category counts and binary laws prepare for general categorical data and independence methods; no general inferential p-value is supplied."
+      "scope_note": "Original offline guided introduction with five worked examples. The finite examples check the supplied joint model. They do not establish causal separation or independence in an unobserved population. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "random-variables",
@@ -682,17 +715,19 @@
     },
     {
       "concept_id": "central-limit-theorem",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "sampling-distribution"
+        "central-limit-theorem"
       ],
-      "scope_note": "An exact finite sample-mean distribution prepares for normal limits; no normal law or central-limit theorem proof is implemented."
+      "scope_note": "Original offline guided introduction with five worked examples. This introduction neither supplies a finite-sample error bound nor licenses a normal approximation solely because a sample is labeled large. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "symbol-history",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "symbol-history"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. These contextual examples do not establish a historical origin, a first use, or a complete history of any notation. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "numerals",
@@ -704,62 +739,75 @@
     },
     {
       "concept_id": "greek-letters",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "greek-letters"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This is a reading guide to selected letters, not a claim that each Greek letter has one universal mathematical meaning. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "variables",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "variables"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. An algebraic answer must still satisfy the stated domain and assumptions of the model. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "absolute-value",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "derivative"
+        "absolute-value"
       ],
-      "scope_note": "A corner preset and reference entry explain absolute value locally; a dedicated absolute-value lesson remains planned."
+      "scope_note": "Original offline guided introduction with five worked examples. The real-line formula does not define distances in every geometry; complex modulus and vector norms require their own definitions. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "powers-and-subscripts",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "exponentiation",
-        "recurrence"
+        "powers-and-subscripts"
       ],
-      "scope_note": "Power and sequence-index roles appear in these cards; subscript scope has other contexts."
+      "scope_note": "Original offline guided introduction with five worked examples. Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "decimal-notation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "decimal-notation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This card does not equate the number of printed digits with the accuracy of an instrument. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "arithmetic-operators",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "arithmetic-operators"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The operators can have other defined meanings for matrices or other objects; their real-number rules must not be transferred without checking. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "equality",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "equality"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Preserving truth in one direction does not automatically preserve the complete solution set. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "inequalities",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "inequalities"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "grouping-symbols",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "grouping-symbols"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "function-notation",
@@ -804,9 +852,11 @@
     },
     {
       "concept_id": "delta-notation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "delta-notation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No limiting derivative or general epsilon-delta theorem follows from computing one finite difference. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "limit-notation",
@@ -844,9 +894,11 @@
     },
     {
       "concept_id": "infinity-notation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "infinity-notation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "factorial-notation",
@@ -858,9 +910,11 @@
     },
     {
       "concept_id": "summation-notation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "summation-notation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. An infinite series is a limit of finite sums and requires convergence analysis beyond this finite notation lesson. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "floor-and-ceiling",
@@ -881,33 +935,35 @@
     },
     {
       "concept_id": "einstein-summation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "einstein-summation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "proof-completion-notation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "proof-completion-notation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "zero",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "rational-number",
-        "numeral-system",
-        "permutation-count"
+        "zero"
       ],
-      "scope_note": "Zero balances, the single zero digit and one empty assignment give distinct examples. A dedicated treatment of zero and its algebraic roles remains planned."
+      "scope_note": "Original offline guided introduction with five worked examples. The examples do not define zero to the zeroth power or extend arithmetic to a system where division by zero has another meaning. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "negative-numbers",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "rational-number"
+        "negative-numbers"
       ],
-      "scope_note": "Signed fractional ribbon balances locate negative values to the left of zero. Integer ordering and the full arithmetic of negative numbers remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "rational-numbers",
@@ -919,9 +975,11 @@
     },
     {
       "concept_id": "real-numbers",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "real-numbers"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The least-upper-bound property is stated, not constructed from a full foundational model of the real numbers. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "imaginary-unit",
@@ -941,15 +999,19 @@
     },
     {
       "concept_id": "euler-number",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "euler-number"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The examples calculate selected terms; they do not prove convergence, irrationality, or transcendence of e. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "algebraic-symbolism",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "algebraic-symbolism"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "functions",
@@ -972,9 +1034,11 @@
     },
     {
       "concept_id": "roots",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "roots"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The examples use solvable small equations; they do not give a general algorithm for arbitrary functions. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "derivatives",
@@ -994,16 +1058,11 @@
     },
     {
       "concept_id": "vector-calculus",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "derivative",
-        "integral-accumulation",
-        "gradient",
-        "spatial-cross-product",
-        "vector-projection",
-        "gradient-flow"
+        "vector-calculus"
       ],
-      "scope_note": "Concrete spatial vector operations and a quadratic gradient flow extend the local-change examples. General vector-calculus theorems, arbitrary fields and integration theory remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. A zero curl does not imply a global potential without domain conditions. No general divergence or Stokes theorem is proved, and no measured physical flow is inferred from these invented fields. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "limits",
@@ -1031,22 +1090,19 @@
     },
     {
       "concept_id": "cardinality",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "set",
-        "countability",
-        "inclusion-exclusion"
+        "cardinality"
       ],
-      "scope_note": "Exact finite set counts, inclusion-exclusion and one countable enumeration prepare for cardinal comparison and uncountable sets; this row retains its broader precursor scope."
+      "scope_note": "Original offline guided introduction with five worked examples. The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "infinite-sets",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "set",
-        "countability"
+        "infinite-sets"
       ],
-      "scope_note": "Finite set counts and one countable enumeration precede cardinal comparison and uncountable sets."
+      "scope_note": "Original offline guided introduction with five worked examples. The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "factorials",
@@ -1075,12 +1131,11 @@
     },
     {
       "concept_id": "trigonometry",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "pythagorean-theorem",
-        "vector-rotation"
+        "trigonometry"
       ],
-      "scope_note": "Specific right-triangle and coordinate examples precede a complete geometry or trigonometry sequence."
+      "scope_note": "Original offline guided introduction with five worked examples. The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "planck-constant",
@@ -1101,15 +1156,19 @@
     },
     {
       "concept_id": "scientific-publishing",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "scientific-publishing"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "notation-development",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "notation-development"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Generic translation examples do not establish a historical sequence of notation adoption. A modern rewrite can conceal original assumptions; historical readings require the original context and source. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "numeral-systems",
@@ -1173,27 +1232,35 @@
     },
     {
       "concept_id": "cubic-equations",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "cubic-equations"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "quartic-equations",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "quartic-equations"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This is a method for a special quartic family, not a derivation of the general quartic solution. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "quintic-equations",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "quintic-equations"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "galois-theory",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "galois-theory"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "logarithms",
@@ -1205,25 +1272,19 @@
     },
     {
       "concept_id": "euclidean-geometry",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "pythagorean-theorem",
-        "vector-rotation",
-        "regular-polygon",
-        "sphere-measurement",
-        "triangle-measurement",
-        "similar-triangles",
-        "perpendicular-bisector",
-        "ellipse-section",
-        "circle-measurement"
+        "euclidean-geometry"
       ],
-      "scope_note": "Measured triangles, similarity, circles, one compass construction, a focal ellipse, regular polygons and spheres supply bounded Euclidean examples. A general axiomatic development, proof curriculum and complete construction theory remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "parallel-postulate",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "parallel-postulate"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "regular-polygons",
@@ -1275,15 +1336,19 @@
     },
     {
       "concept_id": "space-filling-curves",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "space-filling-curves"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "mathematical-paradoxes",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "mathematical-paradoxes"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "countability",
@@ -1312,9 +1377,11 @@
     },
     {
       "concept_id": "game-of-life",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "game-of-life"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The examples establish behavior only for the stated patterns. A finite clipped display needs explicit boundary rules and must not silently wrap the infinite-grid examples. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "turing-machines",
@@ -1326,64 +1393,75 @@
     },
     {
       "concept_id": "mechanical-computation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "mechanical-computation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. A correct abstract carry rule does not validate an actual mechanical implementation. Historical attribution, dates, and device genealogy require original-source review. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "electronic-computation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "electronic-computation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Ideal bits omit noise margins, power consumption, propagation delay, and semiconductor physics. This lesson makes no chronology or inventor claims about electronic computers. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "historical-cryptography",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "historical-cryptography"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No historical date, attribution, or universal account of past cryptography is asserted. The small key space and preserved patterns make this cipher unsuitable for real confidentiality. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "mathematical-platonism",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "mathematical-platonism"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "history-of-mathematics",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "history-of-mathematics"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The invented archive establishes no chronology or attribution about real people or cultures. A modern proof can help identify mathematical content while obscuring the original representation or purpose. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "prime-conjectures",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "prime-factorization"
+        "prime-conjectures"
       ],
-      "scope_note": "The bounded prime-factorization lesson prepares prime/composite vocabulary. No conjecture statement, current conjecture status or proof is supplied by this link."
+      "scope_note": "Original offline guided introduction with five worked examples. The checked cases do not prove either infinite prime claim. No assertion is made about their current research status, historical priority, or exact book treatment. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "transcendence",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "transcendence"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No transcendence theorem is proved here. The five constructive certificates illustrate why irrationality or many unmatched digits do not provide such a proof. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "fermat-problems",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "fermat-problems"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "calculus",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "derivative",
-        "integral-accumulation",
-        "gradient",
-        "gradient-flow"
+        "calculus"
       ],
-      "scope_note": "The derivative, accumulation and gradient families now include an exact continuous quadratic gradient flow. This is preparation for general analysis rather than completion of calculus."
+      "scope_note": "Original offline guided introduction with five worked examples. The stated continuous case does not settle integration of arbitrary discontinuous functions or justify exchanging limits without further conditions. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "series",
@@ -1395,9 +1473,11 @@
     },
     {
       "concept_id": "fourier-analysis",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "fourier-analysis"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "graph-theory",
@@ -1427,9 +1507,11 @@
     },
     {
       "concept_id": "combinatorial-designs",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "combinatorial-designs"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The card treats finite pair-balanced designs and elementary counting; it does not classify all parameter sets or prove general existence theorems. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "conic-sections",
@@ -1449,31 +1531,27 @@
     },
     {
       "concept_id": "analytic-geometry",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "pythagorean-theorem",
-        "vector-rotation",
-        "coordinate-transformation",
-        "vector-projection",
-        "spatial-cross-product"
+        "analytic-geometry"
       ],
-      "scope_note": "Specific coordinate, projection and spatial-vector constructions prepare broader analytic geometry. Passive frame changes remain distinct from moving a physical vector."
+      "scope_note": "Original offline guided introduction with five worked examples. A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "non-euclidean-geometry",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "non-euclidean-geometry"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "topology",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "open-set",
-        "circle-manifold",
-        "sphere-manifold"
+        "topology"
       ],
-      "scope_note": "Disk neighborhoods and explicit circle/sphere chart examples prepare topology and manifolds. An omitted chart pole is not an intrinsic singularity; arbitrary topological spaces and a general smooth-atlas theory remain planned."
+      "scope_note": "Original offline guided introduction with five worked examples. These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "sphere-packing",
@@ -1485,27 +1563,35 @@
     },
     {
       "concept_id": "set-theoretic-foundations",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "set-theoretic-foundations"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "incompleteness",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "incompleteness"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The card states a precise first-incompleteness result but supplies no arithmetization or diagonal proof. It makes no claim that all true statements are unknowable or that every formal system is incomplete. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "intuitionism",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "intuitionism"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The information diagram illustrates propositional intuitionistic semantics, not a proof that mathematical truth depends on a person’s psychology or that classical arithmetic calculations cease to work. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "game-theory",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "game-theory"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "fractals",
@@ -1525,50 +1611,43 @@
     },
     {
       "concept_id": "catastrophe-theory",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "fold-bifurcation",
-        "cusp-potential",
-        "hysteresis",
-        "structural-stability"
+        "catastrophe-theory"
       ],
-      "scope_note": "One fold/cusp family now includes an explicit quasi-static branch history and two simple perturbation comparisons. General catastrophe classification, unfolding theory and transient switching dynamics remain planned."
+      "scope_note": "Original offline guided introduction with five worked examples. This one-dimensional local fold does not prove a general catastrophe classification, predict a particular real latch, or imply that all discontinuous observations come from smooth potential catastrophes. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "complexity",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "computational-complexity",
-        "linear-search",
-        "binary-search"
+        "complexity"
       ],
-      "scope_note": "A complete scan cost and two exact fixed-list search traces distinguish comparisons performed from full-run costs. Binary search presupposes sorted input; broad time/space complexity and sorting cost remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. A comparison model does not account for all implementation costs. These examples do not establish lower bounds for every search model, complexity-class separations, or measured performance on a real device. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "public-key-cryptography",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "public-key-cryptography"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "mechanics",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "torque",
-        "vector",
-        "cross-product",
-        "angular-velocity",
-        "linear-momentum",
-        "spatial-cross-product",
-        "scalar-triple-product"
+        "mechanics"
       ],
-      "scope_note": "Newtonian instantaneous momentum, constant-rate rim velocity and spatial geometric products extend the planar torque examples. General forces, collisions, angular momentum and rigid-body dynamics remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. This guide is not a multibody dynamics simulation, structural calculation, apparatus instruction or treatment of relativistic or variable-mass mechanics. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "electromagnetism",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "electromagnetism"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This induction introduction is not the full Maxwell system, a circuit simulation or an instruction to build an electrical apparatus. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "relativity",
@@ -1580,11 +1659,11 @@
     },
     {
       "concept_id": "quantum-theory",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "photon-energy"
+        "quantum-theory"
       ],
-      "scope_note": "The photon energy-frequency relation introduces a quantum vocabulary and dimensional bridge. Wavefunctions, measurement, interference and general quantum theory require their own lessons."
+      "scope_note": "Original offline guided introduction with five worked examples. This is a normalized pure two-state Born-rule introduction, not a full account of quantum theory, a quantum-computer simulation or an experimentally verified device model. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "lattice-theory",
@@ -1606,9 +1685,11 @@
     },
     {
       "concept_id": "free-lattices",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "free-lattices"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No size formula for three or more generators is inferred. Adding named bounds changes the signature and the examples. Requiring distributivity can change the free object for larger generator sets; the one- and two-generator examples already are distributive. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "partially-ordered-sets",
@@ -1620,12 +1701,11 @@
     },
     {
       "concept_id": "order-diagrams",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "partial-order",
-        "meet-join"
+        "order-diagrams"
       ],
-      "scope_note": "The finite inclusion example prepares for general order diagrams and order duality; a dedicated general treatment remains planned."
+      "scope_note": "Original offline guided introduction with five worked examples. This finite cover construction does not claim that every infinite order can be recovered from finite cover paths; dense orders can have no covers. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "meet-and-join",
@@ -1645,99 +1725,123 @@
     },
     {
       "concept_id": "duality",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "partial-order",
-        "meet-join"
+        "duality"
       ],
-      "scope_note": "The finite inclusion example prepares for general order diagrams and order duality; a dedicated general treatment remains planned."
+      "scope_note": "Original offline guided introduction with five worked examples. Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "sublattices",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "sublattices"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "ideals-and-filters",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "ideals-and-filters"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The card uses order-theoretic ideals and filters, not a claim that ring ideals or probabilistic filters have identical definitions. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "lattice-homomorphisms",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "lattice-homomorphisms"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "congruences",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "congruences"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The examples classify only these partitions of a three-element chain; arbitrary lattice partitions require their own compatibility check. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "lattice-identities",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "lattice-identities"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "representation-theorems",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "representation-theorems"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "free-distributive-products",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "free-distributive-products"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "pseudocomplements",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "pseudocomplements"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Existence is not automatic in arbitrary bounded lattices, and the Boolean complement law is strictly stronger than disjointness plus greatestness. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "stone-algebras",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "stone-algebras"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The examples distinguish Stone, Boolean, and general pseudocomplemented behavior; they do not classify all Stone algebras or prove a representation theorem. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "injective-algebras",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "injective-algebras"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The finite atom-selection argument does not classify injective objects in arbitrary lattice or algebra categories and does not claim unique extensions. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "boolean-algebras",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "logical-connectives",
-        "equivalence"
+        "boolean-algebras"
       ],
-      "scope_note": "Classical truth-valued connectives precede algebraic Boolean structures and formal symbolic calculi."
+      "scope_note": "Original offline guided introduction with five worked examples. A general lattice need not be distributive or complemented. These finite examples do not classify all Boolean algebras or establish a representation theorem. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "algebraic-structures",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "algebraic-structures"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Only single-operation structures are classified here. Rings, fields, modules, and categories impose different additional data and laws. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "categorical-concepts",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "categorical-concepts"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. These examples establish elementary categorical data, not a theory of functors, natural transformations, or universal constructions in every category. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "topological-representation",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "topological-representation"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Only the finite Boolean picture is constructed. The general Stone or Priestley representation theorems need additional hypotheses and proofs; these examples do not represent every lattice by all clopen subsets. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "equilibrium",
@@ -1750,27 +1854,27 @@
     },
     {
       "concept_id": "state-functions",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "heat-balance"
+        "state-functions"
       ],
-      "scope_note": "An insulated no-work heat exchange illustrates energy accounting and entropy change; general thermodynamic processes and work mechanisms remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "first-law",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "heat-balance"
+        "first-law"
       ],
-      "scope_note": "An insulated no-work heat exchange illustrates energy accounting and entropy change; general thermodynamic processes and work mechanisms remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. An energy balance is necessary but does not by itself establish second-law feasibility, temperature change, reaction rate or a real device operating condition. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "heat-and-work",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "heat-balance"
+        "heat-and-work"
       ],
-      "scope_note": "An insulated no-work heat exchange illustrates energy accounting and entropy change; general thermodynamic processes and work mechanisms remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. These hypothetical balances are not a piston design, a material-property prediction or a claim that any proposed pressure-volume path is reversible. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "heat-capacity",
@@ -1782,17 +1886,19 @@
     },
     {
       "concept_id": "reaction-heat",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "reaction-heat"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "second-law",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "heat-balance"
+        "second-law"
       ],
-      "scope_note": "An insulated no-work heat exchange illustrates energy accounting and entropy change; general thermodynamic processes and work mechanisms remain separate."
+      "scope_note": "Original offline guided introduction with five worked examples. The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "thermodynamic-entropy",
@@ -1804,9 +1910,11 @@
     },
     {
       "concept_id": "third-law",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "third-law"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The ideal reference does not assert that absolute zero is experimentally reached or that every real crystal has zero residual entropy. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "free-energy",
@@ -1818,325 +1926,403 @@
     },
     {
       "concept_id": "chemical-potential",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "chemical-potential"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "fugacity",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "fugacity"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Assigned coefficients make these arithmetic examples self-contained. They do not constitute a real-gas correlation or validated material prediction. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "equilibrium-constants",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "equilibrium-constants"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "real-gases",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "ideal-gas"
+        "real-gases"
       ],
-      "scope_note": "The one-mole ideal-gas approximation is preparation; molecular interactions, real-gas corrections and phase behavior are not implemented."
+      "scope_note": "Original offline guided introduction with five worked examples. A small displayed correction alone does not independently bound all omitted terms. The supplied model is not an engineering correlation or source-verified material table. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "solutions",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "solutions"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Composition arithmetic does not determine solubility, miscibility, reaction, density or ideality. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "ideal-solutions",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "ideal-solutions"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Real solutions can exhibit nonzero enthalpy of mixing and nonideal activities. Pure-endpoint component chemical potentials are not evaluated by taking ln 0 as a finite value. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "dilute-solutions",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "dilute-solutions"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. A small mole fraction does not automatically validate these approximations for every real mixture; no solubility or safety claim is made. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "activity",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "activity"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Activity is not a probability. Converting between concentration conventions or predicting coefficients needs additional thermodynamic information. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "activity-coefficients",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "activity-coefficients"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Five independent assigned states do not define a thermodynamically consistent activity-coefficient function over all compositions or temperatures. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "nonelectrolytes",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "nonelectrolytes"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Real solutes may associate, dissociate or show nonideal osmotic behavior. This introductory equilibrium arithmetic is not a membrane-design or health recommendation. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "electrolytes",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "electrolytes"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Ionic strength is not itself an activity, conductivity or dissociation measurement. The card supplies no electrolyte-property correlation. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "electrode-potentials",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "electrode-potentials"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "galvanic-cells",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "galvanic-cells"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "solution-thermal-properties",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "solution-thermal-properties"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "solid-liquid-equilibria",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "solid-liquid-equilibria"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The approximate free-energy curve is not a measured phase diagram or a prediction of freezing time, crystal structure or supercooling. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "molecular-thermodynamics",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "ideal-gas"
+        "molecular-thermodynamics"
       ],
-      "scope_note": "The one-mole ideal-gas approximation is preparation; molecular interactions, real-gas corrections and phase behavior are not implemented."
+      "scope_note": "Original offline guided introduction with five worked examples. The guide does not identify a real molecule, a full material equation of state or quantum statistics of indistinguishable particles. Thermodynamic entropy from (U−F)/T carries physical entropy units. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "near-equilibrium-irreversibility",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "near-equilibrium-irreversibility"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "steady-states",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "steady-states"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This first-order balance illustrates a stable steady amount but does not model all state variables of a physical installation. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "surface-effects",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "surface-effects"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The calculation is not a droplet-stability, wetting, capillarity or real-fluid design analysis. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "external-fields",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "external-fields"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This balance is not a full atmosphere model. Charged species require electrochemical contributions, and actual profiles require an equation of state. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "vaporization",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "vaporization"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "multicomponent-systems",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "multicomponent-systems"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The simple count changes when reactions, extra fields or additional imposed constraints matter. It is a counting rule, not a phase diagram or a proof of attainable coexistence. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "low-temperature-substances",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "low-temperature-substances"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The coefficients are not measured substance data. No universal behavior for all solids, or extrapolation through phase transitions, is claimed. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "fluid-properties",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "fluid-properties"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "debye-functions",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "debye-functions"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This function introduction does not validate the Debye approximation for any named solid. The asymptotic expression is not an all-temperature numerical evaluator. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "entropy-and-probability",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "entropy",
-        "heat-balance"
+        "entropy-and-probability"
       ],
-      "scope_note": "Separate information and physical entropy examples support comparison; a statistical-mechanical probability derivation is not implemented."
+      "scope_note": "Original offline guided introduction with five worked examples. Entropy describes the model distribution, not a guarantee about one message’s length or a physical heat/temperature quantity. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "statistical-mechanics",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "statistical-mechanics"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The toy microscopic spectrum is not a real-material model. Shannon entropy is dimensionless or measured in information units, whereas thermodynamic entropy includes a physical entropy scale. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "heat-engines",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "heat-engines"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No real engine dimensions, rates, power levels or construction procedure follow from this equilibrium thermodynamic bound. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "heat-pumps",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "heat-pumps"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Ideal COP is a thermodynamic bound rather than a prediction of actual equipment, seasonal performance or operating cost. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "thermodynamic-cycles",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "thermodynamic-cycles"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Heat totals do not specify the detailed path or guarantee second-law feasibility. A cycle balance is not a process simulation. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "flow-processes",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "flow-processes"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "gravitational-fields",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "gravitational-fields"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This local model is not a global inverse-square orbit or planetary-gravity calculation. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "centrifugal-fields",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "centrifugal-fields"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "electric-and-magnetic-fields",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "electric-and-magnetic-fields"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. These assigned fields do not describe an electrical device or a full electromagnetic trajectory. No apparatus or safety procedure is inferred. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "communication-history",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "communication-history"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "oral-communication",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "oral-communication"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. A binary substitution model omits pronunciation, attention, social context, and semantic misunderstandings. No historical origin of speech or general human communication-capacity claim is made. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "writing-systems",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "writing-systems"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The lesson does not assert dates, origins, or a hierarchy among natural writing systems. Free symbol combinations in a toy alphabet are not all meaningful words or valid spellings in a language. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "dictionaries",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "dictionaries"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. These examples establish reference-design principles, not a history of any named dictionary. A selected sense is not guaranteed correct from a keyword match alone. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "telegraphy",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "telegraphy"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "information-theory",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "entropy",
-        "conditional-entropy",
-        "mutual-information"
+        "information-theory"
       ],
-      "scope_note": "Finite information measures introduce bits and uncertainty, without a full coding or communication theory."
+      "scope_note": "Original offline guided introduction with five worked examples. These finite examples do not establish a channel-capacity theorem, coding theorem, semantic meaning measure, or empirical communication rate. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "information-and-entropy",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "entropy",
-        "conditional-entropy",
-        "mutual-information"
+        "information-and-entropy"
       ],
-      "scope_note": "Finite information measures introduce bits and uncertainty, without a full coding or communication theory."
+      "scope_note": "Original offline guided introduction with five worked examples. The card does not equate all uses of the word entropy, derive thermodynamics from a message count, or establish the validity of a microstate model for a real substance. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "biological-information",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "biological-information"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Sequence capacity is not a measure of organismal complexity, biological value, or clinical effect. No empirical genome distribution, mutation outcome, or biological causal mechanism is validated. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "memes",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "memes"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "randomness",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "randomness"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "physical-information",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "physical-information"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "information-overload",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "information-overload"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "knowledge-organization",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "knowledge-organization"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "computing-history",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "computing-history"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No named invention, priority, date, or linear chronology is established by these generic examples. The distinction between representations does not rank cultures or devices on a universal progress scale. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "symbolic-logic",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "logical-connectives",
-        "equivalence"
+        "symbolic-logic"
       ],
-      "scope_note": "Classical truth-valued connectives precede algebraic Boolean structures and formal symbolic calculi."
+      "scope_note": "Original offline guided introduction with five worked examples. The guide fixes classical propositional semantics. It does not establish a causal relationship, cover quantified logics, or replace the different evidence rules of intuitionistic logic. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "bits",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "entropy",
-        "conditional-entropy",
-        "mutual-information"
+        "bits"
       ],
-      "scope_note": "Finite information measures introduce bits and uncertainty, without a full coding or communication theory."
+      "scope_note": "Original offline guided introduction with five worked examples. The counts do not specify physical memory size, file overhead, channel coding, or the probabilities of an actual device’s states. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "shannon-entropy",
@@ -2148,25 +2334,27 @@
     },
     {
       "concept_id": "coding",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "hamming-code"
+        "coding"
       ],
-      "scope_note": "One binary linear block code prepares channel coding through parity redundancy. It does not complete general code design, source coding, compression or coding theorems."
+      "scope_note": "Original offline guided introduction with five worked examples. This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "compression",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "compression"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Character counts are not a benchmark of a real file format or entropy coder. A counting bound does not identify the best compressor for a particular source distribution. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "noise",
-      "status": "precursor",
+      "status": "draft-introduction",
       "cards": [
-        "joint-distribution"
+        "noise"
       ],
-      "scope_note": "A specified binary channel illustrates flipping; physical noise and capacity are separate topics."
+      "scope_note": "Original offline guided introduction with five worked examples. The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "channel-capacity",
@@ -2186,27 +2374,35 @@
     },
     {
       "concept_id": "algorithmic-information",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "algorithmic-information"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "maxwell-demon",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "maxwell-demon"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. This is a bounded idealized engine example, not a general proof covering every demon protocol. Measurement need not have a universal fixed cost; correlations, memory Hamiltonians, nonequilibrium resources, and physical implementations require fuller accounting. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "landauer-principle",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "landauer-principle"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. Biased states, correlations, unequal state energies, finite-time effects, and nonequilibrium resources need explicit extensions. This card does not claim every bit operation costs kBT ln2 or that reversible computation has no engineering losses. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     },
     {
       "concept_id": "genetic-code",
-      "status": "planned",
-      "cards": [],
-      "scope_note": "No dedicated executable lesson has been mapped in this branch yet."
+      "status": "draft-introduction",
+      "cards": [
+        "genetic-code"
+      ],
+      "scope_note": "Original offline guided introduction with five worked examples. The fragment omits initiation rules, regulation, translation machinery, code variants, and most codons. The amino-acid readout is not a protein-function, expression-level, mutation-safety, or clinical prediction. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
     }
   ]
 }

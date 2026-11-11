@@ -104,6 +104,10 @@ def checks(card, schema, source_ids, known):
     return errors
 
 def compute(model,p):
+    from local_completion_reference import compute as guide_compute
+    guide = guide_compute(model, p)
+    if guide is not NotImplemented:
+        return guide
     from systems_reference import compute as systems_compute
     from inference_reference import compute as inference_compute
     from number_foundation_reference import compute as number_compute
@@ -636,7 +640,8 @@ def main():
                     for x in v:yield from strings(x)
             for value in strings(card):assert value in raw,(card['id'],value)
     print(json.dumps({'schema':'JSON Schema 2020-12','cards':len(cards),'leaf_examples':len(leaves),
-                      'numeric_cases':cases,'negative_contract_mutations':negative_checks,
+                      'numeric_cases':sum(len(c['interactive']['expected_cases']) for c in cards if c['interactive'].get('mode')!='guided'),
+                      'guided_navigation_cases':sum(len(c['interactive']['expected_cases']) for c in cards if c['interactive'].get('mode')=='guided'), 'total_contract_cases':cases,'negative_contract_mutations':negative_checks,
                       'planned_inventory_entries':len(coverage),'export_documents':ma['document_count'],
                       'deterministic_export':True,'full_string_payload_preserved':True,
                       'limits':'No TeX rendering, UI, theorem/history review or BOH runtime check.'},indent=2))

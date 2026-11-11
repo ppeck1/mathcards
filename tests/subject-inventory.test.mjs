@@ -88,19 +88,19 @@ test('lesson availability is explicit and independent of attributed source evide
         row.id
       );
   }
-  assert.ok(
-    browser.concepts.some(concept => concept.status === 'planned' && concept.lessons.length === 0)
-  );
+  assert.equal(browser.counts.planned, 0);
+  assert.equal(browser.counts['draft-introduction'], 295);
+  assert.equal(browser.counts.precursor, 0);
   assert.equal(browser.get('nonparametric-statistics').status, 'draft-introduction');
   assert.deepEqual(
     browser.get('nonparametric-statistics').lessons.map(card => card.slug),
     ['sign-test', 'wilcoxon-signed-rank', 'mann-whitney']
   );
-  assert.equal(browser.get('prime-conjectures').status, 'precursor');
+  assert.equal(browser.get('prime-conjectures').status, 'draft-introduction');
   assert.deepEqual(
     browser.get('prime-conjectures').lessons.map(card => card.slug),
-    ['prime-factorization'],
-    'prime vocabulary prepares a future conjecture lesson without completing it'
+    ['prime-conjectures'],
+    'the bounded conjecture introduction separates finite evidence from proof and current-resolution claims'
   );
   assert.equal(browser.get('shannon-entropy').status, 'draft-introduction');
   assert.equal(browser.get('fractals').evidence[0].evidence_status, 'provisional_book_mapping');
@@ -141,16 +141,32 @@ test('rendered subject navigation labels planned scope honestly and links only a
   assert.match(html, /showing 12/);
   for (const key of ['query', 'area', 'book', 'status'])
     assert.match(html, new RegExp('for="subject-browser-page-' + key + '"'));
-  const planned = browser.concepts.find(concept => concept.status === 'planned');
-  assert.ok(planned, 'the remaining roadmap retains explicitly planned concepts');
-  const selected = browser.markup({ selected: planned.id });
+  const planned = { ...data.concepts[0], status: 'planned', cards: [] };
+  const future = Inventory.create({
+    data: { ...data, concepts: [planned, ...data.concepts.slice(1)] },
+    cards
+  });
+  const selected = future.markup({ selected: planned.id });
   assert.match(selected, /Planned lesson/);
   assert.match(selected, /no executable lesson/);
   assert.doesNotMatch(selected, /#card\//);
-  const preparation = browser.markup({ selected: 'prime-conjectures' });
+  const preparationRow = {
+    ...data.concepts.find(row => row.id === 'prime-conjectures'),
+    status: 'precursor',
+    cards: ['prime-factorization'],
+    scopeNote: 'Preparation only: finite factorization does not prove a conjecture.'
+  };
+  const preparationView = Inventory.create({
+    data: {
+      ...data,
+      concepts: data.concepts.map(row => (row.id === preparationRow.id ? preparationRow : row))
+    },
+    cards
+  });
+  const preparation = preparationView.markup({ selected: preparationRow.id });
   assert.match(preparation, /Preparation only/);
   assert.match(preparation, /#card\/prime-factorization/);
-  assert.match(preparation, /No conjecture statement, current conjecture status or proof/);
+  assert.match(preparation, /does not prove a conjecture/);
   const available = browser.markup({ selected: 'shannon-entropy' });
   assert.match(available, /#card\/entropy/);
   assert.match(available, /Draft introduction/);

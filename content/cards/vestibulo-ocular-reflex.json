@@ -1,0 +1,640 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:vestibulo-ocular-reflex",
+  "slug": "vestibulo-ocular-reflex",
+  "type": "concept",
+  "title": "Vestibulo-ocular reflex",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "vestibulo ocular reflex"
+  ],
+  "branches": [
+    "computational-neuroscience"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can opposite eye motion stabilize a gaze direction?",
+  "meaning": "The vestibulo-ocular reflex contributes to stabilizing gaze during head motion. A one-dimensional kinematic sketch captures the sign relationship: gaze velocity is head velocity plus eye velocity relative to the head. Equal and opposite contributions cancel in this ideal coordinate.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:linear-combination",
+      "math:concept:sensorimotor-integration"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+    "formal_latex": "g=h+e,\\qquad e=-kh,\\qquad g=(1-k)h",
+    "signature": {
+      "g": "gaze angular velocity in a fixed frame",
+      "h": "head angular velocity",
+      "e": "eye angular velocity relative to the head",
+      "k": "declared compensation gain"
+    },
+    "conditions": [
+      "All velocities are one-dimensional and share a sign convention and units.",
+      "The gain is a teaching parameter, not a diagnostic reference value.",
+      "No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled."
+    ],
+    "domain_notes": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:vestibulo-ocular-reflex"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Vestibulo-ocular reflex",
+    "expression_latex": "g=h+e,\\qquad e=-kh,\\qquad g=(1-k)h",
+    "formation_rule": "The vestibulo-ocular reflex contributes to stabilizing gaze during head motion. A one-dimensional kinematic sketch captures the sign relationship: gaze velocity is head velocity plus eye velocity relative to the head. Equal and opposite contributions cancel in this ideal coordinate.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "g",
+        "role": "gaze angular velocity in a fixed frame",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "h",
+        "role": "head angular velocity",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "e",
+        "role": "eye angular velocity relative to the head",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "k",
+        "role": "declared compensation gain",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:vestibulo-ocular-reflex:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "g=h+e,\\qquad e=-kh,\\qquad g=(1-k)h",
+          "scope_ref": "scope:vestibulo-ocular-reflex"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:vestibulo-ocular-reflex",
+          "kind": "guidedConcept",
+          "domain_condition": "All velocities are one-dimensional and share a sign convention and units. The gain is a teaching parameter, not a diagnostic reference value. No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "A positive head velocity uses the rightward convention.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All velocities are one-dimensional and share a sign convention and units. The gain is a teaching parameter, not a diagnostic reference value. No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled.",
+      "derivation": "h=10"
+    },
+    {
+      "claim": "The model eye command has the opposite sign.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All velocities are one-dimensional and share a sign convention and units. The gain is a teaching parameter, not a diagnostic reference value. No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled.",
+      "derivation": "e=-kh"
+    },
+    {
+      "claim": "Only the residual is fixed-frame gaze motion.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All velocities are one-dimensional and share a sign convention and units. The gain is a teaching parameter, not a diagnostic reference value. No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled.",
+      "derivation": "g=h+e"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:vestibulo-ocular-reflex:case-1",
+      "title": "Exact cancellation",
+      "role": "original_guided_example",
+      "question": "Exact cancellation",
+      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: h=10,k=1."
+      ],
+      "inputs": {
+        "description": "h=10,k=1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e=−1×10=−10",
+          "reason": "The eye moves equally in the opposite direction."
+        },
+        {
+          "index": 2,
+          "expression": "g=10−10=0",
+          "reason": "Sum the two velocities in the fixed frame."
+        }
+      ],
+      "result": {
+        "conclusion": "Gaze residual0."
+      },
+      "interpretation": "Ideal opposite motion cancels head motion.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Gaze residual0."
+      },
+      "limits": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All velocities are one-dimensional and share a sign convention and units.",
+        "The gain is a teaching parameter, not a diagnostic reference value.",
+        "No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled."
+      ]
+    },
+    {
+      "id": "math:example:vestibulo-ocular-reflex:case-2",
+      "title": "Partial cancellation",
+      "role": "original_guided_example",
+      "question": "Partial cancellation",
+      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: h=10,k=0.8."
+      ],
+      "inputs": {
+        "description": "h=10,k=0.8."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e=−8",
+          "reason": "The eye compensates for eight units."
+        },
+        {
+          "index": 2,
+          "expression": "g=10−8=2",
+          "reason": "Two units of head motion remain."
+        }
+      ],
+      "result": {
+        "conclusion": "Gaze residual2."
+      },
+      "interpretation": "The sign and size of the residual follow the declared gain.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Gaze residual2."
+      },
+      "limits": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All velocities are one-dimensional and share a sign convention and units.",
+        "The gain is a teaching parameter, not a diagnostic reference value.",
+        "No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled."
+      ]
+    },
+    {
+      "id": "math:example:vestibulo-ocular-reflex:case-3",
+      "title": "Overcompensation",
+      "role": "original_guided_example",
+      "question": "Overcompensation",
+      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: h=10,k=1.2."
+      ],
+      "inputs": {
+        "description": "h=10,k=1.2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e=−12",
+          "reason": "The opposite eye motion exceeds head motion."
+        },
+        {
+          "index": 2,
+          "expression": "g=10−12=−2",
+          "reason": "The excess reverses the gaze residual."
+        }
+      ],
+      "result": {
+        "conclusion": "Gaze residual−2."
+      },
+      "interpretation": "A larger model gain is not always closer to zero residual.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Gaze residual−2."
+      },
+      "limits": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All velocities are one-dimensional and share a sign convention and units.",
+        "The gain is a teaching parameter, not a diagnostic reference value.",
+        "No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled."
+      ]
+    },
+    {
+      "id": "math:example:vestibulo-ocular-reflex:case-4",
+      "title": "No head motion",
+      "role": "original_guided_example",
+      "question": "No head motion",
+      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: h=0,k=0.8."
+      ],
+      "inputs": {
+        "description": "h=0,k=0.8."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e=−0.8×0=0",
+          "reason": "This rule produces no eye command without head input."
+        },
+        {
+          "index": 2,
+          "expression": "g=0+0=0",
+          "reason": "Both modeled contributions vanish."
+        }
+      ],
+      "result": {
+        "conclusion": "Residual0."
+      },
+      "interpretation": "The rule omits other sources of eye movement.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Residual0."
+      },
+      "limits": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All velocities are one-dimensional and share a sign convention and units.",
+        "The gain is a teaching parameter, not a diagnostic reference value.",
+        "No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled."
+      ]
+    },
+    {
+      "id": "math:example:vestibulo-ocular-reflex:case-5",
+      "title": "Reverse direction",
+      "role": "original_guided_example",
+      "question": "Reverse direction",
+      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: h=−10,k=1."
+      ],
+      "inputs": {
+        "description": "h=−10,k=1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e=−1×(−10)=10",
+          "reason": "The compensating eye motion reverses too."
+        },
+        {
+          "index": 2,
+          "expression": "g=−10+10=0",
+          "reason": "Cancellation respects the same coordinate convention."
+        }
+      ],
+      "result": {
+        "conclusion": "Residual0."
+      },
+      "interpretation": "The relationship concerns relative sign, not one special turning direction.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Residual0."
+      },
+      "limits": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All velocities are one-dimensional and share a sign convention and units.",
+        "The gain is a teaching parameter, not a diagnostic reference value.",
+        "No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-vestibulo-ocular-reflex-gaze-velocity",
+      "title": "Gaze velocity",
+      "definition": "The rate of change of viewing direction in a specified external frame.",
+      "example": "It is head velocity plus eye-relative velocity in this sketch.",
+      "symbols": []
+    },
+    {
+      "id": "local-vestibulo-ocular-reflex-compensation-gain",
+      "title": "Compensation gain",
+      "definition": "The ratio chosen to scale an opposing response in a model.",
+      "example": "Gain0.8 gives eye velocity−8 for head velocity10.",
+      "symbols": []
+    },
+    {
+      "id": "local-vestibulo-ocular-reflex-reference-frame",
+      "title": "Reference frame",
+      "definition": "The coordinate system used to describe a position or motion.",
+      "example": "Eye motion relative to the head differs from gaze motion in the room.",
+      "symbols": []
+    },
+    {
+      "id": "local-vestibulo-ocular-reflex-residual-motion",
+      "title": "Residual motion",
+      "definition": "The motion remaining after modeled contributions combine.",
+      "example": "Head10 plus eye−8 leaves residual2.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:linear-combination",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:sensorimotor-integration",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:vestibulo-ocular-reflex",
+    "renderer_id": "vestibulo-ocular-reflex-visual-model",
+    "renderer_version": "1",
+    "model_id": "vestibulo-ocular-reflex-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:vestibulo-ocular-reflex:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Exact cancellation",
+          "case-2": "Partial cancellation",
+          "case-3": "Overcompensation",
+          "case-4": "No head motion",
+          "case-5": "Reverse direction"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can opposite eye motion stabilize a gaze direction?",
+      "answer": "The vestibulo-ocular reflex contributes to stabilizing gaze during head motion. A one-dimensional kinematic sketch captures the sign relationship: gaze velocity is head velocity plus eye velocity relative to the head. Equal and opposite contributions cancel in this ideal coordinate."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Exact cancellation",
+      "mapping": "Ideal opposite motion cancels head motion.",
+      "limitations": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:vestibulo-ocular-reflex:case-1"
+    },
+    {
+      "context": "Partial cancellation",
+      "mapping": "The sign and size of the residual follow the declared gain.",
+      "limitations": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:vestibulo-ocular-reflex:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:vestibulo-ocular-reflex"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

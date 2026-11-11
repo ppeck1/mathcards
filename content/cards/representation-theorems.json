@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:representation-theorems",
+  "slug": "representation-theorems",
+  "type": "concept",
+  "title": "Representation theorems",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "representation theorems"
+  ],
+  "branches": [
+    "order-theory"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "When can an abstract finite distributive lattice become a lattice of subsets?",
+  "meaning": "A finite distributive lattice is isomorphic to the lattice of order ideals of its nonzero join-irreducible elements. Each element is represented by the join-irreducibles below it. The finiteness and distributivity hypotheses matter; arbitrary lattices do not have this particular representation.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:partial-order",
+      "math:concept:lattice-distributivity"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A permissions ladder is encoded by the basic permissions it contains. Order constraints between basics determine which subsets are allowed, so the representation retains the original meet and join.",
+    "formal_latex": "a\\longmapsto\\{j\\in J:j\\le a\\}",
+    "signature": {
+      "J": "poset of nonzero join-irreducible elements",
+      "\\le": "lattice or induced poset order",
+      "\\longmapsto": "is mapped to"
+    },
+    "conditions": [
+      "The source lattice is finite and distributive.",
+      "Join-irreducibles exclude the least element.",
+      "An order ideal here is a downward-closed subset, including the empty subset.",
+      "Representation means operation-preserving bijection, not just equal element counts."
+    ],
+    "domain_notes": "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:representation-theorems"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Representation theorems",
+    "expression_latex": "a\\longmapsto\\{j\\in J:j\\le a\\}",
+    "formation_rule": "A finite distributive lattice is isomorphic to the lattice of order ideals of its nonzero join-irreducible elements. Each element is represented by the join-irreducibles below it. The finiteness and distributivity hypotheses matter; arbitrary lattices do not have this particular representation.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "J",
+        "role": "poset of nonzero join-irreducible elements",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\le",
+        "role": "lattice or induced poset order",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\longmapsto",
+        "role": "is mapped to",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:representation-theorems:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "a\\longmapsto\\{j\\in J:j\\le a\\}",
+          "scope_ref": "scope:representation-theorems"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:representation-theorems",
+          "kind": "guidedConcept",
+          "domain_condition": "The source lattice is finite and distributive. Join-irreducibles exclude the least element. An order ideal here is a downward-closed subset, including the empty subset. Representation means operation-preserving bijection, not just equal element counts."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Select each nonzero j that cannot be a join of two strictly smaller elements.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The source lattice is finite and distributive. Join-irreducibles exclude the least element. An order ideal here is a downward-closed subset, including the empty subset. Representation means operation-preserving bijection, not just equal element counts.",
+      "derivation": "j=a\\vee b\\implies j=a\\text{ or }j=b"
+    },
+    {
+      "claim": "Retain the inherited order among these join-irreducibles.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The source lattice is finite and distributive. Join-irreducibles exclude the least element. An order ideal here is a downward-closed subset, including the empty subset. Representation means operation-preserving bijection, not just equal element counts.",
+      "derivation": "J=\\{a,1\\}\\quad\\text{for }0<a<1"
+    },
+    {
+      "claim": "The three lower sets encode the three chain elements.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The source lattice is finite and distributive. Join-irreducibles exclude the least element. An order ideal here is a downward-closed subset, including the empty subset. Representation means operation-preserving bijection, not just equal element counts.",
+      "derivation": "0\\mapsto\\varnothing,\\quad a\\mapsto\\{a\\},\\quad1\\mapsto\\{a,1\\}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:representation-theorems:case-1",
+      "title": "A three-level chain",
+      "role": "original_guided_example",
+      "question": "A three-level chain",
+      "setting": "A permissions ladder is encoded by the basic permissions it contains. Order constraints between basics determine which subsets are allowed, so the representation retains the original meet and join.",
+      "assumptions": [
+        "Use exactly the stated case givens: Source lattice is 0 < a < 1."
+      ],
+      "inputs": {
+        "description": "Source lattice is 0 < a < 1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "J=\\{a,1\\},\\quad a<1",
+          "reason": "List the downward-closed subsets of the two-element chain."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{order ideals are }\\varnothing,\\{a\\},\\{a,1\\}",
+          "reason": "Intersection and union reproduce minimum and maximum."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{order ideals are }\\varnothing,\\{a\\},\\{a,1\\}"
+      },
+      "interpretation": "Intersection and union reproduce minimum and maximum.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{order ideals are }\\varnothing,\\{a\\},\\{a,1\\}"
+      },
+      "limits": "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The source lattice is finite and distributive.",
+        "Join-irreducibles exclude the least element.",
+        "An order ideal here is a downward-closed subset, including the empty subset.",
+        "Representation means operation-preserving bijection, not just equal element counts."
+      ]
+    },
+    {
+      "id": "math:example:representation-theorems:case-2",
+      "title": "Two independent basics",
+      "role": "original_guided_example",
+      "question": "Two independent basics",
+      "setting": "A permissions ladder is encoded by the basic permissions it contains. Order constraints between basics determine which subsets are allowed, so the representation retains the original meet and join.",
+      "assumptions": [
+        "Use exactly the stated case givens: Source is the four-element Boolean lattice."
+      ],
+      "inputs": {
+        "description": "Source is the four-element Boolean lattice."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "J=\\{p,q\\}\\text{ with }p,q\\text{ incomparable}",
+          "reason": "Enumerate all subsets of the two atoms."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{there are }2^2=4\\text{ order ideals}",
+          "reason": "Every subset of an antichain is downward closed."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{there are }2^2=4\\text{ order ideals}"
+      },
+      "interpretation": "Every subset of an antichain is downward closed.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{there are }2^2=4\\text{ order ideals}"
+      },
+      "limits": "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The source lattice is finite and distributive.",
+        "Join-irreducibles exclude the least element.",
+        "An order ideal here is a downward-closed subset, including the empty subset.",
+        "Representation means operation-preserving bijection, not just equal element counts."
+      ]
+    },
+    {
+      "id": "math:example:representation-theorems:case-3",
+      "title": "Three independent basics",
+      "role": "original_guided_example",
+      "question": "Three independent basics",
+      "setting": "A permissions ladder is encoded by the basic permissions it contains. Order constraints between basics determine which subsets are allowed, so the representation retains the original meet and join.",
+      "assumptions": [
+        "Use exactly the stated case givens: Source is the power-set lattice of a three-element set."
+      ],
+      "inputs": {
+        "description": "Source is the power-set lattice of a three-element set."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "J\\text{ consists of its three singleton sets}",
+          "reason": "Take unions of the chosen singleton atoms."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{there are }2^3=8\\text{ order ideals}",
+          "reason": "The singleton basics reconstruct every subset."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{there are }2^3=8\\text{ order ideals}"
+      },
+      "interpretation": "The singleton basics reconstruct every subset.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{there are }2^3=8\\text{ order ideals}"
+      },
+      "limits": "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The source lattice is finite and distributive.",
+        "Join-irreducibles exclude the least element.",
+        "An order ideal here is a downward-closed subset, including the empty subset.",
+        "Representation means operation-preserving bijection, not just equal element counts."
+      ]
+    },
+    {
+      "id": "math:example:representation-theorems:case-4",
+      "title": "A four-level chain",
+      "role": "original_guided_example",
+      "question": "A four-level chain",
+      "setting": "A permissions ladder is encoded by the basic permissions it contains. Order constraints between basics determine which subsets are allowed, so the representation retains the original meet and join.",
+      "assumptions": [
+        "Use exactly the stated case givens: Source has 0 < a < b < 1."
+      ],
+      "inputs": {
+        "description": "Source has 0 < a < b < 1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "J=\\{a,b,1\\}\\text{ in a chain}",
+          "reason": "Enforce downward closure at every selected point."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{order ideals are }\\varnothing,\\{a\\},\\{a,b\\},\\{a,b,1\\}",
+          "reason": "Only initial segments are permitted."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{order ideals are }\\varnothing,\\{a\\},\\{a,b\\},\\{a,b,1\\}"
+      },
+      "interpretation": "Only initial segments are permitted.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{order ideals are }\\varnothing,\\{a\\},\\{a,b\\},\\{a,b,1\\}"
+      },
+      "limits": "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The source lattice is finite and distributive.",
+        "Join-irreducibles exclude the least element.",
+        "An order ideal here is a downward-closed subset, including the empty subset.",
+        "Representation means operation-preserving bijection, not just equal element counts."
+      ]
+    },
+    {
+      "id": "math:example:representation-theorems:case-5",
+      "title": "A branching constraint",
+      "role": "original_guided_example",
+      "question": "A branching constraint",
+      "setting": "A permissions ladder is encoded by the basic permissions it contains. Order constraints between basics determine which subsets are allowed, so the representation retains the original meet and join.",
+      "assumptions": [
+        "Use exactly the stated case givens: Take poset p < q and p < r with q,r incomparable."
+      ],
+      "inputs": {
+        "description": "Take poset p < q and p < r with q,r incomparable."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\varnothing,\\{p\\},\\{p,q\\},\\{p,r\\},\\{p,q,r\\}",
+          "reason": "List all downward-closed subsets and use intersection and union."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{these five ideals form a distributive lattice}",
+          "reason": "Neither {q} nor {r} alone is allowed because its prerequisite p is missing."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{these five ideals form a distributive lattice}"
+      },
+      "interpretation": "Neither {q} nor {r} alone is allowed because its prerequisite p is missing.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{these five ideals form a distributive lattice}"
+      },
+      "limits": "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The source lattice is finite and distributive.",
+        "Join-irreducibles exclude the least element.",
+        "An order ideal here is a downward-closed subset, including the empty subset.",
+        "Representation means operation-preserving bijection, not just equal element counts."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-representation-theorems-join-irreducible-element",
+      "title": "Join-irreducible element",
+      "definition": "A nonzero lattice element j such that j = a join b implies j = a or j = b.",
+      "example": "Every nonzero element of a finite chain is join-irreducible.",
+      "symbols": []
+    },
+    {
+      "id": "local-representation-theorems-order-ideal-of-a-poset",
+      "title": "Order ideal of a poset",
+      "definition": "A downward-closed subset of a partially ordered set.",
+      "example": "{p,q} is an order ideal when p < q and p < r.",
+      "symbols": []
+    },
+    {
+      "id": "local-representation-theorems-lattice-isomorphism",
+      "title": "Lattice isomorphism",
+      "definition": "A bijection preserving meet and join in both directions.",
+      "example": "Mapping a chain level to the join-irreducibles below it gives the displayed finite-chain isomorphism.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:partial-order",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:lattice-distributivity",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:representation-theorems",
+    "renderer_id": "representation-theorems-visual-model",
+    "renderer_version": "1",
+    "model_id": "representation-theorems-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:representation-theorems:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A three-level chain",
+          "case-2": "Two independent basics",
+          "case-3": "Three independent basics",
+          "case-4": "A four-level chain",
+          "case-5": "A branching constraint"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When can an abstract finite distributive lattice become a lattice of subsets?",
+      "answer": "A finite distributive lattice is isomorphic to the lattice of order ideals of its nonzero join-irreducible elements. Each element is represented by the join-irreducibles below it. The finiteness and distributivity hypotheses matter; arbitrary lattices do not have this particular representation."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A three-level chain",
+      "mapping": "Intersection and union reproduce minimum and maximum.",
+      "limitations": "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:representation-theorems:case-1"
+    },
+    {
+      "context": "Two independent basics",
+      "mapping": "Every subset of an antichain is downward closed.",
+      "limitations": "The finite distributive representation theorem is stated and illustrated, not proved in full. Infinite representation theorems and nondistributive lattices require different hypotheses or constructions.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:representation-theorems:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:representation-theorems"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

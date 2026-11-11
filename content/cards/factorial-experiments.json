@@ -1,0 +1,645 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:factorial-experiments",
+  "slug": "factorial-experiments",
+  "type": "concept",
+  "title": "Factorial experiments",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "factorial experiments"
+  ],
+  "branches": [
+    "experimental-design"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Does one factor change its effect when another factor changes?",
+  "meaning": "A factorial design crosses levels of factors so their combinations are represented. In a two-by-two layout, an interaction is a difference of differences: it asks whether changing A has the same effect at each B level. Averaged main effects alone can conceal that dependence.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:experimental-design",
+      "math:concept:multiway-classification"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional packing study crosses two label settings with two shelf settings. Four assigned cell means feed two within-shelf differences and then their interaction.",
+    "formal_latex": "I=(\\mu_{11}-\\mu_{01})-(\\mu_{10}-\\mu_{00})",
+    "signature": {
+      "I": "A-by-B interaction in the declared difference-of-differences orientation",
+      "\\mu_{ab}": "model mean at A level a and B level b",
+      "\\Delta_A": "simple A effect at a specified B level",
+      "\\bar\\Delta_A": "equally weighted average of the two simple A effects",
+      "A": "first factor label, with levels zero and one",
+      "B": "second factor label, with levels zero and one"
+    },
+    "conditions": [
+      "Two factors each have levels zero and one; cell subscripts list A first and B second.",
+      "Examples supply cell means rather than estimating them from unreported observations.",
+      "Inference needs appropriate independent randomization units and replication."
+    ],
+    "domain_notes": "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:factorial-experiments"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Factorial experiments",
+    "expression_latex": "I=(\\mu_{11}-\\mu_{01})-(\\mu_{10}-\\mu_{00})",
+    "formation_rule": "A factorial design crosses levels of factors so their combinations are represented. In a two-by-two layout, an interaction is a difference of differences: it asks whether changing A has the same effect at each B level. Averaged main effects alone can conceal that dependence.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "I",
+        "role": "A-by-B interaction in the declared difference-of-differences orientation",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mu_{ab}",
+        "role": "model mean at A level a and B level b",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\Delta_A",
+        "role": "simple A effect at a specified B level",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar\\Delta_A",
+        "role": "equally weighted average of the two simple A effects",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A",
+        "role": "first factor label, with levels zero and one",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "B",
+        "role": "second factor label, with levels zero and one",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:factorial-experiments:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "I=(\\mu_{11}-\\mu_{01})-(\\mu_{10}-\\mu_{00})",
+          "scope_ref": "scope:factorial-experiments"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:factorial-experiments",
+          "kind": "guidedConcept",
+          "domain_condition": "Two factors each have levels zero and one; cell subscripts list A first and B second. Examples supply cell means rather than estimating them from unreported observations. Inference needs appropriate independent randomization units and replication."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Retain all four combinations.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Two factors each have levels zero and one; cell subscripts list A first and B second. Examples supply cell means rather than estimating them from unreported observations. Inference needs appropriate independent randomization units and replication.",
+      "derivation": "\\mu_{00},\\mu_{10},\\mu_{01},\\mu_{11}"
+    },
+    {
+      "claim": "Compute a simple A difference at each B level.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Two factors each have levels zero and one; cell subscripts list A first and B second. Examples supply cell means rather than estimating them from unreported observations. Inference needs appropriate independent randomization units and replication.",
+      "derivation": "\\Delta_A(B=0)=\\mu_{10}-\\mu_{00}"
+    },
+    {
+      "claim": "Interaction measures how the simple difference changes.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Two factors each have levels zero and one; cell subscripts list A first and B second. Examples supply cell means rather than estimating them from unreported observations. Inference needs appropriate independent randomization units and replication.",
+      "derivation": "I=\\Delta_A(B=1)-\\Delta_A(B=0)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:factorial-experiments:case-1",
+      "title": "Four cell means 10,12,13,15",
+      "role": "original_guided_example",
+      "question": "Four cell means 10,12,13,15",
+      "setting": "A fictional packing study crosses two label settings with two shelf settings. Four assigned cell means feed two within-shelf differences and then their interaction.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assigned 2×2 cell means in order (A0B0,A1B0,A0B1,A1B1)=(10, 12, 13, 15); common outcome unit."
+      ],
+      "inputs": {
+        "description": "Assigned 2×2 cell means in order (A0B0,A1B0,A0B1,A1B1)=(10, 12, 13, 15); common outcome unit."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta_A(B=0)=12-10=2,\\quad\\Delta_A(B=1)=15-13=2",
+          "reason": "Compare A within each fixed B level."
+        },
+        {
+          "index": 2,
+          "expression": "I=(2)-(2)=0",
+          "reason": "Interaction is the difference between those simple effects."
+        }
+      ],
+      "result": {
+        "conclusion": "A effects 2 and 2; interaction 0 outcome units."
+      },
+      "interpretation": "The supplied cell means describe the model; sampling uncertainty and causal interpretation require an assignment and replication design.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A effects 2 and 2; interaction 0 outcome units."
+      },
+      "limits": "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Two factors each have levels zero and one; cell subscripts list A first and B second.",
+        "Examples supply cell means rather than estimating them from unreported observations.",
+        "Inference needs appropriate independent randomization units and replication."
+      ]
+    },
+    {
+      "id": "math:example:factorial-experiments:case-2",
+      "title": "Four cell means 10,12,13,19",
+      "role": "original_guided_example",
+      "question": "Four cell means 10,12,13,19",
+      "setting": "A fictional packing study crosses two label settings with two shelf settings. Four assigned cell means feed two within-shelf differences and then their interaction.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assigned 2×2 cell means in order (A0B0,A1B0,A0B1,A1B1)=(10, 12, 13, 19); common outcome unit."
+      ],
+      "inputs": {
+        "description": "Assigned 2×2 cell means in order (A0B0,A1B0,A0B1,A1B1)=(10, 12, 13, 19); common outcome unit."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta_A(B=0)=12-10=2,\\quad\\Delta_A(B=1)=19-13=6",
+          "reason": "Compare A within each fixed B level."
+        },
+        {
+          "index": 2,
+          "expression": "I=(6)-(2)=4",
+          "reason": "Interaction is the difference between those simple effects."
+        }
+      ],
+      "result": {
+        "conclusion": "A effects 2 and 6; interaction 4 outcome units."
+      },
+      "interpretation": "The supplied cell means describe the model; sampling uncertainty and causal interpretation require an assignment and replication design.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A effects 2 and 6; interaction 4 outcome units."
+      },
+      "limits": "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Two factors each have levels zero and one; cell subscripts list A first and B second.",
+        "Examples supply cell means rather than estimating them from unreported observations.",
+        "Inference needs appropriate independent randomization units and replication."
+      ]
+    },
+    {
+      "id": "math:example:factorial-experiments:case-3",
+      "title": "Four cell means 10,14,13,13",
+      "role": "original_guided_example",
+      "question": "Four cell means 10,14,13,13",
+      "setting": "A fictional packing study crosses two label settings with two shelf settings. Four assigned cell means feed two within-shelf differences and then their interaction.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assigned 2×2 cell means in order (A0B0,A1B0,A0B1,A1B1)=(10, 14, 13, 13); common outcome unit."
+      ],
+      "inputs": {
+        "description": "Assigned 2×2 cell means in order (A0B0,A1B0,A0B1,A1B1)=(10, 14, 13, 13); common outcome unit."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta_A(B=0)=14-10=4,\\quad\\Delta_A(B=1)=13-13=0",
+          "reason": "Compare A within each fixed B level."
+        },
+        {
+          "index": 2,
+          "expression": "I=(0)-(4)=-4",
+          "reason": "Interaction is the difference between those simple effects."
+        }
+      ],
+      "result": {
+        "conclusion": "A effects 4 and 0; interaction -4 outcome units."
+      },
+      "interpretation": "The supplied cell means describe the model; sampling uncertainty and causal interpretation require an assignment and replication design.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A effects 4 and 0; interaction -4 outcome units."
+      },
+      "limits": "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Two factors each have levels zero and one; cell subscripts list A first and B second.",
+        "Examples supply cell means rather than estimating them from unreported observations.",
+        "Inference needs appropriate independent randomization units and replication."
+      ]
+    },
+    {
+      "id": "math:example:factorial-experiments:case-4",
+      "title": "Recover a missing cell mean",
+      "role": "original_guided_example",
+      "question": "Recover a missing cell mean",
+      "setting": "A fictional packing study crosses two label settings with two shelf settings. Four assigned cell means feed two within-shelf differences and then their interaction.",
+      "assumptions": [
+        "Use exactly the stated case givens: Given μ00=10, μ10=12, μ01=13 and target interaction I=3."
+      ],
+      "inputs": {
+        "description": "Given μ00=10, μ10=12, μ01=13 and target interaction I=3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "3=(\\mu_{11}-13)-(12-10)",
+          "reason": "Substitute known cell means in the difference-of-differences definition."
+        },
+        {
+          "index": 2,
+          "expression": "\\mu_{11}=3+13+2=18",
+          "reason": "Recover the fourth mean."
+        }
+      ],
+      "result": {
+        "conclusion": "Required μ11=18."
+      },
+      "interpretation": "The reverse relation preserves the declared factor and subtraction orientations.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Required μ11=18."
+      },
+      "limits": "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Two factors each have levels zero and one; cell subscripts list A first and B second.",
+        "Examples supply cell means rather than estimating them from unreported observations.",
+        "Inference needs appropriate independent randomization units and replication."
+      ]
+    },
+    {
+      "id": "math:example:factorial-experiments:case-5",
+      "title": "An average zero effect can hide opposite effects",
+      "role": "original_guided_example",
+      "question": "An average zero effect can hide opposite effects",
+      "setting": "A fictional packing study crosses two label settings with two shelf settings. Four assigned cell means feed two within-shelf differences and then their interaction.",
+      "assumptions": [
+        "Use exactly the stated case givens: Cell means (μ00,μ10,μ01,μ11)=(10,12,14,12), with equal weighting of B levels."
+      ],
+      "inputs": {
+        "description": "Cell means (μ00,μ10,μ01,μ11)=(10,12,14,12), with equal weighting of B levels."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta_A(B=0)=2,\\quad\\Delta_A(B=1)=-2",
+          "reason": "A has opposite simple effects at the two B levels."
+        },
+        {
+          "index": 2,
+          "expression": "\\bar\\Delta_A=(2-2)/2=0,\\quad I=-2-2=-4",
+          "reason": "Separate the equally weighted main effect from the interaction."
+        }
+      ],
+      "result": {
+        "conclusion": "Average A effect zero, with nonzero simple effects and interaction −4."
+      },
+      "interpretation": "An averaged comparison can conceal factor-dependent behavior; equal weighting is explicitly part of this summary.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Average A effect zero, with nonzero simple effects and interaction −4."
+      },
+      "limits": "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Two factors each have levels zero and one; cell subscripts list A first and B second.",
+        "Examples supply cell means rather than estimating them from unreported observations.",
+        "Inference needs appropriate independent randomization units and replication."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-prep-factorial-experiments-factorial-crossing",
+      "title": "Factorial crossing",
+      "definition": "Representation of all combinations of the chosen factor levels.",
+      "example": "Two binary factors create four treatment combinations.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-factorial-experiments-simple-effect",
+      "title": "Simple effect",
+      "definition": "A factor contrast evaluated at a fixed level of another factor.",
+      "example": "A1 minus A0 at B0 is μ10−μ00.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-factorial-experiments-interaction",
+      "title": "Factor interaction",
+      "definition": "Dependence of one factor’s contrast on another factor’s level.",
+      "example": "Simple effects two and six give interaction four in the declared orientation.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:experimental-design",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:multiway-classification",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:factorial-experiments",
+    "renderer_id": "factorial-experiments-visual-model",
+    "renderer_version": "1",
+    "model_id": "factorial-experiments-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:factorial-experiments:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Four cell means 10,12,13,15",
+          "case-2": "Four cell means 10,12,13,19",
+          "case-3": "Four cell means 10,14,13,13",
+          "case-4": "Recover a missing cell mean",
+          "case-5": "An average zero effect can hide opposite effects"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Does one factor change its effect when another factor changes?",
+      "answer": "A factorial design crosses levels of factors so their combinations are represented. In a two-by-two layout, an interaction is a difference of differences: it asks whether changing A has the same effect at each B level. Averaged main effects alone can conceal that dependence."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Four cell means 10,12,13,15",
+      "mapping": "The supplied cell means describe the model; sampling uncertainty and causal interpretation require an assignment and replication design.",
+      "limitations": "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:factorial-experiments:case-1"
+    },
+    {
+      "context": "Four cell means 10,12,13,19",
+      "mapping": "The supplied cell means describe the model; sampling uncertainty and causal interpretation require an assignment and replication design.",
+      "limitations": "The finite cell examples neither establish general additivity nor supply ANOVA tests, treatment recommendations or causal estimates without a study design.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:factorial-experiments:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:factorial-experiments"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

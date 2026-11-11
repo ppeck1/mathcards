@@ -1,0 +1,3618 @@
+{
+  "formatVersion": 1,
+  "policy": "Local offline draft preparation introductions. No publication and no claim of complete textbook treatment or external verification.",
+  "records": [
+    {
+      "id": "information-theory",
+      "title": "Information theory",
+      "domain": "information",
+      "question": "How much does a received signal tell us about the source?",
+      "meaning": "Information theory supplies mathematical models of sources, signals, uncertainty, and communication. In a finite channel, mutual information compares uncertainty about the source before and after observing the output. A changed symbol is not automatically lost information: a known reversible change can preserve every distinction.",
+      "setting": "A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.",
+      "formal": "I(X;Y)=H(X)-H(X\\mid Y)",
+      "symbols": [
+        {
+          "token": "X",
+          "meaning": "source random variable"
+        },
+        {
+          "token": "Y",
+          "meaning": "received random variable"
+        },
+        {
+          "token": "I(X;Y)",
+          "meaning": "mutual information of the declared source and output",
+          "callable": true,
+          "aliases": [
+            "I(X,Y)"
+          ]
+        },
+        {
+          "token": "H(X)",
+          "meaning": "Shannon entropy of the source in bits",
+          "callable": true
+        },
+        {
+          "token": "H(X\\mid Y)",
+          "meaning": "conditional entropy: average remaining source uncertainty after observing the output",
+          "aliases": [
+            "H(X|Y)"
+          ]
+        },
+        {
+          "token": "P",
+          "meaning": "probability under the declared finite source and channel distribution",
+          "callable": true
+        },
+        {
+          "token": "x",
+          "meaning": "one possible value of the source variable X"
+        },
+        {
+          "token": "y",
+          "meaning": "one possible value of the received variable Y"
+        }
+      ],
+      "conditions": [
+        "The examples use a uniformly distributed binary source unless specified otherwise.",
+        "The complete channel rule is declared; entropy uses base-two logarithms.",
+        "Conditional entropy averages over received outcomes, including any erasure symbol."
+      ],
+      "explanation": [
+        {
+          "label": "Describe the source",
+          "text": "Two equally likely statuses supply one bit of source uncertainty.",
+          "formula": "H(X)=1"
+        },
+        {
+          "label": "Describe the channel",
+          "text": "The receiver may preserve, merge, or erase distinctions.",
+          "formula": "P(Y=y\\mid X=x)"
+        },
+        {
+          "label": "Compare uncertainty",
+          "text": "Subtract the average uncertainty left after reception.",
+          "formula": "I(X;Y)=H(X)-H(X\\mid Y)"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Source status",
+            "detail": "One equally likely binary choice.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Channel rule",
+            "detail": "The declared mapping or conditional distribution.",
+            "stage": 2
+          },
+          {
+            "id": "3",
+            "label": "Received status",
+            "detail": "The output can be ambiguous.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Information retained",
+            "detail": "Compare source and conditional uncertainty.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "transmit"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "produce output"
+          },
+          {
+            "from": "1",
+            "to": "4",
+            "label": "initial uncertainty"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "remaining uncertainty"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A noiseless status",
+          "inputs": "The receiver sees exactly the sent bit.",
+          "steps": [
+            {
+              "expression": "H(X)=1 bit",
+              "reason": "The binary source is uniform."
+            },
+            {
+              "expression": "H(X|Y)=0; I=1−0=1 bit",
+              "reason": "The received bit identifies the sent bit."
+            }
+          ],
+          "result": "One bit retained.",
+          "interpretation": "Perfect distinction preservation resolves all source uncertainty."
+        },
+        {
+          "title": "A constant output",
+          "inputs": "The receiver always sees zero, whatever was sent.",
+          "steps": [
+            {
+              "expression": "H(X)=1 bit",
+              "reason": "The input is still a uniform bit."
+            },
+            {
+              "expression": "H(X|Y)=1; I=1−1=0",
+              "reason": "The single output does not distinguish the input choices."
+            }
+          ],
+          "result": "Zero bits retained.",
+          "interpretation": "A stable received signal can be uninformative about the source."
+        },
+        {
+          "title": "A fully random replacement",
+          "inputs": "Output is an independent fair bit.",
+          "steps": [
+            {
+              "expression": "For either output, source probabilities remain1/2 and1/2",
+              "reason": "Independence prevents an update about the source."
+            },
+            {
+              "expression": "H(X|Y)=1; I=0",
+              "reason": "All initial source uncertainty remains."
+            }
+          ],
+          "result": "Mutual information0.",
+          "interpretation": "An output’s own variability is not the same as information about the input."
+        },
+        {
+          "title": "Always invert the bit",
+          "inputs": "Y=1−X, and the receiver knows this rule.",
+          "steps": [
+            {
+              "expression": "X=1−Y",
+              "reason": "The channel has an exact inverse."
+            },
+            {
+              "expression": "H(X|Y)=0; I=1 bit",
+              "reason": "The output still identifies the source."
+            }
+          ],
+          "result": "One bit retained.",
+          "interpretation": "Changing every symbol can preserve all information when the change is reversible."
+        },
+        {
+          "title": "An explicit erasure",
+          "inputs": "Independently erase with probability0.25; otherwise deliver X exactly; the erasure is visibly marked.",
+          "steps": [
+            {
+              "expression": "Remaining uncertainty=0.25×1+0.75×0=0.25 bit",
+              "reason": "Only erased outputs leave the source unresolved."
+            },
+            {
+              "expression": "I=1−0.25=0.75 bit",
+              "reason": "Average over the channel outcomes."
+            }
+          ],
+          "result": "Mutual information0.75 bit per use.",
+          "interpretation": "The visible erasure marker and the declared independence assumption matter."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-information-theory-preparation-source",
+          "title": "Source",
+          "definition": "A model specifying which messages occur and with what probabilities.",
+          "example": "The two statuses are equally likely.",
+          "symbols": []
+        },
+        {
+          "id": "local-information-theory-preparation-channel",
+          "title": "Channel",
+          "definition": "A declared conditional rule from source symbols to received outcomes.",
+          "example": "An erasure channel sometimes replaces a bit with a marked blank.",
+          "symbols": []
+        },
+        {
+          "id": "local-information-theory-preparation-conditional-uncertainty",
+          "title": "Conditional uncertainty",
+          "definition": "Average uncertainty left about one variable after another is observed.",
+          "example": "A marked erasure leaves one bit unresolved.",
+          "symbols": []
+        },
+        {
+          "id": "local-information-theory-preparation-mutual-information",
+          "title": "Mutual information",
+          "definition": "The reduction in source entropy associated with observing a second variable.",
+          "example": "A reversible bit inversion retains one bit for a uniform source.",
+          "symbols": []
+        }
+      ],
+      "limits": "These finite examples do not establish a channel-capacity theorem, coding theorem, semantic meaning measure, or empirical communication rate.",
+      "prerequisites": [
+        "probability-distribution",
+        "entropy"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "information-and-entropy",
+      "title": "Information and entropy",
+      "domain": "information",
+      "question": "When do uncertainty in bits and physical entropy describe the same count?",
+      "meaning": "Shannon entropy measures uncertainty in a declared probability model. Thermodynamic entropy is a physical state quantity with units of energy per temperature. In a special equally weighted microstate model their counting expressions are related by a unit conversion, but an arbitrary message distribution is not automatically a thermodynamic state.",
+      "setting": "An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.",
+      "formal": "H=-\\sum_i p_i\\log_2p_i,\\qquad S=k_{\\mathrm B}\\ln\\Omega\\ \\text{for the stated equal-microstate model}",
+      "symbols": [
+        {
+          "token": "H",
+          "meaning": "Shannon entropy in bits for the specified distribution"
+        },
+        {
+          "token": "p_i",
+          "meaning": "probability of outcome i"
+        },
+        {
+          "token": "S",
+          "meaning": "physical entropy in the stated equal-microstate model"
+        },
+        {
+          "token": "k_{\\mathrm B}",
+          "meaning": "Boltzmann constant, carrying physical entropy units"
+        },
+        {
+          "token": "\\Omega",
+          "meaning": "number of equally weighted accessible microstates in the declared physical model"
+        },
+        {
+          "token": "\\log_2",
+          "meaning": "base-two logarithm",
+          "callable": true
+        }
+      ],
+      "conditions": [
+        "Probabilities are nonnegative and sum to one; a zero-probability contribution is defined as zero.",
+        "The physical relation is restricted to the declared equal-microstate counting model.",
+        "Labels alone supply no physical energies, temperature, accessibility, or entropy measurement."
+      ],
+      "explanation": [
+        {
+          "label": "State the probabilities",
+          "text": "A list of possible symbols is not yet a probability distribution.",
+          "formula": "\\sum_i p_i=1"
+        },
+        {
+          "label": "Sum uncertainty",
+          "text": "Weight each logarithmic surprise by its probability.",
+          "formula": "H=-\\sum_i p_i\\log_2p_i"
+        },
+        {
+          "label": "Check the physical bridge",
+          "text": "Only under the supplied microstate assumptions does the counting conversion apply.",
+          "formula": "S=k_{\\mathrm B}\\ln2\\,H\\quad\\text{for equal microstates}"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Possible outcomes",
+            "detail": "The archive declares which alternatives exist.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Probability weights",
+            "detail": "The model supplies their relative chances.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Shannon entropy",
+            "detail": "Weighted logarithms give uncertainty in bits.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Physical interpretation",
+            "detail": "A separate microstate model supplies physical units.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "assign probabilities"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "weight surprises"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "requires extra model"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Four uniform labels",
+          "inputs": "Four outcomes each have probability1/4.",
+          "steps": [
+            {
+              "expression": "Each surprise=−log2(1/4)=2 bits",
+              "reason": "All four outcomes have the same surprise."
+            },
+            {
+              "expression": "H=4×(1/4)×2=2 bits",
+              "reason": "Weight and add the contributions."
+            }
+          ],
+          "result": "Shannon entropy2 bits.",
+          "interpretation": "The result describes this probability distribution, not a measured physical sample."
+        },
+        {
+          "title": "A biased choice",
+          "inputs": "Probabilities are0.75 and0.25.",
+          "steps": [
+            {
+              "expression": "Contributions≈0.31128 and0.5 bits",
+              "reason": "Compute −p log2(p) separately."
+            },
+            {
+              "expression": "H≈0.81128 bit",
+              "reason": "Add the two contributions."
+            }
+          ],
+          "result": "Entropy below one bit.",
+          "interpretation": "Two possible labels need not carry one bit of average uncertainty."
+        },
+        {
+          "title": "A certain label",
+          "inputs": "One outcome has probability1 and all others0.",
+          "steps": [
+            {
+              "expression": "−1×log2(1)=0",
+              "reason": "The certain event has no surprise."
+            },
+            {
+              "expression": "Zero-probability terms contribute0; H=0",
+              "reason": "Use the declared continuous-limit convention."
+            }
+          ],
+          "result": "Entropy0.",
+          "interpretation": "Unused possibilities do not add uncertainty to this distribution."
+        },
+        {
+          "title": "Merge outcomes",
+          "inputs": "Four uniform labels are grouped into two equally sized visible categories.",
+          "steps": [
+            {
+              "expression": "Each category has probability1/2",
+              "reason": "Add the probabilities within a category."
+            },
+            {
+              "expression": "H(category)=1 bit rather than2",
+              "reason": "The readout discards which member of each pair occurred."
+            }
+          ],
+          "result": "One bit remains in the coarse record.",
+          "interpretation": "Changing the reported distinctions changes entropy."
+        },
+        {
+          "title": "Declare physical microstates",
+          "inputs": "Exactly four equally weighted accessible microstates; use the stated counting model.",
+          "steps": [
+            {
+              "expression": "H=log2(4)=2 bits",
+              "reason": "The uniform microstate distribution has two bits of uncertainty."
+            },
+            {
+              "expression": "S=kB ln4=2 kB ln2",
+              "reason": "Convert the logarithm base and include physical units."
+            }
+          ],
+          "result": "S=2 kB ln2 under this model.",
+          "interpretation": "This bridge requires the microstate interpretation; four arbitrary message names do not establish a physical entropy."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-information-and-entropy-preparation-shannon-entropy",
+          "title": "Shannon entropy",
+          "definition": "The probability-weighted logarithmic uncertainty of a specified distribution.",
+          "example": "Four uniform alternatives give two bits.",
+          "symbols": []
+        },
+        {
+          "id": "local-information-and-entropy-preparation-microstate",
+          "title": "Microstate",
+          "definition": "A fully specified physical state at the resolution used by a statistical model.",
+          "example": "The physical example explicitly assumes four accessible microstates.",
+          "symbols": []
+        },
+        {
+          "id": "local-information-and-entropy-preparation-entropy-units",
+          "title": "Entropy units",
+          "definition": "The units distinguishing a physical entropy from a dimensionless logarithmic count.",
+          "example": "Boltzmann constant converts the counting expression to physical entropy units.",
+          "symbols": []
+        },
+        {
+          "id": "local-information-and-entropy-preparation-coarse-record",
+          "title": "Coarse record",
+          "definition": "An observation that merges some underlying alternatives.",
+          "example": "A left/right category hides which of two wells was occupied.",
+          "symbols": []
+        }
+      ],
+      "limits": "The card does not equate all uses of the word entropy, derive thermodynamics from a message count, or establish the validity of a microstate model for a real substance.",
+      "prerequisites": [
+        "entropy",
+        "heat-balance"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "bits",
+      "title": "Bits",
+      "domain": "information",
+      "question": "Is a stored binary digit always one bit of uncertainty?",
+      "meaning": "A binary digit has two allowed values, while a bit as an information unit measures a logarithmic distinction. A register of n binary positions can represent 2 to the n patterns. Its actual uncertainty can be smaller when patterns are biased, dependent, or already known.",
+      "setting": "A locker panel stores binary labels. Count how many labels fit, then compare independent positions with an exact duplicate of the first position.",
+      "formal": "M=2^n,\\qquad n_{\\min}=\\lceil\\log_2 M\\rceil\\ \\text{for fixed-length binary labels}",
+      "symbols": [
+        {
+          "token": "M",
+          "meaning": "number of distinct labels required or available"
+        },
+        {
+          "token": "n",
+          "meaning": "number of binary positions"
+        },
+        {
+          "token": "n_{\\min}",
+          "meaning": "smallest fixed binary length able to distinguish M labels"
+        },
+        {
+          "token": "\\lceil\\log_2 M\\rceil",
+          "meaning": "round the base-two logarithm upward to an integer"
+        },
+        {
+          "token": "H",
+          "meaning": "Shannon entropy in bits under the declared joint distribution",
+          "callable": true
+        },
+        {
+          "token": "X",
+          "meaning": "the fair source bit duplicated in the two-position example"
+        }
+      ],
+      "conditions": [
+        "M is a positive integer and n is a nonnegative integer.",
+        "Capacity counts allow every zero-or-one pattern.",
+        "The fixed-length bound assumes distinct labels must receive distinct patterns.",
+        "Entropy examples state the joint probability model separately from register size."
+      ],
+      "explanation": [
+        {
+          "label": "Count patterns",
+          "text": "Each binary position supplies two possible states.",
+          "formula": "M=2^n"
+        },
+        {
+          "label": "Fit a label set",
+          "text": "Use enough integer positions for every required label.",
+          "formula": "2^n\\ge M"
+        },
+        {
+          "label": "Check actual uncertainty",
+          "text": "Dependent or biased positions need not add independent bits.",
+          "formula": "H(X,X)=H(X)"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Binary positions",
+            "detail": "Each position permits zero or one.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Pattern capacity",
+            "detail": "Independent choices of representation form all bit strings.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Fixed label length",
+            "detail": "Round upward when the required label count is not a power of two.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Uncertainty model",
+            "detail": "Probabilities and dependence determine entropy.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "combine positions"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "fit labels"
+          },
+          {
+            "from": "1",
+            "to": "4",
+            "label": "assign distribution"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Three positions",
+          "inputs": "A register has three binary positions.",
+          "steps": [
+            {
+              "expression": "2×2×2=8",
+              "reason": "Combine the two choices per position."
+            },
+            {
+              "expression": "All patterns from000 through111 fit",
+              "reason": "Every fixed three-position binary pattern is permitted."
+            }
+          ],
+          "result": "Capacity8 labels.",
+          "interpretation": "Capacity counts possible representations before probabilities are specified."
+        },
+        {
+          "title": "Eight distinct lockers",
+          "inputs": "Use fixed-length binary labels for eight lockers.",
+          "steps": [
+            {
+              "expression": "log2(8)=3",
+              "reason": "Find the exact binary exponent."
+            },
+            {
+              "expression": "2³=8",
+              "reason": "Three positions distinguish every locker."
+            }
+          ],
+          "result": "Minimum3 positions.",
+          "interpretation": "A full power-of-two label set fits exactly."
+        },
+        {
+          "title": "Ten distinct lockers",
+          "inputs": "Use fixed-length binary labels for ten lockers.",
+          "steps": [
+            {
+              "expression": "2³=8<10≤16=2⁴",
+              "reason": "Three positions fail while four suffice."
+            },
+            {
+              "expression": "ceil(log2(10))=4",
+              "reason": "Round the required real-valued logarithm upward."
+            }
+          ],
+          "result": "Minimum4 positions.",
+          "interpretation": "Unused binary patterns are normal when the label count is not a power of two."
+        },
+        {
+          "title": "Two copied positions",
+          "inputs": "The first bit is fair; the second is always an exact copy.",
+          "steps": [
+            {
+              "expression": "Only00 and11 can occur",
+              "reason": "The joint distribution excludes01 and10."
+            },
+            {
+              "expression": "H=log2(2)=1 bit",
+              "reason": "The two permitted patterns are equally likely."
+            }
+          ],
+          "result": "Two stored digits, one bit of uncertainty.",
+          "interpretation": "Register width and independent information are different counts."
+        },
+        {
+          "title": "One biased position",
+          "inputs": "A binary digit is1 with probability0.9 and0 with probability0.1.",
+          "steps": [
+            {
+              "expression": "H=−0.9 log2(0.9)−0.1 log2(0.1)",
+              "reason": "Use the declared probabilities, not just alphabet size."
+            },
+            {
+              "expression": "H≈0.469 bit",
+              "reason": "Add the weighted contributions."
+            }
+          ],
+          "result": "Capacity one binary position; uncertainty about0.469 bit.",
+          "interpretation": "A bit-valued variable need not have one full bit of entropy."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-bits-preparation-binary-digit",
+          "title": "Binary digit",
+          "definition": "A value restricted to two symbols, conventionally zero and one.",
+          "example": "A stored position can display0 or1.",
+          "symbols": []
+        },
+        {
+          "id": "local-bits-preparation-register-width",
+          "title": "Register width",
+          "definition": "The number of positions used in a fixed-length stored representation.",
+          "example": "A three-position label has width three.",
+          "symbols": []
+        },
+        {
+          "id": "local-bits-preparation-information-bit",
+          "title": "Information bit",
+          "definition": "The unit arising from base-two logarithmic uncertainty.",
+          "example": "Two equally likely alternatives have one bit of entropy.",
+          "symbols": []
+        },
+        {
+          "id": "local-bits-preparation-fixed-length-label",
+          "title": "Fixed-length label",
+          "definition": "An identifier representation using the same number of positions for every item.",
+          "example": "Ten lockers need four binary positions under this rule.",
+          "symbols": []
+        }
+      ],
+      "limits": "The counts do not specify physical memory size, file overhead, channel coding, or the probabilities of an actual device’s states.",
+      "prerequisites": [
+        "numeral-system",
+        "entropy"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "coding",
+      "title": "Coding",
+      "domain": "information",
+      "question": "What does an extra parity position detect, and what can it miss?",
+      "meaning": "A code maps source messages into signal patterns under an agreed rule. Redundant patterns can reveal some errors. A single even-parity position detects one changed bit in the stated block, but it neither uniquely corrects every one-bit error nor detects every two-bit error.",
+      "setting": "A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks.",
+      "formal": "C(a,b)=(a,b,(a+b)\\bmod2)",
+      "symbols": [
+        {
+          "token": "C",
+          "meaning": "the declared even-parity encoding function",
+          "callable": true
+        },
+        {
+          "token": "a",
+          "meaning": "first source bit"
+        },
+        {
+          "token": "b",
+          "meaning": "second source bit"
+        },
+        {
+          "token": "\\bmod2",
+          "meaning": "remainder after division by two"
+        },
+        {
+          "token": "p",
+          "meaning": "the appended even-parity bit"
+        },
+        {
+          "token": "C(a,b)",
+          "meaning": "the codeword assigned by the declared parity encoder to source pair a,b",
+          "callable": true
+        },
+        {
+          "token": "C(1,0)",
+          "meaning": "the particular encoded block101 assigned to source pair1,0",
+          "callable": true
+        },
+        {
+          "token": "C(0,1)",
+          "meaning": "the particular encoded block011 assigned to source pair0,1",
+          "callable": true
+        }
+      ],
+      "conditions": [
+        "The source message contains exactly two bits and the transmitted block three bits.",
+        "The code uses even total parity.",
+        "The receiver knows the block boundary and the code; timing errors are omitted."
+      ],
+      "explanation": [
+        {
+          "label": "Encode a message",
+          "text": "Keep the source bits and append the chosen parity bit.",
+          "formula": "p=(a+b)\\bmod2"
+        },
+        {
+          "label": "Check a received block",
+          "text": "A valid block has even total parity.",
+          "formula": "(a+b+p)\\bmod2=0"
+        },
+        {
+          "label": "Separate detection and repair",
+          "text": "A failed check identifies an inconsistency, not necessarily the changed position.",
+          "formula": "\\mathrm{detected}\\ne\\mathrm{uniquely\\ corrected}"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Source pair",
+            "detail": "Two bits define the original status.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Parity position",
+            "detail": "The appended bit makes the total even.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Received block",
+            "detail": "One or more positions may change.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Check result",
+            "detail": "Even parity is necessary for a valid block, not proof of error-free delivery.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "compute parity"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "transmit block"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "check total"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Encode status10",
+          "inputs": "Source bits a=1,b=0.",
+          "steps": [
+            {
+              "expression": "p=(1+0) mod2=1",
+              "reason": "One source one requires another one for even parity."
+            },
+            {
+              "expression": "C(1,0)=101",
+              "reason": "Append the parity position after the source."
+            }
+          ],
+          "result": "Block101.",
+          "interpretation": "The block contains the original status plus a redundant check."
+        },
+        {
+          "title": "Encode status01",
+          "inputs": "Source bits a=0,b=1.",
+          "steps": [
+            {
+              "expression": "p=(0+1) mod2=1",
+              "reason": "The other source order has the same parity."
+            },
+            {
+              "expression": "C(0,1)=011",
+              "reason": "Keep the source order unchanged."
+            }
+          ],
+          "result": "Block011.",
+          "interpretation": "Parity does not replace the source bits; it constrains their encoded block."
+        },
+        {
+          "title": "Detect a single flip",
+          "inputs": "Send101; receive001 after the first position changes.",
+          "steps": [
+            {
+              "expression": "Received total=0+0+1=1",
+              "reason": "Count the ones in the received block."
+            },
+            {
+              "expression": "1 mod2=1, not0",
+              "reason": "The block violates the even-parity rule."
+            }
+          ],
+          "result": "An error is detected.",
+          "interpretation": "The receiver knows the block is inconsistent with this code."
+        },
+        {
+          "title": "Two flips can pass",
+          "inputs": "Send000; receive110 after two positions change.",
+          "steps": [
+            {
+              "expression": "Received total=1+1+0=2",
+              "reason": "Two changes preserve even parity in this example."
+            },
+            {
+              "expression": "2 mod2=0",
+              "reason": "The received block passes the check."
+            }
+          ],
+          "result": "The error is not detected.",
+          "interpretation": "A passed parity check is not proof that no error occurred."
+        },
+        {
+          "title": "Why detection is not correction",
+          "inputs": "Receive001; assume at most one changed position.",
+          "steps": [
+            {
+              "expression": "000 and011 each differ from001 in one position",
+              "reason": "Two valid source codewords fit the same error bound."
+            },
+            {
+              "expression": "101 also differs from001 in one position",
+              "reason": "A third valid candidate exists."
+            }
+          ],
+          "result": "The original block is not unique.",
+          "interpretation": "One parity check detects this inconsistency without supplying enough information for unique repair."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-coding-preparation-encoding-map",
+          "title": "Encoding map",
+          "definition": "A specified assignment from messages to signal patterns.",
+          "example": "C maps10 to101.",
+          "symbols": []
+        },
+        {
+          "id": "local-coding-preparation-parity-position",
+          "title": "Parity position",
+          "definition": "A redundant position selected to enforce an even or odd total of ones.",
+          "example": "The final1 in101 enforces even parity.",
+          "symbols": []
+        },
+        {
+          "id": "local-coding-preparation-block-boundary",
+          "title": "Block boundary",
+          "definition": "The start and end of the signal group decoded as one unit.",
+          "example": "The receiver groups exactly three bits at a time.",
+          "symbols": []
+        },
+        {
+          "id": "local-coding-preparation-detection-versus-correction",
+          "title": "Detection versus correction",
+          "definition": "Detection reveals inconsistency; correction identifies a particular original under a stated error model.",
+          "example": "Received001 is inconsistent but has three one-error candidates.",
+          "symbols": []
+        }
+      ],
+      "limits": "This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.",
+      "prerequisites": [
+        "hamming-code",
+        "numeral-system"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "noise",
+      "title": "Noise",
+      "domain": "information",
+      "question": "Can a predictable change carry less uncertainty than an occasional error?",
+      "meaning": "Noise is variation introduced by a measurement or communication process relative to a declared model. A binary symmetric channel flips a bit with a specified probability. Error frequency, randomness, and recoverable information are related but different: an always-inverting channel is reversible if its rule is known.",
+      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "formal": "P(Y\\ne X)=\\varepsilon,\\qquad \\mathbb E[K]=n\\varepsilon",
+      "symbols": [
+        {
+          "token": "X",
+          "meaning": "transmitted binary variable"
+        },
+        {
+          "token": "Y",
+          "meaning": "received binary variable"
+        },
+        {
+          "token": "\\varepsilon",
+          "meaning": "declared flip probability"
+        },
+        {
+          "token": "K",
+          "meaning": "number of mismatches in n transmissions"
+        },
+        {
+          "token": "n",
+          "meaning": "number of transmissions"
+        },
+        {
+          "token": "P",
+          "meaning": "probability under the declared channel model",
+          "callable": true
+        },
+        {
+          "token": "\\mathbb E[K]",
+          "meaning": "expected mismatch count, not a promised observed count"
+        }
+      ],
+      "conditions": [
+        "The bit flip probability is the same for both source values.",
+        "Every transmission has the stated marginal flip probability.",
+        "Independence is additionally assumed only where joint flip probabilities are multiplied."
+      ],
+      "explanation": [
+        {
+          "label": "Define the mismatch",
+          "text": "Compare the received and transmitted bits.",
+          "formula": "Y\\ne X"
+        },
+        {
+          "label": "Declare the probability",
+          "text": "The channel model assigns the same mismatch chance to each use.",
+          "formula": "P(Y\\ne X)=\\varepsilon"
+        },
+        {
+          "label": "Count expected mismatches",
+          "text": "Linearity of expectation adds the per-use mismatch probabilities.",
+          "formula": "\\mathbb E[K]=n\\varepsilon"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Sent bit",
+            "detail": "The original status is known for this comparison.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Flip event",
+            "detail": "A declared probability changes its value.",
+            "stage": 2
+          },
+          {
+            "id": "3",
+            "label": "Received bit",
+            "detail": "A mismatch is judged against the sent bit.",
+            "stage": 1
+          },
+          {
+            "id": "4",
+            "label": "Expected count",
+            "detail": "Per-use probabilities add across transmissions.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "channel input"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "flip or retain"
+          },
+          {
+            "from": "1",
+            "to": "4",
+            "label": "compare originals"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "count mismatches"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "No flips",
+          "inputs": "Flip probability0; transmit sixteen bits.",
+          "steps": [
+            {
+              "expression": "P(mismatch)=0",
+              "reason": "The channel never changes a bit under this model."
+            },
+            {
+              "expression": "E[K]=16×0=0",
+              "reason": "Sum the per-use probabilities."
+            }
+          ],
+          "result": "Expected mismatch count0.",
+          "interpretation": "The conclusion follows from the declared noiseless rule."
+        },
+        {
+          "title": "Occasional flips",
+          "inputs": "Flip probability0.25; transmit sixteen bits.",
+          "steps": [
+            {
+              "expression": "Each use contributes0.25 expected mismatch",
+              "reason": "An indicator equals one when that use flips."
+            },
+            {
+              "expression": "E[K]=16×0.25=4",
+              "reason": "Add all sixteen expectations."
+            }
+          ],
+          "result": "Expected mismatch count4.",
+          "interpretation": "A single observed block need not contain exactly four errors."
+        },
+        {
+          "title": "A fair random flip",
+          "inputs": "Uniform source; independent flip probability0.5.",
+          "steps": [
+            {
+              "expression": "Either input yields each output with probability0.5",
+              "reason": "The channel has identical conditional output distributions."
+            },
+            {
+              "expression": "Observing Y leaves source probabilities unchanged",
+              "reason": "The output is independent of this uniform source."
+            }
+          ],
+          "result": "The received bit provides no source distinction.",
+          "interpretation": "Its visible variation is not evidence of useful transmission."
+        },
+        {
+          "title": "Always invert",
+          "inputs": "Flip probability1, and the receiver knows the rule.",
+          "steps": [
+            {
+              "expression": "Y=1−X",
+              "reason": "Every raw received bit differs from the source."
+            },
+            {
+              "expression": "X=1−Y",
+              "reason": "A fixed inverse recovers the original."
+            }
+          ],
+          "result": "Every raw bit mismatches, yet recovery is exact.",
+          "interpretation": "Mismatch count is not by itself a measure of irrecoverable information."
+        },
+        {
+          "title": "Independent and shared errors",
+          "inputs": "Two uses each have flip probability0.25.",
+          "steps": [
+            {
+              "expression": "Independent flips: P(both)=0.25²=0.0625",
+              "reason": "Multiplication requires independence."
+            },
+            {
+              "expression": "One shared flip event: P(both)=0.25",
+              "reason": "Perfectly linked errors obey a different joint model."
+            }
+          ],
+          "result": "Same marginal error rate, different joint behavior.",
+          "interpretation": "A repeated-code analysis must state how errors across positions depend on one another."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-noise-preparation-binary-symmetric-channel",
+          "title": "Binary symmetric channel",
+          "definition": "A two-symbol channel that flips either input with the same specified probability.",
+          "example": "Both zero and one flip with chance0.25.",
+          "symbols": []
+        },
+        {
+          "id": "local-noise-preparation-mismatch-indicator",
+          "title": "Mismatch indicator",
+          "definition": "A zero-or-one variable recording whether one received value differs from its source.",
+          "example": "A flipped bit contributes one to K.",
+          "symbols": []
+        },
+        {
+          "id": "local-noise-preparation-marginal-error-rate",
+          "title": "Marginal error rate",
+          "definition": "The mismatch probability for one use without specifying the dependence between uses.",
+          "example": "Two uses can each have rate0.25 yet share all their errors.",
+          "symbols": []
+        },
+        {
+          "id": "local-noise-preparation-correlated-errors",
+          "title": "Correlated errors",
+          "definition": "Errors whose joint occurrence is not described by independent per-use events.",
+          "example": "One shared event flips two positions together.",
+          "symbols": []
+        }
+      ],
+      "limits": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+      "prerequisites": [
+        "probability",
+        "expected-value"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "computable-functions",
+      "title": "Computable functions",
+      "domain": "computation",
+      "question": "What distinguishes a rule that sometimes finishes from one that finishes for every allowed input?",
+      "meaning": "A total computable function has an algorithm that returns its correct value after finitely many steps for every input in its stated domain. A partial computation may fail to halt on some inputs. A few successful runs establish examples, not a universal termination claim.",
+      "setting": "A tiny instruction desk accepts nonnegative integers. Compare a successor routine, a bounded loop, and an unbounded search that waits for an exact square.",
+      "formal": "f:\\mathbb N_0\\to\\mathbb N_0,\\qquad f(n)=n+1",
+      "symbols": [
+        {
+          "token": "f",
+          "meaning": "the total successor function in the main example",
+          "callable": true
+        },
+        {
+          "token": "\\mathbb N_0",
+          "meaning": "the nonnegative integers, including zero"
+        },
+        {
+          "token": "n",
+          "meaning": "allowed nonnegative integer input"
+        },
+        {
+          "token": "k",
+          "meaning": "search or loop counter"
+        }
+      ],
+      "conditions": [
+        "The allowed inputs are nonnegative integers.",
+        "A totality claim requires both correct output and finite termination on every allowed input.",
+        "Search steps use exact integer arithmetic in the toy model."
+      ],
+      "explanation": [
+        {
+          "label": "Name the domain",
+          "text": "The routine must specify which inputs it promises to handle.",
+          "formula": "n\\in\\mathbb N_0"
+        },
+        {
+          "label": "Give finite instructions",
+          "text": "A successor is one exact addition under the chosen primitive operation.",
+          "formula": "f(n)=n+1"
+        },
+        {
+          "label": "Check termination",
+          "text": "A different routine may wait forever for an impossible match.",
+          "formula": "k^2=n\\quad\\text{need not have an integer solution}"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Allowed input",
+            "detail": "A nonnegative integer starts the routine.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Instruction rule",
+            "detail": "The algorithm specifies each operation.",
+            "stage": 2
+          },
+          {
+            "id": "3",
+            "label": "Termination argument",
+            "detail": "A bounded counter or proved bound justifies finishing.",
+            "stage": 3
+          },
+          {
+            "id": "4",
+            "label": "Returned value",
+            "detail": "Finishing must also produce the claimed result."
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "supply input"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "check all paths"
+          },
+          {
+            "from": "2",
+            "to": "4",
+            "label": "if it halts"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "justify total claim"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Successor",
+          "inputs": "Input n=7; add one and return.",
+          "steps": [
+            {
+              "expression": "7+1=8",
+              "reason": "Apply the complete routine."
+            },
+            {
+              "expression": "The single addition finishes",
+              "reason": "There is no input-dependent search."
+            }
+          ],
+          "result": "Output8.",
+          "interpretation": "The same one-step argument works for every allowed integer in this ideal arithmetic model."
+        },
+        {
+          "title": "A bounded sum",
+          "inputs": "Input n=4; initialize total0 and add1,2,3,4.",
+          "steps": [
+            {
+              "expression": "0+1+2+3+4=10",
+              "reason": "Accumulate the explicitly bounded loop."
+            },
+            {
+              "expression": "The counter takes exactly4 iterations",
+              "reason": "The supplied n is a finite loop bound."
+            }
+          ],
+          "result": "Output10.",
+          "interpretation": "A loop can be total even when its number of steps depends on input."
+        },
+        {
+          "title": "A search with a stopping bound",
+          "inputs": "Input n=10; test k=0,1,… until k²≥n.",
+          "steps": [
+            {
+              "expression": "3²=9<10; 4²=16≥10",
+              "reason": "Locate the first successful candidate."
+            },
+            {
+              "expression": "Testing through k=n always suffices for n≥1",
+              "reason": "Because n²≥n, a finite bound exists; n=0 stops immediately."
+            }
+          ],
+          "result": "Output4.",
+          "interpretation": "A search can be total when a termination bound is proved."
+        },
+        {
+          "title": "Exact-square search may fail",
+          "inputs": "Test k=0,1,… until k²=n; compare n=9 and n=2.",
+          "steps": [
+            {
+              "expression": "For9, k=3 gives9 and returns",
+              "reason": "One input has a verified stopping point."
+            },
+            {
+              "expression": "For2, squares0,1,4,… never equal2",
+              "reason": "For k≥2, k²≥4, so no later match exists."
+            }
+          ],
+          "result": "The routine is partial on the nonnegative integers.",
+          "interpretation": "A successful square input does not justify totality on nonsquares."
+        },
+        {
+          "title": "A total many-to-one function",
+          "inputs": "Return n mod2; inputs4 and6.",
+          "steps": [
+            {
+              "expression": "4 mod2=0; 6 mod2=0",
+              "reason": "Both computations finish under integer division."
+            },
+            {
+              "expression": "Different inputs share output0",
+              "reason": "Total computation does not require an inverse."
+            }
+          ],
+          "result": "Both outputs0.",
+          "interpretation": "Computability and one-to-one representation are distinct properties."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-computable-functions-preparation-total-function",
+          "title": "Total computable function",
+          "definition": "A function with a terminating correct algorithm for every input in the declared domain.",
+          "example": "Successor adds one and returns for every nonnegative integer.",
+          "symbols": []
+        },
+        {
+          "id": "local-computable-functions-preparation-partial-computation",
+          "title": "Partial computation",
+          "definition": "A procedure that may not return on every allowed input.",
+          "example": "Exact-square search never stops for input2.",
+          "symbols": []
+        },
+        {
+          "id": "local-computable-functions-preparation-termination-bound",
+          "title": "Termination bound",
+          "definition": "A justified finite limit sufficient for a routine to finish.",
+          "example": "Testing k through n suffices for the first square at least n when n≥1.",
+          "symbols": []
+        },
+        {
+          "id": "local-computable-functions-preparation-correctness-versus-halting",
+          "title": "Correctness and halting",
+          "definition": "Two requirements: the output has the claimed value, and the procedure actually returns it.",
+          "example": "A routine that waits forever has not computed an output for that input.",
+          "symbols": []
+        }
+      ],
+      "limits": "These examples do not decide termination for arbitrary programs or prove the general halting theorem. Treating integer addition as one primitive step is a declared model convention, not a hardware-time claim.",
+      "prerequisites": [
+        "turing-machine",
+        "recurrence"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "network-learning",
+      "title": "Network learning",
+      "domain": "computation",
+      "question": "How does an error change a connection weight in a tiny model?",
+      "meaning": "A learning rule changes model parameters using specified data and an objective. In one scalar linear unit with squared error, the loss gradient supplies a direction for updating its weight. A small step can reduce this one-example loss; a large step can increase it.",
+      "setting": "A toy estimator predicts parcel load from one sensor reading. Compare its prediction with a target, follow the error through the gradient, and then recompute the prediction after updating the weight.",
+      "formal": "\\hat y=wx,\\quad L=\\tfrac12(\\hat y-t)^2,\\quad w'=w-\\eta(\\hat y-t)x",
+      "symbols": [
+        {
+          "token": "\\hat y",
+          "meaning": "predicted scalar output",
+          "aliases": [
+            "\\widehat y"
+          ]
+        },
+        {
+          "token": "w",
+          "meaning": "trainable weight"
+        },
+        {
+          "token": "x",
+          "meaning": "input value"
+        },
+        {
+          "token": "t",
+          "meaning": "declared target output"
+        },
+        {
+          "token": "L",
+          "meaning": "half-squared error for this single example"
+        },
+        {
+          "token": "\\eta",
+          "meaning": "nonnegative learning-rate parameter"
+        },
+        {
+          "token": "w'",
+          "meaning": "updated weight, not a derivative in this guide"
+        },
+        {
+          "token": "e",
+          "meaning": "the signed prediction error wx−t"
+        }
+      ],
+      "conditions": [
+        "The model has one scalar weight and no bias term.",
+        "The loss and gradient use one fixed input-target example.",
+        "No population generalization or biological learning mechanism is inferred."
+      ],
+      "explanation": [
+        {
+          "label": "Predict and compare",
+          "text": "The weighted input produces a prediction and a signed error.",
+          "formula": "e=wx-t"
+        },
+        {
+          "label": "Follow the gradient",
+          "text": "Differentiate the loss with respect to the weight.",
+          "formula": "\\frac{\\partial L}{\\partial w}=ex"
+        },
+        {
+          "label": "Update and recheck",
+          "text": "Move against the gradient, then evaluate the new loss.",
+          "formula": "w'=w-\\eta ex"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Input and target",
+            "detail": "One declared training pair fixes the task.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Prediction error",
+            "detail": "Subtract target from the weighted input.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Loss gradient",
+            "detail": "Multiply the error by the input.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Updated weight",
+            "detail": "The chosen step changes the next prediction.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "predict and compare"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "multiply by input"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "subtract scaled gradient"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A moderate step",
+          "inputs": "x=2,t=6,w=1,learning rate0.1.",
+          "steps": [
+            {
+              "expression": "Prediction2; error−4; gradient−4×2=−8",
+              "reason": "Apply the scalar derivative."
+            },
+            {
+              "expression": "New weight=1−0.1×(−8)=1.8; new loss=(3.6−6)²/2=2.88",
+              "reason": "Recompute prediction and loss."
+            }
+          ],
+          "result": "Loss falls from8 to2.88.",
+          "interpretation": "A learning update changes a parameter, then its effect must be checked."
+        },
+        {
+          "title": "Already fitted",
+          "inputs": "x=1,t=2,w=2,learning rate0.1.",
+          "steps": [
+            {
+              "expression": "Error=2×1−2=0",
+              "reason": "The current prediction equals the target."
+            },
+            {
+              "expression": "Gradient0; new weight2",
+              "reason": "The update subtracts zero."
+            }
+          ],
+          "result": "Loss remains0.",
+          "interpretation": "A zero error gives no change under this rule."
+        },
+        {
+          "title": "An uninformative zero input",
+          "inputs": "x=0,t=3,w=2.",
+          "steps": [
+            {
+              "expression": "Prediction=2×0=0; error−3",
+              "reason": "The target is not matched."
+            },
+            {
+              "expression": "Gradient=−3×0=0; loss=9/2=4.5",
+              "reason": "Changing the weight cannot change a zero-input output in this no-bias model."
+            }
+          ],
+          "result": "The loss remains4.5.",
+          "interpretation": "An error alone does not guarantee this parameter can fix the example."
+        },
+        {
+          "title": "An exact step for this example",
+          "inputs": "x=2,t=6,w=1,learning rate0.25.",
+          "steps": [
+            {
+              "expression": "Gradient=−8",
+              "reason": "Use the same initial error."
+            },
+            {
+              "expression": "New weight=1−0.25×(−8)=3; prediction6",
+              "reason": "This step reaches the one-example optimum."
+            }
+          ],
+          "result": "New loss0.",
+          "interpretation": "The successful step size is specific to the supplied input scale and objective."
+        },
+        {
+          "title": "Overshoot",
+          "inputs": "x=2,t=6,w=1,learning rate1.",
+          "steps": [
+            {
+              "expression": "New weight=1−1×(−8)=9",
+              "reason": "The larger step travels beyond the optimum."
+            },
+            {
+              "expression": "New prediction18; loss=(18−6)²/2=72",
+              "reason": "Re-evaluate rather than assuming descent."
+            }
+          ],
+          "result": "Loss rises from8 to72.",
+          "interpretation": "A negative-gradient direction does not guarantee improvement for an arbitrary step length."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-network-learning-preparation-training-pair",
+          "title": "Training pair",
+          "definition": "An input and target used by a learning objective.",
+          "example": "Sensor2 is paired with target6.",
+          "symbols": []
+        },
+        {
+          "id": "local-network-learning-preparation-trainable-parameter",
+          "title": "Trainable parameter",
+          "definition": "A model value changed by the specified learning procedure.",
+          "example": "The weight moves from1 to1.8.",
+          "symbols": []
+        },
+        {
+          "id": "local-network-learning-preparation-loss-gradient",
+          "title": "Loss gradient",
+          "definition": "The derivative of the declared loss with respect to a parameter.",
+          "example": "For this scalar unit it is error times input.",
+          "symbols": []
+        },
+        {
+          "id": "local-network-learning-preparation-overshoot",
+          "title": "Overshoot",
+          "definition": "A step that passes a useful target region far enough to worsen the objective.",
+          "example": "Learning rate1 moves the weight to9 and increases loss.",
+          "symbols": []
+        }
+      ],
+      "limits": "A one-example linear update is not a complete neural-network training method, a guarantee of generalization, or evidence of a physiological plasticity rule.",
+      "prerequisites": [
+        "gradient-descent",
+        "artificial-neuron"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "optimization",
+      "title": "Optimization",
+      "domain": "computation",
+      "question": "How do the goal and the allowed choices jointly determine the best setting?",
+      "meaning": "Optimization chooses an allowed input that minimizes or maximizes a declared objective. A squared distance to a target has an especially clear bounded solution: keep the target when it is feasible, otherwise use the nearest interval endpoint. Changing the feasible set changes the problem.",
+      "setting": "A workshop knob must stay between two stops while matching a target setting. Follow the target into the allowed interval, then compare the remaining squared error.",
+      "formal": "\\min_{\\ell\\le x\\le u}(x-a)^2,\\qquad x^*=\\min(u,\\max(\\ell,a))",
+      "symbols": [
+        {
+          "token": "x",
+          "meaning": "chosen setting"
+        },
+        {
+          "token": "a",
+          "meaning": "desired target setting"
+        },
+        {
+          "token": "\\ell",
+          "meaning": "lower allowed bound"
+        },
+        {
+          "token": "u",
+          "meaning": "upper allowed bound"
+        },
+        {
+          "token": "x^*",
+          "meaning": "minimizing setting under the stated interval constraint"
+        },
+        {
+          "token": "f",
+          "meaning": "the squared target-error objective defined by f(x)=(x−a)²",
+          "callable": true
+        }
+      ],
+      "conditions": [
+        "The feasible set is the entire closed real interval with lower bound no greater than upper bound.",
+        "The objective is the specified squared distance and is minimized.",
+        "A different discrete set or objective requires a new optimization argument."
+      ],
+      "explanation": [
+        {
+          "label": "Name the goal",
+          "text": "Smaller squared distance means a closer target match.",
+          "formula": "f(x)=(x-a)^2"
+        },
+        {
+          "label": "Enforce feasibility",
+          "text": "Only values between the two stops are permitted.",
+          "formula": "\\ell\\le x\\le u"
+        },
+        {
+          "label": "Select the closest point",
+          "text": "Project the target onto the interval.",
+          "formula": "x^*=\\min(u,\\max(\\ell,a))"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Target",
+            "detail": "The desired setting fixes the objective.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Feasible interval",
+            "detail": "Two stops limit the choices.",
+            "stage": 2
+          },
+          {
+            "id": "3",
+            "label": "Closest allowed point",
+            "detail": "The selected target or endpoint minimizes distance.",
+            "stage": 3
+          },
+          {
+            "id": "4",
+            "label": "Residual error",
+            "detail": "The objective evaluates the remaining mismatch.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "3",
+            "label": "compare distance"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "restrict choices"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "square mismatch"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "An interior target",
+          "inputs": "Interval[0,5], target3.",
+          "steps": [
+            {
+              "expression": "0≤3≤5",
+              "reason": "The target is feasible."
+            },
+            {
+              "expression": "x*=3; error=(3−3)²=0",
+              "reason": "No nonnegative squared error can beat zero."
+            }
+          ],
+          "result": "Optimal setting3.",
+          "interpretation": "The constraint has no effect when the target already lies inside."
+        },
+        {
+          "title": "Target above the stop",
+          "inputs": "Interval[0,5], target7.",
+          "steps": [
+            {
+              "expression": "Every allowed x≤5<7",
+              "reason": "Increasing x toward the upper stop reduces the distance."
+            },
+            {
+              "expression": "x*=5; error=(5−7)²=4",
+              "reason": "Use the nearest allowed endpoint."
+            }
+          ],
+          "result": "Optimal setting5 with error4.",
+          "interpretation": "The best feasible result can still miss the desired target."
+        },
+        {
+          "title": "Target below the stop",
+          "inputs": "Interval[0,5], target−2.",
+          "steps": [
+            {
+              "expression": "Every allowed x≥0>−2",
+              "reason": "The lower endpoint is nearest to the target."
+            },
+            {
+              "expression": "x*=0; error=(0+2)²=4",
+              "reason": "The lower constraint is active."
+            }
+          ],
+          "result": "Optimal setting0 with error4.",
+          "interpretation": "The same rule handles a target on either side of the interval."
+        },
+        {
+          "title": "Only one feasible setting",
+          "inputs": "Lower and upper bound are both2; target5.",
+          "steps": [
+            {
+              "expression": "The feasible set is{2}",
+              "reason": "There is no alternative setting."
+            },
+            {
+              "expression": "x*=2; error=(2−5)²=9",
+              "reason": "Evaluate the sole permitted point."
+            }
+          ],
+          "result": "Optimal setting2 despite error9.",
+          "interpretation": "Optimal means best among allowed choices, not necessarily a small error."
+        },
+        {
+          "title": "A discrete constraint changes the answer",
+          "inputs": "Allowed settings are{0,2,4}, target3; compare with interval[0,4].",
+          "steps": [
+            {
+              "expression": "Discrete errors are9,1,1",
+              "reason": "Evaluate all three allowed settings."
+            },
+            {
+              "expression": "The discrete optima are2 and4; interval optimum3 is forbidden",
+              "reason": "Do not apply the interval formula to a different feasible set."
+            }
+          ],
+          "result": "Two discrete minimizers.",
+          "interpretation": "The feasible-set assumption is essential to the closed-form solution."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-optimization-preparation-objective",
+          "title": "Objective",
+          "definition": "The quantity a problem asks to minimize or maximize.",
+          "example": "Squared target error is the objective.",
+          "symbols": []
+        },
+        {
+          "id": "local-optimization-preparation-feasible-set",
+          "title": "Feasible set",
+          "definition": "The collection of allowed candidate choices.",
+          "example": "A closed interval differs from three discrete settings.",
+          "symbols": []
+        },
+        {
+          "id": "local-optimization-preparation-active-constraint",
+          "title": "Active constraint",
+          "definition": "A constraint met at its boundary by the chosen solution.",
+          "example": "The upper stop is active when the target exceeds it.",
+          "symbols": []
+        },
+        {
+          "id": "local-optimization-preparation-minimizer",
+          "title": "Minimizer",
+          "definition": "An allowed choice attaining the smallest objective value.",
+          "example": "Both2 and4 minimize distance to3 in the discrete example.",
+          "symbols": []
+        }
+      ],
+      "limits": "This closed-form one-dimensional result does not establish a general optimization algorithm, handle arbitrary nonconvex objectives, or guarantee a unique optimum after changing the feasible set.",
+      "prerequisites": [
+        "quadratic-optimization",
+        "function"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "complexity",
+      "title": "Complexity",
+      "domain": "computation",
+      "question": "Which input growth changes a counted workload most?",
+      "meaning": "Computational complexity compares resources as a function of input size under a declared computational model. Counting key comparisons can expose scaling differences without pretending to predict wall-clock time. A worst-case bound describes the hardest allowed input, not every run.",
+      "setting": "A catalog desk compares sequential and binary lookup in a sorted list. Count key comparisons, double the list, and keep the algorithm’s assumptions beside each count.",
+      "formal": "T(n)=n,\\qquad B(n)=\\lfloor\\log_2 n\\rfloor+1\\quad(n\\ge1)",
+      "symbols": [
+        {
+          "token": "n",
+          "meaning": "positive number of distinct sorted catalog keys"
+        },
+        {
+          "token": "T",
+          "meaning": "worst-case key-comparison count for the declared sequential lookup",
+          "callable": true
+        },
+        {
+          "token": "B",
+          "meaning": "worst-case midpoint-comparison count for the declared binary lookup",
+          "callable": true
+        },
+        {
+          "token": "\\lfloor\\log_2n\\rfloor",
+          "meaning": "round the base-two logarithm downward"
+        },
+        {
+          "token": "T_{\\mathrm{actual}}",
+          "meaning": "actual comparison count on the particular sequential-search instance"
+        }
+      ],
+      "conditions": [
+        "A sequential search compares one key at a time; its worst case inspects every key.",
+        "Binary search uses distinct sorted keys and one comparison with each chosen midpoint.",
+        "The count treats a key comparison as one operation and omits sorting, storage access, and string-length costs."
+      ],
+      "explanation": [
+        {
+          "label": "Name the counted resource",
+          "text": "Input size alone does not specify what work is measured.",
+          "formula": "n=\\text{number of keys}"
+        },
+        {
+          "label": "Compare worst cases",
+          "text": "Different lookup rules inspect different numbers of keys.",
+          "formula": "T(n)=n,\\quad B(n)=\\lfloor\\log_2n\\rfloor+1"
+        },
+        {
+          "label": "Separate bound from runtime",
+          "text": "A best-position hit may finish before its worst-case bound.",
+          "formula": "T_{\\mathrm{actual}}\\le T(n)"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Input size",
+            "detail": "Count distinct catalog entries.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Search assumptions",
+            "detail": "Sortedness and the comparison model are explicit.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Worst-case counts",
+            "detail": "Compute the maximum required comparisons.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Actual query",
+            "detail": "A particular lookup may finish sooner.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "3",
+            "label": "parameterize bound"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "choose model"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "limits count"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Eight keys",
+          "inputs": "A sorted list contains8 distinct keys.",
+          "steps": [
+            {
+              "expression": "T(8)=8",
+              "reason": "A sequential worst case checks all eight."
+            },
+            {
+              "expression": "B(8)=floor(log2(8))+1=4",
+              "reason": "The binary worst case uses four midpoint comparisons."
+            }
+          ],
+          "result": "Counts8 versus4.",
+          "interpretation": "The comparison assumes the sorted list already exists."
+        },
+        {
+          "title": "A larger catalog",
+          "inputs": "A sorted list contains1024 distinct keys.",
+          "steps": [
+            {
+              "expression": "T(1024)=1024",
+              "reason": "The linear bound grows with every key."
+            },
+            {
+              "expression": "B(1024)=floor(log2(1024))+1=11",
+              "reason": "Ten halvings plus the stated final comparison give the bound."
+            }
+          ],
+          "result": "Counts1024 versus11.",
+          "interpretation": "These operation counts are not measured milliseconds."
+        },
+        {
+          "title": "Double the input",
+          "inputs": "Compare n=8 with n=16 under the same models.",
+          "steps": [
+            {
+              "expression": "T grows8→16",
+              "reason": "The worst-case sequential count doubles."
+            },
+            {
+              "expression": "B grows4→5",
+              "reason": "One more midpoint comparison suffices in the worst case."
+            }
+          ],
+          "result": "Different growth rates.",
+          "interpretation": "Scaling behavior is clearer than judging algorithms from one small timing."
+        },
+        {
+          "title": "A best-position hit",
+          "inputs": "Sequential search on8 keys; the requested key is first.",
+          "steps": [
+            {
+              "expression": "Actual comparisons=1",
+              "reason": "The search stops at its first match."
+            },
+            {
+              "expression": "1≤T(8)=8",
+              "reason": "The worst-case count remains valid."
+            }
+          ],
+          "result": "This run uses1 comparison.",
+          "interpretation": "A maximum is not a prediction that every input incurs the maximum."
+        },
+        {
+          "title": "A different task",
+          "inputs": "Inspect every unordered pair among5 items, rather than look up one key.",
+          "steps": [
+            {
+              "expression": "Pairs=5×4/2=10",
+              "reason": "Every pair has two ordered listings, so divide by two."
+            },
+            {
+              "expression": "One sequential lookup uses at most5 key comparisons",
+              "reason": "The tasks require different outputs."
+            }
+          ],
+          "result": "Ten pair inspections versus at most five lookup comparisons.",
+          "interpretation": "Do not rank algorithms by counts unless they solve the same task under compatible assumptions."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-complexity-preparation-input-size",
+          "title": "Input size",
+          "definition": "The stated measure describing how large an instance is.",
+          "example": "The catalog size is its number of keys.",
+          "symbols": []
+        },
+        {
+          "id": "local-complexity-preparation-primitive-operation",
+          "title": "Primitive operation",
+          "definition": "One basic action counted as a unit in the chosen model.",
+          "example": "A midpoint key comparison is counted as one.",
+          "symbols": []
+        },
+        {
+          "id": "local-complexity-preparation-worst-case-bound",
+          "title": "Worst-case bound",
+          "definition": "A limit covering the most expensive allowed input of a given size.",
+          "example": "Sequential lookup needs at most n comparisons.",
+          "symbols": []
+        },
+        {
+          "id": "local-complexity-preparation-scaling",
+          "title": "Scaling",
+          "definition": "How a resource count changes with the input-size parameter.",
+          "example": "Doubling n adds one comparison to the stated power-of-two binary examples.",
+          "symbols": []
+        }
+      ],
+      "limits": "A comparison model does not account for all implementation costs. These examples do not establish lower bounds for every search model, complexity-class separations, or measured performance on a real device.",
+      "prerequisites": [
+        "linear-search",
+        "binary-search"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "symbolic-logic",
+      "title": "Symbolic logic",
+      "domain": "computation",
+      "question": "Which truth assignments support an argument, and which refute it?",
+      "meaning": "Symbolic logic makes a statement’s form and inference rules explicit. In classical two-valued propositional logic, material implication is false exactly when its premise is true and its conclusion false. Its truth table is not a claim that one event causes another.",
+      "setting": "A checklist uses P for a parcel being sealed and Q for its inspection flag. Follow the declared truth values through connectives, then compare a valid inference with a tempting invalid one.",
+      "formal": "(P\\Rightarrow Q)\\equiv(\\neg P\\vee Q)",
+      "symbols": [
+        {
+          "token": "P",
+          "meaning": "proposition that the parcel is sealed"
+        },
+        {
+          "token": "Q",
+          "meaning": "proposition that the inspection flag is set"
+        },
+        {
+          "token": "\\Rightarrow",
+          "meaning": "classical material implication in this guide"
+        },
+        {
+          "token": "\\neg",
+          "meaning": "classical negation"
+        },
+        {
+          "token": "\\vee",
+          "meaning": "inclusive logical disjunction"
+        },
+        {
+          "token": "\\wedge",
+          "meaning": "logical conjunction"
+        },
+        {
+          "token": "\\equiv",
+          "meaning": "agreement of truth values under every classical valuation"
+        },
+        {
+          "token": "\\models",
+          "meaning": "semantic entailment: every classical valuation satisfying the premises also satisfies the conclusion"
+        }
+      ],
+      "conditions": [
+        "Every proposition is assigned exactly true or false.",
+        "The implication is truth-functional and does not assert temporal or causal dependence.",
+        "Entailment requires the conclusion to hold under every valuation satisfying the premises."
+      ],
+      "explanation": [
+        {
+          "label": "Assign truth values",
+          "text": "Name what the atomic propositions assert.",
+          "formula": "P=\\mathrm{true},\\quad Q=\\mathrm{false}"
+        },
+        {
+          "label": "Evaluate the connective",
+          "text": "Use the specified classical implication rule.",
+          "formula": "\\neg P\\vee Q=\\mathrm{false}"
+        },
+        {
+          "label": "Check an inference",
+          "text": "Seek a valuation with true premises but a false conclusion.",
+          "formula": "P,\\ P\\Rightarrow Q\\ \\models Q"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Atomic propositions",
+            "detail": "P and Q have declared checklist meanings.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Truth assignment",
+            "detail": "A case supplies true or false for each.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Connective value",
+            "detail": "The truth rule combines the assignments.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Inference check",
+            "detail": "All premise-satisfying assignments must support the conclusion.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "assign values"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "evaluate"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "test premises"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Refute an implication",
+          "inputs": "P is true and Q is false.",
+          "steps": [
+            {
+              "expression": "Not P is false",
+              "reason": "Negate the declared premise value."
+            },
+            {
+              "expression": "False OR false is false",
+              "reason": "Evaluate not P or Q."
+            }
+          ],
+          "result": "P implies Q is false in this valuation.",
+          "interpretation": "One counterexample refutes the claim that this implication holds for every parcel."
+        },
+        {
+          "title": "A false premise",
+          "inputs": "P is false and Q is false.",
+          "steps": [
+            {
+              "expression": "Not P is true",
+              "reason": "Apply classical negation."
+            },
+            {
+              "expression": "True OR false is true",
+              "reason": "Evaluate the material implication."
+            }
+          ],
+          "result": "P implies Q is true in this valuation.",
+          "interpretation": "A true material implication need not assert an actual causal connection."
+        },
+        {
+          "title": "AND differs from OR",
+          "inputs": "P is true and Q is false.",
+          "steps": [
+            {
+              "expression": "P AND Q is false",
+              "reason": "Conjunction requires both values true."
+            },
+            {
+              "expression": "P OR Q is true",
+              "reason": "Inclusive disjunction requires at least one true."
+            }
+          ],
+          "result": "The connectives give different results.",
+          "interpretation": "Symbols name distinct rules, not interchangeable ways to join words."
+        },
+        {
+          "title": "A valid inference",
+          "inputs": "Assume P true and P implies Q true.",
+          "steps": [
+            {
+              "expression": "With P true, not P is false",
+              "reason": "Use the premise rather than an unstated alternative."
+            },
+            {
+              "expression": "For not P OR Q to be true, Q must be true",
+              "reason": "The implication premise forces the remaining disjunct."
+            }
+          ],
+          "result": "Q follows under these classical rules.",
+          "interpretation": "This is the stated modus-ponens inference."
+        },
+        {
+          "title": "An invalid converse inference",
+          "inputs": "Assume P implies Q true and Q true; ask whether P must be true.",
+          "steps": [
+            {
+              "expression": "Choose P=false,Q=true",
+              "reason": "This valuation satisfies both given premises."
+            },
+            {
+              "expression": "P remains false",
+              "reason": "The proposed conclusion fails despite true premises."
+            }
+          ],
+          "result": "The converse inference is invalid.",
+          "interpretation": "An explicit countervaluation is stronger than an intuition that the argument sounds plausible."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-symbolic-logic-preparation-valuation",
+          "title": "Valuation",
+          "definition": "An assignment of truth values to atomic propositions.",
+          "example": "P=false and Q=true is one valuation.",
+          "symbols": []
+        },
+        {
+          "id": "local-symbolic-logic-preparation-material-implication",
+          "title": "Material implication",
+          "definition": "The classical connective false only for a true premise and false conclusion.",
+          "example": "A false premise makes this truth-functional conditional true.",
+          "symbols": []
+        },
+        {
+          "id": "local-symbolic-logic-preparation-countervaluation",
+          "title": "Countervaluation",
+          "definition": "A truth assignment demonstrating failure of a claimed validity or entailment.",
+          "example": "P=false,Q=true refutes affirming the consequent.",
+          "symbols": []
+        },
+        {
+          "id": "local-symbolic-logic-preparation-modus-ponens",
+          "title": "Modus ponens",
+          "definition": "The inference from P and P implies Q to Q.",
+          "example": "A true sealed premise plus its true implication supports the inspection flag.",
+          "symbols": []
+        }
+      ],
+      "limits": "The guide fixes classical propositional semantics. It does not establish a causal relationship, cover quantified logics, or replace the different evidence rules of intuitionistic logic.",
+      "prerequisites": [
+        "logical-connectives",
+        "proof"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "neurons",
+      "title": "Neurons",
+      "domain": "neuroscience",
+      "question": "What does a simple input-output abstraction keep, and what does it omit?",
+      "meaning": "A biological neuron is a cell whose activity depends on membrane processes and interactions with other cells. A rectified input-output rule is one deliberately limited abstraction: it adds signed input contributions and reports zero below a chosen threshold offset. The arithmetic is not a simulated action potential or a validated biological response law.",
+      "setting": "A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.",
+      "formal": "y=\\max\\left(0,\\sum_i w_i x_i+b\\right)",
+      "symbols": [
+        {
+          "token": "y",
+          "meaning": "nonnegative output of the declared toy unit"
+        },
+        {
+          "token": "w_i",
+          "meaning": "signed model input weight"
+        },
+        {
+          "token": "x_i",
+          "meaning": "declared input signal value"
+        },
+        {
+          "token": "b",
+          "meaning": "model offset added to the input sum"
+        },
+        {
+          "token": "z",
+          "meaning": "sum of signed weighted inputs before the offset"
+        },
+        {
+          "token": "a",
+          "meaning": "offset-adjusted drive before rectification"
+        }
+      ],
+      "conditions": [
+        "The rule is a static rate-like abstraction with declared numerical units.",
+        "Signed weights describe this mathematical model, not measured synaptic identities.",
+        "No voltage dynamics, spikes, conduction delays, or cell morphology is included."
+      ],
+      "explanation": [
+        {
+          "label": "Combine contributions",
+          "text": "Multiply each input by its declared signed weight.",
+          "formula": "z=\\sum_i w_i x_i"
+        },
+        {
+          "label": "Add the offset",
+          "text": "The offset shifts where the summed drive becomes positive.",
+          "formula": "a=z+b"
+        },
+        {
+          "label": "Rectify the result",
+          "text": "Keep positive drive and replace negative drive with zero.",
+          "formula": "y=\\max(0,a)"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Signal contributions",
+            "detail": "Each input is scaled by its model weight.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Summed drive",
+            "detail": "Positive and negative terms combine.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Offset",
+            "detail": "A chosen baseline shifts the drive.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Toy output",
+            "detail": "Rectification keeps the nonnegative part.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "add terms"
+          },
+          {
+            "from": "2",
+            "to": "4",
+            "label": "drive"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "shift before rectifying"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Below the offset threshold",
+          "inputs": "One input x=1,w=1,b=−2.",
+          "steps": [
+            {
+              "expression": "Drive=1×1−2=−1",
+              "reason": "Compute the weighted input plus offset."
+            },
+            {
+              "expression": "Output=max(0,−1)=0",
+              "reason": "Apply the declared rectifier."
+            }
+          ],
+          "result": "Toy output0.",
+          "interpretation": "An input can be present while this model output is zero."
+        },
+        {
+          "title": "Above the offset threshold",
+          "inputs": "One input x=3,w=1,b=−2.",
+          "steps": [
+            {
+              "expression": "Drive=3−2=1",
+              "reason": "The same offset now leaves positive drive."
+            },
+            {
+              "expression": "Output=max(0,1)=1",
+              "reason": "The positive value passes through."
+            }
+          ],
+          "result": "Toy output1.",
+          "interpretation": "Changing an input alters the output only through the declared rule."
+        },
+        {
+          "title": "A negative influence",
+          "inputs": "One input x=3,w=−1,b=4.",
+          "steps": [
+            {
+              "expression": "Drive=−1×3+4=1",
+              "reason": "The negative contribution reduces the offset."
+            },
+            {
+              "expression": "Output=max(0,1)=1",
+              "reason": "The remaining drive is positive."
+            }
+          ],
+          "result": "Toy output1.",
+          "interpretation": "A negative influence need not force the final output to zero."
+        },
+        {
+          "title": "Offset without signal",
+          "inputs": "One input x=0,w=5,b=2.",
+          "steps": [
+            {
+              "expression": "Drive=5×0+2=2",
+              "reason": "The signal contribution vanishes but the offset remains."
+            },
+            {
+              "expression": "Output=max(0,2)=2",
+              "reason": "Rectification preserves the offset-driven value."
+            }
+          ],
+          "result": "Toy output2.",
+          "interpretation": "A nonzero baseline can produce activity in this abstraction."
+        },
+        {
+          "title": "Combine two paths",
+          "inputs": "Inputs2 and3; weights1 and−1; offset2.",
+          "steps": [
+            {
+              "expression": "Weighted sum=1×2−1×3=−1",
+              "reason": "The second path opposes the first."
+            },
+            {
+              "expression": "Output=max(0,−1+2)=1",
+              "reason": "Apply the shared offset after summing."
+            }
+          ],
+          "result": "Toy output1.",
+          "interpretation": "An input’s effect depends on the other contributions and the chosen baseline."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-neurons-preparation-neuron-abstraction",
+          "title": "Neuron abstraction",
+          "definition": "A simplified mathematical description retaining selected aspects of a cell’s behavior.",
+          "example": "A rectifier retains a threshold-like input-output relation but no spikes.",
+          "symbols": []
+        },
+        {
+          "id": "local-neurons-preparation-signed-input-weight",
+          "title": "Signed input weight",
+          "definition": "A model coefficient specifying whether an input adds to or subtracts from a summed drive.",
+          "example": "Weight−1 makes a positive input a negative contribution.",
+          "symbols": []
+        },
+        {
+          "id": "local-neurons-preparation-rectification",
+          "title": "Rectification",
+          "definition": "Replacing a negative value with zero while retaining nonnegative values.",
+          "example": "Drive−1 becomes output0.",
+          "symbols": []
+        },
+        {
+          "id": "local-neurons-preparation-model-offset",
+          "title": "Model offset",
+          "definition": "An additive parameter shifting a model’s input-output relation.",
+          "example": "Offset2 can produce output2 at zero input.",
+          "symbols": []
+        }
+      ],
+      "limits": "This rate-like toy cannot predict an individual cell’s firing, membrane voltage, physiology, disease, or treatment response. Biological statements require original-source review.",
+      "prerequisites": [
+        "artificial-neuron",
+        "neural-summation"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "synapses",
+      "title": "Synapses",
+      "domain": "neuroscience",
+      "question": "Why does a connection’s effect depend on both conductance and voltage?",
+      "meaning": "A synapse is a site of interaction between a neuron and another cell. A simplified conductance description makes one dependency visible: a current contribution depends on conductance and the difference between reversal and membrane voltage. A large conductance does not imply a large current when that difference is zero.",
+      "setting": "A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.",
+      "formal": "I=g(E-V)",
+      "symbols": [
+        {
+          "token": "I",
+          "meaning": "model current, with inward current defined positive here"
+        },
+        {
+          "token": "g",
+          "meaning": "nonnegative conductance in declared model units"
+        },
+        {
+          "token": "E",
+          "meaning": "declared reversal voltage for this conductance"
+        },
+        {
+          "token": "V",
+          "meaning": "membrane voltage in the same coordinate as E"
+        },
+        {
+          "token": "D",
+          "meaning": "the signed driving difference E−V under the declared current convention"
+        }
+      ],
+      "conditions": [
+        "The conductance is treated as an instantaneous ohmic element.",
+        "The sign convention is explicitly inward-positive; another convention would reverse the formula’s sign.",
+        "The declared values are normalized teaching units, not physiological reference values."
+      ],
+      "explanation": [
+        {
+          "label": "Set the driving difference",
+          "text": "Current depends on reversal voltage minus membrane voltage.",
+          "formula": "D=E-V"
+        },
+        {
+          "label": "Scale by conductance",
+          "text": "A nonnegative conductance sets the current magnitude for a fixed difference.",
+          "formula": "I=gD"
+        },
+        {
+          "label": "Check the operating point",
+          "text": "At the reversal level this particular current contribution vanishes.",
+          "formula": "V=E\\Longrightarrow I=0"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Membrane voltage",
+            "detail": "The current operating voltage is an input.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Reversal level",
+            "detail": "The specified zero-current voltage supplies a reference.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Conductance",
+            "detail": "A nonnegative scale multiplies the voltage difference.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Current contribution",
+            "detail": "Magnitude and sign depend on the complete input combination.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "4",
+            "label": "subtract from reversal"
+          },
+          {
+            "from": "2",
+            "to": "4",
+            "label": "set reference"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "scale difference"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Positive driving difference",
+          "inputs": "g=2,E=0,V=−3.",
+          "steps": [
+            {
+              "expression": "E−V=0−(−3)=3",
+              "reason": "Subtract using the common voltage coordinate."
+            },
+            {
+              "expression": "I=2×3=6",
+              "reason": "Multiply by conductance."
+            }
+          ],
+          "result": "Current+6 in the declared units.",
+          "interpretation": "The positive sign follows this inward-positive convention."
+        },
+        {
+          "title": "Negative driving difference",
+          "inputs": "g=2,E=−5,V=−3.",
+          "steps": [
+            {
+              "expression": "E−V=−5−(−3)=−2",
+              "reason": "The reversal level lies below the membrane voltage."
+            },
+            {
+              "expression": "I=2×(−2)=−4",
+              "reason": "Conductance preserves the sign of the difference."
+            }
+          ],
+          "result": "Current−4.",
+          "interpretation": "Current direction requires the reversal level as well as conductance."
+        },
+        {
+          "title": "At reversal",
+          "inputs": "g=5,E=V=−2.",
+          "steps": [
+            {
+              "expression": "E−V=0",
+              "reason": "The two voltages coincide."
+            },
+            {
+              "expression": "I=5×0=0",
+              "reason": "A positive conductance can have zero current."
+            }
+          ],
+          "result": "Current0.",
+          "interpretation": "A zero current does not prove the connection is absent."
+        },
+        {
+          "title": "Zero conductance",
+          "inputs": "g=0,E=1,V=−2.",
+          "steps": [
+            {
+              "expression": "E−V=3",
+              "reason": "A driving difference is present."
+            },
+            {
+              "expression": "I=0×3=0",
+              "reason": "The zero conductance removes this contribution."
+            }
+          ],
+          "result": "Current0.",
+          "interpretation": "Different parameter combinations can explain the same current reading."
+        },
+        {
+          "title": "Cross the reversal level",
+          "inputs": "Fix g=1,E=0; compare V=−2 and V=2.",
+          "steps": [
+            {
+              "expression": "At−2, I=1×(0+2)=2",
+              "reason": "The first operating point is below reversal."
+            },
+            {
+              "expression": "At2, I=1×(0−2)=−2",
+              "reason": "The second is above reversal."
+            }
+          ],
+          "result": "The modeled current reverses sign.",
+          "interpretation": "The same declared conductance need not have one current direction at every membrane voltage."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-synapses-preparation-conductance",
+          "title": "Conductance",
+          "definition": "The coefficient relating current to a driving voltage difference in an ohmic model.",
+          "example": "Conductance2 multiplies difference3 to give current6.",
+          "symbols": []
+        },
+        {
+          "id": "local-synapses-preparation-reversal-voltage",
+          "title": "Reversal voltage",
+          "definition": "The voltage at which the modeled conductance contributes zero current.",
+          "example": "When V equals E the difference vanishes.",
+          "symbols": []
+        },
+        {
+          "id": "local-synapses-preparation-driving-difference",
+          "title": "Driving difference",
+          "definition": "The signed difference between the reference reversal voltage and current membrane voltage under this convention.",
+          "example": "E−V determines the current sign.",
+          "symbols": []
+        },
+        {
+          "id": "local-synapses-preparation-operating-point",
+          "title": "Operating point",
+          "definition": "The current set of model conditions at which an input-output relation is evaluated.",
+          "example": "Changing V while fixing E and g can reverse the current.",
+          "symbols": []
+        }
+      ],
+      "limits": "The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell.",
+      "prerequisites": [
+        "membrane-potentials",
+        "linear-model"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "visual-perception",
+      "title": "Visual perception",
+      "domain": "neuroscience",
+      "question": "Which visual distinctions survive a chosen feature summary?",
+      "meaning": "Visual perception involves interpreting structured observations rather than merely counting brightness values. A two-pixel feature exercise separates a local difference from an average. It illustrates what a chosen representation preserves and discards, without asserting that this is a complete biological visual computation.",
+      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "formal": "d=x_L-x_R,\\qquad b=\\frac{x_L+x_R}{2}",
+      "symbols": [
+        {
+          "token": "d",
+          "meaning": "signed local brightness difference in the toy image"
+        },
+        {
+          "token": "x_L",
+          "meaning": "left-patch brightness value"
+        },
+        {
+          "token": "x_R",
+          "meaning": "right-patch brightness value"
+        },
+        {
+          "token": "b",
+          "meaning": "mean of the two brightness values"
+        },
+        {
+          "token": "|d|",
+          "meaning": "magnitude of the signed difference, discarding its direction"
+        }
+      ],
+      "conditions": [
+        "Brightness values are declared scalar image measurements in common units.",
+        "The difference and mean are hand-chosen features.",
+        "No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred."
+      ],
+      "explanation": [
+        {
+          "label": "Read the local values",
+          "text": "Keep both patch values before making a summary.",
+          "formula": "x_L,\\ x_R"
+        },
+        {
+          "label": "Separate two features",
+          "text": "Difference and mean respond to different changes.",
+          "formula": "d=x_L-x_R,\\quad b=(x_L+x_R)/2"
+        },
+        {
+          "label": "Inspect discarded detail",
+          "text": "Taking the absolute difference forgets which side is brighter.",
+          "formula": "|2|=|-2|"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Patch measurements",
+            "detail": "Two local brightness values form the input.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Signed difference",
+            "detail": "Subtract right from left.",
+            "stage": 2
+          },
+          {
+            "id": "3",
+            "label": "Average brightness",
+            "detail": "Average the same input pair.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Feature ambiguity",
+            "detail": "A further summary can merge different patterns.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "subtract"
+          },
+          {
+            "from": "1",
+            "to": "3",
+            "label": "average"
+          },
+          {
+            "from": "2",
+            "to": "4",
+            "label": "take magnitude"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A left-bright edge",
+          "inputs": "Left3,right1.",
+          "steps": [
+            {
+              "expression": "d=3−1=2",
+              "reason": "The left patch exceeds the right."
+            },
+            {
+              "expression": "b=(3+1)/2=2",
+              "reason": "Average both values."
+            }
+          ],
+          "result": "Difference2,mean2.",
+          "interpretation": "The features describe different properties of the same pair."
+        },
+        {
+          "title": "Add the same offset",
+          "inputs": "Left8,right6, obtained by adding5 to each previous patch.",
+          "steps": [
+            {
+              "expression": "d=8−6=2",
+              "reason": "The common offset cancels in subtraction."
+            },
+            {
+              "expression": "b=(8+6)/2=7",
+              "reason": "The average rises by five."
+            }
+          ],
+          "result": "Difference unchanged; mean increases.",
+          "interpretation": "A feature can be invariant to one transformation while another feature records it."
+        },
+        {
+          "title": "Reverse the order",
+          "inputs": "Left1,right3.",
+          "steps": [
+            {
+              "expression": "d=1−3=−2",
+              "reason": "Reversal changes the signed contrast."
+            },
+            {
+              "expression": "b=(1+3)/2=2",
+              "reason": "The mean remains the same."
+            }
+          ],
+          "result": "Difference−2,mean2.",
+          "interpretation": "A mean alone cannot identify edge orientation."
+        },
+        {
+          "title": "Uniform brightness",
+          "inputs": "Left4,right4.",
+          "steps": [
+            {
+              "expression": "d=4−4=0",
+              "reason": "Equal patches have no local difference."
+            },
+            {
+              "expression": "b=(4+4)/2=4",
+              "reason": "Their average remains bright."
+            }
+          ],
+          "result": "Difference0,mean4.",
+          "interpretation": "No detected edge in this feature does not mean a dark image."
+        },
+        {
+          "title": "Magnitude loses direction",
+          "inputs": "Compare pairs (3,1) and (1,3).",
+          "steps": [
+            {
+              "expression": "Their signed differences are2 and−2",
+              "reason": "The original feature distinguishes the order."
+            },
+            {
+              "expression": "Both absolute differences equal2",
+              "reason": "The magnitude map merges the two cases."
+            }
+          ],
+          "result": "Same magnitude, opposite orientations.",
+          "interpretation": "A representation useful for strength can omit information needed for direction."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-visual-perception-preparation-local-contrast",
+          "title": "Local contrast in this model",
+          "definition": "A declared comparison between neighboring brightness values.",
+          "example": "Left minus right is the chosen signed contrast.",
+          "symbols": []
+        },
+        {
+          "id": "local-visual-perception-preparation-feature-summary",
+          "title": "Feature summary",
+          "definition": "A mapping retaining selected properties of an observation.",
+          "example": "A mean retains average brightness while discarding order.",
+          "symbols": []
+        },
+        {
+          "id": "local-visual-perception-preparation-invariance",
+          "title": "Invariance",
+          "definition": "An output remaining unchanged under a specified transformation.",
+          "example": "Adding the same offset to both patches preserves their difference.",
+          "symbols": []
+        },
+        {
+          "id": "local-visual-perception-preparation-perceptual-inference",
+          "title": "Perceptual inference",
+          "definition": "Interpreting observations using representations and assumptions about their causes.",
+          "example": "Two local features alone cannot identify a whole scene.",
+          "symbols": []
+        }
+      ],
+      "limits": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+      "prerequisites": [
+        "receptive-field",
+        "linear-combination"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "learning-and-memory",
+      "title": "Learning and memory",
+      "domain": "neuroscience",
+      "question": "Does a changed response come from new parameters or a carried state?",
+      "meaning": "Learning and memory are related but distinguishable modeling ideas. A parameter update changes a model’s input-output rule, while a state can carry information from earlier inputs without changing that rule. A single observed response does not by itself identify which mechanism produced it.",
+      "setting": "A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input.",
+      "formal": "y=wx,\\qquad m_{t+1}=\\rho m_t+u_t",
+      "symbols": [
+        {
+          "token": "y",
+          "meaning": "output of the declared static gain example"
+        },
+        {
+          "token": "w",
+          "meaning": "model gain parameter"
+        },
+        {
+          "token": "x",
+          "meaning": "current input to the gain example"
+        },
+        {
+          "token": "m_t",
+          "meaning": "stored trace at update t"
+        },
+        {
+          "token": "\\rho",
+          "meaning": "retention multiplier between zero and one"
+        },
+        {
+          "token": "u_t",
+          "meaning": "new trace input at update t"
+        }
+      ],
+      "conditions": [
+        "The gain example and the trace example are separate declared abstractions.",
+        "Trace parameters are fixed while its state changes.",
+        "No neural learning mechanism, memory localization, or behavioral diagnosis is inferred."
+      ],
+      "explanation": [
+        {
+          "label": "Identify parameters",
+          "text": "A gain specifies a rule for current input.",
+          "formula": "y=wx"
+        },
+        {
+          "label": "Carry a state",
+          "text": "A trace reuses the previous value under a fixed rule.",
+          "formula": "m_{t+1}=\\rho m_t+u_t"
+        },
+        {
+          "label": "Compare explanations",
+          "text": "Changing a parameter and changing a state are different interventions.",
+          "formula": "\\mathrm{parameter\\ change}\\ne\\mathrm{state\\ update}"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Gain parameter",
+            "detail": "A coefficient specifies the static gain rule.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Static response",
+            "detail": "The current input x is multiplied by the chosen gain.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Trace input",
+            "detail": "A separate pulse enters the recurrence.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Memory trace",
+            "detail": "The recurrence carries earlier trace inputs.",
+            "stage": 2
+          },
+          {
+            "id": "5",
+            "label": "Mechanism comparison",
+            "detail": "Compare parameter changes with state changes.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "scale current input"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "add pulse"
+          },
+          {
+            "from": "1",
+            "to": "5",
+            "label": "parameter change"
+          },
+          {
+            "from": "2",
+            "to": "5",
+            "label": "compare responses"
+          },
+          {
+            "from": "4",
+            "to": "5",
+            "label": "state change"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Response without learning",
+          "inputs": "Fixed gain w=2; input x=3.",
+          "steps": [
+            {
+              "expression": "y=2×3=6",
+              "reason": "Apply the given rule."
+            },
+            {
+              "expression": "The gain stays2",
+              "reason": "The calculation changes no parameter."
+            }
+          ],
+          "result": "Output6 without a learning update.",
+          "interpretation": "Producing a response is not itself evidence of learning."
+        },
+        {
+          "title": "A changed parameter",
+          "inputs": "Keep input3; change gain from2 to3 by an explicitly supplied update.",
+          "steps": [
+            {
+              "expression": "Old response=2×3=6",
+              "reason": "Evaluate before the parameter change."
+            },
+            {
+              "expression": "New response=3×3=9",
+              "reason": "Evaluate after the declared change."
+            }
+          ],
+          "result": "Response changes6→9.",
+          "interpretation": "The model’s input-output relation changed because its parameter changed."
+        },
+        {
+          "title": "A fading state",
+          "inputs": "m0=0,retention0.5; first input1,then zero inputs.",
+          "steps": [
+            {
+              "expression": "m1=1; m2=0.5",
+              "reason": "The pulse is retained partly on the next step."
+            },
+            {
+              "expression": "m3=0.25",
+              "reason": "The same fixed retention rule continues."
+            }
+          ],
+          "result": "Trace1,0.5,0.25.",
+          "interpretation": "History persists in state without changing the retention parameter."
+        },
+        {
+          "title": "Same new input, different histories",
+          "inputs": "Retention1; compare initial traces0 and1; new input1 in each.",
+          "steps": [
+            {
+              "expression": "First next trace=0+1=1",
+              "reason": "The first history starts empty."
+            },
+            {
+              "expression": "Second next trace=1+1=2",
+              "reason": "The second retains an earlier contribution."
+            }
+          ],
+          "result": "Same input, different next states.",
+          "interpretation": "State dependence can explain response differences without a parameter update."
+        },
+        {
+          "title": "Reset a trace, keep a rule",
+          "inputs": "Gain stays2; a stored trace7 is explicitly reset to0.",
+          "steps": [
+            {
+              "expression": "Trace changes7→0",
+              "reason": "The reset removes this stored distinction."
+            },
+            {
+              "expression": "For input3, the gain response remains2×3=6",
+              "reason": "The parameter was not reset."
+            }
+          ],
+          "result": "Memory state changes while the gain rule remains.",
+          "interpretation": "A model must state which storage or parameter a reset operation affects."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-learning-and-memory-preparation-model-parameter",
+          "title": "Model parameter",
+          "definition": "A value specifying a model rule, held fixed during the declared state updates.",
+          "example": "Retention0.5 stays constant while the trace decays.",
+          "symbols": []
+        },
+        {
+          "id": "local-learning-and-memory-preparation-memory-state",
+          "title": "Memory state",
+          "definition": "A current value carrying dependence on past inputs.",
+          "example": "The trace after a pulse remains positive on later updates.",
+          "symbols": []
+        },
+        {
+          "id": "local-learning-and-memory-preparation-parameter-update",
+          "title": "Parameter update",
+          "definition": "An explicit operation changing a model coefficient.",
+          "example": "Gain2 is replaced by gain3.",
+          "symbols": []
+        },
+        {
+          "id": "local-learning-and-memory-preparation-history-dependence",
+          "title": "History dependence",
+          "definition": "Different earlier states or inputs can change the current result under the same rule.",
+          "example": "Equal new inputs yield traces1 and2 from different initial states.",
+          "symbols": []
+        }
+      ],
+      "limits": "The distinction is a modeling aid, not an exhaustive taxonomy of biological learning or memory. The trace is neither a measured cell process nor a prediction of real retention time.",
+      "prerequisites": [
+        "recurrence",
+        "hebbian-learning"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "synaptic-plasticity",
+      "title": "Synaptic plasticity",
+      "domain": "neuroscience",
+      "question": "How does a bounded co-activity rule change a model connection?",
+      "meaning": "Synaptic plasticity concerns changes in the efficacy or properties of synaptic interactions. A bounded co-activity rule gives one transparent mathematical exercise: add a term proportional to the product of pre- and postsynaptic activity, then keep the weight within a declared range. This rule permits strengthening only; real plasticity is not exhausted by it.",
+      "setting": "A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.",
+      "formal": "w'=\\min(1,\\max(0,w+\\eta xy))",
+      "symbols": [
+        {
+          "token": "w",
+          "meaning": "current model connection weight between zero and one"
+        },
+        {
+          "token": "w'",
+          "meaning": "updated weight, not a derivative"
+        },
+        {
+          "token": "\\eta",
+          "meaning": "nonnegative update scale"
+        },
+        {
+          "token": "x",
+          "meaning": "nonnegative presynaptic activity in the toy rule"
+        },
+        {
+          "token": "y",
+          "meaning": "nonnegative postsynaptic activity in the toy rule"
+        },
+        {
+          "token": "c",
+          "meaning": "the paired co-activity product xy"
+        },
+        {
+          "token": "\\tilde{}",
+          "meaning": "accent marking the proposed unclipped weight in this guide",
+          "aliases": [
+            "\\tilde",
+            "\\widetilde"
+          ]
+        },
+        {
+          "token": "\\tilde w",
+          "meaning": "proposed weight before enforcing the zero-to-one bounds",
+          "aliases": [
+            "\\widetilde w"
+          ]
+        }
+      ],
+      "conditions": [
+        "Weights are restricted to the closed interval from zero to one.",
+        "Activities and update scale are nonnegative.",
+        "For a sequence, apply the update to each pair in the stated order.",
+        "The rule is a toy co-activity rule, not a calibrated physiological law."
+      ],
+      "explanation": [
+        {
+          "label": "Read paired activity",
+          "text": "A product uses both activities from the same update.",
+          "formula": "c=xy"
+        },
+        {
+          "label": "Propose a change",
+          "text": "Scale co-activity and add it to the current weight.",
+          "formula": "\\tilde w=w+\\eta c"
+        },
+        {
+          "label": "Enforce the bounds",
+          "text": "Clipping keeps the result in the declared interval.",
+          "formula": "w'=\\min(1,\\max(0,\\tilde w))"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Paired activities",
+            "detail": "One input pair is observed together.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Co-activity product",
+            "detail": "The product depends on paired timing in this discrete model.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Proposed weight",
+            "detail": "Add the scaled product to the old weight.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Bounded weight",
+            "detail": "Clip the proposed value into zero through one.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "multiply"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "scale and add"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "clip"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A strengthening pair",
+          "inputs": "w=0.2,update scale0.1,x=1,y=2.",
+          "steps": [
+            {
+              "expression": "Product=1×2=2",
+              "reason": "Both activities enter the same pair."
+            },
+            {
+              "expression": "Proposed weight=0.2+0.1×2=0.4",
+              "reason": "The value already lies within the allowed bounds."
+            }
+          ],
+          "result": "Updated weight0.4.",
+          "interpretation": "The change follows the declared product rule."
+        },
+        {
+          "title": "No presynaptic activity",
+          "inputs": "w=0.2,scale0.1,x=0,y=2.",
+          "steps": [
+            {
+              "expression": "Product=0×2=0",
+              "reason": "One inactive member makes the product vanish."
+            },
+            {
+              "expression": "New weight=0.2+0=0.2",
+              "reason": "Clipping leaves the unchanged weight."
+            }
+          ],
+          "result": "No update.",
+          "interpretation": "Postsynaptic activity alone does not strengthen this rule."
+        },
+        {
+          "title": "Freeze the update scale",
+          "inputs": "w=0.2,scale0,x=1,y=2.",
+          "steps": [
+            {
+              "expression": "Scale times product=0×2=0",
+              "reason": "The rule is explicitly disabled."
+            },
+            {
+              "expression": "New weight=0.2",
+              "reason": "The active pair changes nothing under a zero scale."
+            }
+          ],
+          "result": "No update despite co-activity.",
+          "interpretation": "Model activity and parameter change are separate conditions."
+        },
+        {
+          "title": "Reach the upper bound",
+          "inputs": "w=0.9,scale0.2,x=1,y=2.",
+          "steps": [
+            {
+              "expression": "Proposed weight=0.9+0.2×2=1.3",
+              "reason": "The unconstrained proposal exceeds one."
+            },
+            {
+              "expression": "Clipped weight=min(1,1.3)=1",
+              "reason": "Apply the declared boundary."
+            }
+          ],
+          "result": "Updated weight1.",
+          "interpretation": "The final change is smaller than the unbounded proposal."
+        },
+        {
+          "title": "Same averages, different pairing",
+          "inputs": "Start w=0,scale0.1; compare pairs (1,0),(0,1) with pairs (1,1),(0,0).",
+          "steps": [
+            {
+              "expression": "First sequence has products0,0 and final weight0",
+              "reason": "No simultaneous co-activity occurs."
+            },
+            {
+              "expression": "Second has products1,0 and final weight0.1",
+              "reason": "One paired coincidence occurs; clipping is inactive."
+            }
+          ],
+          "result": "Both sequences average0.5 in each activity, but updates differ.",
+          "interpretation": "A product of paired values is not determined by their separate means."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-synaptic-plasticity-preparation-synaptic-efficacy",
+          "title": "Synaptic efficacy",
+          "definition": "The influence of a synaptic interaction under specified conditions.",
+          "example": "A model weight is one simplified representation of efficacy.",
+          "symbols": []
+        },
+        {
+          "id": "local-synaptic-plasticity-preparation-co-activity",
+          "title": "Co-activity",
+          "definition": "Activity values paired in the same declared observation or update.",
+          "example": "The pair (1,1) has a nonzero product.",
+          "symbols": []
+        },
+        {
+          "id": "local-synaptic-plasticity-preparation-clipping",
+          "title": "Clipping",
+          "definition": "Restricting a proposed value to a stated interval.",
+          "example": "A proposed1.3 is clipped to1.",
+          "symbols": []
+        },
+        {
+          "id": "local-synaptic-plasticity-preparation-potentiation-only-rule",
+          "title": "Potentiation-only rule",
+          "definition": "An update rule allowing increases or no change but no decreases under its conditions.",
+          "example": "Nonnegative products cannot reduce this model’s weight.",
+          "symbols": []
+        }
+      ],
+      "limits": "This rule omits weakening, spike timing, biochemical mechanisms, and cell-type differences. It is not evidence that a measured synapse learns from this product or saturates at the chosen numerical bound.",
+      "prerequisites": [
+        "hebbian-learning",
+        "neural-summation"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    },
+    {
+      "id": "neuron-models",
+      "title": "Neuron models",
+      "domain": "neuroscience",
+      "question": "How do integration, leakage, and a reset create a toy spike event?",
+      "meaning": "A neuron model selects which cell behaviors to describe. A discrete integrate-and-fire sketch carries a voltage-like state, adds an input, compares it with a threshold, and resets after a modeled event. Its threshold and update interval are declared mathematical choices rather than measured firing behavior.",
+      "setting": "A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.",
+      "formal": "u_{t+1}=\\alpha v_t+I_t,\\quad s_{t+1}=\\begin{cases}1&u_{t+1}\\ge\\theta\\\\0&u_{t+1}<\\theta\\end{cases},\\quad v_{t+1}=(1-s_{t+1})u_{t+1}",
+      "symbols": [
+        {
+          "token": "u_{t+1}",
+          "meaning": "proposed pre-reset state at the next update"
+        },
+        {
+          "token": "v_t",
+          "meaning": "stored state before the update"
+        },
+        {
+          "token": "I_t",
+          "meaning": "input added at this update"
+        },
+        {
+          "token": "\\alpha",
+          "meaning": "state retention multiplier between zero and one"
+        },
+        {
+          "token": "\\theta",
+          "meaning": "positive threshold"
+        },
+        {
+          "token": "s_{t+1}",
+          "meaning": "zero-or-one modeled event indicator"
+        }
+      ],
+      "conditions": [
+        "The reset value is zero and threshold is positive.",
+        "Retention lies between zero and one; the examples use nonnegative states and inputs.",
+        "At equality with threshold the event occurs.",
+        "At most one event is represented per update, regardless of overshoot."
+      ],
+      "explanation": [
+        {
+          "label": "Integrate the input",
+          "text": "Carry part of the previous state and add the new input.",
+          "formula": "u_{t+1}=\\alpha v_t+I_t"
+        },
+        {
+          "label": "Compare with threshold",
+          "text": "The declared greater-than-or-equal rule selects the event.",
+          "formula": "s_{t+1}=1\\quad\\text{if }u_{t+1}\\ge\\theta"
+        },
+        {
+          "label": "Reset or retain",
+          "text": "An event resets to zero; otherwise keep the proposed state.",
+          "formula": "v_{t+1}=(1-s_{t+1})u_{t+1}"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Stored state",
+            "detail": "The old voltage-like value supplies memory.",
+            "stage": 1
+          },
+          {
+            "id": "2",
+            "label": "Integrated proposal",
+            "detail": "Retention and input form a new proposal.",
+            "stage": 1
+          },
+          {
+            "id": "3",
+            "label": "Threshold decision",
+            "detail": "A binary event follows the specified comparison.",
+            "stage": 2
+          },
+          {
+            "id": "4",
+            "label": "Next state",
+            "detail": "Reset or retention completes the update.",
+            "stage": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2",
+            "label": "retain and add input"
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "compare"
+          },
+          {
+            "from": "3",
+            "to": "4",
+            "label": "reset or retain"
+          },
+          {
+            "from": "4",
+            "to": "1",
+            "label": "next update"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "No drive at rest",
+          "inputs": "State0,retention1,input0,threshold1.",
+          "steps": [
+            {
+              "expression": "Proposed state=1×0+0=0",
+              "reason": "Integrate the supplied values."
+            },
+            {
+              "expression": "0<1, so event0 and next state0",
+              "reason": "No event is triggered."
+            }
+          ],
+          "result": "No change.",
+          "interpretation": "The zero state is stable for this declared zero-input case."
+        },
+        {
+          "title": "Accumulate two pulses",
+          "inputs": "Start0,retention1,threshold1; each input0.6.",
+          "steps": [
+            {
+              "expression": "First proposal0.6 gives no event and state0.6",
+              "reason": "The first pulse remains below threshold."
+            },
+            {
+              "expression": "Second proposal1.2 gives event1 and resets state0",
+              "reason": "The accumulated state crosses the threshold."
+            }
+          ],
+          "result": "Event on the second update.",
+          "interpretation": "A carried state lets two individually subthreshold inputs combine."
+        },
+        {
+          "title": "Leak a stored state",
+          "inputs": "State0.8,retention0.5,input0,threshold1.",
+          "steps": [
+            {
+              "expression": "Proposal=0.5×0.8=0.4",
+              "reason": "Retention reduces the previous state."
+            },
+            {
+              "expression": "0.4<1, so next state0.4 and event0",
+              "reason": "The threshold is not reached."
+            }
+          ],
+          "result": "The trace decays.",
+          "interpretation": "Leakage is separate from the threshold reset."
+        },
+        {
+          "title": "Equality triggers the event",
+          "inputs": "State0,input1,retention1,threshold1.",
+          "steps": [
+            {
+              "expression": "Proposal=1",
+              "reason": "The input lands exactly on threshold."
+            },
+            {
+              "expression": "1≥1, so event1 and next state0",
+              "reason": "Use the declared inclusive comparison."
+            }
+          ],
+          "result": "An event occurs.",
+          "interpretation": "Changing ≥ to > would change this boundary case."
+        },
+        {
+          "title": "Large input does not count multiple events",
+          "inputs": "State0,input3,retention1,threshold1.",
+          "steps": [
+            {
+              "expression": "Proposal3≥1",
+              "reason": "The threshold condition is true."
+            },
+            {
+              "expression": "The indicator is still1 and next state0",
+              "reason": "The model stores one event and discards the overshoot."
+            }
+          ],
+          "result": "One modeled event this update.",
+          "interpretation": "This discrete rule cannot infer how many real spikes might occur within a physical time interval."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-neuron-models-preparation-integrate-and-fire-sketch",
+          "title": "Integrate-and-fire sketch",
+          "definition": "A model combining input integration with a threshold event and reset.",
+          "example": "Two pulses of0.6 cross threshold1 on the second update.",
+          "symbols": []
+        },
+        {
+          "id": "local-neuron-models-preparation-leakage",
+          "title": "Leakage",
+          "definition": "Reduction of a carried state under a retention multiplier below one.",
+          "example": "State0.8 becomes0.4 with retention0.5 and no input.",
+          "symbols": []
+        },
+        {
+          "id": "local-neuron-models-preparation-reset-rule",
+          "title": "Reset rule",
+          "definition": "The specified state transition after an event.",
+          "example": "This model resets to zero.",
+          "symbols": []
+        },
+        {
+          "id": "local-neuron-models-preparation-event-indicator",
+          "title": "Event indicator",
+          "definition": "A binary variable recording whether the model’s event condition is met.",
+          "example": "It remains one even when the threshold is exceeded by a large amount.",
+          "symbols": []
+        }
+      ],
+      "limits": "This discrete model omits action-potential waveform, refractory behavior, ion channels, conductance dynamics, spatial structure, and a physical time calibration. It must not be interpreted as a validated cell or clinical model.",
+      "prerequisites": [
+        "recurrence",
+        "artificial-neuron"
+      ],
+      "sourceNote": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+    }
+  ]
+}

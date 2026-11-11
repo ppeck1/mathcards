@@ -1,0 +1,614 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:communication-history",
+  "slug": "communication-history",
+  "type": "concept",
+  "title": "Communication history",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "communication history"
+  ],
+  "branches": [
+    "information"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What changes when a message moves through a different medium?",
+  "meaning": "Communication history can compare durable records, transmission distance, delay, access, and conventions without treating every medium as one step on a single progress ladder. A message, its encoding, and its physical carrier are different objects. Historical claims about them need evidence particular to a place, practice, and period.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:entropy",
+      "math:concept:hamming-code"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional archive receives the same four-choice status report as spoken words, ink marks, and electrical pulses. Separate the shared message choices from the different requirements for storing and interpreting each record.",
+    "formal_latex": "\\mathrm{message}\\longrightarrow\\mathrm{encoding}\\longrightarrow\\mathrm{medium}\\longrightarrow\\mathrm{interpretation}",
+    "signature": {},
+    "conditions": [
+      "The archive is a comparison exercise, not an account of a named culture or invention.",
+      "A codebook is shared before decoding.",
+      "Information counts below assume four equally likely message choices."
+    ],
+    "domain_notes": "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:communication-history"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Communication history",
+    "expression_latex": "\\mathrm{message}\\longrightarrow\\mathrm{encoding}\\longrightarrow\\mathrm{medium}\\longrightarrow\\mathrm{interpretation}",
+    "formation_rule": "Communication history can compare durable records, transmission distance, delay, access, and conventions without treating every medium as one step on a single progress ladder. A message, its encoding, and its physical carrier are different objects. Historical claims about them need evidence particular to a place, practice, and period.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [],
+    "ast": {
+      "id": "ast:communication-history:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\mathrm{message}\\longrightarrow\\mathrm{encoding}\\longrightarrow\\mathrm{medium}\\longrightarrow\\mathrm{interpretation}",
+          "scope_ref": "scope:communication-history"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:communication-history",
+          "kind": "guidedConcept",
+          "domain_condition": "The archive is a comparison exercise, not an account of a named culture or invention. A codebook is shared before decoding. Information counts below assume four equally likely message choices."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "The same choice can be represented in several physical ways.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The archive is a comparison exercise, not an account of a named culture or invention. A codebook is shared before decoding. Information counts below assume four equally likely message choices.",
+      "derivation": "\\mathrm{status}\\mapsto\\mathrm{spoken\\ word\\ or\\ mark}"
+    },
+    {
+      "claim": "A surviving signal needs its code and context to be read.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The archive is a comparison exercise, not an account of a named culture or invention. A codebook is shared before decoding. Information counts below assume four equally likely message choices.",
+      "derivation": "\\mathrm{signal}+\\mathrm{codebook}\\longrightarrow\\mathrm{decoded\\ symbol}"
+    },
+    {
+      "claim": "Durability and speed answer different questions.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The archive is a comparison exercise, not an account of a named culture or invention. A codebook is shared before decoding. Information counts below assume four equally likely message choices.",
+      "derivation": "\\mathrm{stored\\ record}\\ne\\mathrm{transmission\\ delay}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:communication-history:case-1",
+      "title": "One message, two carriers",
+      "role": "original_guided_example",
+      "question": "One message, two carriers",
+      "setting": "A fictional archive receives the same four-choice status report as spoken words, ink marks, and electrical pulses. Separate the shared message choices from the different requirements for storing and interpreting each record.",
+      "assumptions": [
+        "Use exactly the stated case givens: Four statuses; status2 encoded as word ready or mark△."
+      ],
+      "inputs": {
+        "description": "Four statuses; status2 encoded as word ready or mark△."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Both representations select one of four statuses",
+          "reason": "The message choice is unchanged."
+        },
+        {
+          "index": 2,
+          "expression": "log2(4)=2 bits under the uniform model",
+          "reason": "The ideal choice count does not depend on ink or speech."
+        }
+      ],
+      "result": {
+        "conclusion": "Two bits of model uncertainty are resolved."
+      },
+      "interpretation": "Physical form and abstract message count should not be confused.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Two bits of model uncertainty are resolved."
+      },
+      "limits": "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The archive is a comparison exercise, not an account of a named culture or invention.",
+        "A codebook is shared before decoding.",
+        "Information counts below assume four equally likely message choices."
+      ]
+    },
+    {
+      "id": "math:example:communication-history:case-2",
+      "title": "A durable unread record",
+      "role": "original_guided_example",
+      "question": "A durable unread record",
+      "setting": "A fictional archive receives the same four-choice status report as spoken words, ink marks, and electrical pulses. Separate the shared message choices from the different requirements for storing and interpreting each record.",
+      "assumptions": [
+        "Use exactly the stated case givens: An archive holds pulse pattern01 but has no codebook."
+      ],
+      "inputs": {
+        "description": "An archive holds pulse pattern01 but has no codebook."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Two binary positions permit four patterns",
+          "reason": "The physical record distinguishes a pattern."
+        },
+        {
+          "index": 2,
+          "expression": "No mapping from01 to a status is supplied",
+          "reason": "The pattern alone does not recover its intended meaning."
+        }
+      ],
+      "result": {
+        "conclusion": "A record survives; interpretation is unresolved."
+      },
+      "interpretation": "Preservation and understanding are different achievements.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A record survives; interpretation is unresolved."
+      },
+      "limits": "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The archive is a comparison exercise, not an account of a named culture or invention.",
+        "A codebook is shared before decoding.",
+        "Information counts below assume four equally likely message choices."
+      ]
+    },
+    {
+      "id": "math:example:communication-history:case-3",
+      "title": "Speed is not durability",
+      "role": "original_guided_example",
+      "question": "Speed is not durability",
+      "setting": "A fictional archive receives the same four-choice status report as spoken words, ink marks, and electrical pulses. Separate the shared message choices from the different requirements for storing and interpreting each record.",
+      "assumptions": [
+        "Use exactly the stated case givens: CarrierA arrives after1 unit but leaves no record; carrierB after5 units and is retained."
+      ],
+      "inputs": {
+        "description": "CarrierA arrives after1 unit but leaves no record; carrierB after5 units and is retained."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1<5",
+          "reason": "A is faster under the declared metric."
+        },
+        {
+          "index": 2,
+          "expression": "Only B remains available for later inspection",
+          "reason": "The storage criterion favors B."
+        }
+      ],
+      "result": {
+        "conclusion": "There is no winner without a chosen purpose."
+      },
+      "interpretation": "Histories can compare several dimensions rather than one rank.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "There is no winner without a chosen purpose."
+      },
+      "limits": "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The archive is a comparison exercise, not an account of a named culture or invention.",
+        "A codebook is shared before decoding.",
+        "Information counts below assume four equally likely message choices."
+      ]
+    },
+    {
+      "id": "math:example:communication-history:case-4",
+      "title": "Copied words lose context",
+      "role": "original_guided_example",
+      "question": "Copied words lose context",
+      "setting": "A fictional archive receives the same four-choice status report as spoken words, ink marks, and electrical pulses. Separate the shared message choices from the different requirements for storing and interpreting each record.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two archives preserve the same string bank."
+      ],
+      "inputs": {
+        "description": "Two archives preserve the same string bank."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "The symbols agree exactly",
+          "reason": "Copying preserved the written representation."
+        },
+        {
+          "index": 2,
+          "expression": "River-edge and financial senses are both possible",
+          "reason": "The missing context leaves interpretation ambiguous."
+        }
+      ],
+      "result": {
+        "conclusion": "Identical marks do not guarantee identical understood meaning."
+      },
+      "interpretation": "A history of communication includes interpretation as well as transmission.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Identical marks do not guarantee identical understood meaning."
+      },
+      "limits": "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The archive is a comparison exercise, not an account of a named culture or invention.",
+        "A codebook is shared before decoding.",
+        "Information counts below assume four equally likely message choices."
+      ]
+    },
+    {
+      "id": "math:example:communication-history:case-5",
+      "title": "Bound a chronology claim",
+      "role": "original_guided_example",
+      "question": "Bound a chronology claim",
+      "setting": "A fictional archive receives the same four-choice status report as spoken words, ink marks, and electrical pulses. Separate the shared message choices from the different requirements for storing and interpreting each record.",
+      "assumptions": [
+        "Use exactly the stated case givens: A surviving object is labeled earlier than another by an independently supplied ordering."
+      ],
+      "inputs": {
+        "description": "A surviving object is labeled earlier than another by an independently supplied ordering."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "The ordering compares these two surviving records",
+          "reason": "It is evidence about this collection."
+        },
+        {
+          "index": 2,
+          "expression": "Absent records may once have existed",
+          "reason": "The collection does not establish the first-ever use."
+        }
+      ],
+      "result": {
+        "conclusion": "Earlier surviving evidence is not proof of origin."
+      },
+      "interpretation": "Priority claims need more than an ordered exhibit list.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Earlier surviving evidence is not proof of origin."
+      },
+      "limits": "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The archive is a comparison exercise, not an account of a named culture or invention.",
+        "A codebook is shared before decoding.",
+        "Information counts below assume four equally likely message choices."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-communication-history-medium",
+      "title": "Medium",
+      "definition": "A physical means through which a message representation is carried or retained.",
+      "example": "Ink and air pressure are different media.",
+      "symbols": []
+    },
+    {
+      "id": "local-communication-history-codebook",
+      "title": "Codebook",
+      "definition": "A specified association between messages and signal representations.",
+      "example": "01 means ready only under an agreed code.",
+      "symbols": []
+    },
+    {
+      "id": "local-communication-history-transmission-delay",
+      "title": "Transmission delay",
+      "definition": "Elapsed time between sending and receiving under a stated measurement.",
+      "example": "One declared carrier arrives in five time units.",
+      "symbols": []
+    },
+    {
+      "id": "local-communication-history-archival-context",
+      "title": "Archival context",
+      "definition": "Information about provenance, conventions, and use needed to interpret a surviving record.",
+      "example": "A codebook explains an archived pulse pattern.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:entropy",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:hamming-code",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:communication-history",
+    "renderer_id": "communication-history-visual-model",
+    "renderer_version": "1",
+    "model_id": "communication-history-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:communication-history:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "One message, two carriers",
+          "case-2": "A durable unread record",
+          "case-3": "Speed is not durability",
+          "case-4": "Copied words lose context",
+          "case-5": "Bound a chronology claim"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What changes when a message moves through a different medium?",
+      "answer": "Communication history can compare durable records, transmission distance, delay, access, and conventions without treating every medium as one step on a single progress ladder. A message, its encoding, and its physical carrier are different objects. Historical claims about them need evidence particular to a place, practice, and period."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "One message, two carriers",
+      "mapping": "Physical form and abstract message count should not be confused.",
+      "limitations": "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:communication-history:case-1"
+    },
+    {
+      "context": "A durable unread record",
+      "mapping": "Preservation and understanding are different achievements.",
+      "limitations": "The lesson makes no origin, date, inventor, or universal historical sequence claim. A finite symbol count measures uncertainty in a chosen model, not the full meaning or cultural value of communication.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:communication-history:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:communication-history"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

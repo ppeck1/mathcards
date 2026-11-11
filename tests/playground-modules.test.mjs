@@ -39,15 +39,25 @@ expectedIds.push('covariance-matrix', 'wilcoxon-signed-rank', 'mann-whitney');
 expectedIds.push('least-common-multiple', 'perfect-number', 'regular-polygon', 'sphere-measurement');
 expectedIds.push('irrational-square-root', 'golden-ratio', 'circle-measurement', 'floor-ceiling', 'triangle-measurement', 'similar-triangles', 'perpendicular-bisector', 'ellipse-section', 'platonic-solids', 'tessellation', 'perspective-projection', 'sphere-packing');
 expectedIds.push('neural-summation', 'receptive-field', 'channel-capacity', 'hamming-code', 'photon-energy', 'time-dilation');
+expectedIds.push(...JSON.parse(fs.readFileSync(new URL('../content/planning/local-completion-plan.json', import.meta.url), 'utf8')).ids);
 const format = value => value == null ? 'undefined' : String(Number(value.toPrecision(7)));
 const context = (id, view) => ({ id, view, format, compact: false, camera: .65 });
 const finiteScene = (html, label) => {
   assert.equal(typeof html, 'string', label);
   assert.match(html, /<svg\b/, label);
   assert.match(html, /viewBox="0 0 \d+ \d+"/, label);
-  assert.doesNotMatch(html, /(?:NaN|[+-]?Infinity)/, label);
-  assert.doesNotMatch(html, /(?:x|y|width|height|cx|cy|r|d|transform)="[^"]*undefined/, label);
+  const attributes=/(?:^|\s)(x|y|x1|y1|x2|y2|width|height|cx|cy|r|rx|ry|dx|dy|d|points|transform|viewBox|gradientTransform|font-size|stroke-width|stroke-dasharray|stroke-dashoffset|opacity|offset|pathLength|markerWidth|markerHeight|refX|refY)=(['"])(.*?)\2/g;
+  for(const tag of html.matchAll(/<[^>]+>/g))for(const [,name,,value]of tag[0].matchAll(attributes)){
+    assert.doesNotMatch(value,/(?:NaN|[+−-]?(?:Infinity|∞)|undefined)/,label+' numeric SVG attribute '+name);
+    for(const token of value.matchAll(/[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?/gi))assert.ok(Number.isFinite(Number(token[0])),label+' finite SVG coordinate '+name);
+  }
 };
+
+test('finite-geometry validation permits mathematical prose and rejects nonfinite SVG attributes',()=>{
+  const scene=attributes=>'<svg viewBox="0 0 100 100"><title>Infinity notation</title><desc>NaN and Infinity are notation discussed in text.</desc><text x="2" y="10">Infinity</text><path '+attributes+'/></svg>';
+  finiteScene(scene('d="M0 0L10 10"'),'mathematical prose');
+  for(const attributes of ['d="M0 NaN"','x="Infinity"',"x='Infinity'",'y="-Infinity"','width="undefined"','transform="translate(Infinity 0)"','points="0,0 1e309,2"'])assert.throws(()=>finiteScene(scene(attributes),attributes),/numeric SVG attribute|finite SVG coordinate/);
+});
 
 test('all installed model families register through the same module contract', () => {
   assert.deepEqual(modules.list().map(module => module.id), expectedIds);

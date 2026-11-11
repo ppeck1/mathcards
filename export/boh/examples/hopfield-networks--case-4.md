@@ -1,0 +1,189 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:hopfield-networks:case-4", "id": "math:example:hopfield-networks:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:hopfield-networks", "example_id": "math:example:hopfield-networks:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "3ae80befa8e9fc0d6dbea3fd5f7138287ff55b69263704d4b06f7c25804a66da", "source_revision": "0.1.0-draft", "upstream_content_sha256": "58276e4ec1c92cb1c236ab5f1bd94587ee4f3e743aed5e57f0e64de3db3db572"}, "purpose": "Why can one-at-a-time updates settle a small network?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "58276e4ec1c92cb1c236ab5f1bd94587ee4f3e743aed5e57f0e64de3db3db572", "status": "draft", "title": "Reverse the preference", "topics": ["mathematics", "computation", "hopfield networks"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Reverse the preference
+
+Parent card: math:concept:hopfield-networks; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:hopfield-networks; revision 0.1.0-draft. Setting: Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously. Expression: $E(\mathbf s)=-\frac12\sum_{i,j}w_{ij}s_i s_j,\qquad s_i\in\{-1,1\}$. Conditions required for a defined value (a case may test their violation): Weights are symmetric; diagonal weights are zero; thresholds are zero here. Update one unit at a time to the sign of its local weighted sum. At a zero local field, retain the current state. Scope: Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.
+
+Case unit math:example:hopfield-networks:case-4. Setting: Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously. Inputs: {"description": "Two units with w12=w21=−1; start (1,1)."}. Result: {"conclusion": "State (−1,1)."}. Limits: Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.
+
+## Complete worked case
+
+- id: math:example:hopfield-networks:case-4
+- title: Reverse the preference
+- role: original_guided_example
+- question: Reverse the preference
+- setting: Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.
+- assumptions:
+  - Use exactly the stated case givens: Two units with w12=w21=−1; start (1,1).
+- inputs:
+  - description: Two units with w12=w21=−1; start (1,1).
+- steps:
+  - Item:
+    - index: 1
+    - expression: E=+s1s2=1
+    - reason: Negative coupling penalizes agreement.
+  - Item:
+    - index: 2
+    - expression: Set s1=−1; E=−1
+    - reason: The preferred local sign is opposite the neighbor.
+- result:
+  - conclusion: State (−1,1).
+- interpretation: The weights determine which patterns count as low energy.
+- independent check:
+  - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+  - expected: State (−1,1).
+- limits: Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.
+- preset: null
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: offline author-derived; independent verification pending
+  - external source refs:
+    []
+- conditions to check:
+  - Weights are symmetric; diagonal weights are zero; thresholds are zero here.
+  - Update one unit at a time to the sign of its local weighted sum.
+  - At a zero local field, retain the current state.
+
+## Written exploration recipe
+
+- component id: component:hopfield-networks
+- renderer id: hopfield-networks-visual-model
+- renderer version: 1
+- model id: hopfield-networks-visual-model
+- model revision: 1
+- expression id: ast:hopfield-networks:expression
+- interaction status: implemented
+- mode: guided
+- description: Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.
+- controls:
+  - Item:
+    - id: stage
+    - type: number
+    - default: 1
+    - min: 1
+    - max: 3
+    - step: 1
+  - Item:
+    - id: example
+    - type: enum
+    - default: case-1
+    - values:
+      - case-1
+      - case-2
+      - case-3
+      - case-4
+      - case-5
+    - value labels:
+      - case-1: Repair a disagreement
+      - case-2: Keep an aligned pattern
+      - case-3: Observe a simultaneous cycle
+      - case-4: Reverse the preference
+      - case-5: Handle a tie explicitly
+- expected cases:
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 3
+      - example: case-1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-3
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-4
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-5
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 0
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 4
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1.5
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: true
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: null
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: true
+    - status: invalid_parameters
+- invariants:
+  - The three stages change emphasis without changing the mathematical claim.
+  - Output is lesson progress, not a mathematical result.
+- limits:
+  - Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.
+  - Navigation fixtures do not independently verify the mathematics of worked examples.
+- fallback: Read the story, formulas, five worked examples and labeled relationship list without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:local-completion:hopfield-networks. [Original offline authoring: Hopfield networks](). Locator: content/planning/local-systems-completion.json · hopfield-networks. Verification: Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required.. Rights: Original scenarios, worked derivations and code-native diagrams. No external illustration or exercise reproduced.

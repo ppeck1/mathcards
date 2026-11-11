@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:lattice-identities",
+  "slug": "lattice-identities",
+  "type": "concept",
+  "title": "Lattice identities",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "lattice identities"
+  ],
+  "branches": [
+    "order-theory"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which equations hold in every lattice, and which require distributivity?",
+  "meaning": "A lattice identity is an equation required to hold for every substitution of its variables. Commutativity, associativity, idempotence, and absorption describe all lattices. Distributivity is an additional law: it holds in set lattices but fails in some other lattices.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:meet-join",
+      "math:concept:lattice-distributivity"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A permissions designer checks familiar set identities, then compares a five-element lattice where three incomparable middle elements behave differently from sets.",
+    "formal_latex": "a\\wedge(a\\vee b)=a,\\qquad a\\vee(a\\wedge b)=a",
+    "signature": {
+      "\\wedge": "lattice meet",
+      "\\vee": "lattice join",
+      "0": "least element when a bounded example is specified",
+      "1": "greatest element in that example"
+    },
+    "conditions": [
+      "An identity quantifies over every variable assignment in the stated class.",
+      "Set examples use intersection for meet and union for join.",
+      "The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r."
+    ],
+    "domain_notes": "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:lattice-identities"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Lattice identities",
+    "expression_latex": "a\\wedge(a\\vee b)=a,\\qquad a\\vee(a\\wedge b)=a",
+    "formation_rule": "A lattice identity is an equation required to hold for every substitution of its variables. Commutativity, associativity, idempotence, and absorption describe all lattices. Distributivity is an additional law: it holds in set lattices but fails in some other lattices.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\wedge",
+        "role": "lattice meet",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\vee",
+        "role": "lattice join",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "0",
+        "role": "least element when a bounded example is specified",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "1",
+        "role": "greatest element in that example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:lattice-identities:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "a\\wedge(a\\vee b)=a,\\qquad a\\vee(a\\wedge b)=a",
+          "scope_ref": "scope:lattice-identities"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:lattice-identities",
+          "kind": "guidedConcept",
+          "domain_condition": "An identity quantifies over every variable assignment in the stated class. Set examples use intersection for meet and union for join. The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "A common part of a and a larger join is exactly a.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "An identity quantifies over every variable assignment in the stated class. Set examples use intersection for meet and union for join. The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r.",
+      "derivation": "a\\wedge(a\\vee b)=a"
+    },
+    {
+      "claim": "Set union and intersection satisfy distributivity.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "An identity quantifies over every variable assignment in the stated class. Set examples use intersection for meet and union for join. The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r.",
+      "derivation": "A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)"
+    },
+    {
+      "claim": "In the five-element three-atom lattice, the same distributive equation has unequal sides.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "An identity quantifies over every variable assignment in the stated class. Set examples use intersection for meet and union for join. The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r.",
+      "derivation": "p\\wedge(q\\vee r)=p\\ne0=(p\\wedge q)\\vee(p\\wedge r)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:lattice-identities:case-1",
+      "title": "Absorb a union",
+      "role": "original_guided_example",
+      "question": "Absorb a union",
+      "setting": "A permissions designer checks familiar set identities, then compares a five-element lattice where three incomparable middle elements behave differently from sets.",
+      "assumptions": [
+        "Use exactly the stated case givens: A={r}, B={s} in a power-set lattice."
+      ],
+      "inputs": {
+        "description": "A={r}, B={s} in a power-set lattice."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A\\cap(A\\cup B)=\\{r\\}\\cap\\{r,s\\}",
+          "reason": "Compute the intersection."
+        },
+        {
+          "index": 2,
+          "expression": "A\\cap(A\\cup B)=A",
+          "reason": "A is already contained in its union with B."
+        }
+      ],
+      "result": {
+        "conclusion": "A\\cap(A\\cup B)=A"
+      },
+      "interpretation": "A is already contained in its union with B.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A\\cap(A\\cup B)=A"
+      },
+      "limits": "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An identity quantifies over every variable assignment in the stated class.",
+        "Set examples use intersection for meet and union for join.",
+        "The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r."
+      ]
+    },
+    {
+      "id": "math:example:lattice-identities:case-2",
+      "title": "Commute a join",
+      "role": "original_guided_example",
+      "question": "Commute a join",
+      "setting": "A permissions designer checks familiar set identities, then compares a five-element lattice where three incomparable middle elements behave differently from sets.",
+      "assumptions": [
+        "Use exactly the stated case givens: A={r}, B={s}."
+      ],
+      "inputs": {
+        "description": "A={r}, B={s}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A\\cup B=\\{r,s\\}=B\\cup A",
+          "reason": "Use membership in either set."
+        },
+        {
+          "index": 2,
+          "expression": "A\\vee B=B\\vee A",
+          "reason": "Reversing the operands leaves the join unchanged."
+        }
+      ],
+      "result": {
+        "conclusion": "A\\vee B=B\\vee A"
+      },
+      "interpretation": "Reversing the operands leaves the join unchanged.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A\\vee B=B\\vee A"
+      },
+      "limits": "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An identity quantifies over every variable assignment in the stated class.",
+        "Set examples use intersection for meet and union for join.",
+        "The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r."
+      ]
+    },
+    {
+      "id": "math:example:lattice-identities:case-3",
+      "title": "Repeat a meet",
+      "role": "original_guided_example",
+      "question": "Repeat a meet",
+      "setting": "A permissions designer checks familiar set identities, then compares a five-element lattice where three incomparable middle elements behave differently from sets.",
+      "assumptions": [
+        "Use exactly the stated case givens: A={r,s}."
+      ],
+      "inputs": {
+        "description": "A={r,s}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A\\cap A=\\{r,s\\}",
+          "reason": "Check membership in both identical sets."
+        },
+        {
+          "index": 2,
+          "expression": "A\\wedge A=A",
+          "reason": "Repeated input does not add a new restriction."
+        }
+      ],
+      "result": {
+        "conclusion": "A\\wedge A=A"
+      },
+      "interpretation": "Repeated input does not add a new restriction.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A\\wedge A=A"
+      },
+      "limits": "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An identity quantifies over every variable assignment in the stated class.",
+        "Set examples use intersection for meet and union for join.",
+        "The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r."
+      ]
+    },
+    {
+      "id": "math:example:lattice-identities:case-4",
+      "title": "Distribute in sets",
+      "role": "original_guided_example",
+      "question": "Distribute in sets",
+      "setting": "A permissions designer checks familiar set identities, then compares a five-element lattice where three incomparable middle elements behave differently from sets.",
+      "assumptions": [
+        "Use exactly the stated case givens: A={r,s}, B={r}, C={s,t}."
+      ],
+      "inputs": {
+        "description": "A={r,s}, B={r}, C={s,t}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A\\cap(B\\cup C)=\\{r,s\\},\\quad(A\\cap B)\\cup(A\\cap C)=\\{r\\}\\cup\\{s\\}",
+          "reason": "Evaluate both sides using union and intersection."
+        },
+        {
+          "index": 2,
+          "expression": "A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)",
+          "reason": "This concrete substitution agrees with the set distributive law."
+        }
+      ],
+      "result": {
+        "conclusion": "A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)"
+      },
+      "interpretation": "This concrete substitution agrees with the set distributive law.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)"
+      },
+      "limits": "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An identity quantifies over every variable assignment in the stated class.",
+        "Set examples use intersection for meet and union for join.",
+        "The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r."
+      ]
+    },
+    {
+      "id": "math:example:lattice-identities:case-5",
+      "title": "Distributivity can fail",
+      "role": "original_guided_example",
+      "question": "Distributivity can fail",
+      "setting": "A permissions designer checks familiar set identities, then compares a five-element lattice where three incomparable middle elements behave differently from sets.",
+      "assumptions": [
+        "Use exactly the stated case givens: Use lattice 0 < p,q,r < 1, with distinct middle elements pairwise incomparable."
+      ],
+      "inputs": {
+        "description": "Use lattice 0 < p,q,r < 1, with distinct middle elements pairwise incomparable."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "q\\vee r=1,\\quad p\\wedge q=p\\wedge r=0",
+          "reason": "Use the least upper and greatest lower bounds in the specified order."
+        },
+        {
+          "index": 2,
+          "expression": "p\\wedge(q\\vee r)=p\\ne0=(p\\wedge q)\\vee(p\\wedge r)",
+          "reason": "This one substitution disproves a universal distributivity claim for all lattices."
+        }
+      ],
+      "result": {
+        "conclusion": "p\\wedge(q\\vee r)=p\\ne0=(p\\wedge q)\\vee(p\\wedge r)"
+      },
+      "interpretation": "This one substitution disproves a universal distributivity claim for all lattices.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "p\\wedge(q\\vee r)=p\\ne0=(p\\wedge q)\\vee(p\\wedge r)"
+      },
+      "limits": "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "An identity quantifies over every variable assignment in the stated class.",
+        "Set examples use intersection for meet and union for join.",
+        "The nondistributive example has zero, one, and three distinct incomparable atoms p,q,r."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-lattice-identities-lattice-identity",
+      "title": "Lattice identity",
+      "definition": "An equation holding under every substitution in the specified lattice class.",
+      "example": "Absorption holds in every lattice.",
+      "symbols": []
+    },
+    {
+      "id": "local-lattice-identities-distributive-lattice",
+      "title": "Distributive lattice",
+      "definition": "A lattice satisfying the meet-over-join and equivalently join-over-meet distributive law.",
+      "example": "Every power-set lattice is distributive.",
+      "symbols": []
+    },
+    {
+      "id": "local-lattice-identities-counterexample-substitution",
+      "title": "Counterexample substitution",
+      "definition": "One variable assignment making a proposed identity fail.",
+      "example": "The three incomparable middle elements refute distributivity in the five-element lattice.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:meet-join",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:lattice-distributivity",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:lattice-identities",
+    "renderer_id": "lattice-identities-visual-model",
+    "renderer_version": "1",
+    "model_id": "lattice-identities-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:lattice-identities:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Absorb a union",
+          "case-2": "Commute a join",
+          "case-3": "Repeat a meet",
+          "case-4": "Distribute in sets",
+          "case-5": "Distributivity can fail"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which equations hold in every lattice, and which require distributivity?",
+      "answer": "A lattice identity is an equation required to hold for every substitution of its variables. Commutativity, associativity, idempotence, and absorption describe all lattices. Distributivity is an additional law: it holds in set lattices but fails in some other lattices."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Absorb a union",
+      "mapping": "A is already contained in its union with B.",
+      "limitations": "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:lattice-identities:case-1"
+    },
+    {
+      "context": "Commute a join",
+      "mapping": "Reversing the operands leaves the join unchanged.",
+      "limitations": "Checking a finite selection of examples does not prove a universal identity. The set law is a stated general property; the last example is an exact disproof of a broader claim.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:lattice-identities:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:lattice-identities"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

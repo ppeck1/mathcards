@@ -1,0 +1,634 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:physical-information",
+  "slug": "physical-information",
+  "type": "concept",
+  "title": "Physical information",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "physical information"
+  ],
+  "branches": [
+    "information"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How many distinctions can a physical memory actually preserve?",
+  "meaning": "Information can be represented in distinguishable physical states, but a useful distinction depends on preparation, measurement, and noise. A finite uniform state model yields a simple bit count. Microscopic complexity or a continuously written coordinate does not automatically imply an unlimited reliable memory.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:entropy",
+      "math:concept:levels-of-organization"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A model memory bead can occupy four labeled wells. Compare a reader that resolves every well with one that only reports left or right.",
+    "formal_latex": "H=\\log_2 M\\quad\\text{for M equally likely distinguishable states}",
+    "signature": {
+      "H": "Shannon entropy in bits of the declared physical-state or readout distribution",
+      "M": "number of distinguishable equally likely states",
+      "P": "probability of a stated readout category under the declared uniform well model"
+    },
+    "conditions": [
+      "The memory has a declared finite set of readable states.",
+      "The log count assumes equal probabilities and perfect discrimination of those states.",
+      "Noise and energetic costs require additional physical models."
+    ],
+    "domain_notes": "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:physical-information"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Physical information",
+    "expression_latex": "H=\\log_2 M\\quad\\text{for M equally likely distinguishable states}",
+    "formation_rule": "Information can be represented in distinguishable physical states, but a useful distinction depends on preparation, measurement, and noise. A finite uniform state model yields a simple bit count. Microscopic complexity or a continuously written coordinate does not automatically imply an unlimited reliable memory.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "H",
+        "role": "Shannon entropy in bits of the declared physical-state or readout distribution",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "M",
+        "role": "number of distinguishable equally likely states",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "P",
+        "role": "probability of a stated readout category under the declared uniform well model",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:physical-information:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "H=\\log_2 M\\quad\\text{for M equally likely distinguishable states}",
+          "scope_ref": "scope:physical-information"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:physical-information",
+          "kind": "guidedConcept",
+          "domain_condition": "The memory has a declared finite set of readable states. The log count assumes equal probabilities and perfect discrimination of those states. Noise and energetic costs require additional physical models."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Count the prepared states distinguishable by the chosen reader.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The memory has a declared finite set of readable states. The log count assumes equal probabilities and perfect discrimination of those states. Noise and energetic costs require additional physical models.",
+      "derivation": "M=4"
+    },
+    {
+      "claim": "A uniform four-state memory carries two binary distinctions.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The memory has a declared finite set of readable states. The log count assumes equal probabilities and perfect discrimination of those states. Noise and energetic costs require additional physical models.",
+      "derivation": "\\log_2 4=2"
+    },
+    {
+      "claim": "A coarse reader can discard distinctions the physical system still has.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The memory has a declared finite set of readable states. The log count assumes equal probabilities and perfect discrimination of those states. Noise and energetic costs require additional physical models.",
+      "derivation": "\\{1,2,3,4\\}\\longrightarrow\\{L,R\\}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:physical-information:case-1",
+      "title": "A binary memory",
+      "role": "original_guided_example",
+      "question": "A binary memory",
+      "setting": "A model memory bead can occupy four labeled wells. Compare a reader that resolves every well with one that only reports left or right.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two equally likely reliably distinguished states."
+      ],
+      "inputs": {
+        "description": "Two equally likely reliably distinguished states."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "M=2",
+          "reason": "The reader distinguishes both alternatives."
+        },
+        {
+          "index": 2,
+          "expression": "H=log2(2)=1",
+          "reason": "Apply the uniform-state count."
+        }
+      ],
+      "result": {
+        "conclusion": "One bit."
+      },
+      "interpretation": "The bit count comes from distinctions, not a chosen material.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "One bit."
+      },
+      "limits": "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The memory has a declared finite set of readable states.",
+        "The log count assumes equal probabilities and perfect discrimination of those states.",
+        "Noise and energetic costs require additional physical models."
+      ]
+    },
+    {
+      "id": "math:example:physical-information:case-2",
+      "title": "Four readable wells",
+      "role": "original_guided_example",
+      "question": "Four readable wells",
+      "setting": "A model memory bead can occupy four labeled wells. Compare a reader that resolves every well with one that only reports left or right.",
+      "assumptions": [
+        "Use exactly the stated case givens: Four equally likely wells, each uniquely read."
+      ],
+      "inputs": {
+        "description": "Four equally likely wells, each uniquely read."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "M=4",
+          "reason": "Every prepared well has a distinct output."
+        },
+        {
+          "index": 2,
+          "expression": "H=log2(4)=2",
+          "reason": "Two binary choices distinguish four states."
+        }
+      ],
+      "result": {
+        "conclusion": "Two bits."
+      },
+      "interpretation": "More reliable states permit a larger finite message set.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Two bits."
+      },
+      "limits": "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The memory has a declared finite set of readable states.",
+        "The log count assumes equal probabilities and perfect discrimination of those states.",
+        "Noise and energetic costs require additional physical models."
+      ]
+    },
+    {
+      "id": "math:example:physical-information:case-3",
+      "title": "A coarse reader",
+      "role": "original_guided_example",
+      "question": "A coarse reader",
+      "setting": "A model memory bead can occupy four labeled wells. Compare a reader that resolves every well with one that only reports left or right.",
+      "assumptions": [
+        "Use exactly the stated case givens: Four uniform wells; wells1,2 reportL and3,4 reportR."
+      ],
+      "inputs": {
+        "description": "Four uniform wells; wells1,2 reportL and3,4 reportR."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "P(L)=P(R)=1/2",
+          "reason": "Each category combines two equally likely states."
+        },
+        {
+          "index": 2,
+          "expression": "Readout entropy=1 bit",
+          "reason": "The reader reports only one binary distinction."
+        }
+      ],
+      "result": {
+        "conclusion": "One bit is accessible through this readout."
+      },
+      "interpretation": "Physical possibilities and reported information are different quantities.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "One bit is accessible through this readout."
+      },
+      "limits": "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The memory has a declared finite set of readable states.",
+        "The log count assumes equal probabilities and perfect discrimination of those states.",
+        "Noise and energetic costs require additional physical models."
+      ]
+    },
+    {
+      "id": "math:example:physical-information:case-4",
+      "title": "An uninformative reader",
+      "role": "original_guided_example",
+      "question": "An uninformative reader",
+      "setting": "A model memory bead can occupy four labeled wells. Compare a reader that resolves every well with one that only reports left or right.",
+      "assumptions": [
+        "Use exactly the stated case givens: All four wells report the same outputX."
+      ],
+      "inputs": {
+        "description": "All four wells report the same outputX."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "P(X)=1",
+          "reason": "The output never changes with the well."
+        },
+        {
+          "index": 2,
+          "expression": "H(output)=0",
+          "reason": "A certain output has no uncertainty."
+        }
+      ],
+      "result": {
+        "conclusion": "The readout carries no well distinction."
+      },
+      "interpretation": "A complicated physical device can still provide an uninformative measurement.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The readout carries no well distinction."
+      },
+      "limits": "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The memory has a declared finite set of readable states.",
+        "The log count assumes equal probabilities and perfect discrimination of those states.",
+        "Noise and energetic costs require additional physical models."
+      ]
+    },
+    {
+      "id": "math:example:physical-information:case-5",
+      "title": "A reversible logical change",
+      "role": "original_guided_example",
+      "question": "A reversible logical change",
+      "setting": "A model memory bead can occupy four labeled wells. Compare a reader that resolves every well with one that only reports left or right.",
+      "assumptions": [
+        "Use exactly the stated case givens: Binary states0,1; apply NOT."
+      ],
+      "inputs": {
+        "description": "Binary states0,1; apply NOT."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0→1 and1→0",
+          "reason": "Each input has a different output."
+        },
+        {
+          "index": 2,
+          "expression": "Applying NOT again restores the input",
+          "reason": "The map is one-to-one."
+        }
+      ],
+      "result": {
+        "conclusion": "No logical distinction is erased by NOT."
+      },
+      "interpretation": "Logical reversibility alone does not specify an actual device’s heat or speed.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "No logical distinction is erased by NOT."
+      },
+      "limits": "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The memory has a declared finite set of readable states.",
+        "The log count assumes equal probabilities and perfect discrimination of those states.",
+        "Noise and energetic costs require additional physical models."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-physical-information-distinguishable-state",
+      "title": "Distinguishable state",
+      "definition": "A state that can be resolved from alternatives by the specified preparation and readout.",
+      "example": "A reader that identifies all four wells has four distinguishable states.",
+      "symbols": []
+    },
+    {
+      "id": "local-physical-information-readout-resolution",
+      "title": "Readout resolution",
+      "definition": "The distinctions a measurement system reports.",
+      "example": "Left/right output merges pairs of wells.",
+      "symbols": []
+    },
+    {
+      "id": "local-physical-information-logical-reversibility",
+      "title": "Logical reversibility",
+      "definition": "The property that an output uniquely determines the permitted input.",
+      "example": "NOT on one bit is reversible.",
+      "symbols": []
+    },
+    {
+      "id": "local-physical-information-physical-encoding",
+      "title": "Physical encoding",
+      "definition": "A rule associating logical values with physical configurations.",
+      "example": "The bead’s well number encodes a symbol.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:entropy",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:levels-of-organization",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:physical-information",
+    "renderer_id": "physical-information-visual-model",
+    "renderer_version": "1",
+    "model_id": "physical-information-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:physical-information:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A binary memory",
+          "case-2": "Four readable wells",
+          "case-3": "A coarse reader",
+          "case-4": "An uninformative reader",
+          "case-5": "A reversible logical change"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How many distinctions can a physical memory actually preserve?",
+      "answer": "Information can be represented in distinguishable physical states, but a useful distinction depends on preparation, measurement, and noise. A finite uniform state model yields a simple bit count. Microscopic complexity or a continuously written coordinate does not automatically imply an unlimited reliable memory."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A binary memory",
+      "mapping": "The bit count comes from distinctions, not a chosen material.",
+      "limitations": "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:physical-information:case-1"
+    },
+    {
+      "context": "Four readable wells",
+      "mapping": "More reliable states permit a larger finite message set.",
+      "limitations": "No claim is made that every microscopic state is experimentally accessible or that exact real-number coordinates store infinite usable bits. Logical state counting does not determine dissipation, reliability, or quantum behavior.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:physical-information:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:physical-information"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

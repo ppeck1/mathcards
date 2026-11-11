@@ -1,0 +1,648 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:game-theory",
+  "slug": "game-theory",
+  "type": "concept",
+  "title": "Game theory",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "game theory"
+  ],
+  "branches": [
+    "dynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "When can individually stable choices leave both players worse off?",
+  "meaning": "A strategic game specifies players, available actions, and payoffs for every action combination. A Nash equilibrium permits no player to improve its own payoff by changing only its own action. The assumed payoff table, not the action names, determines the conclusion.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:expected-value"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
+    "formal_latex": "u(C,C)=(2,2),\\quad u(C,D)=(0,3),\\quad u(D,C)=(3,0),\\quad u(D,D)=(1,1)",
+    "signature": {
+      "C": "share action in this model",
+      "D": "keep action in this model",
+      "u": "ordered-pair payoff function of the two action choices",
+      "u_1": "first player payoff function evaluated at an ordered pair of actions",
+      "u_2": "second player payoff function evaluated at an ordered pair of actions",
+      "E": "expectation under the explicitly stated opponent-action probabilities"
+    },
+    "conditions": [
+      "Each player maximizes its own displayed score.",
+      "Choices occur in one round with the stated common payoff table.",
+      "The model does not assert actual human preferences or behavior.",
+      "Mixed-strategy calculations assume independent randomization."
+    ],
+    "domain_notes": "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:game-theory"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Game theory",
+    "expression_latex": "u(C,C)=(2,2),\\quad u(C,D)=(0,3),\\quad u(D,C)=(3,0),\\quad u(D,D)=(1,1)",
+    "formation_rule": "A strategic game specifies players, available actions, and payoffs for every action combination. A Nash equilibrium permits no player to improve its own payoff by changing only its own action. The assumed payoff table, not the action names, determines the conclusion.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "C",
+        "role": "share action in this model",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "D",
+        "role": "keep action in this model",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "u",
+        "role": "ordered-pair payoff function of the two action choices",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "u_1",
+        "role": "first player payoff function evaluated at an ordered pair of actions",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "u_2",
+        "role": "second player payoff function evaluated at an ordered pair of actions",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "E",
+        "role": "expectation under the explicitly stated opponent-action probabilities",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:game-theory:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "u(C,C)=(2,2),\\quad u(C,D)=(0,3),\\quad u(D,C)=(3,0),\\quad u(D,D)=(1,1)",
+          "scope_ref": "scope:game-theory"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:game-theory",
+          "kind": "guidedConcept",
+          "domain_condition": "Each player maximizes its own displayed score. Choices occur in one round with the stated common payoff table. The model does not assert actual human preferences or behavior. Mixed-strategy calculations assume independent randomization."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Against C, choosing D gives three rather than two.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Each player maximizes its own displayed score. Choices occur in one round with the stated common payoff table. The model does not assert actual human preferences or behavior. Mixed-strategy calculations assume independent randomization.",
+      "derivation": "u_1(D,C)=3>2=u_1(C,C)"
+    },
+    {
+      "claim": "Against D, choosing D gives one rather than zero.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Each player maximizes its own displayed score. Choices occur in one round with the stated common payoff table. The model does not assert actual human preferences or behavior. Mixed-strategy calculations assume independent randomization.",
+      "derivation": "u_1(D,D)=1>0=u_1(C,D)"
+    },
+    {
+      "claim": "The symmetric reasoning leaves D,D stable against either unilateral deviation.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Each player maximizes its own displayed score. Choices occur in one round with the stated common payoff table. The model does not assert actual human preferences or behavior. Mixed-strategy calculations assume independent randomization.",
+      "derivation": "(D,D)\\text{ is a Nash equilibrium}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:game-theory:case-1",
+      "title": "Mutual sharing",
+      "role": "original_guided_example",
+      "question": "Mutual sharing",
+      "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
+      "assumptions": [
+        "Use exactly the stated case givens: Action profile (C,C)."
+      ],
+      "inputs": {
+        "description": "Action profile (C,C)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "u(C,C)=(2,2),\\quad u_1(D,C)=3>2",
+          "reason": "Compare the unilateral alternative at the fixed opponent action."
+        },
+        {
+          "index": 2,
+          "expression": "(C,C)\\text{ is not a Nash equilibrium}",
+          "reason": "Player one can improve alone; the symmetric deviation exists for player two."
+        }
+      ],
+      "result": {
+        "conclusion": "(C,C)\\text{ is not a Nash equilibrium}"
+      },
+      "interpretation": "Player one can improve alone; the symmetric deviation exists for player two.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(C,C)\\text{ is not a Nash equilibrium}"
+      },
+      "limits": "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Each player maximizes its own displayed score.",
+        "Choices occur in one round with the stated common payoff table.",
+        "The model does not assert actual human preferences or behavior.",
+        "Mixed-strategy calculations assume independent randomization."
+      ]
+    },
+    {
+      "id": "math:example:game-theory:case-2",
+      "title": "Only the first shares",
+      "role": "original_guided_example",
+      "question": "Only the first shares",
+      "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
+      "assumptions": [
+        "Use exactly the stated case givens: Action profile (C,D)."
+      ],
+      "inputs": {
+        "description": "Action profile (C,D)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "u(C,D)=(0,3),\\quad u_1(D,D)=1>0",
+          "reason": "Compare its two payoffs against D."
+        },
+        {
+          "index": 2,
+          "expression": "(C,D)\\text{ is not a Nash equilibrium}",
+          "reason": "The first player improves by keeping instead."
+        }
+      ],
+      "result": {
+        "conclusion": "(C,D)\\text{ is not a Nash equilibrium}"
+      },
+      "interpretation": "The first player improves by keeping instead.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(C,D)\\text{ is not a Nash equilibrium}"
+      },
+      "limits": "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Each player maximizes its own displayed score.",
+        "Choices occur in one round with the stated common payoff table.",
+        "The model does not assert actual human preferences or behavior.",
+        "Mixed-strategy calculations assume independent randomization."
+      ]
+    },
+    {
+      "id": "math:example:game-theory:case-3",
+      "title": "Only the second shares",
+      "role": "original_guided_example",
+      "question": "Only the second shares",
+      "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
+      "assumptions": [
+        "Use exactly the stated case givens: Action profile (D,C)."
+      ],
+      "inputs": {
+        "description": "Action profile (D,C)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "u(D,C)=(3,0),\\quad u_2(D,D)=1>0",
+          "reason": "Use its own payoff coordinate."
+        },
+        {
+          "index": 2,
+          "expression": "(D,C)\\text{ is not a Nash equilibrium}",
+          "reason": "The second player has a profitable unilateral change."
+        }
+      ],
+      "result": {
+        "conclusion": "(D,C)\\text{ is not a Nash equilibrium}"
+      },
+      "interpretation": "The second player has a profitable unilateral change.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(D,C)\\text{ is not a Nash equilibrium}"
+      },
+      "limits": "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Each player maximizes its own displayed score.",
+        "Choices occur in one round with the stated common payoff table.",
+        "The model does not assert actual human preferences or behavior.",
+        "Mixed-strategy calculations assume independent randomization."
+      ]
+    },
+    {
+      "id": "math:example:game-theory:case-4",
+      "title": "Mutual keeping",
+      "role": "original_guided_example",
+      "question": "Mutual keeping",
+      "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
+      "assumptions": [
+        "Use exactly the stated case givens: Action profile (D,D)."
+      ],
+      "inputs": {
+        "description": "Action profile (D,D)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "u_1(C,D)=0<1,\\quad u_2(D,C)=0<1",
+          "reason": "Test each unilateral switch."
+        },
+        {
+          "index": 2,
+          "expression": "(D,D)\\text{ is a Nash equilibrium}",
+          "reason": "Neither player improves alone, although (2,2) would benefit both."
+        }
+      ],
+      "result": {
+        "conclusion": "(D,D)\\text{ is a Nash equilibrium}"
+      },
+      "interpretation": "Neither player improves alone, although (2,2) would benefit both.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(D,D)\\text{ is a Nash equilibrium}"
+      },
+      "limits": "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Each player maximizes its own displayed score.",
+        "Choices occur in one round with the stated common payoff table.",
+        "The model does not assert actual human preferences or behavior.",
+        "Mixed-strategy calculations assume independent randomization."
+      ]
+    },
+    {
+      "id": "math:example:game-theory:case-5",
+      "title": "An uncertain opponent",
+      "role": "original_guided_example",
+      "question": "An uncertain opponent",
+      "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
+      "assumptions": [
+        "Use exactly the stated case givens: The opponent chooses C and D with equal probability."
+      ],
+      "inputs": {
+        "description": "The opponent chooses C and D with equal probability."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "E[u_1(C)]=(2+0)/2=1,\\quad E[u_1(D)]=(3+1)/2=2",
+          "reason": "Weight each payoff by one half."
+        },
+        {
+          "index": 2,
+          "expression": "E[u_1(D)]>E[u_1(C)]",
+          "reason": "The same preference survives this particular mixed opponent."
+        }
+      ],
+      "result": {
+        "conclusion": "E[u_1(D)]>E[u_1(C)]"
+      },
+      "interpretation": "The same preference survives this particular mixed opponent.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "E[u_1(D)]>E[u_1(C)]"
+      },
+      "limits": "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Each player maximizes its own displayed score.",
+        "Choices occur in one round with the stated common payoff table.",
+        "The model does not assert actual human preferences or behavior.",
+        "Mixed-strategy calculations assume independent randomization."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-game-theory-payoff",
+      "title": "Payoff",
+      "definition": "A model’s numerical measure of one player’s outcome preference.",
+      "example": "The first player scores three at (D,C).",
+      "symbols": []
+    },
+    {
+      "id": "local-game-theory-unilateral-deviation",
+      "title": "Unilateral deviation",
+      "definition": "A change in one player’s action while every other action stays fixed.",
+      "example": "From (D,D), player one alone can switch to (C,D).",
+      "symbols": []
+    },
+    {
+      "id": "local-game-theory-nash-equilibrium",
+      "title": "Nash equilibrium",
+      "definition": "An action profile where no player can improve by a unilateral deviation.",
+      "example": "(D,D) is the unique pure equilibrium in this table.",
+      "symbols": []
+    },
+    {
+      "id": "local-game-theory-strictly-dominant-action",
+      "title": "Strictly dominant action",
+      "definition": "An action yielding a higher payoff than another action for every opponent choice in the game.",
+      "example": "D strictly dominates C in this specified game.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:expected-value",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:game-theory",
+    "renderer_id": "game-theory-visual-model",
+    "renderer_version": "1",
+    "model_id": "game-theory-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:game-theory:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Mutual sharing",
+          "case-2": "Only the first shares",
+          "case-3": "Only the second shares",
+          "case-4": "Mutual keeping",
+          "case-5": "An uncertain opponent"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When can individually stable choices leave both players worse off?",
+      "answer": "A strategic game specifies players, available actions, and payoffs for every action combination. A Nash equilibrium permits no player to improve its own payoff by changing only its own action. The assumed payoff table, not the action names, determines the conclusion."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Mutual sharing",
+      "mapping": "Player one can improve alone; the symmetric deviation exists for player two.",
+      "limitations": "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:game-theory:case-1"
+    },
+    {
+      "context": "Only the first shares",
+      "mapping": "The first player improves by keeping instead.",
+      "limitations": "This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:game-theory:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:game-theory"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

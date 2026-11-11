@@ -1,0 +1,634 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:information-overload",
+  "slug": "information-overload",
+  "type": "concept",
+  "title": "Information overload",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "information overload"
+  ],
+  "branches": [
+    "information"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "When does an incoming stream outgrow a declared processing capacity?",
+  "meaning": "Information overload describes a mismatch between incoming demands and the ability to select, interpret, or act on them. A queue model makes one limited part visible: unfinished items accumulate when arrivals exceed completions. Item count is not a measure of meaning, attention, or individual wellbeing.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:recurrence",
+      "math:concept:set"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A reading desk receives article requests each day. Track arrivals and completed requests into a backlog, then compare reducing duplicates with merely increasing the display density.",
+    "formal_latex": "B_{t+1}=\\max(0,B_t+A_t-D_t)",
+    "signature": {
+      "B_t": "unfinished items before the interval",
+      "A_t": "new arrivals in the interval",
+      "D_t": "available completion capacity"
+    },
+    "conditions": [
+      "Items are treated as interchangeable units of work.",
+      "Capacity cannot process more items than are available; the maximum prevents a negative queue.",
+      "The recurrence is a workflow model, not an empirical law of human attention."
+    ],
+    "domain_notes": "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:information-overload"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Information overload",
+    "expression_latex": "B_{t+1}=\\max(0,B_t+A_t-D_t)",
+    "formation_rule": "Information overload describes a mismatch between incoming demands and the ability to select, interpret, or act on them. A queue model makes one limited part visible: unfinished items accumulate when arrivals exceed completions. Item count is not a measure of meaning, attention, or individual wellbeing.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "B_t",
+        "role": "unfinished items before the interval",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A_t",
+        "role": "new arrivals in the interval",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "D_t",
+        "role": "available completion capacity",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:information-overload:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "B_{t+1}=\\max(0,B_t+A_t-D_t)",
+          "scope_ref": "scope:information-overload"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:information-overload",
+          "kind": "guidedConcept",
+          "domain_condition": "Items are treated as interchangeable units of work. Capacity cannot process more items than are available; the maximum prevents a negative queue. The recurrence is a workflow model, not an empirical law of human attention."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Combine the old backlog and new arrivals.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Items are treated as interchangeable units of work. Capacity cannot process more items than are available; the maximum prevents a negative queue. The recurrence is a workflow model, not an empirical law of human attention.",
+      "derivation": "B_t+A_t"
+    },
+    {
+      "claim": "Remove no more than the available work.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Items are treated as interchangeable units of work. Capacity cannot process more items than are available; the maximum prevents a negative queue. The recurrence is a workflow model, not an empirical law of human attention.",
+      "derivation": "\\min(D_t,B_t+A_t)"
+    },
+    {
+      "claim": "The resulting queue is nonnegative.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Items are treated as interchangeable units of work. Capacity cannot process more items than are available; the maximum prevents a negative queue. The recurrence is a workflow model, not an empirical law of human attention.",
+      "derivation": "B_{t+1}=\\max(0,B_t+A_t-D_t)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:information-overload:case-1",
+      "title": "A growing backlog",
+      "role": "original_guided_example",
+      "question": "A growing backlog",
+      "setting": "A reading desk receives article requests each day. Track arrivals and completed requests into a backlog, then compare reducing duplicates with merely increasing the display density.",
+      "assumptions": [
+        "Use exactly the stated case givens: B=0,A=20,D=12."
+      ],
+      "inputs": {
+        "description": "B=0,A=20,D=12."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Available=0+20=20",
+          "reason": "Combine old and new work."
+        },
+        {
+          "index": 2,
+          "expression": "Next backlog=max(0,20−12)=8",
+          "reason": "Apply capacity."
+        }
+      ],
+      "result": {
+        "conclusion": "Eight items remain."
+      },
+      "interpretation": "Throughput below arrivals grows unfinished work.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Eight items remain."
+      },
+      "limits": "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Items are treated as interchangeable units of work.",
+        "Capacity cannot process more items than are available; the maximum prevents a negative queue.",
+        "The recurrence is a workflow model, not an empirical law of human attention."
+      ]
+    },
+    {
+      "id": "math:example:information-overload:case-2",
+      "title": "Catch up partway",
+      "role": "original_guided_example",
+      "question": "Catch up partway",
+      "setting": "A reading desk receives article requests each day. Track arrivals and completed requests into a backlog, then compare reducing duplicates with merely increasing the display density.",
+      "assumptions": [
+        "Use exactly the stated case givens: B=8,A=5,D=10."
+      ],
+      "inputs": {
+        "description": "B=8,A=5,D=10."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Available=8+5=13",
+          "reason": "The old queue still matters."
+        },
+        {
+          "index": 2,
+          "expression": "Next backlog=max(0,13−10)=3",
+          "reason": "Capacity exceeds new arrivals but not all available work."
+        }
+      ],
+      "result": {
+        "conclusion": "Three items remain."
+      },
+      "interpretation": "A quieter day can reduce a previous backlog.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Three items remain."
+      },
+      "limits": "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Items are treated as interchangeable units of work.",
+        "Capacity cannot process more items than are available; the maximum prevents a negative queue.",
+        "The recurrence is a workflow model, not an empirical law of human attention."
+      ]
+    },
+    {
+      "id": "math:example:information-overload:case-3",
+      "title": "Capacity exceeds work",
+      "role": "original_guided_example",
+      "question": "Capacity exceeds work",
+      "setting": "A reading desk receives article requests each day. Track arrivals and completed requests into a backlog, then compare reducing duplicates with merely increasing the display density.",
+      "assumptions": [
+        "Use exactly the stated case givens: B=2,A=3,D=10."
+      ],
+      "inputs": {
+        "description": "B=2,A=3,D=10."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Available=5",
+          "reason": "Only five items can be processed."
+        },
+        {
+          "index": 2,
+          "expression": "Next backlog=max(0,5−10)=0",
+          "reason": "Do not represent unused capacity as negative work."
+        }
+      ],
+      "result": {
+        "conclusion": "No items remain."
+      },
+      "interpretation": "The queue floor is part of the model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "No items remain."
+      },
+      "limits": "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Items are treated as interchangeable units of work.",
+        "Capacity cannot process more items than are available; the maximum prevents a negative queue.",
+        "The recurrence is a workflow model, not an empirical law of human attention."
+      ]
+    },
+    {
+      "id": "math:example:information-overload:case-4",
+      "title": "Remove duplicates",
+      "role": "original_guided_example",
+      "question": "Remove duplicates",
+      "setting": "A reading desk receives article requests each day. Track arrivals and completed requests into a backlog, then compare reducing duplicates with merely increasing the display density.",
+      "assumptions": [
+        "Use exactly the stated case givens: Twenty arriving records include ten exact duplicates of other records; retain one of each pair."
+      ],
+      "inputs": {
+        "description": "Twenty arriving records include ten exact duplicates of other records; retain one of each pair."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Raw arrival count=20",
+          "reason": "The display initially counts every record."
+        },
+        {
+          "index": 2,
+          "expression": "Deduplicated arrival count=10",
+          "reason": "The declared exact-match rule merges ten pairs."
+        }
+      ],
+      "result": {
+        "conclusion": "Ten distinct retained records."
+      },
+      "interpretation": "Reducing record count does not by itself establish retained semantic value.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Ten distinct retained records."
+      },
+      "limits": "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Items are treated as interchangeable units of work.",
+        "Capacity cannot process more items than are available; the maximum prevents a negative queue.",
+        "The recurrence is a workflow model, not an empirical law of human attention."
+      ]
+    },
+    {
+      "id": "math:example:information-overload:case-5",
+      "title": "Prioritize a queue",
+      "role": "original_guided_example",
+      "question": "Prioritize a queue",
+      "setting": "A reading desk receives article requests each day. Track arrivals and completed requests into a backlog, then compare reducing duplicates with merely increasing the display density.",
+      "assumptions": [
+        "Use exactly the stated case givens: Six items arrive; capacity3; a rule selects three urgent-tagged items."
+      ],
+      "inputs": {
+        "description": "Six items arrive; capacity3; a rule selects three urgent-tagged items."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Completed3 leaves6−3=3",
+          "reason": "Selection does not change the count arithmetic."
+        },
+        {
+          "index": 2,
+          "expression": "Which three remain depends on the priority rule",
+          "reason": "A queue size alone omits content."
+        }
+      ],
+      "result": {
+        "conclusion": "Backlog3 under both FIFO and priority selection."
+      },
+      "interpretation": "An improved workflow needs a purpose and selection criteria, not only a smaller number.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Backlog3 under both FIFO and priority selection."
+      },
+      "limits": "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Items are treated as interchangeable units of work.",
+        "Capacity cannot process more items than are available; the maximum prevents a negative queue.",
+        "The recurrence is a workflow model, not an empirical law of human attention."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-information-overload-backlog",
+      "title": "Backlog",
+      "definition": "Work that has arrived but remains unfinished.",
+      "example": "Eight article requests remain after processing twelve of twenty.",
+      "symbols": []
+    },
+    {
+      "id": "local-information-overload-throughput",
+      "title": "Throughput",
+      "definition": "The amount actually processed during a stated interval.",
+      "example": "A desk completes twelve requests in one day.",
+      "symbols": []
+    },
+    {
+      "id": "local-information-overload-deduplication",
+      "title": "Deduplication",
+      "definition": "Merging records judged to represent the same item under a stated rule.",
+      "example": "Ten exact duplicate pairs become ten retained records.",
+      "symbols": []
+    },
+    {
+      "id": "local-information-overload-selection-rule",
+      "title": "Selection rule",
+      "definition": "A criterion for choosing which available items receive attention or processing.",
+      "example": "Urgent tags can determine processing order.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:recurrence",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:set",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:information-overload",
+    "renderer_id": "information-overload-visual-model",
+    "renderer_version": "1",
+    "model_id": "information-overload-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:information-overload:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A growing backlog",
+          "case-2": "Catch up partway",
+          "case-3": "Capacity exceeds work",
+          "case-4": "Remove duplicates",
+          "case-5": "Prioritize a queue"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When does an incoming stream outgrow a declared processing capacity?",
+      "answer": "Information overload describes a mismatch between incoming demands and the ability to select, interpret, or act on them. A queue model makes one limited part visible: unfinished items accumulate when arrivals exceed completions. Item count is not a measure of meaning, attention, or individual wellbeing."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A growing backlog",
+      "mapping": "Throughput below arrivals grows unfinished work.",
+      "limitations": "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:information-overload:case-1"
+    },
+    {
+      "context": "Catch up partway",
+      "mapping": "A quieter day can reduce a previous backlog.",
+      "limitations": "No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:information-overload:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:information-overload"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

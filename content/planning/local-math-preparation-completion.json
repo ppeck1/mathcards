@@ -1,0 +1,3894 @@
+{
+  "format_version": 1,
+  "scope": "17 local-only preparation introductions in mathematical language, numbers, geometry, analysis, logic, order, and dynamics.",
+  "records": [
+    {
+      "id": "absolute-value",
+      "title": "Absolute value",
+      "domain": "notation",
+      "question": "How can a number describe distance without keeping direction?",
+      "meaning": "Absolute value gives the nonnegative distance of a real number from zero. The distance between two real positions is the absolute value of their difference. A bound on absolute deviation can therefore be read as an interval around a target.",
+      "setting": "A delivery cart parks at signed positions along a straight aisle. Its position can be negative, while the distance to a charging marker must remain nonnegative.",
+      "formal": "|x|=\\begin{cases}x&x\\ge0\\\\-x&x<0\\end{cases},\\qquad d(a,b)=|a-b|",
+      "symbols": [
+        {
+          "token": "|x|",
+          "meaning": "absolute value: nonnegative distance of real x from zero"
+        },
+        {
+          "token": "x",
+          "meaning": "real signed position"
+        },
+        {
+          "token": "a",
+          "meaning": "first real position"
+        },
+        {
+          "token": "b",
+          "meaning": "second real position"
+        },
+        {
+          "token": "d",
+          "meaning": "distance function on the real line",
+          "callable": true
+        }
+      ],
+      "conditions": [
+        "All inputs are real numbers.",
+        "Distances use the same units as the positions.",
+        "An absolute-value bound includes its endpoints exactly when the comparison is non-strict."
+      ],
+      "explanation": [
+        {
+          "label": "Keep the signed position",
+          "text": "A position of minus seven lies seven units left of the zero marker.",
+          "formula": "x=-7"
+        },
+        {
+          "label": "Measure without direction",
+          "text": "The negative branch reverses its sign.",
+          "formula": "|-7|=-(-7)=7"
+        },
+        {
+          "label": "Move the reference point",
+          "text": "Distance to another marker uses the difference of positions.",
+          "formula": "d(-2,5)=|-2-5|=7"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Keep the signed position",
+            "detail": "A position of minus seven lies seven units left of the zero marker."
+          },
+          {
+            "id": "s2",
+            "label": "Measure without direction",
+            "detail": "The negative branch reverses its sign."
+          },
+          {
+            "id": "s3",
+            "label": "Move the reference point",
+            "detail": "Distance to another marker uses the difference of positions."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "select the sign case",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "subtract the reference position",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Left of the marker",
+          "inputs": "Cart position x = -7 m.",
+          "steps": [
+            {
+              "expression": "|-7|=-(-7)",
+              "reason": "Select the negative-input branch."
+            },
+            {
+              "expression": "|-7|=7",
+              "reason": "Distance from zero is seven metres."
+            }
+          ],
+          "result": "|-7|=7",
+          "interpretation": "Distance from zero is seven metres."
+        },
+        {
+          "title": "Right of the marker",
+          "inputs": "Cart position x = 4 m.",
+          "steps": [
+            {
+              "expression": "|4|=4\\quad(4\\ge0)",
+              "reason": "Select the nonnegative-input branch."
+            },
+            {
+              "expression": "|4|=4",
+              "reason": "A nonnegative position keeps its value."
+            }
+          ],
+          "result": "|4|=4",
+          "interpretation": "A nonnegative position keeps its value."
+        },
+        {
+          "title": "At the marker",
+          "inputs": "Cart position x = 0 m.",
+          "steps": [
+            {
+              "expression": "|0|=0",
+              "reason": "Use the branch that includes zero."
+            },
+            {
+              "expression": "d(0,0)=0",
+              "reason": "Coincident positions have zero distance."
+            }
+          ],
+          "result": "d(0,0)=0",
+          "interpretation": "Coincident positions have zero distance."
+        },
+        {
+          "title": "Two signed positions",
+          "inputs": "Charging marker a = -2 m and cart b = 5 m.",
+          "steps": [
+            {
+              "expression": "|a-b|=|-2-5|=|-7|",
+              "reason": "Subtract the positions and take absolute value."
+            },
+            {
+              "expression": "d(a,b)=7",
+              "reason": "The distance is unchanged if the two positions are exchanged."
+            }
+          ],
+          "result": "d(a,b)=7",
+          "interpretation": "The distance is unchanged if the two positions are exchanged."
+        },
+        {
+          "title": "A permitted parking zone",
+          "inputs": "Require the cart to stay within two metres of position 3.",
+          "steps": [
+            {
+              "expression": "|x-3|\\le2\\iff-2\\le x-3\\le2",
+              "reason": "Translate both bounds by three."
+            },
+            {
+              "expression": "1\\le x\\le5",
+              "reason": "Both boundary positions are allowed."
+            }
+          ],
+          "result": "1\\le x\\le5",
+          "interpretation": "Both boundary positions are allowed."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-absolute-value-absolute-deviation",
+          "title": "Absolute deviation",
+          "definition": "The nonnegative size of a real value’s difference from a specified target.",
+          "example": "The deviation of 5 from target -2 is seven.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-absolute-value-piecewise-definition",
+          "title": "Piecewise definition",
+          "definition": "A definition giving different rules on explicitly stated input cases.",
+          "example": "Absolute value uses x for nonnegative x and -x for negative x.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-absolute-value-real-line-distance",
+          "title": "Real-line distance",
+          "definition": "The absolute difference of two real coordinates.",
+          "example": "The distance between -2 and 5 is seven.",
+          "symbols": []
+        }
+      ],
+      "limits": "The real-line formula does not define distances in every geometry; complex modulus and vector norms require their own definitions.",
+      "prerequisites": [
+        "negative-numbers",
+        "inequalities"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "powers-and-subscripts",
+      "title": "Powers and subscripts",
+      "domain": "notation",
+      "question": "Which raised numbers multiply a value, and which lowered numbers label it?",
+      "meaning": "An exponent specifies a power of a base; a subscript usually labels an indexed member or a locally defined quantity. Their positions carry different grammar. A negative integer exponent denotes a reciprocal power and requires a nonzero base.",
+      "setting": "A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.",
+      "formal": "b^3=b\\cdot b\\cdot b,\\qquad a_i=\\text{reading at index }i",
+      "symbols": [
+        {
+          "token": "b",
+          "meaning": "real scalar base of a power"
+        },
+        {
+          "token": "n",
+          "meaning": "integer exponent"
+        },
+        {
+          "token": "i",
+          "meaning": "reading index, not the complex unit in this card"
+        },
+        {
+          "token": "a_i",
+          "meaning": "reading selected by index i"
+        },
+        {
+          "token": "a_2",
+          "meaning": "second reading in the declared one-based list"
+        },
+        {
+          "token": "x_0",
+          "meaning": "initial position reading"
+        },
+        {
+          "token": "x_1",
+          "meaning": "next position reading"
+        },
+        {
+          "token": "\\Delta x",
+          "meaning": "next position minus initial position"
+        },
+        {
+          "token": "a_1",
+          "meaning": "first reading of the specified list"
+        },
+        {
+          "token": "a_3",
+          "meaning": "third reading of the specified list"
+        }
+      ],
+      "conditions": [
+        "The reading list explicitly starts at index one.",
+        "Position labels zero and one denote specified time roles rather than powers.",
+        "A negative power requires b not equal to zero.",
+        "A subscript has only its locally declared meaning."
+      ],
+      "explanation": [
+        {
+          "label": "Select the reading",
+          "text": "The list stores three measured values.",
+          "formula": "(a_1,a_2,a_3)=(2,5,9)"
+        },
+        {
+          "label": "Read the subscript",
+          "text": "The second entry is five, not the base raised to two.",
+          "formula": "a_2=5"
+        },
+        {
+          "label": "Apply a power",
+          "text": "Squaring happens after selecting the reading.",
+          "formula": "(a_2)^2=5^2=25"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Select the reading",
+            "detail": "The list stores three measured values."
+          },
+          {
+            "id": "s2",
+            "label": "Read the subscript",
+            "detail": "The second entry is five, not the base raised to two."
+          },
+          {
+            "id": "s3",
+            "label": "Apply a power",
+            "detail": "Squaring happens after selecting the reading."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "read the declared index",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "raise the selected value to a power",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A positive exponent",
+          "inputs": "Take base b = 2 and exponent 3.",
+          "steps": [
+            {
+              "expression": "2^3=2\\cdot2\\cdot2",
+              "reason": "Expand the integer power."
+            },
+            {
+              "expression": "2^3=8",
+              "reason": "The exponent counts three equal factors."
+            }
+          ],
+          "result": "2^3=8",
+          "interpretation": "The exponent counts three equal factors."
+        },
+        {
+          "title": "An index selects",
+          "inputs": "Use readings (a1,a2,a3) = (2,5,9).",
+          "steps": [
+            {
+              "expression": "a_2=\\text{second entry of }(2,5,9)",
+              "reason": "Use the stated one-based ordering."
+            },
+            {
+              "expression": "a_2=5",
+              "reason": "The lowered index names the chosen entry."
+            }
+          ],
+          "result": "a_2=5",
+          "interpretation": "The lowered index names the chosen entry."
+        },
+        {
+          "title": "Both marks together",
+          "inputs": "Use the same reading list and compute the square of its second entry.",
+          "steps": [
+            {
+              "expression": "(a_2)^2=5\\cdot5",
+              "reason": "Perform selection before exponentiation."
+            },
+            {
+              "expression": "(a_2)^2=25",
+              "reason": "The subscript selects; the exponent operates on the selected value."
+            }
+          ],
+          "result": "(a_2)^2=25",
+          "interpretation": "The subscript selects; the exponent operates on the selected value."
+        },
+        {
+          "title": "Role labels",
+          "inputs": "Positions are x0 = 3 and x1 = 7.",
+          "steps": [
+            {
+              "expression": "\\Delta x=x_1-x_0=7-3",
+              "reason": "Subtract values with their declared roles."
+            },
+            {
+              "expression": "\\Delta x=4",
+              "reason": "The subscripts identify the initial and next readings."
+            }
+          ],
+          "result": "\\Delta x=4",
+          "interpretation": "The subscripts identify the initial and next readings."
+        },
+        {
+          "title": "A negative power",
+          "inputs": "Take nonzero base b = 2 and exponent -2.",
+          "steps": [
+            {
+              "expression": "b^{-2}=1/b^2=1/2^2",
+              "reason": "Apply the reciprocal-power definition."
+            },
+            {
+              "expression": "2^{-2}=1/4",
+              "reason": "A negative exponent produces a reciprocal, not a negative sign."
+            }
+          ],
+          "result": "2^{-2}=1/4",
+          "interpretation": "A negative exponent produces a reciprocal, not a negative sign."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-powers-and-subscripts-base-of-a-power",
+          "title": "Base of a power",
+          "definition": "The value repeated in a positive integer power.",
+          "example": "Two is the base in two cubed.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-powers-and-subscripts-exponent",
+          "title": "Exponent",
+          "definition": "A raised parameter specifying a power operation.",
+          "example": "Three tells how many factors occur in two cubed.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-powers-and-subscripts-indexed-family",
+          "title": "Indexed family",
+          "definition": "A collection whose members are named by allowed indices.",
+          "example": "a1,a2,a3 name three readings.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-powers-and-subscripts-subscript",
+          "title": "Subscript",
+          "definition": "A lowered label whose role is defined by context.",
+          "example": "The 2 in a2 selects the second reading.",
+          "symbols": []
+        }
+      ],
+      "limits": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+      "prerequisites": [
+        "variables",
+        "exponentiation"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "zero",
+      "title": "Zero",
+      "domain": "numbers",
+      "question": "How can the same zero mean no objects, no change, and a limit on division?",
+      "meaning": "Zero is the additive identity: adding it leaves a number unchanged. It also gives the count of an empty finite collection and annihilates real-number products. Division asks for a unique multiplicative solution, so division by zero is not a real-number operation.",
+      "setting": "A shelf begins empty, receives three boxes, and then receives none. Separate the count zero from the invalid request to divide the boxes among zero groups.",
+      "formal": "a+0=a,\\qquad a\\cdot0=0",
+      "symbols": [
+        {
+          "token": "a",
+          "meaning": "arbitrary real number"
+        },
+        {
+          "token": "q",
+          "meaning": "proposed real quotient"
+        },
+        {
+          "token": "0",
+          "meaning": "zero, the real additive identity"
+        },
+        {
+          "token": "|\\varnothing|",
+          "meaning": "finite cardinality of the empty set, equal to zero"
+        }
+      ],
+      "conditions": [
+        "Arithmetic takes place in the real number system.",
+        "The count interpretation concerns finite collections.",
+        "A denominator must be nonzero for ordinary real division."
+      ],
+      "explanation": [
+        {
+          "label": "Count an empty shelf",
+          "text": "No boxes means the empty collection has count zero.",
+          "formula": "|\\varnothing|=0"
+        },
+        {
+          "label": "Add no change",
+          "text": "Receiving zero more boxes preserves the current count.",
+          "formula": "3+0=3"
+        },
+        {
+          "label": "Check division’s equation",
+          "text": "Dividing five by zero would require an impossible product.",
+          "formula": "0q=5\\quad\\text{but }0q=0"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Count an empty shelf",
+            "detail": "No boxes means the empty collection has count zero."
+          },
+          {
+            "id": "s2",
+            "label": "Add no change",
+            "detail": "Receiving zero more boxes preserves the current count."
+          },
+          {
+            "id": "s3",
+            "label": "Check division’s equation",
+            "detail": "Dividing five by zero would require an impossible product."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "add the identity",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "test the inverse multiplication equation",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "No boxes added",
+          "inputs": "A shelf has 3 boxes and receives 0 more.",
+          "steps": [
+            {
+              "expression": "3+0=3",
+              "reason": "Apply addition by zero."
+            },
+            {
+              "expression": "\\text{new count}=3",
+              "reason": "Zero is the additive identity."
+            }
+          ],
+          "result": "\\text{new count}=3",
+          "interpretation": "Zero is the additive identity."
+        },
+        {
+          "title": "Zero equal groups",
+          "inputs": "There are zero groups containing seven items each.",
+          "steps": [
+            {
+              "expression": "0\\cdot7=0",
+              "reason": "Count the empty collection of groups."
+            },
+            {
+              "expression": "\\text{total items}=0",
+              "reason": "The product counts no groups."
+            }
+          ],
+          "result": "\\text{total items}=0",
+          "interpretation": "The product counts no groups."
+        },
+        {
+          "title": "Exactly canceled",
+          "inputs": "A balance increases by 5 and decreases by 5.",
+          "steps": [
+            {
+              "expression": "5-5=5+(-5)",
+              "reason": "Use the defining inverse relation."
+            },
+            {
+              "expression": "5-5=0",
+              "reason": "A value plus its additive inverse cancels to zero."
+            }
+          ],
+          "result": "5-5=0",
+          "interpretation": "A value plus its additive inverse cancels to zero."
+        },
+        {
+          "title": "A valid zero quotient",
+          "inputs": "Divide zero items equally among four groups.",
+          "steps": [
+            {
+              "expression": "4q=0\\implies q=0",
+              "reason": "Solve the multiplication equation."
+            },
+            {
+              "expression": "0/4=0",
+              "reason": "The nonzero denominator permits a unique quotient."
+            }
+          ],
+          "result": "0/4=0",
+          "interpretation": "The nonzero denominator permits a unique quotient."
+        },
+        {
+          "title": "An invalid zero denominator",
+          "inputs": "Try to define 5 divided by zero as a real number q.",
+          "steps": [
+            {
+              "expression": "0q=0\\quad\\text{for every real }q",
+              "reason": "Check existence before treating division as defined."
+            },
+            {
+              "expression": "\\text{there is no real }q\\text{ with }0q=5",
+              "reason": "No quotient can satisfy the required multiplication equation."
+            }
+          ],
+          "result": "\\text{there is no real }q\\text{ with }0q=5",
+          "interpretation": "No quotient can satisfy the required multiplication equation."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-zero-additive-identity",
+          "title": "Additive identity",
+          "definition": "An element that leaves any value unchanged when added.",
+          "example": "Zero is the additive identity of the real numbers.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-zero-empty-count",
+          "title": "Empty count",
+          "definition": "The finite size zero assigned to a collection with no members.",
+          "example": "The empty set has cardinality zero.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-zero-undefined-quotient",
+          "title": "Undefined quotient",
+          "definition": "A proposed division lacking the required unique result in the number system.",
+          "example": "Five divided by zero has no real solution to its multiplication equation.",
+          "symbols": []
+        }
+      ],
+      "limits": "The examples do not define zero to the zeroth power or extend arithmetic to a system where division by zero has another meaning.",
+      "prerequisites": [
+        "arithmetic-operators"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "negative-numbers",
+      "title": "Negative numbers",
+      "domain": "numbers",
+      "question": "How can a signed quantity record direction or a deficit?",
+      "meaning": "A negative real number lies below zero in the usual order. It can represent a deficit or displacement relative to a chosen positive direction. Its additive inverse cancels it, and the multiplication sign rules are forced by distributivity and the real-number laws.",
+      "setting": "A warehouse ledger records deliveries as positive and removals as negative. The same signed arithmetic can describe a cart moving right or left along a marked aisle.",
+      "formal": "x+(-x)=0,\\qquad(-a)(-b)=ab",
+      "symbols": [
+        {
+          "token": "x",
+          "meaning": "real signed quantity"
+        },
+        {
+          "token": "a",
+          "meaning": "real number in the sign identity"
+        },
+        {
+          "token": "b",
+          "meaning": "second real number in that identity"
+        }
+      ],
+      "conditions": [
+        "Choose the reference zero, unit, and positive direction before interpreting a sign.",
+        "All products follow ordinary real-number laws.",
+        "A negative balance is a modeled deficit, not a negative number of physical objects present."
+      ],
+      "explanation": [
+        {
+          "label": "Declare the reference",
+          "text": "Seven deliveries and ten removals produce a deficit of three.",
+          "formula": "7+(-10)=-3"
+        },
+        {
+          "label": "Undo the deficit",
+          "text": "Adding the opposite signed quantity returns to zero.",
+          "formula": "-3+3=0"
+        },
+        {
+          "label": "Check the product rule",
+          "text": "Distribution forces two negatives to multiply positively.",
+          "formula": "0=(-3)(4-4)=-12+(-3)(-4)"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Declare the reference",
+            "detail": "Seven deliveries and ten removals produce a deficit of three."
+          },
+          {
+            "id": "s2",
+            "label": "Undo the deficit",
+            "detail": "Adding the opposite signed quantity returns to zero."
+          },
+          {
+            "id": "s3",
+            "label": "Check the product rule",
+            "detail": "Distribution forces two negatives to multiply positively."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "add the opposite value",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "distribute through a zero sum",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A warming reading",
+          "inputs": "Temperature changes from -3 degrees by +5 degrees in the same scale.",
+          "steps": [
+            {
+              "expression": "-3+5=2",
+              "reason": "Add the signed change."
+            },
+            {
+              "expression": "\\text{final reading}=2",
+              "reason": "A positive change can cross the reference zero."
+            }
+          ],
+          "result": "\\text{final reading}=2",
+          "interpretation": "A positive change can cross the reference zero."
+        },
+        {
+          "title": "A ledger deficit",
+          "inputs": "Begin at zero, receive 7, then remove 10 in the modeled balance.",
+          "steps": [
+            {
+              "expression": "0+7-10=-3",
+              "reason": "Keep credits and debits with their chosen signs."
+            },
+            {
+              "expression": "\\text{balance}=-3",
+              "reason": "The signed balance records a deficit of three."
+            }
+          ],
+          "result": "\\text{balance}=-3",
+          "interpretation": "The signed balance records a deficit of three."
+        },
+        {
+          "title": "Directed motion",
+          "inputs": "Move four metres left, then one metre right.",
+          "steps": [
+            {
+              "expression": "-4+1=-3",
+              "reason": "Take rightward as positive."
+            },
+            {
+              "expression": "\\text{displacement}=-3\\ \\mathrm m",
+              "reason": "The final displacement is three metres left of the start."
+            }
+          ],
+          "result": "\\text{displacement}=-3\\ \\mathrm m",
+          "interpretation": "The final displacement is three metres left of the start."
+        },
+        {
+          "title": "Repeated negative change",
+          "inputs": "Apply a change of -3 units four times.",
+          "steps": [
+            {
+              "expression": "4(-3)=-3-3-3-3",
+              "reason": "Expand repeated addition."
+            },
+            {
+              "expression": "4(-3)=-12",
+              "reason": "A positive count repeats the negative change."
+            }
+          ],
+          "result": "4(-3)=-12",
+          "interpretation": "A positive count repeats the negative change."
+        },
+        {
+          "title": "Why two negatives give a positive",
+          "inputs": "Evaluate (-3)(-4) using distributivity.",
+          "steps": [
+            {
+              "expression": "0=(-3)(4+(-4))=-12+(-3)(-4)",
+              "reason": "Use the zero product and distributive law."
+            },
+            {
+              "expression": "(-3)(-4)=12",
+              "reason": "Adding twelve to both sides forces the result."
+            }
+          ],
+          "result": "(-3)(-4)=12",
+          "interpretation": "Adding twelve to both sides forces the result."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-negative-numbers-additive-inverse",
+          "title": "Additive inverse",
+          "definition": "The value that adds to a given number to make zero.",
+          "example": "Three is the additive inverse of minus three.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-negative-numbers-signed-quantity",
+          "title": "Signed quantity",
+          "definition": "A magnitude together with a sign interpreted relative to a chosen reference.",
+          "example": "Minus three metres denotes a leftward displacement when right is positive.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-negative-numbers-multiplication-sign-rule",
+          "title": "Multiplication sign rule",
+          "definition": "The real-number consequence that equal nonzero operand signs give a positive product and opposite signs a negative product.",
+          "example": "Minus three times minus four equals twelve.",
+          "symbols": []
+        }
+      ],
+      "limits": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+      "prerequisites": [
+        "zero",
+        "arithmetic-operators"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "prime-conjectures",
+      "title": "Prime conjectures",
+      "domain": "numbers",
+      "question": "What can examples establish about a statement concerning every prime?",
+      "meaning": "A prime-number claim may quantify over infinitely many integers. A successful finite test verifies its tested cases, while one counterexample disproves a universal statement. This card examines even-sum and twin-prime claims without asserting their present resolution status or supplying a general proof.",
+      "setting": "A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion.",
+      "formal": "\\text{Even-sum claim: }\\forall n\\in2\\mathbb Z,\\ n\\ge4\\implies\\exists p,q\\in\\mathbb P:\\ n=p+q",
+      "symbols": [
+        {
+          "token": "\\mathbb P",
+          "meaning": "set of positive prime integers"
+        },
+        {
+          "token": "\\mathbb Z",
+          "meaning": "integers"
+        },
+        {
+          "token": "n",
+          "meaning": "even integer in the even-sum claim; separately a prime exponent in the explicitly different final claim"
+        },
+        {
+          "token": "p",
+          "meaning": "prime integer"
+        },
+        {
+          "token": "q",
+          "meaning": "second prime integer"
+        },
+        {
+          "token": "M",
+          "meaning": "arbitrary finite real bound in the twin-pair claim"
+        }
+      ],
+      "conditions": [
+        "A prime is an integer greater than one with only one and itself as positive divisors.",
+        "Prime pairs may use the same prime unless distinctness is explicitly required.",
+        "The two named claims are objects of study, not conclusions established here.",
+        "No current resolution status is asserted."
+      ],
+      "explanation": [
+        {
+          "label": "Write the quantifier",
+          "text": "The even-sum claim concerns every even integer at least four.",
+          "formula": "n=p+q,\\quad p,q\\in\\mathbb P"
+        },
+        {
+          "label": "Record finite evidence",
+          "text": "Twenty-eight has a checked prime decomposition.",
+          "formula": "28=5+23"
+        },
+        {
+          "label": "Separate a stronger question",
+          "text": "A twin-pair claim asks for prime pairs beyond every bound, which a finite list cannot establish.",
+          "formula": "\\forall M>0\\ \\exists p,q\\in\\mathbb P:\\ q-p=2,\\ p>M"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Write the quantifier",
+            "detail": "The even-sum claim concerns every even integer at least four."
+          },
+          {
+            "id": "s2",
+            "label": "Record finite evidence",
+            "detail": "Twenty-eight has a checked prime decomposition."
+          },
+          {
+            "id": "s3",
+            "label": "Separate a stronger question",
+            "detail": "A twin-pair claim asks for prime pairs beyond every bound, which a finite list cannot establish."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "check the proposed summands",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "retain the untested quantifier",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "The first even case",
+          "inputs": "Test the even-sum claim at n = 4.",
+          "steps": [
+            {
+              "expression": "4=2+2,\\quad2\\in\\mathbb P",
+              "reason": "Check the two summands against the prime definition."
+            },
+            {
+              "expression": "4\\text{ has the required decomposition}",
+              "reason": "This verifies one allowed integer, including repeated primes."
+            }
+          ],
+          "result": "4\\text{ has the required decomposition}",
+          "interpretation": "This verifies one allowed integer, including repeated primes."
+        },
+        {
+          "title": "A larger even case",
+          "inputs": "Test n = 28 using 5 and 23.",
+          "steps": [
+            {
+              "expression": "28=5+23,\\quad23\\not\\equiv0\\pmod2,\\quad23\\not\\equiv0\\pmod3",
+              "reason": "The only primes at most the square root of twenty-three are two and three."
+            },
+            {
+              "expression": "5,23\\in\\mathbb P",
+              "reason": "Trial divisors up to the square root suffice here; this remains one case."
+            }
+          ],
+          "result": "5,23\\in\\mathbb P",
+          "interpretation": "Trial divisors up to the square root suffice here; this remains one case."
+        },
+        {
+          "title": "One twin pair",
+          "inputs": "Test 11 and 13.",
+          "steps": [
+            {
+              "expression": "13-11=2,\\quad11,13\\in\\mathbb P",
+              "reason": "Check primality and the difference."
+            },
+            {
+              "expression": "(11,13)\\text{ is a twin-prime pair}",
+              "reason": "This exhibits a pair rather than proving pairs exist beyond every bound."
+            }
+          ],
+          "result": "(11,13)\\text{ is a twin-prime pair}",
+          "interpretation": "This exhibits a pair rather than proving pairs exist beyond every bound."
+        },
+        {
+          "title": "A later twin pair",
+          "inputs": "Test 17 and 19.",
+          "steps": [
+            {
+              "expression": "19-17=2,\\quad17,19\\in\\mathbb P",
+              "reason": "Trial division by two and three checks these two primes."
+            },
+            {
+              "expression": "(17,19)\\text{ is a twin-prime pair}",
+              "reason": "A second pair adds evidence but does not satisfy an infinite quantifier by itself."
+            }
+          ],
+          "result": "(17,19)\\text{ is a twin-prime pair}",
+          "interpretation": "A second pair adds evidence but does not satisfy an infinite quantifier by itself."
+        },
+        {
+          "title": "One counterexample is decisive",
+          "inputs": "Proposed claim for testing: every prime exponent n makes 2 to the n minus 1 prime. Try n = 11.",
+          "steps": [
+            {
+              "expression": "2^{11}-1=2047=23\\cdot89",
+              "reason": "Exhibit a nontrivial factorization."
+            },
+            {
+              "expression": "2^{11}-1\\notin\\mathbb P",
+              "reason": "Since eleven is prime and both factors exceed one, this single case disproves that proposed universal claim."
+            }
+          ],
+          "result": "2^{11}-1\\notin\\mathbb P",
+          "interpretation": "Since eleven is prime and both factors exceed one, this single case disproves that proposed universal claim."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-prime-conjectures-conjectural-claim",
+          "title": "Conjectural claim",
+          "definition": "A proposed statement whose general proof has not been supplied in the current discussion.",
+          "example": "The even-sum claim is studied here without a general proof or present-status assertion.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-prime-conjectures-finite-evidence",
+          "title": "Finite evidence",
+          "definition": "Verified cases drawn from a specified finite selection.",
+          "example": "The identity 28 = 5 + 23 checks one even integer.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-prime-conjectures-counterexample",
+          "title": "Counterexample",
+          "definition": "An allowed input making a universal statement false.",
+          "example": "Prime exponent eleven gives the composite 2047.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-prime-conjectures-twin-primes",
+          "title": "Twin primes",
+          "definition": "Two prime integers differing by two.",
+          "example": "Eleven and thirteen are twin primes.",
+          "symbols": []
+        }
+      ],
+      "limits": "The checked cases do not prove either infinite prime claim. No assertion is made about their current research status, historical priority, or exact book treatment.",
+      "prerequisites": [
+        "prime-factorization",
+        "quantifier"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "trigonometry",
+      "title": "Trigonometry",
+      "domain": "geometry",
+      "question": "How does a rotating arm divide its length between horizontal reach and height?",
+      "meaning": "Sine and cosine give the vertical and horizontal coordinates of a unit-circle point at a declared angle. In a right triangle they become opposite-over-hypotenuse and adjacent-over-hypotenuse ratios. Tangent is their ratio where cosine is nonzero.",
+      "setting": "A hinged arm of length ten rotates above a flat floor. The same angle determines its height and horizontal reach, so each formula has a visible geometric job.",
+      "formal": "d=L\\cos\\theta,\\quad h=L\\sin\\theta,\\quad\\tan\\theta=\\sin\\theta/\\cos\\theta",
+      "symbols": [
+        {
+          "token": "L",
+          "meaning": "positive arm length"
+        },
+        {
+          "token": "d",
+          "meaning": "signed horizontal reach"
+        },
+        {
+          "token": "h",
+          "meaning": "vertical height in the stated first-quadrant examples"
+        },
+        {
+          "token": "\\theta",
+          "meaning": "angle measured counterclockwise from the positive horizontal axis"
+        },
+        {
+          "token": "\\sin",
+          "meaning": "unit-circle vertical-coordinate function",
+          "callable": true,
+          "aliases": [
+            "sin"
+          ]
+        },
+        {
+          "token": "\\cos",
+          "meaning": "unit-circle horizontal-coordinate function",
+          "callable": true,
+          "aliases": [
+            "cos"
+          ]
+        },
+        {
+          "token": "\\tan",
+          "meaning": "sine divided by cosine where cosine is nonzero",
+          "callable": true,
+          "aliases": [
+            "tan"
+          ]
+        },
+        {
+          "token": "\\pi",
+          "meaning": "circle constant; pi radians is a half-turn"
+        }
+      ],
+      "conditions": [
+        "Angles are in radians.",
+        "The floor model is Euclidean.",
+        "Tangent requires cosine not equal to zero.",
+        "Right-triangle ratios refer to the selected acute angle."
+      ],
+      "explanation": [
+        {
+          "label": "Choose the angle",
+          "text": "An angle pi over six turns the arm thirty degrees from horizontal.",
+          "formula": "\\theta=\\pi/6"
+        },
+        {
+          "label": "Project the length",
+          "text": "The unit-circle ratios scale with arm length.",
+          "formula": "d=10(\\sqrt3/2),\\quad h=10(1/2)"
+        },
+        {
+          "label": "Check the length",
+          "text": "The two projected components satisfy the right-triangle identity.",
+          "formula": "d^2+h^2=75+25=100=L^2"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Choose the angle",
+            "detail": "An angle pi over six turns the arm thirty degrees from horizontal."
+          },
+          {
+            "id": "s2",
+            "label": "Project the length",
+            "detail": "The unit-circle ratios scale with arm length."
+          },
+          {
+            "id": "s3",
+            "label": "Check the length",
+            "detail": "The two projected components satisfy the right-triangle identity."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "scale the unit-circle coordinates",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "check the squared length",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Arm along the floor",
+          "inputs": "L = 10 and theta = 0.",
+          "steps": [
+            {
+              "expression": "\\cos0=1,\\quad\\sin0=0",
+              "reason": "Scale the unit-circle coordinates."
+            },
+            {
+              "expression": "d=10,\\quad h=0",
+              "reason": "All the length is horizontal."
+            }
+          ],
+          "result": "d=10,\\quad h=0",
+          "interpretation": "All the length is horizontal."
+        },
+        {
+          "title": "A one-sixth-pi angle",
+          "inputs": "L = 10 and theta = pi/6.",
+          "steps": [
+            {
+              "expression": "\\cos(\\pi/6)=\\sqrt3/2,\\quad\\sin(\\pi/6)=1/2",
+              "reason": "Apply the exact first-quadrant ratios."
+            },
+            {
+              "expression": "d=5\\sqrt3,\\quad h=5",
+              "reason": "The height is half the arm length."
+            }
+          ],
+          "result": "d=5\\sqrt3,\\quad h=5",
+          "interpretation": "The height is half the arm length."
+        },
+        {
+          "title": "Equal projections",
+          "inputs": "L = 10 and theta = pi/4.",
+          "steps": [
+            {
+              "expression": "\\sin(\\pi/4)=\\cos(\\pi/4)=\\sqrt2/2",
+              "reason": "Scale both equal unit-circle components."
+            },
+            {
+              "expression": "d=h=5\\sqrt2",
+              "reason": "The equal projections are shorter than the full arm."
+            }
+          ],
+          "result": "d=h=5\\sqrt2",
+          "interpretation": "The equal projections are shorter than the full arm."
+        },
+        {
+          "title": "A vertical arm",
+          "inputs": "L = 10 and theta = pi/2.",
+          "steps": [
+            {
+              "expression": "\\cos(\\pi/2)=0,\\quad\\sin(\\pi/2)=1",
+              "reason": "Check the zero denominator before forming tangent."
+            },
+            {
+              "expression": "d=0,\\quad h=10,\\quad\\tan(\\pi/2)\\text{ undefined}",
+              "reason": "The projection is defined even though the tangent ratio is not."
+            }
+          ],
+          "result": "d=0,\\quad h=10,\\quad\\tan(\\pi/2)\\text{ undefined}",
+          "interpretation": "The projection is defined even though the tangent ratio is not."
+        },
+        {
+          "title": "A measured right triangle",
+          "inputs": "Opposite side 3, adjacent side 4, hypotenuse 5 for acute theta.",
+          "steps": [
+            {
+              "expression": "\\sin\\theta=3/5,\\quad\\cos\\theta=4/5",
+              "reason": "Divide the two normalized projections."
+            },
+            {
+              "expression": "\\tan\\theta=(3/5)/(4/5)=3/4",
+              "reason": "The same ratios describe an arm of any proportional size."
+            }
+          ],
+          "result": "\\tan\\theta=(3/5)/(4/5)=3/4",
+          "interpretation": "The same ratios describe an arm of any proportional size."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-trigonometry-radian",
+          "title": "Radian",
+          "definition": "The angle unit given by arc length divided by circle radius.",
+          "example": "A half-turn is pi radians.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-trigonometry-sine",
+          "title": "Sine",
+          "definition": "The vertical unit-circle coordinate for a specified angle.",
+          "example": "Sine of pi/6 is one half.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-trigonometry-cosine",
+          "title": "Cosine",
+          "definition": "The horizontal unit-circle coordinate for a specified angle.",
+          "example": "Cosine of zero is one.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-trigonometry-tangent",
+          "title": "Tangent",
+          "definition": "The quotient of sine by cosine wherever cosine is nonzero.",
+          "example": "A three-four-five triangle gives tangent three quarters at the selected angle.",
+          "symbols": []
+        }
+      ],
+      "limits": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+      "prerequisites": [
+        "pythagorean-theorem",
+        "circle-measurement"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "euclidean-geometry",
+      "title": "Euclidean geometry",
+      "domain": "geometry",
+      "question": "Which measurements and constructions describe an ideal flat plane?",
+      "meaning": "Euclidean plane geometry studies ideal points, straight lines, distances, and angles in a flat space. Coordinates provide one model in which distance follows the Pythagorean rule, straight lines have affine equations, and triangle angles sum to pi radians.",
+      "setting": "A workshop planner lays out a rectangular floor area, places a midpoint marker, and extends a path parallel to one wall. Each construction uses the same flat-plane assumptions.",
+      "formal": "d(P,Q)=\\sqrt{(x_Q-x_P)^2+(y_Q-y_P)^2}",
+      "symbols": [
+        {
+          "token": "P",
+          "meaning": "first point of the Euclidean plane"
+        },
+        {
+          "token": "Q",
+          "meaning": "second point"
+        },
+        {
+          "token": "d",
+          "meaning": "Euclidean point-distance function",
+          "callable": true
+        },
+        {
+          "token": "x_P",
+          "meaning": "horizontal coordinate of P"
+        },
+        {
+          "token": "y_P",
+          "meaning": "vertical coordinate of P"
+        },
+        {
+          "token": "x_Q",
+          "meaning": "horizontal coordinate of Q"
+        },
+        {
+          "token": "y_Q",
+          "meaning": "vertical coordinate of Q"
+        },
+        {
+          "token": "M",
+          "meaning": "midpoint of the stated segment"
+        },
+        {
+          "token": "\\alpha",
+          "meaning": "first triangle angle"
+        },
+        {
+          "token": "\\beta",
+          "meaning": "second triangle angle"
+        },
+        {
+          "token": "\\gamma",
+          "meaning": "third triangle angle"
+        },
+        {
+          "token": "\\pi",
+          "meaning": "circle constant used for radian angles"
+        }
+      ],
+      "conditions": [
+        "Use an ideal Euclidean plane and a single length unit.",
+        "Angles are measured in radians.",
+        "Distinct parallel lines are coplanar straight lines with no intersection.",
+        "Physical floors only approximate the ideal model."
+      ],
+      "explanation": [
+        {
+          "label": "Choose the corners",
+          "text": "Place two corners at (0,0) and (3,4).",
+          "formula": "P=(0,0),\\quad Q=(3,4)"
+        },
+        {
+          "label": "Measure the diagonal",
+          "text": "The coordinate differences form a right triangle.",
+          "formula": "d(P,Q)=\\sqrt{3^2+4^2}=5"
+        },
+        {
+          "label": "Preserve the geometry",
+          "text": "A scale factor two doubles all lengths and preserves angles.",
+          "formula": "(3,4,5)\\longmapsto(6,8,10)"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Choose the corners",
+            "detail": "Place two corners at (0,0) and (3,4)."
+          },
+          {
+            "id": "s2",
+            "label": "Measure the diagonal",
+            "detail": "The coordinate differences form a right triangle."
+          },
+          {
+            "id": "s3",
+            "label": "Preserve the geometry",
+            "detail": "A scale factor two doubles all lengths and preserves angles."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "use perpendicular coordinate differences",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "apply a uniform scale",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A floor diagonal",
+          "inputs": "Rectangle side lengths are 3 m and 4 m.",
+          "steps": [
+            {
+              "expression": "d=\\sqrt{3^2+4^2}=\\sqrt{25}",
+              "reason": "Use perpendicular rectangle sides as right-triangle legs."
+            },
+            {
+              "expression": "d=5\\ \\mathrm m",
+              "reason": "The diagonal follows the Euclidean distance rule."
+            }
+          ],
+          "result": "d=5\\ \\mathrm m",
+          "interpretation": "The diagonal follows the Euclidean distance rule."
+        },
+        {
+          "title": "A midpoint marker",
+          "inputs": "Segment endpoints are (0,0) and (4,2).",
+          "steps": [
+            {
+              "expression": "M=((0+4)/2,(0+2)/2)",
+              "reason": "Average the coordinates."
+            },
+            {
+              "expression": "M=(2,1)",
+              "reason": "The marker lies halfway along the straight segment."
+            }
+          ],
+          "result": "M=(2,1)",
+          "interpretation": "The marker lies halfway along the straight segment."
+        },
+        {
+          "title": "A parallel path",
+          "inputs": "Wall is y = 0; path must pass through (0,2).",
+          "steps": [
+            {
+              "expression": "y=2\\text{ passes through }(0,2),\\quad2\\ne0",
+              "reason": "Compare the fixed vertical coordinates."
+            },
+            {
+              "expression": "y=2\\text{ is parallel to }y=0",
+              "reason": "The equal-slope lines have no common point."
+            }
+          ],
+          "result": "y=2\\text{ is parallel to }y=0",
+          "interpretation": "The equal-slope lines have no common point."
+        },
+        {
+          "title": "An angle sum",
+          "inputs": "A right isosceles triangle has alpha = pi/2 and beta = gamma.",
+          "steps": [
+            {
+              "expression": "\\beta+\\gamma=\\pi-\\pi/2=\\pi/2",
+              "reason": "Use the Euclidean triangle angle-sum rule."
+            },
+            {
+              "expression": "\\beta=\\gamma=\\pi/4",
+              "reason": "The two equal acute angles split the remaining angle sum."
+            }
+          ],
+          "result": "\\beta=\\gamma=\\pi/4",
+          "interpretation": "The two equal acute angles split the remaining angle sum."
+        },
+        {
+          "title": "A scale drawing",
+          "inputs": "Scale a 3-4-5 triangle by factor two.",
+          "steps": [
+            {
+              "expression": "(2\\cdot3)^2+(2\\cdot4)^2=36+64=100",
+              "reason": "Scale every side by the same positive factor."
+            },
+            {
+              "expression": "(6,8,10)\\text{ is a similar right triangle}",
+              "reason": "All lengths double and the angles remain the same."
+            }
+          ],
+          "result": "(6,8,10)\\text{ is a similar right triangle}",
+          "interpretation": "All lengths double and the angles remain the same."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-euclidean-geometry-euclidean-distance",
+          "title": "Euclidean distance",
+          "definition": "The square root of the sum of squared coordinate differences in a flat Cartesian model.",
+          "example": "The distance from (0,0) to (3,4) is five.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-euclidean-geometry-midpoint",
+          "title": "Midpoint",
+          "definition": "The point halfway along a straight segment.",
+          "example": "The midpoint of (0,0) and (4,2) is (2,1).",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-euclidean-geometry-similarity-scaling",
+          "title": "Similarity scaling",
+          "definition": "Multiplication of every length by one positive factor, preserving angles.",
+          "example": "A factor-two drawing changes 3-4-5 into 6-8-10.",
+          "symbols": []
+        }
+      ],
+      "limits": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+      "prerequisites": [
+        "pythagorean-theorem",
+        "triangle-measurement"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "analytic-geometry",
+      "title": "Analytic geometry",
+      "domain": "geometry",
+      "question": "How can an equation specify a shape, and equations together locate an intersection?",
+      "meaning": "Analytic geometry describes geometric points by coordinates and shapes by equations or inequalities. Solving equations simultaneously finds common points. An equation defines a locus in a specified coordinate space, so algebraic candidates must be checked in every defining equation.",
+      "setting": "A drawing machine needs points lying on both a circular guide and a horizontal track. Solve for their coordinates, then substitute them back into both instructions.",
+      "formal": "x^2+y^2=25,\\quad y=3\\implies x=\\pm4",
+      "symbols": [
+        {
+          "token": "x",
+          "meaning": "horizontal Cartesian coordinate"
+        },
+        {
+          "token": "y",
+          "meaning": "vertical Cartesian coordinate"
+        },
+        {
+          "token": "m",
+          "meaning": "slope of the nonvertical line example"
+        },
+        {
+          "token": "b",
+          "meaning": "vertical intercept of that line"
+        },
+        {
+          "token": "P",
+          "meaning": "a point being tested for locus membership"
+        },
+        {
+          "token": "C",
+          "meaning": "center of a specified circle"
+        },
+        {
+          "token": "r",
+          "meaning": "positive circle radius"
+        },
+        {
+          "token": "\\pm",
+          "meaning": "both positive and negative choices"
+        }
+      ],
+      "conditions": [
+        "The coordinate plane is Euclidean with perpendicular axes and equal scale.",
+        "The line slope formula requires different horizontal coordinates.",
+        "Intersections must satisfy all relevant equations.",
+        "A circle radius is positive in the examples."
+      ],
+      "explanation": [
+        {
+          "label": "State both constraints",
+          "text": "The circle has radius five and is centered at the origin.",
+          "formula": "x^2+y^2=25,\\quad y=3"
+        },
+        {
+          "label": "Eliminate one coordinate",
+          "text": "Substitute the track height into the circle equation.",
+          "formula": "x^2+9=25\\implies x^2=16"
+        },
+        {
+          "label": "Recover and verify points",
+          "text": "Both signs give actual intersections.",
+          "formula": "(-4,3),\\ (4,3)"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "State both constraints",
+            "detail": "The circle has radius five and is centered at the origin."
+          },
+          {
+            "id": "s2",
+            "label": "Eliminate one coordinate",
+            "detail": "Substitute the track height into the circle equation."
+          },
+          {
+            "id": "s3",
+            "label": "Recover and verify points",
+            "detail": "Both signs give actual intersections."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "substitute the shared height",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "retain both valid square roots",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A line through two marks",
+          "inputs": "Points are (0,1) and (2,5).",
+          "steps": [
+            {
+              "expression": "m=(5-1)/(2-0)=2,\\quad b=1",
+              "reason": "Calculate slope and use the first point for the intercept."
+            },
+            {
+              "expression": "y=2x+1",
+              "reason": "Both marks satisfy this nonvertical line equation."
+            }
+          ],
+          "result": "y=2x+1",
+          "interpretation": "Both marks satisfy this nonvertical line equation."
+        },
+        {
+          "title": "Circle and horizontal track",
+          "inputs": "Solve x squared + y squared = 25 together with y = 3.",
+          "steps": [
+            {
+              "expression": "x^2=25-3^2=16",
+              "reason": "Substitute then solve both square-root signs."
+            },
+            {
+              "expression": "(x,y)\\in\\{(-4,3),(4,3)\\}",
+              "reason": "The two intersections have the same height and opposite horizontal coordinates."
+            }
+          ],
+          "result": "(x,y)\\in\\{(-4,3),(4,3)\\}",
+          "interpretation": "The two intersections have the same height and opposite horizontal coordinates."
+        },
+        {
+          "title": "A curved locus",
+          "inputs": "Use parabola y = x squared at x = -2 and x = 2.",
+          "steps": [
+            {
+              "expression": "(-2)^2=2^2=4",
+              "reason": "Evaluate the defining equation at each input."
+            },
+            {
+              "expression": "(-2,4),\\ (2,4)\\text{ lie on }y=x^2",
+              "reason": "The paired points illustrate reflection symmetry about the vertical axis."
+            }
+          ],
+          "result": "(-2,4),\\ (2,4)\\text{ lie on }y=x^2",
+          "interpretation": "The paired points illustrate reflection symmetry about the vertical axis."
+        },
+        {
+          "title": "Two line constraints",
+          "inputs": "Solve y = x and y = 2 - x.",
+          "steps": [
+            {
+              "expression": "x=2-x\\implies2x=2",
+              "reason": "Equate the two expressions for the same y coordinate."
+            },
+            {
+              "expression": "(x,y)=(1,1)",
+              "reason": "This point satisfies both straight-line equations."
+            }
+          ],
+          "result": "(x,y)=(1,1)",
+          "interpretation": "This point satisfies both straight-line equations."
+        },
+        {
+          "title": "A shifted circle",
+          "inputs": "Circle center C=(2,-1), radius r=3; test P=(5,-1).",
+          "steps": [
+            {
+              "expression": "(5-2)^2+(-1+1)^2=9",
+              "reason": "Substitute the coordinates into the shifted distance equation."
+            },
+            {
+              "expression": "P\\text{ satisfies }(x-2)^2+(y+1)^2=9",
+              "reason": "The point is three units horizontally from the center."
+            }
+          ],
+          "result": "P\\text{ satisfies }(x-2)^2+(y+1)^2=9",
+          "interpretation": "The point is three units horizontally from the center."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-analytic-geometry-locus",
+          "title": "Locus",
+          "definition": "The set of points satisfying specified geometric or algebraic conditions.",
+          "example": "x squared + y squared = 25 defines a circle in this plane.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-analytic-geometry-simultaneous-equations",
+          "title": "Simultaneous equations",
+          "definition": "Equations required to hold for the same unknown values.",
+          "example": "A circle and a track impose two equations on one point.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-analytic-geometry-cartesian-coordinates",
+          "title": "Cartesian coordinates",
+          "definition": "Coordinates relative to perpendicular axes with specified units.",
+          "example": "The point (4,3) has horizontal coordinate four and vertical coordinate three.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-analytic-geometry-line-intercept",
+          "title": "Line intercept",
+          "definition": "The value where a nonvertical line meets the vertical axis.",
+          "example": "The intercept is one in y = 2x + 1.",
+          "symbols": []
+        }
+      ],
+      "limits": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+      "prerequisites": [
+        "linear-model",
+        "quadratic-equation"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "topology",
+      "title": "Topology",
+      "domain": "geometry",
+      "question": "How can a space specify which distinctions count as neighborhoods?",
+      "meaning": "A topology is a collection of subsets called open sets that includes the empty set and the whole space, is closed under arbitrary unions, and under finite intersections. Continuity means that preimages of open sets are open. Finite examples make these rules exact without pretending that every topology comes from a distance.",
+      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "formal": "\\varnothing,X\\in\\mathcal T,\\quad\\bigcup_{i\\in I}U_i\\in\\mathcal T,\\quad U\\cap V\\in\\mathcal T",
+      "symbols": [
+        {
+          "token": "X",
+          "meaning": "underlying point set"
+        },
+        {
+          "token": "\\mathcal T",
+          "meaning": "specified collection of open subsets of X"
+        },
+        {
+          "token": "U",
+          "meaning": "an open subset"
+        },
+        {
+          "token": "V",
+          "meaning": "a second open subset"
+        },
+        {
+          "token": "I",
+          "meaning": "arbitrary indexing set for a family of open sets"
+        },
+        {
+          "token": "U_i",
+          "meaning": "open set with index i"
+        },
+        {
+          "token": "\\bigcup",
+          "meaning": "union over the indexed family",
+          "aliases": [
+            "⋃"
+          ]
+        },
+        {
+          "token": "f",
+          "meaning": "map between the stated topological spaces",
+          "callable": true
+        },
+        {
+          "token": "f^{-1}(U)",
+          "meaning": "preimage of U under f, not necessarily an inverse function"
+        },
+        {
+          "token": "Y",
+          "meaning": "target point set in the continuous-map example"
+        },
+        {
+          "token": "\\mathcal P(X)",
+          "meaning": "power set of X"
+        },
+        {
+          "token": "a",
+          "meaning": "first point label in the finite examples"
+        },
+        {
+          "token": "b",
+          "meaning": "second finite point label"
+        },
+        {
+          "token": "c",
+          "meaning": "third point label where the underlying set has three points"
+        }
+      ],
+      "conditions": [
+        "Arbitrary unions and finite intersections must both be checked.",
+        "In a finite example, every possible union reduces to one of finitely many distinct subfamilies.",
+        "Preimage notation does not assume the map is invertible.",
+        "The sensor story is an abstract state model rather than a claim about metric physical neighborhoods."
+      ],
+      "explanation": [
+        {
+          "label": "Choose open observations",
+          "text": "For X={a,b,c}, choose the nested open-set collection.",
+          "formula": "\\mathcal T=\\{\\varnothing,\\{a\\},\\{a,b\\},X\\}"
+        },
+        {
+          "label": "Check closure",
+          "text": "Unions and intersections of nested members select an existing larger or smaller member.",
+          "formula": "\\{a\\}\\cup\\{a,b\\}=\\{a,b\\},\\quad\\{a\\}\\cap\\{a,b\\}=\\{a\\}"
+        },
+        {
+          "label": "Test continuity",
+          "text": "A map is continuous exactly when every target open set pulls back to a source open set.",
+          "formula": "U\\text{ open in target}\\implies f^{-1}(U)\\text{ open in source}"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Choose open observations",
+            "detail": "For X={a,b,c}, choose the nested open-set collection."
+          },
+          {
+            "id": "s2",
+            "label": "Check closure",
+            "detail": "Unions and intersections of nested members select an existing larger or smaller member."
+          },
+          {
+            "id": "s3",
+            "label": "Test continuity",
+            "detail": "A map is continuous exactly when every target open set pulls back to a source open set."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "test union and intersection closure",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "pull target opens back to the source",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A discrete two-point space",
+          "inputs": "X={a,b}; declare every subset open.",
+          "steps": [
+            {
+              "expression": "\\mathcal T=\\{\\varnothing,\\{a\\},\\{b\\},X\\}",
+              "reason": "Use the entire power set."
+            },
+            {
+              "expression": "\\mathcal T=\\mathcal P(X)",
+              "reason": "Every union and intersection is a subset of X and remains open."
+            }
+          ],
+          "result": "\\mathcal T=\\mathcal P(X)",
+          "interpretation": "Every union and intersection is a subset of X and remains open."
+        },
+        {
+          "title": "An indiscrete two-point space",
+          "inputs": "X={a,b}; declare only empty and X open.",
+          "steps": [
+            {
+              "expression": "\\varnothing\\cup X=X,\\quad\\varnothing\\cap X=\\varnothing",
+              "reason": "Check the possible distinct unions and intersections."
+            },
+            {
+              "expression": "\\mathcal T=\\{\\varnothing,X\\}\\text{ is a topology}",
+              "reason": "Every family consists only of these two choices."
+            }
+          ],
+          "result": "\\mathcal T=\\{\\varnothing,X\\}\\text{ is a topology}",
+          "interpretation": "Every family consists only of these two choices."
+        },
+        {
+          "title": "Nested observations",
+          "inputs": "X={a,b,c}; use empty,{a},{a,b},X.",
+          "steps": [
+            {
+              "expression": "\\{a\\}\\subset\\{a,b\\}\\subset X",
+              "reason": "Use nesting; also include the empty union and the whole-space empty intersection."
+            },
+            {
+              "expression": "\\text{all unions and finite intersections stay in }\\mathcal T",
+              "reason": "The largest or smallest selected member supplies each nonempty finite-family result."
+            }
+          ],
+          "result": "\\text{all unions and finite intersections stay in }\\mathcal T",
+          "interpretation": "The largest or smallest selected member supplies each nonempty finite-family result."
+        },
+        {
+          "title": "A proposed topology fails",
+          "inputs": "X={a,b,c}; candidate collection empty,{a},{b},X.",
+          "steps": [
+            {
+              "expression": "\\{a\\}\\cup\\{b\\}=\\{a,b\\}",
+              "reason": "Combine the two listed singleton opens."
+            },
+            {
+              "expression": "\\{a,b\\}\\notin\\mathcal T",
+              "reason": "A single missing union disproves the topology rule."
+            }
+          ],
+          "result": "\\{a,b\\}\\notin\\mathcal T",
+          "interpretation": "A single missing union disproves the topology rule."
+        },
+        {
+          "title": "A continuous coarse map",
+          "inputs": "Source X={a,b} has the discrete topology; target Y={0,1} has only empty and Y open; f(a)=0,f(b)=1.",
+          "steps": [
+            {
+              "expression": "f^{-1}(\\varnothing)=\\varnothing,\\quad f^{-1}(Y)=X",
+              "reason": "List every target open set and calculate its preimage."
+            },
+            {
+              "expression": "f\\text{ is continuous}",
+              "reason": "Both target open sets have open preimages."
+            }
+          ],
+          "result": "f\\text{ is continuous}",
+          "interpretation": "Both target open sets have open preimages."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-topology-topology",
+          "title": "Topology",
+          "definition": "A collection of open subsets satisfying the empty-set, whole-space, union, and finite-intersection rules.",
+          "example": "The nested four-member collection is a topology on three points.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-topology-preimage",
+          "title": "Preimage",
+          "definition": "The source points whose images belong to a specified target subset.",
+          "example": "The preimage of the whole target is the whole source.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-topology-continuity-by-open-sets",
+          "title": "Continuity by open sets",
+          "definition": "The requirement that the preimage of every target open set is open in the source.",
+          "example": "Every map into an indiscrete target is continuous.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-topology-indiscrete-topology",
+          "title": "Indiscrete topology",
+          "definition": "The topology containing only the empty set and the whole space.",
+          "example": "Its two opens cannot distinguish individual points.",
+          "symbols": []
+        }
+      ],
+      "limits": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+      "prerequisites": [
+        "set",
+        "open-set"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "calculus",
+      "title": "Calculus",
+      "domain": "analysis",
+      "question": "How are an instantaneous rate and an accumulated change connected?",
+      "meaning": "Calculus studies limits, local rates, and accumulation. The fundamental theorem connects a continuous rate with an antiderivative: its definite integral over an interval equals the antiderivative’s endpoint difference. A signed accumulation can cancel even when motion occurs throughout the interval.",
+      "setting": "A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.",
+      "formal": "F^{\\prime}(t)=v(t),\\qquad\\int_a^b v(t)\\,dt=F(b)-F(a)",
+      "symbols": [
+        {
+          "token": "t",
+          "meaning": "time in seconds in the cart examples"
+        },
+        {
+          "token": "a",
+          "meaning": "initial integration time"
+        },
+        {
+          "token": "b",
+          "meaning": "final integration time"
+        },
+        {
+          "token": "v",
+          "meaning": "declared velocity function",
+          "callable": true
+        },
+        {
+          "token": "F",
+          "meaning": "an antiderivative of v on the stated interval",
+          "callable": true
+        },
+        {
+          "token": "F^{\\prime}",
+          "meaning": "derivative of F; the rate v",
+          "callable": true
+        },
+        {
+          "token": "f",
+          "meaning": "real height-profile function in the last example",
+          "callable": true
+        },
+        {
+          "token": "h",
+          "meaning": "nonzero input increment tending to zero"
+        },
+        {
+          "token": "\\int",
+          "meaning": "signed definite accumulation in this card"
+        },
+        {
+          "token": "dt",
+          "meaning": "integration with respect to time"
+        },
+        {
+          "token": "x",
+          "meaning": "real input of the quadratic height profile"
+        },
+        {
+          "token": "v^{\\prime}",
+          "meaning": "derivative of the stated velocity function",
+          "callable": true
+        },
+        {
+          "token": "f^{\\prime}",
+          "meaning": "derivative of the height-profile function",
+          "callable": true
+        },
+        {
+          "token": "\\prime",
+          "meaning": "derivative mark used as a superscript on a function name"
+        }
+      ],
+      "conditions": [
+        "For the stated fundamental-theorem application, v is continuous on [a,b], F is continuous on [a,b] and differentiable on (a,b), and its derivative equals v on (a,b).",
+        "Instantaneous acceleration is used only where v is differentiable.",
+        "Distance integrates absolute velocity, while displacement integrates signed velocity.",
+        "Units must be compatible."
+      ],
+      "explanation": [
+        {
+          "label": "Specify the rate",
+          "text": "For v(t)=1+2t the cart gains velocity linearly.",
+          "formula": "v(t)=1+2t"
+        },
+        {
+          "label": "Find an antiderivative",
+          "text": "A position change function has this velocity as its derivative.",
+          "formula": "F(t)=t+t^2,\\quad F^{\\prime}(t)=1+2t"
+        },
+        {
+          "label": "Subtract endpoints",
+          "text": "From zero to three seconds the displacement is twelve metres.",
+          "formula": "\\int_0^3(1+2t)\\,dt=F(3)-F(0)=12"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Specify the rate",
+            "detail": "For v(t)=1+2t the cart gains velocity linearly."
+          },
+          {
+            "id": "s2",
+            "label": "Find an antiderivative",
+            "detail": "A position change function has this velocity as its derivative."
+          },
+          {
+            "id": "s3",
+            "label": "Subtract endpoints",
+            "detail": "From zero to three seconds the displacement is twelve metres."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "differentiate a position model",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "accumulate its rate over the same interval",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A constant rate",
+          "inputs": "v(t)=3 m/s on times 0 through 2 s.",
+          "steps": [
+            {
+              "expression": "\\int_0^2 3\\,dt=[3t]_0^2",
+              "reason": "Use antiderivative 3t."
+            },
+            {
+              "expression": "\\text{displacement}=6\\ \\mathrm m",
+              "reason": "Constant rate times elapsed time is a special integral."
+            }
+          ],
+          "result": "\\text{displacement}=6\\ \\mathrm m",
+          "interpretation": "Constant rate times elapsed time is a special integral."
+        },
+        {
+          "title": "An increasing rate",
+          "inputs": "v(t)=1+2t m/s on 0 through 3 s.",
+          "steps": [
+            {
+              "expression": "\\int_0^3(1+2t)\\,dt=[t+t^2]_0^3",
+              "reason": "Evaluate the antiderivative at both endpoints."
+            },
+            {
+              "expression": "\\text{displacement}=12\\ \\mathrm m",
+              "reason": "Both the initial velocity and its increase contribute area."
+            }
+          ],
+          "result": "\\text{displacement}=12\\ \\mathrm m",
+          "interpretation": "Both the initial velocity and its increase contribute area."
+        },
+        {
+          "title": "The local rate of the rate",
+          "inputs": "v(t)=1+2t in the same time units.",
+          "steps": [
+            {
+              "expression": "\\frac{v(t+h)-v(t)}h=\\frac{2h}h=2\\quad(h\\ne0)",
+              "reason": "Take the limit of the exact difference quotient."
+            },
+            {
+              "expression": "v^{\\prime}(t)=2\\ \\mathrm{m/s^2}",
+              "reason": "The acceleration is the derivative of velocity."
+            }
+          ],
+          "result": "v^{\\prime}(t)=2\\ \\mathrm{m/s^2}",
+          "interpretation": "The acceleration is the derivative of velocity."
+        },
+        {
+          "title": "Motion that cancels",
+          "inputs": "v(t)=t-1 on times 0 through 2.",
+          "steps": [
+            {
+              "expression": "\\int_0^2(t-1)\\,dt=[t^2/2-t]_0^2=0",
+              "reason": "Split absolute-velocity area at the sign change t = 1."
+            },
+            {
+              "expression": "\\int_0^2|t-1|\\,dt=1/2+1/2=1",
+              "reason": "Net displacement is zero while total distance is one in the compatible units."
+            }
+          ],
+          "result": "\\int_0^2|t-1|\\,dt=1/2+1/2=1",
+          "interpretation": "Net displacement is zero while total distance is one in the compatible units."
+        },
+        {
+          "title": "A tangent from shrinking secants",
+          "inputs": "Profile f(x)=x squared; calculate its derivative at 2.",
+          "steps": [
+            {
+              "expression": "\\frac{(2+h)^2-2^2}h=4+h\\quad(h\\ne0)",
+              "reason": "Expand before taking the limit; do not divide by zero."
+            },
+            {
+              "expression": "f^{\\prime}(2)=\\lim_{h\\to0}(4+h)=4",
+              "reason": "The finite secant tends to a definite local slope."
+            }
+          ],
+          "result": "f^{\\prime}(2)=\\lim_{h\\to0}(4+h)=4",
+          "interpretation": "The finite secant tends to a definite local slope."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-calculus-instantaneous-rate",
+          "title": "Instantaneous rate",
+          "definition": "A derivative obtained as the limit of rates over shrinking nonzero intervals.",
+          "example": "The derivative of velocity is acceleration.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-calculus-antiderivative",
+          "title": "Antiderivative",
+          "definition": "A function whose derivative equals a specified function on the stated domain.",
+          "example": "t + t squared is an antiderivative of 1 + 2t.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-calculus-signed-accumulation",
+          "title": "Signed accumulation",
+          "definition": "An integral in which negative contributions subtract from positive ones.",
+          "example": "The integral of t - 1 from zero to two is zero.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-calculus-fundamental-theorem-link",
+          "title": "Fundamental theorem link",
+          "definition": "Under its continuity and derivative hypotheses, a definite integral equals an antiderivative endpoint difference.",
+          "example": "The integral of 1 + 2t from zero to three is twelve.",
+          "symbols": []
+        }
+      ],
+      "limits": "The stated continuous case does not settle integration of arbitrary discontinuous functions or justify exchanging limits without further conditions.",
+      "prerequisites": [
+        "function",
+        "limit"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "vector-calculus",
+      "title": "Vector calculus",
+      "domain": "analysis",
+      "question": "How do a field’s uphill direction, local expansion, and local turning differ?",
+      "meaning": "Vector calculus differentiates scalar and vector fields over space. Where a gradient is nonzero, its direction gives the fastest scalar increase in the Euclidean metric. Divergence measures local outflow density, while the planar curl component measures local circulation density. These operations answer different questions about a specified field.",
+      "setting": "A workshop floor has a declared scalar potential and several alternative flow fields. Keep their maps in the same coordinate space while distinguishing a scalar landscape from a vector pointing at every location.",
+      "formal": "\\nabla\\phi=(\\partial\\phi/\\partial x,\\partial\\phi/\\partial y),\\quad\\nabla\\cdot F=\\partial F_1/\\partial x+\\partial F_2/\\partial y",
+      "symbols": [
+        {
+          "token": "x",
+          "meaning": "horizontal Euclidean coordinate"
+        },
+        {
+          "token": "y",
+          "meaning": "vertical Euclidean coordinate"
+        },
+        {
+          "token": "φ",
+          "meaning": "declared scalar potential function",
+          "callable": true,
+          "aliases": [
+            "\\phi"
+          ]
+        },
+        {
+          "token": "F",
+          "meaning": "declared planar vector field",
+          "callable": true
+        },
+        {
+          "token": "F_1",
+          "meaning": "horizontal component of F"
+        },
+        {
+          "token": "F_2",
+          "meaning": "vertical component of F"
+        },
+        {
+          "token": "G",
+          "meaning": "rotational example field",
+          "callable": true
+        },
+        {
+          "token": "G_1",
+          "meaning": "horizontal component of G"
+        },
+        {
+          "token": "G_2",
+          "meaning": "vertical component of G"
+        },
+        {
+          "token": "H",
+          "meaning": "constant example field",
+          "callable": true
+        },
+        {
+          "token": "C",
+          "meaning": "piecewise continuously differentiable path with the specified endpoints"
+        },
+        {
+          "token": "\\partial",
+          "meaning": "partial derivative with respect to the indicated coordinate"
+        },
+        {
+          "token": "\\nabla",
+          "meaning": "Euclidean spatial derivative operator; gradient on a scalar"
+        },
+        {
+          "token": "\\nabla\\cdot F",
+          "meaning": "divergence of the vector field F"
+        },
+        {
+          "token": "dr",
+          "meaning": "vector path differential in the line integral"
+        },
+        {
+          "token": "\\mathrm{curl}_z",
+          "meaning": "out-of-plane scalar curl component of a planar field",
+          "callable": true
+        },
+        {
+          "token": "H_1",
+          "meaning": "horizontal component of the constant vector field H"
+        },
+        {
+          "token": "H_2",
+          "meaning": "vertical component of H"
+        }
+      ],
+      "conditions": [
+        "Fields have continuous first partial derivatives on an open region containing the calculation points.",
+        "The coordinates are Cartesian and the metric Euclidean.",
+        "For the potential line-integral example, the entire piecewise smooth path lies in the domain of the stated scalar potential.",
+        "A scalar potential and an independently chosen flow field are different model inputs."
+      ],
+      "explanation": [
+        {
+          "label": "Differentiate a landscape",
+          "text": "Potential phi = x squared + y squared has a gradient at every point.",
+          "formula": "\\phi(x,y)=x^2+y^2,\\quad\\nabla\\phi=(2x,2y)"
+        },
+        {
+          "label": "Measure expansion",
+          "text": "Field F=(x,y) expands locally with constant divergence.",
+          "formula": "\\nabla\\cdot F=1+1=2"
+        },
+        {
+          "label": "Measure turning",
+          "text": "A different field G=(-y,x) has nonzero planar curl.",
+          "formula": "\\partial G_2/\\partial x-\\partial G_1/\\partial y=1-(-1)=2"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Differentiate a landscape",
+            "detail": "Potential phi = x squared + y squared has a gradient at every point."
+          },
+          {
+            "id": "s2",
+            "label": "Measure expansion",
+            "detail": "Field F=(x,y) expands locally with constant divergence."
+          },
+          {
+            "id": "s3",
+            "label": "Measure turning",
+            "detail": "A different field G=(-y,x) has nonzero planar curl."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "differentiate components separately",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "compare outflow with turning",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Find the uphill vector",
+          "inputs": "φ(x,y)=x squared + y squared at point (1,2).",
+          "steps": [
+            {
+              "expression": "\\nabla\\phi(x,y)=(2x,2y)",
+              "reason": "Differentiate each coordinate and substitute the point."
+            },
+            {
+              "expression": "\\nabla\\phi(1,2)=(2,4)",
+              "reason": "This vector specifies the local steepest-increase direction; it is not the scalar potential value five."
+            }
+          ],
+          "result": "\\nabla\\phi(1,2)=(2,4)",
+          "interpretation": "This vector specifies the local steepest-increase direction; it is not the scalar potential value five."
+        },
+        {
+          "title": "An expanding field",
+          "inputs": "F(x,y)=(x,y).",
+          "steps": [
+            {
+              "expression": "\\partial F_1/\\partial x=1,\\quad\\partial F_2/\\partial y=1",
+              "reason": "Add the indicated component derivatives."
+            },
+            {
+              "expression": "\\nabla\\cdot F=2",
+              "reason": "The local outward flux density is positive."
+            }
+          ],
+          "result": "\\nabla\\cdot F=2",
+          "interpretation": "The local outward flux density is positive."
+        },
+        {
+          "title": "A rotating field",
+          "inputs": "G(x,y)=(-y,x).",
+          "steps": [
+            {
+              "expression": "\\partial G_2/\\partial x=1,\\quad\\partial G_1/\\partial y=-1",
+              "reason": "Subtract cross-component derivatives in the stated order."
+            },
+            {
+              "expression": "\\mathrm{curl}_zG=2",
+              "reason": "The positive component indicates the chosen counterclockwise planar orientation."
+            }
+          ],
+          "result": "\\mathrm{curl}_zG=2",
+          "interpretation": "The positive component indicates the chosen counterclockwise planar orientation."
+        },
+        {
+          "title": "Uniform translation",
+          "inputs": "H(x,y)=(2,0).",
+          "steps": [
+            {
+              "expression": "\\partial H_1/\\partial x=\\partial H_2/\\partial y=\\partial H_2/\\partial x=\\partial H_1/\\partial y=0",
+              "reason": "Differentiate the constant components."
+            },
+            {
+              "expression": "\\nabla\\cdot H=0,\\quad\\mathrm{curl}_zH=0",
+              "reason": "A nonzero field can have both zero divergence and zero curl."
+            }
+          ],
+          "result": "\\nabla\\cdot H=0,\\quad\\mathrm{curl}_zH=0",
+          "interpretation": "A nonzero field can have both zero divergence and zero curl."
+        },
+        {
+          "title": "Accumulate a potential gradient",
+          "inputs": "φ(x,y)=x+y; path C goes from (0,0) to (2,3).",
+          "steps": [
+            {
+              "expression": "\\nabla\\phi=(1,1),\\quad\\phi(2,3)-\\phi(0,0)=5",
+              "reason": "Apply the gradient line-integral theorem under the stated path conditions."
+            },
+            {
+              "expression": "\\int_C\\nabla\\phi\\cdot dr=5",
+              "reason": "For this continuously differentiable global potential, the line integral depends only on the endpoints."
+            }
+          ],
+          "result": "\\int_C\\nabla\\phi\\cdot dr=5",
+          "interpretation": "For this continuously differentiable global potential, the line integral depends only on the endpoints."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-vector-calculus-scalar-field",
+          "title": "Scalar field",
+          "definition": "A real-valued quantity assigned to each point of a region.",
+          "example": "φ(x,y)=x squared + y squared is a scalar field.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-vector-calculus-gradient",
+          "title": "Gradient",
+          "definition": "The vector of scalar partial derivatives in Cartesian Euclidean coordinates.",
+          "example": "The gradient of x squared + y squared is (2x,2y).",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-vector-calculus-divergence",
+          "title": "Divergence",
+          "definition": "The sum of the derivatives of matching vector components with respect to their coordinates.",
+          "example": "The planar field (x,y) has divergence two.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-vector-calculus-planar-curl-component",
+          "title": "Planar curl component",
+          "definition": "The cross-component derivative difference measuring oriented local circulation density.",
+          "example": "The field (-y,x) has curl component two.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-vector-calculus-line-integral",
+          "title": "Line integral",
+          "definition": "Accumulation of a field along an oriented path, with the integrand and differential specified.",
+          "example": "A gradient dotted with the path differential integrates to the potential endpoint difference.",
+          "symbols": []
+        }
+      ],
+      "limits": "A zero curl does not imply a global potential without domain conditions. No general divergence or Stokes theorem is proved, and no measured physical flow is inferred from these invented fields.",
+      "prerequisites": [
+        "partial-derivative",
+        "vector-field",
+        "calculus"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "cardinality",
+      "title": "Cardinality",
+      "domain": "logic",
+      "question": "When do two collections have the same size even if their members look different?",
+      "meaning": "Two sets have the same cardinality when a bijection matches every member of one to exactly one member of the other. For finite sets this agrees with ordinary counting. Infinite sets require the matching definition: a proper subset can have the same cardinality as its parent.",
+      "setting": "A workshop assigns one locker to every participant. Check both that nobody shares a locker and that every locker is used before calling the two collections equally large.",
+      "formal": "|A|=|B|\\iff\\text{there exists a bijection }f:A\\to B",
+      "symbols": [
+        {
+          "token": "|A|",
+          "meaning": "cardinality of set A, not absolute value of a real number"
+        },
+        {
+          "token": "|B|",
+          "meaning": "cardinality of set B"
+        },
+        {
+          "token": "A",
+          "meaning": "first set in a matching problem"
+        },
+        {
+          "token": "B",
+          "meaning": "second set"
+        },
+        {
+          "token": "f",
+          "meaning": "proposed matching function",
+          "callable": true
+        },
+        {
+          "token": "\\mathbb N",
+          "meaning": "nonnegative integers in this card"
+        },
+        {
+          "token": "E",
+          "meaning": "set of nonnegative even integers"
+        },
+        {
+          "token": "n",
+          "meaning": "nonnegative integer index"
+        },
+        {
+          "token": "\\mathcal P(A)",
+          "meaning": "set of all subsets of A"
+        },
+        {
+          "token": "A\\times B",
+          "meaning": "Cartesian product of A and B, consisting of ordered pairs"
+        },
+        {
+          "token": "f^{-1}",
+          "meaning": "inverse of the specifically bijective matching",
+          "callable": true
+        }
+      ],
+      "conditions": [
+        "Sets have distinct elements and ignore repeated listing.",
+        "A bijection is both one-to-one and onto.",
+        "The convention here is N={0,1,2,...}.",
+        "Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset."
+      ],
+      "explanation": [
+        {
+          "label": "Specify the pairing",
+          "text": "Three participants are assigned three different lockers.",
+          "formula": "f(a)=1,\\quad f(b)=2,\\quad f(c)=3"
+        },
+        {
+          "label": "Check both directions",
+          "text": "Every participant has one image and every locker is used once.",
+          "formula": "f:\\{a,b,c\\}\\to\\{1,2,3\\}\\text{ is bijective}"
+        },
+        {
+          "label": "Read the shared size",
+          "text": "The same three pairings count either side.",
+          "formula": "|\\{a,b,c\\}|=|\\{1,2,3\\}|=3"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Specify the pairing",
+            "detail": "Three participants are assigned three different lockers."
+          },
+          {
+            "id": "s2",
+            "label": "Check both directions",
+            "detail": "Every participant has one image and every locker is used once."
+          },
+          {
+            "id": "s3",
+            "label": "Read the shared size",
+            "detail": "The same three pairings count either side."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "check one-to-one assignment",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "check that every target is reached",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Three different labels",
+          "inputs": "Match {a,b,c} to {1,2,3} by a->1,b->2,c->3.",
+          "steps": [
+            {
+              "expression": "f(a)=1,\\quad f(b)=2,\\quad f(c)=3",
+              "reason": "Check injectivity and surjectivity."
+            },
+            {
+              "expression": "|\\{a,b,c\\}|=3=|\\{1,2,3\\}|",
+              "reason": "All elements participate in exactly one pair."
+            }
+          ],
+          "result": "|\\{a,b,c\\}|=3=|\\{1,2,3\\}|",
+          "interpretation": "All elements participate in exactly one pair."
+        },
+        {
+          "title": "A finite mismatch",
+          "inputs": "Match a set with three members into a set with two members.",
+          "steps": [
+            {
+              "expression": "3>2",
+              "reason": "Use the finite pigeonhole count."
+            },
+            {
+              "expression": "\\text{no bijection exists}",
+              "reason": "An injective assignment would require three distinct images, but only two are available."
+            }
+          ],
+          "result": "\\text{no bijection exists}",
+          "interpretation": "An injective assignment would require three distinct images, but only two are available."
+        },
+        {
+          "title": "Same infinite cardinality",
+          "inputs": "Let E={0,2,4,...}; define f(n)=2n on N.",
+          "steps": [
+            {
+              "expression": "f(n)=2n,\\quad f^{-1}(2n)=n",
+              "reason": "Check the inverse on the stated codomain."
+            },
+            {
+              "expression": "|E|=|\\mathbb N|",
+              "reason": "Every even integer has exactly one nonnegative integer preimage, even though E is a proper subset."
+            }
+          ],
+          "result": "|E|=|\\mathbb N|",
+          "interpretation": "Every even integer has exactly one nonnegative integer preimage, even though E is a proper subset."
+        },
+        {
+          "title": "Independent choices multiply",
+          "inputs": "A={red,blue}, B={small,medium,large}.",
+          "steps": [
+            {
+              "expression": "|A\\times B|=2\\cdot3",
+              "reason": "Count all ordered pairs."
+            },
+            {
+              "expression": "|A\\times B|=6",
+              "reason": "Each first-coordinate choice has three second-coordinate partners."
+            }
+          ],
+          "result": "|A\\times B|=6",
+          "interpretation": "Each first-coordinate choice has three second-coordinate partners."
+        },
+        {
+          "title": "Selections become elements",
+          "inputs": "A has three distinct elements.",
+          "steps": [
+            {
+              "expression": "|\\mathcal P(A)|=2\\cdot2\\cdot2",
+              "reason": "Count the binary membership choices."
+            },
+            {
+              "expression": "|\\mathcal P(A)|=8",
+              "reason": "Each original member is included or excluded independently."
+            }
+          ],
+          "result": "|\\mathcal P(A)|=8",
+          "interpretation": "Each original member is included or excluded independently."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-cardinality-equinumerous-sets",
+          "title": "Equinumerous sets",
+          "definition": "Sets admitting a bijection between them.",
+          "example": "Three participant labels and three locker numbers are equinumerous.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-cardinality-bijection",
+          "title": "Bijection",
+          "definition": "A function that is both injective and surjective.",
+          "example": "n maps to 2n bijectively from nonnegative integers to nonnegative even integers.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-cardinality-finite-cardinality",
+          "title": "Finite cardinality",
+          "definition": "The number of distinct elements in a finite set.",
+          "example": "The three-element set has cardinality three.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-cardinality-pigeonhole-principle",
+          "title": "Pigeonhole principle",
+          "definition": "The finite fact that a function from more objects to fewer boxes cannot be injective.",
+          "example": "Three participants cannot occupy two lockers without a shared locker.",
+          "symbols": []
+        }
+      ],
+      "limits": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+      "prerequisites": [
+        "set",
+        "function"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "infinite-sets",
+      "title": "Infinite sets",
+      "domain": "logic",
+      "question": "How can an infinite collection match a proper part of itself, yet still have larger collections above it?",
+      "meaning": "Explicit bijections show that the nonnegative integers, their even subset, and all integers are countably infinite. Infinity is not one universal size: Cantor’s diagonal argument shows that no function from a set onto its power set can exist. These are statements about sets and maps rather than real-number limits.",
+      "setting": "An endless numbered locker row is reindexed to accommodate different labels. A separate collection of every possible locker selection cannot be exhausted by assigning one selection to each locker.",
+      "formal": "f:\\mathbb N\\to\\mathcal P(\\mathbb N),\\quad D=\\{n\\in\\mathbb N:n\\notin f(n)\\}\\implies D\\notin\\{f(n):n\\in\\mathbb N\\}",
+      "symbols": [
+        {
+          "token": "\\mathbb N",
+          "meaning": "nonnegative integers {0,1,2,...}"
+        },
+        {
+          "token": "\\mathbb Z",
+          "meaning": "all integers"
+        },
+        {
+          "token": "\\mathcal P(\\mathbb N)",
+          "meaning": "set of all subsets of N"
+        },
+        {
+          "token": "f",
+          "meaning": "candidate map from N into its power set in the diagonal argument; separately an explicitly defined reindexing in examples",
+          "callable": true
+        },
+        {
+          "token": "g",
+          "meaning": "explicit enumeration of all integers",
+          "callable": true
+        },
+        {
+          "token": "D",
+          "meaning": "diagonal subset of N constructed from a candidate list f"
+        },
+        {
+          "token": "n",
+          "meaning": "nonnegative integer index"
+        },
+        {
+          "token": "k",
+          "meaning": "positive integer in the enumeration formula"
+        },
+        {
+          "token": "M",
+          "meaning": "arbitrary nonnegative integer proposed as a last natural number"
+        },
+        {
+          "token": "\\aleph_0",
+          "meaning": "cardinality of a countably infinite set",
+          "aliases": [
+            "ℵ₀"
+          ]
+        },
+        {
+          "token": "m",
+          "meaning": "hypothesized list index in the diagonal proof; positive target index in the explicitly separate shift example"
+        },
+        {
+          "token": "f^{-1}",
+          "meaning": "inverse of an explicitly bijective reindexing in the first two examples",
+          "callable": true
+        },
+        {
+          "token": "\\aleph",
+          "meaning": "aleph cardinal symbol; its zero subscript names countably infinite cardinality",
+          "aliases": [
+            "ℵ"
+          ]
+        }
+      ],
+      "conditions": [
+        "The convention N includes zero.",
+        "Every stated bijection has an explicit source and codomain.",
+        "The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image.",
+        "No finite initial segment is the entire set N."
+      ],
+      "explanation": [
+        {
+          "label": "Reindex an endless row",
+          "text": "Doubling maps N bijectively onto its even subset.",
+          "formula": "n\\longmapsto2n"
+        },
+        {
+          "label": "Distinguish sizes",
+          "text": "A proposed list f of every subset has one subset that disagrees with each listed entry at its own index.",
+          "formula": "D=\\{n:n\\notin f(n)\\}"
+        },
+        {
+          "label": "Prove the omission",
+          "text": "If D were f(m), membership of m would contradict itself.",
+          "formula": "D=f(m)\\implies(m\\in D\\iff m\\notin D)"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Reindex an endless row",
+            "detail": "Doubling maps N bijectively onto its even subset."
+          },
+          {
+            "id": "s2",
+            "label": "Distinguish sizes",
+            "detail": "A proposed list f of every subset has one subset that disagrees with each listed entry at its own index."
+          },
+          {
+            "id": "s3",
+            "label": "Prove the omission",
+            "detail": "If D were f(m), membership of m would contradict itself."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "form a membership disagreement",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "test its hypothesized list index",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Only even lockers",
+          "inputs": "Map n to 2n from N to {0,2,4,...}.",
+          "steps": [
+            {
+              "expression": "f(n)=2n,\\quad f^{-1}(2n)=n",
+              "reason": "Verify both directions of the explicit matching."
+            },
+            {
+              "expression": "|\\{0,2,4,\\ldots\\}|=\\aleph_0",
+              "reason": "A proper subset of this infinite set has the same cardinality."
+            }
+          ],
+          "result": "|\\{0,2,4,\\ldots\\}|=\\aleph_0",
+          "interpretation": "A proper subset of this infinite set has the same cardinality."
+        },
+        {
+          "title": "Leave the first locker free",
+          "inputs": "Map n to n+1 from N onto {1,2,3,...}.",
+          "steps": [
+            {
+              "expression": "f(n)=n+1,\\quad f^{-1}(m)=m-1\\quad(m\\ge1)",
+              "reason": "Check the codomain and inverse."
+            },
+            {
+              "expression": "|\\{1,2,3,\\ldots\\}|=\\aleph_0",
+              "reason": "Every positive index is reached once while index zero is omitted."
+            }
+          ],
+          "result": "|\\{1,2,3,\\ldots\\}|=\\aleph_0",
+          "interpretation": "Every positive index is reached once while index zero is omitted."
+        },
+        {
+          "title": "Include negative labels",
+          "inputs": "Enumerate Z by g(0)=0, g(2k-1)=k, g(2k)=-k for k>=1.",
+          "steps": [
+            {
+              "expression": "0,1,-1,2,-2,3,-3,\\ldots",
+              "reason": "Separate the zero, odd-index, and positive even-index cases."
+            },
+            {
+              "expression": "g:\\mathbb N\\to\\mathbb Z\\text{ is bijective}",
+              "reason": "Every positive, negative, and zero integer occurs exactly once."
+            }
+          ],
+          "result": "g:\\mathbb N\\to\\mathbb Z\\text{ is bijective}",
+          "interpretation": "Every positive, negative, and zero integer occurs exactly once."
+        },
+        {
+          "title": "No final natural index",
+          "inputs": "Suppose M is a proposed largest member of N.",
+          "steps": [
+            {
+              "expression": "M+1\\in\\mathbb N,\\quad M+1>M",
+              "reason": "Construct a larger allowed integer."
+            },
+            {
+              "expression": "\\mathbb N\\text{ has no largest element}",
+              "reason": "This explicit successor argument rules out every proposed final index."
+            }
+          ],
+          "result": "\\mathbb N\\text{ has no largest element}",
+          "interpretation": "This explicit successor argument rules out every proposed final index."
+        },
+        {
+          "title": "Every list of subsets misses one",
+          "inputs": "Take any total f:N->P(N) and construct D={n:n is not in f(n)}.",
+          "steps": [
+            {
+              "expression": "D=f(m)\\implies(m\\in D\\iff m\\notin f(m)\\iff m\\notin D)",
+              "reason": "Test the diagonal subset against its hypothesized list position."
+            },
+            {
+              "expression": "D\\notin\\{f(n):n\\in\\mathbb N\\}",
+              "reason": "The contradiction rules out surjectivity for every candidate list, not only a finite prefix."
+            }
+          ],
+          "result": "D\\notin\\{f(n):n\\in\\mathbb N\\}",
+          "interpretation": "The contradiction rules out surjectivity for every candidate list, not only a finite prefix."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-infinite-sets-countably-infinite",
+          "title": "Countably infinite",
+          "definition": "In bijection with the nonnegative integers.",
+          "example": "All integers are countably infinite by the explicit alternating enumeration.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-infinite-sets-reindexing",
+          "title": "Reindexing",
+          "definition": "A change of labels specified by a map, with its bijection properties checked when required.",
+          "example": "Doubling reindexes all nonnegative integers as even integers.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-infinite-sets-diagonal-subset",
+          "title": "Diagonal subset",
+          "definition": "The subset constructed to disagree with the nth listed subset about membership of n.",
+          "example": "D contains n precisely when f(n) does not.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-infinite-sets-cantor-power-set-obstruction",
+          "title": "Cantor power-set obstruction",
+          "definition": "The fact that no set can map onto its entire power set, established by a diagonal subset.",
+          "example": "No enumeration by N includes every subset of N.",
+          "symbols": []
+        }
+      ],
+      "limits": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+      "prerequisites": [
+        "cardinality",
+        "quantifier"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "boolean-algebras",
+      "title": "Boolean algebras",
+      "domain": "logic",
+      "question": "When do combination, common part, and complement form one complete system?",
+      "meaning": "A Boolean algebra is a bounded distributive lattice in which every element has a complement. The power set of a fixed universe is a concrete model: meet is intersection, join is union, zero is the empty set, one is the universe, and complement uses that same universe.",
+      "setting": "A two-feature permissions panel offers every subset of {r,s}. Combining permissions, requiring common permissions, and taking the complement all stay inside the same four-option menu.",
+      "formal": "a\\wedge\\neg a=0,\\qquad a\\vee\\neg a=1",
+      "symbols": [
+        {
+          "token": "a",
+          "meaning": "an element of the stated Boolean algebra"
+        },
+        {
+          "token": "A",
+          "meaning": "a subset of the fixed permission universe"
+        },
+        {
+          "token": "B",
+          "meaning": "a second subset of that universe"
+        },
+        {
+          "token": "U",
+          "meaning": "fixed universe {r,s} in the examples"
+        },
+        {
+          "token": "\\wedge",
+          "meaning": "Boolean meet; intersection in the set model",
+          "aliases": [
+            "∧"
+          ]
+        },
+        {
+          "token": "\\vee",
+          "meaning": "Boolean join; union in the set model",
+          "aliases": [
+            "∨"
+          ]
+        },
+        {
+          "token": "\\neg",
+          "meaning": "Boolean complement in the fixed algebra",
+          "aliases": [
+            "¬"
+          ]
+        },
+        {
+          "token": "A^c",
+          "meaning": "set complement U minus A"
+        },
+        {
+          "token": "B^c",
+          "meaning": "set complement U minus B"
+        },
+        {
+          "token": "0",
+          "meaning": "least lattice element, the empty set in the set model"
+        },
+        {
+          "token": "1",
+          "meaning": "greatest lattice element, the universe in the set model"
+        }
+      ],
+      "conditions": [
+        "The universe used for complement remains fixed.",
+        "The lattice is bounded and distributive.",
+        "Every element must have a complement, not merely be disjoint from some element.",
+        "Boolean complement in this card is an algebraic operation, not an assertion about uncertain probabilities."
+      ],
+      "explanation": [
+        {
+          "label": "Use one universe",
+          "text": "The four subsets form the entire menu.",
+          "formula": "\\varnothing,\\ \\{r\\},\\ \\{s\\},\\ U=\\{r,s\\}"
+        },
+        {
+          "label": "Find the complement",
+          "text": "The option {s} contains exactly the features outside {r}.",
+          "formula": "\\{r\\}^c=\\{s\\}"
+        },
+        {
+          "label": "Check both complement laws",
+          "text": "The two options are disjoint and together exhaust the universe.",
+          "formula": "\\{r\\}\\cap\\{s\\}=\\varnothing,\\quad\\{r\\}\\cup\\{s\\}=U"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Use one universe",
+            "detail": "The four subsets form the entire menu."
+          },
+          {
+            "id": "s2",
+            "label": "Find the complement",
+            "detail": "The option {s} contains exactly the features outside {r}."
+          },
+          {
+            "id": "s3",
+            "label": "Check both complement laws",
+            "detail": "The two options are disjoint and together exhaust the universe."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "take the complement in one universe",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "verify disjointness and coverage",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Require both feature lists",
+          "inputs": "U={r,s}, A={r}, B={s}; find the meet.",
+          "steps": [
+            {
+              "expression": "A\\wedge B=A\\cap B",
+              "reason": "Use the set-model meet."
+            },
+            {
+              "expression": "A\\wedge B=\\varnothing",
+              "reason": "The two distinct singleton options have no common feature."
+            }
+          ],
+          "result": "A\\wedge B=\\varnothing",
+          "interpretation": "The two distinct singleton options have no common feature."
+        },
+        {
+          "title": "Allow either feature list",
+          "inputs": "U={r,s}, A={r}, B={s}; find the join.",
+          "steps": [
+            {
+              "expression": "A\\vee B=A\\cup B",
+              "reason": "Use the set-model join."
+            },
+            {
+              "expression": "A\\vee B=U",
+              "reason": "The join combines both available features."
+            }
+          ],
+          "result": "A\\vee B=U",
+          "interpretation": "The join combines both available features."
+        },
+        {
+          "title": "Complement one option",
+          "inputs": "U={r,s}, A={r}.",
+          "steps": [
+            {
+              "expression": "A^c=U\\setminus A=\\{s\\}",
+              "reason": "Check both laws for the computed complement."
+            },
+            {
+              "expression": "A\\cap A^c=\\varnothing,\\quad A\\cup A^c=U",
+              "reason": "Complement requires both disjointness and coverage of the universe."
+            }
+          ],
+          "result": "A\\cap A^c=\\varnothing,\\quad A\\cup A^c=U",
+          "interpretation": "Complement requires both disjointness and coverage of the universe."
+        },
+        {
+          "title": "A De Morgan calculation",
+          "inputs": "U={r,s}, A={r}, B={s}; compare the two De Morgan expressions.",
+          "steps": [
+            {
+              "expression": "(A\\cup B)^c=U^c=\\varnothing",
+              "reason": "Evaluate each side within the same fixed universe."
+            },
+            {
+              "expression": "A^c\\cap B^c=\\{s\\}\\cap\\{r\\}=\\varnothing",
+              "reason": "The two expressions agree, illustrating the complement-of-union law."
+            }
+          ],
+          "result": "A^c\\cap B^c=\\{s\\}\\cap\\{r\\}=\\varnothing",
+          "interpretation": "The two expressions agree, illustrating the complement-of-union law."
+        },
+        {
+          "title": "A distributive lattice that is not Boolean",
+          "inputs": "Use the three-element chain 0 < a < 1.",
+          "steps": [
+            {
+              "expression": "a\\wedge x=0\\implies x=0,\\quad a\\vee0=a",
+              "reason": "Check the three possible chain elements."
+            },
+            {
+              "expression": "a\\vee x\\ne1\\text{ for its only disjoint candidate}",
+              "reason": "The middle element has no complement, so the chain is not Boolean."
+            }
+          ],
+          "result": "a\\vee x\\ne1\\text{ for its only disjoint candidate}",
+          "interpretation": "The middle element has no complement, so the chain is not Boolean."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-boolean-algebras-boolean-algebra",
+          "title": "Boolean algebra",
+          "definition": "A bounded distributive lattice where every element has a complement.",
+          "example": "The four subsets of {r,s} form a Boolean algebra.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-boolean-algebras-boolean-complement",
+          "title": "Boolean complement",
+          "definition": "An element with meet zero and join one with the selected element.",
+          "example": "{s} complements {r} inside {r,s}.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-boolean-algebras-de-morgan-law",
+          "title": "De Morgan law",
+          "definition": "A complement identity interchanging join with meet.",
+          "example": "The complement of a union equals the intersection of the complements.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-boolean-algebras-fixed-universe",
+          "title": "Fixed universe",
+          "definition": "The ambient set relative to which set complement is taken.",
+          "example": "The complement of {r} is {s} when the universe is {r,s}.",
+          "symbols": []
+        }
+      ],
+      "limits": "A general lattice need not be distributive or complemented. These finite examples do not classify all Boolean algebras or establish a representation theorem.",
+      "prerequisites": [
+        "meet-join",
+        "lattice-distributivity"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "order-diagrams",
+      "title": "Order diagrams",
+      "domain": "order",
+      "question": "Which edges show an order without redrawing every transitive comparison?",
+      "meaning": "A Hasse diagram of a finite partially ordered set draws its cover relations: a is connected toward b when a is strictly below b and no intermediate element lies between. Reflexive loops and transitive shortcut edges are omitted. Following directed cover paths recovers the full order.",
+      "setting": "A tool organizer orders the divisors of six by divisibility. One and six anchor the bottom and top, while two and three remain incomparable. Every shown connection is a necessary cover.",
+      "formal": "a\\prec b\\iff a<b\\text{ and there is no }z\\text{ with }a<z<b",
+      "symbols": [
+        {
+          "token": "\\prec",
+          "meaning": "cover relation in this card, not an arbitrary strict-order symbol",
+          "aliases": [
+            "≺"
+          ]
+        },
+        {
+          "token": "a",
+          "meaning": "element of the stated poset"
+        },
+        {
+          "token": "b",
+          "meaning": "second poset element"
+        },
+        {
+          "token": "z",
+          "meaning": "possible intermediate poset element"
+        },
+        {
+          "token": "\\mid",
+          "meaning": "divides in the divisor example"
+        },
+        {
+          "token": "\\subseteq",
+          "meaning": "subset order in the power-set example"
+        },
+        {
+          "token": "\\nmid",
+          "meaning": "does not divide in the divisor poset",
+          "aliases": [
+            "∤"
+          ]
+        }
+      ],
+      "conditions": [
+        "The diagrammed posets are finite.",
+        "Edges point from smaller toward larger in the declared order; a conventional Hasse drawing places larger elements higher.",
+        "A cover requires no intermediate element.",
+        "The absence of a direct edge does not by itself mean incomparability; paths must also be checked."
+      ],
+      "explanation": [
+        {
+          "label": "Choose the order",
+          "text": "Use divisibility on {1,2,3,6}.",
+          "formula": "1\\mid2,\\quad1\\mid3,\\quad2\\mid6,\\quad3\\mid6"
+        },
+        {
+          "label": "Keep only covers",
+          "text": "The relation from one to six is already supplied by a two-edge path.",
+          "formula": "1\\prec2\\prec6,\\quad1\\prec3\\prec6"
+        },
+        {
+          "label": "Read incomparability",
+          "text": "Neither two nor three divides the other.",
+          "formula": "2\\nmid3,\\quad3\\nmid2"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "d1",
+            "label": "1",
+            "detail": "Divides every member of this poset."
+          },
+          {
+            "id": "d2",
+            "label": "2",
+            "detail": "Above one and below six; incomparable with three."
+          },
+          {
+            "id": "d3",
+            "label": "3",
+            "detail": "Above one and below six; incomparable with two."
+          },
+          {
+            "id": "d6",
+            "label": "6",
+            "detail": "Greatest divisor in the selected set."
+          }
+        ],
+        "edges": [
+          {
+            "from": "d1",
+            "to": "d2",
+            "label": "cover under divisibility"
+          },
+          {
+            "from": "d1",
+            "to": "d3",
+            "label": "cover under divisibility"
+          },
+          {
+            "from": "d2",
+            "to": "d6",
+            "label": "cover under divisibility"
+          },
+          {
+            "from": "d3",
+            "to": "d6",
+            "label": "cover under divisibility"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "A divisor diamond",
+          "inputs": "Poset is {1,2,3,6} ordered by divisibility.",
+          "steps": [
+            {
+              "expression": "1\\prec2,\\quad1\\prec3,\\quad2\\prec6,\\quad3\\prec6",
+              "reason": "Check all possible intermediate divisors."
+            },
+            {
+              "expression": "\\text{four cover edges; no direct }1\\prec6",
+              "reason": "The intermediate divisors prevent a one-to-six cover."
+            }
+          ],
+          "result": "\\text{four cover edges; no direct }1\\prec6",
+          "interpretation": "The intermediate divisors prevent a one-to-six cover."
+        },
+        {
+          "title": "A three-level chain",
+          "inputs": "Poset is 0 < a < 1.",
+          "steps": [
+            {
+              "expression": "0\\prec a,\\quad a\\prec1",
+              "reason": "Use the intermediate element a."
+            },
+            {
+              "expression": "\\text{two cover edges; the path gives }0<1",
+              "reason": "The shortcut zero-to-one edge is omitted."
+            }
+          ],
+          "result": "\\text{two cover edges; the path gives }0<1",
+          "interpretation": "The shortcut zero-to-one edge is omitted."
+        },
+        {
+          "title": "Three unrelated items",
+          "inputs": "Poset has distinct a,b,c with only reflexive comparisons.",
+          "steps": [
+            {
+              "expression": "a\\not\\le b,\\quad b\\not\\le c,\\quad a\\not\\le c",
+              "reason": "No strict comparison can be a cover."
+            },
+            {
+              "expression": "\\text{the diagram has three nodes and no edges}",
+              "reason": "All distinct elements are incomparable."
+            }
+          ],
+          "result": "\\text{the diagram has three nodes and no edges}",
+          "interpretation": "All distinct elements are incomparable."
+        },
+        {
+          "title": "A subset diamond",
+          "inputs": "Use all subsets of {r,s} under inclusion.",
+          "steps": [
+            {
+              "expression": "\\varnothing\\prec\\{r\\},\\quad\\varnothing\\prec\\{s\\},\\quad\\{r\\}\\prec\\{r,s\\},\\quad\\{s\\}\\prec\\{r,s\\}",
+              "reason": "Check the possible subsets between each pair."
+            },
+            {
+              "expression": "\\text{four cover edges}",
+              "reason": "Each edge adds exactly one element; adding two has an intermediate subset."
+            }
+          ],
+          "result": "\\text{four cover edges}",
+          "interpretation": "Each edge adds exactly one element; adding two has an intermediate subset."
+        },
+        {
+          "title": "A directed cycle is not a poset order",
+          "inputs": "Propose distinct a,b,c with a < b < c < a.",
+          "steps": [
+            {
+              "expression": "a<b<c\\implies a<c,\\quad c<a",
+              "reason": "Use transitivity and then compare both directions."
+            },
+            {
+              "expression": "\\text{antisymmetry fails for }a,c",
+              "reason": "The proposed cycle cannot be a Hasse diagram of a partial order."
+            }
+          ],
+          "result": "\\text{antisymmetry fails for }a,c",
+          "interpretation": "The proposed cycle cannot be a Hasse diagram of a partial order."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-order-diagrams-cover-relation",
+          "title": "Cover relation",
+          "definition": "A strict order comparison with no element strictly between its endpoints.",
+          "example": "Two is covered by six in the stated divisor poset.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-order-diagrams-hasse-diagram",
+          "title": "Hasse diagram",
+          "definition": "A finite-poset diagram showing cover relations and omitting loops and transitive shortcuts.",
+          "example": "The divisors of six form a four-node diamond.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-order-diagrams-transitive-shortcut",
+          "title": "Transitive shortcut",
+          "definition": "A comparison already implied by a longer directed path.",
+          "example": "One below six is implied by one below two below six.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-order-diagrams-incomparability",
+          "title": "Incomparability",
+          "definition": "The situation in which neither of two distinct elements is below the other.",
+          "example": "Two and three are incomparable in the divisor poset.",
+          "symbols": []
+        }
+      ],
+      "limits": "This finite cover construction does not claim that every infinite order can be recovered from finite cover paths; dense orders can have no covers.",
+      "prerequisites": [
+        "partial-order",
+        "relation"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "duality",
+      "title": "Duality",
+      "domain": "order",
+      "question": "What survives when every order comparison is reversed?",
+      "meaning": "The order dual keeps the same elements and reverses every comparison. A lattice dual swaps meet with join and bottom with top. A valid lattice identity therefore has a dual identity obtained by making those swaps consistently; this does not change ordinary numeric order outside the declared lattice model.",
+      "setting": "A permissions ladder is viewed first from weaker to stronger and then from stronger to weaker. The elements stay put while the meanings of lower, upper, common bound, and combined bound reverse.",
+      "formal": "x\\le_D y\\iff y\\le_L x,\\qquad x\\wedge_D y=x\\vee_L y",
+      "symbols": [
+        {
+          "token": "L",
+          "meaning": "original lattice or poset"
+        },
+        {
+          "token": "D",
+          "meaning": "its order dual on the same elements"
+        },
+        {
+          "token": "x",
+          "meaning": "an element of the shared underlying set"
+        },
+        {
+          "token": "y",
+          "meaning": "another element"
+        },
+        {
+          "token": "\\le_L",
+          "meaning": "original order"
+        },
+        {
+          "token": "\\le_D",
+          "meaning": "reversed dual order"
+        },
+        {
+          "token": "\\wedge_D",
+          "meaning": "meet in the dual, equal to original join"
+        },
+        {
+          "token": "\\vee_L",
+          "meaning": "join in the original"
+        },
+        {
+          "token": "\\wedge_L",
+          "meaning": "meet in the original"
+        },
+        {
+          "token": "\\vee_D",
+          "meaning": "join in the dual"
+        },
+        {
+          "token": "0_L",
+          "meaning": "original least element"
+        },
+        {
+          "token": "1_L",
+          "meaning": "original greatest element"
+        },
+        {
+          "token": "0_D",
+          "meaning": "dual least element"
+        },
+        {
+          "token": "1_D",
+          "meaning": "dual greatest element"
+        },
+        {
+          "token": "a",
+          "meaning": "middle element of the three-element chain example"
+        },
+        {
+          "token": "b",
+          "meaning": "second element in the absorption identity"
+        },
+        {
+          "token": "A",
+          "meaning": "first subset in the power-set example"
+        },
+        {
+          "token": "B",
+          "meaning": "second subset in that example"
+        },
+        {
+          "token": "E",
+          "meaning": "order dual of D in the double-reversal example"
+        },
+        {
+          "token": "\\le_E",
+          "meaning": "order in the second dual E"
+        },
+        {
+          "token": "<_L",
+          "meaning": "strict order in the original lattice L"
+        },
+        {
+          "token": "<_D",
+          "meaning": "strict order in its dual D"
+        },
+        {
+          "token": "\\wedge",
+          "meaning": "lattice meet in the absorption identity",
+          "aliases": [
+            "∧"
+          ]
+        },
+        {
+          "token": "\\vee",
+          "meaning": "lattice join in the absorption identity",
+          "aliases": [
+            "∨"
+          ]
+        },
+        {
+          "token": "I",
+          "meaning": "principal ideal in L, read as a principal filter in D"
+        }
+      ],
+      "conditions": [
+        "The underlying set remains the same.",
+        "All order and operation subscripts must be interpreted in the indicated structure.",
+        "In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order.",
+        "Dualizing twice restores the original order."
+      ],
+      "explanation": [
+        {
+          "label": "Reverse comparisons",
+          "text": "The original chain is zero below a below one.",
+          "formula": "0_L <_L a <_L 1_L"
+        },
+        {
+          "label": "Swap the bounds",
+          "text": "Original one is least in the reversed order.",
+          "formula": "0_D=1_L,\\quad1_D=0_L"
+        },
+        {
+          "label": "Swap the operations",
+          "text": "The least upper bound in the original becomes the greatest lower bound in the dual.",
+          "formula": "x\\wedge_D y=x\\vee_L y"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Reverse comparisons",
+            "detail": "The original chain is zero below a below one."
+          },
+          {
+            "id": "s2",
+            "label": "Swap the bounds",
+            "detail": "Original one is least in the reversed order."
+          },
+          {
+            "id": "s3",
+            "label": "Swap the operations",
+            "detail": "The least upper bound in the original becomes the greatest lower bound in the dual."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "reverse every comparison",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "swap the bound operation",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Reverse a chain",
+          "inputs": "Original L is 0 < a < 1.",
+          "steps": [
+            {
+              "expression": "1_L <_D a <_D 0_L",
+              "reason": "Apply the definition of dual order."
+            },
+            {
+              "expression": "0_D=1_L,\\quad1_D=0_L",
+              "reason": "The same three elements have reversed order roles."
+            }
+          ],
+          "result": "0_D=1_L,\\quad1_D=0_L",
+          "interpretation": "The same three elements have reversed order roles."
+        },
+        {
+          "title": "An upper bound becomes a lower bound",
+          "inputs": "L is the power set of {r,s}, A={r}, B={s}.",
+          "steps": [
+            {
+              "expression": "A\\vee_L B=\\{r,s\\}",
+              "reason": "Swap the bound problem while retaining the elements."
+            },
+            {
+              "expression": "A\\wedge_D B=\\{r,s\\}",
+              "reason": "Union is the dual meet because the order is reverse inclusion."
+            }
+          ],
+          "result": "A\\wedge_D B=\\{r,s\\}",
+          "interpretation": "Union is the dual meet because the order is reverse inclusion."
+        },
+        {
+          "title": "Dualize an identity",
+          "inputs": "Start from absorption a meet (a join b) = a.",
+          "steps": [
+            {
+              "expression": "a\\wedge(a\\vee b)=a",
+              "reason": "Apply the duality principle to a lattice identity."
+            },
+            {
+              "expression": "a\\vee(a\\wedge b)=a",
+              "reason": "The dual identity swaps every meet and join consistently."
+            }
+          ],
+          "result": "a\\vee(a\\wedge b)=a",
+          "interpretation": "The dual identity swaps every meet and join consistently."
+        },
+        {
+          "title": "An ideal becomes a filter",
+          "inputs": "L is 0 < a < 1; I={0,a}.",
+          "steps": [
+            {
+              "expression": "I=\\{x:x\\le_L a\\}=\\{x:a\\le_D x\\}",
+              "reason": "Reverse the inequality defining its members."
+            },
+            {
+              "expression": "I\\text{ is the principal filter of }a\\text{ in }D",
+              "reason": "A downward set in the original is upward in the dual, with the closure law also reversed."
+            }
+          ],
+          "result": "I\\text{ is the principal filter of }a\\text{ in }D",
+          "interpretation": "A downward set in the original is upward in the dual, with the closure law also reversed."
+        },
+        {
+          "title": "Reverse twice",
+          "inputs": "Let D be the order dual of L, and E the order dual of D; start with any original comparison x <= y.",
+          "steps": [
+            {
+              "expression": "x\\le_E y\\iff y\\le_D x\\iff x\\le_L y",
+              "reason": "Apply the dual definition at each reversal."
+            },
+            {
+              "expression": "E=L\\text{ as ordered structures}",
+              "reason": "Two reversals restore every comparison, not just the element count."
+            }
+          ],
+          "result": "E=L\\text{ as ordered structures}",
+          "interpretation": "Two reversals restore every comparison, not just the element count."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-duality-order-dual",
+          "title": "Order dual",
+          "definition": "The same underlying set equipped with the reversed partial order.",
+          "example": "The chain zero below a below one becomes one below a below zero in the dual order.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-duality-dual-identity",
+          "title": "Dual identity",
+          "definition": "An identity obtained by consistently exchanging meet and join, and bounds when present.",
+          "example": "The two absorption identities are dual.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-duality-dual-bounds",
+          "title": "Dual bounds",
+          "definition": "The bottom and top of the reversed order, which are the original top and bottom.",
+          "example": "Original one becomes dual zero.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-duality-dual-closure",
+          "title": "Dual closure",
+          "definition": "The exchange of downward/join closure with upward/meet closure under order reversal.",
+          "example": "An original ideal becomes a dual filter.",
+          "symbols": []
+        }
+      ],
+      "limits": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+      "prerequisites": [
+        "partial-order",
+        "meet-join",
+        "ideals-and-filters"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    },
+    {
+      "id": "catastrophe-theory",
+      "title": "Catastrophe theory",
+      "domain": "dynamics",
+      "question": "How can a smooth parameter change remove a stable equilibrium?",
+      "meaning": "Catastrophe theory studies qualitative changes in equilibria of parameterized smooth potentials. A fold is a local example: a stable and an unstable equilibrium meet and disappear as a parameter crosses a threshold. This card studies a single one-dimensional normal form, not a classification of every abrupt event.",
+      "setting": "A toy latch is modeled only near a loss-of-equilibrium point. Its dimensionless control parameter changes the local potential; follow the stationary positions and distinguish a stable resting point from an unstable one.",
+      "formal": "V(x;\\mu)=x^3/3-\\mu x,\\qquad\\dot x=-\\partial V/\\partial x=\\mu-x^2",
+      "symbols": [
+        {
+          "token": "x",
+          "meaning": "dimensionless local state coordinate"
+        },
+        {
+          "token": "\\mu",
+          "meaning": "dimensionless control parameter"
+        },
+        {
+          "token": "V",
+          "meaning": "declared local potential function",
+          "callable": true
+        },
+        {
+          "token": "\\dot x",
+          "meaning": "time derivative of the state x; the dot is the derivative accent",
+          "aliases": [
+            "\\dot"
+          ]
+        },
+        {
+          "token": "t",
+          "meaning": "time parameter of the model"
+        },
+        {
+          "token": "x_0",
+          "meaning": "initial state in the zero-parameter example"
+        },
+        {
+          "token": "\\partial V/\\partial x",
+          "meaning": "potential derivative with respect to x"
+        },
+        {
+          "token": "V_{xx}",
+          "meaning": "second derivative of V with respect to x, evaluated at a state for the fixed parameter",
+          "callable": true
+        },
+        {
+          "token": "\\pm",
+          "meaning": "both equilibrium candidates for positive mu"
+        },
+        {
+          "token": "\\sqrt\\mu",
+          "meaning": "principal nonnegative square root of mu when mu is nonnegative"
+        }
+      ],
+      "conditions": [
+        "Use the smooth one-dimensional gradient flow shown.",
+        "The model is local; its cubic potential is not a globally confining physical energy.",
+        "Positive second potential derivative implies a stable equilibrium of this gradient flow; negative implies unstable.",
+        "At zero second derivative the linear test alone is inconclusive."
+      ],
+      "explanation": [
+        {
+          "label": "Find stationary states",
+          "text": "Equilibria solve mu minus x squared equals zero.",
+          "formula": "x^2=\\mu"
+        },
+        {
+          "label": "Classify the two branches",
+          "text": "For positive mu, the positive root is a local minimum and the negative root a local maximum.",
+          "formula": "x=\\pm\\sqrt\\mu,\\quad V_{xx}=2x"
+        },
+        {
+          "label": "Cross the fold",
+          "text": "At zero the roots meet; for negative mu there is no real equilibrium.",
+          "formula": "\\mu<0\\implies\\{x\\in\\mathbb R:x^2=\\mu\\}=\\varnothing"
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "Find stationary states",
+            "detail": "Equilibria solve mu minus x squared equals zero."
+          },
+          {
+            "id": "s2",
+            "label": "Classify the two branches",
+            "detail": "For positive mu, the positive root is a local minimum and the negative root a local maximum."
+          },
+          {
+            "id": "s3",
+            "label": "Cross the fold",
+            "detail": "At zero the roots meet; for negative mu there is no real equilibrium."
+          }
+        ],
+        "edges": [
+          {
+            "to": "s2",
+            "label": "differentiate the potential",
+            "from": "s1"
+          },
+          {
+            "to": "s3",
+            "label": "track the stationary branches",
+            "from": "s2"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "Two separated equilibria",
+          "inputs": "Control parameter mu = 4.",
+          "steps": [
+            {
+              "expression": "x^2=4\\implies x=\\pm2,\\quad V_{xx}=2x",
+              "reason": "Evaluate the second derivative at each root."
+            },
+            {
+              "expression": "x=2\\text{ stable},\\quad x=-2\\text{ unstable}",
+              "reason": "The potential curvature signs distinguish the two stationary states."
+            }
+          ],
+          "result": "x=2\\text{ stable},\\quad x=-2\\text{ unstable}",
+          "interpretation": "The potential curvature signs distinguish the two stationary states."
+        },
+        {
+          "title": "Closer branches",
+          "inputs": "Control parameter mu = 1.",
+          "steps": [
+            {
+              "expression": "x^2=1\\implies x=\\pm1",
+              "reason": "Find both roots and classify their curvature."
+            },
+            {
+              "expression": "V_{xx}(1)=2>0,\\quad V_{xx}(-1)=-2<0",
+              "reason": "The stable and unstable states are now two units apart."
+            }
+          ],
+          "result": "V_{xx}(1)=2>0,\\quad V_{xx}(-1)=-2<0",
+          "interpretation": "The stable and unstable states are now two units apart."
+        },
+        {
+          "title": "Near the threshold",
+          "inputs": "Control parameter mu = 1/4.",
+          "steps": [
+            {
+              "expression": "x=\\pm1/2,\\quad V_{xx}(\\pm1/2)=\\pm1",
+              "reason": "Take the positive square root of the parameter and retain both signs."
+            },
+            {
+              "expression": "x=1/2\\text{ stable},\\quad x=-1/2\\text{ unstable}",
+              "reason": "The branch separation shrinks to one as the fold approaches."
+            }
+          ],
+          "result": "x=1/2\\text{ stable},\\quad x=-1/2\\text{ unstable}",
+          "interpretation": "The branch separation shrinks to one as the fold approaches."
+        },
+        {
+          "title": "The degenerate meeting point",
+          "inputs": "Set mu = 0; choose a nonzero initial state x0 and times where the denominator is positive.",
+          "steps": [
+            {
+              "expression": "\\dot x=-x^2,\\quad x(t)=x_0/(1+x_0t)",
+              "reason": "Use the exact local solution, before its denominator vanishes."
+            },
+            {
+              "expression": "x_0>0\\implies x(t)\\to0;\\quad x_0<0\\implies x(t)<x_0\\text{ for }t>0",
+              "reason": "The equilibrium zero attracts from the right but repels from the left; zero curvature alone did not classify it."
+            }
+          ],
+          "result": "x_0>0\\implies x(t)\\to0;\\quad x_0<0\\implies x(t)<x_0\\text{ for }t>0",
+          "interpretation": "The equilibrium zero attracts from the right but repels from the left; zero curvature alone did not classify it."
+        },
+        {
+          "title": "After the equilibria disappear",
+          "inputs": "Control parameter mu = -1.",
+          "steps": [
+            {
+              "expression": "x^2=-1\\text{ has no real solution},\\quad\\dot x=-1-x^2<0",
+              "reason": "Check both the equilibrium equation and the flow sign."
+            },
+            {
+              "expression": "\\text{no real equilibrium exists}",
+              "reason": "The local state keeps moving downward in this model; no new stable branch is invented."
+            }
+          ],
+          "result": "\\text{no real equilibrium exists}",
+          "interpretation": "The local state keeps moving downward in this model; no new stable branch is invented."
+        }
+      ],
+      "definitions": [
+        {
+          "id": "local-preparation-catastrophe-theory-parameterized-potential",
+          "title": "Parameterized potential",
+          "definition": "A smooth scalar function of state and one or more controls whose stationary points define candidate equilibria.",
+          "example": "V(x;mu)=x cubed/3 - mu x is the stated local potential.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-catastrophe-theory-fold-catastrophe",
+          "title": "Fold catastrophe",
+          "definition": "A local equilibrium change where a stable and an unstable stationary branch meet and disappear under the stated nondegenerate one-parameter pattern.",
+          "example": "The roots plus and minus square root of mu meet at mu zero.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-catastrophe-theory-degenerate-stationary-point",
+          "title": "Degenerate stationary point",
+          "definition": "A stationary point where the relevant second-derivative test vanishes.",
+          "example": "At x=0, mu=0, both the first and second potential derivatives are zero.",
+          "symbols": []
+        },
+        {
+          "id": "local-preparation-catastrophe-theory-one-sided-attraction",
+          "title": "One-sided attraction",
+          "definition": "Approach toward an equilibrium from one side of the state axis without two-sided stability.",
+          "example": "At mu zero, positive initial states approach zero while negative ones move away.",
+          "symbols": []
+        }
+      ],
+      "limits": "This one-dimensional local fold does not prove a general catastrophe classification, predict a particular real latch, or imply that all discontinuous observations come from smooth potential catastrophes.",
+      "prerequisites": [
+        "fold-bifurcation",
+        "stability"
+      ],
+      "sourceNote": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+    }
+  ]
+}

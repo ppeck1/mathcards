@@ -1,0 +1,664 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:algorithmic-information",
+  "slug": "algorithmic-information",
+  "type": "concept",
+  "title": "Algorithmic information",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "algorithmic information"
+  ],
+  "branches": [
+    "information"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What does a short description establish about one particular string?",
+  "meaning": "Algorithmic information asks for the shortest program producing a particular finite string on a specified universal machine. Finding a program supplies an upper bound on that shortest length. It does not prove optimality, and the general shortest-program problem is not computable.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:turing-machine",
+      "math:concept:compression"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+    "formal_latex": "K_U(x)=\\min\\{|p|:U(p)=x\\}",
+    "signature": {
+      "K_U": "shortest-program-length function on finite strings for the fixed universal prefix-free machine U",
+      "x": "finite target string",
+      "p": "program that halts with output x",
+      "|p|": "program length in bits",
+      "K_V": "shortest-program-length function on finite strings for the comparison universal prefix-free machine V",
+      "U": "the fixed universal prefix-free machine; U(p) is the output of program p when it halts",
+      "V": "the comparison universal prefix-free machine used by K_V",
+      "d": "fixed compiler-description overhead in the stated translation from V programs to U programs"
+    },
+    "conditions": [
+      "The reference universal prefix-free machine and output convention are fixed.",
+      "Candidate lengths include every instruction and required encoded parameter.",
+      "A successful candidate bounds complexity from above; failed searching alone does not give a lower bound."
+    ],
+    "domain_notes": "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:algorithmic-information"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Algorithmic information",
+    "expression_latex": "K_U(x)=\\min\\{|p|:U(p)=x\\}",
+    "formation_rule": "Algorithmic information asks for the shortest program producing a particular finite string on a specified universal machine. Finding a program supplies an upper bound on that shortest length. It does not prove optimality, and the general shortest-program problem is not computable.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "K_U",
+        "role": "shortest-program-length function on finite strings for the fixed universal prefix-free machine U",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x",
+        "role": "finite target string",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "p",
+        "role": "program that halts with output x",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "|p|",
+        "role": "program length in bits",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "K_V",
+        "role": "shortest-program-length function on finite strings for the comparison universal prefix-free machine V",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "U",
+        "role": "the fixed universal prefix-free machine; U(p) is the output of program p when it halts",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "V",
+        "role": "the comparison universal prefix-free machine used by K_V",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "d",
+        "role": "fixed compiler-description overhead in the stated translation from V programs to U programs",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:algorithmic-information:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "K_U(x)=\\min\\{|p|:U(p)=x\\}",
+          "scope_ref": "scope:algorithmic-information"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:algorithmic-information",
+          "kind": "guidedConcept",
+          "domain_condition": "The reference universal prefix-free machine and output convention are fixed. Candidate lengths include every instruction and required encoded parameter. A successful candidate bounds complexity from above; failed searching alone does not give a lower bound."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Program length depends on the reference machine and encoding.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The reference universal prefix-free machine and output convention are fixed. Candidate lengths include every instruction and required encoded parameter. A successful candidate bounds complexity from above; failed searching alone does not give a lower bound.",
+      "derivation": "U"
+    },
+    {
+      "claim": "A halting program that prints x gives a valid upper bound.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The reference universal prefix-free machine and output convention are fixed. Candidate lengths include every instruction and required encoded parameter. A successful candidate bounds complexity from above; failed searching alone does not give a lower bound.",
+      "derivation": "U(p)=x\\Longrightarrow K_U(x)\\le|p|"
+    },
+    {
+      "claim": "The shortest program may be unknown.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The reference universal prefix-free machine and output convention are fixed. Candidate lengths include every instruction and required encoded parameter. A successful candidate bounds complexity from above; failed searching alone does not give a lower bound.",
+      "derivation": "\\mathrm{best\\ found}\\ne\\mathrm{proved\\ shortest}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:algorithmic-information:case-1",
+      "title": "A twelve-bit candidate",
+      "role": "original_guided_example",
+      "question": "A twelve-bit candidate",
+      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "assumptions": [
+        "Use exactly the stated case givens: A verified12-bit program outputs x on the fixed machine."
+      ],
+      "inputs": {
+        "description": "A verified12-bit program outputs x on the fixed machine."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "U(p)=x and |p|=12",
+          "reason": "The candidate meets the definition’s output condition."
+        },
+        {
+          "index": 2,
+          "expression": "K_U(x)≤12",
+          "reason": "The minimum cannot exceed one permitted candidate length."
+        }
+      ],
+      "result": {
+        "conclusion": "Upper bound12 bits."
+      },
+      "interpretation": "No lower bound follows from this one program.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Upper bound12 bits."
+      },
+      "limits": "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference universal prefix-free machine and output convention are fixed.",
+        "Candidate lengths include every instruction and required encoded parameter.",
+        "A successful candidate bounds complexity from above; failed searching alone does not give a lower bound."
+      ]
+    },
+    {
+      "id": "math:example:algorithmic-information:case-2",
+      "title": "Find a shorter candidate",
+      "role": "original_guided_example",
+      "question": "Find a shorter candidate",
+      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "assumptions": [
+        "Use exactly the stated case givens: A second verified program for x has8 bits."
+      ],
+      "inputs": {
+        "description": "A second verified program for x has8 bits."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "K_U(x)≤8",
+          "reason": "The new candidate improves the known upper bound."
+        },
+        {
+          "index": 2,
+          "expression": "8<12",
+          "reason": "The older bound remains true but is weaker."
+        }
+      ],
+      "result": {
+        "conclusion": "Best known upper bound8."
+      },
+      "interpretation": "Improvement is not proof that no seven-bit description exists.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Best known upper bound8."
+      },
+      "limits": "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference universal prefix-free machine and output convention are fixed.",
+        "Candidate lengths include every instruction and required encoded parameter.",
+        "A successful candidate bounds complexity from above; failed searching alone does not give a lower bound."
+      ]
+    },
+    {
+      "id": "math:example:algorithmic-information:case-3",
+      "title": "Unsuccessful search",
+      "role": "original_guided_example",
+      "question": "Unsuccessful search",
+      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "assumptions": [
+        "Use exactly the stated case givens: A finite search strategy has not found a program shorter than8 bits."
+      ],
+      "inputs": {
+        "description": "A finite search strategy has not found a program shorter than8 bits."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "No candidate found is a statement about that search",
+          "reason": "It depends on what was tried and how long it ran."
+        },
+        {
+          "index": 2,
+          "expression": "Unfinished shorter programs may still halt later",
+          "reason": "Failure to finish the search does not prove nonexistence."
+        }
+      ],
+      "result": {
+        "conclusion": "Exact complexity is not established."
+      },
+      "interpretation": "General halting limitations obstruct a universal shortest-program algorithm.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Exact complexity is not established."
+      },
+      "limits": "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference universal prefix-free machine and output convention are fixed.",
+        "Candidate lengths include every instruction and required encoded parameter.",
+        "A successful candidate bounds complexity from above; failed searching alone does not give a lower bound."
+      ]
+    },
+    {
+      "id": "math:example:algorithmic-information:case-4",
+      "title": "Count the parameters",
+      "role": "original_guided_example",
+      "question": "Count the parameters",
+      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "assumptions": [
+        "Use exactly the stated case givens: A repeat instruction costs r bits and the encoded repeat count costs c bits."
+      ],
+      "inputs": {
+        "description": "A repeat instruction costs r bits and the encoded repeat count costs c bits."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Candidate total=r+c",
+          "reason": "The count must be supplied to specify the exact output length."
+        },
+        {
+          "index": 2,
+          "expression": "K_U(x)≤r+c if the candidate outputs x",
+          "reason": "Include all declared description costs."
+        }
+      ],
+      "result": {
+        "conclusion": "The count is not free."
+      },
+      "interpretation": "A brief English summary is not automatically a bit-precise complexity calculation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The count is not free."
+      },
+      "limits": "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference universal prefix-free machine and output convention are fixed.",
+        "Candidate lengths include every instruction and required encoded parameter.",
+        "A successful candidate bounds complexity from above; failed searching alone does not give a lower bound."
+      ]
+    },
+    {
+      "id": "math:example:algorithmic-information:case-5",
+      "title": "Change reference machine",
+      "role": "original_guided_example",
+      "question": "Change reference machine",
+      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "assumptions": [
+        "Use exactly the stated case givens: A compiler from machineV toU has fixed description overhead d."
+      ],
+      "inputs": {
+        "description": "A compiler from machineV toU has fixed description overhead d."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "K_U(x)≤K_V(x)+d",
+          "reason": "Translate a V program and include the compiler overhead."
+        },
+        {
+          "index": 2,
+          "expression": "The constant depends on the machines, not x",
+          "reason": "One fixed translation works for the output family."
+        }
+      ],
+      "result": {
+        "conclusion": "Complexities can differ by an additive constant."
+      },
+      "interpretation": "Machine invariance is asymptotic up to constants, not exact equality for each short string.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Complexities can differ by an additive constant."
+      },
+      "limits": "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference universal prefix-free machine and output convention are fixed.",
+        "Candidate lengths include every instruction and required encoded parameter.",
+        "A successful candidate bounds complexity from above; failed searching alone does not give a lower bound."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-algorithmic-information-kolmogorov-complexity",
+      "title": "Kolmogorov complexity",
+      "definition": "The length of a shortest program outputting an object under a fixed universal description system.",
+      "example": "A verified8-bit program proves complexity at most8.",
+      "symbols": []
+    },
+    {
+      "id": "local-algorithmic-information-upper-bound-description",
+      "title": "Description upper bound",
+      "definition": "A maximum possible shortest length established by one valid description.",
+      "example": "One12-bit program gives an upper bound12.",
+      "symbols": []
+    },
+    {
+      "id": "local-algorithmic-information-reference-machine",
+      "title": "Reference machine",
+      "definition": "The fixed computational model used to interpret and measure descriptions.",
+      "example": "Changing the machine can change short-program lengths.",
+      "symbols": []
+    },
+    {
+      "id": "local-algorithmic-information-incomputability",
+      "title": "Incomputability",
+      "definition": "The absence of an algorithm solving every input case of a stated problem.",
+      "example": "The general exact shortest-program problem has no such algorithm.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:turing-machine",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:compression",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:algorithmic-information",
+    "renderer_id": "algorithmic-information-visual-model",
+    "renderer_version": "1",
+    "model_id": "algorithmic-information-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:algorithmic-information:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A twelve-bit candidate",
+          "case-2": "Find a shorter candidate",
+          "case-3": "Unsuccessful search",
+          "case-4": "Count the parameters",
+          "case-5": "Change reference machine"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What does a short description establish about one particular string?",
+      "answer": "Algorithmic information asks for the shortest program producing a particular finite string on a specified universal machine. Finding a program supplies an upper bound on that shortest length. It does not prove optimality, and the general shortest-program problem is not computable."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A twelve-bit candidate",
+      "mapping": "No lower bound follows from this one program.",
+      "limitations": "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:algorithmic-information:case-1"
+    },
+    {
+      "context": "Find a shorter candidate",
+      "mapping": "Improvement is not proof that no seven-bit description exists.",
+      "limitations": "No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:algorithmic-information:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:algorithmic-information"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

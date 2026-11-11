@@ -1,0 +1,640 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:linear-associators",
+  "slug": "linear-associators",
+  "type": "concept",
+  "title": "Linear associators",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "linear associators"
+  ],
+  "branches": [
+    "computation"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can a matrix turn a cue into an associated pattern?",
+  "meaning": "A linear associator stores input-output relationships in a matrix. Multiplying a cue by that matrix combines learned output patterns in proportion to cue overlaps. Orthogonal training cues separate cleanly in the simple outer-product construction; overlapping cues can interfere.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:matrix-linear-map",
+      "math:concept:inner-product"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A workshop labels two independent switches with two lamp patterns. Follow one switch value into a matrix column and then into the lamps; a mixed cue illuminates a mixture rather than making a discrete decision.",
+    "formal_latex": "\\mathbf y=W\\mathbf x,\\qquad W=\\sum_i\\mathbf t_i\\mathbf x_i^{\\mathsf T}",
+    "signature": {
+      "\\mathbf x": "input cue vector",
+      "W": "association matrix",
+      "\\mathbf y": "retrieved output",
+      "\\mathbf t_i": "stored target for cue i"
+    },
+    "conditions": [
+      "Vectors have compatible dimensions and real entries.",
+      "Outer-product retrieval is exact for the examples with orthonormal cues.",
+      "No threshold or nonlinear classification rule is implicit."
+    ],
+    "domain_notes": "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:linear-associators"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Linear associators",
+    "expression_latex": "\\mathbf y=W\\mathbf x,\\qquad W=\\sum_i\\mathbf t_i\\mathbf x_i^{\\mathsf T}",
+    "formation_rule": "A linear associator stores input-output relationships in a matrix. Multiplying a cue by that matrix combines learned output patterns in proportion to cue overlaps. Orthogonal training cues separate cleanly in the simple outer-product construction; overlapping cues can interfere.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\mathbf x",
+        "role": "input cue vector",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "W",
+        "role": "association matrix",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathbf y",
+        "role": "retrieved output",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathbf t_i",
+        "role": "stored target for cue i",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:linear-associators:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\mathbf y=W\\mathbf x,\\qquad W=\\sum_i\\mathbf t_i\\mathbf x_i^{\\mathsf T}",
+          "scope_ref": "scope:linear-associators"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:linear-associators",
+          "kind": "guidedConcept",
+          "domain_condition": "Vectors have compatible dimensions and real entries. Outer-product retrieval is exact for the examples with orthonormal cues. No threshold or nonlinear classification rule is implicit."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "The two switch readings form a column vector.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Vectors have compatible dimensions and real entries. Outer-product retrieval is exact for the examples with orthonormal cues. No threshold or nonlinear classification rule is implicit.",
+      "derivation": "\\mathbf x=(1,0)^{\\mathsf T}"
+    },
+    {
+      "claim": "Each matrix column contributes its target multiplied by the corresponding cue value.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Vectors have compatible dimensions and real entries. Outer-product retrieval is exact for the examples with orthonormal cues. No threshold or nonlinear classification rule is implicit.",
+      "derivation": "\\mathbf y=W\\mathbf x"
+    },
+    {
+      "claim": "Overlapping training cues add unwanted target contributions.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Vectors have compatible dimensions and real entries. Outer-product retrieval is exact for the examples with orthonormal cues. No threshold or nonlinear classification rule is implicit.",
+      "derivation": "W\\mathbf x_j=\\sum_i(\\mathbf x_i^{\\mathsf T}\\mathbf x_j)\\,\\mathbf t_i"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:linear-associators:case-1",
+      "title": "Retrieve the first switch",
+      "role": "original_guided_example",
+      "question": "Retrieve the first switch",
+      "setting": "A workshop labels two independent switches with two lamp patterns. Follow one switch value into a matrix column and then into the lamps; a mixed cue illuminates a mixture rather than making a discrete decision.",
+      "assumptions": [
+        "Use exactly the stated case givens: W is the 2 by 2 identity; cue (1,0)."
+      ],
+      "inputs": {
+        "description": "W is the 2 by 2 identity; cue (1,0)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1×1+0×0=1",
+          "reason": "The first row selects the first coordinate."
+        },
+        {
+          "index": 2,
+          "expression": "0×1+1×0=0",
+          "reason": "The second row selects the second coordinate."
+        }
+      ],
+      "result": {
+        "conclusion": "Output (1,0)."
+      },
+      "interpretation": "The first independent cue retrieves only its own target.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Output (1,0)."
+      },
+      "limits": "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Vectors have compatible dimensions and real entries.",
+        "Outer-product retrieval is exact for the examples with orthonormal cues.",
+        "No threshold or nonlinear classification rule is implicit."
+      ]
+    },
+    {
+      "id": "math:example:linear-associators:case-2",
+      "title": "Retrieve the second switch",
+      "role": "original_guided_example",
+      "question": "Retrieve the second switch",
+      "setting": "A workshop labels two independent switches with two lamp patterns. Follow one switch value into a matrix column and then into the lamps; a mixed cue illuminates a mixture rather than making a discrete decision.",
+      "assumptions": [
+        "Use exactly the stated case givens: W is identity; cue (0,1)."
+      ],
+      "inputs": {
+        "description": "W is identity; cue (0,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1×0+0×1=0",
+          "reason": "The first lamp receives no contribution."
+        },
+        {
+          "index": 2,
+          "expression": "0×0+1×1=1",
+          "reason": "The second cue activates the second target."
+        }
+      ],
+      "result": {
+        "conclusion": "Output (0,1)."
+      },
+      "interpretation": "Independent cue directions keep these two targets separate.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Output (0,1)."
+      },
+      "limits": "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Vectors have compatible dimensions and real entries.",
+        "Outer-product retrieval is exact for the examples with orthonormal cues.",
+        "No threshold or nonlinear classification rule is implicit."
+      ]
+    },
+    {
+      "id": "math:example:linear-associators:case-3",
+      "title": "Blend two cues",
+      "role": "original_guided_example",
+      "question": "Blend two cues",
+      "setting": "A workshop labels two independent switches with two lamp patterns. Follow one switch value into a matrix column and then into the lamps; a mixed cue illuminates a mixture rather than making a discrete decision.",
+      "assumptions": [
+        "Use exactly the stated case givens: W is identity; cue (0.25,0.75)."
+      ],
+      "inputs": {
+        "description": "W is identity; cue (0.25,0.75)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "y1=0.25",
+          "reason": "The first column receives weight 0.25."
+        },
+        {
+          "index": 2,
+          "expression": "y2=0.75",
+          "reason": "The second column receives weight 0.75."
+        }
+      ],
+      "result": {
+        "conclusion": "Output (0.25,0.75)."
+      },
+      "interpretation": "Linearity preserves the mixture rather than selecting one target.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Output (0.25,0.75)."
+      },
+      "limits": "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Vectors have compatible dimensions and real entries.",
+        "Outer-product retrieval is exact for the examples with orthonormal cues.",
+        "No threshold or nonlinear classification rule is implicit."
+      ]
+    },
+    {
+      "id": "math:example:linear-associators:case-4",
+      "title": "Scale a cue",
+      "role": "original_guided_example",
+      "question": "Scale a cue",
+      "setting": "A workshop labels two independent switches with two lamp patterns. Follow one switch value into a matrix column and then into the lamps; a mixed cue illuminates a mixture rather than making a discrete decision.",
+      "assumptions": [
+        "Use exactly the stated case givens: W has columns (2,1) and (0,3); cue (2,0)."
+      ],
+      "inputs": {
+        "description": "W has columns (2,1) and (0,3); cue (2,0)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "y1=2×2+0×0=4",
+          "reason": "Double the first cue doubles its first output component."
+        },
+        {
+          "index": 2,
+          "expression": "y2=1×2+3×0=2",
+          "reason": "The same cue doubles the other component."
+        }
+      ],
+      "result": {
+        "conclusion": "Output (4,2)."
+      },
+      "interpretation": "Magnitude matters in this unnormalized model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Output (4,2)."
+      },
+      "limits": "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Vectors have compatible dimensions and real entries.",
+        "Outer-product retrieval is exact for the examples with orthonormal cues.",
+        "No threshold or nonlinear classification rule is implicit."
+      ]
+    },
+    {
+      "id": "math:example:linear-associators:case-5",
+      "title": "Find cross-talk",
+      "role": "original_guided_example",
+      "question": "Find cross-talk",
+      "setting": "A workshop labels two independent switches with two lamp patterns. Follow one switch value into a matrix column and then into the lamps; a mixed cue illuminates a mixture rather than making a discrete decision.",
+      "assumptions": [
+        "Use exactly the stated case givens: Store x1=(1,0)→t1=(1,0), x2=(1,1)→t2=(0,1)."
+      ],
+      "inputs": {
+        "description": "Store x1=(1,0)→t1=(1,0), x2=(1,1)→t2=(0,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "W=[[1,0],[1,1]]",
+          "reason": "Add the two target-cue outer products."
+        },
+        {
+          "index": 2,
+          "expression": "W(1,0)=(1,1)",
+          "reason": "The second training cue overlaps the first."
+        }
+      ],
+      "result": {
+        "conclusion": "Retrieval differs from target (1,0)."
+      },
+      "interpretation": "The simple storage rule does not separate nonorthogonal cues automatically.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Retrieval differs from target (1,0)."
+      },
+      "limits": "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Vectors have compatible dimensions and real entries.",
+        "Outer-product retrieval is exact for the examples with orthonormal cues.",
+        "No threshold or nonlinear classification rule is implicit."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-linear-associators-associator",
+      "title": "Associator",
+      "definition": "A mapping intended to retrieve an associated output from a cue.",
+      "example": "A switch pattern retrieves a lamp pattern.",
+      "symbols": []
+    },
+    {
+      "id": "local-linear-associators-outer-product",
+      "title": "Outer product",
+      "definition": "A matrix formed by multiplying each component of one vector by each component of another.",
+      "example": "(1,0) times (1,0) transposed gives [[1,0],[0,0]].",
+      "symbols": []
+    },
+    {
+      "id": "local-linear-associators-cross-talk",
+      "title": "Cross-talk",
+      "definition": "Unwanted contributions from other stored associations during retrieval.",
+      "example": "Overlapping cues can activate two targets.",
+      "symbols": []
+    },
+    {
+      "id": "local-linear-associators-orthonormal-cues",
+      "title": "Orthonormal cues",
+      "definition": "Unit-length cue vectors with zero pairwise dot products.",
+      "example": "(1,0) and (0,1) are orthonormal.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:matrix-linear-map",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:inner-product",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:linear-associators",
+    "renderer_id": "linear-associators-visual-model",
+    "renderer_version": "1",
+    "model_id": "linear-associators-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:linear-associators:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Retrieve the first switch",
+          "case-2": "Retrieve the second switch",
+          "case-3": "Blend two cues",
+          "case-4": "Scale a cue",
+          "case-5": "Find cross-talk"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can a matrix turn a cue into an associated pattern?",
+      "answer": "A linear associator stores input-output relationships in a matrix. Multiplying a cue by that matrix combines learned output patterns in proportion to cue overlaps. Orthogonal training cues separate cleanly in the simple outer-product construction; overlapping cues can interfere."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Retrieve the first switch",
+      "mapping": "The first independent cue retrieves only its own target.",
+      "limitations": "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:linear-associators:case-1"
+    },
+    {
+      "context": "Retrieve the second switch",
+      "mapping": "Independent cue directions keep these two targets separate.",
+      "limitations": "This is a linear algebra model of association, not evidence that a particular brain circuit uses this rule. No general memory-capacity, robustness, or learning-convergence claim is made.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:linear-associators:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:linear-associators"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

@@ -34,10 +34,20 @@ test('related entries stay available in exact-letter and no-current-card context
 });
 
 test('known multi-letter mathematical notation takes precedence over English substrings',()=>{
+  const meanings={
+    AB:{'local-symbol-writing-systems-4':['writing-systems'],'local-symbol-telegraphy-5':['telegraphy'],'matrix-product':['matrix-product'],'local-symbol-algebraic-structures-3':['algebraic-structures'],'minimum-spanning-tree-station-labels':['minimum-spanning-tree']},
+    BA:{'local-symbol-writing-systems-5':['writing-systems'],'matrix-product':['matrix-product'],'local-symbol-algebraic-structures-4':['algebraic-structures']}
+  };
   for(const token of ['AB','BA']){
-    const hits=index.search(token);assert.deepEqual(hits.map(entry=>entry.id),token==='AB'?['matrix-product','minimum-spanning-tree-station-labels']:['matrix-product']);
-    assert.deepEqual(hits[0].usedBy.map(usage=>usage.slug),['matrix-product'],'A card merely naming matrix multiplication does not claim this exact local token');
-    if(token==='AB')assert.deepEqual(hits[1].usedBy.map(usage=>usage.slug),['minimum-spanning-tree'],'The graph edge retains its own actual use');
+    const hits=index.search(token);assert.deepEqual(hits.map(entry=>entry.id).sort(),Object.keys(meanings[token]).sort());
+    for(const hit of hits){
+      assert.deepEqual(hit.usedBy.map(usage=>usage.slug),meanings[token][hit.id],token+' '+hit.id+' retains only its actual scoped meanings');
+      const detail=index.markup({query:token,entryId:hit.id});
+      const destinations=[...new Set([...detail.matchAll(/href="#card\/([^"#]+)"/g)].map(match=>match[1]))];
+      assert.deepEqual(destinations.sort(),[...meanings[token][hit.id]].sort(),token+' '+hit.id+' links only its actual lesson');
+    }
+    assert.deepEqual(hits.find(entry=>entry.id==='matrix-product').usedBy.map(usage=>usage.slug),['matrix-product'],'Literal strings and new algebra readers do not broaden the original matrix token scope');
+    if(token==='AB')assert.deepEqual(hits.find(entry=>entry.id==='minimum-spanning-tree-station-labels').usedBy.map(usage=>usage.slug),['minimum-spanning-tree'],'The network edge retains its distinct actual use');
     const markup=index.markup({query:token,entryId:'matrix-product'});assert.ok(!markup.includes('href="#card/basis"'));
   }
   assert.equal(index.search('absolute value')[0].id,'absolute-value');

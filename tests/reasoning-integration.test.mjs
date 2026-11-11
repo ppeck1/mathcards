@@ -90,7 +90,9 @@ test('relation, equivalence, entailment, force units and torque symbols preserve
   assert.ok(Notation.extract('r⃗×F⃗',{slug:'torque'})[0].entryIds.includes('cross-product'));
   assert.ok(Notation.extract('\\vec{r}\\times\\vec{F}',{slug:'torque'})[0].entryIds.includes('cross-product'));
   assert.deepEqual(uses('r','application-distance'),['torque']);assert.deepEqual(uses('r⃗','position-vector'),['torque']);
-  assert.deepEqual(uses('J','joule'),['inner-product','gibbs-free-energy','heat-balance']);
+  const jouleUses=uses('J','joule');
+  assert.deepEqual([...jouleUses].sort(),['inner-product','external-fields','first-law','gibbs-free-energy','gravitational-fields','heat-and-work','heat-engines','heat-balance','heat-pumps','low-temperature-substances','second-law','state-functions','thermodynamic-cycles','third-law'].sort());
+  for(const slug of ['relation','equivalence','inference','torque'])assert.ok(!jouleUses.includes(slug),slug+' does not turn predicates or torque into an energy-unit use');
   for(const [id,slug]of [['predicate-arity','relation'],['relation-extension','relation'],['logical-equivalence','equivalence'],['de-morgan','equivalence'],['premise','inference'],['conclusion','inference'],['modus-ponens','inference'],['modus-tollens','inference'],['affirming-consequent','inference'],['moment-arm','torque'],['line-of-action','torque']]){
     const entry=index.get(id);assert.ok(entry,id);assert.ok(entry.usedBy.some(u=>u.slug===slug),id+' in '+slug);assert.ok(entry.sources.length);
   }

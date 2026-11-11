@@ -1,0 +1,639 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:lattice-homomorphisms",
+  "slug": "lattice-homomorphisms",
+  "type": "concept",
+  "title": "Lattice homomorphisms",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "lattice homomorphisms"
+  ],
+  "branches": [
+    "order-theory"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which maps preserve the way two lattice elements combine?",
+  "meaning": "A lattice homomorphism preserves binary meet and binary join. It therefore preserves order, but an order-preserving map need not preserve both operations. Preserving zero and one is an additional requirement when working with bounded lattices and bound-preserving maps.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:meet-join",
+      "math:concept:function"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.",
+    "formal_latex": "h(a\\wedge b)=h(a)\\wedge h(b),\\quad h(a\\vee b)=h(a)\\vee h(b)",
+    "signature": {
+      "h": "candidate map between the stated source and target lattices",
+      "\\wedge": "meet in the relevant source or target",
+      "\\vee": "join in the relevant source or target",
+      "A": "an input subset of {r,s} in the power-set homomorphism examples",
+      "B": "a second input subset of {r,s} in the power-set examples"
+    },
+    "conditions": [
+      "Meet and join on each side belong to their indicated lattices.",
+      "Binary-operation preservation does not by itself impose bound preservation.",
+      "A counterexample pair disproves homomorphism status."
+    ],
+    "domain_notes": "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:lattice-homomorphisms"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Lattice homomorphisms",
+    "expression_latex": "h(a\\wedge b)=h(a)\\wedge h(b),\\quad h(a\\vee b)=h(a)\\vee h(b)",
+    "formation_rule": "A lattice homomorphism preserves binary meet and binary join. It therefore preserves order, but an order-preserving map need not preserve both operations. Preserving zero and one is an additional requirement when working with bounded lattices and bound-preserving maps.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "h",
+        "role": "candidate map between the stated source and target lattices",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\wedge",
+        "role": "meet in the relevant source or target",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\vee",
+        "role": "join in the relevant source or target",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A",
+        "role": "an input subset of {r,s} in the power-set homomorphism examples",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "B",
+        "role": "a second input subset of {r,s} in the power-set examples",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:lattice-homomorphisms:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "h(a\\wedge b)=h(a)\\wedge h(b),\\quad h(a\\vee b)=h(a)\\vee h(b)",
+          "scope_ref": "scope:lattice-homomorphisms"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:lattice-homomorphisms",
+          "kind": "guidedConcept",
+          "domain_condition": "Meet and join on each side belong to their indicated lattices. Binary-operation preservation does not by itself impose bound preservation. A counterexample pair disproves homomorphism status."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Map a subset A of {r,s} to its intersection with {r}.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Meet and join on each side belong to their indicated lattices. Binary-operation preservation does not by itself impose bound preservation. A counterexample pair disproves homomorphism status.",
+      "derivation": "h(A)=A\\cap\\{r\\}"
+    },
+    {
+      "claim": "Distribution of intersection over union preserves join.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Meet and join on each side belong to their indicated lattices. Binary-operation preservation does not by itself impose bound preservation. A counterexample pair disproves homomorphism status.",
+      "derivation": "h(A\\cup B)=h(A)\\cup h(B)"
+    },
+    {
+      "claim": "Intersection is preserved as well.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Meet and join on each side belong to their indicated lattices. Binary-operation preservation does not by itself impose bound preservation. A counterexample pair disproves homomorphism status.",
+      "derivation": "h(A\\cap B)=h(A)\\cap h(B)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:lattice-homomorphisms:case-1",
+      "title": "Keep only r",
+      "role": "original_guided_example",
+      "question": "Keep only r",
+      "setting": "A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.",
+      "assumptions": [
+        "Use exactly the stated case givens: Source is the power set of {r,s}; target is the power set of {r}."
+      ],
+      "inputs": {
+        "description": "Source is the power set of {r,s}; target is the power set of {r}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h(A)=A\\cap\\{r\\}",
+          "reason": "Use the set distributive and associative laws."
+        },
+        {
+          "index": 2,
+          "expression": "h(A\\cup B)=h(A)\\cup h(B),\\quad h(A\\cap B)=h(A)\\cap h(B)",
+          "reason": "This map preserves both operations and the source and target bounds."
+        }
+      ],
+      "result": {
+        "conclusion": "h(A\\cup B)=h(A)\\cup h(B),\\quad h(A\\cap B)=h(A)\\cap h(B)"
+      },
+      "interpretation": "This map preserves both operations and the source and target bounds.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "h(A\\cup B)=h(A)\\cup h(B),\\quad h(A\\cap B)=h(A)\\cap h(B)"
+      },
+      "limits": "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Meet and join on each side belong to their indicated lattices.",
+        "Binary-operation preservation does not by itself impose bound preservation.",
+        "A counterexample pair disproves homomorphism status."
+      ]
+    },
+    {
+      "id": "math:example:lattice-homomorphisms:case-2",
+      "title": "A binary membership summary",
+      "role": "original_guided_example",
+      "question": "A binary membership summary",
+      "setting": "A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.",
+      "assumptions": [
+        "Use exactly the stated case givens: Define h(A)=1 if r is in A, and 0 otherwise."
+      ],
+      "inputs": {
+        "description": "Define h(A)=1 if r is in A, and 0 otherwise."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "r\\in A\\cap B\\iff(r\\in A\\text{ and }r\\in B)",
+          "reason": "Translate membership into the target two-element chain."
+        },
+        {
+          "index": 2,
+          "expression": "h(A\\cap B)=\\min(h(A),h(B))",
+          "reason": "The analogous union-or rule gives maximum, so both lattice operations are preserved."
+        }
+      ],
+      "result": {
+        "conclusion": "h(A\\cap B)=\\min(h(A),h(B))"
+      },
+      "interpretation": "The analogous union-or rule gives maximum, so both lattice operations are preserved.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "h(A\\cap B)=\\min(h(A),h(B))"
+      },
+      "limits": "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Meet and join on each side belong to their indicated lattices.",
+        "Binary-operation preservation does not by itself impose bound preservation.",
+        "A counterexample pair disproves homomorphism status."
+      ]
+    },
+    {
+      "id": "math:example:lattice-homomorphisms:case-3",
+      "title": "Collapse a chain edge",
+      "role": "original_guided_example",
+      "question": "Collapse a chain edge",
+      "setting": "A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.",
+      "assumptions": [
+        "Use exactly the stated case givens: Map 0,a,1 in the three-element chain to 0,0,1 respectively."
+      ],
+      "inputs": {
+        "description": "Map 0,a,1 in the three-element chain to 0,0,1 respectively."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h(\\min(x,y))=\\min(h(x),h(y))",
+          "reason": "Compare the two possible orders of any source pair."
+        },
+        {
+          "index": 2,
+          "expression": "h(\\max(x,y))=\\max(h(x),h(y))",
+          "reason": "A nondecreasing map between chains preserves each pair’s minimum and maximum."
+        }
+      ],
+      "result": {
+        "conclusion": "h(\\max(x,y))=\\max(h(x),h(y))"
+      },
+      "interpretation": "A nondecreasing map between chains preserves each pair’s minimum and maximum.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "h(\\max(x,y))=\\max(h(x),h(y))"
+      },
+      "limits": "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Meet and join on each side belong to their indicated lattices.",
+        "Binary-operation preservation does not by itself impose bound preservation.",
+        "A counterexample pair disproves homomorphism status."
+      ]
+    },
+    {
+      "id": "math:example:lattice-homomorphisms:case-4",
+      "title": "A constant map",
+      "role": "original_guided_example",
+      "question": "A constant map",
+      "setting": "A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.",
+      "assumptions": [
+        "Use exactly the stated case givens: Map every element of a bounded lattice to target element 1."
+      ],
+      "inputs": {
+        "description": "Map every element of a bounded lattice to target element 1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h(a\\wedge b)=1=1\\wedge1,\\quad h(a\\vee b)=1=1\\vee1",
+          "reason": "Distinguish operation preservation from bound preservation."
+        },
+        {
+          "index": 2,
+          "expression": "h(0)=1",
+          "reason": "It is a binary lattice homomorphism but fails zero preservation in a nontrivial bounded target."
+        }
+      ],
+      "result": {
+        "conclusion": "h(0)=1"
+      },
+      "interpretation": "It is a binary lattice homomorphism but fails zero preservation in a nontrivial bounded target.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "h(0)=1"
+      },
+      "limits": "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Meet and join on each side belong to their indicated lattices.",
+        "Binary-operation preservation does not by itself impose bound preservation.",
+        "A counterexample pair disproves homomorphism status."
+      ]
+    },
+    {
+      "id": "math:example:lattice-homomorphisms:case-5",
+      "title": "A monotone map that fails",
+      "role": "original_guided_example",
+      "question": "A monotone map that fails",
+      "setting": "A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.",
+      "assumptions": [
+        "Use exactly the stated case givens: Map a subset A to 1 when nonempty and to 0 when empty."
+      ],
+      "inputs": {
+        "description": "Map a subset A to 1 when nonempty and to 0 when empty."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h(\\{r\\})=h(\\{s\\})=1,\\quad h(\\{r\\}\\cap\\{s\\})=0",
+          "reason": "Test the two disjoint nonempty singletons."
+        },
+        {
+          "index": 2,
+          "expression": "0\\ne1\\wedge1",
+          "reason": "Nonempty-set detection does not preserve meet, even though it is monotone."
+        }
+      ],
+      "result": {
+        "conclusion": "0\\ne1\\wedge1"
+      },
+      "interpretation": "Nonempty-set detection does not preserve meet, even though it is monotone.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "0\\ne1\\wedge1"
+      },
+      "limits": "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Meet and join on each side belong to their indicated lattices.",
+        "Binary-operation preservation does not by itself impose bound preservation.",
+        "A counterexample pair disproves homomorphism status."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-lattice-homomorphisms-lattice-homomorphism",
+      "title": "Lattice homomorphism",
+      "definition": "A map preserving binary meet and binary join.",
+      "example": "Intersection with a fixed subset gives such a map into its power set.",
+      "symbols": []
+    },
+    {
+      "id": "local-lattice-homomorphisms-bound-preserving-map",
+      "title": "Bound-preserving map",
+      "definition": "A map that also sends source zero and one to target zero and one.",
+      "example": "A constant-one map fails zero preservation in a nontrivial target.",
+      "symbols": []
+    },
+    {
+      "id": "local-lattice-homomorphisms-monotone-map",
+      "title": "Monotone map",
+      "definition": "A map taking ordered source pairs to ordered target pairs.",
+      "example": "The nonempty-set test is monotone but not a lattice homomorphism.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:meet-join",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:function",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:lattice-homomorphisms",
+    "renderer_id": "lattice-homomorphisms-visual-model",
+    "renderer_version": "1",
+    "model_id": "lattice-homomorphisms-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:lattice-homomorphisms:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Keep only r",
+          "case-2": "A binary membership summary",
+          "case-3": "Collapse a chain edge",
+          "case-4": "A constant map",
+          "case-5": "A monotone map that fails"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which maps preserve the way two lattice elements combine?",
+      "answer": "A lattice homomorphism preserves binary meet and binary join. It therefore preserves order, but an order-preserving map need not preserve both operations. Preserving zero and one is an additional requirement when working with bounded lattices and bound-preserving maps."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Keep only r",
+      "mapping": "This map preserves both operations and the source and target bounds.",
+      "limitations": "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:lattice-homomorphisms:case-1"
+    },
+    {
+      "context": "A binary membership summary",
+      "mapping": "The analogous union-or rule gives maximum, so both lattice operations are preserved.",
+      "limitations": "Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:lattice-homomorphisms:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:lattice-homomorphisms"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

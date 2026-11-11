@@ -1,0 +1,634 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:hopfield-networks",
+  "slug": "hopfield-networks",
+  "type": "concept",
+  "title": "Hopfield networks",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "hopfield networks"
+  ],
+  "branches": [
+    "computation"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Why can one-at-a-time updates settle a small network?",
+  "meaning": "A Hopfield model links binary units through symmetric weights. For zero self-connections, an asynchronous update that follows the local field cannot increase the stated energy. This gives a useful account of settling into stable patterns, but a stable pattern need not be the intended memory.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:artificial-neuron",
+      "math:concept:inner-product"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+    "formal_latex": "E(\\mathbf s)=-\\frac12\\sum_{i,j}w_{ij}s_i s_j,\\qquad s_i\\in\\{-1,1\\}",
+    "signature": {
+      "E": "the energy function of the declared binary network state",
+      "\\mathbf s": "binary unit states",
+      "w_{ij}": "symmetric connection weights"
+    },
+    "conditions": [
+      "Weights are symmetric; diagonal weights are zero; thresholds are zero here.",
+      "Update one unit at a time to the sign of its local weighted sum.",
+      "At a zero local field, retain the current state."
+    ],
+    "domain_notes": "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:hopfield-networks"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Hopfield networks",
+    "expression_latex": "E(\\mathbf s)=-\\frac12\\sum_{i,j}w_{ij}s_i s_j,\\qquad s_i\\in\\{-1,1\\}",
+    "formation_rule": "A Hopfield model links binary units through symmetric weights. For zero self-connections, an asynchronous update that follows the local field cannot increase the stated energy. This gives a useful account of settling into stable patterns, but a stable pattern need not be the intended memory.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "E",
+        "role": "the energy function of the declared binary network state",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathbf s",
+        "role": "binary unit states",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "w_{ij}",
+        "role": "symmetric connection weights",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:hopfield-networks:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "E(\\mathbf s)=-\\frac12\\sum_{i,j}w_{ij}s_i s_j,\\qquad s_i\\in\\{-1,1\\}",
+          "scope_ref": "scope:hopfield-networks"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:hopfield-networks",
+          "kind": "guidedConcept",
+          "domain_condition": "Weights are symmetric; diagonal weights are zero; thresholds are zero here. Update one unit at a time to the sign of its local weighted sum. At a zero local field, retain the current state."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "The other unit supplies the sign preferred by this unit.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Weights are symmetric; diagonal weights are zero; thresholds are zero here. Update one unit at a time to the sign of its local weighted sum. At a zero local field, retain the current state.",
+      "derivation": "h_1=w_{12}s_2"
+    },
+    {
+      "claim": "For positive unit coupling, a disagreement changes into agreement.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Weights are symmetric; diagonal weights are zero; thresholds are zero here. Update one unit at a time to the sign of its local weighted sum. At a zero local field, retain the current state.",
+      "derivation": "(1,-1)\\longrightarrow(-1,-1)"
+    },
+    {
+      "claim": "The aligned state has lower energy; simultaneous updates obey a different schedule.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Weights are symmetric; diagonal weights are zero; thresholds are zero here. Update one unit at a time to the sign of its local weighted sum. At a zero local field, retain the current state.",
+      "derivation": "E=-s_1s_2"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:hopfield-networks:case-1",
+      "title": "Repair a disagreement",
+      "role": "original_guided_example",
+      "question": "Repair a disagreement",
+      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two units: w12=w21=1; state (1,−1)."
+      ],
+      "inputs": {
+        "description": "Two units: w12=w21=1; state (1,−1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "E=−1×(−1)=1",
+          "reason": "A disagreement has positive energy."
+        },
+        {
+          "index": 2,
+          "expression": "Update s1 to −1; E=−(−1)(−1)=−1",
+          "reason": "A single-unit update follows its neighbor."
+        }
+      ],
+      "result": {
+        "conclusion": "Energy falls from 1 to −1."
+      },
+      "interpretation": "The network reaches one of its aligned stable states.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Energy falls from 1 to −1."
+      },
+      "limits": "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Weights are symmetric; diagonal weights are zero; thresholds are zero here.",
+        "Update one unit at a time to the sign of its local weighted sum.",
+        "At a zero local field, retain the current state."
+      ]
+    },
+    {
+      "id": "math:example:hopfield-networks:case-2",
+      "title": "Keep an aligned pattern",
+      "role": "original_guided_example",
+      "question": "Keep an aligned pattern",
+      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "assumptions": [
+        "Use exactly the stated case givens: Same weights; state (1,1)."
+      ],
+      "inputs": {
+        "description": "Same weights; state (1,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h1=1 and h2=1",
+          "reason": "Each unit already follows its local field."
+        },
+        {
+          "index": 2,
+          "expression": "E=−1×1=−1",
+          "reason": "No state changes are needed."
+        }
+      ],
+      "result": {
+        "conclusion": "State remains (1,1)."
+      },
+      "interpretation": "A stable state persists under these updates.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "State remains (1,1)."
+      },
+      "limits": "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Weights are symmetric; diagonal weights are zero; thresholds are zero here.",
+        "Update one unit at a time to the sign of its local weighted sum.",
+        "At a zero local field, retain the current state."
+      ]
+    },
+    {
+      "id": "math:example:hopfield-networks:case-3",
+      "title": "Observe a simultaneous cycle",
+      "role": "original_guided_example",
+      "question": "Observe a simultaneous cycle",
+      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "assumptions": [
+        "Use exactly the stated case givens: Same weights; start (1,−1), update both at once."
+      ],
+      "inputs": {
+        "description": "Same weights; start (1,−1), update both at once."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(1,−1)→(−1,1)",
+          "reason": "Both units copy the old opposing sign."
+        },
+        {
+          "index": 2,
+          "expression": "(−1,1)→(1,−1)",
+          "reason": "The next simultaneous step restores the first state."
+        }
+      ],
+      "result": {
+        "conclusion": "A two-state cycle."
+      },
+      "interpretation": "The asynchronous settling argument does not apply to simultaneous updates.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A two-state cycle."
+      },
+      "limits": "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Weights are symmetric; diagonal weights are zero; thresholds are zero here.",
+        "Update one unit at a time to the sign of its local weighted sum.",
+        "At a zero local field, retain the current state."
+      ]
+    },
+    {
+      "id": "math:example:hopfield-networks:case-4",
+      "title": "Reverse the preference",
+      "role": "original_guided_example",
+      "question": "Reverse the preference",
+      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two units with w12=w21=−1; start (1,1)."
+      ],
+      "inputs": {
+        "description": "Two units with w12=w21=−1; start (1,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "E=+s1s2=1",
+          "reason": "Negative coupling penalizes agreement."
+        },
+        {
+          "index": 2,
+          "expression": "Set s1=−1; E=−1",
+          "reason": "The preferred local sign is opposite the neighbor."
+        }
+      ],
+      "result": {
+        "conclusion": "State (−1,1)."
+      },
+      "interpretation": "The weights determine which patterns count as low energy.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "State (−1,1)."
+      },
+      "limits": "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Weights are symmetric; diagonal weights are zero; thresholds are zero here.",
+        "Update one unit at a time to the sign of its local weighted sum.",
+        "At a zero local field, retain the current state."
+      ]
+    },
+    {
+      "id": "math:example:hopfield-networks:case-5",
+      "title": "Handle a tie explicitly",
+      "role": "original_guided_example",
+      "question": "Handle a tie explicitly",
+      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "assumptions": [
+        "Use exactly the stated case givens: All weights zero; state (1,−1)."
+      ],
+      "inputs": {
+        "description": "All weights zero; state (1,−1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h1=h2=0",
+          "reason": "Neither sign is favored by a zero field."
+        },
+        {
+          "index": 2,
+          "expression": "Retain both states; E=0",
+          "reason": "The declared tie rule preserves the current states."
+        }
+      ],
+      "result": {
+        "conclusion": "State remains (1,−1)."
+      },
+      "interpretation": "Tie handling is part of the model, not evidence of retrieval.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "State remains (1,−1)."
+      },
+      "limits": "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Weights are symmetric; diagonal weights are zero; thresholds are zero here.",
+        "Update one unit at a time to the sign of its local weighted sum.",
+        "At a zero local field, retain the current state."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-hopfield-networks-local-field",
+      "title": "Local field",
+      "definition": "The weighted sum of signals entering one unit.",
+      "example": "With one weight 1, a neighbor at −1 gives field −1.",
+      "symbols": []
+    },
+    {
+      "id": "local-hopfield-networks-asynchronous-update",
+      "title": "Asynchronous update",
+      "definition": "A schedule that updates one unit before evaluating the next.",
+      "example": "Change unit 1 while unit 2 stays fixed.",
+      "symbols": []
+    },
+    {
+      "id": "local-hopfield-networks-stable-state",
+      "title": "Stable state",
+      "definition": "A state left unchanged by the specified update rule.",
+      "example": "The aligned pair is stable for positive coupling.",
+      "symbols": []
+    },
+    {
+      "id": "local-hopfield-networks-energy-function",
+      "title": "Energy function",
+      "definition": "A scalar used to compare model states and reason about permitted changes.",
+      "example": "For a unit pair, energy is minus their product.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:artificial-neuron",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:inner-product",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:hopfield-networks",
+    "renderer_id": "hopfield-networks-visual-model",
+    "renderer_version": "1",
+    "model_id": "hopfield-networks-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:hopfield-networks:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Repair a disagreement",
+          "case-2": "Keep an aligned pattern",
+          "case-3": "Observe a simultaneous cycle",
+          "case-4": "Reverse the preference",
+          "case-5": "Handle a tie explicitly"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Why can one-at-a-time updates settle a small network?",
+      "answer": "A Hopfield model links binary units through symmetric weights. For zero self-connections, an asynchronous update that follows the local field cannot increase the stated energy. This gives a useful account of settling into stable patterns, but a stable pattern need not be the intended memory."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Repair a disagreement",
+      "mapping": "The network reaches one of its aligned stable states.",
+      "limitations": "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:hopfield-networks:case-1"
+    },
+    {
+      "context": "Keep an aligned pattern",
+      "mapping": "A stable state persists under these updates.",
+      "limitations": "Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:hopfield-networks:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:hopfield-networks"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

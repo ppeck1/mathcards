@@ -16,7 +16,7 @@ def main():
         import yaml
     except ImportError:
         raise SystemExit('Check dependencies missing. Install: python3 -m pip install -r requirements-checks.txt')
-    for script,args in [('validate_package.py',[]),('boh_probe/validate_export_metadata.py',[str(ROOT/'export/boh')])]:
+    for script,args in [('build_local_completion.py',['--check']),('validate_package.py',[]),('boh_probe/validate_export_metadata.py',[str(ROOT/'export/boh')])]:
         result=subprocess.run([sys.executable,str(ROOT/'tools'/script),*args],cwd=ROOT,capture_output=True,text=True)
         if result.returncode:
             print(result.stdout);print(result.stderr,file=sys.stderr);return result.returncode

@@ -1,0 +1,611 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:variables",
+  "slug": "variables",
+  "type": "concept",
+  "title": "Variables",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "variables"
+  ],
+  "branches": [
+    "mathematical-language"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What changes when a letter stands for a quantity?",
+  "meaning": "A variable is a named placeholder whose allowed values and role must be specified. It may represent an unknown to solve for, an input that varies, or a bound index whose name is local to an expression.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:arithmetic-operators"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
+    "formal_latex": "C=3+2n",
+    "signature": {
+      "n": "number of cups",
+      "C": "total cost"
+    },
+    "conditions": [
+      "The cup count is a nonnegative integer.",
+      "The cost rule is an assumed model for this example.",
+      "A bound index has no free value outside its binding expression."
+    ],
+    "domain_notes": "An algebraic answer must still satisfy the stated domain and assumptions of the model.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:variables"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Variables",
+    "expression_latex": "C=3+2n",
+    "formation_rule": "A variable is a named placeholder whose allowed values and role must be specified. It may represent an unknown to solve for, an input that varies, or a bound index whose name is local to an expression.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "n",
+        "role": "number of cups",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "C",
+        "role": "total cost",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:variables:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "C=3+2n",
+          "scope_ref": "scope:variables"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:variables",
+          "kind": "guidedConcept",
+          "domain_condition": "The cup count is a nonnegative integer. The cost rule is an assumed model for this example. A bound index has no free value outside its binding expression."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "An algebraic answer must still satisfy the stated domain and assumptions of the model."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Let n be the number of cups, rather than a label attached to one fixed cup.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The cup count is a nonnegative integer. The cost rule is an assumed model for this example. A bound index has no free value outside its binding expression.",
+      "derivation": "n\\in\\{0,1,2,\\ldots\\}"
+    },
+    {
+      "claim": "For four cups the expression becomes an ordinary arithmetic calculation.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The cup count is a nonnegative integer. The cost rule is an assumed model for this example. A bound index has no free value outside its binding expression.",
+      "derivation": "C=3+2(4)=11"
+    },
+    {
+      "claim": "A cost of eleven determines the count under this rule.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The cup count is a nonnegative integer. The cost rule is an assumed model for this example. A bound index has no free value outside its binding expression.",
+      "derivation": "11=3+2n\\implies n=4"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:variables:case-1",
+      "title": "Four cups",
+      "role": "original_guided_example",
+      "question": "Four cups",
+      "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
+      "assumptions": [
+        "Use exactly the stated case givens: Setup cost 3, cost per cup 2, n = 4."
+      ],
+      "inputs": {
+        "description": "Setup cost 3, cost per cup 2, n = 4."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "C=3+2(4)",
+          "reason": "Replace the free input by its stated value."
+        },
+        {
+          "index": 2,
+          "expression": "C=11",
+          "reason": "Substitution produces the predicted cost."
+        }
+      ],
+      "result": {
+        "conclusion": "C=11"
+      },
+      "interpretation": "Substitution produces the predicted cost.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "C=11"
+      },
+      "limits": "An algebraic answer must still satisfy the stated domain and assumptions of the model.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The cup count is a nonnegative integer.",
+        "The cost rule is an assumed model for this example.",
+        "A bound index has no free value outside its binding expression."
+      ]
+    },
+    {
+      "id": "math:example:variables:case-2",
+      "title": "A fixed budget",
+      "role": "original_guided_example",
+      "question": "A fixed budget",
+      "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
+      "assumptions": [
+        "Use exactly the stated case givens: A total cost of 15 follows the same rule."
+      ],
+      "inputs": {
+        "description": "A total cost of 15 follows the same rule."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "15-3=2n",
+          "reason": "Undo addition and then multiplication."
+        },
+        {
+          "index": 2,
+          "expression": "n=6",
+          "reason": "Solving identifies the previously unknown count."
+        }
+      ],
+      "result": {
+        "conclusion": "n=6"
+      },
+      "interpretation": "Solving identifies the previously unknown count.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "n=6"
+      },
+      "limits": "An algebraic answer must still satisfy the stated domain and assumptions of the model.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The cup count is a nonnegative integer.",
+        "The cost rule is an assumed model for this example.",
+        "A bound index has no free value outside its binding expression."
+      ]
+    },
+    {
+      "id": "math:example:variables:case-3",
+      "title": "Two permitted inputs",
+      "role": "original_guided_example",
+      "question": "Two permitted inputs",
+      "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare n = 2 and n = 5."
+      ],
+      "inputs": {
+        "description": "Compare n = 2 and n = 5."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "C(2)=7,\\quad C(5)=13",
+          "reason": "Evaluate both allowed inputs before taking their difference."
+        },
+        {
+          "index": 2,
+          "expression": "C(5)-C(2)=6",
+          "reason": "Three more cups add six cost units."
+        }
+      ],
+      "result": {
+        "conclusion": "C(5)-C(2)=6"
+      },
+      "interpretation": "Three more cups add six cost units.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "C(5)-C(2)=6"
+      },
+      "limits": "An algebraic answer must still satisfy the stated domain and assumptions of the model.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The cup count is a nonnegative integer.",
+        "The cost rule is an assumed model for this example.",
+        "A bound index has no free value outside its binding expression."
+      ]
+    },
+    {
+      "id": "math:example:variables:case-4",
+      "title": "Reject a fractional count",
+      "role": "original_guided_example",
+      "question": "Reject a fractional count",
+      "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
+      "assumptions": [
+        "Use exactly the stated case givens: Try total cost 10 in this whole-cup model."
+      ],
+      "inputs": {
+        "description": "Try total cost 10 in this whole-cup model."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "10=3+2n\\implies n=3.5",
+          "reason": "Check the candidate against the domain."
+        },
+        {
+          "index": 2,
+          "expression": "3.5\\notin\\{0,1,2,\\ldots\\}",
+          "reason": "The algebraic solution falls outside the declared input domain."
+        }
+      ],
+      "result": {
+        "conclusion": "3.5\\notin\\{0,1,2,\\ldots\\}"
+      },
+      "interpretation": "The algebraic solution falls outside the declared input domain.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "3.5\\notin\\{0,1,2,\\ldots\\}"
+      },
+      "limits": "An algebraic answer must still satisfy the stated domain and assumptions of the model.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The cup count is a nonnegative integer.",
+        "The cost rule is an assumed model for this example.",
+        "A bound index has no free value outside its binding expression."
+      ]
+    },
+    {
+      "id": "math:example:variables:case-5",
+      "title": "A locally bound name",
+      "role": "original_guided_example",
+      "question": "A locally bound name",
+      "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare sums using index k and index j."
+      ],
+      "inputs": {
+        "description": "Compare sums using index k and index j."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\sum_{k=1}^{3}k=1+2+3=\\sum_{j=1}^{3}j",
+          "reason": "Both expressions enumerate the same three terms."
+        },
+        {
+          "index": 2,
+          "expression": "\\sum_{k=1}^{3}k=6",
+          "reason": "Renaming a bound index consistently does not change the sum."
+        }
+      ],
+      "result": {
+        "conclusion": "\\sum_{k=1}^{3}k=6"
+      },
+      "interpretation": "Renaming a bound index consistently does not change the sum.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\sum_{k=1}^{3}k=6"
+      },
+      "limits": "An algebraic answer must still satisfy the stated domain and assumptions of the model.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The cup count is a nonnegative integer.",
+        "The cost rule is an assumed model for this example.",
+        "A bound index has no free value outside its binding expression."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-variables-free-variable",
+      "title": "Free variable",
+      "definition": "A variable whose value is supplied by context rather than fixed by a binding operator.",
+      "example": "n is free in 3 + 2n.",
+      "symbols": []
+    },
+    {
+      "id": "local-variables-bound-variable",
+      "title": "Bound variable",
+      "definition": "A variable whose scope and values are controlled by an expression such as a sum or quantifier.",
+      "example": "k is bound in the sum of k from 1 through 3.",
+      "symbols": []
+    },
+    {
+      "id": "local-variables-substitution",
+      "title": "Substitution",
+      "definition": "Replacing a variable by a permitted value or expression.",
+      "example": "Putting n = 4 into 3 + 2n gives 11.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:arithmetic-operators",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:variables",
+    "renderer_id": "variables-visual-model",
+    "renderer_version": "1",
+    "model_id": "variables-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:variables:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Four cups",
+          "case-2": "A fixed budget",
+          "case-3": "Two permitted inputs",
+          "case-4": "Reject a fractional count",
+          "case-5": "A locally bound name"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "An algebraic answer must still satisfy the stated domain and assumptions of the model.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What changes when a letter stands for a quantity?",
+      "answer": "A variable is a named placeholder whose allowed values and role must be specified. It may represent an unknown to solve for, an input that varies, or a bound index whose name is local to an expression."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Four cups",
+      "mapping": "Substitution produces the predicted cost.",
+      "limitations": "An algebraic answer must still satisfy the stated domain and assumptions of the model.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:variables:case-1"
+    },
+    {
+      "context": "A fixed budget",
+      "mapping": "Solving identifies the previously unknown count.",
+      "limitations": "An algebraic answer must still satisfy the stated domain and assumptions of the model.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:variables:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:variables"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

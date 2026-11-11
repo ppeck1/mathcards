@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:einstein-summation",
+  "slug": "einstein-summation",
+  "type": "concept",
+  "title": "Einstein summation",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "einstein summation"
+  ],
+  "branches": [
+    "mathematical-language"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "When does a repeated index silently tell me to add?",
+  "meaning": "Under a declared summation convention, an index repeated twice in a term is summed over its permitted range. An index appearing once is free and labels a component. This introduction uses finite Euclidean component arrays; tensor variance in general coordinates needs additional rules.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:summation-notation",
+      "math:concept:matrix-product"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A two-axis sensor combines two readings with two weights. Write the weighted total compactly, then expand the indices to check exactly which products contribute.",
+    "formal_latex": "a_i b_i=\\sum_{i=1}^{2}a_i b_i=a_1b_1+a_2b_2",
+    "signature": {
+      "i": "summed or free component index according to occurrence",
+      "j": "second component index",
+      "A_{ij}": "matrix component at row i, column j"
+    },
+    "conditions": [
+      "All repeated indices range over 1 and 2 in these examples.",
+      "A dummy index occurs exactly twice per term in this convention.",
+      "Free indices must match on both sides of a component equation.",
+      "This simplified Euclidean convention does not replace upper/lower-index tensor rules."
+    ],
+    "domain_notes": "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:einstein-summation"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Einstein summation",
+    "expression_latex": "a_i b_i=\\sum_{i=1}^{2}a_i b_i=a_1b_1+a_2b_2",
+    "formation_rule": "Under a declared summation convention, an index repeated twice in a term is summed over its permitted range. An index appearing once is free and labels a component. This introduction uses finite Euclidean component arrays; tensor variance in general coordinates needs additional rules.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "i",
+        "role": "summed or free component index according to occurrence",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "j",
+        "role": "second component index",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A_{ij}",
+        "role": "matrix component at row i, column j",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:einstein-summation:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "a_i b_i=\\sum_{i=1}^{2}a_i b_i=a_1b_1+a_2b_2",
+          "scope_ref": "scope:einstein-summation"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:einstein-summation",
+          "kind": "guidedConcept",
+          "domain_condition": "All repeated indices range over 1 and 2 in these examples. A dummy index occurs exactly twice per term in this convention. Free indices must match on both sides of a component equation. This simplified Euclidean convention does not replace upper/lower-index tensor rules."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "A repeated i means to sum its two possible values.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All repeated indices range over 1 and 2 in these examples. A dummy index occurs exactly twice per term in this convention. Free indices must match on both sides of a component equation. This simplified Euclidean convention does not replace upper/lower-index tensor rules.",
+      "derivation": "a_ib_i=a_1b_1+a_2b_2"
+    },
+    {
+      "claim": "In y_i = A_ij x_j, i remains free while j is summed.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All repeated indices range over 1 and 2 in these examples. A dummy index occurs exactly twice per term in this convention. Free indices must match on both sides of a component equation. This simplified Euclidean convention does not replace upper/lower-index tensor rules.",
+      "derivation": "y_i=A_{i1}x_1+A_{i2}x_2"
+    },
+    {
+      "claim": "Renaming a dummy index changes no value, but repeating it three times violates the stated convention.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All repeated indices range over 1 and 2 in these examples. A dummy index occurs exactly twice per term in this convention. Free indices must match on both sides of a component equation. This simplified Euclidean convention does not replace upper/lower-index tensor rules.",
+      "derivation": "a_ib_i=a_jb_j"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:einstein-summation:case-1",
+      "title": "A two-axis weighted total",
+      "role": "original_guided_example",
+      "question": "A two-axis weighted total",
+      "setting": "A two-axis sensor combines two readings with two weights. Write the weighted total compactly, then expand the indices to check exactly which products contribute.",
+      "assumptions": [
+        "Use exactly the stated case givens: a = (2,3), b = (4,5)."
+      ],
+      "inputs": {
+        "description": "a = (2,3), b = (4,5)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a_ib_i=2\\cdot4+3\\cdot5",
+          "reason": "Expand both included components."
+        },
+        {
+          "index": 2,
+          "expression": "a_ib_i=23",
+          "reason": "The repeated index removes the component index by summing."
+        }
+      ],
+      "result": {
+        "conclusion": "a_ib_i=23"
+      },
+      "interpretation": "The repeated index removes the component index by summing.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "a_ib_i=23"
+      },
+      "limits": "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All repeated indices range over 1 and 2 in these examples.",
+        "A dummy index occurs exactly twice per term in this convention.",
+        "Free indices must match on both sides of a component equation.",
+        "This simplified Euclidean convention does not replace upper/lower-index tensor rules."
+      ]
+    },
+    {
+      "id": "math:example:einstein-summation:case-2",
+      "title": "A matrix acting on a vector",
+      "role": "original_guided_example",
+      "question": "A matrix acting on a vector",
+      "setting": "A two-axis sensor combines two readings with two weights. Write the weighted total compactly, then expand the indices to check exactly which products contribute.",
+      "assumptions": [
+        "Use exactly the stated case givens: A has rows (1,2), (3,4), and x = (5,6)."
+      ],
+      "inputs": {
+        "description": "A has rows (1,2), (3,4), and x = (5,6)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "y_1=1\\cdot5+2\\cdot6=17,\\quad y_2=3\\cdot5+4\\cdot6=39",
+          "reason": "Sum over j separately for each fixed i."
+        },
+        {
+          "index": 2,
+          "expression": "y=(17,39)",
+          "reason": "The free index labels two output components."
+        }
+      ],
+      "result": {
+        "conclusion": "y=(17,39)"
+      },
+      "interpretation": "The free index labels two output components.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "y=(17,39)"
+      },
+      "limits": "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All repeated indices range over 1 and 2 in these examples.",
+        "A dummy index occurs exactly twice per term in this convention.",
+        "Free indices must match on both sides of a component equation.",
+        "This simplified Euclidean convention does not replace upper/lower-index tensor rules."
+      ]
+    },
+    {
+      "id": "math:example:einstein-summation:case-3",
+      "title": "Rename a dummy",
+      "role": "original_guided_example",
+      "question": "Rename a dummy",
+      "setting": "A two-axis sensor combines two readings with two weights. Write the weighted total compactly, then expand the indices to check exactly which products contribute.",
+      "assumptions": [
+        "Use exactly the stated case givens: a = (1,2), b = (3,4); compare indices i and j."
+      ],
+      "inputs": {
+        "description": "a = (1,2), b = (3,4); compare indices i and j."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a_ib_i=1\\cdot3+2\\cdot4=a_jb_j",
+          "reason": "Expand each spelling over the same range."
+        },
+        {
+          "index": 2,
+          "expression": "a_ib_i=a_jb_j=11",
+          "reason": "The local dummy name does not select a different sum."
+        }
+      ],
+      "result": {
+        "conclusion": "a_ib_i=a_jb_j=11"
+      },
+      "interpretation": "The local dummy name does not select a different sum.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "a_ib_i=a_jb_j=11"
+      },
+      "limits": "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All repeated indices range over 1 and 2 in these examples.",
+        "A dummy index occurs exactly twice per term in this convention.",
+        "Free indices must match on both sides of a component equation.",
+        "This simplified Euclidean convention does not replace upper/lower-index tensor rules."
+      ]
+    },
+    {
+      "id": "math:example:einstein-summation:case-4",
+      "title": "Two free indices",
+      "role": "original_guided_example",
+      "question": "Two free indices",
+      "setting": "A two-axis sensor combines two readings with two weights. Write the weighted total compactly, then expand the indices to check exactly which products contribute.",
+      "assumptions": [
+        "Use exactly the stated case givens: a = (1,2), b = (3,4); form C_ij = a_i b_j."
+      ],
+      "inputs": {
+        "description": "a = (1,2), b = (3,4); form C_ij = a_i b_j."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "C_{11}=3,\\ C_{12}=4,\\ C_{21}=6,\\ C_{22}=8",
+          "reason": "Evaluate each pair of free indices."
+        },
+        {
+          "index": 2,
+          "expression": "C=\\begin{pmatrix}3&4\\\\6&8\\end{pmatrix}",
+          "reason": "No index repeats, so this is an outer product rather than a scalar total."
+        }
+      ],
+      "result": {
+        "conclusion": "C=\\begin{pmatrix}3&4\\\\6&8\\end{pmatrix}"
+      },
+      "interpretation": "No index repeats, so this is an outer product rather than a scalar total.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "C=\\begin{pmatrix}3&4\\\\6&8\\end{pmatrix}"
+      },
+      "limits": "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All repeated indices range over 1 and 2 in these examples.",
+        "A dummy index occurs exactly twice per term in this convention.",
+        "Free indices must match on both sides of a component equation.",
+        "This simplified Euclidean convention does not replace upper/lower-index tensor rules."
+      ]
+    },
+    {
+      "id": "math:example:einstein-summation:case-5",
+      "title": "An invalid shorthand",
+      "role": "original_guided_example",
+      "question": "An invalid shorthand",
+      "setting": "A two-axis sensor combines two readings with two weights. Write the weighted total compactly, then expand the indices to check exactly which products contribute.",
+      "assumptions": [
+        "Use exactly the stated case givens: A term writes a_i b_i c_i under the exactly-twice rule."
+      ],
+      "inputs": {
+        "description": "A term writes a_i b_i c_i under the exactly-twice rule."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "i\\text{ occurs three times in }a_ib_ic_i",
+          "reason": "Count the occurrences before applying the convention."
+        },
+        {
+          "index": 2,
+          "expression": "\\sum_{i=1}^{2}a_ib_ic_i\\text{ must be written explicitly}",
+          "reason": "The explicit sum is unambiguous; the attempted implicit shorthand breaks the declared grammar."
+        }
+      ],
+      "result": {
+        "conclusion": "\\sum_{i=1}^{2}a_ib_ic_i\\text{ must be written explicitly}"
+      },
+      "interpretation": "The explicit sum is unambiguous; the attempted implicit shorthand breaks the declared grammar.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\sum_{i=1}^{2}a_ib_ic_i\\text{ must be written explicitly}"
+      },
+      "limits": "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All repeated indices range over 1 and 2 in these examples.",
+        "A dummy index occurs exactly twice per term in this convention.",
+        "Free indices must match on both sides of a component equation.",
+        "This simplified Euclidean convention does not replace upper/lower-index tensor rules."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-einstein-summation-dummy-index",
+      "title": "Dummy index",
+      "definition": "An index summed locally and absent from the resulting component labels.",
+      "example": "i is dummy in a_i b_i.",
+      "symbols": []
+    },
+    {
+      "id": "local-einstein-summation-free-index",
+      "title": "Free index",
+      "definition": "An unsummed component label that must be consistent across a component equation.",
+      "example": "i is free in y_i = A_ij x_j.",
+      "symbols": []
+    },
+    {
+      "id": "local-einstein-summation-contraction",
+      "title": "Contraction",
+      "definition": "Summation over a matched pair of indices, reducing the number of free component labels.",
+      "example": "A two-vector dot product contracts one component index.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:summation-notation",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:matrix-product",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:einstein-summation",
+    "renderer_id": "einstein-summation-visual-model",
+    "renderer_version": "1",
+    "model_id": "einstein-summation-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:einstein-summation:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A two-axis weighted total",
+          "case-2": "A matrix acting on a vector",
+          "case-3": "Rename a dummy",
+          "case-4": "Two free indices",
+          "case-5": "An invalid shorthand"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When does a repeated index silently tell me to add?",
+      "answer": "Under a declared summation convention, an index repeated twice in a term is summed over its permitted range. An index appearing once is free and labels a component. This introduction uses finite Euclidean component arrays; tensor variance in general coordinates needs additional rules."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A two-axis weighted total",
+      "mapping": "The repeated index removes the component index by summing.",
+      "limitations": "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:einstein-summation:case-1"
+    },
+    {
+      "context": "A matrix acting on a vector",
+      "mapping": "The free index labels two output components.",
+      "limitations": "No claim is made about coordinate invariance of arbitrary arrays or about valid contractions in a non-Euclidean metric.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:einstein-summation:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:einstein-summation"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

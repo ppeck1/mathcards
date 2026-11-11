@@ -144,6 +144,10 @@ def progress_matrix(data):
               'every currently planned subject once, by its first supplied area; actual '
               'lesson boundaries may group closely related subjects. Status changes require '
               'a working card and an explicit scope note in the crosswalk.', '']
+    if not counts['planned']:
+        lines += ['Every explicitly planned row now has a bounded draft introduction. '
+                  + ('Preparation-only subjects still need broader lessons; ' if counts['precursor'] else '')
+                  + 'Source verification and independent review remain open.', '']
     order = ['notation', 'numbers', 'algebra', 'geometry', 'analysis', 'discrete', 'logic',
              'order', 'probability', 'statistics', 'design', 'information', 'computation',
              'dynamics', 'neuroscience', 'thermodynamics', 'physics', 'history']

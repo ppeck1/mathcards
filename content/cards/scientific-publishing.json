@@ -1,0 +1,614 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:scientific-publishing",
+  "slug": "scientific-publishing",
+  "type": "concept",
+  "title": "Scientific publishing",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "scientific publishing"
+  ],
+  "branches": [
+    "history"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What must a published claim include for someone else to check it?",
+  "meaning": "Scientific publishing records and communicates claims together with their supporting reasoning, methods, and evidence. A checkable claim names assumptions, inputs, and limitations. Publication or numerical agreement alone does not establish proof, priority, or universal reliability.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:expected-value",
+      "math:concept:variance"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional editor receives a short mathematical result, a data summary, and a computation log. For each, identify the missing information that prevents a reader from checking the claim.",
+    "formal_latex": "\\mathrm{claim}+\\mathrm{assumptions}+\\mathrm{evidence}\\longrightarrow\\mathrm{checkable\\ record}",
+    "signature": {},
+    "conditions": [
+      "The editorial examples are invented and name no journal policies or historical events.",
+      "A numerical check and a deductive proof support different types of claim.",
+      "Reproduction requires the relevant data, procedure, and conventions."
+    ],
+    "domain_notes": "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:scientific-publishing"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Scientific publishing",
+    "expression_latex": "\\mathrm{claim}+\\mathrm{assumptions}+\\mathrm{evidence}\\longrightarrow\\mathrm{checkable\\ record}",
+    "formation_rule": "Scientific publishing records and communicates claims together with their supporting reasoning, methods, and evidence. A checkable claim names assumptions, inputs, and limitations. Publication or numerical agreement alone does not establish proof, priority, or universal reliability.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [],
+    "ast": {
+      "id": "ast:scientific-publishing:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\mathrm{claim}+\\mathrm{assumptions}+\\mathrm{evidence}\\longrightarrow\\mathrm{checkable\\ record}",
+          "scope_ref": "scope:scientific-publishing"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:scientific-publishing",
+          "kind": "guidedConcept",
+          "domain_condition": "The editorial examples are invented and name no journal policies or historical events. A numerical check and a deductive proof support different types of claim. Reproduction requires the relevant data, procedure, and conventions."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Specify whether the result is exact, approximate, empirical, or conjectural.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The editorial examples are invented and name no journal policies or historical events. A numerical check and a deductive proof support different types of claim. Reproduction requires the relevant data, procedure, and conventions.",
+      "derivation": "\\sqrt2\\approx1.4142"
+    },
+    {
+      "claim": "The same data can support different summaries under different definitions.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The editorial examples are invented and name no journal policies or historical events. A numerical check and a deductive proof support different types of claim. Reproduction requires the relevant data, procedure, and conventions.",
+      "derivation": "\\mathrm{population\\ variance}\\ne\\mathrm{sample\\ variance}"
+    },
+    {
+      "claim": "Inputs, procedures, and versions make a computation independently inspectable.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The editorial examples are invented and name no journal policies or historical events. A numerical check and a deductive proof support different types of claim. Reproduction requires the relevant data, procedure, and conventions.",
+      "derivation": "\\mathrm{inputs}+\\mathrm{procedure}\\longrightarrow\\mathrm{reported\\ result}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:scientific-publishing:case-1",
+      "title": "Approximation is not proof",
+      "role": "original_guided_example",
+      "question": "Approximation is not proof",
+      "setting": "A fictional editor receives a short mathematical result, a data summary, and a computation log. For each, identify the missing information that prevents a reader from checking the claim.",
+      "assumptions": [
+        "Use exactly the stated case givens: A note reports√2≈1.4142."
+      ],
+      "inputs": {
+        "description": "A note reports√2≈1.4142."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1.4142²=1.99996164",
+          "reason": "Squaring checks numerical closeness."
+        },
+        {
+          "index": 2,
+          "expression": "1.99996164≠2",
+          "reason": "The decimal is not an exact square root."
+        }
+      ],
+      "result": {
+        "conclusion": "A useful approximation, not an exact identity."
+      },
+      "interpretation": "A publication should label approximation and error honestly.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A useful approximation, not an exact identity."
+      },
+      "limits": "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The editorial examples are invented and name no journal policies or historical events.",
+        "A numerical check and a deductive proof support different types of claim.",
+        "Reproduction requires the relevant data, procedure, and conventions."
+      ]
+    },
+    {
+      "id": "math:example:scientific-publishing:case-2",
+      "title": "Name the denominator",
+      "role": "original_guided_example",
+      "question": "Name the denominator",
+      "setting": "A fictional editor receives a short mathematical result, a data summary, and a computation log. For each, identify the missing information that prevents a reader from checking the claim.",
+      "assumptions": [
+        "Use exactly the stated case givens: Data2,4; mean3."
+      ],
+      "inputs": {
+        "description": "Data2,4; mean3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Squared deviations sum to1+1=2",
+          "reason": "Compute the common numerator."
+        },
+        {
+          "index": 2,
+          "expression": "Population variance2/2=1; sample variance2/(2−1)=2",
+          "reason": "The denominator follows the chosen definition."
+        }
+      ],
+      "result": {
+        "conclusion": "Two different named summaries."
+      },
+      "interpretation": "A reported variance without its convention is ambiguous.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Two different named summaries."
+      },
+      "limits": "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The editorial examples are invented and name no journal policies or historical events.",
+        "A numerical check and a deductive proof support different types of claim.",
+        "Reproduction requires the relevant data, procedure, and conventions."
+      ]
+    },
+    {
+      "id": "math:example:scientific-publishing:case-3",
+      "title": "Missing input",
+      "role": "original_guided_example",
+      "question": "Missing input",
+      "setting": "A fictional editor receives a short mathematical result, a data summary, and a computation log. For each, identify the missing information that prevents a reader from checking the claim.",
+      "assumptions": [
+        "Use exactly the stated case givens: A report says the average is5 but supplies no observations or weights."
+      ],
+      "inputs": {
+        "description": "A report says the average is5 but supplies no observations or weights."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Many datasets can have mean5",
+          "reason": "The output does not identify the data."
+        },
+        {
+          "index": 2,
+          "expression": "Without the inputs or a sufficient record, the arithmetic cannot be reproduced",
+          "reason": "A reader cannot check which calculation was done."
+        }
+      ],
+      "result": {
+        "conclusion": "The record is incomplete."
+      },
+      "interpretation": "Checkability requires more than a final number.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The record is incomplete."
+      },
+      "limits": "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The editorial examples are invented and name no journal policies or historical events.",
+        "A numerical check and a deductive proof support different types of claim.",
+        "Reproduction requires the relevant data, procedure, and conventions."
+      ]
+    },
+    {
+      "id": "math:example:scientific-publishing:case-4",
+      "title": "Round at different stages",
+      "role": "original_guided_example",
+      "question": "Round at different stages",
+      "setting": "A fictional editor receives a short mathematical result, a data summary, and a computation log. For each, identify the missing information that prevents a reader from checking the claim.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compute the sum (1/3+1/3+1/3), either rounding each term to 0.33 or rounding only at the end."
+      ],
+      "inputs": {
+        "description": "Compute the sum (1/3+1/3+1/3), either rounding each term to 0.33 or rounding only at the end."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0.33+0.33+0.33=0.99",
+          "reason": "Intermediate rounding accumulates error."
+        },
+        {
+          "index": 2,
+          "expression": "The exact sum is 1; rounded to two decimal places, it is 1.00",
+          "reason": "Exact addition followed by rounding differs."
+        }
+      ],
+      "result": {
+        "conclusion": "Reported outputs0.99 and1.00."
+      },
+      "interpretation": "A computation record should specify relevant numerical conventions.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Reported outputs0.99 and1.00."
+      },
+      "limits": "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The editorial examples are invented and name no journal policies or historical events.",
+        "A numerical check and a deductive proof support different types of claim.",
+        "Reproduction requires the relevant data, procedure, and conventions."
+      ]
+    },
+    {
+      "id": "math:example:scientific-publishing:case-5",
+      "title": "A proof does not date itself",
+      "role": "original_guided_example",
+      "question": "A proof does not date itself",
+      "setting": "A fictional editor receives a short mathematical result, a data summary, and a computation log. For each, identify the missing information that prevents a reader from checking the claim.",
+      "assumptions": [
+        "Use exactly the stated case givens: An anonymous note contains a valid proof of a toy statement; provenance is absent."
+      ],
+      "inputs": {
+        "description": "An anonymous note contains a valid proof of a toy statement; provenance is absent."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "The reasoning can establish the stated mathematical implication",
+          "reason": "Its logical validity concerns content."
+        },
+        {
+          "index": 2,
+          "expression": "No evidence establishes when or by whom it was written",
+          "reason": "Priority is a different historical question."
+        }
+      ],
+      "result": {
+        "conclusion": "Mathematical correctness does not establish authorship."
+      },
+      "interpretation": "Publishing evidence needs claim-specific forms of checking.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Mathematical correctness does not establish authorship."
+      },
+      "limits": "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The editorial examples are invented and name no journal policies or historical events.",
+        "A numerical check and a deductive proof support different types of claim.",
+        "Reproduction requires the relevant data, procedure, and conventions."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-scientific-publishing-reproducible-record",
+      "title": "Reproducible record",
+      "definition": "Information sufficient to repeat or inspect a stated procedure under its conditions.",
+      "example": "Inputs and rounding rules accompany a numerical result.",
+      "symbols": []
+    },
+    {
+      "id": "local-scientific-publishing-claim-type",
+      "title": "Claim type",
+      "definition": "The kind of assertion being made, such as exact, approximate, or empirical.",
+      "example": "A decimal approximation differs from an identity.",
+      "symbols": []
+    },
+    {
+      "id": "local-scientific-publishing-provenance",
+      "title": "Provenance",
+      "definition": "Evidence about the origin and custody of a record.",
+      "example": "An undated anonymous proof has unresolved provenance.",
+      "symbols": []
+    },
+    {
+      "id": "local-scientific-publishing-method-disclosure",
+      "title": "Method disclosure",
+      "definition": "Stating how a result was obtained and which conventions were used.",
+      "example": "A variance report names its denominator.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:expected-value",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:variance",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:scientific-publishing",
+    "renderer_id": "scientific-publishing-visual-model",
+    "renderer_version": "1",
+    "model_id": "scientific-publishing-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:scientific-publishing:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Approximation is not proof",
+          "case-2": "Name the denominator",
+          "case-3": "Missing input",
+          "case-4": "Round at different stages",
+          "case-5": "A proof does not date itself"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What must a published claim include for someone else to check it?",
+      "answer": "Scientific publishing records and communicates claims together with their supporting reasoning, methods, and evidence. A checkable claim names assumptions, inputs, and limitations. Publication or numerical agreement alone does not establish proof, priority, or universal reliability."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Approximation is not proof",
+      "mapping": "A publication should label approximation and error honestly.",
+      "limitations": "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:scientific-publishing:case-1"
+    },
+    {
+      "context": "Name the denominator",
+      "mapping": "A reported variance without its convention is ambiguous.",
+      "limitations": "No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:scientific-publishing:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:scientific-publishing"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

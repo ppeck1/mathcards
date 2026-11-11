@@ -146,7 +146,7 @@
         },
         "signature": {
           "type": "object",
-          "minProperties": 1,
+          "minProperties": 0,
           "additionalProperties": {
             "type": "string",
             "minLength": 1
@@ -231,7 +231,7 @@
             ],
             "additionalProperties": false
           },
-          "minItems": 1
+          "minItems": 0
         },
         "ast": {
           "type": "object",
@@ -1148,7 +1148,199 @@
             "channel-capacity-visual-model",
             "hamming-code-visual-model",
             "photon-energy-visual-model",
-            "time-dilation-visual-model"
+            "time-dilation-visual-model",
+            "degrees-of-freedom-visual-model",
+            "multiple-comparisons-visual-model",
+            "split-plot-designs-visual-model",
+            "covariance-analysis-visual-model",
+            "unbalanced-designs-visual-model",
+            "multiple-regression-visual-model",
+            "partial-correlation-visual-model",
+            "orthogonal-comparisons-visual-model",
+            "latin-square-designs-visual-model",
+            "matrix-regression-visual-model",
+            "linear-associators-visual-model",
+            "hopfield-networks-visual-model",
+            "boltzmann-machines-visual-model",
+            "competitive-learning-visual-model",
+            "recurrent-networks-visual-model",
+            "membrane-potentials-visual-model",
+            "neural-circuits-visual-model",
+            "distributed-representation-visual-model",
+            "stereo-vision-visual-model",
+            "vector-coding-visual-model",
+            "hippocampus-visual-model",
+            "sensorimotor-integration-visual-model",
+            "vestibulo-ocular-reflex-visual-model",
+            "neural-oscillators-visual-model",
+            "neurobiological-measurement-visual-model",
+            "levels-of-organization-visual-model",
+            "statistical-quality-control-visual-model",
+            "symbol-history-visual-model",
+            "greek-letters-visual-model",
+            "variables-visual-model",
+            "decimal-notation-visual-model",
+            "arithmetic-operators-visual-model",
+            "equality-visual-model",
+            "inequalities-visual-model",
+            "grouping-symbols-visual-model",
+            "delta-notation-visual-model",
+            "infinity-notation-visual-model",
+            "summation-notation-visual-model",
+            "einstein-summation-visual-model",
+            "proof-completion-notation-visual-model",
+            "real-numbers-visual-model",
+            "euler-number-visual-model",
+            "algebraic-symbolism-visual-model",
+            "roots-visual-model",
+            "scientific-publishing-visual-model",
+            "notation-development-visual-model",
+            "cubic-equations-visual-model",
+            "quartic-equations-visual-model",
+            "quintic-equations-visual-model",
+            "galois-theory-visual-model",
+            "parallel-postulate-visual-model",
+            "space-filling-curves-visual-model",
+            "mathematical-paradoxes-visual-model",
+            "game-of-life-visual-model",
+            "mechanical-computation-visual-model",
+            "electronic-computation-visual-model",
+            "historical-cryptography-visual-model",
+            "mathematical-platonism-visual-model",
+            "history-of-mathematics-visual-model",
+            "transcendence-visual-model",
+            "fermat-problems-visual-model",
+            "fourier-analysis-visual-model",
+            "combinatorial-designs-visual-model",
+            "non-euclidean-geometry-visual-model",
+            "set-theoretic-foundations-visual-model",
+            "incompleteness-visual-model",
+            "intuitionism-visual-model",
+            "game-theory-visual-model",
+            "public-key-cryptography-visual-model",
+            "electromagnetism-visual-model",
+            "free-lattices-visual-model",
+            "sublattices-visual-model",
+            "ideals-and-filters-visual-model",
+            "lattice-homomorphisms-visual-model",
+            "congruences-visual-model",
+            "lattice-identities-visual-model",
+            "representation-theorems-visual-model",
+            "free-distributive-products-visual-model",
+            "pseudocomplements-visual-model",
+            "stone-algebras-visual-model",
+            "injective-algebras-visual-model",
+            "algebraic-structures-visual-model",
+            "categorical-concepts-visual-model",
+            "topological-representation-visual-model",
+            "reaction-heat-visual-model",
+            "third-law-visual-model",
+            "chemical-potential-visual-model",
+            "fugacity-visual-model",
+            "equilibrium-constants-visual-model",
+            "solutions-visual-model",
+            "ideal-solutions-visual-model",
+            "dilute-solutions-visual-model",
+            "activity-visual-model",
+            "activity-coefficients-visual-model",
+            "nonelectrolytes-visual-model",
+            "electrolytes-visual-model",
+            "electrode-potentials-visual-model",
+            "galvanic-cells-visual-model",
+            "solution-thermal-properties-visual-model",
+            "solid-liquid-equilibria-visual-model",
+            "near-equilibrium-irreversibility-visual-model",
+            "steady-states-visual-model",
+            "surface-effects-visual-model",
+            "external-fields-visual-model",
+            "vaporization-visual-model",
+            "multicomponent-systems-visual-model",
+            "low-temperature-substances-visual-model",
+            "fluid-properties-visual-model",
+            "debye-functions-visual-model",
+            "statistical-mechanics-visual-model",
+            "heat-engines-visual-model",
+            "heat-pumps-visual-model",
+            "thermodynamic-cycles-visual-model",
+            "flow-processes-visual-model",
+            "gravitational-fields-visual-model",
+            "centrifugal-fields-visual-model",
+            "electric-and-magnetic-fields-visual-model",
+            "communication-history-visual-model",
+            "oral-communication-visual-model",
+            "writing-systems-visual-model",
+            "dictionaries-visual-model",
+            "telegraphy-visual-model",
+            "biological-information-visual-model",
+            "memes-visual-model",
+            "randomness-visual-model",
+            "physical-information-visual-model",
+            "information-overload-visual-model",
+            "knowledge-organization-visual-model",
+            "computing-history-visual-model",
+            "compression-visual-model",
+            "algorithmic-information-visual-model",
+            "maxwell-demon-visual-model",
+            "landauer-principle-visual-model",
+            "genetic-code-visual-model",
+            "observations-visual-model",
+            "normal-sampling-visual-model",
+            "two-sample-comparisons-visual-model",
+            "categorical-data-visual-model",
+            "finite-population-sampling-visual-model",
+            "experimental-design-visual-model",
+            "replication-visual-model",
+            "multiway-classification-visual-model",
+            "factorial-experiments-visual-model",
+            "computable-functions-visual-model",
+            "network-learning-visual-model",
+            "optimization-visual-model",
+            "neurons-visual-model",
+            "synapses-visual-model",
+            "visual-perception-visual-model",
+            "learning-and-memory-visual-model",
+            "synaptic-plasticity-visual-model",
+            "neuron-models-visual-model",
+            "descriptive-statistics-visual-model",
+            "point-estimation-visual-model",
+            "paired-comparisons-visual-model",
+            "sample-spaces-visual-model",
+            "events-visual-model",
+            "independence-visual-model",
+            "central-limit-theorem-visual-model",
+            "absolute-value-visual-model",
+            "powers-and-subscripts-visual-model",
+            "zero-visual-model",
+            "negative-numbers-visual-model",
+            "vector-calculus-visual-model",
+            "cardinality-visual-model",
+            "infinite-sets-visual-model",
+            "trigonometry-visual-model",
+            "euclidean-geometry-visual-model",
+            "prime-conjectures-visual-model",
+            "calculus-visual-model",
+            "analytic-geometry-visual-model",
+            "topology-visual-model",
+            "catastrophe-theory-visual-model",
+            "complexity-visual-model",
+            "mechanics-visual-model",
+            "quantum-theory-visual-model",
+            "order-diagrams-visual-model",
+            "duality-visual-model",
+            "boolean-algebras-visual-model",
+            "state-functions-visual-model",
+            "first-law-visual-model",
+            "heat-and-work-visual-model",
+            "second-law-visual-model",
+            "real-gases-visual-model",
+            "molecular-thermodynamics-visual-model",
+            "entropy-and-probability-visual-model",
+            "information-theory-visual-model",
+            "information-and-entropy-visual-model",
+            "symbolic-logic-visual-model",
+            "bits-visual-model",
+            "coding-visual-model",
+            "noise-visual-model"
           ]
         },
         "renderer_version": {
@@ -1341,6 +1533,12 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "mode": {
+          "enum": [
+            "quantitative",
+            "guided"
+          ]
         }
       },
       "required": [
@@ -1464,6 +1662,46 @@
         "minLength": 1
       },
       "minItems": 1
+    },
+    "glossary": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "definition",
+          "example",
+          "symbols"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "example": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbols": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "required": [
@@ -1497,5 +1735,55 @@
     "review_gaps",
     "change_log"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "interactive": {
+            "properties": {
+              "mode": {
+                "const": "guided"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "interactive": {
+            "properties": {
+              "mode": {
+                "const": "guided"
+              }
+            }
+          }
+        },
+        "required": [
+          "glossary"
+        ]
+      },
+      "else": {
+        "properties": {
+          "grammar": {
+            "properties": {
+              "symbols": {
+                "minItems": 1
+              }
+            }
+          },
+          "definition": {
+            "properties": {
+              "signature": {
+                "minProperties": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

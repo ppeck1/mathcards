@@ -113,6 +113,7 @@ test('vector products consume the vector operation without adding scalar multipl
   }
   assert.deepEqual(slugs(index.get('cross-product')), [
     'cross-product',
+    'electric-and-magnetic-fields',
     'scalar-triple-product',
     'spatial-cross-product',
     'torque'
@@ -181,7 +182,10 @@ test('chart dimensions, ambient coordinates and pole labels do not borrow each o
   );
   assert.ok(!index.search('S²').some(entry => entry.id === 'square' || entry.id === 'exponent'));
   assert.deepEqual(slugs(index.get('sphere-latitude')), ['sphere-manifold']);
-  assert.deepEqual(slugs(index.get('sphere-longitude')), ['sphere-manifold']);
+  assert.deepEqual(slugs(index.get('sphere-longitude')), [
+    'non-euclidean-geometry',
+    'sphere-manifold'
+  ]);
   assert.deepEqual(slugs(index.get('chart-ambient-coordinate')), [
     'circle-manifold',
     'sphere-manifold'

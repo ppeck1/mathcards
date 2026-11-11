@@ -16,6 +16,7 @@ const Bindings = require('../src/symbol-bindings.js');
 const Previews = require('../src/card-previews.js');
 const Index = require('../src/math-index.js');
 const Terms = require('../src/math-terms.js');
+const Guides = require('../src/local-completion.js');
 
 test('every calculation stage activates a real mark in each new story scene', () => {
   for (const slug of [
@@ -156,14 +157,44 @@ const alternative = (module, card) => {
 };
 
 test('the thirty-seven roadmap-gap lessons join the host in explicit family order with independent slots', () => {
-  assert.deepEqual(Metadata.ids.slice(-ids.length), ids);
+  const priorFamilies = Metadata.ids.slice(0, -Guides.ids.length);
+  assert.deepEqual(
+    priorFamilies.slice(-ids.length),
+    ids,
+    'The original thirty-seven lessons retain their contiguous family order before the guided expansion'
+  );
+  assert.deepEqual(
+    Metadata.ids.slice(-Guides.ids.length),
+    Guides.ids,
+    'The full guided catalog follows the prior families in its declared order'
+  );
+  assert.equal(
+    new Set(Metadata.ids).size,
+    Metadata.ids.length,
+    'Metadata never duplicates an installed concept'
+  );
+  assert.deepEqual(
+    Object.keys(Metadata.bindings).sort(),
+    [...Metadata.ids].sort(),
+    'Every metadata concept has its own symbol-binding record'
+  );
+  assert.deepEqual(
+    Object.keys(Metadata.ports).sort(),
+    [...Metadata.ids].sort(),
+    'Every metadata concept has its own port record'
+  );
   assert.deepEqual(
     Modules.list()
-      .slice(-ids.length)
+      .slice(-Metadata.ids.length)
       .map(module => module.id),
-    ids
+    Metadata.ids,
+    'Every continuation family, including the guided catalog, joins the module host in metadata order'
   );
-  assert.deepEqual(Previews.list().slice(-ids.length), ids);
+  assert.deepEqual(
+    Previews.list().slice(-Metadata.ids.length),
+    Metadata.ids,
+    'Previews retain the same complete family order'
+  );
   for (const canonical of cards) {
     const id = canonical.slug,
       module = Modules.get(id),

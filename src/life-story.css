@@ -104,3 +104,8 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
  .life-story-host[data-presentation=compact] .life-controls{padding-top:12px}
  .card-layout-compact .outline{padding-bottom:12px}
 }
+
+.life-choice{display:block;font-size:13px;color:#c6e1e1;margin:0 0 12px}.life-choice select{display:block;width:100%;min-height:44px;margin-top:6px;border:1px solid #557b80;border-radius:8px;background:#193440;color:#eff7f4;padding:8px;font:inherit}.guided-case-context{padding:12px 14px;margin:12px 0;border-left:3px solid #649b8b;background:#eef2e8}.guided-case-context p{margin-bottom:0}.formula-lines>span{display:block;margin:4px 0}
+.life-story-host[data-presentation=compact] .life-choice{grid-column:1/-1}
+
+.life-story-host[data-guided=true] .life-controls{display:block}

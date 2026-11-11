@@ -16,7 +16,7 @@ test('every canonical headline is deterministically compiled to annotated native
  assert.equal(data.formatVersion,1);assert.deepEqual(data.compiler,{name:'Temml',version:'0.13.5'});
  assert.deepEqual(Object.keys(data.bySlug).sort(),cards.map(card=>card.slug).sort());
  assert.deepEqual(Compiler.compile([...cards].reverse()),data);
- for(const card of cards){const markup=data.bySlug[card.slug];assert.match(markup,/^<math [^>]*xmlns="http:\/\/www\.w3\.org\/1998\/Math\/MathML"/);assert.match(markup,/<mi[ >]/,card.slug+' has structured mathematical identifiers');const annotation=markup.match(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/)?.[1];assert.equal(decode(annotation),card.definition.formal_latex,card.slug);assert.doesNotMatch(markup,/tml-error|<script|<iframe|<img/i);}
+ for(const card of cards){const markup=data.bySlug[card.slug];assert.match(markup,/^<math [^>]*xmlns="http:\/\/www\.w3\.org\/1998\/Math\/MathML"/);assert.match(markup,card.interactive?.mode==='guided'?/<m(?:i|n|o|text)[ >]/:/<mi[ >]/,card.slug+' has structured mathematics or an explicit conceptual statement');const annotation=markup.match(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/)?.[1];assert.equal(decode(annotation),card.definition.formal_latex,card.slug);assert.doesNotMatch(markup,/tml-error|<script|<iframe|<img/i);}
 });
 
 test('fractions, indices, sums, matrices and quantifiers retain mathematical structure',()=>{

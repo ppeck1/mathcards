@@ -1,0 +1,646 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:public-key-cryptography",
+  "slug": "public-key-cryptography",
+  "type": "concept",
+  "title": "Public-key cryptography",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "public key cryptography"
+  ],
+  "branches": [
+    "computation"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can a public operation have a separately held inverse?",
+  "meaning": "Public-key cryptography separates a publicly described operation from secret information used to invert or authenticate it. A tiny RSA arithmetic example demonstrates the distinction between keys and modular exponentiation. The example is deliberately insecure: real schemes require large validated parameters, appropriate encodings, and reviewed protocols.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:modular-arithmetic",
+      "math:concept:prime-factorization"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A puzzle mailbox publishes a cubing rule modulo 33. A sender transforms a number using that public rule; the receiver uses a private exponent to recover the original residue.",
+    "formal_latex": "n=33,\\quad e=3,\\quad d=7,\\qquad c=m^e\\bmod n,\\quad m=c^d\\bmod n",
+    "signature": {
+      "n": "toy modulus 3 times 11",
+      "e": "public exponent",
+      "d": "private exponent",
+      "m": "message residue from 0 to 32",
+      "c": "ciphertext residue"
+    },
+    "conditions": [
+      "The toy modulus is the product of distinct primes 3 and 11.",
+      "The exponents satisfy 3×7=21≡1 modulo 20.",
+      "Raw deterministic RSA with these tiny parameters provides no practical security."
+    ],
+    "domain_notes": "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:public-key-cryptography"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Public-key cryptography",
+    "expression_latex": "n=33,\\quad e=3,\\quad d=7,\\qquad c=m^e\\bmod n,\\quad m=c^d\\bmod n",
+    "formation_rule": "Public-key cryptography separates a publicly described operation from secret information used to invert or authenticate it. A tiny RSA arithmetic example demonstrates the distinction between keys and modular exponentiation. The example is deliberately insecure: real schemes require large validated parameters, appropriate encodings, and reviewed protocols.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "n",
+        "role": "toy modulus 3 times 11",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "e",
+        "role": "public exponent",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "d",
+        "role": "private exponent",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "m",
+        "role": "message residue from 0 to 32",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "c",
+        "role": "ciphertext residue",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:public-key-cryptography:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "n=33,\\quad e=3,\\quad d=7,\\qquad c=m^e\\bmod n,\\quad m=c^d\\bmod n",
+          "scope_ref": "scope:public-key-cryptography"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:public-key-cryptography",
+          "kind": "guidedConcept",
+          "domain_condition": "The toy modulus is the product of distinct primes 3 and 11. The exponents satisfy 3×7=21≡1 modulo 20. Raw deterministic RSA with these tiny parameters provides no practical security."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "The public pair is (33,3); the private exponent is 7.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The toy modulus is the product of distinct primes 3 and 11. The exponents satisfy 3×7=21≡1 modulo 20. Raw deterministic RSA with these tiny parameters provides no practical security.",
+      "derivation": "3\\cdot7\\equiv1\\pmod{20}"
+    },
+    {
+      "claim": "Raise the message to the public exponent and reduce.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The toy modulus is the product of distinct primes 3 and 11. The exponents satisfy 3×7=21≡1 modulo 20. Raw deterministic RSA with these tiny parameters provides no practical security.",
+      "derivation": "c=m^3\\bmod33"
+    },
+    {
+      "claim": "For this toy key, the private exponent recovers residues.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The toy modulus is the product of distinct primes 3 and 11. The exponents satisfy 3×7=21≡1 modulo 20. Raw deterministic RSA with these tiny parameters provides no practical security.",
+      "derivation": "m=c^7\\bmod33"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:public-key-cryptography:case-1",
+      "title": "Encrypt four",
+      "role": "original_guided_example",
+      "question": "Encrypt four",
+      "setting": "A puzzle mailbox publishes a cubing rule modulo 33. A sender transforms a number using that public rule; the receiver uses a private exponent to recover the original residue.",
+      "assumptions": [
+        "Use exactly the stated case givens: n=33,e=3,d=7; message4."
+      ],
+      "inputs": {
+        "description": "n=33,e=3,d=7; message4."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "4³=64; 64 mod33=31",
+          "reason": "Apply the public exponent."
+        },
+        {
+          "index": 2,
+          "expression": "31⁷ mod33=4",
+          "reason": "Apply the private exponent to that residue."
+        }
+      ],
+      "result": {
+        "conclusion": "Message4 is recovered."
+      },
+      "interpretation": "The two modular operations are paired under this key.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Message4 is recovered."
+      },
+      "limits": "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The toy modulus is the product of distinct primes 3 and 11.",
+        "The exponents satisfy 3×7=21≡1 modulo 20.",
+        "Raw deterministic RSA with these tiny parameters provides no practical security."
+      ]
+    },
+    {
+      "id": "math:example:public-key-cryptography:case-2",
+      "title": "Encrypt two",
+      "role": "original_guided_example",
+      "question": "Encrypt two",
+      "setting": "A puzzle mailbox publishes a cubing rule modulo 33. A sender transforms a number using that public rule; the receiver uses a private exponent to recover the original residue.",
+      "assumptions": [
+        "Use exactly the stated case givens: Same key; message2."
+      ],
+      "inputs": {
+        "description": "Same key; message2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "2³ mod33=8",
+          "reason": "Cubing gives the ciphertext."
+        },
+        {
+          "index": 2,
+          "expression": "8⁷ mod33=2",
+          "reason": "The inverse exponent returns the message."
+        }
+      ],
+      "result": {
+        "conclusion": "Ciphertext8 recovers2."
+      },
+      "interpretation": "The rule applies to another residue without a new key.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Ciphertext8 recovers2."
+      },
+      "limits": "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The toy modulus is the product of distinct primes 3 and 11.",
+        "The exponents satisfy 3×7=21≡1 modulo 20.",
+        "Raw deterministic RSA with these tiny parameters provides no practical security."
+      ]
+    },
+    {
+      "id": "math:example:public-key-cryptography:case-3",
+      "title": "A fixed message",
+      "role": "original_guided_example",
+      "question": "A fixed message",
+      "setting": "A puzzle mailbox publishes a cubing rule modulo 33. A sender transforms a number using that public rule; the receiver uses a private exponent to recover the original residue.",
+      "assumptions": [
+        "Use exactly the stated case givens: Same key; message10."
+      ],
+      "inputs": {
+        "description": "Same key; message10."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "10³=1000; 1000 mod33=10",
+          "reason": "This residue maps to itself."
+        },
+        {
+          "index": 2,
+          "expression": "10⁷ mod33=10",
+          "reason": "The inverse also leaves it fixed."
+        }
+      ],
+      "result": {
+        "conclusion": "Ciphertext equals message10."
+      },
+      "interpretation": "Encryption does not imply every possible input changes appearance.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Ciphertext equals message10."
+      },
+      "limits": "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The toy modulus is the product of distinct primes 3 and 11.",
+        "The exponents satisfy 3×7=21≡1 modulo 20.",
+        "Raw deterministic RSA with these tiny parameters provides no practical security."
+      ]
+    },
+    {
+      "id": "math:example:public-key-cryptography:case-4",
+      "title": "Deterministic repetition",
+      "role": "original_guided_example",
+      "question": "Deterministic repetition",
+      "setting": "A puzzle mailbox publishes a cubing rule modulo 33. A sender transforms a number using that public rule; the receiver uses a private exponent to recover the original residue.",
+      "assumptions": [
+        "Use exactly the stated case givens: Same public key; send message4 twice."
+      ],
+      "inputs": {
+        "description": "Same public key; send message4 twice."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "4³ mod33=31 for the first message",
+          "reason": "The operation has no randomness."
+        },
+        {
+          "index": 2,
+          "expression": "4³ mod33=31 for the second message",
+          "reason": "Identical inputs repeat the ciphertext."
+        }
+      ],
+      "result": {
+        "conclusion": "Both ciphertexts equal31."
+      },
+      "interpretation": "A complete secure encryption scheme needs more than this raw deterministic map.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Both ciphertexts equal31."
+      },
+      "limits": "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The toy modulus is the product of distinct primes 3 and 11.",
+        "The exponents satisfy 3×7=21≡1 modulo 20.",
+        "Raw deterministic RSA with these tiny parameters provides no practical security."
+      ]
+    },
+    {
+      "id": "math:example:public-key-cryptography:case-5",
+      "title": "A raw signature illustration",
+      "role": "original_guided_example",
+      "question": "A raw signature illustration",
+      "setting": "A puzzle mailbox publishes a cubing rule modulo 33. A sender transforms a number using that public rule; the receiver uses a private exponent to recover the original residue.",
+      "assumptions": [
+        "Use exactly the stated case givens: Same toy key; representative4."
+      ],
+      "inputs": {
+        "description": "Same toy key; representative4."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "4⁷ mod33=16",
+          "reason": "Apply the private exponent to a representative."
+        },
+        {
+          "index": 2,
+          "expression": "16³ mod33=4",
+          "reason": "The public exponent checks that representative."
+        }
+      ],
+      "result": {
+        "conclusion": "The arithmetic check returns4."
+      },
+      "interpretation": "This illustrates the algebra only; raw RSA is not a safe signature protocol.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The arithmetic check returns4."
+      },
+      "limits": "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The toy modulus is the product of distinct primes 3 and 11.",
+        "The exponents satisfy 3×7=21≡1 modulo 20.",
+        "Raw deterministic RSA with these tiny parameters provides no practical security."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-public-key-cryptography-public-key",
+      "title": "Public key",
+      "definition": "Information intended to be shared for a cryptographic operation.",
+      "example": "The toy public key is modulus33 and exponent3.",
+      "symbols": []
+    },
+    {
+      "id": "local-public-key-cryptography-private-key",
+      "title": "Private key",
+      "definition": "Secret information required by the intended inverse or authentication operation.",
+      "example": "The toy inverse exponent is7.",
+      "symbols": []
+    },
+    {
+      "id": "local-public-key-cryptography-modular-exponentiation",
+      "title": "Modular exponentiation",
+      "definition": "Exponentiation whose result is reduced to a residue.",
+      "example": "4³ modulo33 is31.",
+      "symbols": []
+    },
+    {
+      "id": "local-public-key-cryptography-encoding",
+      "title": "Encoding for a protocol",
+      "definition": "A specified transformation from a message into the objects operated on by a protocol.",
+      "example": "Real cryptographic messages require a reviewed encoding, not an arbitrary raw integer.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:modular-arithmetic",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:prime-factorization",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:public-key-cryptography",
+    "renderer_id": "public-key-cryptography-visual-model",
+    "renderer_version": "1",
+    "model_id": "public-key-cryptography-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:public-key-cryptography:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Encrypt four",
+          "case-2": "Encrypt two",
+          "case-3": "A fixed message",
+          "case-4": "Deterministic repetition",
+          "case-5": "A raw signature illustration"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can a public operation have a separately held inverse?",
+      "answer": "Public-key cryptography separates a publicly described operation from secret information used to invert or authenticate it. A tiny RSA arithmetic example demonstrates the distinction between keys and modular exponentiation. The example is deliberately insecure: real schemes require large validated parameters, appropriate encodings, and reviewed protocols."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Encrypt four",
+      "mapping": "The two modular operations are paired under this key.",
+      "limitations": "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:public-key-cryptography:case-1"
+    },
+    {
+      "context": "Encrypt two",
+      "mapping": "The rule applies to another residue without a new key.",
+      "limitations": "The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:public-key-cryptography:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:public-key-cryptography"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

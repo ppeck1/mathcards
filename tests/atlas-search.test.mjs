@@ -68,13 +68,14 @@ test('results and search markup stay accessible and escape authored text',()=>{
   assert.match(model.resultsMarkup('nothing'),/No matches yet/);
 });
 
-test('two-letter forms retain matrix and actual network meanings in shared results and URLs',()=>{
+test('two-letter forms retain matrix, network and literal-string meanings with their actual card links',()=>{
   for(const token of ['AB','BA']){
-    const network=token==='AB';
-    assert.deepEqual(realSearch.search(token,{kind:'card'}).map(hit=>hit.id),network?['matrix-product','minimum-spanning-tree']:['matrix-product']);
-    const definitions=realSearch.search(token,{kind:'term'});assert.deepEqual(definitions.map(hit=>hit.id),network?['matrix-product','minimum-spanning-tree-station-labels']:['matrix-product']);
-    assert.equal(definitions[0].href,'#index/matrix-product/search/'+token);
-    assert.deepEqual(realSearch.search(token,{kind:'area'}).map(hit=>hit.id),network?['structures:linear-algebra','computation:graphs-and-networks','computation:algorithms']:['structures:linear-algebra'],'Notation locates areas containing actual card usage rather than English substrings');
+    const ab=token==='AB';
+    assert.deepEqual(realSearch.search(token,{kind:'card'}).map(hit=>hit.id).sort(),ab?['algebraic-structures','matrix-product','minimum-spanning-tree','telegraphy','writing-systems']:['algebraic-structures','matrix-product','writing-systems']);
+    const definitions=realSearch.search(token,{kind:'term'});
+    assert.deepEqual(definitions.map(hit=>hit.id).sort(),(ab?['matrix-product','minimum-spanning-tree-station-labels','local-symbol-writing-systems-4','local-symbol-telegraphy-5','local-symbol-algebraic-structures-3']:['matrix-product','local-symbol-writing-systems-5','local-symbol-algebraic-structures-4']).sort());
+    assert.equal(definitions.find(hit=>hit.id==='matrix-product').href,'#index/matrix-product/search/'+token);
+    assert.deepEqual(realSearch.search(token,{kind:'area'}).map(hit=>hit.id).sort(),(ab?['structures:algebraic-rules','structures:linear-algebra','computation:graphs-and-networks','computation:algorithms']:['structures:algebraic-rules','structures:linear-algebra','computation:graphs-and-networks']).sort());
   }
 });
 

@@ -1,0 +1,687 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:two-sample-comparisons",
+  "slug": "two-sample-comparisons",
+  "type": "concept",
+  "title": "Two-sample comparisons",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "two sample comparisons"
+  ],
+  "branches": [
+    "statistics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What does a difference of sample means compare, and how does its uncertainty combine?",
+  "meaning": "A two-sample mean comparison estimates a declared population difference using the difference of observed group means. Independent-group uncertainty adds mean variances; dependence introduces covariance and changes that calculation.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:point-estimation",
+      "math:concept:normal-sampling"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional archive compares completion-time records from two independently selected groups. The direction A minus B is held fixed from the story through the estimate and standard error.",
+    "formal_latex": "\\hat\\delta=\\bar x_A-\\bar x_B,\\qquad \\mathrm{SE}(\\hat\\delta)=\\sqrt{\\sigma_A^2/n_A+\\sigma_B^2/n_B}",
+    "signature": {
+      "\\hat\\delta": "estimate of the population mean difference μA−μB",
+      "SE": "standard error of the specified estimator",
+      "\\operatorname{Var}": "variance of the supplied statistic",
+      "\\bar x_A": "observed mean for group A",
+      "\\bar x_B": "observed mean for group B",
+      "\\bar X_A": "random mean statistic for group A",
+      "\\bar X_B": "random mean statistic for group B",
+      "\\sigma_A": "known individual standard deviation for population A",
+      "\\sigma_B": "known individual standard deviation for population B",
+      "n_A": "independent sample count in group A",
+      "n_B": "independent sample count in group B",
+      "\\bar x": "observed mean; its following subscript identifies the compared group",
+      "\\bar X": "random group-mean statistic; its following subscript selects group A or B"
+    },
+    "conditions": [
+      "Independent groups and independent readings within each group for the displayed reduced standard-error formula.",
+      "Known population variances are supplied; this is not a fitted Welch test.",
+      "Outcomes share one measurement unit and comparison direction."
+    ],
+    "domain_notes": "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:two-sample-comparisons"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Two-sample comparisons",
+    "expression_latex": "\\hat\\delta=\\bar x_A-\\bar x_B,\\qquad \\mathrm{SE}(\\hat\\delta)=\\sqrt{\\sigma_A^2/n_A+\\sigma_B^2/n_B}",
+    "formation_rule": "A two-sample mean comparison estimates a declared population difference using the difference of observed group means. Independent-group uncertainty adds mean variances; dependence introduces covariance and changes that calculation.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\hat\\delta",
+        "role": "estimate of the population mean difference μA−μB",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "SE",
+        "role": "standard error of the specified estimator",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\operatorname{Var}",
+        "role": "variance of the supplied statistic",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar x_A",
+        "role": "observed mean for group A",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar x_B",
+        "role": "observed mean for group B",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar X_A",
+        "role": "random mean statistic for group A",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar X_B",
+        "role": "random mean statistic for group B",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\sigma_A",
+        "role": "known individual standard deviation for population A",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\sigma_B",
+        "role": "known individual standard deviation for population B",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n_A",
+        "role": "independent sample count in group A",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n_B",
+        "role": "independent sample count in group B",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar x",
+        "role": "observed mean; its following subscript identifies the compared group",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar X",
+        "role": "random group-mean statistic; its following subscript selects group A or B",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:two-sample-comparisons:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\hat\\delta=\\bar x_A-\\bar x_B,\\qquad \\mathrm{SE}(\\hat\\delta)=\\sqrt{\\sigma_A^2/n_A+\\sigma_B^2/n_B}",
+          "scope_ref": "scope:two-sample-comparisons"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:two-sample-comparisons",
+          "kind": "guidedConcept",
+          "domain_condition": "Independent groups and independent readings within each group for the displayed reduced standard-error formula. Known population variances are supplied; this is not a fitted Welch test. Outcomes share one measurement unit and comparison direction."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Define which group is subtracted from which.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Independent groups and independent readings within each group for the displayed reduced standard-error formula. Known population variances are supplied; this is not a fitted Welch test. Outcomes share one measurement unit and comparison direction.",
+      "derivation": "\\delta=\\mu_A-\\mu_B"
+    },
+    {
+      "claim": "Observed means produce a point difference.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Independent groups and independent readings within each group for the displayed reduced standard-error formula. Known population variances are supplied; this is not a fitted Welch test. Outcomes share one measurement unit and comparison direction.",
+      "derivation": "\\hat\\delta=\\bar x_A-\\bar x_B"
+    },
+    {
+      "claim": "Independent mean variances add before taking a square root.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Independent groups and independent readings within each group for the displayed reduced standard-error formula. Known population variances are supplied; this is not a fitted Welch test. Outcomes share one measurement unit and comparison direction.",
+      "derivation": "\\mathrm{SE}=\\sqrt{\\sigma_A^2/n_A+\\sigma_B^2/n_B}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:two-sample-comparisons:case-1",
+      "title": "Independent means 12 and 10",
+      "role": "original_guided_example",
+      "question": "Independent means 12 and 10",
+      "setting": "A fictional archive compares completion-time records from two independently selected groups. The direction A minus B is held fixed from the story through the estimate and standard error.",
+      "assumptions": [
+        "Use exactly the stated case givens: Observed group means 12, 10; known individual σA=2, σB=3; independent groups with nA=4, nB=9."
+      ],
+      "inputs": {
+        "description": "Observed group means 12, 10; known individual σA=2, σB=3; independent groups with nA=4, nB=9."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\hat\\delta=12-10=2",
+          "reason": "Subtract group B’s mean using a declared orientation."
+        },
+        {
+          "index": 2,
+          "expression": "\\mathrm{SE}(\\hat\\delta)=\\sqrt{1+1}=1.41421",
+          "reason": "Add independent mean variances and take the square root."
+        }
+      ],
+      "result": {
+        "conclusion": "Estimated mean difference 2; model standard error 1.41421, in outcome units."
+      },
+      "interpretation": "The contrast is descriptive; any interval or test would additionally require an appropriate sampling-distribution model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Estimated mean difference 2; model standard error 1.41421, in outcome units."
+      },
+      "limits": "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent groups and independent readings within each group for the displayed reduced standard-error formula.",
+        "Known population variances are supplied; this is not a fitted Welch test.",
+        "Outcomes share one measurement unit and comparison direction."
+      ]
+    },
+    {
+      "id": "math:example:two-sample-comparisons:case-2",
+      "title": "Independent means 10 and 10",
+      "role": "original_guided_example",
+      "question": "Independent means 10 and 10",
+      "setting": "A fictional archive compares completion-time records from two independently selected groups. The direction A minus B is held fixed from the story through the estimate and standard error.",
+      "assumptions": [
+        "Use exactly the stated case givens: Observed group means 10, 10; known individual σA=4, σB=4; independent groups with nA=16, nB=16."
+      ],
+      "inputs": {
+        "description": "Observed group means 10, 10; known individual σA=4, σB=4; independent groups with nA=16, nB=16."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\hat\\delta=10-10=0",
+          "reason": "Subtract group B’s mean using a declared orientation."
+        },
+        {
+          "index": 2,
+          "expression": "\\mathrm{SE}(\\hat\\delta)=\\sqrt{1+1}=1.41421",
+          "reason": "Add independent mean variances and take the square root."
+        }
+      ],
+      "result": {
+        "conclusion": "Estimated mean difference 0; model standard error 1.41421, in outcome units."
+      },
+      "interpretation": "The contrast is descriptive; any interval or test would additionally require an appropriate sampling-distribution model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Estimated mean difference 0; model standard error 1.41421, in outcome units."
+      },
+      "limits": "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent groups and independent readings within each group for the displayed reduced standard-error formula.",
+        "Known population variances are supplied; this is not a fitted Welch test.",
+        "Outcomes share one measurement unit and comparison direction."
+      ]
+    },
+    {
+      "id": "math:example:two-sample-comparisons:case-3",
+      "title": "Independent means 8 and 11",
+      "role": "original_guided_example",
+      "question": "Independent means 8 and 11",
+      "setting": "A fictional archive compares completion-time records from two independently selected groups. The direction A minus B is held fixed from the story through the estimate and standard error.",
+      "assumptions": [
+        "Use exactly the stated case givens: Observed group means 8, 11; known individual σA=3, σB=2; independent groups with nA=9, nB=4."
+      ],
+      "inputs": {
+        "description": "Observed group means 8, 11; known individual σA=3, σB=2; independent groups with nA=9, nB=4."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\hat\\delta=8-11=-3",
+          "reason": "Subtract group B’s mean using a declared orientation."
+        },
+        {
+          "index": 2,
+          "expression": "\\mathrm{SE}(\\hat\\delta)=\\sqrt{1+1}=1.41421",
+          "reason": "Add independent mean variances and take the square root."
+        }
+      ],
+      "result": {
+        "conclusion": "Estimated mean difference -3; model standard error 1.41421, in outcome units."
+      },
+      "interpretation": "The contrast is descriptive; any interval or test would additionally require an appropriate sampling-distribution model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Estimated mean difference -3; model standard error 1.41421, in outcome units."
+      },
+      "limits": "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent groups and independent readings within each group for the displayed reduced standard-error formula.",
+        "Known population variances are supplied; this is not a fitted Welch test.",
+        "Outcomes share one measurement unit and comparison direction."
+      ]
+    },
+    {
+      "id": "math:example:two-sample-comparisons:case-4",
+      "title": "Recover one observed mean",
+      "role": "original_guided_example",
+      "question": "Recover one observed mean",
+      "setting": "A fictional archive compares completion-time records from two independently selected groups. The direction A minus B is held fixed from the story through the estimate and standard error.",
+      "assumptions": [
+        "Use exactly the stated case givens: Observed difference A−B is 3 units and group B mean is 10."
+      ],
+      "inputs": {
+        "description": "Observed difference A−B is 3 units and group B mean is 10."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\bar x_A=\\hat\\delta+\\bar x_B",
+          "reason": "Invert the declared difference orientation."
+        },
+        {
+          "index": 2,
+          "expression": "\\bar x_A=3+10=13",
+          "reason": "Recover group A’s mean."
+        }
+      ],
+      "result": {
+        "conclusion": "Group A mean 13 units."
+      },
+      "interpretation": "Reversing the comparison direction would negate the reported difference, not change the underlying two means.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Group A mean 13 units."
+      },
+      "limits": "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent groups and independent readings within each group for the displayed reduced standard-error formula.",
+        "Known population variances are supplied; this is not a fitted Welch test.",
+        "Outcomes share one measurement unit and comparison direction."
+      ]
+    },
+    {
+      "id": "math:example:two-sample-comparisons:case-5",
+      "title": "Dependence adds a covariance term",
+      "role": "original_guided_example",
+      "question": "Dependence adds a covariance term",
+      "setting": "A fictional archive compares completion-time records from two independently selected groups. The direction A minus B is held fixed from the story through the estimate and standard error.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two mean statistics each have variance 1 and covariance 0.5 in a supplied valid joint model."
+      ],
+      "inputs": {
+        "description": "Two mean statistics each have variance 1 and covariance 0.5 in a supplied valid joint model."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\operatorname{Var}(\\bar X_A-\\bar X_B)=1+1-2(0.5)=1",
+          "reason": "Use the full variance-of-difference identity."
+        },
+        {
+          "index": 2,
+          "expression": "\\mathrm{SE}=\\sqrt1=1\\ne\\sqrt2",
+          "reason": "The independent-groups formula would omit the covariance."
+        }
+      ],
+      "result": {
+        "conclusion": "Difference standard error 1 in this dependent model."
+      },
+      "interpretation": "Paired or shared-source observations need their joint structure; an independent two-sample calculation would answer the wrong uncertainty question.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Difference standard error 1 in this dependent model."
+      },
+      "limits": "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent groups and independent readings within each group for the displayed reduced standard-error formula.",
+        "Known population variances are supplied; this is not a fitted Welch test.",
+        "Outcomes share one measurement unit and comparison direction."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-prep-two-sample-comparisons-population-contrast",
+      "title": "Population mean contrast",
+      "definition": "A specified difference between two population means.",
+      "example": "δ=μA−μB fixes A minus B as the comparison direction.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-two-sample-comparisons-independent-groups",
+      "title": "Independent groups",
+      "definition": "Samples whose random sampling mechanisms have independent joint behavior.",
+      "example": "Independent group means have covariance zero in the model.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-two-sample-comparisons-covariance-term",
+      "title": "Difference covariance term",
+      "definition": "For two group-mean statistics with finite variances, twice their covariance is subtracted from the sum of their variances to obtain the variance of their difference. Under independence this covariance term is zero.",
+      "example": "Var(X̄_A−X̄_B)=Var(X̄_A)+Var(X̄_B)−2Cov(X̄_A,X̄_B).",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:point-estimation",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:normal-sampling",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:two-sample-comparisons",
+    "renderer_id": "two-sample-comparisons-visual-model",
+    "renderer_version": "1",
+    "model_id": "two-sample-comparisons-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:two-sample-comparisons:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Independent means 12 and 10",
+          "case-2": "Independent means 10 and 10",
+          "case-3": "Independent means 8 and 11",
+          "case-4": "Recover one observed mean",
+          "case-5": "Dependence adds a covariance term"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What does a difference of sample means compare, and how does its uncertainty combine?",
+      "answer": "A two-sample mean comparison estimates a declared population difference using the difference of observed group means. Independent-group uncertainty adds mean variances; dependence introduces covariance and changes that calculation."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Independent means 12 and 10",
+      "mapping": "The contrast is descriptive; any interval or test would additionally require an appropriate sampling-distribution model.",
+      "limitations": "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:two-sample-comparisons:case-1"
+    },
+    {
+      "context": "Independent means 10 and 10",
+      "mapping": "The contrast is descriptive; any interval or test would additionally require an appropriate sampling-distribution model.",
+      "limitations": "No p value or causal effect is calculated. Unknown variances, paired samples, selection bias and unequal outcome definitions require additional modeling.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:two-sample-comparisons:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:two-sample-comparisons"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

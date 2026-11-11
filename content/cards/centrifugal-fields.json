@@ -1,0 +1,623 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:centrifugal-fields",
+  "slug": "centrifugal-fields",
+  "type": "concept",
+  "title": "Centrifugal fields",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "centrifugal fields"
+  ],
+  "branches": [
+    "physics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Why is the rotating-frame effective potential lower farther from the axis?",
+  "meaning": "A uniformly rotating reference frame includes a centrifugal apparent acceleration pointing away from its axis. For fixed angular speed, this field has a negative quadratic effective potential per unit mass; its negative radial gradient gives the outward acceleration.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:gravitational-fields"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A hypothetical rotating-coordinate map holds angular speed fixed and compares radius with apparent acceleration and effective potential.",
+    "formal_latex": "a_{\\mathrm{cf}}=\\Omega^2r,\\qquad \\phi_{\\mathrm{cf}}=-\\tfrac12\\Omega^2r^2",
+    "signature": {
+      "a_{\\mathrm{cf}}": "outward centrifugal apparent acceleration",
+      "\\Omega": "constant frame angular speed",
+      "r": "distance from the rotation axis",
+      "\\phi_{\\mathrm{cf}}": "centrifugal effective potential per unit mass"
+    },
+    "conditions": [
+      "Uniform frame angular speed and a fixed rotation axis.",
+      "The potential describes the centrifugal contribution only.",
+      "Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential."
+    ],
+    "domain_notes": "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:centrifugal-fields"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Centrifugal fields",
+    "expression_latex": "a_{\\mathrm{cf}}=\\Omega^2r,\\qquad \\phi_{\\mathrm{cf}}=-\\tfrac12\\Omega^2r^2",
+    "formation_rule": "A uniformly rotating reference frame includes a centrifugal apparent acceleration pointing away from its axis. For fixed angular speed, this field has a negative quadratic effective potential per unit mass; its negative radial gradient gives the outward acceleration.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "a_{\\mathrm{cf}}",
+        "role": "outward centrifugal apparent acceleration",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\Omega",
+        "role": "constant frame angular speed",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "r",
+        "role": "distance from the rotation axis",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\phi_{\\mathrm{cf}}",
+        "role": "centrifugal effective potential per unit mass",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:centrifugal-fields:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "a_{\\mathrm{cf}}=\\Omega^2r,\\qquad \\phi_{\\mathrm{cf}}=-\\tfrac12\\Omega^2r^2",
+          "scope_ref": "scope:centrifugal-fields"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:centrifugal-fields",
+          "kind": "guidedConcept",
+          "domain_condition": "Uniform frame angular speed and a fixed rotation axis. The potential describes the centrifugal contribution only. Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "The frame angular speed fixes the apparent field.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Uniform frame angular speed and a fixed rotation axis. The potential describes the centrifugal contribution only. Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential.",
+      "derivation": "\\Omega=\\text{constant}"
+    },
+    {
+      "claim": "Apparent acceleration grows linearly with radius.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Uniform frame angular speed and a fixed rotation axis. The potential describes the centrifugal contribution only. Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential.",
+      "derivation": "a_{\\mathrm{cf}}=\\Omega^2r"
+    },
+    {
+      "claim": "Its negative slope produces the outward acceleration.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Uniform frame angular speed and a fixed rotation axis. The potential describes the centrifugal contribution only. Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential.",
+      "derivation": "-d\\phi_{\\mathrm{cf}}/dr=\\Omega^2r"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:centrifugal-fields:case-1",
+      "title": "Rotating-frame radius 0.5 m",
+      "role": "original_guided_example",
+      "question": "Rotating-frame radius 0.5 m",
+      "setting": "A hypothetical rotating-coordinate map holds angular speed fixed and compares radius with apparent acceleration and effective potential.",
+      "assumptions": [
+        "Use exactly the stated case givens: Uniformly rotating frame with angular speed Ω=2 rad/s, radial coordinate r=0.5 m, effective centrifugal potential zero on axis."
+      ],
+      "inputs": {
+        "description": "Uniformly rotating frame with angular speed Ω=2 rad/s, radial coordinate r=0.5 m, effective centrifugal potential zero on axis."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a_{\\mathrm{cf}}=\\Omega^2r=4(0.5)=2",
+          "reason": "Calculate the apparent outward acceleration in the rotating frame."
+        },
+        {
+          "index": 2,
+          "expression": "\\phi_{\\mathrm{cf}}=-\\tfrac12(4)(0.5)^2=-0.5",
+          "reason": "Integrate the negative radial gradient to obtain potential per unit mass."
+        }
+      ],
+      "result": {
+        "conclusion": "Apparent outward acceleration 2 m/s²; effective potential -0.5 J/kg."
+      },
+      "interpretation": "Centrifugal force is a frame-dependent apparent force. In an inertial frame, circular motion instead requires an inward centripetal acceleration supplied by interactions.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Apparent outward acceleration 2 m/s²; effective potential -0.5 J/kg."
+      },
+      "limits": "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Uniform frame angular speed and a fixed rotation axis.",
+        "The potential describes the centrifugal contribution only.",
+        "Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential."
+      ]
+    },
+    {
+      "id": "math:example:centrifugal-fields:case-2",
+      "title": "Rotating-frame radius 1 m",
+      "role": "original_guided_example",
+      "question": "Rotating-frame radius 1 m",
+      "setting": "A hypothetical rotating-coordinate map holds angular speed fixed and compares radius with apparent acceleration and effective potential.",
+      "assumptions": [
+        "Use exactly the stated case givens: Uniformly rotating frame with angular speed Ω=2 rad/s, radial coordinate r=1 m, effective centrifugal potential zero on axis."
+      ],
+      "inputs": {
+        "description": "Uniformly rotating frame with angular speed Ω=2 rad/s, radial coordinate r=1 m, effective centrifugal potential zero on axis."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a_{\\mathrm{cf}}=\\Omega^2r=4(1)=4",
+          "reason": "Calculate the apparent outward acceleration in the rotating frame."
+        },
+        {
+          "index": 2,
+          "expression": "\\phi_{\\mathrm{cf}}=-\\tfrac12(4)(1)^2=-2",
+          "reason": "Integrate the negative radial gradient to obtain potential per unit mass."
+        }
+      ],
+      "result": {
+        "conclusion": "Apparent outward acceleration 4 m/s²; effective potential -2 J/kg."
+      },
+      "interpretation": "Centrifugal force is a frame-dependent apparent force. In an inertial frame, circular motion instead requires an inward centripetal acceleration supplied by interactions.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Apparent outward acceleration 4 m/s²; effective potential -2 J/kg."
+      },
+      "limits": "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Uniform frame angular speed and a fixed rotation axis.",
+        "The potential describes the centrifugal contribution only.",
+        "Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential."
+      ]
+    },
+    {
+      "id": "math:example:centrifugal-fields:case-3",
+      "title": "Rotating-frame radius 1.5 m",
+      "role": "original_guided_example",
+      "question": "Rotating-frame radius 1.5 m",
+      "setting": "A hypothetical rotating-coordinate map holds angular speed fixed and compares radius with apparent acceleration and effective potential.",
+      "assumptions": [
+        "Use exactly the stated case givens: Uniformly rotating frame with angular speed Ω=2 rad/s, radial coordinate r=1.5 m, effective centrifugal potential zero on axis."
+      ],
+      "inputs": {
+        "description": "Uniformly rotating frame with angular speed Ω=2 rad/s, radial coordinate r=1.5 m, effective centrifugal potential zero on axis."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a_{\\mathrm{cf}}=\\Omega^2r=4(1.5)=6",
+          "reason": "Calculate the apparent outward acceleration in the rotating frame."
+        },
+        {
+          "index": 2,
+          "expression": "\\phi_{\\mathrm{cf}}=-\\tfrac12(4)(1.5)^2=-4.5",
+          "reason": "Integrate the negative radial gradient to obtain potential per unit mass."
+        }
+      ],
+      "result": {
+        "conclusion": "Apparent outward acceleration 6 m/s²; effective potential -4.5 J/kg."
+      },
+      "interpretation": "Centrifugal force is a frame-dependent apparent force. In an inertial frame, circular motion instead requires an inward centripetal acceleration supplied by interactions.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Apparent outward acceleration 6 m/s²; effective potential -4.5 J/kg."
+      },
+      "limits": "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Uniform frame angular speed and a fixed rotation axis.",
+        "The potential describes the centrifugal contribution only.",
+        "Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential."
+      ]
+    },
+    {
+      "id": "math:example:centrifugal-fields:case-4",
+      "title": "Infer the angular speed",
+      "role": "original_guided_example",
+      "question": "Infer the angular speed",
+      "setting": "A hypothetical rotating-coordinate map holds angular speed fixed and compares radius with apparent acceleration and effective potential.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assigned rotating frame has outward apparent acceleration 8 m/s² at radius 2 m."
+      ],
+      "inputs": {
+        "description": "Assigned rotating frame has outward apparent acceleration 8 m/s² at radius 2 m."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Omega^2=a_{\\mathrm{cf}}/r=8/2=4",
+          "reason": "Invert the radius-to-acceleration relation."
+        },
+        {
+          "index": 2,
+          "expression": "|\\Omega|=\\sqrt4=2\\ \\mathrm{rad/s}",
+          "reason": "Take the magnitude; acceleration alone does not select rotation direction."
+        }
+      ],
+      "result": {
+        "conclusion": "Angular-speed magnitude 2 rad/s."
+      },
+      "interpretation": "Both opposite rotation senses have the same centrifugal acceleration magnitude because the relation depends on Ω².",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Angular-speed magnitude 2 rad/s."
+      },
+      "limits": "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Uniform frame angular speed and a fixed rotation axis.",
+        "The potential describes the centrifugal contribution only.",
+        "Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential."
+      ]
+    },
+    {
+      "id": "math:example:centrifugal-fields:case-5",
+      "title": "Check the potential gradient",
+      "role": "original_guided_example",
+      "question": "Check the potential gradient",
+      "setting": "A hypothetical rotating-coordinate map holds angular speed fixed and compares radius with apparent acceleration and effective potential.",
+      "assumptions": [
+        "Use exactly the stated case givens: At Ω=2 rad/s, compare effective potentials at r=1 and r=2 m."
+      ],
+      "inputs": {
+        "description": "At Ω=2 rad/s, compare effective potentials at r=1 and r=2 m."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\phi_{\\mathrm{cf}}(2)-\\phi_{\\mathrm{cf}}(1)=-8-(-2)=-6\\ \\mathrm{J/kg}",
+          "reason": "The effective potential decreases outward."
+        },
+        {
+          "index": 2,
+          "expression": "\\int_1^2a_{\\mathrm{cf}}\\,dr=\\int_1^2 4r\\,dr=6\\ \\mathrm{J/kg}",
+          "reason": "The outward apparent-field work per mass is minus that potential change."
+        }
+      ],
+      "result": {
+        "conclusion": "Effective potential drops 6 J/kg, matching +6 J/kg apparent-field work."
+      },
+      "interpretation": "This is a rotating-coordinate work relation; it does not assert that a new physical interaction supplies free energy.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Effective potential drops 6 J/kg, matching +6 J/kg apparent-field work."
+      },
+      "limits": "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Uniform frame angular speed and a fixed rotation axis.",
+        "The potential describes the centrifugal contribution only.",
+        "Coriolis acceleration for motion relative to the rotating frame is not included in this scalar potential."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-centrifugal-fields-centrifugal-apparent",
+      "title": "Centrifugal apparent force",
+      "definition": "A frame-dependent outward inertial term in rotating coordinates.",
+      "example": "At fixed Ω its acceleration is Ω²r.",
+      "symbols": []
+    },
+    {
+      "id": "local-centrifugal-fields-centripetal",
+      "title": "Centripetal acceleration",
+      "definition": "The inward acceleration associated with curved circular motion in an inertial description.",
+      "example": "An actual interaction must supply inward acceleration for circular motion.",
+      "symbols": []
+    },
+    {
+      "id": "local-centrifugal-fields-rotating-effective-potential",
+      "title": "Rotating-frame effective potential",
+      "definition": "A potential used to represent conservative apparent-force contributions in a specified rotating frame.",
+      "example": "The centrifugal part is −Ω²r²/2 per unit mass.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:gravitational-fields",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:centrifugal-fields",
+    "renderer_id": "centrifugal-fields-visual-model",
+    "renderer_version": "1",
+    "model_id": "centrifugal-fields-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:centrifugal-fields:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Rotating-frame radius 0.5 m",
+          "case-2": "Rotating-frame radius 1 m",
+          "case-3": "Rotating-frame radius 1.5 m",
+          "case-4": "Infer the angular speed",
+          "case-5": "Check the potential gradient"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Why is the rotating-frame effective potential lower farther from the axis?",
+      "answer": "A uniformly rotating reference frame includes a centrifugal apparent acceleration pointing away from its axis. For fixed angular speed, this field has a negative quadratic effective potential per unit mass; its negative radial gradient gives the outward acceleration."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Rotating-frame radius 0.5 m",
+      "mapping": "Centrifugal force is a frame-dependent apparent force. In an inertial frame, circular motion instead requires an inward centripetal acceleration supplied by interactions.",
+      "limitations": "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:centrifugal-fields:case-1"
+    },
+    {
+      "context": "Rotating-frame radius 1 m",
+      "mapping": "Centrifugal force is a frame-dependent apparent force. In an inertial frame, circular motion instead requires an inward centripetal acceleration supplied by interactions.",
+      "limitations": "The example is a reference-frame calculation, not a rotating-device design. Other real forces and velocity-dependent apparent terms may also matter.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:centrifugal-fields:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:centrifugal-fields"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

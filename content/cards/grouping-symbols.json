@@ -1,0 +1,617 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:grouping-symbols",
+  "slug": "grouping-symbols",
+  "type": "concept",
+  "title": "Grouping symbols",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "grouping symbols"
+  ],
+  "branches": [
+    "mathematical-language"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which operations belong together, and which brackets mean something else?",
+  "meaning": "Parentheses can group an expression, while brackets and braces may group, enclose a list, name an interval, or describe a set. Their job depends on the declared syntax. Matching delimiters alone does not identify their mathematical role.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:arithmetic-operators"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A learner translates a calculation, a permitted range, and a set of allowed settings into separate plain-language instructions.",
+    "formal_latex": "(2+3)4=20,\\qquad[2,4]=\\{x\\in\\mathbb R:2\\le x\\le4\\}",
+    "signature": {
+      "(\\ )": "grouping or open-interval delimiters according to context",
+      "[\\ ]": "closed-interval delimiters in the example",
+      "\\{\\ \\}": "set delimiters here"
+    },
+    "conditions": [
+      "The role of each delimiter must be declared by context.",
+      "Interval notation in this lesson describes real numbers.",
+      "A set is unordered and does not count repeated elements twice."
+    ],
+    "domain_notes": "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:grouping-symbols"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Grouping symbols",
+    "expression_latex": "(2+3)4=20,\\qquad[2,4]=\\{x\\in\\mathbb R:2\\le x\\le4\\}",
+    "formation_rule": "Parentheses can group an expression, while brackets and braces may group, enclose a list, name an interval, or describe a set. Their job depends on the declared syntax. Matching delimiters alone does not identify their mathematical role.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "(\\ )",
+        "role": "grouping or open-interval delimiters according to context",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "[\\ ]",
+        "role": "closed-interval delimiters in the example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\{\\ \\}",
+        "role": "set delimiters here",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:grouping-symbols:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "(2+3)4=20,\\qquad[2,4]=\\{x\\in\\mathbb R:2\\le x\\le4\\}",
+          "scope_ref": "scope:grouping-symbols"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:grouping-symbols",
+          "kind": "guidedConcept",
+          "domain_condition": "The role of each delimiter must be declared by context. Interval notation in this lesson describes real numbers. A set is unordered and does not count repeated elements twice."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Parentheses make the addition one operand of multiplication.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The role of each delimiter must be declared by context. Interval notation in this lesson describes real numbers. A set is unordered and does not count repeated elements twice.",
+      "derivation": "(2+3)4=5\\cdot4"
+    },
+    {
+      "claim": "Square brackets include both endpoints of this interval.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The role of each delimiter must be declared by context. Interval notation in this lesson describes real numbers. A set is unordered and does not count repeated elements twice.",
+      "derivation": "2\\in[2,4],\\quad4\\in[2,4]"
+    },
+    {
+      "claim": "Braces enumerate two allowed values rather than every number between them.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The role of each delimiter must be declared by context. Interval notation in this lesson describes real numbers. A set is unordered and does not count repeated elements twice.",
+      "derivation": "3\\notin\\{2,4\\}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:grouping-symbols:case-1",
+      "title": "A grouped sum",
+      "role": "original_guided_example",
+      "question": "A grouped sum",
+      "setting": "A learner translates a calculation, a permitted range, and a set of allowed settings into separate plain-language instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Calculate (2 + 3) times 4."
+      ],
+      "inputs": {
+        "description": "Calculate (2 + 3) times 4."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(2+3)4=5\\cdot4",
+          "reason": "Treat the parentheses as one operand."
+        },
+        {
+          "index": 2,
+          "expression": "(2+3)4=20",
+          "reason": "The sum is evaluated before multiplication."
+        }
+      ],
+      "result": {
+        "conclusion": "(2+3)4=20"
+      },
+      "interpretation": "The sum is evaluated before multiplication.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(2+3)4=20"
+      },
+      "limits": "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The role of each delimiter must be declared by context.",
+        "Interval notation in this lesson describes real numbers.",
+        "A set is unordered and does not count repeated elements twice."
+      ]
+    },
+    {
+      "id": "math:example:grouping-symbols:case-2",
+      "title": "Nested grouping",
+      "role": "original_guided_example",
+      "question": "Nested grouping",
+      "setting": "A learner translates a calculation, a permitted range, and a set of allowed settings into separate plain-language instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Calculate 2[3 + (4 - 1)]."
+      ],
+      "inputs": {
+        "description": "Calculate 2[3 + (4 - 1)]."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "2[3+(4-1)]=2(3+3)",
+          "reason": "Evaluate from the innermost group outward."
+        },
+        {
+          "index": 2,
+          "expression": "2[3+(4-1)]=12",
+          "reason": "These square brackets group arithmetic rather than denote an interval."
+        }
+      ],
+      "result": {
+        "conclusion": "2[3+(4-1)]=12"
+      },
+      "interpretation": "These square brackets group arithmetic rather than denote an interval.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "2[3+(4-1)]=12"
+      },
+      "limits": "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The role of each delimiter must be declared by context.",
+        "Interval notation in this lesson describes real numbers.",
+        "A set is unordered and does not count repeated elements twice."
+      ]
+    },
+    {
+      "id": "math:example:grouping-symbols:case-3",
+      "title": "An open interval",
+      "role": "original_guided_example",
+      "question": "An open interval",
+      "setting": "A learner translates a calculation, a permitted range, and a set of allowed settings into separate plain-language instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Test whether 2 belongs to (2,4)."
+      ],
+      "inputs": {
+        "description": "Test whether 2 belongs to (2,4)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(2,4)=\\{x:2<x<4\\}",
+          "reason": "Translate the delimiter convention into inequalities."
+        },
+        {
+          "index": 2,
+          "expression": "2\\notin(2,4)",
+          "reason": "The strict boundary excludes two."
+        }
+      ],
+      "result": {
+        "conclusion": "2\\notin(2,4)"
+      },
+      "interpretation": "The strict boundary excludes two.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "2\\notin(2,4)"
+      },
+      "limits": "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The role of each delimiter must be declared by context.",
+        "Interval notation in this lesson describes real numbers.",
+        "A set is unordered and does not count repeated elements twice."
+      ]
+    },
+    {
+      "id": "math:example:grouping-symbols:case-4",
+      "title": "A closed interval",
+      "role": "original_guided_example",
+      "question": "A closed interval",
+      "setting": "A learner translates a calculation, a permitted range, and a set of allowed settings into separate plain-language instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Test whether 2 belongs to [2,4]."
+      ],
+      "inputs": {
+        "description": "Test whether 2 belongs to [2,4]."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "[2,4]=\\{x:2\\le x\\le4\\}",
+          "reason": "Use the stated closed-endpoint convention."
+        },
+        {
+          "index": 2,
+          "expression": "2\\in[2,4]",
+          "reason": "The non-strict boundary includes two."
+        }
+      ],
+      "result": {
+        "conclusion": "2\\in[2,4]"
+      },
+      "interpretation": "The non-strict boundary includes two.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "2\\in[2,4]"
+      },
+      "limits": "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The role of each delimiter must be declared by context.",
+        "Interval notation in this lesson describes real numbers.",
+        "A set is unordered and does not count repeated elements twice."
+      ]
+    },
+    {
+      "id": "math:example:grouping-symbols:case-5",
+      "title": "A set is not a span",
+      "role": "original_guided_example",
+      "question": "A set is not a span",
+      "setting": "A learner translates a calculation, a permitted range, and a set of allowed settings into separate plain-language instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare {2,4} with [2,4]."
+      ],
+      "inputs": {
+        "description": "Compare {2,4} with [2,4]."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "3\\in[2,4],\\quad3\\ne2,\\quad3\\ne4",
+          "reason": "Check membership in each definition."
+        },
+        {
+          "index": 2,
+          "expression": "3\\notin\\{2,4\\}",
+          "reason": "An enumerated set contains only its listed elements."
+        }
+      ],
+      "result": {
+        "conclusion": "3\\notin\\{2,4\\}"
+      },
+      "interpretation": "An enumerated set contains only its listed elements.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "3\\notin\\{2,4\\}"
+      },
+      "limits": "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The role of each delimiter must be declared by context.",
+        "Interval notation in this lesson describes real numbers.",
+        "A set is unordered and does not count repeated elements twice."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-grouping-symbols-delimiter",
+      "title": "Delimiter",
+      "definition": "A mark that begins or ends a syntactic group.",
+      "example": "Parentheses enclose 2 + 3 in (2 + 3)4.",
+      "symbols": []
+    },
+    {
+      "id": "local-grouping-symbols-open-interval",
+      "title": "Open interval",
+      "definition": "A real interval excluding its two boundary values.",
+      "example": "(2,4) contains 3 but not 2.",
+      "symbols": []
+    },
+    {
+      "id": "local-grouping-symbols-closed-interval",
+      "title": "Closed interval",
+      "definition": "A real interval including both boundary values.",
+      "example": "[2,4] includes 2 and 4.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:arithmetic-operators",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:grouping-symbols",
+    "renderer_id": "grouping-symbols-visual-model",
+    "renderer_version": "1",
+    "model_id": "grouping-symbols-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:grouping-symbols:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A grouped sum",
+          "case-2": "Nested grouping",
+          "case-3": "An open interval",
+          "case-4": "A closed interval",
+          "case-5": "A set is not a span"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which operations belong together, and which brackets mean something else?",
+      "answer": "Parentheses can group an expression, while brackets and braces may group, enclose a list, name an interval, or describe a set. Their job depends on the declared syntax. Matching delimiters alone does not identify their mathematical role."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A grouped sum",
+      "mapping": "The sum is evaluated before multiplication.",
+      "limitations": "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:grouping-symbols:case-1"
+    },
+    {
+      "context": "Nested grouping",
+      "mapping": "These square brackets group arithmetic rather than denote an interval.",
+      "limitations": "This introduction does not assign a universal meaning to brackets; matrices, lists, commutators, and function arguments require their own conventions.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:grouping-symbols:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:grouping-symbols"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

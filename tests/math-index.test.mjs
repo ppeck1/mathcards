@@ -142,7 +142,7 @@ test('every authored reference entry has complete reader text, sources and valid
   for(const entry of Terms.entries){
     assert.ok(entry.definition&&entry.example&&entry.readAs,entry.id);
     assert.ok(entry.sourceKeys.length&&entry.sourceKeys.every(key=>Terms.sources[key]),entry.id+' has known sources');
-    assert.ok(entry.sourceKeys.every(key=>Terms.sources[key].url.startsWith('https://')),entry.id);
+    assert.ok(entry.sourceKeys.every(key=>{const source=Terms.sources[key];if(source.url.startsWith('https://'))return true;return source.url===''&&source.kind==='original-offline'&&source.verification==='unverified-offline'&&/^(?:content\/planning|src)\//.test(source.locator)&&fs.existsSync(new URL('../'+source.locator.split('#')[0],import.meta.url));}),entry.id+' has a real HTTPS reference or an explicit existing offline authoring source');
     assert.ok((entry.relatedIds||[]).every(id=>known.has(id)&&id!==entry.id),entry.id);
     assert.ok(Object.isFrozen(entry),entry.id);
   }

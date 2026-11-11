@@ -1,0 +1,646 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:visual-perception",
+  "slug": "visual-perception",
+  "type": "concept",
+  "title": "Visual perception",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "visual perception"
+  ],
+  "branches": [
+    "computational-neuroscience"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which visual distinctions survive a chosen feature summary?",
+  "meaning": "Visual perception involves interpreting structured observations rather than merely counting brightness values. A two-pixel feature exercise separates a local difference from an average. It illustrates what a chosen representation preserves and discards, without asserting that this is a complete biological visual computation.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:receptive-field",
+      "math:concept:linear-combination"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+    "formal_latex": "d=x_L-x_R,\\qquad b=\\frac{x_L+x_R}{2}",
+    "signature": {
+      "d": "signed local brightness difference in the toy image",
+      "x_L": "left-patch brightness value",
+      "x_R": "right-patch brightness value",
+      "b": "mean of the two brightness values",
+      "|d|": "magnitude of the signed difference, discarding its direction"
+    },
+    "conditions": [
+      "Brightness values are declared scalar image measurements in common units.",
+      "The difference and mean are hand-chosen features.",
+      "No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred."
+    ],
+    "domain_notes": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:visual-perception"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Visual perception",
+    "expression_latex": "d=x_L-x_R,\\qquad b=\\frac{x_L+x_R}{2}",
+    "formation_rule": "Visual perception involves interpreting structured observations rather than merely counting brightness values. A two-pixel feature exercise separates a local difference from an average. It illustrates what a chosen representation preserves and discards, without asserting that this is a complete biological visual computation.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "d",
+        "role": "signed local brightness difference in the toy image",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x_L",
+        "role": "left-patch brightness value",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x_R",
+        "role": "right-patch brightness value",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "b",
+        "role": "mean of the two brightness values",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "|d|",
+        "role": "magnitude of the signed difference, discarding its direction",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:visual-perception:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "d=x_L-x_R,\\qquad b=\\frac{x_L+x_R}{2}",
+          "scope_ref": "scope:visual-perception"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:visual-perception",
+          "kind": "guidedConcept",
+          "domain_condition": "Brightness values are declared scalar image measurements in common units. The difference and mean are hand-chosen features. No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Keep both patch values before making a summary.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Brightness values are declared scalar image measurements in common units. The difference and mean are hand-chosen features. No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred.",
+      "derivation": "x_L,\\ x_R"
+    },
+    {
+      "claim": "Difference and mean respond to different changes.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Brightness values are declared scalar image measurements in common units. The difference and mean are hand-chosen features. No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred.",
+      "derivation": "d=x_L-x_R,\\quad b=(x_L+x_R)/2"
+    },
+    {
+      "claim": "Taking the absolute difference forgets which side is brighter.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Brightness values are declared scalar image measurements in common units. The difference and mean are hand-chosen features. No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred.",
+      "derivation": "|2|=|-2|"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:visual-perception:case-1",
+      "title": "A left-bright edge",
+      "role": "original_guided_example",
+      "question": "A left-bright edge",
+      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "assumptions": [
+        "Use exactly the stated case givens: Left3,right1."
+      ],
+      "inputs": {
+        "description": "Left3,right1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "d=3−1=2",
+          "reason": "The left patch exceeds the right."
+        },
+        {
+          "index": 2,
+          "expression": "b=(3+1)/2=2",
+          "reason": "Average both values."
+        }
+      ],
+      "result": {
+        "conclusion": "Difference2,mean2."
+      },
+      "interpretation": "The features describe different properties of the same pair.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Difference2,mean2."
+      },
+      "limits": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Brightness values are declared scalar image measurements in common units.",
+        "The difference and mean are hand-chosen features.",
+        "No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred."
+      ]
+    },
+    {
+      "id": "math:example:visual-perception:case-2",
+      "title": "Add the same offset",
+      "role": "original_guided_example",
+      "question": "Add the same offset",
+      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "assumptions": [
+        "Use exactly the stated case givens: Left8,right6, obtained by adding5 to each previous patch."
+      ],
+      "inputs": {
+        "description": "Left8,right6, obtained by adding5 to each previous patch."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "d=8−6=2",
+          "reason": "The common offset cancels in subtraction."
+        },
+        {
+          "index": 2,
+          "expression": "b=(8+6)/2=7",
+          "reason": "The average rises by five."
+        }
+      ],
+      "result": {
+        "conclusion": "Difference unchanged; mean increases."
+      },
+      "interpretation": "A feature can be invariant to one transformation while another feature records it.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Difference unchanged; mean increases."
+      },
+      "limits": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Brightness values are declared scalar image measurements in common units.",
+        "The difference and mean are hand-chosen features.",
+        "No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred."
+      ]
+    },
+    {
+      "id": "math:example:visual-perception:case-3",
+      "title": "Reverse the order",
+      "role": "original_guided_example",
+      "question": "Reverse the order",
+      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "assumptions": [
+        "Use exactly the stated case givens: Left1,right3."
+      ],
+      "inputs": {
+        "description": "Left1,right3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "d=1−3=−2",
+          "reason": "Reversal changes the signed contrast."
+        },
+        {
+          "index": 2,
+          "expression": "b=(1+3)/2=2",
+          "reason": "The mean remains the same."
+        }
+      ],
+      "result": {
+        "conclusion": "Difference−2,mean2."
+      },
+      "interpretation": "A mean alone cannot identify edge orientation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Difference−2,mean2."
+      },
+      "limits": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Brightness values are declared scalar image measurements in common units.",
+        "The difference and mean are hand-chosen features.",
+        "No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred."
+      ]
+    },
+    {
+      "id": "math:example:visual-perception:case-4",
+      "title": "Uniform brightness",
+      "role": "original_guided_example",
+      "question": "Uniform brightness",
+      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "assumptions": [
+        "Use exactly the stated case givens: Left4,right4."
+      ],
+      "inputs": {
+        "description": "Left4,right4."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "d=4−4=0",
+          "reason": "Equal patches have no local difference."
+        },
+        {
+          "index": 2,
+          "expression": "b=(4+4)/2=4",
+          "reason": "Their average remains bright."
+        }
+      ],
+      "result": {
+        "conclusion": "Difference0,mean4."
+      },
+      "interpretation": "No detected edge in this feature does not mean a dark image.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Difference0,mean4."
+      },
+      "limits": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Brightness values are declared scalar image measurements in common units.",
+        "The difference and mean are hand-chosen features.",
+        "No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred."
+      ]
+    },
+    {
+      "id": "math:example:visual-perception:case-5",
+      "title": "Magnitude loses direction",
+      "role": "original_guided_example",
+      "question": "Magnitude loses direction",
+      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare pairs (3,1) and (1,3)."
+      ],
+      "inputs": {
+        "description": "Compare pairs (3,1) and (1,3)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Their signed differences are2 and−2",
+          "reason": "The original feature distinguishes the order."
+        },
+        {
+          "index": 2,
+          "expression": "Both absolute differences equal2",
+          "reason": "The magnitude map merges the two cases."
+        }
+      ],
+      "result": {
+        "conclusion": "Same magnitude, opposite orientations."
+      },
+      "interpretation": "A representation useful for strength can omit information needed for direction.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Same magnitude, opposite orientations."
+      },
+      "limits": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Brightness values are declared scalar image measurements in common units.",
+        "The difference and mean are hand-chosen features.",
+        "No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-visual-perception-preparation-local-contrast",
+      "title": "Local contrast in this model",
+      "definition": "A declared comparison between neighboring brightness values.",
+      "example": "Left minus right is the chosen signed contrast.",
+      "symbols": []
+    },
+    {
+      "id": "local-visual-perception-preparation-feature-summary",
+      "title": "Feature summary",
+      "definition": "A mapping retaining selected properties of an observation.",
+      "example": "A mean retains average brightness while discarding order.",
+      "symbols": []
+    },
+    {
+      "id": "local-visual-perception-preparation-invariance",
+      "title": "Invariance",
+      "definition": "An output remaining unchanged under a specified transformation.",
+      "example": "Adding the same offset to both patches preserves their difference.",
+      "symbols": []
+    },
+    {
+      "id": "local-visual-perception-preparation-perceptual-inference",
+      "title": "Perceptual inference",
+      "definition": "Interpreting observations using representations and assumptions about their causes.",
+      "example": "Two local features alone cannot identify a whole scene.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:receptive-field",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:linear-combination",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:visual-perception",
+    "renderer_id": "visual-perception-visual-model",
+    "renderer_version": "1",
+    "model_id": "visual-perception-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:visual-perception:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A left-bright edge",
+          "case-2": "Add the same offset",
+          "case-3": "Reverse the order",
+          "case-4": "Uniform brightness",
+          "case-5": "Magnitude loses direction"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which visual distinctions survive a chosen feature summary?",
+      "answer": "Visual perception involves interpreting structured observations rather than merely counting brightness values. A two-pixel feature exercise separates a local difference from an average. It illustrates what a chosen representation preserves and discards, without asserting that this is a complete biological visual computation."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A left-bright edge",
+      "mapping": "The features describe different properties of the same pair.",
+      "limitations": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:visual-perception:case-1"
+    },
+    {
+      "context": "Add the same offset",
+      "mapping": "A feature can be invariant to one transformation while another feature records it.",
+      "limitations": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:visual-perception:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:visual-perception"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

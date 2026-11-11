@@ -1,5 +1,18 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Complete the local eight-book editorial crosswalk: add 192 guided
+  introductions for 134 planned and 58 preparation-only subjects. All 295
+  supplied subjects now link to bounded draft introductions. The local catalog
+  contains 340 cards, 1,704 examples and 687 views; live 0.33.0 is unchanged.
+- Use one modular guide provider with five selectable worked cases, three
+  connected reasoning stages, native mathematical notation, a worked-path
+  scene and a distinct relationship map. Preserve the 148 quantitative models;
+  guide navigation is explicitly separate from mathematical input controls.
+- Add scoped searchable definitions and notation, compile their MathML and
+  index at build time, and retain honest offline source and review status.
+  Record 2,879 numerical fixtures separately from 2,880 guide-navigation
+  fixtures. Keep independent review, device qualification, deeper quantitative
+  experiments and 51 legacy atlas placeholders visible in the local matrix.
 - Protect notebook saves from detected stale-tab writes; preserve externally
   saved bytes and keep pending edits exportable with a useful warning. Keep
   existing backup schemas and model revisions.

@@ -1,0 +1,646 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:telegraphy",
+  "slug": "telegraphy",
+  "type": "concept",
+  "title": "Telegraphy",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "telegraphy"
+  ],
+  "branches": [
+    "information"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "When can a stream of pulses be separated into messages?",
+  "meaning": "Telegraphy represents messages as transmitted signals under a shared code and timing convention. A small prefix-free binary code shows how symbol boundaries can be recovered without an extra separator. The invented code here is not a claim about standard Morse code or a historical apparatus.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:hamming-code",
+      "math:concept:expected-value"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+    "formal_latex": "L=\\sum_i p_i\\ell_i",
+    "signature": {
+      "L": "average code length per symbol",
+      "p_i": "declared probability of symbol i",
+      "\\ell_i": "binary code length for symbol i",
+      "\\ell": "codeword length counted in binary symbols; the subscript i identifies the source symbol",
+      "AB": "literal two-letter message A followed by B in the example code; not a matrix product"
+    },
+    "conditions": [
+      "The invented code is A=0,B=10,C=11.",
+      "Received binary symbols have no errors in decoding examples.",
+      "Binary code length is distinct from physical pulse duration and spacing."
+    ],
+    "domain_notes": "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:telegraphy"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Telegraphy",
+    "expression_latex": "L=\\sum_i p_i\\ell_i",
+    "formation_rule": "Telegraphy represents messages as transmitted signals under a shared code and timing convention. A small prefix-free binary code shows how symbol boundaries can be recovered without an extra separator. The invented code here is not a claim about standard Morse code or a historical apparatus.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "L",
+        "role": "average code length per symbol",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "p_i",
+        "role": "declared probability of symbol i",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\ell_i",
+        "role": "binary code length for symbol i",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\ell",
+        "role": "codeword length counted in binary symbols; the subscript i identifies the source symbol",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "AB",
+        "role": "literal two-letter message A followed by B in the example code; not a matrix product",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:telegraphy:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "L=\\sum_i p_i\\ell_i",
+          "scope_ref": "scope:telegraphy"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:telegraphy",
+          "kind": "guidedConcept",
+          "domain_condition": "The invented code is A=0,B=10,C=11. Received binary symbols have no errors in decoding examples. Binary code length is distinct from physical pulse duration and spacing."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "No complete codeword begins another codeword.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The invented code is A=0,B=10,C=11. Received binary symbols have no errors in decoding examples. Binary code length is distinct from physical pulse duration and spacing.",
+      "derivation": "A\\mapsto0,\\quad B\\mapsto10,\\quad C\\mapsto11"
+    },
+    {
+      "claim": "A complete prefix determines one symbol before the next begins.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The invented code is A=0,B=10,C=11. Received binary symbols have no errors in decoding examples. Binary code length is distinct from physical pulse duration and spacing.",
+      "derivation": "010\\longmapsto A B"
+    },
+    {
+      "claim": "Probabilities determine an expected length, not one message’s guaranteed length.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The invented code is A=0,B=10,C=11. Received binary symbols have no errors in decoding examples. Binary code length is distinct from physical pulse duration and spacing.",
+      "derivation": "L=\\sum_i p_i\\ell_i"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:telegraphy:case-1",
+      "title": "Decode two symbols",
+      "role": "original_guided_example",
+      "question": "Decode two symbols",
+      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "assumptions": [
+        "Use exactly the stated case givens: CodeA=0,B=10,C=11; stream010."
+      ],
+      "inputs": {
+        "description": "CodeA=0,B=10,C=11; stream010."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "First0 completes A",
+          "reason": "No longer codeword starts with0."
+        },
+        {
+          "index": 2,
+          "expression": "Remaining10 completes B",
+          "reason": "The second codeword consumes the rest."
+        }
+      ],
+      "result": {
+        "conclusion": "Message AB."
+      },
+      "interpretation": "The prefix rule identifies boundaries without a separate delimiter.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Message AB."
+      },
+      "limits": "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The invented code is A=0,B=10,C=11.",
+        "Received binary symbols have no errors in decoding examples.",
+        "Binary code length is distinct from physical pulse duration and spacing."
+      ]
+    },
+    {
+      "id": "math:example:telegraphy:case-2",
+      "title": "Decode in another order",
+      "role": "original_guided_example",
+      "question": "Decode in another order",
+      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "assumptions": [
+        "Use exactly the stated case givens: Same code; stream110."
+      ],
+      "inputs": {
+        "description": "Same code; stream110."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "First11 completes C",
+          "reason": "The initial1 requires one more binary symbol."
+        },
+        {
+          "index": 2,
+          "expression": "Remaining0 completes A",
+          "reason": "The final codeword has length one."
+        }
+      ],
+      "result": {
+        "conclusion": "Message CA."
+      },
+      "interpretation": "Codewords can have different lengths and still decode uniquely.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Message CA."
+      },
+      "limits": "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The invented code is A=0,B=10,C=11.",
+        "Received binary symbols have no errors in decoding examples.",
+        "Binary code length is distinct from physical pulse duration and spacing."
+      ]
+    },
+    {
+      "id": "math:example:telegraphy:case-3",
+      "title": "An ambiguous code",
+      "role": "original_guided_example",
+      "question": "An ambiguous code",
+      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "assumptions": [
+        "Use exactly the stated case givens: Replace code by A=0,B=00; receive00."
+      ],
+      "inputs": {
+        "description": "Replace code by A=0,B=00; receive00."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "00 can be one B",
+          "reason": "That is one permitted codeword."
+        },
+        {
+          "index": 2,
+          "expression": "00 can also be A followed by A",
+          "reason": "Concatenating two short words gives the same stream."
+        }
+      ],
+      "result": {
+        "conclusion": "The message is ambiguous."
+      },
+      "interpretation": "Distinct codewords alone do not guarantee unique decoding.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The message is ambiguous."
+      },
+      "limits": "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The invented code is A=0,B=10,C=11.",
+        "Received binary symbols have no errors in decoding examples.",
+        "Binary code length is distinct from physical pulse duration and spacing."
+      ]
+    },
+    {
+      "id": "math:example:telegraphy:case-4",
+      "title": "Use an explicit separator",
+      "role": "original_guided_example",
+      "question": "Use an explicit separator",
+      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "assumptions": [
+        "Use exactly the stated case givens: CodeA=0,B=00; transmitted string0|00, with|reserved as delimiter."
+      ],
+      "inputs": {
+        "description": "CodeA=0,B=00; transmitted string0|00, with|reserved as delimiter."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Split into0 and00",
+          "reason": "The reserved separator supplies boundaries."
+        },
+        {
+          "index": 2,
+          "expression": "Decode0 as A and00 as B",
+          "reason": "Use the agreed code after segmentation."
+        }
+      ],
+      "result": {
+        "conclusion": "Message AB."
+      },
+      "interpretation": "An additional convention can resolve boundaries but consumes signaling resources.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Message AB."
+      },
+      "limits": "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The invented code is A=0,B=10,C=11.",
+        "Received binary symbols have no errors in decoding examples.",
+        "Binary code length is distinct from physical pulse duration and spacing."
+      ]
+    },
+    {
+      "id": "math:example:telegraphy:case-5",
+      "title": "Average code length",
+      "role": "original_guided_example",
+      "question": "Average code length",
+      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "assumptions": [
+        "Use exactly the stated case givens: Original code; probabilitiesA=0.5,B=0.25,C=0.25."
+      ],
+      "inputs": {
+        "description": "Original code; probabilitiesA=0.5,B=0.25,C=0.25."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Lengths are1,2,2",
+          "reason": "Count binary symbols in each codeword."
+        },
+        {
+          "index": 2,
+          "expression": "L=0.5×1+0.25×2+0.25×2=1.5",
+          "reason": "Weight by the declared distribution."
+        }
+      ],
+      "result": {
+        "conclusion": "Expected length1.5 binary symbols per message symbol."
+      },
+      "interpretation": "Average efficiency depends on the message probabilities.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Expected length1.5 binary symbols per message symbol."
+      },
+      "limits": "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The invented code is A=0,B=10,C=11.",
+        "Received binary symbols have no errors in decoding examples.",
+        "Binary code length is distinct from physical pulse duration and spacing."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-telegraphy-prefix-free-code",
+      "title": "Prefix-free code",
+      "definition": "A code in which no codeword is a prefix of another complete codeword.",
+      "example": "0,10,11 is prefix-free.",
+      "symbols": []
+    },
+    {
+      "id": "local-telegraphy-delimiter",
+      "title": "Delimiter",
+      "definition": "A reserved representation marking a boundary.",
+      "example": "The bar separates0|00 in the example.",
+      "symbols": []
+    },
+    {
+      "id": "local-telegraphy-codeword",
+      "title": "Codeword",
+      "definition": "The signal sequence assigned to one source symbol.",
+      "example": "10 is the codeword for B.",
+      "symbols": []
+    },
+    {
+      "id": "local-telegraphy-expected-length",
+      "title": "Expected code length",
+      "definition": "A probability-weighted average of codeword lengths.",
+      "example": "Lengths1,2,2 with weights0.5,0.25,0.25 average1.5.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:hamming-code",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:expected-value",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:telegraphy",
+    "renderer_id": "telegraphy-visual-model",
+    "renderer_version": "1",
+    "model_id": "telegraphy-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:telegraphy:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Decode two symbols",
+          "case-2": "Decode in another order",
+          "case-3": "An ambiguous code",
+          "case-4": "Use an explicit separator",
+          "case-5": "Average code length"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When can a stream of pulses be separated into messages?",
+      "answer": "Telegraphy represents messages as transmitted signals under a shared code and timing convention. A small prefix-free binary code shows how symbol boundaries can be recovered without an extra separator. The invented code here is not a claim about standard Morse code or a historical apparatus."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Decode two symbols",
+      "mapping": "The prefix rule identifies boundaries without a separate delimiter.",
+      "limitations": "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:telegraphy:case-1"
+    },
+    {
+      "context": "Decode in another order",
+      "mapping": "Codewords can have different lengths and still decode uniquely.",
+      "limitations": "No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:telegraphy:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:telegraphy"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

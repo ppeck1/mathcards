@@ -1,0 +1,597 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:stereo-vision", "id": "math:concept:stereo-vision", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:stereo-vision", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "3ae80befa8e9fc0d6dbea3fd5f7138287ff55b69263704d4b06f7c25804a66da", "source_revision": "0.1.0-draft", "upstream_content_sha256": "212cea2672a450b75fdb85c47e41819ef36ab49e20d34078feee2e041a674195"}, "purpose": "Why does a smaller disparity suggest a more distant point?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "212cea2672a450b75fdb85c47e41819ef36ab49e20d34078feee2e041a674195", "status": "draft", "title": "Stereo vision", "topics": ["mathematics", "computational-neuroscience", "stereo vision"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Stereo vision
+
+Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
+
+Definition unit math:concept:stereo-vision; revision 0.1.0-draft. Setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar. Expression: $Z=\frac{fB}{d}$. Conditions required for a defined value (a case may test their violation): The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive. Scope: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+
+## Schema Version
+
+0.1.0
+
+## Id
+
+math:concept:stereo-vision
+
+## Slug
+
+stereo-vision
+
+## Type
+
+concept
+
+## Title
+
+Stereo vision
+
+## Revision
+
+0.1.0-draft
+
+## Publication Status
+
+draft
+
+## Updated
+
+2026-11-10T00:00:00Z
+
+## Review
+
+- mathematics: Original offline guided introduction; independent review pending.
+- history: No online research or priority verification performed.
+- interaction: Guided-stage navigation; not an executable quantitative model of the subject.
+
+## Source Policy
+
+Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.
+
+## Aliases
+
+- stereo vision
+
+## Branches
+
+- computational-neuroscience
+
+## Expressive Job
+
+- describe
+- relate
+- reason
+
+## Purpose
+
+Why does a smaller disparity suggest a more distant point?
+
+## Meaning
+
+Stereo geometry compares corresponding image points from two viewpoints. In an ideal rectified pinhole setup, depth is focal length times baseline divided by disparity. The equation depends on calibration and correct correspondence; it is not a complete explanation of visual perception.
+
+## Prerequisites
+
+- required:
+  []
+- helpful:
+  - math:concept:ratio-scale
+  - math:concept:perspective-projection
+- depth:
+  []
+
+## Definition
+
+- setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+- formal latex: Z=\frac{fB}{d}
+- signature:
+  - Z: depth from the camera reference plane
+  - f: focal length in image-coordinate units
+  - B: distance between camera centers
+  - d: positive disparity in the same image units as f
+- conditions:
+  - The two ideal pinhole cameras are calibrated and rectified.
+  - Both image points correspond to the same physical point.
+  - Disparity is positive; focal length and baseline are positive.
+- domain notes: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+- proof status: Definition-level or bounded worked derivation; general theorems are not established by finite examples.
+- source refs:
+  - source:local-completion:stereo-vision
+
+## Grammar
+
+- pronunciation: Stereo vision
+- expression latex: Z=\frac{fB}{d}
+- formation rule: Stereo geometry compares corresponding image points from two viewpoints. In an ideal rectified pinhole setup, depth is focal length times baseline divided by disparity. The equation depends on calibration and correct correspondence; it is not a complete explanation of visual perception.
+- precedence: Read the declared symbols and grouping under the conditions shown for this guide.
+- symbols:
+  - Item:
+    - token: Z
+    - role: depth from the camera reference plane
+    - type: Scoped notation reader; not a live numerical binding
+  - Item:
+    - token: f
+    - role: focal length in image-coordinate units
+    - type: Scoped notation reader; not a live numerical binding
+  - Item:
+    - token: B
+    - role: distance between camera centers
+    - type: Scoped notation reader; not a live numerical binding
+  - Item:
+    - token: d
+    - role: positive disparity in the same image units as f
+    - type: Scoped notation reader; not a live numerical binding
+- ast:
+  - id: ast:stereo-vision:expression
+  - root: n:relation
+  - nodes:
+    - Item:
+      - id: n:relation
+      - kind: functionRef
+      - type: Declarative concept relation; not an executable expression tree
+      - ref: Z=\frac{fB}{d}
+      - scope ref: scope:stereo-vision
+  - scopes:
+    - Item:
+      - id: scope:stereo-vision
+      - kind: guidedConcept
+      - domain condition: The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive.
+- parse errors:
+  - Item:
+    - input: Read the finite example as a proof of the general theory
+    - status: scope error
+    - reason: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+- ast coverage: A declarative relation reference. No claim of executable parsing or numerical symbol binding.
+- output symbol bindings:
+  {}
+
+## History
+
+- status: source_gap
+- claims:
+  []
+- research tasks:
+  - Verify primary sources and exact-edition coverage before adding history or priority assertions.
+- reader text: Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required.
+
+## Properties
+
+- Item:
+  - claim: Correspondence identifies two images of one point.
+  - status: author-derived guided explanation; review pending
+  - conditions: The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive.
+  - derivation: d=u_L-u_R
+- Item:
+  - claim: Focal length and baseline establish a depth scale.
+  - status: author-derived guided explanation; review pending
+  - conditions: The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive.
+  - derivation: fB
+- Item:
+  - claim: Divide the scale by the matched disparity.
+  - status: author-derived guided explanation; review pending
+  - conditions: The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive.
+  - derivation: Z=fB/d
+
+## Examples
+
+- Item:
+  - id: math:example:stereo-vision:case-1
+  - title: A first depth
+  - role: original_guided_example
+  - question: A first depth
+  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - assumptions:
+    - Use exactly the stated case givens: f=2 image units, B=3 length units, d=1 image unit.
+  - inputs:
+    - description: f=2 image units, B=3 length units, d=1 image unit.
+  - steps:
+    - Item:
+      - index: 1
+      - expression: fB=2×3=6
+      - reason: Combine calibration values.
+    - Item:
+      - index: 2
+      - expression: Z=6/1=6
+      - reason: Divide by the matched disparity.
+  - result:
+    - conclusion: Depth6 length units.
+  - interpretation: Calibration ties image separation to physical depth.
+  - independent check:
+    - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+    - expected: Depth6 length units.
+  - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+  - preset: null
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: offline author-derived; independent verification pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The two ideal pinhole cameras are calibrated and rectified.
+    - Both image points correspond to the same physical point.
+    - Disparity is positive; focal length and baseline are positive.
+- Item:
+  - id: math:example:stereo-vision:case-2
+  - title: Double disparity
+  - role: original_guided_example
+  - question: Double disparity
+  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - assumptions:
+    - Use exactly the stated case givens: Same calibration; d=2.
+  - inputs:
+    - description: Same calibration; d=2.
+  - steps:
+    - Item:
+      - index: 1
+      - expression: fB=6
+      - reason: The camera setup is unchanged.
+    - Item:
+      - index: 2
+      - expression: Z=6/2=3
+      - reason: A larger separation gives a smaller depth.
+  - result:
+    - conclusion: Depth3.
+  - interpretation: In this geometry, doubling disparity halves depth.
+  - independent check:
+    - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+    - expected: Depth3.
+  - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+  - preset: null
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: offline author-derived; independent verification pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The two ideal pinhole cameras are calibrated and rectified.
+    - Both image points correspond to the same physical point.
+    - Disparity is positive; focal length and baseline are positive.
+- Item:
+  - id: math:example:stereo-vision:case-3
+  - title: Wider baseline
+  - role: original_guided_example
+  - question: Wider baseline
+  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - assumptions:
+    - Use exactly the stated case givens: f=2,B=6,d=1.
+  - inputs:
+    - description: f=2,B=6,d=1.
+  - steps:
+    - Item:
+      - index: 1
+      - expression: fB=12
+      - reason: The declared baseline doubles.
+    - Item:
+      - index: 2
+      - expression: Z=12/1=12
+      - reason: Keep the observed disparity fixed for this comparison.
+  - result:
+    - conclusion: Depth12.
+  - interpretation: Disparity has no standalone depth meaning without camera calibration.
+  - independent check:
+    - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+    - expected: Depth12.
+  - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+  - preset: null
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: offline author-derived; independent verification pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The two ideal pinhole cameras are calibrated and rectified.
+    - Both image points correspond to the same physical point.
+    - Disparity is positive; focal length and baseline are positive.
+- Item:
+  - id: math:example:stereo-vision:case-4
+  - title: Zero disparity
+  - role: original_guided_example
+  - question: Zero disparity
+  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - assumptions:
+    - Use exactly the stated case givens: f=2,B=3,d=0.
+  - inputs:
+    - description: f=2,B=3,d=0.
+  - steps:
+    - Item:
+      - index: 1
+      - expression: fB=6
+      - reason: The calibration remains finite.
+    - Item:
+      - index: 2
+      - expression: 6/0 is undefined
+      - reason: The finite-depth formula cannot divide by zero.
+  - result:
+    - conclusion: No finite depth from this formula.
+  - interpretation: The limiting ideal geometry does not justify a measured finite distance.
+  - independent check:
+    - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+    - expected: No finite depth from this formula.
+  - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+  - preset: null
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: offline author-derived; independent verification pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The two ideal pinhole cameras are calibrated and rectified.
+    - Both image points correspond to the same physical point.
+    - Disparity is positive; focal length and baseline are positive.
+- Item:
+  - id: math:example:stereo-vision:case-5
+  - title: An incorrect match
+  - role: original_guided_example
+  - question: An incorrect match
+  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - assumptions:
+    - Use exactly the stated case givens: Image positions yield d=1 but depict different objects.
+  - inputs:
+    - description: Image positions yield d=1 but depict different objects.
+  - steps:
+    - Item:
+      - index: 1
+      - expression: The algebra would return Z=6
+      - reason: The numerical inputs fit the expression.
+    - Item:
+      - index: 2
+      - expression: The correspondence condition fails
+      - reason: The two rays are not justified as images of the same point.
+  - result:
+    - conclusion: The computed number is not a supported depth estimate.
+  - interpretation: Checking a model’s input meaning comes before interpreting its output.
+  - independent check:
+    - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+    - expected: The computed number is not a supported depth estimate.
+  - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+  - preset: null
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: offline author-derived; independent verification pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The two ideal pinhole cameras are calibrated and rectified.
+    - Both image points correspond to the same physical point.
+    - Disparity is positive; focal length and baseline are positive.
+
+## Glossary
+
+- Item:
+  - id: local-stereo-vision-disparity
+  - title: Disparity
+  - definition: The difference between matched point positions in two rectified images.
+  - example: Positions4 and3 give disparity1.
+  - symbols:
+    []
+- Item:
+  - id: local-stereo-vision-baseline
+  - title: Baseline
+  - definition: The separation of the two camera centers.
+  - example: The toy cameras are three length units apart.
+  - symbols:
+    []
+- Item:
+  - id: local-stereo-vision-rectification
+  - title: Rectification
+  - definition: A transformation aligning corresponding search directions between two views.
+  - example: The toy views compare horizontal positions.
+  - symbols:
+    []
+- Item:
+  - id: local-stereo-vision-correspondence
+  - title: Correspondence
+  - definition: An association between observations of the same physical feature.
+  - example: Both marked pixels must depict one marker.
+  - symbols:
+    []
+
+## Representations
+
+- Item:
+  - kind: worked-path
+  - description: Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only.
+- Item:
+  - kind: relationship-map
+  - description: A labeled relationship diagram; position and box size are layout, not measurements.
+
+## Connections
+
+- Item:
+  - target: math:concept:ratio-scale
+  - type: uses
+  - conditions: Read each linked card under its own definitions and conditions.
+  - reason: This guide uses language or structure explained in the linked card.
+  - target status: available
+  - evidence status: editorial mathematical connection; independent review pending
+  - source refs:
+    []
+- Item:
+  - target: math:concept:perspective-projection
+  - type: uses
+  - conditions: Read each linked card under its own definitions and conditions.
+  - reason: This guide uses language or structure explained in the linked card.
+  - target status: available
+  - evidence status: editorial mathematical connection; independent review pending
+  - source refs:
+    []
+
+## Interactive
+
+- component id: component:stereo-vision
+- renderer id: stereo-vision-visual-model
+- renderer version: 1
+- model id: stereo-vision-visual-model
+- model revision: 1
+- expression id: ast:stereo-vision:expression
+- interaction status: implemented
+- mode: guided
+- description: Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.
+- controls:
+  - Item:
+    - id: stage
+    - type: number
+    - default: 1
+    - min: 1
+    - max: 3
+    - step: 1
+  - Item:
+    - id: example
+    - type: enum
+    - default: case-1
+    - values:
+      - case-1
+      - case-2
+      - case-3
+      - case-4
+      - case-5
+    - value labels:
+      - case-1: A first depth
+      - case-2: Double disparity
+      - case-3: Wider baseline
+      - case-4: Zero disparity
+      - case-5: An incorrect match
+- expected cases:
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 3
+      - example: case-1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-3
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-4
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-5
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 0
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 4
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1.5
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: true
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: null
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: true
+    - status: invalid_parameters
+- invariants:
+  - The three stages change emphasis without changing the mathematical claim.
+  - Output is lesson progress, not a mathematical result.
+- limits:
+  - Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+  - Navigation fixtures do not independently verify the mathematics of worked examples.
+- fallback: Read the story, formulas, five worked examples and labeled relationship list without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Prompts
+
+- Item:
+  - prompt: Why does a smaller disparity suggest a more distant point?
+  - answer: Stereo geometry compares corresponding image points from two viewpoints. In an ideal rectified pinhole setup, depth is focal length times baseline divided by disparity. The equation depends on calibration and correct correspondence; it is not a complete explanation of visual perception.
+- Item:
+  - prompt: What does the stage control change?
+  - answer: Only which explanation is emphasized. It is navigation, not a mathematical measurement.
+
+## Applications
+
+- Item:
+  - context: A first depth
+  - mapping: Calibration ties image separation to physical depth.
+  - limitations: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+  - evidence kind: constructed_example
+  - example ref: math:example:stereo-vision:case-1
+- Item:
+  - context: Double disparity
+  - mapping: In this geometry, doubling disparity halves depth.
+  - limitations: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+  - evidence kind: constructed_example
+  - example ref: math:example:stereo-vision:case-2
+
+## Source Refs
+
+- source:local-completion:stereo-vision
+
+## Review Gaps
+
+- Independent mathematical and pedagogical review remains pending.
+- Offline work does not verify historical claims or exact-edition book attribution.
+- Browser, phone and assistive-technology review remains open.
+
+## Change Log
+
+- Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation.
+
+## Referenced source registry
+
+- Source ID: source:local-completion:stereo-vision. [Original offline authoring: Stereo vision](). Locator: content/planning/local-systems-completion.json · stereo-vision. Verification: Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required.. Rights: Original scenarios, worked derivations and code-native diagrams. No external illustration or exercise reproduced.

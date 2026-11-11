@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:solution-thermal-properties",
+  "slug": "solution-thermal-properties",
+  "type": "concept",
+  "title": "Solution thermal properties",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "solution thermal properties"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Can the same composition pattern represent heat absorbed or released?",
+  "meaning": "Thermal properties of solutions require information beyond their composition fractions. A declared excess-enthalpy function illustrates how a mixing contribution can be endothermic, exothermic or zero without changing the composition arithmetic.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:solutions",
+      "math:concept:reaction-heat"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional binary-liquid model gives its excess enthalpy as a symmetric composition curve. The sign of an assigned interaction parameter changes whether the mixing ledger absorbs or releases heat.",
+    "formal_latex": "H^E=A\\cdot n\\cdot x\\cdot(1-x)",
+    "signature": {
+      "H^E": "total excess enthalpy relative to the stated ideal unmixed enthalpy reference",
+      "A": "assigned enthalpy parameter in energy per mole",
+      "n": "total moles",
+      "x": "mole fraction of one component"
+    },
+    "conditions": [
+      "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned.",
+      "The pure-component endpoints have zero mixing contribution in this reference.",
+      "For heat interpretation only pressure-volume work is included at constant pressure."
+    ],
+    "domain_notes": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:solution-thermal-properties"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Solution thermal properties",
+    "expression_latex": "H^E=A\\cdot n\\cdot x\\cdot(1-x)",
+    "formation_rule": "Thermal properties of solutions require information beyond their composition fractions. A declared excess-enthalpy function illustrates how a mixing contribution can be endothermic, exothermic or zero without changing the composition arithmetic.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "H^E",
+        "role": "total excess enthalpy relative to the stated ideal unmixed enthalpy reference",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A",
+        "role": "assigned enthalpy parameter in energy per mole",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "total moles",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x",
+        "role": "mole fraction of one component",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:solution-thermal-properties:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "H^E=A\\cdot n\\cdot x\\cdot(1-x)",
+          "scope_ref": "scope:solution-thermal-properties"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:solution-thermal-properties",
+          "kind": "guidedConcept",
+          "domain_condition": "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned. The pure-component endpoints have zero mixing contribution in this reference. For heat interpretation only pressure-volume work is included at constant pressure."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Complementary fractions are x and 1−x.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned. The pure-component endpoints have zero mixing contribution in this reference. For heat interpretation only pressure-volume work is included at constant pressure.",
+      "derivation": "x,\\ 1-x"
+    },
+    {
+      "claim": "The symmetric product vanishes at pure endpoints.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned. The pure-component endpoints have zero mixing contribution in this reference. For heat interpretation only pressure-volume work is included at constant pressure.",
+      "derivation": "x\\cdot(1-x)"
+    },
+    {
+      "claim": "The assigned parameter scales the total excess enthalpy.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned. The pure-component endpoints have zero mixing contribution in this reference. For heat interpretation only pressure-volume work is included at constant pressure.",
+      "derivation": "H^E=A\\cdot n\\cdot x\\cdot(1-x)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:solution-thermal-properties:case-1",
+      "title": "Composition 0.5, interaction parameter 4",
+      "role": "original_guided_example",
+      "question": "Composition 0.5, interaction parameter 4",
+      "setting": "A fictional binary-liquid model gives its excess enthalpy as a symmetric composition curve. The sign of an assigned interaction parameter changes whether the mixing ledger absorbs or releases heat.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical binary excess-enthalpy model Hᴱ=A·n·x·(1−x), n=1 mol, A=4 kJ/mol, x=0.5; pure unmixed components are the reference."
+      ],
+      "inputs": {
+        "description": "Hypothetical binary excess-enthalpy model Hᴱ=A·n·x·(1−x), n=1 mol, A=4 kJ/mol, x=0.5; pure unmixed components are the reference."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x\\cdot(1-x)=0.5(1-0.5)=0.25",
+          "reason": "Calculate the symmetric composition factor."
+        },
+        {
+          "index": 2,
+          "expression": "H^E=(4)(1)(0.25)=1",
+          "reason": "Apply the assigned excess-enthalpy parameter and molar amount."
+        }
+      ],
+      "result": {
+        "conclusion": "Mixing enthalpy 1 kJ in this model."
+      },
+      "interpretation": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Mixing enthalpy 1 kJ in this model."
+      },
+      "limits": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned.",
+        "The pure-component endpoints have zero mixing contribution in this reference.",
+        "For heat interpretation only pressure-volume work is included at constant pressure."
+      ]
+    },
+    {
+      "id": "math:example:solution-thermal-properties:case-2",
+      "title": "Composition 0.25, interaction parameter 4",
+      "role": "original_guided_example",
+      "question": "Composition 0.25, interaction parameter 4",
+      "setting": "A fictional binary-liquid model gives its excess enthalpy as a symmetric composition curve. The sign of an assigned interaction parameter changes whether the mixing ledger absorbs or releases heat.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical binary excess-enthalpy model Hᴱ=A·n·x·(1−x), n=1 mol, A=4 kJ/mol, x=0.25; pure unmixed components are the reference."
+      ],
+      "inputs": {
+        "description": "Hypothetical binary excess-enthalpy model Hᴱ=A·n·x·(1−x), n=1 mol, A=4 kJ/mol, x=0.25; pure unmixed components are the reference."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x\\cdot(1-x)=0.25(1-0.25)=0.1875",
+          "reason": "Calculate the symmetric composition factor."
+        },
+        {
+          "index": 2,
+          "expression": "H^E=(4)(1)(0.1875)=0.75",
+          "reason": "Apply the assigned excess-enthalpy parameter and molar amount."
+        }
+      ],
+      "result": {
+        "conclusion": "Mixing enthalpy 0.75 kJ in this model."
+      },
+      "interpretation": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Mixing enthalpy 0.75 kJ in this model."
+      },
+      "limits": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned.",
+        "The pure-component endpoints have zero mixing contribution in this reference.",
+        "For heat interpretation only pressure-volume work is included at constant pressure."
+      ]
+    },
+    {
+      "id": "math:example:solution-thermal-properties:case-3",
+      "title": "Composition 0.75, interaction parameter 4",
+      "role": "original_guided_example",
+      "question": "Composition 0.75, interaction parameter 4",
+      "setting": "A fictional binary-liquid model gives its excess enthalpy as a symmetric composition curve. The sign of an assigned interaction parameter changes whether the mixing ledger absorbs or releases heat.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical binary excess-enthalpy model Hᴱ=A·n·x·(1−x), n=1 mol, A=4 kJ/mol, x=0.75; pure unmixed components are the reference."
+      ],
+      "inputs": {
+        "description": "Hypothetical binary excess-enthalpy model Hᴱ=A·n·x·(1−x), n=1 mol, A=4 kJ/mol, x=0.75; pure unmixed components are the reference."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x\\cdot(1-x)=0.75(1-0.75)=0.1875",
+          "reason": "Calculate the symmetric composition factor."
+        },
+        {
+          "index": 2,
+          "expression": "H^E=(4)(1)(0.1875)=0.75",
+          "reason": "Apply the assigned excess-enthalpy parameter and molar amount."
+        }
+      ],
+      "result": {
+        "conclusion": "Mixing enthalpy 0.75 kJ in this model."
+      },
+      "interpretation": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Mixing enthalpy 0.75 kJ in this model."
+      },
+      "limits": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned.",
+        "The pure-component endpoints have zero mixing contribution in this reference.",
+        "For heat interpretation only pressure-volume work is included at constant pressure."
+      ]
+    },
+    {
+      "id": "math:example:solution-thermal-properties:case-4",
+      "title": "Infer the enthalpy parameter",
+      "role": "original_guided_example",
+      "question": "Infer the enthalpy parameter",
+      "setting": "A fictional binary-liquid model gives its excess enthalpy as a symmetric composition curve. The sign of an assigned interaction parameter changes whether the mixing ledger absorbs or releases heat.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assigned model Hᴱ=A·n·x·(1−x); supplied Hᴱ=1.5 kJ, n=2 mol, x=0.25."
+      ],
+      "inputs": {
+        "description": "Assigned model Hᴱ=A·n·x·(1−x); supplied Hᴱ=1.5 kJ, n=2 mol, x=0.25."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "n\\cdot x\\cdot(1-x)=2(0.25)(0.75)=0.375",
+          "reason": "Compute the molar composition factor."
+        },
+        {
+          "index": 2,
+          "expression": "A=1.5/0.375=4",
+          "reason": "Invert the model for the parameter in kJ/mol."
+        }
+      ],
+      "result": {
+        "conclusion": "Required parameter A=4 kJ/mol."
+      },
+      "interpretation": "One fitted parameter under an assigned shape does not establish that the same shape fits a real solution at other states.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Required parameter A=4 kJ/mol."
+      },
+      "limits": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned.",
+        "The pure-component endpoints have zero mixing contribution in this reference.",
+        "For heat interpretation only pressure-volume work is included at constant pressure."
+      ]
+    },
+    {
+      "id": "math:example:solution-thermal-properties:case-5",
+      "title": "Check a pure endpoint",
+      "role": "original_guided_example",
+      "question": "Check a pure endpoint",
+      "setting": "A fictional binary-liquid model gives its excess enthalpy as a symmetric composition curve. The sign of an assigned interaction parameter changes whether the mixing ledger absorbs or releases heat.",
+      "assumptions": [
+        "Use exactly the stated case givens: Take n=2 mol, assigned A=−4 kJ/mol and x=1 in the same excess-enthalpy reference."
+      ],
+      "inputs": {
+        "description": "Take n=2 mol, assigned A=−4 kJ/mol and x=1 in the same excess-enthalpy reference."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x\\cdot(1-x)=1(0)=0",
+          "reason": "There is only one component at the endpoint."
+        },
+        {
+          "index": 2,
+          "expression": "H^E=(-4)(2)(0)=0",
+          "reason": "The mixing contribution vanishes regardless of the parameter sign."
+        }
+      ],
+      "result": {
+        "conclusion": "Zero excess mixing enthalpy at this pure endpoint."
+      },
+      "interpretation": "Zero excess mixing enthalpy is a statement about the reference contribution, not zero total enthalpy of the substance.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Zero excess mixing enthalpy at this pure endpoint."
+      },
+      "limits": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A hypothetical fixed-temperature, fixed-pressure binary enthalpy model is explicitly assigned.",
+        "The pure-component endpoints have zero mixing contribution in this reference.",
+        "For heat interpretation only pressure-volume work is included at constant pressure."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-solution-thermal-properties-excess-enthalpy",
+      "title": "Excess enthalpy",
+      "definition": "An enthalpy departure from a declared ideal-solution reference at the same state.",
+      "example": "The toy expression gives Hᴱ=1 kJ for A=4 kJ/mol, n=1 mol and x=0.5.",
+      "symbols": []
+    },
+    {
+      "id": "local-solution-thermal-properties-endothermic-mixing",
+      "title": "Endothermic mixing",
+      "definition": "Mixing with a positive enthalpy change under the specified reference and conditions.",
+      "example": "The positive-A toy model has positive mixing enthalpy between its endpoints.",
+      "symbols": []
+    },
+    {
+      "id": "local-solution-thermal-properties-exothermic-mixing",
+      "title": "Exothermic mixing",
+      "definition": "Mixing with a negative enthalpy change under the specified reference and conditions.",
+      "example": "The negative-A toy model releases constant-pressure heat under its stated work convention.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:solutions",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:reaction-heat",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:solution-thermal-properties",
+    "renderer_id": "solution-thermal-properties-visual-model",
+    "renderer_version": "1",
+    "model_id": "solution-thermal-properties-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:solution-thermal-properties:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Composition 0.5, interaction parameter 4",
+          "case-2": "Composition 0.25, interaction parameter 4",
+          "case-3": "Composition 0.75, interaction parameter 4",
+          "case-4": "Infer the enthalpy parameter",
+          "case-5": "Check a pure endpoint"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Can the same composition pattern represent heat absorbed or released?",
+      "answer": "Thermal properties of solutions require information beyond their composition fractions. A declared excess-enthalpy function illustrates how a mixing contribution can be endothermic, exothermic or zero without changing the composition arithmetic."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Composition 0.5, interaction parameter 4",
+      "mapping": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "limitations": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:solution-thermal-properties:case-1"
+    },
+    {
+      "context": "Composition 0.25, interaction parameter 4",
+      "mapping": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "limitations": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:solution-thermal-properties:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:solution-thermal-properties"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

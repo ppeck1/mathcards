@@ -1,0 +1,639 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:covariance-analysis",
+  "slug": "covariance-analysis",
+  "type": "concept",
+  "title": "Covariance analysis",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "covariance analysis"
+  ],
+  "branches": [
+    "experimental-design"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can groups be compared at the same measured baseline?",
+  "meaning": "Analysis of covariance combines group comparisons with a regression adjustment for a measured covariate. A common-slope model translates outcomes to a shared baseline; the fitted model and study design determine what that adjusted comparison can support.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:linear-regression",
+      "math:concept:covariance"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional workshop compares two packing methods while recording each crate’s initial mass. A declared toy slope illustrates adjustment before any inferential fitting.",
+    "formal_latex": "y_{\\mathrm{adj}}=y-b\\cdot(x-x_0)",
+    "signature": {
+      "y": "observed outcome",
+      "x": "measured baseline covariate",
+      "x_0": "chosen common baseline",
+      "b": "assigned common slope",
+      "y_{\\mathrm{adj}}": "outcome adjusted to the reference baseline"
+    },
+    "conditions": [
+      "Illustrative slope is assigned, not estimated from these five examples.",
+      "A common linear covariate effect is assumed over the comparison range.",
+      "Group causal effects require an appropriate assignment design and suitable pre-treatment covariates."
+    ],
+    "domain_notes": "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:covariance-analysis"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Covariance analysis",
+    "expression_latex": "y_{\\mathrm{adj}}=y-b\\cdot(x-x_0)",
+    "formation_rule": "Analysis of covariance combines group comparisons with a regression adjustment for a measured covariate. A common-slope model translates outcomes to a shared baseline; the fitted model and study design determine what that adjusted comparison can support.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "y",
+        "role": "observed outcome",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x",
+        "role": "measured baseline covariate",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x_0",
+        "role": "chosen common baseline",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "b",
+        "role": "assigned common slope",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "y_{\\mathrm{adj}}",
+        "role": "outcome adjusted to the reference baseline",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:covariance-analysis:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "y_{\\mathrm{adj}}=y-b\\cdot(x-x_0)",
+          "scope_ref": "scope:covariance-analysis"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:covariance-analysis",
+          "kind": "guidedConcept",
+          "domain_condition": "Illustrative slope is assigned, not estimated from these five examples. A common linear covariate effect is assumed over the comparison range. Group causal effects require an appropriate assignment design and suitable pre-treatment covariates."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Record a covariate before interpreting the group outcome.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Illustrative slope is assigned, not estimated from these five examples. A common linear covariate effect is assumed over the comparison range. Group causal effects require an appropriate assignment design and suitable pre-treatment covariates.",
+      "derivation": "x-x_0"
+    },
+    {
+      "claim": "Translate the baseline difference into modeled outcome units.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Illustrative slope is assigned, not estimated from these five examples. A common linear covariate effect is assumed over the comparison range. Group causal effects require an appropriate assignment design and suitable pre-treatment covariates.",
+      "derivation": "b\\cdot(x-x_0)"
+    },
+    {
+      "claim": "Subtract the modeled baseline contribution.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Illustrative slope is assigned, not estimated from these five examples. A common linear covariate effect is assumed over the comparison range. Group causal effects require an appropriate assignment design and suitable pre-treatment covariates.",
+      "derivation": "y_{\\mathrm{adj}}=y-b\\cdot(x-x_0)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:covariance-analysis:case-1",
+      "title": "Baseline 8, observed outcome 17",
+      "role": "original_guided_example",
+      "question": "Baseline 8, observed outcome 17",
+      "setting": "A fictional workshop compares two packing methods while recording each crate’s initial mass. A declared toy slope illustrates adjustment before any inferential fitting.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assigned common slope b=2 outcome-units/baseline-unit; reference baseline x₀=10; x=8, y=17."
+      ],
+      "inputs": {
+        "description": "Assigned common slope b=2 outcome-units/baseline-unit; reference baseline x₀=10; x=8, y=17."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "b\\cdot(x-x_0)=2(8-10)=-4",
+          "reason": "Estimate the modeled contribution of the baseline difference."
+        },
+        {
+          "index": 2,
+          "expression": "y_{\\mathrm{adj}}=17-(-4)=21",
+          "reason": "Move the observation to the shared reference baseline using the assigned slope."
+        }
+      ],
+      "result": {
+        "conclusion": "Adjusted outcome 21 outcome units."
+      },
+      "interpretation": "This model-based adjustment holds the baseline comparison fixed. It does not remove unmeasured confounding or establish causation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Adjusted outcome 21 outcome units."
+      },
+      "limits": "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Illustrative slope is assigned, not estimated from these five examples.",
+        "A common linear covariate effect is assumed over the comparison range.",
+        "Group causal effects require an appropriate assignment design and suitable pre-treatment covariates."
+      ]
+    },
+    {
+      "id": "math:example:covariance-analysis:case-2",
+      "title": "Baseline 9, observed outcome 22",
+      "role": "original_guided_example",
+      "question": "Baseline 9, observed outcome 22",
+      "setting": "A fictional workshop compares two packing methods while recording each crate’s initial mass. A declared toy slope illustrates adjustment before any inferential fitting.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assigned common slope b=2 outcome-units/baseline-unit; reference baseline x₀=10; x=9, y=22."
+      ],
+      "inputs": {
+        "description": "Assigned common slope b=2 outcome-units/baseline-unit; reference baseline x₀=10; x=9, y=22."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "b\\cdot(x-x_0)=2(9-10)=-2",
+          "reason": "Estimate the modeled contribution of the baseline difference."
+        },
+        {
+          "index": 2,
+          "expression": "y_{\\mathrm{adj}}=22-(-2)=24",
+          "reason": "Move the observation to the shared reference baseline using the assigned slope."
+        }
+      ],
+      "result": {
+        "conclusion": "Adjusted outcome 24 outcome units."
+      },
+      "interpretation": "This model-based adjustment holds the baseline comparison fixed. It does not remove unmeasured confounding or establish causation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Adjusted outcome 24 outcome units."
+      },
+      "limits": "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Illustrative slope is assigned, not estimated from these five examples.",
+        "A common linear covariate effect is assumed over the comparison range.",
+        "Group causal effects require an appropriate assignment design and suitable pre-treatment covariates."
+      ]
+    },
+    {
+      "id": "math:example:covariance-analysis:case-3",
+      "title": "Baseline 10, observed outcome 25",
+      "role": "original_guided_example",
+      "question": "Baseline 10, observed outcome 25",
+      "setting": "A fictional workshop compares two packing methods while recording each crate’s initial mass. A declared toy slope illustrates adjustment before any inferential fitting.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assigned common slope b=2 outcome-units/baseline-unit; reference baseline x₀=10; x=10, y=25."
+      ],
+      "inputs": {
+        "description": "Assigned common slope b=2 outcome-units/baseline-unit; reference baseline x₀=10; x=10, y=25."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "b\\cdot(x-x_0)=2(10-10)=0",
+          "reason": "Estimate the modeled contribution of the baseline difference."
+        },
+        {
+          "index": 2,
+          "expression": "y_{\\mathrm{adj}}=25-(0)=25",
+          "reason": "Move the observation to the shared reference baseline using the assigned slope."
+        }
+      ],
+      "result": {
+        "conclusion": "Adjusted outcome 25 outcome units."
+      },
+      "interpretation": "This model-based adjustment holds the baseline comparison fixed. It does not remove unmeasured confounding or establish causation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Adjusted outcome 25 outcome units."
+      },
+      "limits": "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Illustrative slope is assigned, not estimated from these five examples.",
+        "A common linear covariate effect is assumed over the comparison range.",
+        "Group causal effects require an appropriate assignment design and suitable pre-treatment covariates."
+      ]
+    },
+    {
+      "id": "math:example:covariance-analysis:case-4",
+      "title": "Recover the observed outcome",
+      "role": "original_guided_example",
+      "question": "Recover the observed outcome",
+      "setting": "A fictional workshop compares two packing methods while recording each crate’s initial mass. A declared toy slope illustrates adjustment before any inferential fitting.",
+      "assumptions": [
+        "Use exactly the stated case givens: Adjusted outcome 23, measured baseline x=12, reference x₀=10, assigned slope b=2."
+      ],
+      "inputs": {
+        "description": "Adjusted outcome 23, measured baseline x=12, reference x₀=10, assigned slope b=2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "b\\cdot(x-x_0)=2(12-10)=4",
+          "reason": "Recover the baseline contribution removed by adjustment."
+        },
+        {
+          "index": 2,
+          "expression": "y=y_{\\mathrm{adj}}+b\\cdot(x-x_0)=23+4=27",
+          "reason": "Invert the adjustment equation."
+        }
+      ],
+      "result": {
+        "conclusion": "Observed outcome 27 outcome units."
+      },
+      "interpretation": "Adjustment is a model-based translation to the reference baseline, and the same stated slope makes that translation reversible.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Observed outcome 27 outcome units."
+      },
+      "limits": "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Illustrative slope is assigned, not estimated from these five examples.",
+        "A common linear covariate effect is assumed over the comparison range.",
+        "Group causal effects require an appropriate assignment design and suitable pre-treatment covariates."
+      ]
+    },
+    {
+      "id": "math:example:covariance-analysis:case-5",
+      "title": "Different slopes reveal the assumption",
+      "role": "original_guided_example",
+      "question": "Different slopes reveal the assumption",
+      "setting": "A fictional workshop compares two packing methods while recording each crate’s initial mass. A declared toy slope illustrates adjustment before any inferential fitting.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two fictional groups each have y=25 at x=12 and reference x₀=10, but assigned slopes are bA=1 and bB=3."
+      ],
+      "inputs": {
+        "description": "Two fictional groups each have y=25 at x=12 and reference x₀=10, but assigned slopes are bA=1 and bB=3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "y_{A,\\mathrm{adj}}=25-1(12-10)=23",
+          "reason": "Apply group A’s own slope."
+        },
+        {
+          "index": 2,
+          "expression": "y_{B,\\mathrm{adj}}=25-3(12-10)=19",
+          "reason": "Apply group B’s different slope."
+        }
+      ],
+      "result": {
+        "conclusion": "Adjusted outcomes 23 and 19 despite identical unadjusted outcomes."
+      },
+      "interpretation": "A single common-slope adjustment would conceal this model difference. A group-by-covariate interaction requires a different comparison model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Adjusted outcomes 23 and 19 despite identical unadjusted outcomes."
+      },
+      "limits": "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Illustrative slope is assigned, not estimated from these five examples.",
+        "A common linear covariate effect is assumed over the comparison range.",
+        "Group causal effects require an appropriate assignment design and suitable pre-treatment covariates."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-covariance-analysis-covariate",
+      "title": "Covariate",
+      "definition": "A measured explanatory variable included alongside the main comparison.",
+      "example": "Initial crate mass can accompany a packing-method comparison.",
+      "symbols": []
+    },
+    {
+      "id": "local-covariance-analysis-adjusted-outcome",
+      "title": "Adjusted outcome",
+      "definition": "An outcome translated to a specified covariate value under a model.",
+      "example": "Subtract 2 units when baseline exceeds the reference by one unit at slope 2.",
+      "symbols": []
+    },
+    {
+      "id": "local-covariance-analysis-common-slope",
+      "title": "Common slope",
+      "definition": "A model assumption that the covariate slope is the same across groups.",
+      "example": "Both packing methods are assigned slope 2 in this illustration.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:linear-regression",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:covariance",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:covariance-analysis",
+    "renderer_id": "covariance-analysis-visual-model",
+    "renderer_version": "1",
+    "model_id": "covariance-analysis-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:covariance-analysis:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Baseline 8, observed outcome 17",
+          "case-2": "Baseline 9, observed outcome 22",
+          "case-3": "Baseline 10, observed outcome 25",
+          "case-4": "Recover the observed outcome",
+          "case-5": "Different slopes reveal the assumption"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can groups be compared at the same measured baseline?",
+      "answer": "Analysis of covariance combines group comparisons with a regression adjustment for a measured covariate. A common-slope model translates outcomes to a shared baseline; the fitted model and study design determine what that adjusted comparison can support."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Baseline 8, observed outcome 17",
+      "mapping": "This model-based adjustment holds the baseline comparison fixed. It does not remove unmeasured confounding or establish causation.",
+      "limitations": "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:covariance-analysis:case-1"
+    },
+    {
+      "context": "Baseline 9, observed outcome 22",
+      "mapping": "This model-based adjustment holds the baseline comparison fixed. It does not remove unmeasured confounding or establish causation.",
+      "limitations": "Adjustment is not randomization. Extrapolation, slope differences between groups, measurement error, and inappropriate covariates can undermine an ANCOVA interpretation.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:covariance-analysis:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:covariance-analysis"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

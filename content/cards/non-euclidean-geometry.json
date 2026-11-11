@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:non-euclidean-geometry",
+  "slug": "non-euclidean-geometry",
+  "type": "concept",
+  "title": "Non-Euclidean geometry",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "non euclidean geometry"
+  ],
+  "branches": [
+    "geometry"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What changes when the shortest local paths lie on a sphere?",
+  "meaning": "A curved surface can have intrinsic geometry different from a flat plane. On a sphere, great-circle arcs are geodesics, and a suitable spherical triangle has angle sum greater than pi. For a triangle bounded by shorter great-circle arcs, its area equals the sphere radius squared times its angle excess.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:sphere-measurement",
+      "math:concept:triangle-measurement"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.",
+    "formal_latex": "A=R^2(\\alpha+\\beta+\\gamma-\\pi)=R^2\\theta",
+    "signature": {
+      "R": "positive sphere radius",
+      "\\theta": "longitude separation between zero and pi radians",
+      "A": "spherical triangle area"
+    },
+    "conditions": [
+      "Angles are in radians.",
+      "Use a sphere of radius R > 0 and longitude separation 0 < theta < pi.",
+      "The edges are the shorter great-circle arcs in the stated construction.",
+      "This is spherical geometry, not a model of all possible non-Euclidean geometries."
+    ],
+    "domain_notes": "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:non-euclidean-geometry"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Non-Euclidean geometry",
+    "expression_latex": "A=R^2(\\alpha+\\beta+\\gamma-\\pi)=R^2\\theta",
+    "formation_rule": "A curved surface can have intrinsic geometry different from a flat plane. On a sphere, great-circle arcs are geodesics, and a suitable spherical triangle has angle sum greater than pi. For a triangle bounded by shorter great-circle arcs, its area equals the sphere radius squared times its angle excess.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "R",
+        "role": "positive sphere radius",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\theta",
+        "role": "longitude separation between zero and pi radians",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A",
+        "role": "spherical triangle area",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:non-euclidean-geometry:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "A=R^2(\\alpha+\\beta+\\gamma-\\pi)=R^2\\theta",
+          "scope_ref": "scope:non-euclidean-geometry"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:non-euclidean-geometry",
+          "kind": "guidedConcept",
+          "domain_condition": "Angles are in radians. Use a sphere of radius R > 0 and longitude separation 0 < theta < pi. The edges are the shorter great-circle arcs in the stated construction. This is spherical geometry, not a model of all possible non-Euclidean geometries."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "The two meridians meet at the pole with angle theta.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Angles are in radians. Use a sphere of radius R > 0 and longitude separation 0 < theta < pi. The edges are the shorter great-circle arcs in the stated construction. This is spherical geometry, not a model of all possible non-Euclidean geometries.",
+      "derivation": "\\gamma=\\theta"
+    },
+    {
+      "claim": "Each meridian meets the equator at a right angle.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Angles are in radians. Use a sphere of radius R > 0 and longitude separation 0 < theta < pi. The edges are the shorter great-circle arcs in the stated construction. This is spherical geometry, not a model of all possible non-Euclidean geometries.",
+      "derivation": "\\alpha=\\beta=\\pi/2"
+    },
+    {
+      "claim": "The angle sum exceeds pi by theta.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Angles are in radians. Use a sphere of radius R > 0 and longitude separation 0 < theta < pi. The edges are the shorter great-circle arcs in the stated construction. This is spherical geometry, not a model of all possible non-Euclidean geometries.",
+      "derivation": "A=R^2(\\pi/2+\\pi/2+\\theta-\\pi)=R^2\\theta"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:non-euclidean-geometry:case-1",
+      "title": "An octant triangle",
+      "role": "original_guided_example",
+      "question": "An octant triangle",
+      "setting": "A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.",
+      "assumptions": [
+        "Use exactly the stated case givens: R = 1, longitude separation pi/2."
+      ],
+      "inputs": {
+        "description": "R = 1, longitude separation pi/2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\alpha+\\beta+\\gamma=3\\pi/2",
+          "reason": "Subtract pi and multiply by radius squared."
+        },
+        {
+          "index": 2,
+          "expression": "A=\\pi/2",
+          "reason": "The triangle has three right angles and occupies one eighth of the sphere."
+        }
+      ],
+      "result": {
+        "conclusion": "A=\\pi/2"
+      },
+      "interpretation": "The triangle has three right angles and occupies one eighth of the sphere.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A=\\pi/2"
+      },
+      "limits": "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "Use a sphere of radius R > 0 and longitude separation 0 < theta < pi.",
+        "The edges are the shorter great-circle arcs in the stated construction.",
+        "This is spherical geometry, not a model of all possible non-Euclidean geometries."
+      ]
+    },
+    {
+      "id": "math:example:non-euclidean-geometry:case-2",
+      "title": "A narrower wedge",
+      "role": "original_guided_example",
+      "question": "A narrower wedge",
+      "setting": "A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.",
+      "assumptions": [
+        "Use exactly the stated case givens: R = 1, separation pi/3."
+      ],
+      "inputs": {
+        "description": "R = 1, separation pi/3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\alpha+\\beta+\\gamma=4\\pi/3",
+          "reason": "Use the two fixed right angles."
+        },
+        {
+          "index": 2,
+          "expression": "A=\\pi/3",
+          "reason": "A smaller pole angle reduces both excess and area."
+        }
+      ],
+      "result": {
+        "conclusion": "A=\\pi/3"
+      },
+      "interpretation": "A smaller pole angle reduces both excess and area.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A=\\pi/3"
+      },
+      "limits": "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "Use a sphere of radius R > 0 and longitude separation 0 < theta < pi.",
+        "The edges are the shorter great-circle arcs in the stated construction.",
+        "This is spherical geometry, not a model of all possible non-Euclidean geometries."
+      ]
+    },
+    {
+      "id": "math:example:non-euclidean-geometry:case-3",
+      "title": "A still narrower wedge",
+      "role": "original_guided_example",
+      "question": "A still narrower wedge",
+      "setting": "A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.",
+      "assumptions": [
+        "Use exactly the stated case givens: R = 1, separation pi/6."
+      ],
+      "inputs": {
+        "description": "R = 1, separation pi/6."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\alpha+\\beta+\\gamma=7\\pi/6",
+          "reason": "Subtract pi from the angle sum."
+        },
+        {
+          "index": 2,
+          "expression": "A=\\pi/6",
+          "reason": "The angle excess remains positive."
+        }
+      ],
+      "result": {
+        "conclusion": "A=\\pi/6"
+      },
+      "interpretation": "The angle excess remains positive.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A=\\pi/6"
+      },
+      "limits": "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "Use a sphere of radius R > 0 and longitude separation 0 < theta < pi.",
+        "The edges are the shorter great-circle arcs in the stated construction.",
+        "This is spherical geometry, not a model of all possible non-Euclidean geometries."
+      ]
+    },
+    {
+      "id": "math:example:non-euclidean-geometry:case-4",
+      "title": "Double the radius",
+      "role": "original_guided_example",
+      "question": "Double the radius",
+      "setting": "A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.",
+      "assumptions": [
+        "Use exactly the stated case givens: R = 2, separation pi/2."
+      ],
+      "inputs": {
+        "description": "R = 2, separation pi/2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A=2^2(\\pi/2)",
+          "reason": "Apply the radius-squared factor."
+        },
+        {
+          "index": 2,
+          "expression": "A=2\\pi",
+          "reason": "Doubling radius multiplies area by four at fixed angles."
+        }
+      ],
+      "result": {
+        "conclusion": "A=2\\pi"
+      },
+      "interpretation": "Doubling radius multiplies area by four at fixed angles.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A=2\\pi"
+      },
+      "limits": "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "Use a sphere of radius R > 0 and longitude separation 0 < theta < pi.",
+        "The edges are the shorter great-circle arcs in the stated construction.",
+        "This is spherical geometry, not a model of all possible non-Euclidean geometries."
+      ]
+    },
+    {
+      "id": "math:example:non-euclidean-geometry:case-5",
+      "title": "A larger pole angle",
+      "role": "original_guided_example",
+      "question": "A larger pole angle",
+      "setting": "A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.",
+      "assumptions": [
+        "Use exactly the stated case givens: R = 3, separation 2pi/3."
+      ],
+      "inputs": {
+        "description": "R = 3, separation 2pi/3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A=3^2(2\\pi/3)",
+          "reason": "Multiply the excess by nine."
+        },
+        {
+          "index": 2,
+          "expression": "A=6\\pi",
+          "reason": "The geometry couples angular excess to area on this specified sphere."
+        }
+      ],
+      "result": {
+        "conclusion": "A=6\\pi"
+      },
+      "interpretation": "The geometry couples angular excess to area on this specified sphere.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A=6\\pi"
+      },
+      "limits": "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "Use a sphere of radius R > 0 and longitude separation 0 < theta < pi.",
+        "The edges are the shorter great-circle arcs in the stated construction.",
+        "This is spherical geometry, not a model of all possible non-Euclidean geometries."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-non-euclidean-geometry-geodesic",
+      "title": "Geodesic",
+      "definition": "A path locally minimizing distance on the given surface.",
+      "example": "Short great-circle arcs are geodesics on a sphere.",
+      "symbols": []
+    },
+    {
+      "id": "local-non-euclidean-geometry-great-circle",
+      "title": "Great circle",
+      "definition": "The intersection of a sphere with a plane through its center.",
+      "example": "The equator is a great circle.",
+      "symbols": []
+    },
+    {
+      "id": "local-non-euclidean-geometry-spherical-excess",
+      "title": "Spherical excess",
+      "definition": "A spherical triangle angle sum minus pi radians.",
+      "example": "Three right angles have excess pi/2.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:sphere-measurement",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:triangle-measurement",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:non-euclidean-geometry",
+    "renderer_id": "non-euclidean-geometry-visual-model",
+    "renderer_version": "1",
+    "model_id": "non-euclidean-geometry-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:non-euclidean-geometry:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "An octant triangle",
+          "case-2": "A narrower wedge",
+          "case-3": "A still narrower wedge",
+          "case-4": "Double the radius",
+          "case-5": "A larger pole angle"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What changes when the shortest local paths lie on a sphere?",
+      "answer": "A curved surface can have intrinsic geometry different from a flat plane. On a sphere, great-circle arcs are geodesics, and a suitable spherical triangle has angle sum greater than pi. For a triangle bounded by shorter great-circle arcs, its area equals the sphere radius squared times its angle excess."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "An octant triangle",
+      "mapping": "The triangle has three right angles and occupies one eighth of the sphere.",
+      "limitations": "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:non-euclidean-geometry:case-1"
+    },
+    {
+      "context": "A narrower wedge",
+      "mapping": "A smaller pole angle reduces both excess and area.",
+      "limitations": "No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:non-euclidean-geometry:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:non-euclidean-geometry"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

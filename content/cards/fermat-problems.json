@@ -1,0 +1,621 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:fermat-problems",
+  "slug": "fermat-problems",
+  "type": "concept",
+  "title": "Fermat problems",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "fermat problems"
+  ],
+  "branches": [
+    "number-theory"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How far can an integer-power example take us toward a universal claim?",
+  "meaning": "Integer power equations can invite both constructions and impossibility arguments. The equation a squared + b squared = c squared has positive integer solutions. The statement known as Fermat’s last theorem excludes positive integer solutions to a to the n + b to the n = c to the n for every integer n greater than two; checking examples is not a proof of that theorem.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:pythagorean-theorem",
+      "math:concept:modular-arithmetic"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A learner tests integer right-triangle lengths, then asks which reasoning survives when squares are replaced by fourth powers. A modular obstruction rules out one parity case without pretending to settle every case.",
+    "formal_latex": "a^n+b^n=c^n,\\qquad a,b,c,n\\in\\mathbb Z_{>0}",
+    "signature": {
+      "n": "positive integer exponent",
+      "\\equiv": "congruence modulo a stated integer"
+    },
+    "conditions": [
+      "The unknowns are positive integers, not arbitrary real numbers.",
+      "A failed trial disproves only that candidate triple.",
+      "The fourth-power modular test below rules out the both-odd case only."
+    ],
+    "domain_notes": "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:fermat-problems"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Fermat problems",
+    "expression_latex": "a^n+b^n=c^n,\\qquad a,b,c,n\\in\\mathbb Z_{>0}",
+    "formation_rule": "Integer power equations can invite both constructions and impossibility arguments. The equation a squared + b squared = c squared has positive integer solutions. The statement known as Fermat’s last theorem excludes positive integer solutions to a to the n + b to the n = c to the n for every integer n greater than two; checking examples is not a proof of that theorem.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "n",
+        "role": "positive integer exponent",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\equiv",
+        "role": "congruence modulo a stated integer",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:fermat-problems:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "a^n+b^n=c^n,\\qquad a,b,c,n\\in\\mathbb Z_{>0}",
+          "scope_ref": "scope:fermat-problems"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:fermat-problems",
+          "kind": "guidedConcept",
+          "domain_condition": "The unknowns are positive integers, not arbitrary real numbers. A failed trial disproves only that candidate triple. The fourth-power modular test below rules out the both-odd case only."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Squares of three and four add to the square of five.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The unknowns are positive integers, not arbitrary real numbers. A failed trial disproves only that candidate triple. The fourth-power modular test below rules out the both-odd case only.",
+      "derivation": "3^2+4^2=9+16=25=5^2"
+    },
+    {
+      "claim": "The same three integers fail at exponent three.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The unknowns are positive integers, not arbitrary real numbers. A failed trial disproves only that candidate triple. The fourth-power modular test below rules out the both-odd case only.",
+      "derivation": "3^3+4^3=91\\ne125=5^3"
+    },
+    {
+      "claim": "An integer fourth power is zero or one modulo sixteen, so two odd fourth powers cannot sum to a fourth power.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The unknowns are positive integers, not arbitrary real numbers. A failed trial disproves only that candidate triple. The fourth-power modular test below rules out the both-odd case only.",
+      "derivation": "1+1\\equiv2\\pmod{16},\\quad c^4\\equiv0\\text{ or }1\\pmod{16}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:fermat-problems:case-1",
+      "title": "A small square solution",
+      "role": "original_guided_example",
+      "question": "A small square solution",
+      "setting": "A learner tests integer right-triangle lengths, then asks which reasoning survives when squares are replaced by fourth powers. A modular obstruction rules out one parity case without pretending to settle every case.",
+      "assumptions": [
+        "Use exactly the stated case givens: Use positive integers 3, 4, and 5 with exponent 2."
+      ],
+      "inputs": {
+        "description": "Use positive integers 3, 4, and 5 with exponent 2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "3^2+4^2=9+16",
+          "reason": "Compute all three squares."
+        },
+        {
+          "index": 2,
+          "expression": "3^2+4^2=5^2",
+          "reason": "This is an actual positive integer solution at exponent two."
+        }
+      ],
+      "result": {
+        "conclusion": "3^2+4^2=5^2"
+      },
+      "interpretation": "This is an actual positive integer solution at exponent two.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "3^2+4^2=5^2"
+      },
+      "limits": "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unknowns are positive integers, not arbitrary real numbers.",
+        "A failed trial disproves only that candidate triple.",
+        "The fourth-power modular test below rules out the both-odd case only."
+      ]
+    },
+    {
+      "id": "math:example:fermat-problems:case-2",
+      "title": "Another square solution",
+      "role": "original_guided_example",
+      "question": "Another square solution",
+      "setting": "A learner tests integer right-triangle lengths, then asks which reasoning survives when squares are replaced by fourth powers. A modular obstruction rules out one parity case without pretending to settle every case.",
+      "assumptions": [
+        "Use exactly the stated case givens: Use 5, 12, and 13 with exponent 2."
+      ],
+      "inputs": {
+        "description": "Use 5, 12, and 13 with exponent 2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "5^2+12^2=25+144=169",
+          "reason": "Compare with the square of thirteen."
+        },
+        {
+          "index": 2,
+          "expression": "5^2+12^2=13^2",
+          "reason": "One construction is not the only square solution."
+        }
+      ],
+      "result": {
+        "conclusion": "5^2+12^2=13^2"
+      },
+      "interpretation": "One construction is not the only square solution.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "5^2+12^2=13^2"
+      },
+      "limits": "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unknowns are positive integers, not arbitrary real numbers.",
+        "A failed trial disproves only that candidate triple.",
+        "The fourth-power modular test below rules out the both-odd case only."
+      ]
+    },
+    {
+      "id": "math:example:fermat-problems:case-3",
+      "title": "The same lengths at exponent three",
+      "role": "original_guided_example",
+      "question": "The same lengths at exponent three",
+      "setting": "A learner tests integer right-triangle lengths, then asks which reasoning survives when squares are replaced by fourth powers. A modular obstruction rules out one parity case without pretending to settle every case.",
+      "assumptions": [
+        "Use exactly the stated case givens: Test 3, 4, and 5 with exponent 3."
+      ],
+      "inputs": {
+        "description": "Test 3, 4, and 5 with exponent 3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "3^3+4^3=27+64=91",
+          "reason": "Evaluate both sides exactly."
+        },
+        {
+          "index": 2,
+          "expression": "91\\ne125=5^3",
+          "reason": "Only this candidate has been excluded."
+        }
+      ],
+      "result": {
+        "conclusion": "91\\ne125=5^3"
+      },
+      "interpretation": "Only this candidate has been excluded.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "91\\ne125=5^3"
+      },
+      "limits": "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unknowns are positive integers, not arbitrary real numbers.",
+        "A failed trial disproves only that candidate triple.",
+        "The fourth-power modular test below rules out the both-odd case only."
+      ]
+    },
+    {
+      "id": "math:example:fermat-problems:case-4",
+      "title": "Even fourth powers",
+      "role": "original_guided_example",
+      "question": "Even fourth powers",
+      "setting": "A learner tests integer right-triangle lengths, then asks which reasoning survives when squares are replaced by fourth powers. A modular obstruction rules out one parity case without pretending to settle every case.",
+      "assumptions": [
+        "Use exactly the stated case givens: Write an even integer as 2k."
+      ],
+      "inputs": {
+        "description": "Write an even integer as 2k."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(2k)^4=16k^4",
+          "reason": "Factor out the fourth power of two."
+        },
+        {
+          "index": 2,
+          "expression": "(2k)^4\\equiv0\\pmod{16}",
+          "reason": "Every even fourth power has zero residue modulo sixteen."
+        }
+      ],
+      "result": {
+        "conclusion": "(2k)^4\\equiv0\\pmod{16}"
+      },
+      "interpretation": "Every even fourth power has zero residue modulo sixteen.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(2k)^4\\equiv0\\pmod{16}"
+      },
+      "limits": "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unknowns are positive integers, not arbitrary real numbers.",
+        "A failed trial disproves only that candidate triple.",
+        "The fourth-power modular test below rules out the both-odd case only."
+      ]
+    },
+    {
+      "id": "math:example:fermat-problems:case-5",
+      "title": "The both-odd fourth-power case",
+      "role": "original_guided_example",
+      "question": "The both-odd fourth-power case",
+      "setting": "A learner tests integer right-triangle lengths, then asks which reasoning survives when squares are replaced by fourth powers. A modular obstruction rules out one parity case without pretending to settle every case.",
+      "assumptions": [
+        "Use exactly the stated case givens: Let a and b be odd, and suppose a to the fourth + b to the fourth = c to the fourth."
+      ],
+      "inputs": {
+        "description": "Let a and b be odd, and suppose a to the fourth + b to the fourth = c to the fourth."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a^4+b^4\\equiv1+1\\equiv2\\pmod{16}",
+          "reason": "Compare the only possible fourth-power residues."
+        },
+        {
+          "index": 2,
+          "expression": "c^4\\not\\equiv2\\pmod{16}",
+          "reason": "This parity case is impossible because any fourth power has residue zero or one."
+        }
+      ],
+      "result": {
+        "conclusion": "c^4\\not\\equiv2\\pmod{16}"
+      },
+      "interpretation": "This parity case is impossible because any fourth power has residue zero or one.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "c^4\\not\\equiv2\\pmod{16}"
+      },
+      "limits": "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unknowns are positive integers, not arbitrary real numbers.",
+        "A failed trial disproves only that candidate triple.",
+        "The fourth-power modular test below rules out the both-odd case only."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-fermat-problems-diophantine-equation",
+      "title": "Diophantine equation",
+      "definition": "An equation whose solutions are required to be integers.",
+      "example": "a squared + b squared = c squared is Diophantine when a,b,c are integers.",
+      "symbols": []
+    },
+    {
+      "id": "local-fermat-problems-candidate-solution",
+      "title": "Candidate solution",
+      "definition": "A proposed tuple that must be substituted into the equation.",
+      "example": "(3,4,5) works at exponent two but not three.",
+      "symbols": []
+    },
+    {
+      "id": "local-fermat-problems-modular-obstruction",
+      "title": "Modular obstruction",
+      "definition": "A residue condition that makes a proposed integer solution impossible.",
+      "example": "Two odd fourth powers sum to residue two modulo sixteen, which is not a fourth-power residue.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:pythagorean-theorem",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:modular-arithmetic",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:fermat-problems",
+    "renderer_id": "fermat-problems-visual-model",
+    "renderer_version": "1",
+    "model_id": "fermat-problems-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:fermat-problems:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A small square solution",
+          "case-2": "Another square solution",
+          "case-3": "The same lengths at exponent three",
+          "case-4": "Even fourth powers",
+          "case-5": "The both-odd fourth-power case"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How far can an integer-power example take us toward a universal claim?",
+      "answer": "Integer power equations can invite both constructions and impossibility arguments. The equation a squared + b squared = c squared has positive integer solutions. The statement known as Fermat’s last theorem excludes positive integer solutions to a to the n + b to the n = c to the n for every integer n greater than two; checking examples is not a proof of that theorem."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A small square solution",
+      "mapping": "This is an actual positive integer solution at exponent two.",
+      "limitations": "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:fermat-problems:case-1"
+    },
+    {
+      "context": "Another square solution",
+      "mapping": "One construction is not the only square solution.",
+      "limitations": "Neither the finite trials nor the single parity obstruction proves Fermat’s last theorem. The statement and its proof are explicitly separate.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:fermat-problems:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:fermat-problems"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

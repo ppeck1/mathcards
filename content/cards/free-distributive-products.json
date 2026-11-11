@@ -1,0 +1,664 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:free-distributive-products",
+  "slug": "free-distributive-products",
+  "type": "concept",
+  "title": "Free distributive products",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "free distributive products"
+  ],
+  "branches": [
+    "order-theory"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can two bounded distributive lattices combine while imposing only their existing relations?",
+  "meaning": "Here a free distributive product means a coproduct in bounded distributive lattices with maps preserving meet, join, zero, and one. Maps from the two factors into any target must extend uniquely to a map from the coproduct. This is a universal mapping requirement, not the Cartesian product of their element sets.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:free-lattices",
+      "math:concept:lattice-distributivity"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "Two independently configurable switches each give a three-element bounded chain: zero, its generator, and one. Combine them while retaining shared bounds and distributive laws but without forcing the switch generators to be equal.",
+    "formal_latex": "h\\circ i_A=f,\\qquad h\\circ i_B=g,\\qquad h\\text{ unique}",
+    "signature": {
+      "i_A": "canonical homomorphism from factor A",
+      "i_B": "canonical homomorphism from factor B",
+      "h": "unique homomorphism extending both specified factor maps",
+      "\\circ": "map composition",
+      "\\amalg": "coproduct in bounded distributive lattices with bound-preserving homomorphisms; numerals name chain objects in these examples",
+      "\\cong": "isomorphic as bounded distributive lattices, not numeric equality or a geometric congruence test",
+      "f": "chosen homomorphism from A into the target",
+      "g": "chosen homomorphism from B into the target"
+    },
+    "conditions": [
+      "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms.",
+      "The two-element bounded lattice is initial in this category.",
+      "The term coproduct is not used here for an unbounded lattice construction."
+    ],
+    "domain_notes": "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:free-distributive-products"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Free distributive products",
+    "expression_latex": "h\\circ i_A=f,\\qquad h\\circ i_B=g,\\qquad h\\text{ unique}",
+    "formation_rule": "Here a free distributive product means a coproduct in bounded distributive lattices with maps preserving meet, join, zero, and one. Maps from the two factors into any target must extend uniquely to a map from the coproduct. This is a universal mapping requirement, not the Cartesian product of their element sets.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "i_A",
+        "role": "canonical homomorphism from factor A",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "i_B",
+        "role": "canonical homomorphism from factor B",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "h",
+        "role": "unique homomorphism extending both specified factor maps",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\circ",
+        "role": "map composition",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\amalg",
+        "role": "coproduct in bounded distributive lattices with bound-preserving homomorphisms; numerals name chain objects in these examples",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\cong",
+        "role": "isomorphic as bounded distributive lattices, not numeric equality or a geometric congruence test",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "f",
+        "role": "chosen homomorphism from A into the target",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "g",
+        "role": "chosen homomorphism from B into the target",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:free-distributive-products:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "h\\circ i_A=f,\\qquad h\\circ i_B=g,\\qquad h\\text{ unique}",
+          "scope_ref": "scope:free-distributive-products"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:free-distributive-products",
+          "kind": "guidedConcept",
+          "domain_condition": "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms. The two-element bounded lattice is initial in this category. The term coproduct is not used here for an unbounded lattice construction."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Each three-element factor contributes one freely chosen element.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms. The two-element bounded lattice is initial in this category. The term coproduct is not used here for an unbounded lattice construction.",
+      "derivation": "0<a<1,\\quad0<b<1"
+    },
+    {
+      "claim": "The bounded distributive lattice freely generated by a,b has six elements.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms. The two-element bounded lattice is initial in this category. The term coproduct is not used here for an unbounded lattice construction.",
+      "derivation": "0,\\ a\\wedge b,\\ a,\\ b,\\ a\\vee b,\\ 1"
+    },
+    {
+      "claim": "Any chosen target images of a,b evaluate every term uniquely.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms. The two-element bounded lattice is initial in this category. The term coproduct is not used here for an unbounded lattice construction.",
+      "derivation": "h(a\\wedge b)=h(a)\\wedge h(b)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:free-distributive-products:case-1",
+      "title": "Combine with initial bounds",
+      "role": "original_guided_example",
+      "question": "Combine with initial bounds",
+      "setting": "Two independently configurable switches each give a three-element bounded chain: zero, its generator, and one. Combine them while retaining shared bounds and distributive laws but without forcing the switch generators to be equal.",
+      "assumptions": [
+        "Use exactly the stated case givens: Coproduct of the two-element bounded lattice and the three-element chain."
+      ],
+      "inputs": {
+        "description": "Coproduct of the two-element bounded lattice and the three-element chain."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0\\mapsto0,\\quad1\\mapsto1\\text{ is forced in every target}",
+          "reason": "The second factor already supplies the only freely assigned middle element."
+        },
+        {
+          "index": 2,
+          "expression": "2\\amalg3\\cong3",
+          "reason": "The initial two-element factor adds no independent generator."
+        }
+      ],
+      "result": {
+        "conclusion": "2\\amalg3\\cong3"
+      },
+      "interpretation": "The initial two-element factor adds no independent generator.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "2\\amalg3\\cong3"
+      },
+      "limits": "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms.",
+        "The two-element bounded lattice is initial in this category.",
+        "The term coproduct is not used here for an unbounded lattice construction."
+      ]
+    },
+    {
+      "id": "math:example:free-distributive-products:case-2",
+      "title": "Another initial-factor case",
+      "role": "original_guided_example",
+      "question": "Another initial-factor case",
+      "setting": "Two independently configurable switches each give a three-element bounded chain: zero, its generator, and one. Combine them while retaining shared bounds and distributive laws but without forcing the switch generators to be equal.",
+      "assumptions": [
+        "Use exactly the stated case givens: Coproduct of the two-element bounded lattice and a four-element chain."
+      ],
+      "inputs": {
+        "description": "Coproduct of the two-element bounded lattice and a four-element chain."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\text{the bound-preserving map from }2\\text{ is unique}",
+          "reason": "Extend any map from the second factor by its uniquely determined bounds."
+        },
+        {
+          "index": 2,
+          "expression": "2\\amalg4\\cong4",
+          "reason": "The existing four-element factor already satisfies the universal mapping requirement."
+        }
+      ],
+      "result": {
+        "conclusion": "2\\amalg4\\cong4"
+      },
+      "interpretation": "The existing four-element factor already satisfies the universal mapping requirement.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "2\\amalg4\\cong4"
+      },
+      "limits": "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms.",
+        "The two-element bounded lattice is initial in this category.",
+        "The term coproduct is not used here for an unbounded lattice construction."
+      ]
+    },
+    {
+      "id": "math:example:free-distributive-products:case-3",
+      "title": "Two free bounded generators",
+      "role": "original_guided_example",
+      "question": "Two free bounded generators",
+      "setting": "Two independently configurable switches each give a three-element bounded chain: zero, its generator, and one. Combine them while retaining shared bounds and distributive laws but without forcing the switch generators to be equal.",
+      "assumptions": [
+        "Use exactly the stated case givens: Take two copies of the three-element bounded chain."
+      ],
+      "inputs": {
+        "description": "Take two copies of the three-element bounded chain."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0,\\ a\\wedge b,\\ a,\\ b,\\ a\\vee b,\\ 1",
+          "reason": "Use distributivity and absorption to reduce terms, retaining the named bounds."
+        },
+        {
+          "index": 2,
+          "expression": "|3\\amalg3|=6",
+          "reason": "The Cartesian product would have nine elements and is a different object."
+        }
+      ],
+      "result": {
+        "conclusion": "|3\\amalg3|=6"
+      },
+      "interpretation": "The Cartesian product would have nine elements and is a different object.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|3\\amalg3|=6"
+      },
+      "limits": "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms.",
+        "The two-element bounded lattice is initial in this category.",
+        "The term coproduct is not used here for an unbounded lattice construction."
+      ]
+    },
+    {
+      "id": "math:example:free-distributive-products:case-4",
+      "title": "Different target assignments",
+      "role": "original_guided_example",
+      "question": "Different target assignments",
+      "setting": "Two independently configurable switches each give a three-element bounded chain: zero, its generator, and one. Combine them while retaining shared bounds and distributive laws but without forcing the switch generators to be equal.",
+      "assumptions": [
+        "Use exactly the stated case givens: Map a to 1 and b to 0 in the two-element target."
+      ],
+      "inputs": {
+        "description": "Map a to 1 and b to 0 in the two-element target."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h(a\\wedge b)=1\\wedge0=0,\\quad h(a\\vee b)=1\\vee0=1",
+          "reason": "Evaluate the generated terms in the chosen target."
+        },
+        {
+          "index": 2,
+          "expression": "h(a)\\ne h(b)",
+          "reason": "The universal object must permit the generators to have distinct images."
+        }
+      ],
+      "result": {
+        "conclusion": "h(a)\\ne h(b)"
+      },
+      "interpretation": "The universal object must permit the generators to have distinct images.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "h(a)\\ne h(b)"
+      },
+      "limits": "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms.",
+        "The two-element bounded lattice is initial in this category.",
+        "The term coproduct is not used here for an unbounded lattice construction."
+      ]
+    },
+    {
+      "id": "math:example:free-distributive-products:case-5",
+      "title": "Equal target assignments",
+      "role": "original_guided_example",
+      "question": "Equal target assignments",
+      "setting": "Two independently configurable switches each give a three-element bounded chain: zero, its generator, and one. Combine them while retaining shared bounds and distributive laws but without forcing the switch generators to be equal.",
+      "assumptions": [
+        "Use exactly the stated case givens: Map both a and b to the middle element c of a three-element chain."
+      ],
+      "inputs": {
+        "description": "Map both a and b to the middle element c of a three-element chain."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "h(a\\wedge b)=c=h(a\\vee b)",
+          "reason": "Evaluate both target operations at c,c."
+        },
+        {
+          "index": 2,
+          "expression": "h\\text{ has image }\\{0,c,1\\}",
+          "reason": "A target map may identify generators without imposing that identification inside the coproduct."
+        }
+      ],
+      "result": {
+        "conclusion": "h\\text{ has image }\\{0,c,1\\}"
+      },
+      "interpretation": "A target map may identify generators without imposing that identification inside the coproduct.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "h\\text{ has image }\\{0,c,1\\}"
+      },
+      "limits": "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The category is bounded distributive lattices with zero-and-one-preserving homomorphisms.",
+        "The two-element bounded lattice is initial in this category.",
+        "The term coproduct is not used here for an unbounded lattice construction."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-free-distributive-products-coproduct",
+      "title": "Coproduct",
+      "definition": "An object receiving canonical factor maps so that every compatible pair of maps to a target extends uniquely.",
+      "example": "Two free one-generator bounded distributive lattices yield the free two-generator object.",
+      "symbols": []
+    },
+    {
+      "id": "local-free-distributive-products-initial-object",
+      "title": "Initial object",
+      "definition": "An object with exactly one morphism to every object of the category.",
+      "example": "The two-element bounded lattice is initial for zero-and-one-preserving maps.",
+      "symbols": []
+    },
+    {
+      "id": "local-free-distributive-products-canonical-factor-map",
+      "title": "Canonical factor map",
+      "definition": "One of the specified maps from a factor into a coproduct.",
+      "example": "i_A sends the first factor’s generator to a.",
+      "symbols": []
+    },
+    {
+      "id": "local-free-distributive-products-universal-uniqueness",
+      "title": "Universal uniqueness",
+      "definition": "The requirement that the extending map is determined, not merely that some map exists.",
+      "example": "Images of both generators and the bounds determine every term image.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:free-lattices",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:lattice-distributivity",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:free-distributive-products",
+    "renderer_id": "free-distributive-products-visual-model",
+    "renderer_version": "1",
+    "model_id": "free-distributive-products-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:free-distributive-products:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Combine with initial bounds",
+          "case-2": "Another initial-factor case",
+          "case-3": "Two free bounded generators",
+          "case-4": "Different target assignments",
+          "case-5": "Equal target assignments"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can two bounded distributive lattices combine while imposing only their existing relations?",
+      "answer": "Here a free distributive product means a coproduct in bounded distributive lattices with maps preserving meet, join, zero, and one. Maps from the two factors into any target must extend uniquely to a map from the coproduct. This is a universal mapping requirement, not the Cartesian product of their element sets."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Combine with initial bounds",
+      "mapping": "The initial two-element factor adds no independent generator.",
+      "limitations": "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:free-distributive-products:case-1"
+    },
+    {
+      "context": "Another initial-factor case",
+      "mapping": "The existing four-element factor already satisfies the universal mapping requirement.",
+      "limitations": "The convention about bounds and morphisms is essential. This does not compute coproducts in every lattice category or prove an unrestricted free-product theorem.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:free-distributive-products:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:free-distributive-products"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

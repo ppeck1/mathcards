@@ -1,0 +1,782 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:duality",
+  "slug": "duality",
+  "type": "concept",
+  "title": "Duality",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "duality"
+  ],
+  "branches": [
+    "order-theory"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What survives when every order comparison is reversed?",
+  "meaning": "The order dual keeps the same elements and reverses every comparison. A lattice dual swaps meet with join and bottom with top. A valid lattice identity therefore has a dual identity obtained by making those swaps consistently; this does not change ordinary numeric order outside the declared lattice model.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:partial-order",
+      "math:concept:meet-join",
+      "math:concept:ideals-and-filters"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A permissions ladder is viewed first from weaker to stronger and then from stronger to weaker. The elements stay put while the meanings of lower, upper, common bound, and combined bound reverse.",
+    "formal_latex": "x\\le_D y\\iff y\\le_L x,\\qquad x\\wedge_D y=x\\vee_L y",
+    "signature": {
+      "L": "original lattice or poset",
+      "D": "its order dual on the same elements",
+      "x": "an element of the shared underlying set",
+      "y": "another element",
+      "\\le_L": "original order",
+      "\\le_D": "reversed dual order",
+      "\\wedge_D": "meet in the dual, equal to original join",
+      "\\vee_L": "join in the original",
+      "\\wedge_L": "meet in the original",
+      "\\vee_D": "join in the dual",
+      "0_L": "original least element",
+      "1_L": "original greatest element",
+      "0_D": "dual least element",
+      "1_D": "dual greatest element",
+      "a": "middle element of the three-element chain example",
+      "b": "second element in the absorption identity",
+      "A": "first subset in the power-set example",
+      "B": "second subset in that example",
+      "E": "order dual of D in the double-reversal example",
+      "\\le_E": "order in the second dual E",
+      "<_L": "strict order in the original lattice L",
+      "<_D": "strict order in its dual D",
+      "\\wedge": "lattice meet in the absorption identity",
+      "\\vee": "lattice join in the absorption identity",
+      "I": "principal ideal in L, read as a principal filter in D"
+    },
+    "conditions": [
+      "The underlying set remains the same.",
+      "All order and operation subscripts must be interpreted in the indicated structure.",
+      "In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order.",
+      "Dualizing twice restores the original order."
+    ],
+    "domain_notes": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:duality"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Duality",
+    "expression_latex": "x\\le_D y\\iff y\\le_L x,\\qquad x\\wedge_D y=x\\vee_L y",
+    "formation_rule": "The order dual keeps the same elements and reverses every comparison. A lattice dual swaps meet with join and bottom with top. A valid lattice identity therefore has a dual identity obtained by making those swaps consistently; this does not change ordinary numeric order outside the declared lattice model.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "L",
+        "role": "original lattice or poset",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "D",
+        "role": "its order dual on the same elements",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x",
+        "role": "an element of the shared underlying set",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "y",
+        "role": "another element",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\le_L",
+        "role": "original order",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\le_D",
+        "role": "reversed dual order",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\wedge_D",
+        "role": "meet in the dual, equal to original join",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\vee_L",
+        "role": "join in the original",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\wedge_L",
+        "role": "meet in the original",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\vee_D",
+        "role": "join in the dual",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "0_L",
+        "role": "original least element",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "1_L",
+        "role": "original greatest element",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "0_D",
+        "role": "dual least element",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "1_D",
+        "role": "dual greatest element",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "a",
+        "role": "middle element of the three-element chain example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "b",
+        "role": "second element in the absorption identity",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A",
+        "role": "first subset in the power-set example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "B",
+        "role": "second subset in that example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "E",
+        "role": "order dual of D in the double-reversal example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\le_E",
+        "role": "order in the second dual E",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "<_L",
+        "role": "strict order in the original lattice L",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "<_D",
+        "role": "strict order in its dual D",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\wedge",
+        "role": "lattice meet in the absorption identity",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\vee",
+        "role": "lattice join in the absorption identity",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "I",
+        "role": "principal ideal in L, read as a principal filter in D",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:duality:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "x\\le_D y\\iff y\\le_L x,\\qquad x\\wedge_D y=x\\vee_L y",
+          "scope_ref": "scope:duality"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:duality",
+          "kind": "guidedConcept",
+          "domain_condition": "The underlying set remains the same. All order and operation subscripts must be interpreted in the indicated structure. In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order. Dualizing twice restores the original order."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+  },
+  "properties": [
+    {
+      "claim": "The original chain is zero below a below one.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The underlying set remains the same. All order and operation subscripts must be interpreted in the indicated structure. In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order. Dualizing twice restores the original order.",
+      "derivation": "0_L <_L a <_L 1_L"
+    },
+    {
+      "claim": "Original one is least in the reversed order.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The underlying set remains the same. All order and operation subscripts must be interpreted in the indicated structure. In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order. Dualizing twice restores the original order.",
+      "derivation": "0_D=1_L,\\quad1_D=0_L"
+    },
+    {
+      "claim": "The least upper bound in the original becomes the greatest lower bound in the dual.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The underlying set remains the same. All order and operation subscripts must be interpreted in the indicated structure. In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order. Dualizing twice restores the original order.",
+      "derivation": "x\\wedge_D y=x\\vee_L y"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:duality:case-1",
+      "title": "Reverse a chain",
+      "role": "original_guided_example",
+      "question": "Reverse a chain",
+      "setting": "A permissions ladder is viewed first from weaker to stronger and then from stronger to weaker. The elements stay put while the meanings of lower, upper, common bound, and combined bound reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: Original L is 0 < a < 1."
+      ],
+      "inputs": {
+        "description": "Original L is 0 < a < 1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1_L <_D a <_D 0_L",
+          "reason": "Apply the definition of dual order."
+        },
+        {
+          "index": 2,
+          "expression": "0_D=1_L,\\quad1_D=0_L",
+          "reason": "The same three elements have reversed order roles."
+        }
+      ],
+      "result": {
+        "conclusion": "0_D=1_L,\\quad1_D=0_L"
+      },
+      "interpretation": "The same three elements have reversed order roles.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "0_D=1_L,\\quad1_D=0_L"
+      },
+      "limits": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The underlying set remains the same.",
+        "All order and operation subscripts must be interpreted in the indicated structure.",
+        "In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order.",
+        "Dualizing twice restores the original order."
+      ]
+    },
+    {
+      "id": "math:example:duality:case-2",
+      "title": "An upper bound becomes a lower bound",
+      "role": "original_guided_example",
+      "question": "An upper bound becomes a lower bound",
+      "setting": "A permissions ladder is viewed first from weaker to stronger and then from stronger to weaker. The elements stay put while the meanings of lower, upper, common bound, and combined bound reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: L is the power set of {r,s}, A={r}, B={s}."
+      ],
+      "inputs": {
+        "description": "L is the power set of {r,s}, A={r}, B={s}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A\\vee_L B=\\{r,s\\}",
+          "reason": "Swap the bound problem while retaining the elements."
+        },
+        {
+          "index": 2,
+          "expression": "A\\wedge_D B=\\{r,s\\}",
+          "reason": "Union is the dual meet because the order is reverse inclusion."
+        }
+      ],
+      "result": {
+        "conclusion": "A\\wedge_D B=\\{r,s\\}"
+      },
+      "interpretation": "Union is the dual meet because the order is reverse inclusion.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A\\wedge_D B=\\{r,s\\}"
+      },
+      "limits": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The underlying set remains the same.",
+        "All order and operation subscripts must be interpreted in the indicated structure.",
+        "In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order.",
+        "Dualizing twice restores the original order."
+      ]
+    },
+    {
+      "id": "math:example:duality:case-3",
+      "title": "Dualize an identity",
+      "role": "original_guided_example",
+      "question": "Dualize an identity",
+      "setting": "A permissions ladder is viewed first from weaker to stronger and then from stronger to weaker. The elements stay put while the meanings of lower, upper, common bound, and combined bound reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: Start from absorption a meet (a join b) = a."
+      ],
+      "inputs": {
+        "description": "Start from absorption a meet (a join b) = a."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a\\wedge(a\\vee b)=a",
+          "reason": "Apply the duality principle to a lattice identity."
+        },
+        {
+          "index": 2,
+          "expression": "a\\vee(a\\wedge b)=a",
+          "reason": "The dual identity swaps every meet and join consistently."
+        }
+      ],
+      "result": {
+        "conclusion": "a\\vee(a\\wedge b)=a"
+      },
+      "interpretation": "The dual identity swaps every meet and join consistently.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "a\\vee(a\\wedge b)=a"
+      },
+      "limits": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The underlying set remains the same.",
+        "All order and operation subscripts must be interpreted in the indicated structure.",
+        "In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order.",
+        "Dualizing twice restores the original order."
+      ]
+    },
+    {
+      "id": "math:example:duality:case-4",
+      "title": "An ideal becomes a filter",
+      "role": "original_guided_example",
+      "question": "An ideal becomes a filter",
+      "setting": "A permissions ladder is viewed first from weaker to stronger and then from stronger to weaker. The elements stay put while the meanings of lower, upper, common bound, and combined bound reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: L is 0 < a < 1; I={0,a}."
+      ],
+      "inputs": {
+        "description": "L is 0 < a < 1; I={0,a}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "I=\\{x:x\\le_L a\\}=\\{x:a\\le_D x\\}",
+          "reason": "Reverse the inequality defining its members."
+        },
+        {
+          "index": 2,
+          "expression": "I\\text{ is the principal filter of }a\\text{ in }D",
+          "reason": "A downward set in the original is upward in the dual, with the closure law also reversed."
+        }
+      ],
+      "result": {
+        "conclusion": "I\\text{ is the principal filter of }a\\text{ in }D"
+      },
+      "interpretation": "A downward set in the original is upward in the dual, with the closure law also reversed.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "I\\text{ is the principal filter of }a\\text{ in }D"
+      },
+      "limits": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The underlying set remains the same.",
+        "All order and operation subscripts must be interpreted in the indicated structure.",
+        "In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order.",
+        "Dualizing twice restores the original order."
+      ]
+    },
+    {
+      "id": "math:example:duality:case-5",
+      "title": "Reverse twice",
+      "role": "original_guided_example",
+      "question": "Reverse twice",
+      "setting": "A permissions ladder is viewed first from weaker to stronger and then from stronger to weaker. The elements stay put while the meanings of lower, upper, common bound, and combined bound reverse.",
+      "assumptions": [
+        "Use exactly the stated case givens: Let D be the order dual of L, and E the order dual of D; start with any original comparison x <= y."
+      ],
+      "inputs": {
+        "description": "Let D be the order dual of L, and E the order dual of D; start with any original comparison x <= y."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x\\le_E y\\iff y\\le_D x\\iff x\\le_L y",
+          "reason": "Apply the dual definition at each reversal."
+        },
+        {
+          "index": 2,
+          "expression": "E=L\\text{ as ordered structures}",
+          "reason": "Two reversals restore every comparison, not just the element count."
+        }
+      ],
+      "result": {
+        "conclusion": "E=L\\text{ as ordered structures}"
+      },
+      "interpretation": "Two reversals restore every comparison, not just the element count.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "E=L\\text{ as ordered structures}"
+      },
+      "limits": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The underlying set remains the same.",
+        "All order and operation subscripts must be interpreted in the indicated structure.",
+        "In the chain example zero and one are lattice-bound labels; reversing the lattice is not reversing the usual real-number order.",
+        "Dualizing twice restores the original order."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-preparation-duality-order-dual",
+      "title": "Order dual",
+      "definition": "The same underlying set equipped with the reversed partial order.",
+      "example": "The chain zero below a below one becomes one below a below zero in the dual order.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-duality-dual-identity",
+      "title": "Dual identity",
+      "definition": "An identity obtained by consistently exchanging meet and join, and bounds when present.",
+      "example": "The two absorption identities are dual.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-duality-dual-bounds",
+      "title": "Dual bounds",
+      "definition": "The bottom and top of the reversed order, which are the original top and bottom.",
+      "example": "Original one becomes dual zero.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-duality-dual-closure",
+      "title": "Dual closure",
+      "definition": "The exchange of downward/join closure with upward/meet closure under order reversal.",
+      "example": "An original ideal becomes a dual filter.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:partial-order",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:meet-join",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:ideals-and-filters",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:duality",
+    "renderer_id": "duality-visual-model",
+    "renderer_version": "1",
+    "model_id": "duality-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:duality:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Reverse a chain",
+          "case-2": "An upper bound becomes a lower bound",
+          "case-3": "Dualize an identity",
+          "case-4": "An ideal becomes a filter",
+          "case-5": "Reverse twice"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What survives when every order comparison is reversed?",
+      "answer": "The order dual keeps the same elements and reverses every comparison. A lattice dual swaps meet with join and bottom with top. A valid lattice identity therefore has a dual identity obtained by making those swaps consistently; this does not change ordinary numeric order outside the declared lattice model."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Reverse a chain",
+      "mapping": "The same three elements have reversed order roles.",
+      "limitations": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:duality:case-1"
+    },
+    {
+      "context": "An upper bound becomes a lower bound",
+      "mapping": "Union is the dual meet because the order is reverse inclusion.",
+      "limitations": "Order duality is one specific duality construction. It does not identify all uses of duality in vector spaces, topology, or optimization.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:duality:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:duality"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

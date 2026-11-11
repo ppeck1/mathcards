@@ -1,0 +1,190 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:fourier-analysis:case-2", "id": "math:example:fourier-analysis:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:fourier-analysis", "example_id": "math:example:fourier-analysis:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "3ae80befa8e9fc0d6dbea3fd5f7138287ff55b69263704d4b06f7c25804a66da", "source_revision": "0.1.0-draft", "upstream_content_sha256": "39166991df3482487dc54c6333101259f8cae632328556f5747d685d14f366c5"}, "purpose": "How can a short list of samples be separated into frequency components?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "39166991df3482487dc54c6333101259f8cae632328556f5747d685d14f366c5", "status": "draft", "title": "A cosine pattern", "topics": ["mathematics", "analysis", "fourier analysis"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# A cosine pattern
+
+Parent card: math:concept:fourier-analysis; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:fourier-analysis; revision 0.1.0-draft. Setting: A device records four equally spaced samples during a repeating observation window. Compare a steady reading, one oscillation, an impulse, and an alternating signal by expanding their transform coefficients. Expression: $X_k=\sum_{j=0}^{3}x_j e^{-2\pi i jk/4},\qquad x_j=\frac14\sum_{k=0}^{3}X_k e^{2\pi i jk/4}$. Conditions required for a defined value (a case may test their violation): The forward transform uses the negative exponential and no normalization. The inverse uses the positive exponential and a factor 1/4. Samples are equally spaced. A transform of four samples does not uniquely recover every continuous signal that could produce them. Scope: This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.
+
+Case unit math:example:fourier-analysis:case-2. Setting: A device records four equally spaced samples during a repeating observation window. Compare a steady reading, one oscillation, an impulse, and an alternating signal by expanding their transform coefficients. Inputs: {"description": "x = (1,0,-1,0)."}. Result: {"conclusion": "X=(0,2,0,2)"}. Limits: This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.
+
+## Complete worked case
+
+- id: math:example:fourier-analysis:case-2
+- title: A cosine pattern
+- role: original_guided_example
+- question: A cosine pattern
+- setting: A device records four equally spaced samples during a repeating observation window. Compare a steady reading, one oscillation, an impulse, and an alternating signal by expanding their transform coefficients.
+- assumptions:
+  - Use exactly the stated case givens: x = (1,0,-1,0).
+- inputs:
+  - description: x = (1,0,-1,0).
+- steps:
+  - Item:
+    - index: 1
+    - expression: X_0=0,\quad X_1=1+1=2,\quad X_2=0,\quad X_3=2
+    - reason: Expand the transform with the stated sign convention.
+  - Item:
+    - index: 2
+    - expression: X=(0,2,0,2)
+    - reason: The real cosine occupies a conjugate pair of nonzero frequency bins.
+- result:
+  - conclusion: X=(0,2,0,2)
+- interpretation: The real cosine occupies a conjugate pair of nonzero frequency bins.
+- independent check:
+  - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+  - expected: X=(0,2,0,2)
+- limits: This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.
+- preset: null
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: offline author-derived; independent verification pending
+  - external source refs:
+    []
+- conditions to check:
+  - The forward transform uses the negative exponential and no normalization.
+  - The inverse uses the positive exponential and a factor 1/4.
+  - Samples are equally spaced.
+  - A transform of four samples does not uniquely recover every continuous signal that could produce them.
+
+## Written exploration recipe
+
+- component id: component:fourier-analysis
+- renderer id: fourier-analysis-visual-model
+- renderer version: 1
+- model id: fourier-analysis-visual-model
+- model revision: 1
+- expression id: ast:fourier-analysis:expression
+- interaction status: implemented
+- mode: guided
+- description: Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.
+- controls:
+  - Item:
+    - id: stage
+    - type: number
+    - default: 1
+    - min: 1
+    - max: 3
+    - step: 1
+  - Item:
+    - id: example
+    - type: enum
+    - default: case-1
+    - values:
+      - case-1
+      - case-2
+      - case-3
+      - case-4
+      - case-5
+    - value labels:
+      - case-1: A steady signal
+      - case-2: A cosine pattern
+      - case-3: A sine pattern
+      - case-4: One impulse
+      - case-5: An alternating signal
+- expected cases:
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 3
+      - example: case-1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-3
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-4
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-5
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 0
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 4
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1.5
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: true
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: null
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: true
+    - status: invalid_parameters
+- invariants:
+  - The three stages change emphasis without changing the mathematical claim.
+  - Output is lesson progress, not a mathematical result.
+- limits:
+  - This finite transform does not prove continuous Fourier convergence or remove aliasing; physical frequency units require the sample interval.
+  - Navigation fixtures do not independently verify the mathematics of worked examples.
+- fallback: Read the story, formulas, five worked examples and labeled relationship list without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:local-completion:fourier-analysis. [Original offline authoring: Fourier analysis](). Locator: content/planning/local-math-completion.json · fourier-analysis. Verification: Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked.. Rights: Original scenarios, worked derivations and code-native diagrams. No external illustration or exercise reproduced.

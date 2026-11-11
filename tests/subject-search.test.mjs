@@ -25,17 +25,69 @@ const subjects = Inventory.create({
 const index = { search: () => [] },
   model = Search.create({ cards, index, subjects });
 
-test('global search gives planned subjects their own readable type and working destination', () => {
+test('completed live subjects keep separate readable roadmap and lesson destinations', () => {
+  assert.equal(subjects.counts.planned, 0);
+  assert.equal(subjects.counts.precursor, 0);
+  assert.equal(subjects.counts['draft-introduction'], subjects.counts.total);
+  assert.ok(subjects.concepts.every(concept => concept.lessons.length > 0));
   const hit = model.search('Galois theory').find(row => row.kind === 'subject');
   assert.ok(hit);
   assert.equal(hit.href, '#subjects/galois-theory');
-  assert.equal(hit.availability, 'planned');
-  assert.match(hit.description, /Planned lesson/);
+  assert.equal(hit.availability, 'draft-introduction');
+  assert.match(hit.description, /Draft introduction/);
+  assert.ok(
+    model
+      .search('Galois theory')
+      .some(row => row.kind === 'card' && row.href === '#card/galois-theory')
+  );
   const html = model.resultsMarkup('Galois theory');
   assert.match(html, /Reading roadmap/);
-  assert.match(html, /Planned lesson/);
-  assert.doesNotMatch(html, /Interactive cards/);
+  assert.match(html, /Draft introduction/);
+  assert.match(html, /Interactive cards/);
+  assert.match(html, /href="#subjects\/galois-theory"/);
+  assert.match(html, /href="#card\/galois-theory"/);
   assert.match(model.markup(), /data-search-kind="subject"/);
+});
+
+test('future planned subjects retain a roadmap URL without fabricating a live card', () => {
+  const fixture = Inventory.create({
+    data: {
+      formatVersion: 1,
+      books: [{ id: 'future-book', title: 'Synthetic book scope', authors: [] }],
+      subjects: [{ id: 'algebra', label: 'Algebra' }],
+      sources: [],
+      concepts: [
+        {
+          id: 'future-galois-extension',
+          label: 'Future Galois extension',
+          status: 'planned',
+          subjects: ['algebra'],
+          cards: [],
+          evidence: [
+            { book_id: 'future-book', evidence_status: 'proposed_bridge', source_ids: [] }
+          ],
+          scopeNote: 'A synthetic future lesson for routing coverage.'
+        }
+      ]
+    },
+    cards: []
+  });
+  const future = Search.create({ cards: [], index, subjects: fixture });
+  const hit = future.search('Future Galois extension').find(row => row.kind === 'subject');
+  assert.ok(hit);
+  assert.equal(hit.href, '#subjects/future-galois-extension');
+  assert.equal(hit.availability, 'planned');
+  assert.match(hit.description, /Planned lesson/);
+  const html = future.resultsMarkup('Future Galois extension');
+  assert.match(html, /Reading roadmap/);
+  assert.match(html, /Planned lesson/);
+  assert.match(html, /href="#subjects\/future-galois-extension"/);
+  assert.doesNotMatch(html, /Interactive cards|href="#card\//);
+  assert.match(
+    fixture.markup({ selected: 'future-galois-extension' }),
+    /no executable lesson linked yet/
+  );
+  assert.equal(fixture.counts.planned, 1);
 });
 
 test('reading roadmap does not flood symbol or short searches and caps mixed results', () => {

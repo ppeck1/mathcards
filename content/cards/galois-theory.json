@@ -1,0 +1,621 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:galois-theory",
+  "slug": "galois-theory",
+  "type": "concept",
+  "title": "Galois theory",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "galois theory"
+  ],
+  "branches": [
+    "algebra"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which root swaps preserve all the arithmetic in a field?",
+  "meaning": "Galois theory studies field extensions through automorphisms that fix a specified base field. In the quadratic extension of the rationals obtained by adjoining the square root of two, such a map must send that root to another solution of its polynomial and preserve sums and products.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:algebraic-structures",
+      "math:concept:roots"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "Two encodings of diagonal lengths use the positive or negative square root of two. Test whether the substitution preserves every field calculation rather than merely swapping two labels.",
+    "formal_latex": "\\sigma(a+b\\sqrt2)=a-b\\sqrt2\\quad(a,b\\in\\mathbb Q)",
+    "signature": {
+      "\\mathbb Q(\\sqrt2)": "field of numbers a + b square root of two with rational a,b",
+      "\\sigma": "the conjugation automorphism here"
+    },
+    "conditions": [
+      "The base field is the rational numbers and is fixed pointwise.",
+      "The example is a finite quadratic splitting field in characteristic zero.",
+      "An automorphism must preserve both addition and multiplication and be bijective."
+    ],
+    "domain_notes": "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:galois-theory"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Galois theory",
+    "expression_latex": "\\sigma(a+b\\sqrt2)=a-b\\sqrt2\\quad(a,b\\in\\mathbb Q)",
+    "formation_rule": "Galois theory studies field extensions through automorphisms that fix a specified base field. In the quadratic extension of the rationals obtained by adjoining the square root of two, such a map must send that root to another solution of its polynomial and preserve sums and products.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\mathbb Q(\\sqrt2)",
+        "role": "field of numbers a + b square root of two with rational a,b",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\sigma",
+        "role": "the conjugation automorphism here",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:galois-theory:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\sigma(a+b\\sqrt2)=a-b\\sqrt2\\quad(a,b\\in\\mathbb Q)",
+          "scope_ref": "scope:galois-theory"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:galois-theory",
+          "kind": "guidedConcept",
+          "domain_condition": "The base field is the rational numbers and is fixed pointwise. The example is a finite quadratic splitting field in characteristic zero. An automorphism must preserve both addition and multiplication and be bijective."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Numbers in the extension have a rational part and a square-root part.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The base field is the rational numbers and is fixed pointwise. The example is a finite quadratic splitting field in characteristic zero. An automorphism must preserve both addition and multiplication and be bijective.",
+      "derivation": "a+b\\sqrt2"
+    },
+    {
+      "claim": "Fixing two forces the image of its square root to square to two.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The base field is the rational numbers and is fixed pointwise. The example is a finite quadratic splitting field in characteristic zero. An automorphism must preserve both addition and multiplication and be bijective.",
+      "derivation": "\\sigma(\\sqrt2)^2=\\sigma(2)=2"
+    },
+    {
+      "claim": "Negating the square-root part preserves field operations and applying it twice restores the input.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The base field is the rational numbers and is fixed pointwise. The example is a finite quadratic splitting field in characteristic zero. An automorphism must preserve both addition and multiplication and be bijective.",
+      "derivation": "\\sigma^2=\\mathrm{id}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:galois-theory:case-1",
+      "title": "Conjugate one element",
+      "role": "original_guided_example",
+      "question": "Conjugate one element",
+      "setting": "Two encodings of diagonal lengths use the positive or negative square root of two. Test whether the substitution preserves every field calculation rather than merely swapping two labels.",
+      "assumptions": [
+        "Use exactly the stated case givens: Take z = 3 + 2 square root of two."
+      ],
+      "inputs": {
+        "description": "Take z = 3 + 2 square root of two."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\sigma(3+2\\sqrt2)=3-2\\sqrt2",
+          "reason": "Apply the sign change twice."
+        },
+        {
+          "index": 2,
+          "expression": "\\sigma^2(3+2\\sqrt2)=3+2\\sqrt2",
+          "reason": "The nontrivial root swap is reversible."
+        }
+      ],
+      "result": {
+        "conclusion": "\\sigma^2(3+2\\sqrt2)=3+2\\sqrt2"
+      },
+      "interpretation": "The nontrivial root swap is reversible.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\sigma^2(3+2\\sqrt2)=3+2\\sqrt2"
+      },
+      "limits": "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The base field is the rational numbers and is fixed pointwise.",
+        "The example is a finite quadratic splitting field in characteristic zero.",
+        "An automorphism must preserve both addition and multiplication and be bijective."
+      ]
+    },
+    {
+      "id": "math:example:galois-theory:case-2",
+      "title": "Preserve a product",
+      "role": "original_guided_example",
+      "question": "Preserve a product",
+      "setting": "Two encodings of diagonal lengths use the positive or negative square root of two. Test whether the substitution preserves every field calculation rather than merely swapping two labels.",
+      "assumptions": [
+        "Use exactly the stated case givens: Multiply 1 + square root of two by 1 - square root of two."
+      ],
+      "inputs": {
+        "description": "Multiply 1 + square root of two by 1 - square root of two."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(1+\\sqrt2)(1-\\sqrt2)=1-2=-1",
+          "reason": "Distribute and use that conjugation fixes rationals."
+        },
+        {
+          "index": 2,
+          "expression": "\\sigma(-1)=-1",
+          "reason": "Swapping the factors preserves their rational product."
+        }
+      ],
+      "result": {
+        "conclusion": "\\sigma(-1)=-1"
+      },
+      "interpretation": "Swapping the factors preserves their rational product.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\sigma(-1)=-1"
+      },
+      "limits": "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The base field is the rational numbers and is fixed pointwise.",
+        "The example is a finite quadratic splitting field in characteristic zero.",
+        "An automorphism must preserve both addition and multiplication and be bijective."
+      ]
+    },
+    {
+      "id": "math:example:galois-theory:case-3",
+      "title": "Fix the base field",
+      "role": "original_guided_example",
+      "question": "Fix the base field",
+      "setting": "Two encodings of diagonal lengths use the positive or negative square root of two. Test whether the substitution preserves every field calculation rather than merely swapping two labels.",
+      "assumptions": [
+        "Use exactly the stated case givens: Conjugate the rational number 7/3."
+      ],
+      "inputs": {
+        "description": "Conjugate the rational number 7/3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "7/3=7/3+0\\sqrt2",
+          "reason": "The square-root coefficient is zero."
+        },
+        {
+          "index": 2,
+          "expression": "\\sigma(7/3)=7/3",
+          "reason": "The base field is fixed pointwise."
+        }
+      ],
+      "result": {
+        "conclusion": "\\sigma(7/3)=7/3"
+      },
+      "interpretation": "The base field is fixed pointwise.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\sigma(7/3)=7/3"
+      },
+      "limits": "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The base field is the rational numbers and is fixed pointwise.",
+        "The example is a finite quadratic splitting field in characteristic zero.",
+        "An automorphism must preserve both addition and multiplication and be bijective."
+      ]
+    },
+    {
+      "id": "math:example:galois-theory:case-4",
+      "title": "Reject an arbitrary image",
+      "role": "original_guided_example",
+      "question": "Reject an arbitrary image",
+      "setting": "Two encodings of diagonal lengths use the positive or negative square root of two. Test whether the substitution preserves every field calculation rather than merely swapping two labels.",
+      "assumptions": [
+        "Use exactly the stated case givens: Try to send square root of two to zero while fixing rationals."
+      ],
+      "inputs": {
+        "description": "Try to send square root of two to zero while fixing rationals."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0^2=0\\ne2",
+          "reason": "Apply preservation of multiplication and of the base constant two."
+        },
+        {
+          "index": 2,
+          "expression": "\\sigma(\\sqrt2)\\ne0",
+          "reason": "A root cannot be sent to a value that breaks its polynomial equation."
+        }
+      ],
+      "result": {
+        "conclusion": "\\sigma(\\sqrt2)\\ne0"
+      },
+      "interpretation": "A root cannot be sent to a value that breaks its polynomial equation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\sigma(\\sqrt2)\\ne0"
+      },
+      "limits": "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The base field is the rational numbers and is fixed pointwise.",
+        "The example is a finite quadratic splitting field in characteristic zero.",
+        "An automorphism must preserve both addition and multiplication and be bijective."
+      ]
+    },
+    {
+      "id": "math:example:galois-theory:case-5",
+      "title": "A second quadratic field",
+      "role": "original_guided_example",
+      "question": "A second quadratic field",
+      "setting": "Two encodings of diagonal lengths use the positive or negative square root of two. Test whether the substitution preserves every field calculation rather than merely swapping two labels.",
+      "assumptions": [
+        "Use exactly the stated case givens: Use Q(square root of three) and z = 2 - square root of three."
+      ],
+      "inputs": {
+        "description": "Use Q(square root of three) and z = 2 - square root of three."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\tau(2-\\sqrt3)=2+\\sqrt3",
+          "reason": "Check the arithmetic in this separately specified field."
+        },
+        {
+          "index": 2,
+          "expression": "(2-\\sqrt3)(2+\\sqrt3)=1",
+          "reason": "The analogous conjugation preserves the quadratic relation square root of three squared = three."
+        }
+      ],
+      "result": {
+        "conclusion": "(2-\\sqrt3)(2+\\sqrt3)=1"
+      },
+      "interpretation": "The analogous conjugation preserves the quadratic relation square root of three squared = three.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(2-\\sqrt3)(2+\\sqrt3)=1"
+      },
+      "limits": "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The base field is the rational numbers and is fixed pointwise.",
+        "The example is a finite quadratic splitting field in characteristic zero.",
+        "An automorphism must preserve both addition and multiplication and be bijective."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-galois-theory-field-extension",
+      "title": "Field extension",
+      "definition": "A field containing a specified smaller field with the same operations.",
+      "example": "The rational numbers sit inside Q(square root of two).",
+      "symbols": []
+    },
+    {
+      "id": "local-galois-theory-field-automorphism",
+      "title": "Field automorphism",
+      "definition": "A bijection of a field preserving addition, multiplication, and the multiplicative identity.",
+      "example": "Conjugation sends a + b square root of two to a - b square root of two.",
+      "symbols": []
+    },
+    {
+      "id": "local-galois-theory-base-field",
+      "title": "Base field",
+      "definition": "The designated field whose elements the considered automorphisms must fix.",
+      "example": "The base field is Q in this example.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:algebraic-structures",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:roots",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:galois-theory",
+    "renderer_id": "galois-theory-visual-model",
+    "renderer_version": "1",
+    "model_id": "galois-theory-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:galois-theory:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Conjugate one element",
+          "case-2": "Preserve a product",
+          "case-3": "Fix the base field",
+          "case-4": "Reject an arbitrary image",
+          "case-5": "A second quadratic field"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which root swaps preserve all the arithmetic in a field?",
+      "answer": "Galois theory studies field extensions through automorphisms that fix a specified base field. In the quadratic extension of the rationals obtained by adjoining the square root of two, such a map must send that root to another solution of its polynomial and preserve sums and products."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Conjugate one element",
+      "mapping": "The nontrivial root swap is reversible.",
+      "limitations": "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:galois-theory:case-1"
+    },
+    {
+      "context": "Preserve a product",
+      "mapping": "Swapping the factors preserves their rational product.",
+      "limitations": "The quadratic example does not prove the general subgroup–fixed-field correspondence or the radical-solvability criterion. An arbitrary permutation of roots need not be a field automorphism.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:galois-theory:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:galois-theory"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

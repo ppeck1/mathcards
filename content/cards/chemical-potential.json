@@ -1,0 +1,635 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:chemical-potential",
+  "slug": "chemical-potential",
+  "type": "concept",
+  "title": "Chemical potential",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "chemical potential"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What is the free-energy cost of adding a little more of one species?",
+  "meaning": "Chemical potential is the change of Gibbs energy with the amount of one component at fixed temperature, pressure and other component amounts. In the ideal-gas model, pressure changes that molar free-energy contribution logarithmically relative to a declared standard state.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional ideal-gas state ledger compares the same species at several pressure ratios while temperature stays fixed.",
+    "formal_latex": "\\mu_i=\\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,p,n_{j\\ne i}},\\qquad \\mu=\\mu^\\circ+RT\\ln(p/p^\\circ)",
+    "signature": {
+      "\\mu_i": "chemical potential of component i",
+      "G": "Gibbs energy",
+      "n_i": "moles of component i",
+      "T": "absolute temperature",
+      "p": "pressure",
+      "p^\\circ": "standard-state pressure",
+      "R": "molar gas constant",
+      "\\mu^\\circ": "chemical potential of the declared standard state"
+    },
+    "conditions": [
+      "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature.",
+      "The logarithm argument is dimensionless and positive.",
+      "Partial derivatives hold the displayed state variables and other amounts fixed."
+    ],
+    "domain_notes": "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:chemical-potential"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Chemical potential",
+    "expression_latex": "\\mu_i=\\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,p,n_{j\\ne i}},\\qquad \\mu=\\mu^\\circ+RT\\ln(p/p^\\circ)",
+    "formation_rule": "Chemical potential is the change of Gibbs energy with the amount of one component at fixed temperature, pressure and other component amounts. In the ideal-gas model, pressure changes that molar free-energy contribution logarithmically relative to a declared standard state.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\mu_i",
+        "role": "chemical potential of component i",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "G",
+        "role": "Gibbs energy",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n_i",
+        "role": "moles of component i",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "T",
+        "role": "absolute temperature",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "p",
+        "role": "pressure",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "p^\\circ",
+        "role": "standard-state pressure",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "R",
+        "role": "molar gas constant",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mu^\\circ",
+        "role": "chemical potential of the declared standard state",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:chemical-potential:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\mu_i=\\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,p,n_{j\\ne i}},\\qquad \\mu=\\mu^\\circ+RT\\ln(p/p^\\circ)",
+          "scope_ref": "scope:chemical-potential"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:chemical-potential",
+          "kind": "guidedConcept",
+          "domain_condition": "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature. The logarithm argument is dimensionless and positive. Partial derivatives hold the displayed state variables and other amounts fixed."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "The Gibbs-energy derivative defines the molar contribution.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature. The logarithm argument is dimensionless and positive. Partial derivatives hold the displayed state variables and other amounts fixed.",
+      "derivation": "\\mu_i=(\\partial G/\\partial n_i)_{T,p,n_{j\\ne i}}"
+    },
+    {
+      "claim": "Ideal-gas pressure enters as a dimensionless ratio.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature. The logarithm argument is dimensionless and positive. Partial derivatives hold the displayed state variables and other amounts fixed.",
+      "derivation": "\\ln(p/p^\\circ)"
+    },
+    {
+      "claim": "RT scales the logarithmic difference.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature. The logarithm argument is dimensionless and positive. Partial derivatives hold the displayed state variables and other amounts fixed.",
+      "derivation": "\\mu-\\mu^\\circ=RT\\ln(p/p^\\circ)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:chemical-potential:case-1",
+      "title": "Pressure ratio e^-2",
+      "role": "original_guided_example",
+      "question": "Pressure ratio e^-2",
+      "setting": "A fictional ideal-gas state ledger compares the same species at several pressure ratios while temperature stays fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: Ideal-gas species at fixed T; assigned RT=2.5 kJ/mol, μ°=0 in this ledger; p/p°=e^-2≈0.135335."
+      ],
+      "inputs": {
+        "description": "Ideal-gas species at fixed T; assigned RT=2.5 kJ/mol, μ°=0 in this ledger; p/p°=e^-2≈0.135335."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln(p/p^\\circ)=\\ln(e^{-2})=-2",
+          "reason": "Use the dimensionless pressure ratio relative to the declared standard state."
+        },
+        {
+          "index": 2,
+          "expression": "\\mu-\\mu^\\circ=2.5(-2)=-5",
+          "reason": "Multiply the logarithm by RT in molar energy units."
+        }
+      ],
+      "result": {
+        "conclusion": "Chemical-potential shift -5 kJ/mol."
+      },
+      "interpretation": "Higher pressure raises this ideal-gas chemical potential at fixed temperature. The reference zero is a bookkeeping choice, not a claim of zero absolute energy.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Chemical-potential shift -5 kJ/mol."
+      },
+      "limits": "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature.",
+        "The logarithm argument is dimensionless and positive.",
+        "Partial derivatives hold the displayed state variables and other amounts fixed."
+      ]
+    },
+    {
+      "id": "math:example:chemical-potential:case-2",
+      "title": "Pressure ratio e^-1",
+      "role": "original_guided_example",
+      "question": "Pressure ratio e^-1",
+      "setting": "A fictional ideal-gas state ledger compares the same species at several pressure ratios while temperature stays fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: Ideal-gas species at fixed T; assigned RT=2.5 kJ/mol, μ°=0 in this ledger; p/p°=e^-1≈0.367879."
+      ],
+      "inputs": {
+        "description": "Ideal-gas species at fixed T; assigned RT=2.5 kJ/mol, μ°=0 in this ledger; p/p°=e^-1≈0.367879."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln(p/p^\\circ)=\\ln(e^{-1})=-1",
+          "reason": "Use the dimensionless pressure ratio relative to the declared standard state."
+        },
+        {
+          "index": 2,
+          "expression": "\\mu-\\mu^\\circ=2.5(-1)=-2.5",
+          "reason": "Multiply the logarithm by RT in molar energy units."
+        }
+      ],
+      "result": {
+        "conclusion": "Chemical-potential shift -2.5 kJ/mol."
+      },
+      "interpretation": "Higher pressure raises this ideal-gas chemical potential at fixed temperature. The reference zero is a bookkeeping choice, not a claim of zero absolute energy.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Chemical-potential shift -2.5 kJ/mol."
+      },
+      "limits": "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature.",
+        "The logarithm argument is dimensionless and positive.",
+        "Partial derivatives hold the displayed state variables and other amounts fixed."
+      ]
+    },
+    {
+      "id": "math:example:chemical-potential:case-3",
+      "title": "Pressure ratio e^0",
+      "role": "original_guided_example",
+      "question": "Pressure ratio e^0",
+      "setting": "A fictional ideal-gas state ledger compares the same species at several pressure ratios while temperature stays fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: Ideal-gas species at fixed T; assigned RT=2.5 kJ/mol, μ°=0 in this ledger; p/p°=e^0≈1."
+      ],
+      "inputs": {
+        "description": "Ideal-gas species at fixed T; assigned RT=2.5 kJ/mol, μ°=0 in this ledger; p/p°=e^0≈1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln(p/p^\\circ)=\\ln(e^{0})=0",
+          "reason": "Use the dimensionless pressure ratio relative to the declared standard state."
+        },
+        {
+          "index": 2,
+          "expression": "\\mu-\\mu^\\circ=2.5(0)=0",
+          "reason": "Multiply the logarithm by RT in molar energy units."
+        }
+      ],
+      "result": {
+        "conclusion": "Chemical-potential shift 0 kJ/mol."
+      },
+      "interpretation": "Higher pressure raises this ideal-gas chemical potential at fixed temperature. The reference zero is a bookkeeping choice, not a claim of zero absolute energy.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Chemical-potential shift 0 kJ/mol."
+      },
+      "limits": "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature.",
+        "The logarithm argument is dimensionless and positive.",
+        "Partial derivatives hold the displayed state variables and other amounts fixed."
+      ]
+    },
+    {
+      "id": "math:example:chemical-potential:case-4",
+      "title": "Double pressure from any reference state",
+      "role": "original_guided_example",
+      "question": "Double pressure from any reference state",
+      "setting": "A fictional ideal-gas state ledger compares the same species at several pressure ratios while temperature stays fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: Ideal gas at fixed T, assigned RT=2.5 kJ/mol; compare p₂=2p₁, with both pressures positive."
+      ],
+      "inputs": {
+        "description": "Ideal gas at fixed T, assigned RT=2.5 kJ/mol; compare p₂=2p₁, with both pressures positive."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\mu_2-\\mu_1=RT\\ln(p_2/p_1)",
+          "reason": "Subtract two expressions using the same standard state."
+        },
+        {
+          "index": 2,
+          "expression": "\\mu_2-\\mu_1=2.5\\ln2\\approx1.73287",
+          "reason": "Only the pressure ratio remains."
+        }
+      ],
+      "result": {
+        "conclusion": "Chemical potential increases by approximately 1.73287 kJ/mol."
+      },
+      "interpretation": "The same ideal-gas pressure doubling gives the same shift at this temperature, whatever the common standard-state zero.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Chemical potential increases by approximately 1.73287 kJ/mol."
+      },
+      "limits": "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature.",
+        "The logarithm argument is dimensionless and positive.",
+        "Partial derivatives hold the displayed state variables and other amounts fixed."
+      ]
+    },
+    {
+      "id": "math:example:chemical-potential:case-5",
+      "title": "Recover a pressure ratio",
+      "role": "original_guided_example",
+      "question": "Recover a pressure ratio",
+      "setting": "A fictional ideal-gas state ledger compares the same species at several pressure ratios while temperature stays fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: Ideal gas at fixed T with RT=2.5 kJ/mol has supplied chemical-potential difference μ₂−μ₁=5 kJ/mol."
+      ],
+      "inputs": {
+        "description": "Ideal gas at fixed T with RT=2.5 kJ/mol has supplied chemical-potential difference μ₂−μ₁=5 kJ/mol."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln(p_2/p_1)=5/2.5=2",
+          "reason": "Divide the molar-energy difference by RT."
+        },
+        {
+          "index": 2,
+          "expression": "p_2/p_1=e^2\\approx7.38906",
+          "reason": "Invert the logarithm."
+        }
+      ],
+      "result": {
+        "conclusion": "Required ideal-gas pressure ratio approximately 7.38906."
+      },
+      "interpretation": "This inverse relation needs the same species, temperature and ideal-gas convention at both states.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Required ideal-gas pressure ratio approximately 7.38906."
+      },
+      "limits": "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Pressure-logarithm examples assume a single ideal-gas species at fixed temperature.",
+        "The logarithm argument is dimensionless and positive.",
+        "Partial derivatives hold the displayed state variables and other amounts fixed."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-chemical-potential-component",
+      "title": "Thermodynamic component",
+      "definition": "A chemically specified constituent whose amount can be tracked in the state model.",
+      "example": "A gas-mixture ledger tracks the mole amount of each species.",
+      "symbols": []
+    },
+    {
+      "id": "local-chemical-potential-standard-state",
+      "title": "Standard state",
+      "definition": "A declared reference state used to define a chemical-potential or activity comparison.",
+      "example": "p° supplies the reference pressure in ln(p/p°).",
+      "symbols": []
+    },
+    {
+      "id": "local-chemical-potential-partial-molar-gibbs",
+      "title": "Partial molar Gibbs energy",
+      "definition": "The Gibbs-energy derivative with respect to one component amount at fixed T, p and other amounts.",
+      "example": "That derivative is the component chemical potential.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [],
+  "interactive": {
+    "component_id": "component:chemical-potential",
+    "renderer_id": "chemical-potential-visual-model",
+    "renderer_version": "1",
+    "model_id": "chemical-potential-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:chemical-potential:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Pressure ratio e^-2",
+          "case-2": "Pressure ratio e^-1",
+          "case-3": "Pressure ratio e^0",
+          "case-4": "Double pressure from any reference state",
+          "case-5": "Recover a pressure ratio"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What is the free-energy cost of adding a little more of one species?",
+      "answer": "Chemical potential is the change of Gibbs energy with the amount of one component at fixed temperature, pressure and other component amounts. In the ideal-gas model, pressure changes that molar free-energy contribution logarithmically relative to a declared standard state."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Pressure ratio e^-2",
+      "mapping": "Higher pressure raises this ideal-gas chemical potential at fixed temperature. The reference zero is a bookkeeping choice, not a claim of zero absolute energy.",
+      "limitations": "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:chemical-potential:case-1"
+    },
+    {
+      "context": "Pressure ratio e^-1",
+      "mapping": "Higher pressure raises this ideal-gas chemical potential at fixed temperature. The reference zero is a bookkeeping choice, not a claim of zero absolute energy.",
+      "limitations": "The ideal-gas logarithm is not a universal formula for all phases. Actual standard-state values and nonideality require independent thermodynamic information.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:chemical-potential:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:chemical-potential"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

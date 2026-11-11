@@ -1,0 +1,189 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:neural-oscillators:case-4", "id": "math:example:neural-oscillators:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neural-oscillators", "example_id": "math:example:neural-oscillators:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "3ae80befa8e9fc0d6dbea3fd5f7138287ff55b69263704d4b06f7c25804a66da", "source_revision": "0.1.0-draft", "upstream_content_sha256": "231aefeda9e86f1528d9e61768c13b238c784b71661d83b221b82bba516c3172"}, "purpose": "Which changes alter an oscillation’s height, timing, or repetition rate?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "231aefeda9e86f1528d9e61768c13b238c784b71661d83b221b82bba516c3172", "status": "draft", "title": "Zero amplitude", "topics": ["mathematics", "computational-neuroscience", "neural oscillators"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Zero amplitude
+
+Parent card: math:concept:neural-oscillators; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:neural-oscillators; revision 0.1.0-draft. Setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks. Expression: $x(t)=A\cos(\omega t+\phi),\qquad P=2\pi/\omega$. Conditions required for a defined value (a case may test their violation): The traces are ideal stationary sinusoids. Angular phase is in radians and time units are consistent. A zero-amplitude trace has no observable phase in this model. Scope: Real neural oscillations can be noisy, transient, nonsinusoidal, and spatially mixed. Matching frequency or phase alone does not prove functional significance or causal coupling.
+
+Case unit math:example:neural-oscillators:case-4. Setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks. Inputs: {"description": "A=0,ω=1; compare phases0 andπ/2."}. Result: {"conclusion": "Both measured waveforms are zero."}. Limits: Real neural oscillations can be noisy, transient, nonsinusoidal, and spatially mixed. Matching frequency or phase alone does not prove functional significance or causal coupling.
+
+## Complete worked case
+
+- id: math:example:neural-oscillators:case-4
+- title: Zero amplitude
+- role: original_guided_example
+- question: Zero amplitude
+- setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks.
+- assumptions:
+  - Use exactly the stated case givens: A=0,ω=1; compare phases0 andπ/2.
+- inputs:
+  - description: A=0,ω=1; compare phases0 andπ/2.
+- steps:
+  - Item:
+    - index: 1
+    - expression: 0×cos(t)=0
+    - reason: The first trace vanishes.
+  - Item:
+    - index: 2
+    - expression: 0×cos(t+π/2)=0
+    - reason: The second trace also vanishes.
+- result:
+  - conclusion: Both measured waveforms are zero.
+- interpretation: A phase parameter is not observable from a zero-amplitude trace.
+- independent check:
+  - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+  - expected: Both measured waveforms are zero.
+- limits: Real neural oscillations can be noisy, transient, nonsinusoidal, and spatially mixed. Matching frequency or phase alone does not prove functional significance or causal coupling.
+- preset: null
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: offline author-derived; independent verification pending
+  - external source refs:
+    []
+- conditions to check:
+  - The traces are ideal stationary sinusoids.
+  - Angular phase is in radians and time units are consistent.
+  - A zero-amplitude trace has no observable phase in this model.
+
+## Written exploration recipe
+
+- component id: component:neural-oscillators
+- renderer id: neural-oscillators-visual-model
+- renderer version: 1
+- model id: neural-oscillators-visual-model
+- model revision: 1
+- expression id: ast:neural-oscillators:expression
+- interaction status: implemented
+- mode: guided
+- description: Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.
+- controls:
+  - Item:
+    - id: stage
+    - type: number
+    - default: 1
+    - min: 1
+    - max: 3
+    - step: 1
+  - Item:
+    - id: example
+    - type: enum
+    - default: case-1
+    - values:
+      - case-1
+      - case-2
+      - case-3
+      - case-4
+      - case-5
+    - value labels:
+      - case-1: An aligned pair
+      - case-2: Opposite phase
+      - case-3: Double frequency
+      - case-4: Zero amplitude
+      - case-5: Wrap phase
+- expected cases:
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 3
+      - example: case-1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-3
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-4
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-5
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 0
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 4
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1.5
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: true
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: null
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: true
+    - status: invalid_parameters
+- invariants:
+  - The three stages change emphasis without changing the mathematical claim.
+  - Output is lesson progress, not a mathematical result.
+- limits:
+  - Real neural oscillations can be noisy, transient, nonsinusoidal, and spatially mixed. Matching frequency or phase alone does not prove functional significance or causal coupling.
+  - Navigation fixtures do not independently verify the mathematics of worked examples.
+- fallback: Read the story, formulas, five worked examples and labeled relationship list without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:local-completion:neural-oscillators. [Original offline authoring: Neural oscillators](). Locator: content/planning/local-systems-completion.json · neural-oscillators. Verification: Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required.. Rights: Original scenarios, worked derivations and code-native diagrams. No external illustration or exercise reproduced.

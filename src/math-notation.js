@@ -48,6 +48,8 @@
     value=value.replace(/([A-Z])\\([A-Z])\b/g,'$1∖$2').replace(/~/g,'∼').replace(/^m[·⋅*]s\^(?:\{-1\}|-1)$/,'m/s').replace(/^m[·⋅*]s\^(?:\{-2\}|-2)$/,'m/s^2');
     return value;
   }
+  Object.assign(macros,{longrightarrow:'→',Longrightarrow:'⇒',longmapsto:'↦',longleftrightarrow:'↔',xrightarrow:'→'});
+  Object.assign(named,{sup:['local-real-numbers-least-upper-bound']});texFunctions.add('sup');
   Object.assign(macros,{preceq:'≼'});Object.assign(glyphs,{'≼':['partial-order']});
   Object.assign(macros,{prod:'∏'});Object.assign(glyphs,{'∏':['product-notation']});
   Object.assign(named,{gcd:['greatest-common-divisor-function']});
@@ -66,6 +68,7 @@
     if((!options.slug||options.slug==='sphere-manifold'||options.slug==='reference:unit-sphere')&&q==='S^2')return['unit-sphere','superscript'];
     if(q==='\\vec'||/^[A-Za-zα-ωΑ-Ω]⃗$/.test(q))add('vector-arrow-notation');
     if(q==='ℵ_0'||q==='ℵ')add('aleph-null');
+    if(q==='𝒫'||/^𝒫\([^()]+\)$/.test(q)||/^\\mathcal(?:\{P\}|P)\([^()]+\)$/.test(q))add('local-power-set-operator');
     if(/^X(?:⟂|⊥)Y$/.test(q))add('random-variable-independence');
     if(informationCards.includes(options.slug)){
       if(/^p_(?:\{(?:[01]{2}|ij)\}|[01]{2}|ij)$/.test(q)||/^p[01]{2}$/.test(q))add('joint-probability-mass');
@@ -142,7 +145,7 @@
     if(/^R(?:_h)?\(x,y\)$/.test(q)&&options.slug!=='quantifier-scope')add('binary-relation');
     if(q==='D×D')add('cartesian-product');
     if(/^P_h\(x\)$/.test(q))add('predicate');
-    const costCall=/^C\(x(?:_(?:0|k|\{k\+1\}))?,y(?:_(?:0|k|\{k\+1\}))?\)$/.test(q);
+    const costCall=/^C\(x(?:_(?:0|k|\{k\+1\}))?,y(?:_(?:0|k|\{k\+1\}))?\)$/.test(q)||(options.slug==='reference:cost-function'&&/^C\([-+]?\d+(?:\.\d+)?,[-+]?\d+(?:\.\d+)?\)$/.test(q));
     if(costCall)add('cost-function','function-notation');
     if(!costCall&&/^(?:C\([^,()]+,[^,()]+\)|(?:[A-Za-z0-9]+)![\s\S]*)$/.test(q))add(q.includes('!')?'factorial':'binomial-coefficient');
     if(/^\\binom\b/.test(q))add('column-vector','binomial-coefficient');
@@ -178,6 +181,7 @@
   }
   function unitIds(query,{slug}={}){
     const q=normalize(query),unit=String(query).trim().toLowerCase();
+    if(unit==='stage')return['local-explanation-stage'];
     if(unit==='bit/use'&&['channel-capacity','reference:bridge-information-rate-unit'].includes(slug))return['bridge-information-rate-unit'];
     if(unit==='position'&&['hamming-code','reference:bridge-code-position-unit'].includes(slug))return['bridge-code-position-unit'];
     if(unit==='word choice'&&['hamming-code','reference:bridge-data-word-unit'].includes(slug))return['bridge-data-word-unit'];
@@ -305,6 +309,7 @@
         if(!command){const escape=rest.slice(0,2);if(/^\\[!,;: ]$/.test(escape))emit(escape,i,'formatting');else if(/^\\[{}_%#$&|]$/.test(escape))emit(escape,i,'symbol',{entryIds:escape==='\\|'?['magnitude']:classify(escape[1],{slug})});else emit(escape,i,'invalid',{reason:'A TeX slash must start a known command or escape.'});i+=escape.length;continue;}
         const name=command[1],token=command[0];
         if(name==='exists'&&text[i+token.length]==='!'){emit(token+'!',i,'structured',{entryIds:['unique-exists']});i+=token.length+1;continue;}
+        if(name==='mathcal'){const prefix=/^\\mathcal\s*(?:\{[A-Za-z]\}|[A-Za-z])(?![A-Za-z])\s*/.exec(rest);if(prefix){const start=i+prefix[0].length;if(text[start]==='('){const end=balanced(text,start,'(',')');if(end){emit(text.slice(i,end),i,'structured');delimiters(start,end-1);children(start+1,end-1);i=end;continue;}}}}
         if(formatting.has(name)){
           emit(token,i,'formatting',{macro:name});let cursor=i+token.length;while(/\s/.test(text[cursor]||'')&&cursor<text.length)cursor++;
           if(text[cursor]==='{'){
@@ -364,7 +369,16 @@
     // A glyph resolving somewhere in the index must not hide a wrong role.
     const sumContexts=new Set(['probability','reference:riemann-sum']);
     for(const field of allFields)if(field.kind!=='unit'&&sumContexts.has(String(field.slug||'')))for(const match of field.text.matchAll(/Σ|\\Sigma\b/g))review.push({slug:String(field.slug||''),location:field.location||'Declared runtime notation',token:match[0],offset:match.index,reason:'This context declares summation. Use the operator ∑ or \\sum, not the Greek letter Σ.'});
-    for(const field of allFields)if(field.kind!=='unit')for(const match of field.text.matchAll(/(?<![\\\w])([A-Za-z][A-Za-z0-9_]*)\(/g)){const name=match[1],localBinaryEntropy=name==='H_2'&&classify(name,{slug:field.slug}).includes('bridge-binary-entropy-function');if(name.length>1&&!Object.hasOwn(named,name)&&!localBinaryEntropy&&!/^log_(?:[A-Za-z0-9]*|\{[^{}]+\})$/.test(name)&&!/^log\d+$/.test(name)&&name!=='rx_n')review.push({slug:String(field.slug||''),location:field.location||'Declared runtime notation',token:name,offset:match.index,reason:'Adjacent plain callable needs an explicit mathematical reader or a reviewed prose exclusion.'});}
+    function declaredCallable(name,field){
+      const reference=field.reference===true||String(field.slug||'').startsWith('reference:');
+      const owner=reference?byId.get(field.ownerEntryId||String(field.slug).replace(/^reference:/,'')):null;
+      return entries.some(entry=>entry.callableHeads?.includes(name)&&(reference?(entry.id===owner?.id||(owner?.grammarCards||[]).some(slug=>entry.grammarCards?.includes(slug))):entry.grammarCards?.includes(field.slug)));
+    }
+    for(const field of allFields)if(field.kind!=='unit')for(const match of field.text.matchAll(/(?<![\\\w])([A-Za-z][A-Za-z0-9_]*)\(/g)){
+      const name=match[1],localBinaryEntropy=name==='H_2'&&classify(name,{slug:field.slug}).includes('bridge-binary-entropy-function');
+      if(name.length>1&&!Object.hasOwn(named,name)&&!localBinaryEntropy&&!declaredCallable(name,field)&&!/^log_(?:[A-Za-z0-9]*|\{[^{}]+\})$/.test(name)&&!/^log\d+$/.test(name)&&name!=='rx_n')review.push({slug:String(field.slug||''),location:field.location||'Declared runtime notation',token:name,offset:match.index,reason:'Adjacent plain callable needs an explicit mathematical reader or a reviewed prose exclusion.'});
+    }
+
     for(const field of allFields)for(const occurrence of extract(field.text,{kind:field.kind,slug:field.slug})){
       const reference=field.reference===true||String(field.slug||'').startsWith('reference:');
       const record={slug:String(field.slug||''),location:field.location||'Declared runtime notation',text:field.text,...(reference?{reference:true}:{}),...(field.ownerEntryId?{ownerEntryId:field.ownerEntryId}:{}),...occurrence};
@@ -372,8 +386,11 @@
       const candidates=unique([...record.entryIds,...(record.kind==='unit'?[]:(exact.get(normalize(record.token))||[]))]);
       // Reference examples may introduce an ordinary placeholder letter without registering it as a card variable.
       if(reference&&record.kind==='identifier'&&/^[A-Za-z]$/.test(record.token)&&!candidates.some(id=>byId.has(id))&&byId.has('variable')){candidates.push('variable');record.referencePlaceholder=true;}
+      const owner=reference?byId.get(field.ownerEntryId||String(field.slug).replace(/^reference:/,'')):null;
+      const ownerScopes=owner?[...(owner.grammarCards||[]),...(owner.formulaCards||[])]:[];
       const resolved=candidates.filter(id=>{
         const entry=byId.get(id);if(!entry)return false;
+        if(reference&&ownerScopes.length){if(Array.isArray(entry.formulaCards)&&!ownerScopes.some(slug=>entry.formulaCards.includes(slug)))return false;if(record.kind==='identifier'&&Array.isArray(entry.grammarCards)&&!ownerScopes.some(slug=>entry.grammarCards.includes(slug)))return false;}
         if(!reference&&Array.isArray(entry.formulaCards)&&!entry.formulaCards.includes(record.slug))return false;
         if(!reference&&entry.excludedFormulaCards?.includes(record.slug))return false;
         if(!reference&&record.kind==='identifier'&&Array.isArray(entry.grammarCards)&&!entry.grammarCards.includes(record.slug))return false;

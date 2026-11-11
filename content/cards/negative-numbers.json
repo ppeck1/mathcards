@@ -1,0 +1,627 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:negative-numbers",
+  "slug": "negative-numbers",
+  "type": "concept",
+  "title": "Negative numbers",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "negative numbers"
+  ],
+  "branches": [
+    "number-theory"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can a signed quantity record direction or a deficit?",
+  "meaning": "A negative real number lies below zero in the usual order. It can represent a deficit or displacement relative to a chosen positive direction. Its additive inverse cancels it, and the multiplication sign rules are forced by distributivity and the real-number laws.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:zero",
+      "math:concept:arithmetic-operators"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A warehouse ledger records deliveries as positive and removals as negative. The same signed arithmetic can describe a cart moving right or left along a marked aisle.",
+    "formal_latex": "x+(-x)=0,\\qquad(-a)(-b)=ab",
+    "signature": {
+      "x": "real signed quantity",
+      "a": "real number in the sign identity",
+      "b": "second real number in that identity"
+    },
+    "conditions": [
+      "Choose the reference zero, unit, and positive direction before interpreting a sign.",
+      "All products follow ordinary real-number laws.",
+      "A negative balance is a modeled deficit, not a negative number of physical objects present."
+    ],
+    "domain_notes": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:negative-numbers"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Negative numbers",
+    "expression_latex": "x+(-x)=0,\\qquad(-a)(-b)=ab",
+    "formation_rule": "A negative real number lies below zero in the usual order. It can represent a deficit or displacement relative to a chosen positive direction. Its additive inverse cancels it, and the multiplication sign rules are forced by distributivity and the real-number laws.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "x",
+        "role": "real signed quantity",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "a",
+        "role": "real number in the sign identity",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "b",
+        "role": "second real number in that identity",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:negative-numbers:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "x+(-x)=0,\\qquad(-a)(-b)=ab",
+          "scope_ref": "scope:negative-numbers"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:negative-numbers",
+          "kind": "guidedConcept",
+          "domain_condition": "Choose the reference zero, unit, and positive direction before interpreting a sign. All products follow ordinary real-number laws. A negative balance is a modeled deficit, not a negative number of physical objects present."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+  },
+  "properties": [
+    {
+      "claim": "Seven deliveries and ten removals produce a deficit of three.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Choose the reference zero, unit, and positive direction before interpreting a sign. All products follow ordinary real-number laws. A negative balance is a modeled deficit, not a negative number of physical objects present.",
+      "derivation": "7+(-10)=-3"
+    },
+    {
+      "claim": "Adding the opposite signed quantity returns to zero.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Choose the reference zero, unit, and positive direction before interpreting a sign. All products follow ordinary real-number laws. A negative balance is a modeled deficit, not a negative number of physical objects present.",
+      "derivation": "-3+3=0"
+    },
+    {
+      "claim": "Distribution forces two negatives to multiply positively.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Choose the reference zero, unit, and positive direction before interpreting a sign. All products follow ordinary real-number laws. A negative balance is a modeled deficit, not a negative number of physical objects present.",
+      "derivation": "0=(-3)(4-4)=-12+(-3)(-4)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:negative-numbers:case-1",
+      "title": "A warming reading",
+      "role": "original_guided_example",
+      "question": "A warming reading",
+      "setting": "A warehouse ledger records deliveries as positive and removals as negative. The same signed arithmetic can describe a cart moving right or left along a marked aisle.",
+      "assumptions": [
+        "Use exactly the stated case givens: Temperature changes from -3 degrees by +5 degrees in the same scale."
+      ],
+      "inputs": {
+        "description": "Temperature changes from -3 degrees by +5 degrees in the same scale."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "-3+5=2",
+          "reason": "Add the signed change."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{final reading}=2",
+          "reason": "A positive change can cross the reference zero."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{final reading}=2"
+      },
+      "interpretation": "A positive change can cross the reference zero.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{final reading}=2"
+      },
+      "limits": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Choose the reference zero, unit, and positive direction before interpreting a sign.",
+        "All products follow ordinary real-number laws.",
+        "A negative balance is a modeled deficit, not a negative number of physical objects present."
+      ]
+    },
+    {
+      "id": "math:example:negative-numbers:case-2",
+      "title": "A ledger deficit",
+      "role": "original_guided_example",
+      "question": "A ledger deficit",
+      "setting": "A warehouse ledger records deliveries as positive and removals as negative. The same signed arithmetic can describe a cart moving right or left along a marked aisle.",
+      "assumptions": [
+        "Use exactly the stated case givens: Begin at zero, receive 7, then remove 10 in the modeled balance."
+      ],
+      "inputs": {
+        "description": "Begin at zero, receive 7, then remove 10 in the modeled balance."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0+7-10=-3",
+          "reason": "Keep credits and debits with their chosen signs."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{balance}=-3",
+          "reason": "The signed balance records a deficit of three."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{balance}=-3"
+      },
+      "interpretation": "The signed balance records a deficit of three.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{balance}=-3"
+      },
+      "limits": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Choose the reference zero, unit, and positive direction before interpreting a sign.",
+        "All products follow ordinary real-number laws.",
+        "A negative balance is a modeled deficit, not a negative number of physical objects present."
+      ]
+    },
+    {
+      "id": "math:example:negative-numbers:case-3",
+      "title": "Directed motion",
+      "role": "original_guided_example",
+      "question": "Directed motion",
+      "setting": "A warehouse ledger records deliveries as positive and removals as negative. The same signed arithmetic can describe a cart moving right or left along a marked aisle.",
+      "assumptions": [
+        "Use exactly the stated case givens: Move four metres left, then one metre right."
+      ],
+      "inputs": {
+        "description": "Move four metres left, then one metre right."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "-4+1=-3",
+          "reason": "Take rightward as positive."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{displacement}=-3\\ \\mathrm m",
+          "reason": "The final displacement is three metres left of the start."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{displacement}=-3\\ \\mathrm m"
+      },
+      "interpretation": "The final displacement is three metres left of the start.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{displacement}=-3\\ \\mathrm m"
+      },
+      "limits": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Choose the reference zero, unit, and positive direction before interpreting a sign.",
+        "All products follow ordinary real-number laws.",
+        "A negative balance is a modeled deficit, not a negative number of physical objects present."
+      ]
+    },
+    {
+      "id": "math:example:negative-numbers:case-4",
+      "title": "Repeated negative change",
+      "role": "original_guided_example",
+      "question": "Repeated negative change",
+      "setting": "A warehouse ledger records deliveries as positive and removals as negative. The same signed arithmetic can describe a cart moving right or left along a marked aisle.",
+      "assumptions": [
+        "Use exactly the stated case givens: Apply a change of -3 units four times."
+      ],
+      "inputs": {
+        "description": "Apply a change of -3 units four times."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "4(-3)=-3-3-3-3",
+          "reason": "Expand repeated addition."
+        },
+        {
+          "index": 2,
+          "expression": "4(-3)=-12",
+          "reason": "A positive count repeats the negative change."
+        }
+      ],
+      "result": {
+        "conclusion": "4(-3)=-12"
+      },
+      "interpretation": "A positive count repeats the negative change.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "4(-3)=-12"
+      },
+      "limits": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Choose the reference zero, unit, and positive direction before interpreting a sign.",
+        "All products follow ordinary real-number laws.",
+        "A negative balance is a modeled deficit, not a negative number of physical objects present."
+      ]
+    },
+    {
+      "id": "math:example:negative-numbers:case-5",
+      "title": "Why two negatives give a positive",
+      "role": "original_guided_example",
+      "question": "Why two negatives give a positive",
+      "setting": "A warehouse ledger records deliveries as positive and removals as negative. The same signed arithmetic can describe a cart moving right or left along a marked aisle.",
+      "assumptions": [
+        "Use exactly the stated case givens: Evaluate (-3)(-4) using distributivity."
+      ],
+      "inputs": {
+        "description": "Evaluate (-3)(-4) using distributivity."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0=(-3)(4+(-4))=-12+(-3)(-4)",
+          "reason": "Use the zero product and distributive law."
+        },
+        {
+          "index": 2,
+          "expression": "(-3)(-4)=12",
+          "reason": "Adding twelve to both sides forces the result."
+        }
+      ],
+      "result": {
+        "conclusion": "(-3)(-4)=12"
+      },
+      "interpretation": "Adding twelve to both sides forces the result.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(-3)(-4)=12"
+      },
+      "limits": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Choose the reference zero, unit, and positive direction before interpreting a sign.",
+        "All products follow ordinary real-number laws.",
+        "A negative balance is a modeled deficit, not a negative number of physical objects present."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-preparation-negative-numbers-additive-inverse",
+      "title": "Additive inverse",
+      "definition": "The value that adds to a given number to make zero.",
+      "example": "Three is the additive inverse of minus three.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-negative-numbers-signed-quantity",
+      "title": "Signed quantity",
+      "definition": "A magnitude together with a sign interpreted relative to a chosen reference.",
+      "example": "Minus three metres denotes a leftward displacement when right is positive.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-negative-numbers-multiplication-sign-rule",
+      "title": "Multiplication sign rule",
+      "definition": "The real-number consequence that equal nonzero operand signs give a positive product and opposite signs a negative product.",
+      "example": "Minus three times minus four equals twelve.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:zero",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:arithmetic-operators",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:negative-numbers",
+    "renderer_id": "negative-numbers-visual-model",
+    "renderer_version": "1",
+    "model_id": "negative-numbers-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:negative-numbers:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A warming reading",
+          "case-2": "A ledger deficit",
+          "case-3": "Directed motion",
+          "case-4": "Repeated negative change",
+          "case-5": "Why two negatives give a positive"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can a signed quantity record direction or a deficit?",
+      "answer": "A negative real number lies below zero in the usual order. It can represent a deficit or displacement relative to a chosen positive direction. Its additive inverse cancels it, and the multiplication sign rules are forced by distributivity and the real-number laws."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A warming reading",
+      "mapping": "A positive change can cross the reference zero.",
+      "limitations": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:negative-numbers:case-1"
+    },
+    {
+      "context": "A ledger deficit",
+      "mapping": "The signed balance records a deficit of three.",
+      "limitations": "The sign interpretation depends on the chosen reference and model; it does not make a negative physical inventory count literal.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:negative-numbers:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:negative-numbers"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

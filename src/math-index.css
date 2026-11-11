@@ -82,3 +82,5 @@
 @media (min-width:1000px) { .index-entry-list { position: sticky; top: 20px; } }
 @media (max-width:900px) { .index-layout { grid-template-columns: 245px minmax(0,1fr); gap: 18px; } .index-definition { padding: 25px 22px; } .index-browse > span { flex-basis: 100%; margin: 6px 0 0; } }
 @media (max-width:680px) { .index-heading { display: block; } .index-heading h1 { font-size: 41px; } .index-heading > a { display: inline-block; margin: 0; } .index-search-controls { grid-template-columns: 1fr; gap: 13px; } .index-layout { display: flex; flex-direction: column; } .index-entry-list { order: 2; width: 100%; max-height: 380px; } .index-detail { order: 1; width: 100%; min-width: 0; } .index-definition { padding: 24px 20px; } .index-definition-text { font-size: 15px; } .index-definition-symbols { padding: 13px 16px; } .index-definition-symbols span { font-size: 27px; } .index-browse > button { min-height: 42px; } }
+
+.index-example{max-width:100%;overflow-x:auto}

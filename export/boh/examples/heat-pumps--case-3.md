@@ -1,0 +1,189 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:heat-pumps:case-3", "id": "math:example:heat-pumps:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:heat-pumps", "example_id": "math:example:heat-pumps:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "3ae80befa8e9fc0d6dbea3fd5f7138287ff55b69263704d4b06f7c25804a66da", "source_revision": "0.1.0-draft", "upstream_content_sha256": "98ba2a87aa85051b473edcfa7f1fbeae114224b639def16b4945fc7f83ee65ee"}, "purpose": "Why can delivered heat exceed the work put in?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "98ba2a87aa85051b473edcfa7f1fbeae114224b639def16b4945fc7f83ee65ee", "status": "draft", "title": "Cold reservoir 200 K", "topics": ["mathematics", "physics", "heat pumps"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Cold reservoir 200 K
+
+Parent card: math:concept:heat-pumps; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:heat-pumps; revision 0.1.0-draft. Setting: A hypothetical reversible heat pump delivers heat to a 300 K reservoir. The colder source temperature sets its ideal heating COP for 100 J of work. Expression: $Q_h=Q_c+W_{\mathrm{in}},\qquad \mathrm{COP}_H=Q_h/W_{\mathrm{in}}\leq\frac{T_h}{T_h-T_c}$. Conditions required for a defined value (a case may test their violation): Two-reservoir cyclic model with 0<Tc<Th and kelvin temperatures. Numeric examples use the reversible ideal ceiling. Actual heat-transfer differences and losses are not modeled. Scope: Ideal COP is a thermodynamic bound rather than a prediction of actual equipment, seasonal performance or operating cost.
+
+Case unit math:example:heat-pumps:case-3. Setting: A hypothetical reversible heat pump delivers heat to a 300 K reservoir. The colder source temperature sets its ideal heating COP for 100 J of work. Inputs: {"description": "Ideal reversible heat pump with Th=300 K, Tc=200 K and positive input work Win=100 J per cycle."}. Result: {"conclusion": "Ideal heat delivered 300 J; heat absorbed from the cold reservoir 200 J."}. Limits: Ideal COP is a thermodynamic bound rather than a prediction of actual equipment, seasonal performance or operating cost.
+
+## Complete worked case
+
+- id: math:example:heat-pumps:case-3
+- title: Cold reservoir 200 K
+- role: original_guided_example
+- question: Cold reservoir 200 K
+- setting: A hypothetical reversible heat pump delivers heat to a 300 K reservoir. The colder source temperature sets its ideal heating COP for 100 J of work.
+- assumptions:
+  - Use exactly the stated case givens: Ideal reversible heat pump with Th=300 K, Tc=200 K and positive input work Win=100 J per cycle.
+- inputs:
+  - description: Ideal reversible heat pump with Th=300 K, Tc=200 K and positive input work Win=100 J per cycle.
+- steps:
+  - Item:
+    - index: 1
+    - expression: \mathrm{COP}_H=300/(300-200)=3
+    - reason: Compute the reversible heating coefficient of performance using absolute temperatures.
+  - Item:
+    - index: 2
+    - expression: Q_h=100(3)=300,\quad Q_c=Q_h-100=200
+    - reason: Use both the performance definition and the cycle energy balance.
+- result:
+  - conclusion: Ideal heat delivered 300 J; heat absorbed from the cold reservoir 200 J.
+- interpretation: COP can exceed one because delivered heat includes transferred cold-reservoir heat as well as work. This does not mean energy is created.
+- independent check:
+  - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+  - expected: Ideal heat delivered 300 J; heat absorbed from the cold reservoir 200 J.
+- limits: Ideal COP is a thermodynamic bound rather than a prediction of actual equipment, seasonal performance or operating cost.
+- preset: null
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: offline author-derived; independent verification pending
+  - external source refs:
+    []
+- conditions to check:
+  - Two-reservoir cyclic model with 0<Tc<Th and kelvin temperatures.
+  - Numeric examples use the reversible ideal ceiling.
+  - Actual heat-transfer differences and losses are not modeled.
+
+## Written exploration recipe
+
+- component id: component:heat-pumps
+- renderer id: heat-pumps-visual-model
+- renderer version: 1
+- model id: heat-pumps-visual-model
+- model revision: 1
+- expression id: ast:heat-pumps:expression
+- interaction status: implemented
+- mode: guided
+- description: Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.
+- controls:
+  - Item:
+    - id: stage
+    - type: number
+    - default: 1
+    - min: 1
+    - max: 3
+    - step: 1
+  - Item:
+    - id: example
+    - type: enum
+    - default: case-1
+    - values:
+      - case-1
+      - case-2
+      - case-3
+      - case-4
+      - case-5
+    - value labels:
+      - case-1: Cold reservoir 150 K
+      - case-2: Cold reservoir 180 K
+      - case-3: Cold reservoir 200 K
+      - case-4: Infer the ideal source temperature
+      - case-5: Check a claimed delivery against energy and temperature
+- expected cases:
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 3
+      - example: case-1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-3
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-4
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-5
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 0
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 4
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1.5
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: true
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: null
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: true
+    - status: invalid_parameters
+- invariants:
+  - The three stages change emphasis without changing the mathematical claim.
+  - Output is lesson progress, not a mathematical result.
+- limits:
+  - Ideal COP is a thermodynamic bound rather than a prediction of actual equipment, seasonal performance or operating cost.
+  - Navigation fixtures do not independently verify the mathematics of worked examples.
+- fallback: Read the story, formulas, five worked examples and labeled relationship list without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:local-completion:heat-pumps. [Original offline authoring: Heat pumps](). Locator: content/planning/local-physical-completion.json · heat-pumps. Verification: offline author-derived; source verification pending. Rights: Original scenarios, worked derivations and code-native diagrams. No external illustration or exercise reproduced.

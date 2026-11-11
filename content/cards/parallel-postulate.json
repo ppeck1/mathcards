@@ -1,0 +1,617 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:parallel-postulate",
+  "slug": "parallel-postulate",
+  "type": "concept",
+  "title": "Parallel postulate",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "parallel postulate"
+  ],
+  "branches": [
+    "geometry"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How does a plane’s geometry determine the line that stays parallel?",
+  "meaning": "In Euclidean geometry, through a point outside a line there is exactly one line parallel to it. The analytic coordinate model illustrates this with straight lines. This uniqueness is a geometric assumption within the theory, not a visual fact that automatically transfers to every curved space.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:linear-model"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road.",
+    "formal_latex": "\\ell:y=0,\\quad P=(0,1),\\quad m:y=1",
+    "signature": {
+      "\\ell": "given Euclidean straight line",
+      "P": "point outside that line",
+      "\\parallel": "parallel to in the Euclidean plane"
+    },
+    "conditions": [
+      "The model is the Euclidean coordinate plane.",
+      "Parallel lines are distinct coplanar straight lines with no intersection.",
+      "A line segment that misses another segment need not extend to a parallel line."
+    ],
+    "domain_notes": "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:parallel-postulate"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Parallel postulate",
+    "expression_latex": "\\ell:y=0,\\quad P=(0,1),\\quad m:y=1",
+    "formation_rule": "In Euclidean geometry, through a point outside a line there is exactly one line parallel to it. The analytic coordinate model illustrates this with straight lines. This uniqueness is a geometric assumption within the theory, not a visual fact that automatically transfers to every curved space.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\ell",
+        "role": "given Euclidean straight line",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "P",
+        "role": "point outside that line",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\parallel",
+        "role": "parallel to in the Euclidean plane",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:parallel-postulate:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\ell:y=0,\\quad P=(0,1),\\quad m:y=1",
+          "scope_ref": "scope:parallel-postulate"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:parallel-postulate",
+          "kind": "guidedConcept",
+          "domain_condition": "The model is the Euclidean coordinate plane. Parallel lines are distinct coplanar straight lines with no intersection. A line segment that misses another segment need not extend to a parallel line."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "The marker has height one, so it is not on the road.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The model is the Euclidean coordinate plane. Parallel lines are distinct coplanar straight lines with no intersection. A line segment that misses another segment need not extend to a parallel line.",
+      "derivation": "P=(0,1)\\notin\\ell"
+    },
+    {
+      "claim": "The equal heights zero and one cannot occur at one intersection.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The model is the Euclidean coordinate plane. Parallel lines are distinct coplanar straight lines with no intersection. A line segment that misses another segment need not extend to a parallel line.",
+      "derivation": "y=1\\parallel y=0"
+    },
+    {
+      "claim": "Any nonzero slope through the marker reaches height zero at a finite x.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The model is the Euclidean coordinate plane. Parallel lines are distinct coplanar straight lines with no intersection. A line segment that misses another segment need not extend to a parallel line.",
+      "derivation": "0=mx+1\\implies x=-1/m\\quad(m\\ne0)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:parallel-postulate:case-1",
+      "title": "The horizontal candidate",
+      "role": "original_guided_example",
+      "question": "The horizontal candidate",
+      "setting": "On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road.",
+      "assumptions": [
+        "Use exactly the stated case givens: Given y = 0 and external point (0,1)."
+      ],
+      "inputs": {
+        "description": "Given y = 0 and external point (0,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "y=1\\text{ contains }(0,1),\\quad1\\ne0",
+          "reason": "Compare their fixed y coordinates."
+        },
+        {
+          "index": 2,
+          "expression": "y=1\\parallel y=0",
+          "reason": "The horizontal candidate never meets the given line."
+        }
+      ],
+      "result": {
+        "conclusion": "y=1\\parallel y=0"
+      },
+      "interpretation": "The horizontal candidate never meets the given line.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "y=1\\parallel y=0"
+      },
+      "limits": "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The model is the Euclidean coordinate plane.",
+        "Parallel lines are distinct coplanar straight lines with no intersection.",
+        "A line segment that misses another segment need not extend to a parallel line."
+      ]
+    },
+    {
+      "id": "math:example:parallel-postulate:case-2",
+      "title": "A positive tilt",
+      "role": "original_guided_example",
+      "question": "A positive tilt",
+      "setting": "On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road.",
+      "assumptions": [
+        "Use exactly the stated case givens: Candidate y = x + 1 through (0,1)."
+      ],
+      "inputs": {
+        "description": "Candidate y = x + 1 through (0,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0=x+1",
+          "reason": "Solve the two line equations simultaneously."
+        },
+        {
+          "index": 2,
+          "expression": "(x,y)=(-1,0)",
+          "reason": "The line crosses the road and is not parallel."
+        }
+      ],
+      "result": {
+        "conclusion": "(x,y)=(-1,0)"
+      },
+      "interpretation": "The line crosses the road and is not parallel.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(x,y)=(-1,0)"
+      },
+      "limits": "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The model is the Euclidean coordinate plane.",
+        "Parallel lines are distinct coplanar straight lines with no intersection.",
+        "A line segment that misses another segment need not extend to a parallel line."
+      ]
+    },
+    {
+      "id": "math:example:parallel-postulate:case-3",
+      "title": "A negative tilt",
+      "role": "original_guided_example",
+      "question": "A negative tilt",
+      "setting": "On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road.",
+      "assumptions": [
+        "Use exactly the stated case givens: Candidate y = -2x + 1 through (0,1)."
+      ],
+      "inputs": {
+        "description": "Candidate y = -2x + 1 through (0,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0=-2x+1",
+          "reason": "Solve for the zero height."
+        },
+        {
+          "index": 2,
+          "expression": "(x,y)=(1/2,0)",
+          "reason": "A negative slope also produces an intersection."
+        }
+      ],
+      "result": {
+        "conclusion": "(x,y)=(1/2,0)"
+      },
+      "interpretation": "A negative slope also produces an intersection.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(x,y)=(1/2,0)"
+      },
+      "limits": "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The model is the Euclidean coordinate plane.",
+        "Parallel lines are distinct coplanar straight lines with no intersection.",
+        "A line segment that misses another segment need not extend to a parallel line."
+      ]
+    },
+    {
+      "id": "math:example:parallel-postulate:case-4",
+      "title": "A vertical candidate",
+      "role": "original_guided_example",
+      "question": "A vertical candidate",
+      "setting": "On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road.",
+      "assumptions": [
+        "Use exactly the stated case givens: Candidate x = 0 through (0,1)."
+      ],
+      "inputs": {
+        "description": "Candidate x = 0 through (0,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=0,\\quad y=0",
+          "reason": "Use both coordinate equations."
+        },
+        {
+          "index": 2,
+          "expression": "(x,y)=(0,0)",
+          "reason": "The vertical line meets the road directly below the marker."
+        }
+      ],
+      "result": {
+        "conclusion": "(x,y)=(0,0)"
+      },
+      "interpretation": "The vertical line meets the road directly below the marker.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(x,y)=(0,0)"
+      },
+      "limits": "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The model is the Euclidean coordinate plane.",
+        "Parallel lines are distinct coplanar straight lines with no intersection.",
+        "A line segment that misses another segment need not extend to a parallel line."
+      ]
+    },
+    {
+      "id": "math:example:parallel-postulate:case-5",
+      "title": "A translated problem",
+      "role": "original_guided_example",
+      "question": "A translated problem",
+      "setting": "On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road.",
+      "assumptions": [
+        "Use exactly the stated case givens: Given y = 2x and external point (0,3)."
+      ],
+      "inputs": {
+        "description": "Given y = 2x and external point (0,3)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "y=2x+3,\\quad2x+3=2x\\implies3=0",
+          "reason": "Check that an intersection would require a contradiction."
+        },
+        {
+          "index": 2,
+          "expression": "y=2x+3\\parallel y=2x",
+          "reason": "Equal slopes and different intercepts give no intersection in this Euclidean model."
+        }
+      ],
+      "result": {
+        "conclusion": "y=2x+3\\parallel y=2x"
+      },
+      "interpretation": "Equal slopes and different intercepts give no intersection in this Euclidean model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "y=2x+3\\parallel y=2x"
+      },
+      "limits": "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The model is the Euclidean coordinate plane.",
+        "Parallel lines are distinct coplanar straight lines with no intersection.",
+        "A line segment that misses another segment need not extend to a parallel line."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-parallel-postulate-euclidean-plane",
+      "title": "Euclidean plane",
+      "definition": "A flat geometric plane modeled here by real coordinate pairs and ordinary straight lines.",
+      "example": "Lines y = 0 and y = 1 are distinct parallel lines.",
+      "symbols": []
+    },
+    {
+      "id": "local-parallel-postulate-parallel-uniqueness",
+      "title": "Parallel uniqueness",
+      "definition": "The assertion that exactly one parallel through an external point exists.",
+      "example": "Through (0,1), only the horizontal line is parallel to y = 0.",
+      "symbols": []
+    },
+    {
+      "id": "local-parallel-postulate-external-point",
+      "title": "External point",
+      "definition": "A point that does not lie on a specified line or set.",
+      "example": "(0,1) is external to y = 0.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:linear-model",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:parallel-postulate",
+    "renderer_id": "parallel-postulate-visual-model",
+    "renderer_version": "1",
+    "model_id": "parallel-postulate-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:parallel-postulate:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "The horizontal candidate",
+          "case-2": "A positive tilt",
+          "case-3": "A negative tilt",
+          "case-4": "A vertical candidate",
+          "case-5": "A translated problem"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does a plane’s geometry determine the line that stays parallel?",
+      "answer": "In Euclidean geometry, through a point outside a line there is exactly one line parallel to it. The analytic coordinate model illustrates this with straight lines. This uniqueness is a geometric assumption within the theory, not a visual fact that automatically transfers to every curved space."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "The horizontal candidate",
+      "mapping": "The horizontal candidate never meets the given line.",
+      "limitations": "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:parallel-postulate:case-1"
+    },
+    {
+      "context": "A positive tilt",
+      "mapping": "The line crosses the road and is not parallel.",
+      "limitations": "The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:parallel-postulate:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:parallel-postulate"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

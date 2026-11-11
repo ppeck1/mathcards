@@ -1,0 +1,623 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:set-theoretic-foundations",
+  "slug": "set-theoretic-foundations",
+  "type": "concept",
+  "title": "Set-theoretic foundations",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "set theoretic foundations"
+  ],
+  "branches": [
+    "logic"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can careful set-building rules organize mathematics without allowing every proposed collection?",
+  "meaning": "Set-based foundations describe objects through membership and controlled set-existence principles. Forming a subset of an already given set is different from assuming that any property defines a set of all possible objects. This card illustrates basic constructions rather than presenting a complete axiom system.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:set"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A librarian begins with a finite catalog, selects a subset, forms pairs of entries, and lists all possible selections. Every construction states the existing set from which its elements come.",
+    "formal_latex": "A=\\{x\\in U:P(x)\\},\\qquad\\mathcal P(U)=\\{A:A\\subseteq U\\}",
+    "signature": {
+      "U": "declared ambient set",
+      "\\subseteq": "is a subset of",
+      "\\mathcal P(U)": "power set of U",
+      "P(x)": "a separation predicate deciding which elements belong to the subset, not a probability"
+    },
+    "conditions": [
+      "The ambient set exists before a subset is selected.",
+      "Sets ignore order and repeated listing of the same element.",
+      "The examples are compatible with ordinary set foundations but do not list all axioms."
+    ],
+    "domain_notes": "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:set-theoretic-foundations"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Set-theoretic foundations",
+    "expression_latex": "A=\\{x\\in U:P(x)\\},\\qquad\\mathcal P(U)=\\{A:A\\subseteq U\\}",
+    "formation_rule": "Set-based foundations describe objects through membership and controlled set-existence principles. Forming a subset of an already given set is different from assuming that any property defines a set of all possible objects. This card illustrates basic constructions rather than presenting a complete axiom system.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "U",
+        "role": "declared ambient set",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\subseteq",
+        "role": "is a subset of",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathcal P(U)",
+        "role": "power set of U",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "P(x)",
+        "role": "a separation predicate deciding which elements belong to the subset, not a probability",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:set-theoretic-foundations:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "A=\\{x\\in U:P(x)\\},\\qquad\\mathcal P(U)=\\{A:A\\subseteq U\\}",
+          "scope_ref": "scope:set-theoretic-foundations"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:set-theoretic-foundations",
+          "kind": "guidedConcept",
+          "domain_condition": "The ambient set exists before a subset is selected. Sets ignore order and repeated listing of the same element. The examples are compatible with ordinary set foundations but do not list all axioms."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Name the finite universe of available objects.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The ambient set exists before a subset is selected. Sets ignore order and repeated listing of the same element. The examples are compatible with ordinary set foundations but do not list all axioms.",
+      "derivation": "U=\\{1,2,3\\}"
+    },
+    {
+      "claim": "The even objects form a subset of the existing set.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The ambient set exists before a subset is selected. Sets ignore order and repeated listing of the same element. The examples are compatible with ordinary set foundations but do not list all axioms.",
+      "derivation": "A=\\{x\\in U:x\\text{ is even}\\}=\\{2\\}"
+    },
+    {
+      "claim": "The power set includes every selection, including none and all.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The ambient set exists before a subset is selected. Sets ignore order and repeated listing of the same element. The examples are compatible with ordinary set foundations but do not list all axioms.",
+      "derivation": "|\\mathcal P(U)|=2^3=8"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:set-theoretic-foundations:case-1",
+      "title": "Restricted selection",
+      "role": "original_guided_example",
+      "question": "Restricted selection",
+      "setting": "A librarian begins with a finite catalog, selects a subset, forms pairs of entries, and lists all possible selections. Every construction states the existing set from which its elements come.",
+      "assumptions": [
+        "Use exactly the stated case givens: U = {1,2,3,4}; select the even elements."
+      ],
+      "inputs": {
+        "description": "U = {1,2,3,4}; select the even elements."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A=\\{x\\in U:x\\text{ is even}\\}",
+          "reason": "Test each of the four declared members."
+        },
+        {
+          "index": 2,
+          "expression": "A=\\{2,4\\}",
+          "reason": "The property filters an existing set."
+        }
+      ],
+      "result": {
+        "conclusion": "A=\\{2,4\\}"
+      },
+      "interpretation": "The property filters an existing set.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A=\\{2,4\\}"
+      },
+      "limits": "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The ambient set exists before a subset is selected.",
+        "Sets ignore order and repeated listing of the same element.",
+        "The examples are compatible with ordinary set foundations but do not list all axioms."
+      ]
+    },
+    {
+      "id": "math:example:set-theoretic-foundations:case-2",
+      "title": "No matches",
+      "role": "original_guided_example",
+      "question": "No matches",
+      "setting": "A librarian begins with a finite catalog, selects a subset, forms pairs of entries, and lists all possible selections. Every construction states the existing set from which its elements come.",
+      "assumptions": [
+        "Use exactly the stated case givens: U = {1,3,5}; select the even elements."
+      ],
+      "inputs": {
+        "description": "U = {1,3,5}; select the even elements."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\{x\\in U:x\\text{ is even}\\}=\\varnothing",
+          "reason": "Check that each member fails the property."
+        },
+        {
+          "index": 2,
+          "expression": "|\\varnothing|=0",
+          "reason": "The empty set is a legitimate result of selection."
+        }
+      ],
+      "result": {
+        "conclusion": "|\\varnothing|=0"
+      },
+      "interpretation": "The empty set is a legitimate result of selection.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|\\varnothing|=0"
+      },
+      "limits": "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The ambient set exists before a subset is selected.",
+        "Sets ignore order and repeated listing of the same element.",
+        "The examples are compatible with ordinary set foundations but do not list all axioms."
+      ]
+    },
+    {
+      "id": "math:example:set-theoretic-foundations:case-3",
+      "title": "Every selection of two entries",
+      "role": "original_guided_example",
+      "question": "Every selection of two entries",
+      "setting": "A librarian begins with a finite catalog, selects a subset, forms pairs of entries, and lists all possible selections. Every construction states the existing set from which its elements come.",
+      "assumptions": [
+        "Use exactly the stated case givens: U = {a,b}."
+      ],
+      "inputs": {
+        "description": "U = {a,b}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\mathcal P(U)=\\{\\varnothing,\\{a\\},\\{b\\},\\{a,b\\}\\}",
+          "reason": "Enumerate both choices for each entry."
+        },
+        {
+          "index": 2,
+          "expression": "|\\mathcal P(U)|=4",
+          "reason": "Each element can independently be included or excluded."
+        }
+      ],
+      "result": {
+        "conclusion": "|\\mathcal P(U)|=4"
+      },
+      "interpretation": "Each element can independently be included or excluded.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|\\mathcal P(U)|=4"
+      },
+      "limits": "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The ambient set exists before a subset is selected.",
+        "Sets ignore order and repeated listing of the same element.",
+        "The examples are compatible with ordinary set foundations but do not list all axioms."
+      ]
+    },
+    {
+      "id": "math:example:set-theoretic-foundations:case-4",
+      "title": "Pairs retain their roles",
+      "role": "original_guided_example",
+      "question": "Pairs retain their roles",
+      "setting": "A librarian begins with a finite catalog, selects a subset, forms pairs of entries, and lists all possible selections. Every construction states the existing set from which its elements come.",
+      "assumptions": [
+        "Use exactly the stated case givens: A = {1,2}, B = {a}."
+      ],
+      "inputs": {
+        "description": "A = {1,2}, B = {a}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A\\times B=\\{(1,a),(2,a)\\}",
+          "reason": "Pair each first-coordinate choice with the sole second-coordinate choice."
+        },
+        {
+          "index": 2,
+          "expression": "|A\\times B|=2",
+          "reason": "The first and second positions of an ordered pair have distinct roles."
+        }
+      ],
+      "result": {
+        "conclusion": "|A\\times B|=2"
+      },
+      "interpretation": "The first and second positions of an ordered pair have distinct roles.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|A\\times B|=2"
+      },
+      "limits": "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The ambient set exists before a subset is selected.",
+        "Sets ignore order and repeated listing of the same element.",
+        "The examples are compatible with ordinary set foundations but do not list all axioms."
+      ]
+    },
+    {
+      "id": "math:example:set-theoretic-foundations:case-5",
+      "title": "Why a universe matters",
+      "role": "original_guided_example",
+      "question": "Why a universe matters",
+      "setting": "A librarian begins with a finite catalog, selects a subset, forms pairs of entries, and lists all possible selections. Every construction states the existing set from which its elements come.",
+      "assumptions": [
+        "Use exactly the stated case givens: Inside an existing U form R_U = {x in U : x is not in x}."
+      ],
+      "inputs": {
+        "description": "Inside an existing U form R_U = {x in U : x is not in x}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "R_U\\in U\\implies(R_U\\in R_U\\iff R_U\\notin R_U)",
+          "reason": "Assuming its membership in U would recreate the contradiction."
+        },
+        {
+          "index": 2,
+          "expression": "R_U\\notin U",
+          "reason": "Restricted separation yields a subset, not a universal set containing every set including that subset as a member."
+        }
+      ],
+      "result": {
+        "conclusion": "R_U\\notin U"
+      },
+      "interpretation": "Restricted separation yields a subset, not a universal set containing every set including that subset as a member.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "R_U\\notin U"
+      },
+      "limits": "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The ambient set exists before a subset is selected.",
+        "Sets ignore order and repeated listing of the same element.",
+        "The examples are compatible with ordinary set foundations but do not list all axioms."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-set-theoretic-foundations-separation",
+      "title": "Separation",
+      "definition": "A set-existence principle selecting members of an already existing set by a property.",
+      "example": "Selecting even elements from U produces a subset of U.",
+      "symbols": []
+    },
+    {
+      "id": "local-set-theoretic-foundations-power-set",
+      "title": "Power set",
+      "definition": "The set of all subsets of a specified set.",
+      "example": "The power set of {a,b} has four members.",
+      "symbols": []
+    },
+    {
+      "id": "local-set-theoretic-foundations-ordered-pair",
+      "title": "Ordered pair",
+      "definition": "A two-position object whose first and second entries have distinct roles.",
+      "example": "(1,a) is a member of {1,2} times {a}.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:set",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:set-theoretic-foundations",
+    "renderer_id": "set-theoretic-foundations-visual-model",
+    "renderer_version": "1",
+    "model_id": "set-theoretic-foundations-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:set-theoretic-foundations:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Restricted selection",
+          "case-2": "No matches",
+          "case-3": "Every selection of two entries",
+          "case-4": "Pairs retain their roles",
+          "case-5": "Why a universe matters"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can careful set-building rules organize mathematics without allowing every proposed collection?",
+      "answer": "Set-based foundations describe objects through membership and controlled set-existence principles. Forming a subset of an already given set is different from assuming that any property defines a set of all possible objects. This card illustrates basic constructions rather than presenting a complete axiom system."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Restricted selection",
+      "mapping": "The property filters an existing set.",
+      "limitations": "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:set-theoretic-foundations:case-1"
+    },
+    {
+      "context": "No matches",
+      "mapping": "The empty set is a legitimate result of selection.",
+      "limitations": "No complete account or consistency proof of a foundational theory is given; restricted selection is not unrestricted comprehension.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:set-theoretic-foundations:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:set-theoretic-foundations"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

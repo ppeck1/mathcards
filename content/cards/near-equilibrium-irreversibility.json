@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:near-equilibrium-irreversibility",
+  "slug": "near-equilibrium-irreversibility",
+  "type": "concept",
+  "title": "Near-equilibrium irreversibility",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "near equilibrium irreversibility"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Why can reversing a weak driving force still produce entropy?",
+  "meaning": "Close to equilibrium, a simple dissipative channel can be approximated by flux proportional to its thermodynamic driving force. With conjugate variables and a positive response coefficient, their product gives a nonnegative entropy-production rate. The linear law is a local model.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:heat-balance",
+      "math:concept:gibbs-free-energy"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.",
+    "formal_latex": "J=LX,\\qquad \\sigma=JX=LX^2\\geq0\\quad(L\\geq0)",
+    "signature": {
+      "J": "normalized conjugate flux",
+      "X": "normalized thermodynamic driving force",
+      "L": "nonnegative response coefficient in this normalized model",
+      "\\sigma": "entropy-production rate in the declared normalized scale"
+    },
+    "conditions": [
+      "One scalar near-equilibrium transport channel with conjugate variables.",
+      "Normalization absorbs the compatible physical units into the declared scales.",
+      "L is nonnegative and treated as constant over the small displayed drive range."
+    ],
+    "domain_notes": "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:near-equilibrium-irreversibility"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Near-equilibrium irreversibility",
+    "expression_latex": "J=LX,\\qquad \\sigma=JX=LX^2\\geq0\\quad(L\\geq0)",
+    "formation_rule": "Close to equilibrium, a simple dissipative channel can be approximated by flux proportional to its thermodynamic driving force. With conjugate variables and a positive response coefficient, their product gives a nonnegative entropy-production rate. The linear law is a local model.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "J",
+        "role": "normalized conjugate flux",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "X",
+        "role": "normalized thermodynamic driving force",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "L",
+        "role": "nonnegative response coefficient in this normalized model",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\sigma",
+        "role": "entropy-production rate in the declared normalized scale",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:near-equilibrium-irreversibility:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "J=LX,\\qquad \\sigma=JX=LX^2\\geq0\\quad(L\\geq0)",
+          "scope_ref": "scope:near-equilibrium-irreversibility"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:near-equilibrium-irreversibility",
+          "kind": "guidedConcept",
+          "domain_condition": "One scalar near-equilibrium transport channel with conjugate variables. Normalization absorbs the compatible physical units into the declared scales. L is nonnegative and treated as constant over the small displayed drive range."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Specify the force and its matching entropy-carrying flux.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "One scalar near-equilibrium transport channel with conjugate variables. Normalization absorbs the compatible physical units into the declared scales. L is nonnegative and treated as constant over the small displayed drive range.",
+      "derivation": "X,\\ J"
+    },
+    {
+      "claim": "A positive coefficient aligns flux with the drive.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "One scalar near-equilibrium transport channel with conjugate variables. Normalization absorbs the compatible physical units into the declared scales. L is nonnegative and treated as constant over the small displayed drive range.",
+      "derivation": "J=LX"
+    },
+    {
+      "claim": "The product is quadratic and nonnegative.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "One scalar near-equilibrium transport channel with conjugate variables. Normalization absorbs the compatible physical units into the declared scales. L is nonnegative and treated as constant over the small displayed drive range.",
+      "derivation": "\\sigma=JX=LX^2"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:near-equilibrium-irreversibility:case-1",
+      "title": "Normalized thermodynamic drive -0.2",
+      "role": "original_guided_example",
+      "question": "Normalized thermodynamic drive -0.2",
+      "setting": "A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.",
+      "assumptions": [
+        "Use exactly the stated case givens: One assigned near-equilibrium channel in normalized conjugate coordinates: L=2, drive X=-0.2, flux J=LX; entropy-production scale is normalized consistently."
+      ],
+      "inputs": {
+        "description": "One assigned near-equilibrium channel in normalized conjugate coordinates: L=2, drive X=-0.2, flux J=LX; entropy-production scale is normalized consistently."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "J=2(-0.2)=-0.4",
+          "reason": "Apply the positive linear response coefficient."
+        },
+        {
+          "index": 2,
+          "expression": "\\sigma=JX=(-0.4)(-0.2)=0.08",
+          "reason": "Multiply the conjugate flux and force in the same normalized convention."
+        }
+      ],
+      "result": {
+        "conclusion": "Normalized flux -0.4; normalized entropy production 0.08."
+      },
+      "interpretation": "Changing the drive sign reverses the flux but keeps the quadratic production nonnegative. These normalized values must not be read as unscaled joules per kelvin per second.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Normalized flux -0.4; normalized entropy production 0.08."
+      },
+      "limits": "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "One scalar near-equilibrium transport channel with conjugate variables.",
+        "Normalization absorbs the compatible physical units into the declared scales.",
+        "L is nonnegative and treated as constant over the small displayed drive range."
+      ]
+    },
+    {
+      "id": "math:example:near-equilibrium-irreversibility:case-2",
+      "title": "Normalized thermodynamic drive -0.1",
+      "role": "original_guided_example",
+      "question": "Normalized thermodynamic drive -0.1",
+      "setting": "A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.",
+      "assumptions": [
+        "Use exactly the stated case givens: One assigned near-equilibrium channel in normalized conjugate coordinates: L=2, drive X=-0.1, flux J=LX; entropy-production scale is normalized consistently."
+      ],
+      "inputs": {
+        "description": "One assigned near-equilibrium channel in normalized conjugate coordinates: L=2, drive X=-0.1, flux J=LX; entropy-production scale is normalized consistently."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "J=2(-0.1)=-0.2",
+          "reason": "Apply the positive linear response coefficient."
+        },
+        {
+          "index": 2,
+          "expression": "\\sigma=JX=(-0.2)(-0.1)=0.02",
+          "reason": "Multiply the conjugate flux and force in the same normalized convention."
+        }
+      ],
+      "result": {
+        "conclusion": "Normalized flux -0.2; normalized entropy production 0.02."
+      },
+      "interpretation": "Changing the drive sign reverses the flux but keeps the quadratic production nonnegative. These normalized values must not be read as unscaled joules per kelvin per second.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Normalized flux -0.2; normalized entropy production 0.02."
+      },
+      "limits": "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "One scalar near-equilibrium transport channel with conjugate variables.",
+        "Normalization absorbs the compatible physical units into the declared scales.",
+        "L is nonnegative and treated as constant over the small displayed drive range."
+      ]
+    },
+    {
+      "id": "math:example:near-equilibrium-irreversibility:case-3",
+      "title": "Normalized thermodynamic drive 0",
+      "role": "original_guided_example",
+      "question": "Normalized thermodynamic drive 0",
+      "setting": "A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.",
+      "assumptions": [
+        "Use exactly the stated case givens: One assigned near-equilibrium channel in normalized conjugate coordinates: L=2, drive X=0, flux J=LX; entropy-production scale is normalized consistently."
+      ],
+      "inputs": {
+        "description": "One assigned near-equilibrium channel in normalized conjugate coordinates: L=2, drive X=0, flux J=LX; entropy-production scale is normalized consistently."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "J=2(0)=0",
+          "reason": "Apply the positive linear response coefficient."
+        },
+        {
+          "index": 2,
+          "expression": "\\sigma=JX=(0)(0)=0",
+          "reason": "Multiply the conjugate flux and force in the same normalized convention."
+        }
+      ],
+      "result": {
+        "conclusion": "Normalized flux 0; normalized entropy production 0."
+      },
+      "interpretation": "Changing the drive sign reverses the flux but keeps the quadratic production nonnegative. These normalized values must not be read as unscaled joules per kelvin per second.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Normalized flux 0; normalized entropy production 0."
+      },
+      "limits": "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "One scalar near-equilibrium transport channel with conjugate variables.",
+        "Normalization absorbs the compatible physical units into the declared scales.",
+        "L is nonnegative and treated as constant over the small displayed drive range."
+      ]
+    },
+    {
+      "id": "math:example:near-equilibrium-irreversibility:case-4",
+      "title": "Infer the response coefficient",
+      "role": "original_guided_example",
+      "question": "Infer the response coefficient",
+      "setting": "A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.",
+      "assumptions": [
+        "Use exactly the stated case givens: A small normalized drive X=0.1 produces supplied normalized flux J=0.3 in a single conjugate channel."
+      ],
+      "inputs": {
+        "description": "A small normalized drive X=0.1 produces supplied normalized flux J=0.3 in a single conjugate channel."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "L=J/X=0.3/0.1=3",
+          "reason": "Infer the local linear response coefficient from the assigned pair."
+        },
+        {
+          "index": 2,
+          "expression": "\\sigma=JX=0.3(0.1)=0.03",
+          "reason": "Check positive entropy production in the declared normalized scale."
+        }
+      ],
+      "result": {
+        "conclusion": "Local normalized coefficient 3 and production 0.03."
+      },
+      "interpretation": "One pair only characterizes this local illustrative law; it cannot prove linearity over a wider range.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Local normalized coefficient 3 and production 0.03."
+      },
+      "limits": "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "One scalar near-equilibrium transport channel with conjugate variables.",
+        "Normalization absorbs the compatible physical units into the declared scales.",
+        "L is nonnegative and treated as constant over the small displayed drive range."
+      ]
+    },
+    {
+      "id": "math:example:near-equilibrium-irreversibility:case-5",
+      "title": "A negative response fails this dissipative model",
+      "role": "original_guided_example",
+      "question": "A negative response fails this dissipative model",
+      "setting": "A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.",
+      "assumptions": [
+        "Use exactly the stated case givens: Proposed scalar coefficient L=−2 with normalized conjugate drive X=0.1."
+      ],
+      "inputs": {
+        "description": "Proposed scalar coefficient L=−2 with normalized conjugate drive X=0.1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "J=LX=-2(0.1)=-0.2",
+          "reason": "Calculate the proposed flux."
+        },
+        {
+          "index": 2,
+          "expression": "\\sigma=JX=-0.2(0.1)=-0.02",
+          "reason": "The proposed conjugate product is negative."
+        }
+      ],
+      "result": {
+        "conclusion": "This isolated passive dissipative-channel model is inadmissible."
+      },
+      "interpretation": "A negative calculated entropy-production contribution contradicts this single-channel premise. An active or coupled system would require a fuller accounting, not this law.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "This isolated passive dissipative-channel model is inadmissible."
+      },
+      "limits": "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "One scalar near-equilibrium transport channel with conjugate variables.",
+        "Normalization absorbs the compatible physical units into the declared scales.",
+        "L is nonnegative and treated as constant over the small displayed drive range."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-near-equilibrium-irreversibility-conjugate-flux-force",
+      "title": "Conjugate flux and force",
+      "definition": "A matched transport flux and thermodynamic drive whose product contributes to entropy production.",
+      "example": "A normalized J and X are chosen so their product represents normalized entropy-production rate.",
+      "symbols": []
+    },
+    {
+      "id": "local-near-equilibrium-irreversibility-linear-response",
+      "title": "Linear response",
+      "definition": "A local proportional approximation between a small driving force and its induced flux.",
+      "example": "The toy channel uses J=2X near equilibrium.",
+      "symbols": []
+    },
+    {
+      "id": "local-near-equilibrium-irreversibility-entropy-production-rate",
+      "title": "Entropy-production rate",
+      "definition": "The rate at which irreversible processes generate thermodynamic entropy within the stated system or volume convention.",
+      "example": "The normalized channel gives σ=2X²≥0.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:heat-balance",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:gibbs-free-energy",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:near-equilibrium-irreversibility",
+    "renderer_id": "near-equilibrium-irreversibility-visual-model",
+    "renderer_version": "1",
+    "model_id": "near-equilibrium-irreversibility-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:near-equilibrium-irreversibility:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Normalized thermodynamic drive -0.2",
+          "case-2": "Normalized thermodynamic drive -0.1",
+          "case-3": "Normalized thermodynamic drive 0",
+          "case-4": "Infer the response coefficient",
+          "case-5": "A negative response fails this dissipative model"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Why can reversing a weak driving force still produce entropy?",
+      "answer": "Close to equilibrium, a simple dissipative channel can be approximated by flux proportional to its thermodynamic driving force. With conjugate variables and a positive response coefficient, their product gives a nonnegative entropy-production rate. The linear law is a local model."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Normalized thermodynamic drive -0.2",
+      "mapping": "Changing the drive sign reverses the flux but keeps the quadratic production nonnegative. These normalized values must not be read as unscaled joules per kelvin per second.",
+      "limitations": "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:near-equilibrium-irreversibility:case-1"
+    },
+    {
+      "context": "Normalized thermodynamic drive -0.1",
+      "mapping": "Changing the drive sign reverses the flux but keeps the quadratic production nonnegative. These normalized values must not be read as unscaled joules per kelvin per second.",
+      "limitations": "This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:near-equilibrium-irreversibility:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:near-equilibrium-irreversibility"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}
