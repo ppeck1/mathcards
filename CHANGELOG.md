@@ -1,5 +1,16 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Add six local quantitative measurement lessons: Euclidean distance, metric
+  neighborhoods, polar coordinates, dimensional analysis, calibration error and
+  exact bounded area propagation. Two families share the existing host, controls,
+  pacing, story links and Geometry/Graph slots. Add 30 worked cases and 175
+  numerical fixtures; the catalog reaches 356 cards and 1,784 examples.
+- Preserve the 192 guided introductions and supplied book-source evidence.
+  Keep unit conversion, dimensions, signed error, interval bounds and probability
+  distinct; compare open-ball membership exactly for declared decimal inputs.
+  Update the prepared reference and matrix, keep the live site unchanged, and
+  open only the completed local preview at the user's request.
+
 - Finish the ten remaining dedicated regional lessons in three pure families:
   constants, natural numbers, integers, polynomials, vector spaces, paths and
   cycles, phase space, complex logarithms, continuity, and local/global optima.

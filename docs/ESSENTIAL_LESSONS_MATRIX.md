@@ -1,12 +1,16 @@
 # Essential quantitative lessons
 
+This record describes the 350-card checkpoint committed as `290e8d8` on
+2026-11-11. The following [measurement expansion](MEASUREMENT_EXPANSION_MATRIX.md)
+records the later catalog and release checks.
+
 This local extension adds ten dedicated draft lessons to the earlier eight-book
 checkpoint. Each has mathematical inputs, a computed result, connected story and
 formula marks, five worked examples, and separate Geometry and Graph views.
 The shared host owns controls and animation time; the three providers own their
 bounded models, stories, previews and scoped reference readers.
 
-The current local catalog has **350 cards: 158 quantitative lessons and 192
+This checkpoint has **350 cards: 158 quantitative lessons and 192
 guided introductions**. The 192 guides still select authored examples and reading
 stages; these ten new experiments do not convert those guides into simulations.
 Nothing has been pushed, published or changed on the live site.
@@ -24,7 +28,7 @@ Nothing has been pushed, published or changed on the live site.
 | [Walks, paths and cycles](../START_HERE.html#card/path-cycle): a courier visits five stations | One of four valid four-edge itineraries or an explicitly invalid itinerary; integer prefix n: 0–4 | Count distinct visited vertices, distinct edges and repeated traversals in the actual prefix | Geometry traces fixed graph links with separate numbered lanes for repeated edges. Graph plots prefix length against distinct-vertex count as discrete points. | A zero-edge walk visits its start. A closed backtracking walk need not be a simple cycle; simple undirected cycles require at least three edges. A missing link makes the whole selected itinerary unavailable. |
 | [Phase space](../START_HERE.html#card/phase-space): an ideal harmonic cart | A: 0.25–2 m; ω: 0.5–2 rad/s; t: 0–8 s | x=A cos(ωt); v=−Aω sin(ωt); compare futures after the same 0.25 s with opposite current velocities | Geometry separates a physical straight rail from the (x,v) state ellipse, with distinct fixed axis units. Graph plots physical position x(t) against time. | Same position with opposite velocity can produce different futures. Turning-point comparisons coincide; center crossings have opposite directions. No damping, forcing or empirical cart validation is claimed. |
 
-## Current local inventory
+## Inventory at this checkpoint
 
 | Inventory | Current count | Interpretation |
 |---|---:|---|
@@ -36,7 +40,7 @@ Nothing has been pushed, published or changed on the live site.
 | Declared views | 707 | Registered presentation views, not distinct subjects |
 | Module families | 24 | Declared modular implementation families |
 | Continuation modules | 266 | Registered continuation modules |
-| Prepared searchable reference entries | 3,351 | Current prepared cache for all 350 cards |
+| Prepared searchable reference entries | 3,351 | Prepared cache for all 350 checkpoint cards |
 | Stable eight-book subjects | 295 | All retain bounded draft introductions and their original source-evidence status |
 | Original legacy atlas references | 51 | 10 dedicated cards plus 41 bounded introduction routes; zero related-only gaps in this reviewed scope |
 

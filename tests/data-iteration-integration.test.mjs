@@ -44,16 +44,16 @@ const port = (slug, direction, key) =>
   Ports.forModule(slug).find(item => item.direction === direction && item.key === key);
 
 test('the three gap introductions extend the same canonical module, preview and export inventory', () => {
-  assert.equal(cards.length, 350);
+  assert.equal(cards.length, 356);
   assert.equal(
     cards.reduce((n, c) => n + c.examples.length, 0),
-    1754
+    1784
   );
   assert.equal(
     cards
       .filter(c => c.interactive.mode !== 'guided')
       .reduce((n, c) => n + c.interactive.expected_cases.length, 0),
-    3247
+    3422
   );
   assert.equal(
     cards
@@ -61,10 +61,10 @@ test('the three gap introductions extend the same canonical module, preview and 
       .reduce((n, c) => n + c.interactive.expected_cases.length, 0),
     2880
   );
-  assert.equal(cards.length + cards.reduce((n, c) => n + c.examples.length, 0), 2104);
+  assert.equal(cards.length + cards.reduce((n, c) => n + c.examples.length, 0), 2140);
   assert.equal(
     Modules.list().reduce((n, m) => n + m.views.length, 0),
-    707
+    719
   );
   assert.deepEqual(new Set(Modules.list().map(m => m.id)), new Set(cards.map(c => c.slug)));
   for (const slug of slugs) {
@@ -91,10 +91,10 @@ test('gap-driven placement deepens probability, statistics, algorithms and dynam
   const atlas = Regions.create({ cards, coverage });
   assert.equal(atlas.regions.length, 8);
   assert.equal(atlas.topics.length, 24);
-  assert.equal(atlas.availableCount, 350);
+  assert.equal(atlas.availableCount, 356);
   assert.equal(atlas.plannedCount, 0);
-  assert.equal(atlas.introducedCount, 41);
-  assert.equal(atlas.plannedCount + atlas.introducedCount, 41);
+  assert.equal(atlas.introducedCount, 40);
+  assert.equal(atlas.plannedCount + atlas.introducedCount, 40);
   for (const [topic, slug] of [
     ['uncertainty:probability', 'conditional-probability'],
     ['uncertainty:bayesian-inference', 'conditional-probability'],

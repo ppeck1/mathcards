@@ -1,0 +1,192 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:dimensional-analysis:case-1", "id": "math:example:dimensional-analysis:case-1", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:dimensional-analysis", "example_id": "math:example:dimensional-analysis:case-1", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "5e6b7fe0b6d9eb2e8a5703284a8ff9d8c03041c07b3933621fb03e4b1311e4e0", "source_revision": "0.1.0-draft", "upstream_content_sha256": "57652e4914d5088ef7237b4b24dad0aaede4b397e6877c98af66aaceb35472df"}, "purpose": "A workshop cuts an ideal square panel with a side reading in centimetres. The drawing uses a fixed metre grid. Convert both side factors to obtain its area in square metres; the physical panel stays the same size under the two unit labels.", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "57652e4914d5088ef7237b4b24dad0aaede4b397e6877c98af66aaceb35472df", "status": "draft", "title": "A square display tile", "topics": ["mathematics", "measurement", "geometry", "mathematical-modeling", "dimensional analysis"], "type": "reference", "updated": "2026-11-13T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# A square display tile
+
+Parent card: math:concept:dimensional-analysis; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:dimensional-analysis; revision 0.1.0-draft. Setting: A workshop cuts an ideal square panel with a side reading in centimetres. The drawing uses a fixed metre grid. Convert both side factors to obtain its area in square metres; the physical panel stays the same size under the two unit labels. Expression: $\ell_m=\frac{\ell_c}{100},\qquad A_c=\ell_c^2,\qquad A_m=\ell_m^2=\frac{A_c}{10000}$. Conditions required for a defined value (a case may test their violation): The ideal square side is 0–300 cm; zero is a degenerate boundary rather than a manufactured positive-size panel. One metre equals exactly 100 centimetres; both coordinate axes use the same fixed physical metre scale. Length and area conversions apply to numerical readings of the same physical quantities. An area conversion needs the square of the length factor. A dimensional check is necessary but does not establish an empirical law. Nonzero converted subnormal quantities use an explicit numerical precision fallback. Scope: One ideal Euclidean square with known decimal side input is modeled. No measurement noise, material loss, arbitrary shape, affine temperature conversion or empirical physical-law verification is supplied. Dimensional consistency cannot by itself determine a numerical coefficient.
+
+Case unit math:example:dimensional-analysis:case-1. Setting: A workshop cuts an ideal square panel with a side reading in centimetres. The drawing uses a fixed metre grid. Convert both side factors to obtain its area in square metres; the physical panel stays the same size under the two unit labels. Inputs: {"sideCm": 30}. Result: {"approximate": "0.09"}. Limits: One ideal Euclidean square with known decimal side input is modeled. No measurement noise, material loss, arbitrary shape, affine temperature conversion or empirical physical-law verification is supplied. Dimensional consistency cannot by itself determine a numerical coefficient.
+
+## Complete worked case
+
+- id: math:example:dimensional-analysis:case-1
+- title: A square display tile
+- role: original_worked_derivation
+- question: A square display tile
+- setting: A workshop cuts an ideal square panel with a side reading in centimetres. The drawing uses a fixed metre grid. Convert both side factors to obtain its area in square metres; the physical panel stays the same size under the two unit labels.
+- assumptions:
+  - The ideal square side is 0–300 cm; zero is a degenerate boundary rather than a manufactured positive-size panel.
+  - One metre equals exactly 100 centimetres; both coordinate axes use the same fixed physical metre scale.
+  - Length and area conversions apply to numerical readings of the same physical quantities. An area conversion needs the square of the length factor.
+  - A dimensional check is necessary but does not establish an empirical law. Nonzero converted subnormal quantities use an explicit numerical precision fallback.
+- inputs:
+  - sideCm: 30
+- steps:
+  - Item:
+    - index: 1
+    - expression: ℓc = 30 cm; ℓₘ = 30 / 100 = 0.3 m
+    - reason: Convert the same side reading to metres.
+  - Item:
+    - index: 2
+    - expression: A_m = 0.3 × 0.3 = 0.09 m²
+    - reason: Multiply two converted lengths, rather than dividing the area by only 100.
+- result:
+  - approximate: 0.09
+- interpretation: A 30-centimetre tile covers 0.09 square metres; the centimetre and metre outlines coincide.
+- independent check:
+  - method: Independent exact rational reference, tools/measurement_models_reference.py; not source or physical validation.
+  - expected: 0.09
+- limits: One ideal Euclidean square with known decimal side input is modeled. No measurement noise, material loss, arbitrary shape, affine temperature conversion or empirical physical-law verification is supplied. Dimensional consistency cannot by itself determine a numerical coefficient.
+- preset:
+  - sideCm: 30
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: offline-derived; independent human review pending
+  - external source refs:
+    []
+- conditions to check:
+  - The ideal square side is 0–300 cm; zero is a degenerate boundary rather than a manufactured positive-size panel.
+  - One metre equals exactly 100 centimetres; both coordinate axes use the same fixed physical metre scale.
+  - Length and area conversions apply to numerical readings of the same physical quantities. An area conversion needs the square of the length factor.
+  - A dimensional check is necessary but does not establish an empirical law. Nonzero converted subnormal quantities use an explicit numerical precision fallback.
+
+## Written exploration recipe
+
+- component id: component:dimensional-analysis
+- renderer id: dimensional-analysis-visual-model
+- renderer version: 1
+- model id: dimensional-analysis-visual-model
+- model revision: 1
+- expression id: ast:dimensional-analysis:expression
+- interaction status: implemented
+- description: Dimensional analysis tracks the kinds of quantities in an expression, such as length and area, while units specify a numerical scale for each kind. In this square-panel example, centimetres and metres describe the same length, and square centimetres and square metres describe the same area. Converting each length factor by 100 converts the numerical area by 10000. Matching dimensions is necessary for a physical equation but does not prove the equation is a valid physical law.
+- controls:
+  - Item:
+    - id: sideCm
+    - type: number
+    - default: 150
+    - min: 0
+    - max: 300
+    - step: 1
+- expected cases:
+  - Item:
+    - input:
+      - sideCm: 0
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - sideCm: 1
+    - status: valid
+    - output: 0.0001
+  - Item:
+    - input:
+      - sideCm: 12.5
+    - status: valid
+    - output: 0.015625
+  - Item:
+    - input:
+      - sideCm: 30
+    - status: valid
+    - output: 0.09
+  - Item:
+    - input:
+      - sideCm: 100
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - sideCm: 150
+    - status: valid
+    - output: 2.25
+  - Item:
+    - input:
+      - sideCm: 299.5
+    - status: valid
+    - output: 8.970025
+  - Item:
+    - input:
+      - sideCm: 300
+    - status: valid
+    - output: 9.0
+  - Item:
+    - input:
+      - sideCm: 1e-200
+    - status: precision_failure
+  - Item:
+    - input:
+      - sideCm: 30
+    - status: valid
+    - output: 0.09
+  - Item:
+    - input:
+      - sideCm: 100
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - sideCm: 150
+    - status: valid
+    - output: 2.25
+  - Item:
+    - input:
+      - sideCm: 0
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - sideCm: 300
+    - status: valid
+    - output: 9.0
+  - Item:
+    - input:
+      - sideCm: -1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - sideCm: 301
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - sideCm: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - sideCm: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - sideCm: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - sideCm: not-a-length
+    - status: invalid_parameters
+- compute: \ell_m=\frac{\ell_c}{100},\qquad A_c=\ell_c^2,\qquad A_m=\ell_m^2=\frac{A_c}{10000}
+- numeric tolerance: 2e-11
+- invariants:
+  - The ideal square side is 0–300 cm; zero is a degenerate boundary rather than a manufactured positive-size panel.
+  - One metre equals exactly 100 centimetres; both coordinate axes use the same fixed physical metre scale.
+  - Length and area conversions apply to numerical readings of the same physical quantities. An area conversion needs the square of the length factor.
+  - A dimensional check is necessary but does not establish an empirical law. Nonzero converted subnormal quantities use an explicit numerical precision fallback.
+- limits:
+  - One ideal Euclidean square with known decimal side input is modeled. No measurement noise, material loss, arbitrary shape, affine temperature conversion or empirical physical-law verification is supplied. Dimensional consistency cannot by itself determine a numerical coefficient.
+- fallback: Pause to read the quantities. Worked steps, the graph, model-data table and searchable definitions provide text and numeric alternatives.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+- mode: quantitative
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:measurement-models:dimensional-analysis. [Original offline lesson: Dimensional analysis: the same square in new units](). Locator: content/cards/dimensional-analysis.json; src/measurement-models.js; tools/measurement_models_reference.py. Verification: unverified-offline; author derivations and independent rational cases, not independent source or human verification. Rights: Original fictional scenarios, calculations and code-native diagrams. No external exercise, text or image reproduced.

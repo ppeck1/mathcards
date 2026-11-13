@@ -1,0 +1,956 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:euclidean-distance",
+  "slug": "euclidean-distance",
+  "type": "concept",
+  "title": "Euclidean distance between two locations",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-13T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline derivations with independent numeric fixtures; independent mathematical and teaching review pending.",
+    "history": "No origin or priority claims; external source review pending.",
+    "interaction": "Quantitative Geometry and Graph views with fixed scales and pinned comparisons; browser and phone review pending."
+  },
+  "source_policy": "Original offline explanations, fictional stories and code-native diagrams. No external-source verification or exact-edition book coverage is claimed.",
+  "aliases": ["euclidean distance"],
+  "branches": ["geometry", "measurement"],
+  "expressive_job": ["evaluate", "visualize", "compare"],
+  "purpose": "How far apart are two locations when both can move?",
+  "meaning": "Euclidean distance is the nonnegative straight-line separation of two points in a flat Cartesian plane. Subtract their coordinates, square the signed changes, add them, and take the nonnegative square root. Translating both endpoints equally leaves their separation unchanged.",
+  "prerequisites": {
+    "required": [],
+    "helpful": ["math:concept:pythagorean-theorem", "math:concept:analytic-geometry"],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation.",
+    "formal_latex": "\\Delta x=x_2-x_1,\\quad\\Delta y=y_2-y_1,\\quad d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}",
+    "signature": {
+      "x_1": "First horizontal coordinate",
+      "y_1": "First vertical coordinate",
+      "x_2": "Second horizontal coordinate",
+      "y_2": "Second vertical coordinate",
+      "Δx": "Signed horizontal displacement",
+      "Δy": "Signed vertical displacement",
+      "d": "Nonnegative endpoint separation",
+      "P": "First coordinate pair",
+      "Q": "Second coordinate pair"
+    },
+    "conditions": [
+      "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+    ],
+    "domain_notes": "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface.",
+    "proof_status": "Bounded original mathematical derivation; independent numeric fixtures do not certify the general subject.",
+    "source_refs": ["source:measurement-geometry:euclidean-distance"]
+  },
+  "grammar": {
+    "pronunciation": "Euclidean distance between two locations",
+    "expression_latex": "\\Delta x=x_2-x_1,\\quad\\Delta y=y_2-y_1,\\quad d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}",
+    "formation_rule": "Euclidean distance is the nonnegative straight-line separation of two points in a flat Cartesian plane. Subtract their coordinates, square the signed changes, add them, and take the nonnegative square root. Translating both endpoints equally leaves their separation unchanged.",
+    "precedence": "Use the selected rule and declared input domain; powers precede multiplication and addition.",
+    "symbols": [
+      {
+        "token": "x_1",
+        "role": "First horizontal coordinate",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "y_1",
+        "role": "First vertical coordinate",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "x_2",
+        "role": "Second horizontal coordinate",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "y_2",
+        "role": "Second vertical coordinate",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "Δx",
+        "role": "Signed horizontal displacement",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "Δy",
+        "role": "Signed vertical displacement",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "d",
+        "role": "Nonnegative endpoint separation",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "P",
+        "role": "First coordinate pair",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "Q",
+        "role": "Second coordinate pair",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      }
+    ],
+    "ast": {
+      "id": "ast:euclidean-distance:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:px",
+          "kind": "variable",
+          "type": "Real input",
+          "symbol": "x_1",
+          "scope_ref": "scope:euclidean-distance"
+        },
+        {
+          "id": "n:py",
+          "kind": "variable",
+          "type": "Real input",
+          "symbol": "y_1",
+          "scope_ref": "scope:euclidean-distance"
+        },
+        {
+          "id": "n:qx",
+          "kind": "variable",
+          "type": "Real input",
+          "symbol": "x_2",
+          "scope_ref": "scope:euclidean-distance"
+        },
+        {
+          "id": "n:qy",
+          "kind": "variable",
+          "type": "Real input",
+          "symbol": "y_2",
+          "scope_ref": "scope:euclidean-distance"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried bounded numerical rule",
+          "ref": "\\Delta x=x_2-x_1,\\quad\\Delta y=y_2-y_1,\\quad d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}"
+        },
+        {
+          "id": "n:bound-px",
+          "kind": "apply",
+          "type": "Partially specified numerical rule",
+          "function": "n:rule",
+          "argument": "n:px"
+        },
+        {
+          "id": "n:bound-py",
+          "kind": "apply",
+          "type": "Partially specified numerical rule",
+          "function": "n:bound-px",
+          "argument": "n:py"
+        },
+        {
+          "id": "n:bound-qx",
+          "kind": "apply",
+          "type": "Partially specified numerical rule",
+          "function": "n:bound-py",
+          "argument": "n:qx"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Selected numeric result",
+          "function": "n:bound-qx",
+          "argument": "n:qy"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:euclidean-distance",
+          "kind": "modelExpression",
+          "free_variables": ["x_1", "y_1", "x_2", "y_2"],
+          "domain_condition": "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "An out-of-range input",
+        "status": "invalid_parameters",
+        "reason": "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      }
+    ],
+    "ast_coverage": "Curried typed application of every actual model input; the numerical evaluator implements the stated bounded rule.",
+    "output_symbol_bindings": {
+      "x_1": "px",
+      "y_1": "py",
+      "x_2": "qx",
+      "y_2": "qy",
+      "Δx": "dx",
+      "Δy": "dy",
+      "d": "output",
+      "P": "px",
+      "Q": "qx"
+    }
+  },
+  "properties": [
+    {
+      "claim": "Euclidean distance is the nonnegative straight-line separation of two points in a flat Cartesian plane. Subtract their coordinates, square the signed changes, add them, and take the nonnegative square root. Translating both endpoints equally leaves their separation unchanged.",
+      "conditions": "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface.",
+      "derivation": "\\Delta x=x_2-x_1,\\quad\\Delta y=y_2-y_1,\\quad d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}",
+      "status": "Original bounded mathematical derivation; independent review pending.",
+      "example_ref": "math:example:euclidean-distance:case-1"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Review independent mathematical sources before adding historical or exact-edition claims."
+    ],
+    "reader_text": "Original offline introduction; no historical priority assertions."
+  },
+  "examples": [
+    {
+      "id": "math:example:euclidean-distance:case-1",
+      "title": "Along a horizontal line",
+      "role": "original_applied_model",
+      "question": "Along a horizontal line",
+      "setting": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation.",
+      "assumptions": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ],
+      "inputs": {
+        "px": 0,
+        "py": 0,
+        "qx": 3,
+        "qy": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta x=3,\\quad\\Delta y=0",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "d=\\sqrt{3^2+0^2}=3",
+          "reason": "A horizontal segment already gives its own length."
+        }
+      ],
+      "result": {
+        "approximate": "3"
+      },
+      "interpretation": "A horizontal segment already gives its own length.",
+      "independent_check": {
+        "method": "Independent Decimal square-root calculation from coordinate differences. See tools/measurement_geometry_reference.py.",
+        "expected": "3"
+      },
+      "limits": "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface.",
+      "preset": {
+        "px": 0,
+        "py": 0,
+        "qx": 3,
+        "qy": 0
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ]
+    },
+    {
+      "id": "math:example:euclidean-distance:case-2",
+      "title": "A three-four-five separation",
+      "role": "original_applied_model",
+      "question": "A three-four-five separation",
+      "setting": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation.",
+      "assumptions": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ],
+      "inputs": {
+        "px": -1,
+        "py": -1,
+        "qx": 2,
+        "qy": 3
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta x=2-(-1)=3,\\quad\\Delta y=3-(-1)=4",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "d=\\sqrt{9+16}=5",
+          "reason": "Neither endpoint needs to be the origin."
+        }
+      ],
+      "result": {
+        "approximate": "5"
+      },
+      "interpretation": "Neither endpoint needs to be the origin.",
+      "independent_check": {
+        "method": "Independent Decimal square-root calculation from coordinate differences. See tools/measurement_geometry_reference.py.",
+        "expected": "5"
+      },
+      "limits": "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface.",
+      "preset": {
+        "px": -1,
+        "py": -1,
+        "qx": 2,
+        "qy": 3
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ]
+    },
+    {
+      "id": "math:example:euclidean-distance:case-3",
+      "title": "Coincident floor marks",
+      "role": "original_applied_model",
+      "question": "Coincident floor marks",
+      "setting": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation.",
+      "assumptions": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ],
+      "inputs": {
+        "px": 2,
+        "py": 1,
+        "qx": 2,
+        "qy": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta x=0,\\quad\\Delta y=0",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "d=\\sqrt{0+0}=0",
+          "reason": "Zero is a valid distance and requires no direction."
+        }
+      ],
+      "result": {
+        "approximate": "0"
+      },
+      "interpretation": "Zero is a valid distance and requires no direction.",
+      "independent_check": {
+        "method": "Independent Decimal square-root calculation from coordinate differences. See tools/measurement_geometry_reference.py.",
+        "expected": "0"
+      },
+      "limits": "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface.",
+      "preset": {
+        "px": 2,
+        "py": 1,
+        "qx": 2,
+        "qy": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ]
+    },
+    {
+      "id": "math:example:euclidean-distance:case-4",
+      "title": "Signed changes, positive separation",
+      "role": "original_applied_model",
+      "question": "Signed changes, positive separation",
+      "setting": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation.",
+      "assumptions": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ],
+      "inputs": {
+        "px": 2,
+        "py": -1,
+        "qx": -1,
+        "qy": 3
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta x=-3,\\quad\\Delta y=4",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "d=\\sqrt{(-3)^2+4^2}=5",
+          "reason": "A negative displacement component does not make the distance negative."
+        }
+      ],
+      "result": {
+        "approximate": "5"
+      },
+      "interpretation": "A negative displacement component does not make the distance negative.",
+      "independent_check": {
+        "method": "Independent Decimal square-root calculation from coordinate differences. See tools/measurement_geometry_reference.py.",
+        "expected": "5"
+      },
+      "limits": "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface.",
+      "preset": {
+        "px": 2,
+        "py": -1,
+        "qx": -1,
+        "qy": 3
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ]
+    },
+    {
+      "id": "math:example:euclidean-distance:case-5",
+      "title": "Across the full viewing window",
+      "role": "original_applied_model",
+      "question": "Across the full viewing window",
+      "setting": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation.",
+      "assumptions": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ],
+      "inputs": {
+        "px": -3,
+        "py": -3,
+        "qx": 3,
+        "qy": 3
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta x=6,\\quad\\Delta y=6",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "d=\\sqrt{36+36}=6\\sqrt2",
+          "reason": "This is the longest separation inside the permitted square."
+        }
+      ],
+      "result": {
+        "approximate": "8.485281374238571"
+      },
+      "interpretation": "This is the longest separation inside the permitted square.",
+      "independent_check": {
+        "method": "Independent Decimal square-root calculation from coordinate differences. See tools/measurement_geometry_reference.py.",
+        "expected": "8.485281374238571"
+      },
+      "limits": "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface.",
+      "preset": {
+        "px": -3,
+        "py": -3,
+        "qx": 3,
+        "qy": 3
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "measurement-geometry-euclidean-distance-endpoint-separation",
+      "title": "Euclidean endpoint separation",
+      "definition": "The straight-line distance between the two survey locations.",
+      "example": "A three-by-four displacement gives separation five.",
+      "symbols": []
+    },
+    {
+      "id": "measurement-geometry-euclidean-distance-signed-component",
+      "title": "Signed endpoint displacement",
+      "definition": "An endpoint coordinate minus the corresponding starting coordinate.",
+      "example": "From two to minus one the horizontal change is minus three.",
+      "symbols": []
+    },
+    {
+      "id": "measurement-geometry-euclidean-distance-coincident",
+      "title": "Coincident survey locations",
+      "definition": "Two point descriptions identifying the same floor location.",
+      "example": "Equal coordinate pairs have separation zero.",
+      "symbols": []
+    },
+    {
+      "id": "measurement-geometry-euclidean-distance-equal-scale",
+      "title": "Isotropic survey axes",
+      "definition": "Coordinate axes using the same physical length per displayed distance.",
+      "example": "One horizontal metre and one vertical metre have equal displayed lengths.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Endpoint marks and signed component legs on equal metre scales; the diagonal measures the actual separation."
+    },
+    {
+      "kind": "graph",
+      "description": "Separation against the second horizontal coordinate, holding the other three coordinates fixed."
+    },
+    {
+      "kind": "substitution",
+      "description": "\\Delta x=x_2-x_1,\\quad\\Delta y=y_2-y_1,\\quad d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}"
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:pythagorean-theorem",
+      "type": "uses",
+      "conditions": "Use the linked lesson under its own definitions and declared units.",
+      "reason": "This model uses the linked coordinate or geometric preparation.",
+      "target_status": "available",
+      "evidence_status": "Editorial mathematical connection; independent review pending.",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:analytic-geometry",
+      "type": "uses",
+      "conditions": "Use the linked lesson under its own definitions and declared units.",
+      "reason": "This model uses the linked coordinate or geometric preparation.",
+      "target_status": "available",
+      "evidence_status": "Editorial mathematical connection; independent review pending.",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:metric-space",
+      "type": "uses",
+      "conditions": "Use the stated coordinate conventions and each lesson's declared model.",
+      "reason": "The metric-space model treats this Euclidean separation as one declared metric.",
+      "target_status": "available",
+      "evidence_status": "Editorial mathematical connection; independent review pending.",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:dimensional-analysis",
+      "type": "uses",
+      "conditions": "Use the stated coordinate conventions and each lesson's declared model.",
+      "reason": "Subtract and compare lengths only after expressing coordinate axes in consistent physical units.",
+      "target_status": "available",
+      "evidence_status": "Editorial mathematical connection; independent review pending.",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:euclidean-distance",
+    "renderer_id": "euclidean-distance-visual-model",
+    "renderer_version": "1",
+    "model_id": "euclidean-distance-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:euclidean-distance:expression",
+    "interaction_status": "implemented",
+    "description": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation.",
+    "controls": [
+      {
+        "id": "px",
+        "type": "number",
+        "default": -1,
+        "min": -3,
+        "max": 3,
+        "step": 0.05
+      },
+      {
+        "id": "py",
+        "type": "number",
+        "default": -1,
+        "min": -3,
+        "max": 3,
+        "step": 0.05
+      },
+      {
+        "id": "qx",
+        "type": "number",
+        "default": 2,
+        "min": -3,
+        "max": 3,
+        "step": 0.05
+      },
+      {
+        "id": "qy",
+        "type": "number",
+        "default": 1,
+        "min": -3,
+        "max": 3,
+        "step": 0.05
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "px": 0,
+          "py": 0,
+          "qx": 3,
+          "qy": 0
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 2,
+          "qy": 3
+        },
+        "status": "valid",
+        "output": 5
+      },
+      {
+        "input": {
+          "px": 2,
+          "py": 1,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "px": 2,
+          "py": -1,
+          "qx": -1,
+          "qy": 3
+        },
+        "status": "valid",
+        "output": 5
+      },
+      {
+        "input": {
+          "px": -3,
+          "py": -3,
+          "qx": 3,
+          "qy": 3
+        },
+        "status": "valid",
+        "output": 8.485281374238571
+      },
+      {
+        "input": {
+          "px": -3,
+          "py": -1,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "valid",
+        "output": 5.385164807134505
+      },
+      {
+        "input": {
+          "px": 3,
+          "py": -1,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "valid",
+        "output": 2.23606797749979
+      },
+      {
+        "input": {
+          "px": -4,
+          "py": -1,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": 4,
+          "py": -1,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": true,
+          "py": -1,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": "2",
+          "py": -1,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": null,
+          "py": -1,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -3,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "valid",
+        "output": 5
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": 3,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "valid",
+        "output": 3.6055512754639896
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -4,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": 4,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": true,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": "2",
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": null,
+          "qx": 2,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": -3,
+          "qy": 1
+        },
+        "status": "valid",
+        "output": 2.8284271247461903
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 3,
+          "qy": 1
+        },
+        "status": "valid",
+        "output": 4.47213595499958
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": -4,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 4,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": true,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": "2",
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": null,
+          "qy": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 2,
+          "qy": -3
+        },
+        "status": "valid",
+        "output": 3.6055512754639896
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 2,
+          "qy": 3
+        },
+        "status": "valid",
+        "output": 5
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 2,
+          "qy": -4
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 2,
+          "qy": 4
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 2,
+          "qy": true
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 2,
+          "qy": "2"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "px": -1,
+          "py": -1,
+          "qx": 2,
+          "qy": null
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The plotted axes remain fixed for every valid input and pinned value.",
+      "Computed output agrees with the declared exact rule up to stated floating precision."
+    ],
+    "limits": [
+      "Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface."
+    ],
+    "fallback": "Read the values, calculation, fixed-scale descriptions and five worked examples without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How far apart are two locations when both can move?",
+      "answer": "Euclidean distance is the nonnegative straight-line separation of two points in a flat Cartesian plane. Subtract their coordinates, square the signed changes, add them, and take the nonnegative square root. Translating both endpoints equally leaves their separation unchanged."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Checking separation on a surveyed flat floor",
+      "mapping": "Subtract matched coordinate readings in metres before measuring the diagonal.",
+      "limitations": "A straight segment need not be a permitted walking route around obstacles.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:euclidean-distance:case-1"
+    },
+    {
+      "context": "Comparing two positions of a planar machine",
+      "mapping": "Translate both readings consistently before taking their Euclidean separation.",
+      "limitations": "The same reference frame and metre scale are required.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:euclidean-distance:case-2"
+    }
+  ],
+  "source_refs": ["source:measurement-geometry:euclidean-distance"],
+  "review_gaps": [
+    "Independent source and teaching review remains pending.",
+    "Compact static proofs do not replace browser, keyboard, assistive-technology or phone review."
+  ],
+  "change_log": [
+    "Original local quantitative introduction with five worked examples, two measured views and scoped reference readers."
+  ]
+}

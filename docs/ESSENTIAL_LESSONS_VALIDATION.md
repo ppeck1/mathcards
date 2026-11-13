@@ -1,5 +1,8 @@
 # Essential lesson validation
 
+This historical record qualifies the `290e8d8` checkpoint. Later measurement
+lessons have a separate [validation record](MEASUREMENT_EXPANSION_VALIDATION.md).
+
 Date: 2026-11-11. Local branch: `codex/local-roadmap-completion`.
 This extension follows the route checkpoint at `bdcec12`. All authoring and
 verification stayed offline, without browser, desktop or phone control. The

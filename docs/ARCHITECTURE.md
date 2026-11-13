@@ -303,3 +303,19 @@ Quantitative and guided worked expressions share the build-only native MathML
 cache. The page selects prepared notation and escapes uncached text; it never
 compiles user strings. Introducing a dedicated canonical card supersedes its
 legacy route automatically, including in the generated route matrix.
+
+## Measurement experiments
+
+The measurement-geometry and measurement-models families add six bounded
+quantitative lessons to the same model, story, preview and reference registry.
+Their metadata adds static typed ports without changing saved-state schemas.
+The geometry family separates physical lengths from coordinates and distance
+rules. Its open-ball comparisons use exact declared-decimal arithmetic; rendered
+distances remain floating approximations. The measurement family distinguishes
+unit conversion, signed calibration error and exact rectangle interval bounds.
+
+The host remains the sole owner of controls, animation time and readable-value
+pacing. Build-only reference compilation also joins existing reader IDs to
+actual canonical glossary declarations; unknown IDs cannot create definitions.
+The [measurement matrix](MEASUREMENT_EXPANSION_MATRIX.md) and
+[validation record](MEASUREMENT_EXPANSION_VALIDATION.md) own this checkpoint.

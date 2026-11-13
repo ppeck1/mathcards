@@ -21,6 +21,8 @@ const authorFiles = [
   'essential-number-terms.js',
   'essential-space-terms.js',
   'essential-change-terms.js',
+  'measurement-geometry-terms.js',
+  'measurement-models-terms.js',
   'expansion-terms.js',
   'math-terms.js'
 ];
@@ -79,6 +81,8 @@ test('browser reference hydration is complete without authoring globals and neve
     'AtlasEssentialNumberTerms',
     'AtlasEssentialSpaceTerms',
     'AtlasEssentialChangeTerms',
+    'AtlasMeasurementGeometryTerms',
+    'AtlasMeasurementModelsTerms',
     'AtlasExpansionTerms',
     'AtlasMathTerms'
   ])
@@ -88,12 +92,12 @@ test('browser reference hydration is complete without authoring globals and neve
   assert.throws(() => api.create({ cards: [] }), /requires authoring data/);
   const browser = api.hydrate(context.AtlasMathIndexData);
   const node = Index.hydrate(plain(context.AtlasMathIndexData));
-  assert.equal(browser.entries.length, 3351);
+  assert.equal(browser.entries.length, 3417);
   assert.deepEqual(plain(browser.entries), node.entries);
   assert.deepEqual(plain(browser.categories), node.categories);
   assert.deepEqual(plain(browser.symbolCatalog()), node.symbolCatalog());
-  assert.equal(browser.symbolCatalog().forms.length, 1364);
-  assert.equal(browser.symbolCatalog().meanings, 2093);
+  assert.equal(browser.symbolCatalog().forms.length, 1378);
+  assert.equal(browser.symbolCatalog().meanings, 2130);
   const visibleForms = new Set(browser.symbolCatalog().forms.map(form => form.symbol));
   for (const word of [
     'successor',

@@ -6,10 +6,10 @@ Lesson titles open the local application; record links open the actual canonical
 
 | Regional projection | Count | Meaning |
 |---|---:|---|
-| Direct canonical lesson cards | 350 | Distinct lesson records placed on the regional map; routes add no cards. |
-| Legacy concepts with bounded introductions | 41 | At least one existing lesson explicitly introduces the stated part of the concept. |
+| Direct canonical lesson cards | 356 | Distinct lesson records placed on the regional map; routes add no cards. |
+| Legacy concepts with bounded introductions | 40 | At least one existing lesson explicitly introduces the stated part of the concept. |
 | Legacy concepts with related preparation only | 0 | A dedicated introduction remains a gap; linked lessons supply preparation. |
-| Reviewed legacy concepts promoted to dedicated cards | 10 | Their own canonical cards supersede the earlier introductory or related routes. |
+| Reviewed legacy concepts promoted to dedicated cards | 11 | Their own canonical cards supersede the earlier introductory or related routes. |
 | Reviewed legacy regional references | 51 | The dedicated-card and route classifications above partition these concept references. |
 
 A bounded introduction is neither an alias equating two subjects nor completion of the whole subject.
@@ -45,7 +45,7 @@ The [roadmap completion matrix](LOCAL_ROADMAP_COMPLETION_MATRIX.md) records that
 | Domain Codomain | Bounded introduction | [Function](../START_HERE.html#card/function) ([record](../content/cards/function.json)); [Function composition](../START_HERE.html#card/function-composition) ([record](../content/cards/function-composition.json)); [Inverse functions and calibration](../START_HERE.html#card/inverse-function) ([record](../content/cards/inverse-function.json)) | Declared input and target sets, compatible composition and inverse-domain restrictions; codomain versus image deserves further dedicated examples. |
 | Equation | Bounded introduction | [Equality](../START_HERE.html#card/equality) ([record](../content/cards/equality.json)); [Quadratic equations and real roots](../START_HERE.html#card/quadratic-equation) ([record](../content/cards/quadratic-equation.json)) | Equations assert equality; examples solve them while checking domains and reversible steps. An equation is not identical to the equality relation itself. |
 | Estimator | Bounded introduction | [Point estimation](../START_HERE.html#card/point-estimation) ([record](../content/cards/point-estimation.json)) | Sample-mean estimator versus realized estimate, unbiasedness under a stated sampling model and a biased-selection counterexample. |
-| Euclidean Distance | Bounded introduction | [Euclidean geometry](../START_HERE.html#card/euclidean-geometry) ([record](../content/cards/euclidean-geometry.json)); [Vectors](../START_HERE.html#card/vector) ([record](../content/cards/vector.json)) | Two-point Cartesian distance and a three-four-five example, with a live vector norm from the origin; other metrics remain separate. |
+| Euclidean distance between two locations | Dedicated card | [Euclidean distance between two locations](../START_HERE.html#card/euclidean-distance) ([record](../content/cards/euclidean-distance.json)) | Dedicated canonical draft card. Cartesian coordinates are metres in a flat Euclidean plane. All four coordinates lie from −3 to 3. The fixed coordinate frame and the graph retain their scales. Coincident endpoints have distance zero. This model does not measure a route around obstacles or a curved surface. |
 | Event | Bounded introduction | [Events](../START_HERE.html#card/events) ([record](../content/cards/events.json)) | Finite event sets, overlap, complements and consistent probability ledgers. |
 | Expression | Bounded introduction | [Algebraic symbolism](../START_HERE.html#card/algebraic-symbolism) ([record](../content/cards/algebraic-symbolism.json)); [Grouping symbols](../START_HERE.html#card/grouping-symbols) ([record](../content/cards/grouping-symbols.json)) | Elementary algebraic expressions, grouping, rewrites and excluded inputs; this does not provide a general formal expression grammar. |
 | Feasible Set | Bounded introduction | [Optimization](../START_HERE.html#card/optimization) ([record](../content/cards/optimization.json)); [Linear programming and feasible choices](../START_HERE.html#card/linear-programming) ([record](../content/cards/linear-programming.json)) | An interval, singleton or discrete set of permitted inputs, plus a bounded linear-constraint polygon. |

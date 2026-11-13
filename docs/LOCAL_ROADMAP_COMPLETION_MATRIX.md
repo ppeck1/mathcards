@@ -1,5 +1,10 @@
 # Local roadmap completion
 
+This record preserves the eight-book guide checkpoint and its subsequent
+350-card extension. The later [measurement matrix](MEASUREMENT_EXPANSION_MATRIX.md)
+records the current catalog; its six experiments leave the frozen guide scope
+and book-source evidence intact.
+
 Local branch: `codex/local-roadmap-completion`. This checkpoint adds the 134 previously unstarted subjects and 58 preparation-only subjects
 frozen in `content/planning/local-completion-plan.json`. It does not
 push to GitHub, update PR #13 or publish the live site. The application remains
@@ -7,7 +12,7 @@ an unreleased 0.34.0 draft; the last published 0.33.0 site is unchanged.
 
 The subsequent [essential-lessons extension](ESSENTIAL_LESSONS_MATRIX.md) adds
 ten dedicated quantitative cards outside that frozen guide-authoring scope.
-The current local catalog therefore has 350 cards; the 192-guide checkpoint
+That checkpoint has 350 cards; the 192-guide checkpoint
 and all 295 supplied book-subject mappings retain their original boundaries.
 
 | Content area | New guided drafts | New worked examples | State |
@@ -17,7 +22,7 @@ and all 295 supplied book-subject mappings retain their original boundaries.
 | Statistics, experimental design, thermodynamics and physics | 69 | 345 | Authored and integrated |
 | **Added locally** | **192** | **960** | **Draft introductions** |
 | **Catalog at the 192-guide checkpoint** | **340** | **1,704** | **148 quantitative lessons plus 192 guided introductions** |
-| **Current local catalog, including the later extension** | **350** | **1,754** | **158 quantitative lessons plus 192 guided introductions** |
+| **350-card essential-lessons checkpoint** | **350** | **1,754** | **158 quantitative lessons plus 192 guided introductions** |
 
 The guides have five selectable worked examples, three connected explanation stages,
 prebuilt mathematical notation, a worked path and a distinct labeled
@@ -41,10 +46,10 @@ A bounded introduction must not be counted as completion of an entire subject. T
 | Release check | State | Evidence or remaining work |
 |---|---|---|
 | Exact 192-guide scope, five examples and declared glossary per card | Implemented | Frozen-plan and authoring-projection gates |
-| Atlas placement and learner sequence | Pass | Current catalog: 350 direct cards; every new card has an explicit neighborhood and browse position |
-| Searchable terms and symbols | Pass | Current prepared cache: 3,351 entries across 350 cards; scoped readers and canonical glossary links |
+| Atlas placement and learner sequence | Pass | 350-card checkpoint: 350 direct cards; every new card has an explicit neighborhood and browse position |
+| Searchable terms and symbols | Pass | 350-card checkpoint cache: 3,351 entries across 350 cards; scoped readers and canonical glossary links |
 | Shared player and module isolation | Pass | 1,390 JavaScript tests; the current automated scope is recorded in the essential-lesson validation |
-| Schema, numeric and export contracts | Pass | Current inventory: 3,247 numerical fixtures, 2,880 separate navigation fixtures and 2,104 written exports |
+| Schema, numeric and export contracts | Pass | 350-card checkpoint inventory: 3,247 numerical fixtures, 2,880 separate navigation fixtures and 2,104 written exports |
 | Startup budget | Pass: 3/3 Node proxy attempts | Maximum 809.2 ms; unchanged 1,500 ms gate. Actual browser/phone timing remains open. |
 | SVG references and static proofs | Pass within finite static scope | [Essential-lesson proof boards](ESSENTIAL_LESSONS_MATRIX.md#validation-and-remaining-review) are generated from local source; browser and device layout remain open |
 | Browser, real phone and assistive technology | **Open** | No device or browser control was authorized for this work |

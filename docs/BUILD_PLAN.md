@@ -19,10 +19,10 @@ source review must accompany executable lessons.
 | Browser and accessibility qualification | Actual desktop/mobile layouts, keyboard, touch, reduced motion, native MathML and assistive technology; do not substitute controller tests for manual qualification |
 | Independent review | Separate mathematical, historical and learning review; drafts remain drafts until reviewed |
 
-The user requested background work without taking control of their PC. This
-branch therefore performs no visible browser or desktop interaction. The
-physical-device and independent-human gates remain open and named. A branch
-build does not publish the live site.
+Authoring and automated checks run locally in the background. Following the
+user's 2026-11-13 request, open the finished local build for review after the
+checks pass. Broader physical-device and independent-human gates remain open
+and named. A branch build does not publish the live site.
 
 [Architecture](ARCHITECTURE.md), [module contract](PLAYGROUND_MODULES.md),
 [book roadmap](BOOK_CONCEPT_ROADMAP.md), [workspace format](WORKSPACE_FORMAT.md)

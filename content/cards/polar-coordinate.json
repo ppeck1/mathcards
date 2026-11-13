@@ -1,0 +1,680 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:polar-coordinate",
+  "slug": "polar-coordinate",
+  "type": "concept",
+  "title": "Polar coordinates and Cartesian projections",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-13T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline derivations with independent numeric fixtures; independent mathematical and teaching review pending.",
+    "history": "No origin or priority claims; external source review pending.",
+    "interaction": "Quantitative Geometry and Graph views with fixed scales and pinned comparisons; browser and phone review pending."
+  },
+  "source_policy": "Original offline explanations, fictional stories and code-native diagrams. No external-source verification or exact-edition book coverage is claimed.",
+  "aliases": ["polar coordinate"],
+  "branches": ["geometry", "trigonometry"],
+  "expressive_job": ["evaluate", "visualize", "compare"],
+  "purpose": "How does a turning arm change horizontal and vertical position?",
+  "meaning": "Polar coordinates describe a plane point by a nonnegative radius and an angle representative. Measured counterclockwise from the positive horizontal axis, its Cartesian coordinates are radius times cosine and radius times sine. This changes the coordinate description, not the point itself. Angles differing by a full turn describe the same direction. At zero radius every angle represents the origin, so an inverse angle is not unique.",
+  "prerequisites": {
+    "required": [],
+    "helpful": ["math:concept:trigonometry", "math:concept:analytic-geometry"],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle.",
+    "formal_latex": "x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad r\\ge0,\\quad-\\pi\\le\\theta\\le\\pi",
+    "signature": {
+      "r": "Nonnegative arm radius",
+      "θ": "Chosen signed angle in radians",
+      "x": "Horizontal Cartesian coordinate",
+      "y": "Vertical Cartesian coordinate"
+    },
+    "conditions": [
+      "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+    ],
+    "domain_notes": "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.",
+    "proof_status": "Bounded original mathematical derivation; independent numeric fixtures do not certify the general subject.",
+    "source_refs": ["source:measurement-geometry:polar-coordinate"]
+  },
+  "grammar": {
+    "pronunciation": "Polar coordinates and Cartesian projections",
+    "expression_latex": "x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad r\\ge0,\\quad-\\pi\\le\\theta\\le\\pi",
+    "formation_rule": "Polar coordinates describe a plane point by a nonnegative radius and an angle representative. Measured counterclockwise from the positive horizontal axis, its Cartesian coordinates are radius times cosine and radius times sine. This changes the coordinate description, not the point itself. Angles differing by a full turn describe the same direction. At zero radius every angle represents the origin, so an inverse angle is not unique.",
+    "precedence": "Use the selected rule and declared input domain; powers precede multiplication and addition.",
+    "symbols": [
+      {
+        "token": "r",
+        "role": "Nonnegative arm radius",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "θ",
+        "role": "Chosen signed angle in radians",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "x",
+        "role": "Horizontal Cartesian coordinate",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      },
+      {
+        "token": "y",
+        "role": "Vertical Cartesian coordinate",
+        "type": "Declared coordinate, distance or coordinate-pair quantity"
+      }
+    ],
+    "ast": {
+      "id": "ast:polar-coordinate:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:radius",
+          "kind": "variable",
+          "type": "Real input",
+          "symbol": "r",
+          "scope_ref": "scope:polar-coordinate"
+        },
+        {
+          "id": "n:angle",
+          "kind": "variable",
+          "type": "Real input",
+          "symbol": "θ",
+          "scope_ref": "scope:polar-coordinate"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried bounded numerical rule",
+          "ref": "x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad r\\ge0,\\quad-\\pi\\le\\theta\\le\\pi"
+        },
+        {
+          "id": "n:bound-radius",
+          "kind": "apply",
+          "type": "Partially specified numerical rule",
+          "function": "n:rule",
+          "argument": "n:radius"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Selected numeric result",
+          "function": "n:bound-radius",
+          "argument": "n:angle"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:polar-coordinate",
+          "kind": "modelExpression",
+          "free_variables": ["r", "θ"],
+          "domain_condition": "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "An out-of-range input",
+        "status": "invalid_parameters",
+        "reason": "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      }
+    ],
+    "ast_coverage": "Curried typed application of every actual model input; the numerical evaluator implements the stated bounded rule.",
+    "output_symbol_bindings": {
+      "r": "radius",
+      "θ": "angle",
+      "x": "output",
+      "y": "y"
+    }
+  },
+  "properties": [
+    {
+      "claim": "Polar coordinates describe a plane point by a nonnegative radius and an angle representative. Measured counterclockwise from the positive horizontal axis, its Cartesian coordinates are radius times cosine and radius times sine. This changes the coordinate description, not the point itself. Angles differing by a full turn describe the same direction. At zero radius every angle represents the origin, so an inverse angle is not unique.",
+      "conditions": "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.",
+      "derivation": "x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad r\\ge0,\\quad-\\pi\\le\\theta\\le\\pi",
+      "status": "Original bounded mathematical derivation; independent review pending.",
+      "example_ref": "math:example:polar-coordinate:case-1"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Review independent mathematical sources before adding historical or exact-edition claims."
+    ],
+    "reader_text": "Original offline introduction; no historical priority assertions."
+  },
+  "examples": [
+    {
+      "id": "math:example:polar-coordinate:case-1",
+      "title": "Arm along the horizontal axis",
+      "role": "original_applied_model",
+      "question": "Arm along the horizontal axis",
+      "setting": "A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle.",
+      "assumptions": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ],
+      "inputs": {
+        "radius": 2,
+        "angle": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=2\\cos0=2",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "y=2\\sin0=0",
+          "reason": "The horizontal coordinate equals radius only on this ray."
+        }
+      ],
+      "result": {
+        "approximate": "2"
+      },
+      "interpretation": "The horizontal coordinate equals radius only on this ray.",
+      "independent_check": {
+        "method": "Independent high-precision Decimal Taylor sine and cosine calculation. See tools/measurement_geometry_reference.py.",
+        "expected": "2"
+      },
+      "limits": "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.",
+      "preset": {
+        "radius": 2,
+        "angle": 0
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ]
+    },
+    {
+      "id": "math:example:polar-coordinate:case-2",
+      "title": "A quarter turn upward",
+      "role": "original_applied_model",
+      "question": "A quarter turn upward",
+      "setting": "A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle.",
+      "assumptions": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ],
+      "inputs": {
+        "radius": 2,
+        "angle": 1.5707963267948966
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=2\\cos(\\pi/2)=0",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "y=2\\sin(\\pi/2)=2",
+          "reason": "Horizontal position is zero while radius remains two."
+        }
+      ],
+      "result": {
+        "approximate": "1.2246467991473532e-16"
+      },
+      "interpretation": "Horizontal position is zero while radius remains two.",
+      "independent_check": {
+        "method": "Independent high-precision Decimal Taylor sine and cosine calculation. See tools/measurement_geometry_reference.py.",
+        "expected": "1.2246467991473532e-16"
+      },
+      "limits": "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.",
+      "preset": {
+        "radius": 2,
+        "angle": 1.5707963267948966
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ]
+    },
+    {
+      "id": "math:example:polar-coordinate:case-3",
+      "title": "Turn to the negative horizontal ray",
+      "role": "original_applied_model",
+      "question": "Turn to the negative horizontal ray",
+      "setting": "A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle.",
+      "assumptions": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ],
+      "inputs": {
+        "radius": 2,
+        "angle": 3.141592653589793
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=2\\cos\\pi=-2",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "y=2\\sin\\pi=0",
+          "reason": "Plus pi and minus pi locate the same endpoint."
+        }
+      ],
+      "result": {
+        "approximate": "-2"
+      },
+      "interpretation": "Plus pi and minus pi locate the same endpoint.",
+      "independent_check": {
+        "method": "Independent high-precision Decimal Taylor sine and cosine calculation. See tools/measurement_geometry_reference.py.",
+        "expected": "-2"
+      },
+      "limits": "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.",
+      "preset": {
+        "radius": 2,
+        "angle": 3.141592653589793
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ]
+    },
+    {
+      "id": "math:example:polar-coordinate:case-4",
+      "title": "A clockwise sixth-pi turn",
+      "role": "original_applied_model",
+      "question": "A clockwise sixth-pi turn",
+      "setting": "A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle.",
+      "assumptions": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ],
+      "inputs": {
+        "radius": 2,
+        "angle": -0.5235987755982988
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=2\\cos(-\\pi/6)=\\sqrt3",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "y=2\\sin(-\\pi/6)=-1",
+          "reason": "This negative angle puts the point below the horizontal axis."
+        }
+      ],
+      "result": {
+        "approximate": "1.7320508075688774"
+      },
+      "interpretation": "This negative angle puts the point below the horizontal axis.",
+      "independent_check": {
+        "method": "Independent high-precision Decimal Taylor sine and cosine calculation. See tools/measurement_geometry_reference.py.",
+        "expected": "1.7320508075688774"
+      },
+      "limits": "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.",
+      "preset": {
+        "radius": 2,
+        "angle": -0.5235987755982988
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ]
+    },
+    {
+      "id": "math:example:polar-coordinate:case-5",
+      "title": "Collapse the arm to the origin",
+      "role": "original_applied_model",
+      "question": "Collapse the arm to the origin",
+      "setting": "A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle.",
+      "assumptions": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ],
+      "inputs": {
+        "radius": 0,
+        "angle": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=0\\cos1=0",
+          "reason": "Substitute the stated inputs under the selected rule."
+        },
+        {
+          "index": 2,
+          "expression": "y=0\\sin1=0",
+          "reason": "The chosen angle cannot distinguish an origin location."
+        }
+      ],
+      "result": {
+        "approximate": "0"
+      },
+      "interpretation": "The chosen angle cannot distinguish an origin location.",
+      "independent_check": {
+        "method": "Independent high-precision Decimal Taylor sine and cosine calculation. See tools/measurement_geometry_reference.py.",
+        "expected": "0"
+      },
+      "limits": "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.",
+      "preset": {
+        "radius": 0,
+        "angle": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent source and teaching review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "measurement-geometry-polar-coordinate-pair",
+      "title": "Polar pair in the arm model",
+      "definition": "A nonnegative radius and an angle representative locating the arm endpoint.",
+      "example": "Radius two and angle zero locate the endpoint two metres right of the origin.",
+      "symbols": []
+    },
+    {
+      "id": "measurement-geometry-polar-coordinate-projection",
+      "title": "Cartesian arm projection",
+      "definition": "A signed coordinate obtained by projecting the endpoint onto a Cartesian axis.",
+      "example": "At a quarter turn the horizontal projection is zero.",
+      "symbols": []
+    },
+    {
+      "id": "measurement-geometry-polar-coordinate-representative",
+      "title": "Angle representative for the arm",
+      "definition": "A chosen angle among values differing by whole turns that describe the same direction.",
+      "example": "Plus pi and minus pi select the same ray.",
+      "symbols": []
+    },
+    {
+      "id": "measurement-geometry-polar-coordinate-origin",
+      "title": "Polar origin ambiguity",
+      "definition": "Every angle with zero radius describes the same origin.",
+      "example": "Changing the angle of a zero-length arm cannot move its endpoint.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "The radius arm and its separate signed horizontal and vertical projections on isotropic metre axes."
+    },
+    {
+      "kind": "graph",
+      "description": "Horizontal Cartesian coordinate against angle at fixed radius; this is not radius against angle."
+    },
+    {
+      "kind": "substitution",
+      "description": "x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad r\\ge0,\\quad-\\pi\\le\\theta\\le\\pi"
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:trigonometry",
+      "type": "uses",
+      "conditions": "Use the linked lesson under its own definitions and declared units.",
+      "reason": "This model uses the linked coordinate or geometric preparation.",
+      "target_status": "available",
+      "evidence_status": "Editorial mathematical connection; independent review pending.",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:analytic-geometry",
+      "type": "uses",
+      "conditions": "Use the linked lesson under its own definitions and declared units.",
+      "reason": "This model uses the linked coordinate or geometric preparation.",
+      "target_status": "available",
+      "evidence_status": "Editorial mathematical connection; independent review pending.",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:euclidean-distance",
+      "type": "uses",
+      "conditions": "Use the stated coordinate conventions and each lesson's declared model.",
+      "reason": "Radius equals Euclidean separation from the origin, while the primary horizontal coordinate generally differs from radius.",
+      "target_status": "available",
+      "evidence_status": "Editorial mathematical connection; independent review pending.",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:polar-coordinate",
+    "renderer_id": "polar-coordinate-visual-model",
+    "renderer_version": "1",
+    "model_id": "polar-coordinate-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:polar-coordinate:expression",
+    "interaction_status": "implemented",
+    "description": "A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle.",
+    "controls": [
+      {
+        "id": "radius",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 3,
+        "step": 0.05
+      },
+      {
+        "id": "angle",
+        "type": "number",
+        "default": 0.5235987755982988,
+        "min": -3.141592653589793,
+        "max": 3.141592653589793,
+        "step": 0.02
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "radius": 2,
+          "angle": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": 1.5707963267948966
+        },
+        "status": "valid",
+        "output": 1.2246467991473532e-16
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": 3.141592653589793
+        },
+        "status": "valid",
+        "output": -2
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": -0.5235987755982988
+        },
+        "status": "valid",
+        "output": 1.7320508075688774
+      },
+      {
+        "input": {
+          "radius": 0,
+          "angle": 1
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "radius": 0,
+          "angle": 0.5235987755982988
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "radius": 3,
+          "angle": 0.5235987755982988
+        },
+        "status": "valid",
+        "output": 2.598076211353316
+      },
+      {
+        "input": {
+          "radius": -1,
+          "angle": 0.5235987755982988
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "radius": 4,
+          "angle": 0.5235987755982988
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "radius": true,
+          "angle": 0.5235987755982988
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "radius": "2",
+          "angle": 0.5235987755982988
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "radius": null,
+          "angle": 0.5235987755982988
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": -3.141592653589793
+        },
+        "status": "valid",
+        "output": -2
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": 3.141592653589793
+        },
+        "status": "valid",
+        "output": -2
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": -4.141592653589793
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": 4.141592653589793
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": true
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": "2"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "radius": 2,
+          "angle": null
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The plotted axes remain fixed for every valid input and pinned value.",
+      "Computed output agrees with the declared exact rule up to stated floating precision."
+    ],
+    "limits": [
+      "Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance."
+    ],
+    "fallback": "Read the values, calculation, fixed-scale descriptions and five worked examples without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does a turning arm change horizontal and vertical position?",
+      "answer": "Polar coordinates describe a plane point by a nonnegative radius and an angle representative. Measured counterclockwise from the positive horizontal axis, its Cartesian coordinates are radius times cosine and radius times sine. This changes the coordinate description, not the point itself. Angles differing by a full turn describe the same direction. At zero radius every angle represents the origin, so an inverse angle is not unique."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Locating an inspection-arm endpoint",
+      "mapping": "Convert the stated counterclockwise radian angle and metre radius into two Cartesian projections.",
+      "limitations": "The arm is idealized and perfectly rigid; no positioning error is modeled.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:polar-coordinate:case-1"
+    },
+    {
+      "context": "Plotting a radial instrument reading",
+      "mapping": "Specify the angular origin and direction before converting radius and angle.",
+      "limitations": "Compass bearings use a different angular convention unless explicitly converted.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:polar-coordinate:case-2"
+    }
+  ],
+  "source_refs": ["source:measurement-geometry:polar-coordinate"],
+  "review_gaps": [
+    "Independent source and teaching review remains pending.",
+    "Compact static proofs do not replace browser, keyboard, assistive-technology or phone review."
+  ],
+  "change_log": [
+    "Original local quantitative introduction with five worked examples, two measured views and scoped reference readers."
+  ]
+}

@@ -1,0 +1,352 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:metric-space:case-4", "id": "math:example:metric-space:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:metric-space", "example_id": "math:example:metric-space:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "5e6b7fe0b6d9eb2e8a5703284a8ff9d8c03041c07b3933621fb03e4b1311e4e0", "source_revision": "0.1.0-draft", "upstream_content_sha256": "0d99af90808ecbdaa965a365ba9e87299854d15ba95309f77f007dacf4ded46b"}, "purpose": "Why can a distance neighborhood be a diamond or a square?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "0d99af90808ecbdaa965a365ba9e87299854d15ba95309f77f007dacf4ded46b", "status": "draft", "title": "A positive ball contains its center", "topics": ["mathematics", "geometry", "topology", "metric space"], "type": "reference", "updated": "2026-11-13T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# A positive ball contains its center
+
+Parent card: math:concept:metric-space; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:metric-space; revision 0.1.0-draft. Setting: A floor-planning desk asks which locations are less than a radius away. Straight-line, axis-by-axis and maximum-coordinate distance give different answers on the same coordinate grid. Choose the rule before interpreting its neighborhood. Expression: $d=\begin{cases}\sqrt{x^2+y^2}&\text{Euclidean}\\|x|+|y|&\text{Manhattan}\\ \max(|x|,|y|)&\text{maximum}\end{cases},\qquad d<r$. Conditions required for a defined value (a case may test their violation): The underlying set is R² with coordinates in metres. The three selected norms each define a metric on the full plane; the controls show a bounded window only. An open ball uses d<r, so its drawn boundary is excluded. A diamond or square is a genuine distance neighborhood under its stated metric, not a Euclidean circle. Comparisons require the same distance rule. Membership interprets each supplied number by its exact decimal Number.toString reading, comparing squared sums or exact axis changes with the radius. Displayed distances are floating approximations and do not decide boundary equality. Scope: The underlying set is R² with coordinates in metres. The three selected norms each define a metric on the full plane; the controls show a bounded window only. An open ball uses d<r, so its drawn boundary is excluded. A diamond or square is a genuine distance neighborhood under its stated metric, not a Euclidean circle. Comparisons require the same distance rule. Membership interprets each supplied number by its exact decimal Number.toString reading, comparing squared sums or exact axis changes with the radius. Displayed distances are floating approximations and do not decide boundary equality.
+
+Case unit math:example:metric-space:case-4. Setting: A floor-planning desk asks which locations are less than a radius away. Straight-line, axis-by-axis and maximum-coordinate distance give different answers on the same coordinate grid. Choose the rule before interpreting its neighborhood. Inputs: {"metric": "euclidean", "radius": 0.25, "x": 0, "y": 0}. Result: {"approximate": "0"}. Limits: The underlying set is R² with coordinates in metres. The three selected norms each define a metric on the full plane; the controls show a bounded window only. An open ball uses d<r, so its drawn boundary is excluded. A diamond or square is a genuine distance neighborhood under its stated metric, not a Euclidean circle. Comparisons require the same distance rule. Membership interprets each supplied number by its exact decimal Number.toString reading, comparing squared sums or exact axis changes with the radius. Displayed distances are floating approximations and do not decide boundary equality.
+
+## Complete worked case
+
+- id: math:example:metric-space:case-4
+- title: A positive ball contains its center
+- role: original_applied_model
+- question: A positive ball contains its center
+- setting: A floor-planning desk asks which locations are less than a radius away. Straight-line, axis-by-axis and maximum-coordinate distance give different answers on the same coordinate grid. Choose the rule before interpreting its neighborhood.
+- assumptions:
+  - The underlying set is R² with coordinates in metres. The three selected norms each define a metric on the full plane; the controls show a bounded window only. An open ball uses d<r, so its drawn boundary is excluded. A diamond or square is a genuine distance neighborhood under its stated metric, not a Euclidean circle. Comparisons require the same distance rule. Membership interprets each supplied number by its exact decimal Number.toString reading, comparing squared sums or exact axis changes with the radius. Displayed distances are floating approximations and do not decide boundary equality.
+- inputs:
+  - x: 0
+  - y: 0
+  - radius: 0.25
+  - metric: euclidean
+- steps:
+  - Item:
+    - index: 1
+    - expression: d=\sqrt{0^2+0^2}=0
+    - reason: Substitute the stated inputs under the selected rule.
+  - Item:
+    - index: 2
+    - expression: 0<0.25
+    - reason: Every positive-radius ball contains its own center.
+- result:
+  - approximate: 0
+- interpretation: Every positive-radius ball contains its own center.
+- independent check:
+  - method: Independent Decimal norm and strict-inequality calculation. See tools/measurement_geometry_reference.py.
+  - expected: 0
+- limits: The underlying set is R² with coordinates in metres. The three selected norms each define a metric on the full plane; the controls show a bounded window only. An open ball uses d<r, so its drawn boundary is excluded. A diamond or square is a genuine distance neighborhood under its stated metric, not a Euclidean circle. Comparisons require the same distance rule. Membership interprets each supplied number by its exact decimal Number.toString reading, comparing squared sums or exact axis changes with the radius. Displayed distances are floating approximations and do not decide boundary equality.
+- preset:
+  - x: 0
+  - y: 0
+  - radius: 0.25
+  - metric: euclidean
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: Author-derived; independent source and teaching review pending.
+  - external source refs:
+    []
+- conditions to check:
+  - The underlying set is R² with coordinates in metres. The three selected norms each define a metric on the full plane; the controls show a bounded window only. An open ball uses d<r, so its drawn boundary is excluded. A diamond or square is a genuine distance neighborhood under its stated metric, not a Euclidean circle. Comparisons require the same distance rule. Membership interprets each supplied number by its exact decimal Number.toString reading, comparing squared sums or exact axis changes with the radius. Displayed distances are floating approximations and do not decide boundary equality.
+
+## Written exploration recipe
+
+- component id: component:metric-space
+- renderer id: metric-space-visual-model
+- renderer version: 1
+- model id: metric-space-visual-model
+- model revision: 1
+- expression id: ast:metric-space:expression
+- interaction status: implemented
+- description: A floor-planning desk asks which locations are less than a radius away. Straight-line, axis-by-axis and maximum-coordinate distance give different answers on the same coordinate grid. Choose the rule before interpreting its neighborhood.
+- controls:
+  - Item:
+    - id: x
+    - type: number
+    - default: 1.5
+    - min: -3
+    - max: 3
+    - step: 0.05
+  - Item:
+    - id: y
+    - type: number
+    - default: 1
+    - min: -3
+    - max: 3
+    - step: 0.05
+  - Item:
+    - id: radius
+    - type: number
+    - default: 2
+    - min: 0.25
+    - max: 2.5
+    - step: 0.05
+  - Item:
+    - id: metric
+    - type: enum
+    - default: euclidean
+    - values:
+      - euclidean
+      - manhattan
+      - maximum
+    - value labels:
+      - euclidean: Euclidean: straight line
+      - manhattan: Manhattan: sum of axis changes
+      - maximum: Maximum: largest axis change
+- expected cases:
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 2
+      - radius: 2.5
+      - metric: euclidean
+    - status: valid
+    - output: 2.5
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: 2
+      - metric: manhattan
+    - status: valid
+    - output: 2.5
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: 2
+      - metric: maximum
+    - status: valid
+    - output: 1.5
+  - Item:
+    - input:
+      - x: 0
+      - y: 0
+      - radius: 0.25
+      - metric: euclidean
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - x: -1
+      - y: -1
+      - radius: 2
+      - metric: manhattan
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - x: -3
+      - y: 1
+      - radius: 2
+      - metric: euclidean
+    - status: valid
+    - output: 3.1622776601683795
+  - Item:
+    - input:
+      - x: 3
+      - y: 1
+      - radius: 2
+      - metric: euclidean
+    - status: valid
+    - output: 3.1622776601683795
+  - Item:
+    - input:
+      - x: -4
+      - y: 1
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 4
+      - y: 1
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: true
+      - y: 1
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 2
+      - y: 1
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: null
+      - y: 1
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: -3
+      - radius: 2
+      - metric: euclidean
+    - status: valid
+    - output: 3.3541019662496847
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 3
+      - radius: 2
+      - metric: euclidean
+    - status: valid
+    - output: 3.3541019662496847
+  - Item:
+    - input:
+      - x: 1.5
+      - y: -4
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 4
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: true
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 2
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: null
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: 0.25
+      - metric: euclidean
+    - status: valid
+    - output: 1.8027756377319948
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: 2.5
+      - metric: euclidean
+    - status: valid
+    - output: 1.8027756377319948
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: -0.75
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: 3.5
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: true
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: 2
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: null
+      - metric: euclidean
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 1.5
+      - y: 1
+      - radius: 2
+      - metric: unknown
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 0.1
+      - y: 0.7
+      - radius: 0.8
+      - metric: manhattan
+    - status: valid
+    - output: 0.7999999999999999
+  - Item:
+    - input:
+      - x: 0.1
+      - y: 0.7000000000000001
+      - radius: 0.8
+      - metric: manhattan
+    - status: valid
+    - output: 0.8
+  - Item:
+    - input:
+      - x: 0.3
+      - y: 0.4
+      - radius: 0.5
+      - metric: euclidean
+    - status: valid
+    - output: 0.5
+  - Item:
+    - input:
+      - x: 0.30000000000000004
+      - y: 0.4
+      - radius: 0.5
+      - metric: euclidean
+    - status: valid
+    - output: 0.5
+- invariants:
+  - The plotted axes remain fixed for every valid input and pinned value.
+  - Computed output agrees with the declared exact rule up to stated floating precision.
+- limits:
+  - The underlying set is R² with coordinates in metres. The three selected norms each define a metric on the full plane; the controls show a bounded window only. An open ball uses d<r, so its drawn boundary is excluded. A diamond or square is a genuine distance neighborhood under its stated metric, not a Euclidean circle. Comparisons require the same distance rule. Membership interprets each supplied number by its exact decimal Number.toString reading, comparing squared sums or exact axis changes with the radius. Displayed distances are floating approximations and do not decide boundary equality.
+- fallback: Read the values, calculation, fixed-scale descriptions and five worked examples without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:measurement-geometry:metric-space. [Original offline derivation: Metric spaces and shaped neighborhoods](). Locator: content/cards/metric-space.json; src/measurement-geometry.js; tools/measurement_geometry_reference.py. Verification: unverified-offline. Rights: Original fictional scenarios, calculations and code-native diagrams; no external source material reproduced.

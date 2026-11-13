@@ -78,8 +78,8 @@ test('all ten dedicated lessons use actual quantities through the existing modul
 
 test('dedicated lessons supersede their old atlas routes while preserving source and book identities', () => {
   const areas = Regions.create(catalog);
-  assert.equal(areas.availableCount, 350);
-  assert.equal(areas.introducedCount, 41);
+  assert.equal(areas.availableCount, 356);
+  assert.equal(areas.introducedCount, 40);
   assert.equal(areas.plannedCount, 0);
   for (const id of ids) {
     const concept = areas.getConcept('math:concept:' + id);

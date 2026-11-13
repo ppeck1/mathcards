@@ -1,0 +1,169 @@
+{
+  "slugs": [
+    "dimensional-analysis",
+    "measurement-error",
+    "uncertainty-propagation"
+  ],
+  "bindings": {
+    "dimensional-analysis": {
+      "ℓc": [
+        "sideCm"
+      ],
+      "ℓₘ": [
+        "sideM"
+      ],
+      "A_c": [
+        "areaCm2"
+      ],
+      "A_m": [
+        "output",
+        "areaM2"
+      ]
+    },
+    "measurement-error": {
+      "r": [
+        "reference"
+      ],
+      "y": [
+        "reading"
+      ],
+      "e": [
+        "output",
+        "signedError"
+      ],
+      "|e|": [
+        "absoluteError"
+      ],
+      "e_c": [
+        "errorCm"
+      ],
+      "e_r": [
+        "relativeError"
+      ]
+    },
+    "uncertainty-propagation": {
+      "L": [
+        "length"
+      ],
+      "W": [
+        "width"
+      ],
+      "δL": [
+        "uL"
+      ],
+      "δW": [
+        "uW"
+      ],
+      "A₋": [
+        "minimumArea"
+      ],
+      "A₊": [
+        "maximumArea"
+      ],
+      "A₀": [
+        "nominalArea"
+      ],
+      "S": [
+        "output"
+      ]
+    }
+  },
+  "ports": {
+    "dimensional-analysis": [
+      {
+        "id": "input:sideCm",
+        "direction": "input",
+        "key": "sideCm",
+        "label": "Panel side in centimetres",
+        "type": "length",
+        "unit": "cm",
+        "description": "Panel side in centimetres in the declared physical unit and bounded constructed exercise."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "The area of the same physical square in square metres, after converting both side factors.",
+        "type": "area",
+        "unit": "m2",
+        "description": "Dimensional analysis tracks the kinds of quantities in an expression, such as length and area, while units specify a numerical scale for each kind. In this square-panel example, centimetres and metres describe the same length, and square centimetres and square metres describe the same area. Converting each length factor by 100 converts the numerical area by 10000. Matching dimensions is necessary for a physical equation but does not prove the equation is a valid physical law."
+      }
+    ],
+    "measurement-error": [
+      {
+        "id": "input:reference",
+        "direction": "input",
+        "key": "reference",
+        "label": "Stipulated reference length",
+        "type": "length",
+        "unit": "m",
+        "description": "Stipulated reference length in the declared physical unit and bounded constructed exercise."
+      },
+      {
+        "id": "input:reading",
+        "direction": "input",
+        "key": "reading",
+        "label": "Reported rail length",
+        "type": "length",
+        "unit": "m",
+        "description": "Reported rail length in the declared physical unit and bounded constructed exercise."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "The signed discrepancy in metres: reported reading minus stipulated reference.",
+        "type": "signed-length-error",
+        "unit": "m",
+        "description": "A signed measurement error is a reported reading minus a reference value for the same quantity. Here the reference is stipulated exactly in a constructed calibration exercise. The sign distinguishes over-reading from under-reading; absolute error is the nonnegative separation. Signed relative error divides by a nonzero reference. None of these values is a measurement uncertainty or a confidence interval, and real experiments generally do not provide an exactly known true value."
+      }
+    ],
+    "uncertainty-propagation": [
+      {
+        "id": "input:length",
+        "direction": "input",
+        "key": "length",
+        "label": "Nominal panel length",
+        "type": "length",
+        "unit": "m",
+        "description": "Nominal panel length in the declared physical unit and bounded constructed exercise."
+      },
+      {
+        "id": "input:width",
+        "direction": "input",
+        "key": "width",
+        "label": "Nominal panel width",
+        "type": "length",
+        "unit": "m",
+        "description": "Nominal panel width in the declared physical unit and bounded constructed exercise."
+      },
+      {
+        "id": "input:uL",
+        "direction": "input",
+        "key": "uL",
+        "label": "Absolute length bound",
+        "type": "absolute-length-bound",
+        "unit": "m",
+        "description": "Absolute length bound in the declared physical unit and bounded constructed exercise."
+      },
+      {
+        "id": "input:uW",
+        "direction": "input",
+        "key": "uW",
+        "label": "Absolute width bound",
+        "type": "absolute-length-bound",
+        "unit": "m",
+        "description": "Absolute width bound in the declared physical unit and bounded constructed exercise."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "The full possible area span in square metres: attainable upper area minus attainable lower area.",
+        "type": "bounded-area-span",
+        "unit": "m2",
+        "description": "Deterministic uncertainty propagation maps a declared set of possible inputs into possible outputs. Here positive panel sides range over separate bounded intervals, and every length-width pair in their Cartesian product is allowed. Since area increases with either positive side, the smallest and largest endpoint products are attainable exact bounds. Their difference is the full area span. The nominal area is generally not the interval midpoint. No probability, standard deviation, confidence level or statistical independence is asserted."
+      }
+    ]
+  }
+}
