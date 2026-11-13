@@ -2,8 +2,8 @@
 
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
-shape or graph. This local branch prepares 0.34.0 with **356 draft cards**:
-164 quantitative lessons and 192 guided worked-case introductions. Every one
+shape or graph. This local branch prepares 0.34.0 with **357 draft cards**:
+165 quantitative lessons and 192 guided worked-case introductions. Every one
 of the 295 eight-book roadmap subjects now has a bounded draft introduction.
 
 Each guided introduction lets you choose among five worked examples. The givens, three
@@ -13,18 +13,26 @@ philosophy use honest conceptual examples. Their stage control changes reading
 emphasis, not a mathematical quantity. Every new card declares a glossary and
 links its terms and symbols to the searchable index.
 
-The local catalog contains 1,784 examples, 3,422 numerical model fixtures,
-2,880 separate navigation fixtures, 2,140 written exports and 719 declared
+The local catalog contains 1,789 examples, 3,462 numerical model fixtures,
+2,880 separate navigation fixtures, 2,146 written exports and 721 declared
 views. The 295-subject inventory now has 295 bounded draft introductions and no preparation-only or unstarted planned
 rows. Those categories
 describe editorial coverage, not independent qualification of a subject.
 
 See the [local completion matrix](docs/LOCAL_ROADMAP_COMPLETION_MATRIX.md) and
 [full subject matrix](docs/ROADMAP_PROGRESS.md). This branch stays local: no
-push, pull-request update, deployment or online source verification is part
-of this checkpoint.
+push, pull-request update or deployment is part of this checkpoint. The Duel
+Lab extension checks primary Yale references for its rule inspiration; the
+supplied video remains an unverified reference.
 
-The latest six experiments connect Euclidean distance, metric neighborhoods
+The latest experiment is [Duel Lab](START_HERE.html#card/sponge-duel): play both
+sides of a finite sponge game, compare Throw with Step, and follow the same
+decision through the story, formula, arena and Graph view. A saved Trial ID lets
+you replay one outcome while the best-play probability stays readable and
+separate. See the [current matrix](docs/DUEL_LAB_MATRIX.md) and
+[validation record](docs/DUEL_LAB_VALIDATION.md).
+
+The preceding six experiments connect Euclidean distance, metric neighborhoods
 and polar coordinates with physical units, signed calibration errors and exact
 area bounds. They reuse the existing host and preserve all guided cards. The
 reviewed 51 legacy labels now have 40 bounded introductory paths and 11 dedicated
@@ -43,6 +51,10 @@ The release version comes from [package.json](package.json). The generated
 [build manifest](dist/build-manifest.json) records built card and example counts,
 source hash and review status; [content/cards/](content/cards/) contains the
 canonical lessons. Dated validation records describe the release they tested.
+
+![Duel Lab: measured positions, alternative action values and A's best-play chance.](docs/presentation-duel/duel-compact-scenes.png)
+
+[Duel Lab matrix and remaining review](docs/DUEL_LAB_MATRIX.md)
 
 ![Distance rules, coordinates, units, calibration errors and exact area bounds.](docs/presentation-measurement/overview.png)
 
@@ -83,6 +95,7 @@ retains its earlier boards. Browser and phone qualification remain open.
 - Look up unfamiliar words and symbols in the searchable reference, then open
   the cards that use them.
 - Put modules side by side, compare saved readings and keep private notes.
+- Play both sides of Duel Lab, ask for a best move and replay a recorded trial.
 
 Stories, models, views, reference entries and map placement are separate
 modules. Shared controls, animation timing, paced numbers and saved-state
@@ -144,9 +157,11 @@ actual card-use links remain separately derived from canonical evidence.
 | [Book roadmap](docs/BOOK_CONCEPT_ROADMAP.md) | Original 214 topic IDs, prerequisites and honest coverage |
 | [Eight-book expansion](docs/EIGHT_BOOK_EXPANSION.md) | 295 supplied subjects, evidence boundaries and actual lesson links |
 | [Complete roadmap progress](docs/ROADMAP_PROGRESS.md) | All 18 subject areas and every remaining planned subject |
-| [Branch matrix](docs/MEASUREMENT_EXPANSION_MATRIX.md) | Six measurement and distance experiments, current inventory and remaining review |
+| [Branch matrix](docs/DUEL_LAB_MATRIX.md) | Duel Lab mechanics, current inventory and remaining review |
+| [Measurement checkpoint](docs/MEASUREMENT_EXPANSION_MATRIX.md) | Earlier six measurement and distance experiments |
 | [Essential checkpoint](docs/ESSENTIAL_LESSONS_MATRIX.md) | Earlier ten dedicated quantitative lessons and their bounded scope |
-| [Branch validation](docs/MEASUREMENT_EXPANSION_VALIDATION.md) | Current artifact checks and explicit qualification limits |
+| [Branch validation](docs/DUEL_LAB_VALIDATION.md) | Current artifact checks and explicit qualification limits |
+| [Measurement validation](docs/MEASUREMENT_EXPANSION_VALIDATION.md) | Earlier six-lesson artifact checks |
 | [Signal/physics checkpoint](docs/SIGNAL_PHYSICS_EXPANSION_MATRIX_0_34_0.md) | Earlier six-lesson neural, information and physics extension |
 | [Signal/physics validation](docs/VALIDATION_0_34_0_SIGNAL_PHYSICS.md) | Checks and qualification limits for that earlier artifact |
 | [Insight checkpoint](docs/INSIGHT_EXPANSION_MATRIX_0_34_0.md) | Previous 142-card number and geometry continuation |
@@ -175,7 +190,7 @@ now have bounded draft introductions; the crosswalk has no preparation-only or
 unstarted planned rows. The [complete progress matrix](docs/ROADMAP_PROGRESS.md)
 preserves their source-evidence and review boundaries. The 192 guided cards
 select authored cases; broader quantitative experiments remain a separate
-extension. The essential and measurement extensions add such experiments without
+extension. The essential, measurement and duel extensions add such experiments without
 claiming completion of their whole subjects. Calibration error is not an
 uncertainty estimate, and the exact area bounds carry no confidence level.
 

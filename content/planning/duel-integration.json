@@ -1,0 +1,148 @@
+{
+  "slugs": [
+    "sponge-duel"
+  ],
+  "bindings": {
+    "sponge-duel": {
+      "r_A": [
+        "rA"
+      ],
+      "r_B": [
+        "rB"
+      ],
+      "d": [
+        "gap"
+      ],
+      "p_A(d)": [
+        "pA"
+      ],
+      "p_B(d)": [
+        "pB"
+      ],
+      "p_i": [],
+      "T_i(d)": [
+        "throwValue"
+      ],
+      "S_i(d)": [
+        "stepValue"
+      ],
+      "V_i(d)": [
+        "moveValue"
+      ],
+      "V_j": [],
+      "i": [],
+      "j": [],
+      "P_A": [
+        "output",
+        "aWin"
+      ],
+      "P_B": [
+        "bWin"
+      ]
+    }
+  },
+  "ports": {
+    "sponge-duel": [
+      {
+        "id": "input:rA",
+        "direction": "input",
+        "key": "rA",
+        "label": "A half-hit distance",
+        "type": "accuracy-half-hit-distance",
+        "unit": "boardSteps",
+        "description": "A half-hit distance in the original probability curve, in the same board-step unit as gap."
+      },
+      {
+        "id": "input:rB",
+        "direction": "input",
+        "key": "rB",
+        "label": "B half-hit distance",
+        "type": "accuracy-half-hit-distance",
+        "unit": "boardSteps",
+        "description": "B half-hit distance for the separate original probability curve; not B’s eventual winning chance."
+      },
+      {
+        "id": "input:start",
+        "direction": "input",
+        "key": "start",
+        "label": "Starting separation",
+        "type": "initial-board-gap",
+        "unit": "boardSteps",
+        "description": "The whole opening separation before either player takes a step."
+      },
+      {
+        "id": "input:seed",
+        "direction": "input",
+        "key": "seed",
+        "label": "Trial ID",
+        "type": "replay-seed",
+        "unit": "1",
+        "description": "A reproducible trial identifier, not a count of trials or an accuracy quantity."
+      },
+      {
+        "id": "input:cursor",
+        "direction": "input",
+        "key": "cursor",
+        "label": "Replay position",
+        "type": "revealed-action-count",
+        "unit": "turns",
+        "description": "How many step or throw actions are revealed; the first throw ends the replay."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "A best-play winning probability",
+        "type": "optimal-win-probability",
+        "unit": "1",
+        "description": "A’s optimal-continuation probability at the current or last decision, never the realized outcome flag."
+      },
+      {
+        "id": "output:bWin",
+        "direction": "output",
+        "key": "bWin",
+        "label": "B best-play winning probability",
+        "type": "optimal-win-probability",
+        "unit": "1",
+        "description": "The complementary B-perspective optimal value at exactly the same retained decision."
+      },
+      {
+        "id": "output:throwValue",
+        "direction": "output",
+        "key": "throwValue",
+        "label": "Current mover throw value",
+        "type": "action-win-probability",
+        "unit": "1",
+        "description": "The current mover’s win chance from an immediate first throw, before any seeded outcome."
+      },
+      {
+        "id": "output:stepValue",
+        "direction": "output",
+        "key": "stepValue",
+        "label": "Current mover step value",
+        "type": "action-win-probability",
+        "unit": "1",
+        "description": "The current mover’s probability after a step and optimal continuation; absent at contact."
+      },
+      {
+        "id": "output:moveValue",
+        "direction": "output",
+        "key": "moveValue",
+        "label": "Current mover optimal value",
+        "type": "optimal-win-probability",
+        "unit": "1",
+        "description": "The maximum available action value for whichever player currently has the decision."
+      },
+      {
+        "id": "output:gap",
+        "direction": "output",
+        "key": "gap",
+        "label": "Current decision gap",
+        "type": "board-gap",
+        "unit": "boardSteps",
+        "description": "Whole gap at the current or retained last decision; throwing does not reduce this distance."
+      }
+    ]
+  },
+  "policy": "Original finite companion; preserve the earlier game-theory guide and all 192 existing guided records. Primary course material supports the brief rule inspiration; original model and trial outcomes are separate."
+}

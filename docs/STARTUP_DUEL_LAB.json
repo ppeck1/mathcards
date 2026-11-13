@@ -1,0 +1,3744 @@
+{
+  "formatVersion": 1,
+  "pass": true,
+  "complete": true,
+  "applicationVersion": "0.34.0",
+  "artifactSHA256": "7c96724cb44376001f87f06d923c0f95336e062fdbaa4c88a2352435fc18169f",
+  "canonicalContentSHA256": "8e0171f0c92ab0f4b39c9bd578fa13ba7f38f0dab73de64d11c95c96c760a6b0",
+  "measuredSourceScriptsSHA256": "2c4fa7825145cfac39bbc6f90c02f490728464d64dba98a998a2291fb8856cf5",
+  "measuredQualificationInputsSHA256": "998350860ce93238ef24c5fce60e507d0e4893ea1b5e39221e9524f53dd04f54",
+  "sourceStable": true,
+  "environment": {
+    "node": "v24.11.1",
+    "platform": "win32",
+    "architecture": "x64",
+    "logicalCPUs": 12,
+    "cpuModel": "AMD Ryzen 5 4600G with Radeon Graphics"
+  },
+  "method": {
+    "runs": 3,
+    "concurrentProcesses": 1,
+    "coldProcess": true,
+    "profile": true,
+    "browserLaunched": false,
+    "networkUsed": false,
+    "bootstrapTest": "tests/startup-index.test.mjs · browser bootstrap hydrates without a source scan and stays within its CPU budget",
+    "acceptance": "Unchanged existing test and 1500 ms limit. Every predeclared attempt is retained; any failed attempt exits nonzero. No retries until pass.",
+    "warmSetup": "The existing test imports index/story modules and evaluates catalog/reference scripts before its timer. A fresh process is not a claim of fully cold source compilation.",
+    "timing": "Elapsed values are wall time. CPU diagnostics use process-wide user+system microseconds and may exceed wall time with multiple process threads.",
+    "vmOverhead": "The unchanged gate runs each source separately with timeout watchdogs. --profile also measures a separate single-call built-inline-script prefix; it does not replace the gate.",
+    "limits": "Node/V8 proxy only. Source strings are read before the budget timer. Excludes disk/network delivery, HTML/CSS parsing, layout, paint, storage restoration, main-view rendering, native MathML, physical phone/touch and assistive technology. OS caches are not flushed."
+  },
+  "artifact": {
+    "offlineHTMLBytes": 24475963,
+    "gzipLevel6EstimateBytes": 3106162,
+    "sourceScriptCount": 174,
+    "sourceScriptBytes": 24325603,
+    "largestSourceScripts": [
+      {
+        "name": "catalog.js",
+        "bytes": 8857609
+      },
+      {
+        "name": "math-index-data.js",
+        "bytes": 7359115
+      },
+      {
+        "name": "formula-data.js",
+        "bytes": 3152288
+      },
+      {
+        "name": "local-completion-data.js",
+        "bytes": 860353
+      },
+      {
+        "name": "continuation-metadata.js",
+        "bytes": 218274
+      },
+      {
+        "name": "subject-inventory-data.js",
+        "bytes": 184977
+      },
+      {
+        "name": "systems-stories.js",
+        "bytes": 106675
+      },
+      {
+        "name": "inference-stories.js",
+        "bytes": 89371
+      },
+      {
+        "name": "module-ports.js",
+        "bytes": 78306
+      },
+      {
+        "name": "spatial-foundation-stories.js",
+        "bytes": 76138
+      },
+      {
+        "name": "card-previews.js",
+        "bytes": 75023
+      },
+      {
+        "name": "dynamics-extension-stories.js",
+        "bytes": 65030
+      }
+    ],
+    "compressionNote": "Local gzip estimate, not evidence of production transfer headers or size."
+  },
+  "summary": {
+    "bootstrapMedianMs": 1319.2,
+    "bootstrapMaximumMs": 1349.4,
+    "budgetMs": 1500,
+    "bootstrapPassedRuns": 3,
+    "bootstrapFailedRuns": 0,
+    "componentFailedRuns": 0,
+    "productionFailedRuns": 0,
+    "productionBootstrapMedianMs": 1202.625,
+    "productionBootstrapMaximumMs": 1208.2,
+    "indexHydrationMsMedian": 141.588,
+    "atlasInitializationMsMedian": 21.167,
+    "subjectInitializationMsMedian": 8.603,
+    "searchInitializationMsMedian": 32.866,
+    "firstSymbolCatalogMsMedian": 17.706,
+    "repeatedUnifiedQueryMedianMsMedian": 17.643
+  },
+  "runs": [
+    {
+      "run": 1,
+      "bootstrapTestMs": 1349.4,
+      "bootstrapPassed": true,
+      "bootstrapExitCode": 0,
+      "components": {
+        "preparedDataParsing": [
+          {
+            "name": "catalog.js",
+            "parseAndEvaluateMs": 184.562,
+            "parseAndEvaluateCpuMs": 250,
+            "scriptBytes": 8857609
+          },
+          {
+            "name": "math-index-data.js",
+            "parseAndEvaluateMs": 171.043,
+            "parseAndEvaluateCpuMs": 172,
+            "scriptBytes": 7359115
+          },
+          {
+            "name": "formula-data.js",
+            "parseAndEvaluateMs": 20.867,
+            "parseAndEvaluateCpuMs": 31,
+            "scriptBytes": 3152288
+          },
+          {
+            "name": "subject-inventory-data.js",
+            "parseAndEvaluateMs": 4.77,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 184977
+          }
+        ],
+        "scriptTimings": [
+          {
+            "name": "everyday.js",
+            "parseAndEvaluateMs": 0.898,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21281
+          },
+          {
+            "name": "fractal-lens.js",
+            "parseAndEvaluateMs": 0.717,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 13069
+          },
+          {
+            "name": "chaos-trace.js",
+            "parseAndEvaluateMs": 0.456,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4295
+          },
+          {
+            "name": "discovery.js",
+            "parseAndEvaluateMs": 1.778,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 36297
+          },
+          {
+            "name": "frontier.js",
+            "parseAndEvaluateMs": 1.234,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35492
+          },
+          {
+            "name": "plot-view.js",
+            "parseAndEvaluateMs": 0.634,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12815
+          },
+          {
+            "name": "foundations.js",
+            "parseAndEvaluateMs": 1.092,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35596
+          },
+          {
+            "name": "linear-algebra.js",
+            "parseAndEvaluateMs": 0.97,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 22822
+          },
+          {
+            "name": "linear-workflows.js",
+            "parseAndEvaluateMs": 1.058,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29668
+          },
+          {
+            "name": "calculus-fields.js",
+            "parseAndEvaluateMs": 1.079,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 30523
+          },
+          {
+            "name": "local-change.js",
+            "parseAndEvaluateMs": 1.699,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30732
+          },
+          {
+            "name": "atlas-gaps.js",
+            "parseAndEvaluateMs": 1.065,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24539
+          },
+          {
+            "name": "data-iteration.js",
+            "parseAndEvaluateMs": 1.001,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23334
+          },
+          {
+            "name": "book-foundations.js",
+            "parseAndEvaluateMs": 1.293,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 34862
+          },
+          {
+            "name": "reasoning.js",
+            "parseAndEvaluateMs": 1.424,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 41014
+          },
+          {
+            "name": "structures.js",
+            "parseAndEvaluateMs": 2.709,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 41615
+          },
+          {
+            "name": "chance-information.js",
+            "parseAndEvaluateMs": 2.365,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 24912
+          },
+          {
+            "name": "information-links.js",
+            "parseAndEvaluateMs": 2.55,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25884
+          },
+          {
+            "name": "computation.js",
+            "parseAndEvaluateMs": 2.697,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23920
+          },
+          {
+            "name": "legacy-models.js",
+            "parseAndEvaluateMs": 1.572,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14083
+          },
+          {
+            "name": "systems-models.js",
+            "parseAndEvaluateMs": 2.297,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29794
+          },
+          {
+            "name": "inference-models.js",
+            "parseAndEvaluateMs": 9.34,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 48836
+          },
+          {
+            "name": "number-foundations.js",
+            "parseAndEvaluateMs": 2.518,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 31881
+          },
+          {
+            "name": "spatial-foundations.js",
+            "parseAndEvaluateMs": 1.323,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 31463
+          },
+          {
+            "name": "dynamics-extensions.js",
+            "parseAndEvaluateMs": 1.362,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30870
+          },
+          {
+            "name": "algebra-extensions.js",
+            "parseAndEvaluateMs": 1.16,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 35634
+          },
+          {
+            "name": "algorithm-extensions.js",
+            "parseAndEvaluateMs": 1.304,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23367
+          },
+          {
+            "name": "distribution-extensions.js",
+            "parseAndEvaluateMs": 1.794,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 28023
+          },
+          {
+            "name": "analysis-extensions.js",
+            "parseAndEvaluateMs": 1.017,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24093
+          },
+          {
+            "name": "discrete-extensions.js",
+            "parseAndEvaluateMs": 0.868,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18053
+          },
+          {
+            "name": "estimation-extensions.js",
+            "parseAndEvaluateMs": 0.896,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19657
+          },
+          {
+            "name": "sampling-extensions.js",
+            "parseAndEvaluateMs": 1.199,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29029
+          },
+          {
+            "name": "design-extensions.js",
+            "parseAndEvaluateMs": 1.402,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29722
+          },
+          {
+            "name": "comparison-extensions.js",
+            "parseAndEvaluateMs": 1.434,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35475
+          },
+          {
+            "name": "number-extensions.js",
+            "parseAndEvaluateMs": 0.809,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 20492
+          },
+          {
+            "name": "geometry-extensions.js",
+            "parseAndEvaluateMs": 1.087,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21641
+          },
+          {
+            "name": "number-insights.js",
+            "parseAndEvaluateMs": 1.144,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29588
+          },
+          {
+            "name": "plane-geometry.js",
+            "parseAndEvaluateMs": 1.005,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23646
+          },
+          {
+            "name": "spatial-insights.js",
+            "parseAndEvaluateMs": 1.293,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 32230
+          },
+          {
+            "name": "neural-bridges.js",
+            "parseAndEvaluateMs": 0.882,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18656
+          },
+          {
+            "name": "information-bridges.js",
+            "parseAndEvaluateMs": 2.048,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 27358
+          },
+          {
+            "name": "physics-bridges.js",
+            "parseAndEvaluateMs": 1.764,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 17567
+          },
+          {
+            "name": "essential-number.js",
+            "parseAndEvaluateMs": 2.118,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 29157
+          },
+          {
+            "name": "essential-space.js",
+            "parseAndEvaluateMs": 2.207,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30147
+          },
+          {
+            "name": "essential-change.js",
+            "parseAndEvaluateMs": 2.285,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35022
+          },
+          {
+            "name": "measurement-geometry.js",
+            "parseAndEvaluateMs": 1.964,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21004
+          },
+          {
+            "name": "measurement-models.js",
+            "parseAndEvaluateMs": 1.904,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 26225
+          },
+          {
+            "name": "duel-visuals.js",
+            "parseAndEvaluateMs": 1.484,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 16036
+          },
+          {
+            "name": "sponge-duel.js",
+            "parseAndEvaluateMs": 1.453,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 17052
+          },
+          {
+            "name": "local-completion-data.js",
+            "parseAndEvaluateMs": 16.079,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 860353
+          },
+          {
+            "name": "local-completion.js",
+            "parseAndEvaluateMs": 12.947,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 16744
+          },
+          {
+            "name": "model-registry.js",
+            "parseAndEvaluateMs": 0.808,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6070
+          },
+          {
+            "name": "models.js",
+            "parseAndEvaluateMs": 0.386,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 974
+          },
+          {
+            "name": "catalog.js",
+            "parseAndEvaluateMs": 184.562,
+            "parseAndEvaluateCpuMs": 250,
+            "scriptBytes": 8857609
+          },
+          {
+            "name": "notebook.js",
+            "parseAndEvaluateMs": 0.84,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19789
+          },
+          {
+            "name": "visuals.js",
+            "parseAndEvaluateMs": 1.144,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 33843
+          },
+          {
+            "name": "spatial.js",
+            "parseAndEvaluateMs": 1.027,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 31126
+          },
+          {
+            "name": "module-graphs.js",
+            "parseAndEvaluateMs": 0.629,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12098
+          },
+          {
+            "name": "life-stories.js",
+            "parseAndEvaluateMs": 0.929,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21625
+          },
+          {
+            "name": "discovery-stories.js",
+            "parseAndEvaluateMs": 2.179,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 44733
+          },
+          {
+            "name": "frontier-stories.js",
+            "parseAndEvaluateMs": 1.648,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 49629
+          },
+          {
+            "name": "foundation-stories.js",
+            "parseAndEvaluateMs": 1.368,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 32366
+          },
+          {
+            "name": "linear-algebra-stories.js",
+            "parseAndEvaluateMs": 1.385,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25709
+          },
+          {
+            "name": "linear-workflow-stories.js",
+            "parseAndEvaluateMs": 1.577,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23190
+          },
+          {
+            "name": "calculus-field-stories.js",
+            "parseAndEvaluateMs": 1.143,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 20189
+          },
+          {
+            "name": "local-change-stories.js",
+            "parseAndEvaluateMs": 1.305,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23308
+          },
+          {
+            "name": "atlas-gap-stories.js",
+            "parseAndEvaluateMs": 1.509,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 18193
+          },
+          {
+            "name": "data-iteration-stories.js",
+            "parseAndEvaluateMs": 1.121,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 17746
+          },
+          {
+            "name": "book-foundation-stories.js",
+            "parseAndEvaluateMs": 1.422,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 22655
+          },
+          {
+            "name": "reasoning-stories.js",
+            "parseAndEvaluateMs": 2.581,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30728
+          },
+          {
+            "name": "structure-stories.js",
+            "parseAndEvaluateMs": 2.442,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29136
+          },
+          {
+            "name": "chance-information-stories.js",
+            "parseAndEvaluateMs": 2.322,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24669
+          },
+          {
+            "name": "information-link-stories.js",
+            "parseAndEvaluateMs": 3.038,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 34048
+          },
+          {
+            "name": "computation-stories.js",
+            "parseAndEvaluateMs": 2.149,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 17531
+          },
+          {
+            "name": "systems-stories.js",
+            "parseAndEvaluateMs": 5.213,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 106675
+          },
+          {
+            "name": "inference-stories.js",
+            "parseAndEvaluateMs": 3.664,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 89371
+          },
+          {
+            "name": "number-foundation-stories.js",
+            "parseAndEvaluateMs": 3.057,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 61499
+          },
+          {
+            "name": "spatial-foundation-stories.js",
+            "parseAndEvaluateMs": 2.001,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 76138
+          },
+          {
+            "name": "dynamics-extension-stories.js",
+            "parseAndEvaluateMs": 1.725,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 65030
+          },
+          {
+            "name": "algebra-extension-stories.js",
+            "parseAndEvaluateMs": 1.129,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 38668
+          },
+          {
+            "name": "algorithm-extension-stories.js",
+            "parseAndEvaluateMs": 1.268,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 41688
+          },
+          {
+            "name": "distribution-extension-stories.js",
+            "parseAndEvaluateMs": 1.117,
+            "parseAndEvaluateCpuMs": 32,
+            "scriptBytes": 36715
+          },
+          {
+            "name": "analysis-extension-stories.js",
+            "parseAndEvaluateMs": 1.136,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25568
+          },
+          {
+            "name": "discrete-extension-stories.js",
+            "parseAndEvaluateMs": 0.916,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24362
+          },
+          {
+            "name": "estimation-extension-stories.js",
+            "parseAndEvaluateMs": 0.96,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 27888
+          },
+          {
+            "name": "sampling-extension-stories.js",
+            "parseAndEvaluateMs": 1.329,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19758
+          },
+          {
+            "name": "design-extension-stories.js",
+            "parseAndEvaluateMs": 1.409,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 20903
+          },
+          {
+            "name": "comparison-extension-stories.js",
+            "parseAndEvaluateMs": 1.527,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25301
+          },
+          {
+            "name": "number-extension-stories.js",
+            "parseAndEvaluateMs": 1.121,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12317
+          },
+          {
+            "name": "geometry-extension-stories.js",
+            "parseAndEvaluateMs": 1.051,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12631
+          },
+          {
+            "name": "number-insight-stories.js",
+            "parseAndEvaluateMs": 1.564,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18853
+          },
+          {
+            "name": "plane-geometry-stories.js",
+            "parseAndEvaluateMs": 1.489,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 49708
+          },
+          {
+            "name": "spatial-insight-stories.js",
+            "parseAndEvaluateMs": 1.504,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 20640
+          },
+          {
+            "name": "neural-bridge-stories.js",
+            "parseAndEvaluateMs": 0.921,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24325
+          },
+          {
+            "name": "information-bridge-stories.js",
+            "parseAndEvaluateMs": 0.916,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 28005
+          },
+          {
+            "name": "physics-bridge-stories.js",
+            "parseAndEvaluateMs": 1.364,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24252
+          },
+          {
+            "name": "essential-number-stories.js",
+            "parseAndEvaluateMs": 3.261,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12587
+          },
+          {
+            "name": "essential-space-stories.js",
+            "parseAndEvaluateMs": 3.672,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 11232
+          },
+          {
+            "name": "essential-change-stories.js",
+            "parseAndEvaluateMs": 3.14,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 16030
+          },
+          {
+            "name": "measurement-geometry-stories.js",
+            "parseAndEvaluateMs": 3.387,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 8514
+          },
+          {
+            "name": "measurement-models-stories.js",
+            "parseAndEvaluateMs": 3.141,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10434
+          },
+          {
+            "name": "duel-stories.js",
+            "parseAndEvaluateMs": 1.204,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 11057
+          },
+          {
+            "name": "story-library.js",
+            "parseAndEvaluateMs": 0.999,
+            "parseAndEvaluateCpuMs": 31,
+            "scriptBytes": 5892
+          },
+          {
+            "name": "experiments.js",
+            "parseAndEvaluateMs": 1.899,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14407
+          },
+          {
+            "name": "scene-input.js",
+            "parseAndEvaluateMs": 0.767,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6242
+          },
+          {
+            "name": "motion.js",
+            "parseAndEvaluateMs": 0.829,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4073
+          },
+          {
+            "name": "readable-values.js",
+            "parseAndEvaluateMs": 0.923,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4397
+          },
+          {
+            "name": "scene-inspector.js",
+            "parseAndEvaluateMs": 0.952,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18803
+          },
+          {
+            "name": "module-registry.js",
+            "parseAndEvaluateMs": 2.128,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 13769
+          },
+          {
+            "name": "semantic-links.js",
+            "parseAndEvaluateMs": 0.458,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1968
+          },
+          {
+            "name": "continuation-metadata.js",
+            "parseAndEvaluateMs": 9.688,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 218274
+          },
+          {
+            "name": "inference-bindings.js",
+            "parseAndEvaluateMs": 1.099,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1440
+          },
+          {
+            "name": "expansion-bindings.js",
+            "parseAndEvaluateMs": 0.774,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1726
+          },
+          {
+            "name": "symbol-bindings.js",
+            "parseAndEvaluateMs": 2.05,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12057
+          },
+          {
+            "name": "module-ports.js",
+            "parseAndEvaluateMs": 3.736,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 78306
+          },
+          {
+            "name": "duel-tools.js",
+            "parseAndEvaluateMs": 1.511,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 13926
+          },
+          {
+            "name": "scene-tools.js",
+            "parseAndEvaluateMs": 0.388,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1371
+          },
+          {
+            "name": "playground-modules.js",
+            "parseAndEvaluateMs": 313.731,
+            "parseAndEvaluateCpuMs": 390,
+            "scriptBytes": 12525
+          },
+          {
+            "name": "model-data.js",
+            "parseAndEvaluateMs": 1.269,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5760
+          },
+          {
+            "name": "playground.js",
+            "parseAndEvaluateMs": 2.13,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 43202
+          },
+          {
+            "name": "workspace-links.js",
+            "parseAndEvaluateMs": 1.466,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19916
+          },
+          {
+            "name": "workspace-panel.js",
+            "parseAndEvaluateMs": 1.468,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12038
+          },
+          {
+            "name": "workspace-store.js",
+            "parseAndEvaluateMs": 1.392,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 16645
+          },
+          {
+            "name": "workspace-runtime.js",
+            "parseAndEvaluateMs": 1.463,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6475
+          },
+          {
+            "name": "workspace-library.js",
+            "parseAndEvaluateMs": 1.133,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10715
+          },
+          {
+            "name": "story-links.js",
+            "parseAndEvaluateMs": 0.823,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10681
+          },
+          {
+            "name": "story-scenes.js",
+            "parseAndEvaluateMs": 0.737,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 15163
+          },
+          {
+            "name": "story-journey.js",
+            "parseAndEvaluateMs": 0.571,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 2179
+          },
+          {
+            "name": "calculation-flow.js",
+            "parseAndEvaluateMs": 0.722,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 8447
+          },
+          {
+            "name": "life-story.js",
+            "parseAndEvaluateMs": 1.231,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 31458
+          },
+          {
+            "name": "inference-previews.js",
+            "parseAndEvaluateMs": 1.519,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12173
+          },
+          {
+            "name": "number-foundation-previews.js",
+            "parseAndEvaluateMs": 0.639,
+            "parseAndEvaluateCpuMs": 31,
+            "scriptBytes": 9730
+          },
+          {
+            "name": "spatial-foundation-previews.js",
+            "parseAndEvaluateMs": 0.57,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 9059
+          },
+          {
+            "name": "dynamics-extension-previews.js",
+            "parseAndEvaluateMs": 0.66,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6694
+          },
+          {
+            "name": "algebra-extension-previews.js",
+            "parseAndEvaluateMs": 0.676,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6866
+          },
+          {
+            "name": "algorithm-extension-previews.js",
+            "parseAndEvaluateMs": 0.511,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5557
+          },
+          {
+            "name": "distribution-extension-previews.js",
+            "parseAndEvaluateMs": 0.544,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5292
+          },
+          {
+            "name": "analysis-extension-previews.js",
+            "parseAndEvaluateMs": 0.55,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4619
+          },
+          {
+            "name": "discrete-extension-previews.js",
+            "parseAndEvaluateMs": 0.442,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4141
+          },
+          {
+            "name": "estimation-extension-previews.js",
+            "parseAndEvaluateMs": 0.461,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 3555
+          },
+          {
+            "name": "sampling-extension-previews.js",
+            "parseAndEvaluateMs": 0.614,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5972
+          },
+          {
+            "name": "design-extension-previews.js",
+            "parseAndEvaluateMs": 0.518,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6030
+          },
+          {
+            "name": "comparison-extension-previews.js",
+            "parseAndEvaluateMs": 0.532,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6353
+          },
+          {
+            "name": "number-extension-previews.js",
+            "parseAndEvaluateMs": 0.508,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4006
+          },
+          {
+            "name": "geometry-extension-previews.js",
+            "parseAndEvaluateMs": 0.487,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5104
+          },
+          {
+            "name": "number-insight-previews.js",
+            "parseAndEvaluateMs": 0.477,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5864
+          },
+          {
+            "name": "plane-geometry-previews.js",
+            "parseAndEvaluateMs": 0.515,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 7351
+          },
+          {
+            "name": "spatial-insight-previews.js",
+            "parseAndEvaluateMs": 0.498,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6994
+          },
+          {
+            "name": "neural-bridge-previews.js",
+            "parseAndEvaluateMs": 0.462,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4115
+          },
+          {
+            "name": "information-bridge-previews.js",
+            "parseAndEvaluateMs": 0.457,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4071
+          },
+          {
+            "name": "physics-bridge-previews.js",
+            "parseAndEvaluateMs": 0.518,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 4512
+          },
+          {
+            "name": "essential-number-previews.js",
+            "parseAndEvaluateMs": 0.978,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5610
+          },
+          {
+            "name": "essential-space-previews.js",
+            "parseAndEvaluateMs": 0.614,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 3723
+          },
+          {
+            "name": "essential-change-previews.js",
+            "parseAndEvaluateMs": 0.562,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 7172
+          },
+          {
+            "name": "measurement-geometry-previews.js",
+            "parseAndEvaluateMs": 0.437,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4486
+          },
+          {
+            "name": "measurement-models-previews.js",
+            "parseAndEvaluateMs": 0.422,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 3963
+          },
+          {
+            "name": "duel-previews.js",
+            "parseAndEvaluateMs": 0.344,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 2670
+          },
+          {
+            "name": "card-previews.js",
+            "parseAndEvaluateMs": 9.102,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 75023
+          },
+          {
+            "name": "concept-atlas.js",
+            "parseAndEvaluateMs": 1.779,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24533
+          },
+          {
+            "name": "atlas-concept-routes.js",
+            "parseAndEvaluateMs": 1.771,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 15814
+          },
+          {
+            "name": "atlas-regions.js",
+            "parseAndEvaluateMs": 2.223,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25741
+          },
+          {
+            "name": "atlas-topography.js",
+            "parseAndEvaluateMs": 1.25,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4977
+          },
+          {
+            "name": "atlas-landscape.js",
+            "parseAndEvaluateMs": 1.9,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14869
+          },
+          {
+            "name": "atlas-explorer.js",
+            "parseAndEvaluateMs": 1.587,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 25647
+          },
+          {
+            "name": "math-notation.js",
+            "parseAndEvaluateMs": 5.569,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 55753
+          },
+          {
+            "name": "math-index.js",
+            "parseAndEvaluateMs": 1.367,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 49383
+          },
+          {
+            "name": "math-index-data.js",
+            "parseAndEvaluateMs": 171.043,
+            "parseAndEvaluateCpuMs": 172,
+            "scriptBytes": 7359115
+          },
+          {
+            "name": "atlas-search.js",
+            "parseAndEvaluateMs": 0.763,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10796
+          },
+          {
+            "name": "learning-order.js",
+            "parseAndEvaluateMs": 0.643,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 8468
+          },
+          {
+            "name": "formula-data.js",
+            "parseAndEvaluateMs": 20.867,
+            "parseAndEvaluateCpuMs": 31,
+            "scriptBytes": 3152288
+          },
+          {
+            "name": "math-display.js",
+            "parseAndEvaluateMs": 1.343,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 2490
+          },
+          {
+            "name": "subject-inventory-data.js",
+            "parseAndEvaluateMs": 4.77,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 184977
+          },
+          {
+            "name": "subject-inventory.js",
+            "parseAndEvaluateMs": 1.6,
+            "parseAndEvaluateCpuMs": 32,
+            "scriptBytes": 14445
+          }
+        ],
+        "otherScriptParseAndEvaluateMs": 598.571,
+        "otherScriptParseAndEvaluateCpuMs": 781,
+        "indexHydrationMs": 137.079,
+        "indexHydrationCpuMs": 141,
+        "atlasInitializationMs": 17.827,
+        "atlasInitializationCpuMs": 15,
+        "subjectInitializationMs": 8.445,
+        "subjectInitializationCpuMs": 32,
+        "searchInitializationMs": 32.866,
+        "searchInitializationCpuMs": 46,
+        "firstUnifiedQueries": [
+          {
+            "query": "+",
+            "milliseconds": 16.644,
+            "cpuMs": 32,
+            "results": 100
+          },
+          {
+            "query": "δ",
+            "milliseconds": 11.406,
+            "cpuMs": 15,
+            "results": 18
+          },
+          {
+            "query": "μ",
+            "milliseconds": 8.075,
+            "cpuMs": 0,
+            "results": 25
+          },
+          {
+            "query": "R",
+            "milliseconds": 7.609,
+            "cpuMs": 16,
+            "results": 39
+          },
+          {
+            "query": "n",
+            "milliseconds": 9.77,
+            "cpuMs": 0,
+            "results": 100
+          },
+          {
+            "query": "x̄",
+            "milliseconds": 93.099,
+            "cpuMs": 94,
+            "results": 17
+          },
+          {
+            "query": "⊆",
+            "milliseconds": 11.536,
+            "cpuMs": 15,
+            "results": 10
+          },
+          {
+            "query": "∑",
+            "milliseconds": 6.951,
+            "cpuMs": 16,
+            "results": 61
+          },
+          {
+            "query": "entropy",
+            "milliseconds": 35.788,
+            "cpuMs": 31,
+            "results": 100
+          },
+          {
+            "query": "confidence interval",
+            "milliseconds": 29.747,
+            "cpuMs": 31,
+            "results": 42
+          },
+          {
+            "query": "sampling",
+            "milliseconds": 33.533,
+            "cpuMs": 32,
+            "results": 66
+          },
+          {
+            "query": "meet",
+            "milliseconds": 22.421,
+            "cpuMs": 15,
+            "results": 100
+          },
+          {
+            "query": "temperature",
+            "milliseconds": 29.283,
+            "cpuMs": 32,
+            "results": 100
+          },
+          {
+            "query": "sigmoid",
+            "milliseconds": 25.286,
+            "cpuMs": 31,
+            "results": 3
+          },
+          {
+            "query": "p-value",
+            "milliseconds": 15.153,
+            "cpuMs": 15,
+            "results": 4
+          },
+          {
+            "query": "not a known term",
+            "milliseconds": 30.967,
+            "cpuMs": 32,
+            "results": 25
+          }
+        ],
+        "repeatedUnifiedQueryMedianMs": 17.643,
+        "repeatedUnifiedQueryMaximumMs": 91.529,
+        "firstSymbolCatalogMs": 17.706,
+        "firstSymbolCatalogCpuMs": 31,
+        "counts": {
+          "cards": 357,
+          "sources": 376,
+          "coverageRows": 462,
+          "referenceEntries": 3443,
+          "referenceCardUses": 14606,
+          "referenceUsageContexts": 21695,
+          "symbolForms": 1420,
+          "symbolMeanings": 2149,
+          "formulaRecords": 357,
+          "subjectConcepts": 295
+        },
+        "indexJSONDecomposition": {
+          "compactPayloadBytes": 7356096,
+          "entryContentWithoutUsesBytes": 2157854,
+          "serializedUseArraysBytes": 5157004,
+          "note": "Serialized component sizes are diagnostic estimates, not independently loadable files."
+        }
+      },
+      "production": {
+        "bootstrapMs": 1113.569,
+        "bootstrapCpuMs": 1234,
+        "timedVmCalls": 1,
+        "sourceBytes": 24270624,
+        "runtimeCompilationGuard": true,
+        "scope": "Built concatenated inline script prefix through header search, before storage and main-view mounting; Node/V8 diagnostic, not the acceptance gate or browser qualification."
+      }
+    },
+    {
+      "run": 2,
+      "bootstrapTestMs": 1319.2,
+      "bootstrapPassed": true,
+      "bootstrapExitCode": 0,
+      "components": {
+        "preparedDataParsing": [
+          {
+            "name": "catalog.js",
+            "parseAndEvaluateMs": 194.749,
+            "parseAndEvaluateCpuMs": 203,
+            "scriptBytes": 8857609
+          },
+          {
+            "name": "math-index-data.js",
+            "parseAndEvaluateMs": 199.485,
+            "parseAndEvaluateCpuMs": 266,
+            "scriptBytes": 7359115
+          },
+          {
+            "name": "formula-data.js",
+            "parseAndEvaluateMs": 18.206,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 3152288
+          },
+          {
+            "name": "subject-inventory-data.js",
+            "parseAndEvaluateMs": 3.642,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 184977
+          }
+        ],
+        "scriptTimings": [
+          {
+            "name": "everyday.js",
+            "parseAndEvaluateMs": 1.449,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21281
+          },
+          {
+            "name": "fractal-lens.js",
+            "parseAndEvaluateMs": 1.514,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 13069
+          },
+          {
+            "name": "chaos-trace.js",
+            "parseAndEvaluateMs": 0.49,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4295
+          },
+          {
+            "name": "discovery.js",
+            "parseAndEvaluateMs": 1.805,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 36297
+          },
+          {
+            "name": "frontier.js",
+            "parseAndEvaluateMs": 1.198,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 35492
+          },
+          {
+            "name": "plot-view.js",
+            "parseAndEvaluateMs": 1.118,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12815
+          },
+          {
+            "name": "foundations.js",
+            "parseAndEvaluateMs": 1.341,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35596
+          },
+          {
+            "name": "linear-algebra.js",
+            "parseAndEvaluateMs": 1.064,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 22822
+          },
+          {
+            "name": "linear-workflows.js",
+            "parseAndEvaluateMs": 1.213,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29668
+          },
+          {
+            "name": "calculus-fields.js",
+            "parseAndEvaluateMs": 1.237,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30523
+          },
+          {
+            "name": "local-change.js",
+            "parseAndEvaluateMs": 1.17,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30732
+          },
+          {
+            "name": "atlas-gaps.js",
+            "parseAndEvaluateMs": 0.976,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24539
+          },
+          {
+            "name": "data-iteration.js",
+            "parseAndEvaluateMs": 1.069,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23334
+          },
+          {
+            "name": "book-foundations.js",
+            "parseAndEvaluateMs": 1.337,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 34862
+          },
+          {
+            "name": "reasoning.js",
+            "parseAndEvaluateMs": 2.114,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 41014
+          },
+          {
+            "name": "structures.js",
+            "parseAndEvaluateMs": 1.535,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 41615
+          },
+          {
+            "name": "chance-information.js",
+            "parseAndEvaluateMs": 1.01,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24912
+          },
+          {
+            "name": "information-links.js",
+            "parseAndEvaluateMs": 1.001,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25884
+          },
+          {
+            "name": "computation.js",
+            "parseAndEvaluateMs": 1.119,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23920
+          },
+          {
+            "name": "legacy-models.js",
+            "parseAndEvaluateMs": 0.629,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14083
+          },
+          {
+            "name": "systems-models.js",
+            "parseAndEvaluateMs": 1.245,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29794
+          },
+          {
+            "name": "inference-models.js",
+            "parseAndEvaluateMs": 13.483,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 48836
+          },
+          {
+            "name": "number-foundations.js",
+            "parseAndEvaluateMs": 2.952,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 31881
+          },
+          {
+            "name": "spatial-foundations.js",
+            "parseAndEvaluateMs": 3.447,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 31463
+          },
+          {
+            "name": "dynamics-extensions.js",
+            "parseAndEvaluateMs": 1.725,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30870
+          },
+          {
+            "name": "algebra-extensions.js",
+            "parseAndEvaluateMs": 1.83,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35634
+          },
+          {
+            "name": "algorithm-extensions.js",
+            "parseAndEvaluateMs": 1.804,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23367
+          },
+          {
+            "name": "distribution-extensions.js",
+            "parseAndEvaluateMs": 3.996,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 28023
+          },
+          {
+            "name": "analysis-extensions.js",
+            "parseAndEvaluateMs": 1.25,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24093
+          },
+          {
+            "name": "discrete-extensions.js",
+            "parseAndEvaluateMs": 0.916,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18053
+          },
+          {
+            "name": "estimation-extensions.js",
+            "parseAndEvaluateMs": 1.001,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19657
+          },
+          {
+            "name": "sampling-extensions.js",
+            "parseAndEvaluateMs": 1.276,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29029
+          },
+          {
+            "name": "design-extensions.js",
+            "parseAndEvaluateMs": 1.392,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29722
+          },
+          {
+            "name": "comparison-extensions.js",
+            "parseAndEvaluateMs": 1.574,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35475
+          },
+          {
+            "name": "number-extensions.js",
+            "parseAndEvaluateMs": 1.044,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 20492
+          },
+          {
+            "name": "geometry-extensions.js",
+            "parseAndEvaluateMs": 0.96,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21641
+          },
+          {
+            "name": "number-insights.js",
+            "parseAndEvaluateMs": 1.046,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 29588
+          },
+          {
+            "name": "plane-geometry.js",
+            "parseAndEvaluateMs": 1.289,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23646
+          },
+          {
+            "name": "spatial-insights.js",
+            "parseAndEvaluateMs": 1.111,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 32230
+          },
+          {
+            "name": "neural-bridges.js",
+            "parseAndEvaluateMs": 0.859,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18656
+          },
+          {
+            "name": "information-bridges.js",
+            "parseAndEvaluateMs": 1.036,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 27358
+          },
+          {
+            "name": "physics-bridges.js",
+            "parseAndEvaluateMs": 0.844,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 17567
+          },
+          {
+            "name": "essential-number.js",
+            "parseAndEvaluateMs": 1.001,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29157
+          },
+          {
+            "name": "essential-space.js",
+            "parseAndEvaluateMs": 1.092,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30147
+          },
+          {
+            "name": "essential-change.js",
+            "parseAndEvaluateMs": 1.083,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35022
+          },
+          {
+            "name": "measurement-geometry.js",
+            "parseAndEvaluateMs": 0.888,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21004
+          },
+          {
+            "name": "measurement-models.js",
+            "parseAndEvaluateMs": 0.907,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 26225
+          },
+          {
+            "name": "duel-visuals.js",
+            "parseAndEvaluateMs": 0.729,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 16036
+          },
+          {
+            "name": "sponge-duel.js",
+            "parseAndEvaluateMs": 0.939,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 17052
+          },
+          {
+            "name": "local-completion-data.js",
+            "parseAndEvaluateMs": 23.415,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 860353
+          },
+          {
+            "name": "local-completion.js",
+            "parseAndEvaluateMs": 18.6,
+            "parseAndEvaluateCpuMs": 31,
+            "scriptBytes": 16744
+          },
+          {
+            "name": "model-registry.js",
+            "parseAndEvaluateMs": 0.909,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6070
+          },
+          {
+            "name": "models.js",
+            "parseAndEvaluateMs": 0.438,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 974
+          },
+          {
+            "name": "catalog.js",
+            "parseAndEvaluateMs": 194.749,
+            "parseAndEvaluateCpuMs": 203,
+            "scriptBytes": 8857609
+          },
+          {
+            "name": "notebook.js",
+            "parseAndEvaluateMs": 1.664,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19789
+          },
+          {
+            "name": "visuals.js",
+            "parseAndEvaluateMs": 1.873,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 33843
+          },
+          {
+            "name": "spatial.js",
+            "parseAndEvaluateMs": 2.064,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 31126
+          },
+          {
+            "name": "module-graphs.js",
+            "parseAndEvaluateMs": 0.824,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12098
+          },
+          {
+            "name": "life-stories.js",
+            "parseAndEvaluateMs": 1.331,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 21625
+          },
+          {
+            "name": "discovery-stories.js",
+            "parseAndEvaluateMs": 2.493,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 44733
+          },
+          {
+            "name": "frontier-stories.js",
+            "parseAndEvaluateMs": 3.62,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 49629
+          },
+          {
+            "name": "foundation-stories.js",
+            "parseAndEvaluateMs": 1.311,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 32366
+          },
+          {
+            "name": "linear-algebra-stories.js",
+            "parseAndEvaluateMs": 1.77,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25709
+          },
+          {
+            "name": "linear-workflow-stories.js",
+            "parseAndEvaluateMs": 1.372,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23190
+          },
+          {
+            "name": "calculus-field-stories.js",
+            "parseAndEvaluateMs": 1.202,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 20189
+          },
+          {
+            "name": "local-change-stories.js",
+            "parseAndEvaluateMs": 1.756,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23308
+          },
+          {
+            "name": "atlas-gap-stories.js",
+            "parseAndEvaluateMs": 1.236,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18193
+          },
+          {
+            "name": "data-iteration-stories.js",
+            "parseAndEvaluateMs": 1.193,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 17746
+          },
+          {
+            "name": "book-foundation-stories.js",
+            "parseAndEvaluateMs": 1.638,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 22655
+          },
+          {
+            "name": "reasoning-stories.js",
+            "parseAndEvaluateMs": 1.336,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30728
+          },
+          {
+            "name": "structure-stories.js",
+            "parseAndEvaluateMs": 1.243,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29136
+          },
+          {
+            "name": "chance-information-stories.js",
+            "parseAndEvaluateMs": 1.108,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24669
+          },
+          {
+            "name": "information-link-stories.js",
+            "parseAndEvaluateMs": 1.29,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 34048
+          },
+          {
+            "name": "computation-stories.js",
+            "parseAndEvaluateMs": 1.077,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 17531
+          },
+          {
+            "name": "systems-stories.js",
+            "parseAndEvaluateMs": 2.568,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 106675
+          },
+          {
+            "name": "inference-stories.js",
+            "parseAndEvaluateMs": 3.717,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 89371
+          },
+          {
+            "name": "number-foundation-stories.js",
+            "parseAndEvaluateMs": 2.988,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 61499
+          },
+          {
+            "name": "spatial-foundation-stories.js",
+            "parseAndEvaluateMs": 4.205,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 76138
+          },
+          {
+            "name": "dynamics-extension-stories.js",
+            "parseAndEvaluateMs": 3.691,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 65030
+          },
+          {
+            "name": "algebra-extension-stories.js",
+            "parseAndEvaluateMs": 2.62,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 38668
+          },
+          {
+            "name": "algorithm-extension-stories.js",
+            "parseAndEvaluateMs": 2.064,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 41688
+          },
+          {
+            "name": "distribution-extension-stories.js",
+            "parseAndEvaluateMs": 1.635,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 36715
+          },
+          {
+            "name": "analysis-extension-stories.js",
+            "parseAndEvaluateMs": 1.103,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25568
+          },
+          {
+            "name": "discrete-extension-stories.js",
+            "parseAndEvaluateMs": 1.281,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24362
+          },
+          {
+            "name": "estimation-extension-stories.js",
+            "parseAndEvaluateMs": 1.597,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 27888
+          },
+          {
+            "name": "sampling-extension-stories.js",
+            "parseAndEvaluateMs": 1.871,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19758
+          },
+          {
+            "name": "design-extension-stories.js",
+            "parseAndEvaluateMs": 1.36,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 20903
+          },
+          {
+            "name": "comparison-extension-stories.js",
+            "parseAndEvaluateMs": 2.036,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25301
+          },
+          {
+            "name": "number-extension-stories.js",
+            "parseAndEvaluateMs": 1.102,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12317
+          },
+          {
+            "name": "geometry-extension-stories.js",
+            "parseAndEvaluateMs": 1.204,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 12631
+          },
+          {
+            "name": "number-insight-stories.js",
+            "parseAndEvaluateMs": 1.689,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18853
+          },
+          {
+            "name": "plane-geometry-stories.js",
+            "parseAndEvaluateMs": 1.349,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 49708
+          },
+          {
+            "name": "spatial-insight-stories.js",
+            "parseAndEvaluateMs": 1.385,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 20640
+          },
+          {
+            "name": "neural-bridge-stories.js",
+            "parseAndEvaluateMs": 1.1,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24325
+          },
+          {
+            "name": "information-bridge-stories.js",
+            "parseAndEvaluateMs": 0.876,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 28005
+          },
+          {
+            "name": "physics-bridge-stories.js",
+            "parseAndEvaluateMs": 0.834,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24252
+          },
+          {
+            "name": "essential-number-stories.js",
+            "parseAndEvaluateMs": 1.748,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12587
+          },
+          {
+            "name": "essential-space-stories.js",
+            "parseAndEvaluateMs": 1.545,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 11232
+          },
+          {
+            "name": "essential-change-stories.js",
+            "parseAndEvaluateMs": 1.572,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 16030
+          },
+          {
+            "name": "measurement-geometry-stories.js",
+            "parseAndEvaluateMs": 1.599,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 8514
+          },
+          {
+            "name": "measurement-models-stories.js",
+            "parseAndEvaluateMs": 1.512,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10434
+          },
+          {
+            "name": "duel-stories.js",
+            "parseAndEvaluateMs": 1.789,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 11057
+          },
+          {
+            "name": "story-library.js",
+            "parseAndEvaluateMs": 1.646,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5892
+          },
+          {
+            "name": "experiments.js",
+            "parseAndEvaluateMs": 2.411,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14407
+          },
+          {
+            "name": "scene-input.js",
+            "parseAndEvaluateMs": 1.373,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6242
+          },
+          {
+            "name": "motion.js",
+            "parseAndEvaluateMs": 1.794,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 4073
+          },
+          {
+            "name": "readable-values.js",
+            "parseAndEvaluateMs": 1.646,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4397
+          },
+          {
+            "name": "scene-inspector.js",
+            "parseAndEvaluateMs": 1.869,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18803
+          },
+          {
+            "name": "module-registry.js",
+            "parseAndEvaluateMs": 1.593,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 13769
+          },
+          {
+            "name": "semantic-links.js",
+            "parseAndEvaluateMs": 1.26,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1968
+          },
+          {
+            "name": "continuation-metadata.js",
+            "parseAndEvaluateMs": 13.25,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 218274
+          },
+          {
+            "name": "inference-bindings.js",
+            "parseAndEvaluateMs": 0.508,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1440
+          },
+          {
+            "name": "expansion-bindings.js",
+            "parseAndEvaluateMs": 0.805,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1726
+          },
+          {
+            "name": "symbol-bindings.js",
+            "parseAndEvaluateMs": 2.158,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 12057
+          },
+          {
+            "name": "module-ports.js",
+            "parseAndEvaluateMs": 3.947,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 78306
+          },
+          {
+            "name": "duel-tools.js",
+            "parseAndEvaluateMs": 0.584,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 13926
+          },
+          {
+            "name": "scene-tools.js",
+            "parseAndEvaluateMs": 0.358,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1371
+          },
+          {
+            "name": "playground-modules.js",
+            "parseAndEvaluateMs": 351.393,
+            "parseAndEvaluateCpuMs": 406,
+            "scriptBytes": 12525
+          },
+          {
+            "name": "model-data.js",
+            "parseAndEvaluateMs": 0.712,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5760
+          },
+          {
+            "name": "playground.js",
+            "parseAndEvaluateMs": 1.955,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 43202
+          },
+          {
+            "name": "workspace-links.js",
+            "parseAndEvaluateMs": 1.758,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19916
+          },
+          {
+            "name": "workspace-panel.js",
+            "parseAndEvaluateMs": 0.67,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12038
+          },
+          {
+            "name": "workspace-store.js",
+            "parseAndEvaluateMs": 0.772,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 16645
+          },
+          {
+            "name": "workspace-runtime.js",
+            "parseAndEvaluateMs": 0.537,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6475
+          },
+          {
+            "name": "workspace-library.js",
+            "parseAndEvaluateMs": 0.551,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10715
+          },
+          {
+            "name": "story-links.js",
+            "parseAndEvaluateMs": 0.758,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10681
+          },
+          {
+            "name": "story-scenes.js",
+            "parseAndEvaluateMs": 0.684,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 15163
+          },
+          {
+            "name": "story-journey.js",
+            "parseAndEvaluateMs": 1.393,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 2179
+          },
+          {
+            "name": "calculation-flow.js",
+            "parseAndEvaluateMs": 0.679,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 8447
+          },
+          {
+            "name": "life-story.js",
+            "parseAndEvaluateMs": 1.259,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 31458
+          },
+          {
+            "name": "inference-previews.js",
+            "parseAndEvaluateMs": 1.071,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12173
+          },
+          {
+            "name": "number-foundation-previews.js",
+            "parseAndEvaluateMs": 1.324,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 9730
+          },
+          {
+            "name": "spatial-foundation-previews.js",
+            "parseAndEvaluateMs": 2.386,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 9059
+          },
+          {
+            "name": "dynamics-extension-previews.js",
+            "parseAndEvaluateMs": 2.353,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6694
+          },
+          {
+            "name": "algebra-extension-previews.js",
+            "parseAndEvaluateMs": 2.712,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6866
+          },
+          {
+            "name": "algorithm-extension-previews.js",
+            "parseAndEvaluateMs": 1.77,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 5557
+          },
+          {
+            "name": "distribution-extension-previews.js",
+            "parseAndEvaluateMs": 0.545,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5292
+          },
+          {
+            "name": "analysis-extension-previews.js",
+            "parseAndEvaluateMs": 0.594,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4619
+          },
+          {
+            "name": "discrete-extension-previews.js",
+            "parseAndEvaluateMs": 1.478,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4141
+          },
+          {
+            "name": "estimation-extension-previews.js",
+            "parseAndEvaluateMs": 1.532,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 3555
+          },
+          {
+            "name": "sampling-extension-previews.js",
+            "parseAndEvaluateMs": 1.566,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5972
+          },
+          {
+            "name": "design-extension-previews.js",
+            "parseAndEvaluateMs": 1.503,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6030
+          },
+          {
+            "name": "comparison-extension-previews.js",
+            "parseAndEvaluateMs": 1.467,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6353
+          },
+          {
+            "name": "number-extension-previews.js",
+            "parseAndEvaluateMs": 1.934,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4006
+          },
+          {
+            "name": "geometry-extension-previews.js",
+            "parseAndEvaluateMs": 1.796,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5104
+          },
+          {
+            "name": "number-insight-previews.js",
+            "parseAndEvaluateMs": 1.797,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5864
+          },
+          {
+            "name": "plane-geometry-previews.js",
+            "parseAndEvaluateMs": 1.795,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 7351
+          },
+          {
+            "name": "spatial-insight-previews.js",
+            "parseAndEvaluateMs": 0.889,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6994
+          },
+          {
+            "name": "neural-bridge-previews.js",
+            "parseAndEvaluateMs": 0.689,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4115
+          },
+          {
+            "name": "information-bridge-previews.js",
+            "parseAndEvaluateMs": 0.928,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4071
+          },
+          {
+            "name": "physics-bridge-previews.js",
+            "parseAndEvaluateMs": 1.31,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 4512
+          },
+          {
+            "name": "essential-number-previews.js",
+            "parseAndEvaluateMs": 1.251,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5610
+          },
+          {
+            "name": "essential-space-previews.js",
+            "parseAndEvaluateMs": 1.354,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 3723
+          },
+          {
+            "name": "essential-change-previews.js",
+            "parseAndEvaluateMs": 0.625,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 7172
+          },
+          {
+            "name": "measurement-geometry-previews.js",
+            "parseAndEvaluateMs": 0.581,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4486
+          },
+          {
+            "name": "measurement-models-previews.js",
+            "parseAndEvaluateMs": 0.634,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 3963
+          },
+          {
+            "name": "duel-previews.js",
+            "parseAndEvaluateMs": 0.508,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 2670
+          },
+          {
+            "name": "card-previews.js",
+            "parseAndEvaluateMs": 7.946,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 75023
+          },
+          {
+            "name": "concept-atlas.js",
+            "parseAndEvaluateMs": 1.047,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24533
+          },
+          {
+            "name": "atlas-concept-routes.js",
+            "parseAndEvaluateMs": 0.91,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 15814
+          },
+          {
+            "name": "atlas-regions.js",
+            "parseAndEvaluateMs": 1.408,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25741
+          },
+          {
+            "name": "atlas-topography.js",
+            "parseAndEvaluateMs": 0.545,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4977
+          },
+          {
+            "name": "atlas-landscape.js",
+            "parseAndEvaluateMs": 0.835,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14869
+          },
+          {
+            "name": "atlas-explorer.js",
+            "parseAndEvaluateMs": 0.966,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25647
+          },
+          {
+            "name": "math-notation.js",
+            "parseAndEvaluateMs": 3.248,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 55753
+          },
+          {
+            "name": "math-index.js",
+            "parseAndEvaluateMs": 1.336,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 49383
+          },
+          {
+            "name": "math-index-data.js",
+            "parseAndEvaluateMs": 199.485,
+            "parseAndEvaluateCpuMs": 266,
+            "scriptBytes": 7359115
+          },
+          {
+            "name": "atlas-search.js",
+            "parseAndEvaluateMs": 1.835,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10796
+          },
+          {
+            "name": "learning-order.js",
+            "parseAndEvaluateMs": 1.273,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 8468
+          },
+          {
+            "name": "formula-data.js",
+            "parseAndEvaluateMs": 18.206,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 3152288
+          },
+          {
+            "name": "math-display.js",
+            "parseAndEvaluateMs": 0.558,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 2490
+          },
+          {
+            "name": "subject-inventory-data.js",
+            "parseAndEvaluateMs": 3.642,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 184977
+          },
+          {
+            "name": "subject-inventory.js",
+            "parseAndEvaluateMs": 0.91,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14445
+          }
+        ],
+        "otherScriptParseAndEvaluateMs": 661.441,
+        "otherScriptParseAndEvaluateCpuMs": 813,
+        "indexHydrationMs": 144.016,
+        "indexHydrationCpuMs": 141,
+        "atlasInitializationMs": 30.746,
+        "atlasInitializationCpuMs": 63,
+        "subjectInitializationMs": 11.79,
+        "subjectInitializationCpuMs": 15,
+        "searchInitializationMs": 29.614,
+        "searchInitializationCpuMs": 31,
+        "firstUnifiedQueries": [
+          {
+            "query": "+",
+            "milliseconds": 25.129,
+            "cpuMs": 16,
+            "results": 100
+          },
+          {
+            "query": "δ",
+            "milliseconds": 13.257,
+            "cpuMs": 31,
+            "results": 18
+          },
+          {
+            "query": "μ",
+            "milliseconds": 7.763,
+            "cpuMs": 16,
+            "results": 25
+          },
+          {
+            "query": "R",
+            "milliseconds": 6.125,
+            "cpuMs": 0,
+            "results": 39
+          },
+          {
+            "query": "n",
+            "milliseconds": 6.033,
+            "cpuMs": 0,
+            "results": 100
+          },
+          {
+            "query": "x̄",
+            "milliseconds": 101.886,
+            "cpuMs": 125,
+            "results": 17
+          },
+          {
+            "query": "⊆",
+            "milliseconds": 14.81,
+            "cpuMs": 15,
+            "results": 10
+          },
+          {
+            "query": "∑",
+            "milliseconds": 8.791,
+            "cpuMs": 0,
+            "results": 61
+          },
+          {
+            "query": "entropy",
+            "milliseconds": 36.801,
+            "cpuMs": 47,
+            "results": 100
+          },
+          {
+            "query": "confidence interval",
+            "milliseconds": 17.869,
+            "cpuMs": 16,
+            "results": 42
+          },
+          {
+            "query": "sampling",
+            "milliseconds": 23.446,
+            "cpuMs": 15,
+            "results": 66
+          },
+          {
+            "query": "meet",
+            "milliseconds": 33.353,
+            "cpuMs": 47,
+            "results": 100
+          },
+          {
+            "query": "temperature",
+            "milliseconds": 21.016,
+            "cpuMs": 16,
+            "results": 100
+          },
+          {
+            "query": "sigmoid",
+            "milliseconds": 37.445,
+            "cpuMs": 31,
+            "results": 3
+          },
+          {
+            "query": "p-value",
+            "milliseconds": 14.963,
+            "cpuMs": 16,
+            "results": 4
+          },
+          {
+            "query": "not a known term",
+            "milliseconds": 17.113,
+            "cpuMs": 15,
+            "results": 25
+          }
+        ],
+        "repeatedUnifiedQueryMedianMs": 16.263,
+        "repeatedUnifiedQueryMaximumMs": 79.312,
+        "firstSymbolCatalogMs": 32.517,
+        "firstSymbolCatalogCpuMs": 63,
+        "counts": {
+          "cards": 357,
+          "sources": 376,
+          "coverageRows": 462,
+          "referenceEntries": 3443,
+          "referenceCardUses": 14606,
+          "referenceUsageContexts": 21695,
+          "symbolForms": 1420,
+          "symbolMeanings": 2149,
+          "formulaRecords": 357,
+          "subjectConcepts": 295
+        },
+        "indexJSONDecomposition": {
+          "compactPayloadBytes": 7356096,
+          "entryContentWithoutUsesBytes": 2157854,
+          "serializedUseArraysBytes": 5157004,
+          "note": "Serialized component sizes are diagnostic estimates, not independently loadable files."
+        }
+      },
+      "production": {
+        "bootstrapMs": 1208.2,
+        "bootstrapCpuMs": 1390,
+        "timedVmCalls": 1,
+        "sourceBytes": 24270624,
+        "runtimeCompilationGuard": true,
+        "scope": "Built concatenated inline script prefix through header search, before storage and main-view mounting; Node/V8 diagnostic, not the acceptance gate or browser qualification."
+      }
+    },
+    {
+      "run": 3,
+      "bootstrapTestMs": 1190.3,
+      "bootstrapPassed": true,
+      "bootstrapExitCode": 0,
+      "components": {
+        "preparedDataParsing": [
+          {
+            "name": "catalog.js",
+            "parseAndEvaluateMs": 176.089,
+            "parseAndEvaluateCpuMs": 172,
+            "scriptBytes": 8857609
+          },
+          {
+            "name": "math-index-data.js",
+            "parseAndEvaluateMs": 177.924,
+            "parseAndEvaluateCpuMs": 172,
+            "scriptBytes": 7359115
+          },
+          {
+            "name": "formula-data.js",
+            "parseAndEvaluateMs": 16.923,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 3152288
+          },
+          {
+            "name": "subject-inventory-data.js",
+            "parseAndEvaluateMs": 5.231,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 184977
+          }
+        ],
+        "scriptTimings": [
+          {
+            "name": "everyday.js",
+            "parseAndEvaluateMs": 1.708,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21281
+          },
+          {
+            "name": "fractal-lens.js",
+            "parseAndEvaluateMs": 0.794,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 13069
+          },
+          {
+            "name": "chaos-trace.js",
+            "parseAndEvaluateMs": 0.523,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4295
+          },
+          {
+            "name": "discovery.js",
+            "parseAndEvaluateMs": 2.133,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 36297
+          },
+          {
+            "name": "frontier.js",
+            "parseAndEvaluateMs": 1.316,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35492
+          },
+          {
+            "name": "plot-view.js",
+            "parseAndEvaluateMs": 0.687,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12815
+          },
+          {
+            "name": "foundations.js",
+            "parseAndEvaluateMs": 1.15,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35596
+          },
+          {
+            "name": "linear-algebra.js",
+            "parseAndEvaluateMs": 1.393,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 22822
+          },
+          {
+            "name": "linear-workflows.js",
+            "parseAndEvaluateMs": 1.416,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29668
+          },
+          {
+            "name": "calculus-fields.js",
+            "parseAndEvaluateMs": 1.326,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30523
+          },
+          {
+            "name": "local-change.js",
+            "parseAndEvaluateMs": 1.263,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30732
+          },
+          {
+            "name": "atlas-gaps.js",
+            "parseAndEvaluateMs": 1.027,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24539
+          },
+          {
+            "name": "data-iteration.js",
+            "parseAndEvaluateMs": 1.075,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23334
+          },
+          {
+            "name": "book-foundations.js",
+            "parseAndEvaluateMs": 1.466,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 34862
+          },
+          {
+            "name": "reasoning.js",
+            "parseAndEvaluateMs": 1.541,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 41014
+          },
+          {
+            "name": "structures.js",
+            "parseAndEvaluateMs": 1.428,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 41615
+          },
+          {
+            "name": "chance-information.js",
+            "parseAndEvaluateMs": 1.128,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24912
+          },
+          {
+            "name": "information-links.js",
+            "parseAndEvaluateMs": 1.576,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25884
+          },
+          {
+            "name": "computation.js",
+            "parseAndEvaluateMs": 1.803,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23920
+          },
+          {
+            "name": "legacy-models.js",
+            "parseAndEvaluateMs": 1.805,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14083
+          },
+          {
+            "name": "systems-models.js",
+            "parseAndEvaluateMs": 2.9,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29794
+          },
+          {
+            "name": "inference-models.js",
+            "parseAndEvaluateMs": 13.078,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 48836
+          },
+          {
+            "name": "number-foundations.js",
+            "parseAndEvaluateMs": 2.03,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 31881
+          },
+          {
+            "name": "spatial-foundations.js",
+            "parseAndEvaluateMs": 1.54,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 31463
+          },
+          {
+            "name": "dynamics-extensions.js",
+            "parseAndEvaluateMs": 1.537,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30870
+          },
+          {
+            "name": "algebra-extensions.js",
+            "parseAndEvaluateMs": 1.701,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35634
+          },
+          {
+            "name": "algorithm-extensions.js",
+            "parseAndEvaluateMs": 4.304,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23367
+          },
+          {
+            "name": "distribution-extensions.js",
+            "parseAndEvaluateMs": 2.096,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 28023
+          },
+          {
+            "name": "analysis-extensions.js",
+            "parseAndEvaluateMs": 1.042,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24093
+          },
+          {
+            "name": "discrete-extensions.js",
+            "parseAndEvaluateMs": 0.918,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 18053
+          },
+          {
+            "name": "estimation-extensions.js",
+            "parseAndEvaluateMs": 1.015,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19657
+          },
+          {
+            "name": "sampling-extensions.js",
+            "parseAndEvaluateMs": 1.912,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29029
+          },
+          {
+            "name": "design-extensions.js",
+            "parseAndEvaluateMs": 1.21,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29722
+          },
+          {
+            "name": "comparison-extensions.js",
+            "parseAndEvaluateMs": 1.355,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35475
+          },
+          {
+            "name": "number-extensions.js",
+            "parseAndEvaluateMs": 0.957,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 20492
+          },
+          {
+            "name": "geometry-extensions.js",
+            "parseAndEvaluateMs": 1.123,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21641
+          },
+          {
+            "name": "number-insights.js",
+            "parseAndEvaluateMs": 1.079,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29588
+          },
+          {
+            "name": "plane-geometry.js",
+            "parseAndEvaluateMs": 0.986,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23646
+          },
+          {
+            "name": "spatial-insights.js",
+            "parseAndEvaluateMs": 1.181,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 32230
+          },
+          {
+            "name": "neural-bridges.js",
+            "parseAndEvaluateMs": 1.267,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 18656
+          },
+          {
+            "name": "information-bridges.js",
+            "parseAndEvaluateMs": 0.971,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 27358
+          },
+          {
+            "name": "physics-bridges.js",
+            "parseAndEvaluateMs": 0.883,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 17567
+          },
+          {
+            "name": "essential-number.js",
+            "parseAndEvaluateMs": 1.09,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29157
+          },
+          {
+            "name": "essential-space.js",
+            "parseAndEvaluateMs": 1.261,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30147
+          },
+          {
+            "name": "essential-change.js",
+            "parseAndEvaluateMs": 1.311,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 35022
+          },
+          {
+            "name": "measurement-geometry.js",
+            "parseAndEvaluateMs": 1.96,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21004
+          },
+          {
+            "name": "measurement-models.js",
+            "parseAndEvaluateMs": 1.993,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 26225
+          },
+          {
+            "name": "duel-visuals.js",
+            "parseAndEvaluateMs": 1.647,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 16036
+          },
+          {
+            "name": "sponge-duel.js",
+            "parseAndEvaluateMs": 1.776,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 17052
+          },
+          {
+            "name": "local-completion-data.js",
+            "parseAndEvaluateMs": 22.173,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 860353
+          },
+          {
+            "name": "local-completion.js",
+            "parseAndEvaluateMs": 13.244,
+            "parseAndEvaluateCpuMs": 31,
+            "scriptBytes": 16744
+          },
+          {
+            "name": "model-registry.js",
+            "parseAndEvaluateMs": 0.861,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6070
+          },
+          {
+            "name": "models.js",
+            "parseAndEvaluateMs": 0.542,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 974
+          },
+          {
+            "name": "catalog.js",
+            "parseAndEvaluateMs": 176.089,
+            "parseAndEvaluateCpuMs": 172,
+            "scriptBytes": 8857609
+          },
+          {
+            "name": "notebook.js",
+            "parseAndEvaluateMs": 1.694,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19789
+          },
+          {
+            "name": "visuals.js",
+            "parseAndEvaluateMs": 1.587,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 33843
+          },
+          {
+            "name": "spatial.js",
+            "parseAndEvaluateMs": 1.625,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 31126
+          },
+          {
+            "name": "module-graphs.js",
+            "parseAndEvaluateMs": 0.971,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12098
+          },
+          {
+            "name": "life-stories.js",
+            "parseAndEvaluateMs": 1.2,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 21625
+          },
+          {
+            "name": "discovery-stories.js",
+            "parseAndEvaluateMs": 2.708,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 44733
+          },
+          {
+            "name": "frontier-stories.js",
+            "parseAndEvaluateMs": 1.711,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 49629
+          },
+          {
+            "name": "foundation-stories.js",
+            "parseAndEvaluateMs": 1.791,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 32366
+          },
+          {
+            "name": "linear-algebra-stories.js",
+            "parseAndEvaluateMs": 3.199,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25709
+          },
+          {
+            "name": "linear-workflow-stories.js",
+            "parseAndEvaluateMs": 3.446,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 23190
+          },
+          {
+            "name": "calculus-field-stories.js",
+            "parseAndEvaluateMs": 2.639,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 20189
+          },
+          {
+            "name": "local-change-stories.js",
+            "parseAndEvaluateMs": 3.124,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 23308
+          },
+          {
+            "name": "atlas-gap-stories.js",
+            "parseAndEvaluateMs": 2.585,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18193
+          },
+          {
+            "name": "data-iteration-stories.js",
+            "parseAndEvaluateMs": 2.544,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 17746
+          },
+          {
+            "name": "book-foundation-stories.js",
+            "parseAndEvaluateMs": 3.042,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 22655
+          },
+          {
+            "name": "reasoning-stories.js",
+            "parseAndEvaluateMs": 1.879,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 30728
+          },
+          {
+            "name": "structure-stories.js",
+            "parseAndEvaluateMs": 1.807,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 29136
+          },
+          {
+            "name": "chance-information-stories.js",
+            "parseAndEvaluateMs": 2.29,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24669
+          },
+          {
+            "name": "information-link-stories.js",
+            "parseAndEvaluateMs": 2.718,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 34048
+          },
+          {
+            "name": "computation-stories.js",
+            "parseAndEvaluateMs": 1.117,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 17531
+          },
+          {
+            "name": "systems-stories.js",
+            "parseAndEvaluateMs": 3.141,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 106675
+          },
+          {
+            "name": "inference-stories.js",
+            "parseAndEvaluateMs": 3.897,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 89371
+          },
+          {
+            "name": "number-foundation-stories.js",
+            "parseAndEvaluateMs": 1.953,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 61499
+          },
+          {
+            "name": "spatial-foundation-stories.js",
+            "parseAndEvaluateMs": 1.969,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 76138
+          },
+          {
+            "name": "dynamics-extension-stories.js",
+            "parseAndEvaluateMs": 2.74,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 65030
+          },
+          {
+            "name": "algebra-extension-stories.js",
+            "parseAndEvaluateMs": 1.2,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 38668
+          },
+          {
+            "name": "algorithm-extension-stories.js",
+            "parseAndEvaluateMs": 1.321,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 41688
+          },
+          {
+            "name": "distribution-extension-stories.js",
+            "parseAndEvaluateMs": 1.189,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 36715
+          },
+          {
+            "name": "analysis-extension-stories.js",
+            "parseAndEvaluateMs": 1.087,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25568
+          },
+          {
+            "name": "discrete-extension-stories.js",
+            "parseAndEvaluateMs": 0.901,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24362
+          },
+          {
+            "name": "estimation-extension-stories.js",
+            "parseAndEvaluateMs": 0.927,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 27888
+          },
+          {
+            "name": "sampling-extension-stories.js",
+            "parseAndEvaluateMs": 1.38,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19758
+          },
+          {
+            "name": "design-extension-stories.js",
+            "parseAndEvaluateMs": 2.252,
+            "parseAndEvaluateCpuMs": 31,
+            "scriptBytes": 20903
+          },
+          {
+            "name": "comparison-extension-stories.js",
+            "parseAndEvaluateMs": 2.798,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25301
+          },
+          {
+            "name": "number-extension-stories.js",
+            "parseAndEvaluateMs": 2.072,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12317
+          },
+          {
+            "name": "geometry-extension-stories.js",
+            "parseAndEvaluateMs": 2.166,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12631
+          },
+          {
+            "name": "number-insight-stories.js",
+            "parseAndEvaluateMs": 2.719,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18853
+          },
+          {
+            "name": "plane-geometry-stories.js",
+            "parseAndEvaluateMs": 2.662,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 49708
+          },
+          {
+            "name": "spatial-insight-stories.js",
+            "parseAndEvaluateMs": 4.499,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 20640
+          },
+          {
+            "name": "neural-bridge-stories.js",
+            "parseAndEvaluateMs": 1.239,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24325
+          },
+          {
+            "name": "information-bridge-stories.js",
+            "parseAndEvaluateMs": 1.943,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 28005
+          },
+          {
+            "name": "physics-bridge-stories.js",
+            "parseAndEvaluateMs": 1.495,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24252
+          },
+          {
+            "name": "essential-number-stories.js",
+            "parseAndEvaluateMs": 4.574,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 12587
+          },
+          {
+            "name": "essential-space-stories.js",
+            "parseAndEvaluateMs": 2.128,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 11232
+          },
+          {
+            "name": "essential-change-stories.js",
+            "parseAndEvaluateMs": 2.093,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 16030
+          },
+          {
+            "name": "measurement-geometry-stories.js",
+            "parseAndEvaluateMs": 1.699,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 8514
+          },
+          {
+            "name": "measurement-models-stories.js",
+            "parseAndEvaluateMs": 1.869,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10434
+          },
+          {
+            "name": "duel-stories.js",
+            "parseAndEvaluateMs": 1.252,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 11057
+          },
+          {
+            "name": "story-library.js",
+            "parseAndEvaluateMs": 1.47,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 5892
+          },
+          {
+            "name": "experiments.js",
+            "parseAndEvaluateMs": 1.981,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14407
+          },
+          {
+            "name": "scene-input.js",
+            "parseAndEvaluateMs": 1.784,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6242
+          },
+          {
+            "name": "motion.js",
+            "parseAndEvaluateMs": 1.635,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4073
+          },
+          {
+            "name": "readable-values.js",
+            "parseAndEvaluateMs": 2.07,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4397
+          },
+          {
+            "name": "scene-inspector.js",
+            "parseAndEvaluateMs": 1.634,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 18803
+          },
+          {
+            "name": "module-registry.js",
+            "parseAndEvaluateMs": 1.729,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 13769
+          },
+          {
+            "name": "semantic-links.js",
+            "parseAndEvaluateMs": 1.166,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1968
+          },
+          {
+            "name": "continuation-metadata.js",
+            "parseAndEvaluateMs": 18.508,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 218274
+          },
+          {
+            "name": "inference-bindings.js",
+            "parseAndEvaluateMs": 1.295,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1440
+          },
+          {
+            "name": "expansion-bindings.js",
+            "parseAndEvaluateMs": 1.377,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 1726
+          },
+          {
+            "name": "symbol-bindings.js",
+            "parseAndEvaluateMs": 3.579,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12057
+          },
+          {
+            "name": "module-ports.js",
+            "parseAndEvaluateMs": 5.569,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 78306
+          },
+          {
+            "name": "duel-tools.js",
+            "parseAndEvaluateMs": 0.767,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 13926
+          },
+          {
+            "name": "scene-tools.js",
+            "parseAndEvaluateMs": 0.538,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 1371
+          },
+          {
+            "name": "playground-modules.js",
+            "parseAndEvaluateMs": 377.311,
+            "parseAndEvaluateCpuMs": 499,
+            "scriptBytes": 12525
+          },
+          {
+            "name": "model-data.js",
+            "parseAndEvaluateMs": 2.182,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5760
+          },
+          {
+            "name": "playground.js",
+            "parseAndEvaluateMs": 2.719,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 43202
+          },
+          {
+            "name": "workspace-links.js",
+            "parseAndEvaluateMs": 2.366,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 19916
+          },
+          {
+            "name": "workspace-panel.js",
+            "parseAndEvaluateMs": 1.557,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12038
+          },
+          {
+            "name": "workspace-store.js",
+            "parseAndEvaluateMs": 1.999,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 16645
+          },
+          {
+            "name": "workspace-runtime.js",
+            "parseAndEvaluateMs": 0.82,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6475
+          },
+          {
+            "name": "workspace-library.js",
+            "parseAndEvaluateMs": 0.664,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10715
+          },
+          {
+            "name": "story-links.js",
+            "parseAndEvaluateMs": 0.945,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10681
+          },
+          {
+            "name": "story-scenes.js",
+            "parseAndEvaluateMs": 0.843,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 15163
+          },
+          {
+            "name": "story-journey.js",
+            "parseAndEvaluateMs": 0.743,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 2179
+          },
+          {
+            "name": "calculation-flow.js",
+            "parseAndEvaluateMs": 1.108,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 8447
+          },
+          {
+            "name": "life-story.js",
+            "parseAndEvaluateMs": 2.548,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 31458
+          },
+          {
+            "name": "inference-previews.js",
+            "parseAndEvaluateMs": 0.69,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 12173
+          },
+          {
+            "name": "number-foundation-previews.js",
+            "parseAndEvaluateMs": 0.555,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 9730
+          },
+          {
+            "name": "spatial-foundation-previews.js",
+            "parseAndEvaluateMs": 0.571,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 9059
+          },
+          {
+            "name": "dynamics-extension-previews.js",
+            "parseAndEvaluateMs": 0.791,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6694
+          },
+          {
+            "name": "algebra-extension-previews.js",
+            "parseAndEvaluateMs": 0.698,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6866
+          },
+          {
+            "name": "algorithm-extension-previews.js",
+            "parseAndEvaluateMs": 0.506,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5557
+          },
+          {
+            "name": "distribution-extension-previews.js",
+            "parseAndEvaluateMs": 0.501,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5292
+          },
+          {
+            "name": "analysis-extension-previews.js",
+            "parseAndEvaluateMs": 0.464,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4619
+          },
+          {
+            "name": "discrete-extension-previews.js",
+            "parseAndEvaluateMs": 0.444,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4141
+          },
+          {
+            "name": "estimation-extension-previews.js",
+            "parseAndEvaluateMs": 0.458,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 3555
+          },
+          {
+            "name": "sampling-extension-previews.js",
+            "parseAndEvaluateMs": 0.522,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5972
+          },
+          {
+            "name": "design-extension-previews.js",
+            "parseAndEvaluateMs": 0.484,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6030
+          },
+          {
+            "name": "comparison-extension-previews.js",
+            "parseAndEvaluateMs": 0.506,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6353
+          },
+          {
+            "name": "number-extension-previews.js",
+            "parseAndEvaluateMs": 0.477,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4006
+          },
+          {
+            "name": "geometry-extension-previews.js",
+            "parseAndEvaluateMs": 0.576,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5104
+          },
+          {
+            "name": "number-insight-previews.js",
+            "parseAndEvaluateMs": 0.539,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5864
+          },
+          {
+            "name": "plane-geometry-previews.js",
+            "parseAndEvaluateMs": 0.561,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 7351
+          },
+          {
+            "name": "spatial-insight-previews.js",
+            "parseAndEvaluateMs": 0.515,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 6994
+          },
+          {
+            "name": "neural-bridge-previews.js",
+            "parseAndEvaluateMs": 0.458,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4115
+          },
+          {
+            "name": "information-bridge-previews.js",
+            "parseAndEvaluateMs": 0.446,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 4071
+          },
+          {
+            "name": "physics-bridge-previews.js",
+            "parseAndEvaluateMs": 0.472,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4512
+          },
+          {
+            "name": "essential-number-previews.js",
+            "parseAndEvaluateMs": 0.505,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 5610
+          },
+          {
+            "name": "essential-space-previews.js",
+            "parseAndEvaluateMs": 0.492,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 3723
+          },
+          {
+            "name": "essential-change-previews.js",
+            "parseAndEvaluateMs": 0.665,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 7172
+          },
+          {
+            "name": "measurement-geometry-previews.js",
+            "parseAndEvaluateMs": 0.519,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4486
+          },
+          {
+            "name": "measurement-models-previews.js",
+            "parseAndEvaluateMs": 0.434,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 3963
+          },
+          {
+            "name": "duel-previews.js",
+            "parseAndEvaluateMs": 0.408,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 2670
+          },
+          {
+            "name": "card-previews.js",
+            "parseAndEvaluateMs": 7.186,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 75023
+          },
+          {
+            "name": "concept-atlas.js",
+            "parseAndEvaluateMs": 1.003,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 24533
+          },
+          {
+            "name": "atlas-concept-routes.js",
+            "parseAndEvaluateMs": 2.932,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 15814
+          },
+          {
+            "name": "atlas-regions.js",
+            "parseAndEvaluateMs": 2.614,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25741
+          },
+          {
+            "name": "atlas-topography.js",
+            "parseAndEvaluateMs": 1.505,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 4977
+          },
+          {
+            "name": "atlas-landscape.js",
+            "parseAndEvaluateMs": 2.118,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14869
+          },
+          {
+            "name": "atlas-explorer.js",
+            "parseAndEvaluateMs": 1.889,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 25647
+          },
+          {
+            "name": "math-notation.js",
+            "parseAndEvaluateMs": 6.623,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 55753
+          },
+          {
+            "name": "math-index.js",
+            "parseAndEvaluateMs": 1.874,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 49383
+          },
+          {
+            "name": "math-index-data.js",
+            "parseAndEvaluateMs": 177.924,
+            "parseAndEvaluateCpuMs": 172,
+            "scriptBytes": 7359115
+          },
+          {
+            "name": "atlas-search.js",
+            "parseAndEvaluateMs": 2,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 10796
+          },
+          {
+            "name": "learning-order.js",
+            "parseAndEvaluateMs": 1.408,
+            "parseAndEvaluateCpuMs": 15,
+            "scriptBytes": 8468
+          },
+          {
+            "name": "formula-data.js",
+            "parseAndEvaluateMs": 16.923,
+            "parseAndEvaluateCpuMs": 16,
+            "scriptBytes": 3152288
+          },
+          {
+            "name": "math-display.js",
+            "parseAndEvaluateMs": 1.957,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 2490
+          },
+          {
+            "name": "subject-inventory-data.js",
+            "parseAndEvaluateMs": 5.231,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 184977
+          },
+          {
+            "name": "subject-inventory.js",
+            "parseAndEvaluateMs": 1.737,
+            "parseAndEvaluateCpuMs": 0,
+            "scriptBytes": 14445
+          }
+        ],
+        "otherScriptParseAndEvaluateMs": 712.349,
+        "otherScriptParseAndEvaluateCpuMs": 889,
+        "indexHydrationMs": 141.588,
+        "indexHydrationCpuMs": 173,
+        "atlasInitializationMs": 21.167,
+        "atlasInitializationCpuMs": 47,
+        "subjectInitializationMs": 8.603,
+        "subjectInitializationCpuMs": 0,
+        "searchInitializationMs": 34.656,
+        "searchInitializationCpuMs": 31,
+        "firstUnifiedQueries": [
+          {
+            "query": "+",
+            "milliseconds": 17.686,
+            "cpuMs": 31,
+            "results": 100
+          },
+          {
+            "query": "δ",
+            "milliseconds": 10.572,
+            "cpuMs": 0,
+            "results": 18
+          },
+          {
+            "query": "μ",
+            "milliseconds": 7.63,
+            "cpuMs": 46,
+            "results": 25
+          },
+          {
+            "query": "R",
+            "milliseconds": 5.835,
+            "cpuMs": 0,
+            "results": 39
+          },
+          {
+            "query": "n",
+            "milliseconds": 8.086,
+            "cpuMs": 16,
+            "results": 100
+          },
+          {
+            "query": "x̄",
+            "milliseconds": 101.951,
+            "cpuMs": 125,
+            "results": 17
+          },
+          {
+            "query": "⊆",
+            "milliseconds": 11.818,
+            "cpuMs": 32,
+            "results": 10
+          },
+          {
+            "query": "∑",
+            "milliseconds": 6.832,
+            "cpuMs": 0,
+            "results": 61
+          },
+          {
+            "query": "entropy",
+            "milliseconds": 36.121,
+            "cpuMs": 62,
+            "results": 100
+          },
+          {
+            "query": "confidence interval",
+            "milliseconds": 19.153,
+            "cpuMs": 16,
+            "results": 42
+          },
+          {
+            "query": "sampling",
+            "milliseconds": 25.828,
+            "cpuMs": 31,
+            "results": 66
+          },
+          {
+            "query": "meet",
+            "milliseconds": 37.092,
+            "cpuMs": 47,
+            "results": 100
+          },
+          {
+            "query": "temperature",
+            "milliseconds": 20.332,
+            "cpuMs": 15,
+            "results": 100
+          },
+          {
+            "query": "sigmoid",
+            "milliseconds": 29.236,
+            "cpuMs": 32,
+            "results": 3
+          },
+          {
+            "query": "p-value",
+            "milliseconds": 15.692,
+            "cpuMs": 15,
+            "results": 4
+          },
+          {
+            "query": "not a known term",
+            "milliseconds": 20.198,
+            "cpuMs": 32,
+            "results": 25
+          }
+        ],
+        "repeatedUnifiedQueryMedianMs": 19.939,
+        "repeatedUnifiedQueryMaximumMs": 93.086,
+        "firstSymbolCatalogMs": 17.379,
+        "firstSymbolCatalogCpuMs": 31,
+        "counts": {
+          "cards": 357,
+          "sources": 376,
+          "coverageRows": 462,
+          "referenceEntries": 3443,
+          "referenceCardUses": 14606,
+          "referenceUsageContexts": 21695,
+          "symbolForms": 1420,
+          "symbolMeanings": 2149,
+          "formulaRecords": 357,
+          "subjectConcepts": 295
+        },
+        "indexJSONDecomposition": {
+          "compactPayloadBytes": 7356096,
+          "entryContentWithoutUsesBytes": 2157854,
+          "serializedUseArraysBytes": 5157004,
+          "note": "Serialized component sizes are diagnostic estimates, not independently loadable files."
+        }
+      },
+      "production": {
+        "bootstrapMs": 1202.625,
+        "bootstrapCpuMs": 1344,
+        "timedVmCalls": 1,
+        "sourceBytes": 24270624,
+        "runtimeCompilationGuard": true,
+        "scope": "Built concatenated inline script prefix through header search, before storage and main-view mounting; Node/V8 diagnostic, not the acceptance gate or browser qualification."
+      }
+    }
+  ]
+}

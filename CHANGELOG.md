@@ -1,5 +1,18 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Add a local Duel Lab beside the existing game-theory introduction: an original
+  sponge arena, Throw/Step decisions, exact backward induction, readable action
+  comparisons, a decision-table Graph view and a reproducible recorded trial.
+  The catalog reaches 357 cards and 1,789 worked examples; all 192 guided cards
+  remain unchanged.
+- Reuse the shared model host, number pacing, pins and animation clock. Register
+  the duel tool independently of its model and views; validate narrowed replay
+  bounds and conceal outcomes before the recorded throw. Open the lab first
+  with a current-setup story and formulas available underneath.
+- Add linked terms and notation to the prepared index. Attribute the checked
+  Yale rule inspiration while recording that the supplied video was not
+  retrieved. Keep independent and device review open and the live site unchanged.
+
 - Add six local quantitative measurement lessons: Euclidean distance, metric
   neighborhoods, polar coordinates, dimensional analysis, calibration error and
   exact bounded area propagation. Two families share the existing host, controls,

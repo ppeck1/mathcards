@@ -1,0 +1,609 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:sponge-duel:case-3", "id": "math:example:sponge-duel:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:sponge-duel", "example_id": "math:example:sponge-duel:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "13fc32d88e7cd3ea39f42bb10f62376b9faa02a635d8af6170c4938b2325dea4", "source_revision": "0.1.0-draft", "upstream_content_sha256": "c58d68c4d3f102f0c71c7b99acbcca4f51b1b0b3a85f2c58290f2b2a4ea8122a"}, "purpose": "When is getting closer worth giving the next decision away?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "c58d68c4d3f102f0c71c7b99acbcca4f51b1b0b3a85f2c58290f2b2a4ea8122a", "status": "draft", "title": "Both actions can be exactly optimal", "topics": ["mathematics", "game-theory", "probability", "algorithms", "sponge duel", "finite duel", "step or throw", "duel backward induction"], "type": "reference", "updated": "2026-11-13T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Both actions can be exactly optimal
+
+Parent card: math:concept:sponge-duel; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:sponge-duel; revision 0.1.0-draft. Setting: Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A. Expression: $\begin{gathered}p_A(d)=\frac{r_A}{r_A+d},\quad p_B(d)=\frac{r_B}{r_B+d},\quad T_i(d)=p_i(d),\\ V_i(0)=1,\quad S_i(d)=1-V_j(d-1),\quad V_i(d)=\max\{T_i(d),S_i(d)\}\quad(d\ge1),\\ P_A=\begin{cases}V_i(d)&i=A\\1-V_i(d)&i=B\end{cases},\quad P_B=1-P_A.\end{gathered}$. Conditions required for a defined value (a case may test their violation): The cited alternating-duel rules give each player one throw and a choice between acting now or approaching. This adaptation uses harmless sponges and a finite lane. After the first miss, the other player can approach to certain contact success; the sandbox resolves that continuation without a second random draw. The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements. The finite decision state has a whole-number gap from 0 to 12. At contact the mover’s value is one. For a positive gap both Throw and Step are evaluated against optimal continuation. An action-value tie is detected exactly and both actions remain optimal. The deterministic suggested policy selects Throw at a tie. The replay seed is an identifier. The replay cursor counts revealed actions; it cannot run past the recorded first throw. Saved future outcomes are concealed before that throw is revealed. The two optimal winning probabilities sum to one. Immediate hit probabilities p_A and p_B describe different potential throws and need not sum to one. Scope: This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.
+
+Case unit math:example:sponge-duel:case-3. Setting: Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A. Inputs: {"A half-hit distance, board steps": 1.5, "B half-hit distance, board steps": 4, "First player": "Player A", "Opening gap, board steps": 3, "Recorded throw": "None", "Revealed actions": 0, "Trial identifier": 7}. Result: {"approximate": "0.3333333333333333", "exact": "1/3"}. Limits: This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.
+
+## Complete worked case
+
+- id: math:example:sponge-duel:case-3
+- title: Both actions can be exactly optimal
+- role: applied_model
+- question: When is getting closer worth giving the next decision away?
+- setting: Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A.
+- assumptions:
+  - The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.
+  - Both decision tables use exact rational backward induction. The primary probability always names Player A.
+- inputs:
+  - A half-hit distance, board steps: 1.5
+  - B half-hit distance, board steps: 4
+  - Opening gap, board steps: 3
+  - First player: Player A
+  - Trial identifier: 7
+  - Revealed actions: 0
+  - Recorded throw: None
+- steps:
+  - Item:
+    - index: 1
+    - expression: T_A(3)=\frac{1.5}{1.5+3}=\frac13
+    - reason: A fractional half-hit distance is allowed; it is not a fractional board move.
+  - Item:
+    - index: 2
+    - expression: S_A(3)=1-\frac23=\frac13
+    - reason: The opponent continuation gives the same value.
+  - Item:
+    - index: 3
+    - expression: V_A(3)=\frac13
+    - reason: Both actions are optimal. The suggested policy chooses Throw only to settle its displayed convention.
+- result:
+  - exact: 1/3
+  - approximate: 0.3333333333333333
+- interpretation: This is exact indifference, not a near-tie caused by rounded decimals. Choosing Step would preserve the same optimal value.
+- independent check:
+  - method: Independent global-A Fraction max/min recursion, checked separately from the mover-perspective runtime and deterministic trial hash.
+  - expected: A optimal probability 1/3; action throw.
+- limits: This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.
+- preset:
+  - rA: 1.5
+  - rB: 4
+  - start: 3
+  - first: a
+  - seed: 7
+  - cursor: 0
+  - shot: none
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived with independent numerical oracle; independent human review pending
+  - external source refs:
+    []
+- conditions to check:
+  - The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.
+  - An action-value tie is detected exactly and both actions remain optimal. The deterministic suggested policy selects Throw at a tie.
+  - Read the theoretical probability separately from any recorded trial outcome.
+
+## Written exploration recipe
+
+- component id: component:sponge-duel
+- renderer id: sponge-duel-visual-model
+- renderer version: 1
+- model id: sponge-duel-visual-model
+- model revision: 1
+- expression id: ast:sponge-duel:expression
+- interaction status: implemented
+- description: A finite sequential game can be solved by backward induction: begin at the last possible decision and compare complete continuations at each earlier state. In this original sponge model, the current mover’s throw value is the immediate hit probability, while the step value is one minus the other player’s optimal value at the next smaller gap. The maximum gives the current mover’s optimal winning probability. The main readout always converts that value to Player A’s perspective. A seeded trial can have a different winner without changing the optimal-continuation probability retained at its last decision. Exact action-value ties make both choices optimal; the suggested policy chooses Throw as a convention.
+- controls:
+  - Item:
+    - id: rA
+    - type: number
+    - default: 6
+    - min: 1
+    - max: 12
+    - step: 0.25
+  - Item:
+    - id: rB
+    - type: number
+    - default: 4
+    - min: 1
+    - max: 12
+    - step: 0.25
+  - Item:
+    - id: start
+    - type: number
+    - default: 12
+    - min: 0
+    - max: 12
+    - step: 1
+  - Item:
+    - id: first
+    - type: enum
+    - default: a
+    - values:
+      - a
+      - b
+    - value labels:
+      - a: A takes the first turn
+      - b: B takes the first turn
+  - Item:
+    - id: seed
+    - type: number
+    - default: 7
+    - min: 1
+    - max: 65535
+    - step: 1
+  - Item:
+    - id: cursor
+    - type: number
+    - default: 0
+    - min: 0
+    - max: 13
+    - step: 1
+  - Item:
+    - id: shot
+    - type: enum
+    - default: none
+    - values:
+      - none
+      - d0
+      - d1
+      - d2
+      - d3
+      - d4
+      - d5
+      - d6
+      - d7
+      - d8
+      - d9
+      - d10
+      - d11
+      - d12
+    - value labels:
+      - none: No throw recorded
+      - d0: Throw at separation 0
+      - d1: Throw at separation 1
+      - d2: Throw at separation 2
+      - d3: Throw at separation 3
+      - d4: Throw at separation 4
+      - d5: Throw at separation 5
+      - d6: Throw at separation 6
+      - d7: Throw at separation 7
+      - d8: Throw at separation 8
+      - d9: Throw at separation 9
+      - d10: Throw at separation 10
+      - d11: Throw at separation 11
+      - d12: Throw at separation 12
+- expected cases:
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.5555555555555556
+  - Item:
+    - input:
+      - rA: 8
+      - rB: 2
+      - start: 5
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.6666666666666666
+  - Item:
+    - input:
+      - rA: 8
+      - rB: 2
+      - start: 4
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.6666666666666666
+  - Item:
+    - input:
+      - rA: 1.5
+      - rB: 4
+      - start: 3
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.3333333333333333
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 0
+      - first: b
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 1
+      - cursor: 1
+      - shot: d12
+    - status: valid
+    - output: 0.5555555555555556
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 2
+      - cursor: 1
+      - shot: d12
+    - status: valid
+    - output: 0.5555555555555556
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 4
+      - shot: d5
+    - status: valid
+    - output: 0.5555555555555556
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: d5
+    - status: valid
+    - output: 0.5555555555555556
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 8
+      - shot: d5
+    - status: valid
+    - output: 0.5555555555555556
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 13
+      - shot: d0
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: b
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.5454545454545454
+  - Item:
+    - input:
+      - rA: 12
+      - rB: 12
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.5
+  - Item:
+    - input:
+      - rA: 1
+      - rB: 1
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.5
+  - Item:
+    - input:
+      - rA: 1.1
+      - rB: 2.2
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.3548387096774194
+  - Item:
+    - input:
+      - rA: 1.2345678901234567
+      - rB: 9.876543210987654
+      - start: 6
+      - first: b
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: valid
+    - output: 0.2882562277349261
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 65535
+      - cursor: 1
+      - shot: d12
+    - status: valid
+    - output: 0.5555555555555556
+  - Item:
+    - input:
+      - rA: 0
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 13
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: false
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: null
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: -1
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 13
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 1.5
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: c
+      - seed: 7
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 0
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 65536
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 1.5
+      - cursor: 0
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: -1
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 14
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0.5
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: d13
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: d00
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: D1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 4
+      - first: a
+      - seed: 7
+      - cursor: 0
+      - shot: d5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 13
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 12
+      - first: a
+      - seed: 7
+      - cursor: 9
+      - shot: d5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 0
+      - first: a
+      - seed: 7
+      - cursor: 1
+      - shot: none
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - rA: 6
+      - rB: 4
+      - start: 0
+      - first: a
+      - seed: 7
+      - cursor: 1
+      - shot: d0
+    - status: valid
+    - output: 1.0
+- compute: \begin{gathered}p_A(d)=\frac{r_A}{r_A+d},\quad p_B(d)=\frac{r_B}{r_B+d},\quad T_i(d)=p_i(d),\\ V_i(0)=1,\quad S_i(d)=1-V_j(d-1),\quad V_i(d)=\max\{T_i(d),S_i(d)\}\quad(d\ge1),\\ P_A=\begin{cases}V_i(d)&i=A\\1-V_i(d)&i=B\end{cases},\quad P_B=1-P_A.\end{gathered}
+- numeric tolerance: 1e-12
+- invariants:
+  - The primary output equals aWin, and aWin plus bWin equals one.
+  - At contact, the current mover value is one and the step value is undefined.
+  - Exact action ties make both actions optimal while the suggested policy chooses Throw.
+  - Before the recorded first throw is revealed, its draw, hit and winner remain absent.
+  - A miss resolves the guaranteed contact continuation without a second random sample.
+- limits:
+  - This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.
+- fallback: Pause and inspect the two decision tables, fixed-scale action-value graph, five worked cases and searchable definitions. Manual actions and replay are separate from the theoretical readout.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:duel:yale-handout. [Yale ECON 159 · Discussion of the duel, 2007 handout](https://oyc.yale.edu/sites/default/files/discussion_of_duel_0.pdf). Locator: Rules of the alternating duel. The sponge setting, discrete board, accuracy curves, interface and examples are original adaptations.. Verification: Primary source inspected by the coordinating agent in this session. Independent teaching review remains pending.. Rights: Brief factual paraphrase only. No source media, exercise text or diagram reproduced.
+
+- Source ID: source:duel:yale-lecture. [Yale ECON 159 · Lecture 16 primary course page](https://oyc.yale.edu/economics/econ-159/lecture-16). Locator: Course context for sequential choices and the duel. No transcript or footage is copied.. Verification: Primary course page inspected by the coordinating agent. No claim is made about the identity of the separately supplied video.. Rights: Original explanations and code-native artwork.
+
+- Source ID: source:duel:yale-exam. [Yale ECON 159 · Final exam solutions, 2007, page 2](https://oyc.yale.edu/sites/default/files/final_exam_2007_solutions_0.pdf#page=2). Locator: A comparison that assumes the opponent throws is not substituted for this model’s full optimal continuation recurrence.. Verification: Primary solution inspected by the coordinating agent. Its particular assumptions are not generalized into a universal policy.. Rights: No exercise or solution text reproduced.
+
+- Source ID: source:duel:original-model. [Original finite sponge-duel model and worked cases](). Locator: src/sponge-duel.js; content/cards/sponge-duel.json; exact probability curves, finite backward induction, deterministic replay and original graphics.. Verification: Original mathematical construction with independent rational numerical fixtures; independent mathematical and teaching review remains pending.. Rights: Originally authored scenarios, calculations and code-native visuals; no copied media or transcript.

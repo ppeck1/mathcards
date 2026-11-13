@@ -1,5 +1,8 @@
 # Measurement and distance expansion matrix
 
+Historical checkpoint: local commit `b1bb38b` (2026-11-13). The subsequent
+[Duel Lab matrix](DUEL_LAB_MATRIX.md) records the current extension.
+
 Local expansion. The live site remains unchanged. This document describes six new quantitative draft lessons, separate from the earlier eight-book checkpoint. The completed build passes the automated checks below; independent and device review remain separate.
 
 | Lesson | Connected story and mathematical scope | What the visuals must measure | Conditions and limits | Build status |

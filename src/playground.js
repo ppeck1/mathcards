@@ -24,6 +24,20 @@
     }
     active.delete(value);return result;
   }
+  // A tool may narrow a declared replay, never change its parameter or bounds.
+  function resolveReplay(module,parameters,request){
+    try{
+      const declared=copyViewData(module?.replay),path=copyViewData(request===undefined?declared:request);
+      if(!declared||!path||Array.isArray(path)||Object.keys(path).some(key=>!['key','from','to','mode'].includes(key)))return null;
+      if(path.key!==declared.key||path.mode!=='once'||declared.mode!=='once'||!Number.isFinite(path.from)||!Number.isFinite(path.to)||path.from>=path.to||path.from<declared.from||path.to>declared.to)return null;
+      if(!module.controls?.some(control=>control.key===path.key&&control.type!=='select'))return null;
+      for(const value of [path.from,path.to]){
+        const candidate={...parameters,[path.key]:value},checked=module.validateParams(candidate);
+        if(!checked?.valid||checked.parameters?.[path.key]!==value)return null;
+      }
+      return {key:path.key,from:path.from,to:path.to,mode:'once'};
+    }catch{return null;}
+  }
   function moduleFor(id){const entry=globalThis.AtlasModules?.get(id);if(!entry)throw new RangeError('Unknown playground module: '+id);return entry;}
   function controlMarkup(field,p,slot){
     const id=slot+'-'+field.key,label=field.label+(field.unit?' · '+field.unit:''),value=p[field.key];
@@ -47,13 +61,15 @@
     }
     if (current.nodeType === 3) { if (!options.preserveText && current.nodeValue !== next.nodeValue) current.nodeValue = next.nodeValue; return; }
     if (current.nodeType !== 1) return;
+    const preserveOpen=current.nodeName==='DETAILS'&&next.nodeName==='DETAILS'&&current.namespaceURI==='http://www.w3.org/1999/xhtml'&&next.namespaceURI==='http://www.w3.org/1999/xhtml'&&next.hasAttribute('data-preserve-open');
     for (const attr of Array.from(current.attributes)) if (!next.hasAttribute(attr.name)) {
+      if(preserveOpen&&attr.name==='open')continue;
       // StoryLinks owns this state. Keep it on a semantic SVG mark so the
       // next paint does not remove and reapply its highlight on every frame.
       if(attr.name==='data-story-active'&&current.namespaceURI==='http://www.w3.org/2000/svg'&&next.hasAttribute('data-story-part'))continue;
       current.removeAttribute(attr.name);
     }
-    for (const attr of Array.from(next.attributes)) if (current.getAttribute(attr.name) !== attr.value) current.setAttribute(attr.name, attr.value);
+    for (const attr of Array.from(next.attributes)) if (!(preserveOpen&&attr.name==='open')&&current.getAttribute(attr.name) !== attr.value) current.setAttribute(attr.name, attr.value);
     let i = 0;
     while (i < next.childNodes.length || i < current.childNodes.length) {
       const a = current.childNodes[i], b = next.childNodes[i];
@@ -85,7 +101,7 @@
     const surface=root.querySelector('.lab-surface'), selected=module.sweeps.map(field=>[field.key,field.label,field.min,field.max,field.direction||1]), stories=module.experiments||[];
     const compactMedia=matchMedia('(max-width:600px)');
     const reducedMedia=matchMedia('(prefers-reduced-motion:reduce)');
-    let view=module.defaultView, explicitView=false, camera=.65, restoringView=false;
+    let view=module.defaultView, explicitView=false, camera=.65, restoringView=false,replayPath=null;
     let pinned=null, playing=false, pausedMode=false, frame=0, last=0, direction=1, speed=1, disposed=false, interacting=false;
     let sweep=selected.find(field=>field[0]===module.primarySweep)||selected[0], lastAnnounced=0, selectedStory=stories[0], prediction=null, phase='ready', storyPath=null, scalePath=null, lessonElapsed=0, sweepPosition=null;
     let focused=false, focusReturn=null, originalOverflow='', inertElements=[];
@@ -291,7 +307,7 @@
     function startMotion(mode) {
       if(!sweep)return;
       follower.setTarget(p,{immediate:true});
-      if(sweepPosition===null||pausedMode!==mode)sweepPosition=Number(p[mode==='once'?module.replay.key:sweep[0]]);
+      if(sweepPosition===null||pausedMode!==mode)sweepPosition=Number(p[mode==='once'?(replayPath||module.replay).key:sweep[0]]);
       playing=mode;pausedMode=false;last=performance.now();root.dataset.motion='playing';
       playButton.textContent='Ⅱ Pause';playButton.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);
     }
@@ -316,7 +332,7 @@
           p[path.key]=legalValue(path.key,path.from+(path.to-path.from)*eased);
           if(t===1){Object.assign(p,storyPath.finish);pause(false);pausedMode=false;phase='complete';paintStory();draw(true,true,true);return;}
         }else if(playing==='once'){
-          const path=module.replay,t=Math.min(1,(sweepPosition-path.from)/(path.to-path.from)+elapsed/9000);
+          const path=replayPath||module.replay,t=Math.min(1,(sweepPosition-path.from)/(path.to-path.from)+elapsed/9000);
           sweepPosition=path.from+(path.to-path.from)*t;p[path.key]=legalValue(path.key,sweepPosition);
           if(t===1){pause(false);pausedMode=false;draw(true,true,true);return;}
         }else{
@@ -408,11 +424,11 @@
     compactMedia.addEventListener('change',resize);document.addEventListener('visibilitychange',visibility);document.addEventListener('pointerup',endRange);document.addEventListener('pointercancel',endRange);
     reducedMedia.addEventListener('change',reducedChanged);
     const inspectorHost=document.createElement('div');stage.after(inspectorHost);
-    inspector=module.inspector?.(inspectorHost,{readable:Readable,models:M,reducedMotion:()=>reducedMedia.matches,onViewChange:()=>{if(disposed||restoringView||!usesInspector())return;if(!inspector?.paintView?.(stage))paint(root.dataset.motion==='paused');},onParameters:next=>{if(restoringView)return;manual();Object.assign(p,next);draw(true,true);},onReplay:()=>{if(restoringView||!module.replay)return;manual();scalePath=null;sweep=selected.find(field=>field[0]===module.replay.key)||selected[0];direction=1;Object.assign(p,{[module.replay.key]:reducedMedia.matches?module.replay.to:module.replay.from});draw(true,true,true);if(!reducedMedia.matches)startMotion('once');}});
+    inspector=module.inspector?.(inspectorHost,{readable:Readable,models:M,reducedMotion:()=>reducedMedia.matches,onViewChange:()=>{if(disposed||restoringView||!usesInspector())return;if(!inspector?.paintView?.(stage))paint(root.dataset.motion==='paused');},onParameters:next=>{if(restoringView)return;manual();Object.assign(p,next);draw(true,true);},onReplay:request=>{if(restoringView||!module.replay)return false;const path=resolveReplay(module,p,request);if(!path)return false;manual();replayPath=path;scalePath=null;sweep=selected.find(field=>field[0]===path.key)||selected[0];direction=1;sweepPosition=path.from;Object.assign(p,{[path.key]:reducedMedia.matches?path.to:path.from});draw(true,true,true);if(!reducedMedia.matches)startMotion('once');return true;}});
     if(!inspector)inspectorHost.hidden=true;
     root.querySelector('[data-capture]').disabled=typeof onCapture!=='function';
     paintStory();draw();
     return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){dataDetails.ontoggle=null;setFocus(false);disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
   }
-  return Object.freeze({mount,markup,renderInto:updateScene});
+  return Object.freeze({mount,markup,renderInto:updateScene,resolveReplay});
 });

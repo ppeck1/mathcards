@@ -1,5 +1,9 @@
 # Measurement expansion validation
 
+Historical checkpoint: local commit `b1bb38b` (2026-11-13). Counts, hashes and
+measurements below describe that measurement-only build. The subsequent
+[Duel Lab validation](DUEL_LAB_VALIDATION.md) records the current extension.
+
 Date: 2026-11-13. Local branch: `codex/local-roadmap-completion`.
 This extension follows the ten essential lessons committed as `290e8d8`.
 Authoring, generation and automated checks remain local. The user requested

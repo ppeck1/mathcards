@@ -42,6 +42,21 @@ An inspector may provide `paintView(container)` for a cheap view-only update;
 return true when handled, or false to let the host render normally. The host
 does not depend on a particular camera or mathematical topic.
 
+`src/scene-tools.js` registers trusted domain adapters before falling back to the
+ordinary scene inspector. The sponge-duel adapter supplies Step/Throw/Best move,
+recorded-turn replay and view-only odds/log toggles. It calls host callbacks;
+the pure model validates every action, and the shared host retains ownership of
+parameters, saved state, clock, announcements and cleanup. No lesson-specific
+action handler queries another slot or starts its own timer.
+
+A replay request may narrow a module's installed numeric replay path. The host
+accepts only the installed key, finite increasing bounds inside that path,
+`mode: once`, and endpoints that validate against the current parameters. This
+lets a recorded duel replay exactly its revealed actions, without extending a
+short round to the full board length. The request and clock state are private
+to each mounted instance. `rA`/`rB` accuracy sweeps remain continuous; players,
+trial IDs, recorded throws and turn counts remain discrete.
+
 Sharing a space does not imply sharing a mathematical variable. A parameter named
 `time` in two modules can have different units, domains, and interpretations.
 The workbench supports one explicit, visible A → B or B → A connection through

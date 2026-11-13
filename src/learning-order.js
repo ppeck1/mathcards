@@ -357,6 +357,7 @@
   "fractal-geometry",
   "game-of-life",
   "game-theory",
+  "sponge-duel",
   "catastrophe-theory"
 ]);
   const ranks=new Map(slugs.map((slug,i)=>[slug,i]));

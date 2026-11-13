@@ -31,6 +31,28 @@ const essentialChangeIntegration = JSON.parse(
     'utf8'
   )
 );
+const duelTextOnly = { 'sponge-duel': ['p_i', 'V_j', 'i', 'j'] };
+const duelIntegration = JSON.parse(
+  fs.readFileSync(new URL('../content/planning/duel-integration.json', import.meta.url), 'utf8')
+);
+
+test('duel text-only bindings are exactly the declared indexed functions and player labels', () => {
+  assert.deepEqual(
+    Object.fromEntries(
+      Object.entries(duelIntegration.bindings).map(([slug, bindings]) => [
+        slug,
+        Object.entries(bindings)
+          .filter(([, keys]) => !keys.length)
+          .map(([token]) => token)
+      ])
+    ),
+    duelTextOnly
+  );
+  for (const [token, keys] of Object.entries(duelIntegration.bindings['sponge-duel'])) {
+    assert.deepEqual(Symbols.keysFor('sponge-duel', token), keys);
+    assert.deepEqual(Metadata.bindings['sponge-duel'][token], keys);
+  }
+});
 
 test('essential-change text-only exceptions exactly match declared fixed or bound symbols', () => {
   assert.deepEqual(
@@ -145,6 +167,8 @@ test('every mapped canonical grammar token resolves to an actual rendered quanti
   }))
     for (const token of tokens) textOnly.add(slug + ':' + token);
   for (const [slug, tokens] of Object.entries(essentialChangeTextOnly))
+    for (const token of tokens) textOnly.add(slug + ':' + token);
+  for (const [slug, tokens] of Object.entries(duelTextOnly))
     for (const token of tokens) textOnly.add(slug + ':' + token);
   let mapped = 0,
     unmapped = 0,

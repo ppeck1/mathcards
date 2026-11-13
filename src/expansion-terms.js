@@ -30,7 +30,8 @@
       node ? require('./essential-space-terms.js') : root.AtlasEssentialSpaceTerms,
       node ? require('./essential-change-terms.js') : root.AtlasEssentialChangeTerms,
       node ? require('./measurement-geometry-terms.js') : root.AtlasMeasurementGeometryTerms,
-      node ? require('./measurement-models-terms.js') : root.AtlasMeasurementModelsTerms
+      node ? require('./measurement-models-terms.js') : root.AtlasMeasurementModelsTerms,
+      node ? require('./duel-terms.js') : root.AtlasDuelTerms
     );
   if (node) module.exports = api;
   root.AtlasExpansionTerms = api;
@@ -65,7 +66,8 @@
     EssentialSpace,
     EssentialChange,
     MeasurementGeometry,
-    MeasurementModels
+    MeasurementModels,
+    Duel
   ) {
     'use strict';
     const entries = new Map(),
@@ -99,7 +101,8 @@
       EssentialSpace,
       EssentialChange,
       MeasurementGeometry,
-      MeasurementModels
+      MeasurementModels,
+      Duel
     ].filter(Boolean)) {
       for (const entry of provider.entries) {
         const previous = entries.get(entry.id),

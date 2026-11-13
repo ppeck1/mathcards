@@ -1,9 +1,9 @@
 /* Installed learning modules adapt to one host contract. No module owns a clock. */
 (function(root,factory){
   const node=typeof module==='object'&&module.exports;
-  const api=factory(node?require('./module-registry.js'):root.AtlasModuleRegistry,node?require('./models.js'):root.AtlasModels,node?require('./model-registry.js'):root.AtlasModelRegistry,node?require('./visuals.js'):root.AtlasVisuals,node?require('./spatial.js'):root.AtlasSpatial,node?require('./experiments.js'):root.AtlasExperiments,node?require('./story-library.js'):root.AtlasStoryLibrary,node?require('./scene-inspector.js'):root.AtlasSceneInspector,node?null:root.AtlasCatalog,node?require('./symbol-bindings.js'):root.AtlasSymbolBindings,node?require('./module-graphs.js'):root.AtlasModuleGraphs,node?require('./module-ports.js'):root.AtlasModulePorts,node?require('./continuation-metadata.js'):root.AtlasContinuationMetadata);
+  const api=factory(node?require('./module-registry.js'):root.AtlasModuleRegistry,node?require('./models.js'):root.AtlasModels,node?require('./model-registry.js'):root.AtlasModelRegistry,node?require('./visuals.js'):root.AtlasVisuals,node?require('./spatial.js'):root.AtlasSpatial,node?require('./experiments.js'):root.AtlasExperiments,node?require('./story-library.js'):root.AtlasStoryLibrary,node?require('./scene-inspector.js'):root.AtlasSceneInspector,node?null:root.AtlasCatalog,node?require('./symbol-bindings.js'):root.AtlasSymbolBindings,node?require('./module-graphs.js'):root.AtlasModuleGraphs,node?require('./module-ports.js'):root.AtlasModulePorts,node?require('./continuation-metadata.js'):root.AtlasContinuationMetadata,node?require('./scene-tools.js'):root.AtlasSceneTools);
   if(node)module.exports=api;root.AtlasModules=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(Registry,M,D,V,S,Experiments,Stories,Inspector,Catalog,Symbols,Graphs,Ports,Continuation){
+})(typeof globalThis!=='undefined'?globalThis:this,function(Registry,M,D,V,S,Experiments,Stories,Inspector,Catalog,Symbols,Graphs,Ports,Continuation,SceneTools){
   'use strict';
   const registry=Registry.createRegistry();
   const numeric=(key,label,min,max,extra={})=>({key,label,min,max,type:'number',...extra});
@@ -67,9 +67,9 @@
       canInterpolate:(a,b)=>M.evaluate(id,a).valid&&M.evaluate(id,b).valid&&controls.every(field=>!field.discrete||a[field.key]===b[field.key])&&(id!=='real-logarithm'||(a.base-1)*(b.base-1)>0)&&(typeof meta.canInterpolate!=='function'||meta.canInterpolate(a,b)),
       referenceWeight:(p,r)=>id==='real-logarithm'?Math.abs(p.argument||0):Math.max(Math.abs(r.output||0),Math.abs(r.intermediate||0),Math.abs(p.x||0)),
       primarySweep:primary,shareScale:id!=='derivative',
-      inspector:Inspector.supported(id)?(host,options)=>Inspector.mount(host,{...options,slug:id}):undefined,
-      validateInspectorState:state=>Inspector.validateState(id,state),
-      replay: id==='chaos-theory'?{key:'generation',from:0,to:36,mode:'once'}:null
+      inspector:SceneTools?.supported(id)?(host,options)=>SceneTools.mount(host,{...options,slug:id}):Inspector.supported(id)?(host,options)=>Inspector.mount(host,{...options,slug:id}):undefined,
+      validateInspectorState:state=>SceneTools?.supported(id)?SceneTools.validateState(id,state):Inspector.validateState(id,state),
+      replay: meta.replay||(id==='chaos-theory'?{key:'generation',from:0,to:36,mode:'once'}:null)
     });
   }
   return Object.freeze({...registry,symbolKeys});

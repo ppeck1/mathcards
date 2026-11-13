@@ -79,6 +79,21 @@ Story text, calculation stages and scene marks use declared quantity keys via
 An operator or logical binder need not have an invented geometric counterpart.
 The host's readable-value pacer keeps numbers legible while the scene changes.
 
+`src/scene-tools.js` selects trusted, scoped interaction adapters for providers
+whose actions need more than ordinary sliders. The sponge-duel adapter in
+`src/duel-tools.js` calls the pure model's validated actions through the host;
+it owns no timer, random source or second parameter store. Recorded throws,
+trial IDs and replay positions remain ordinary saved parameters. A replay may
+narrow the installed scalar replay interval after both endpoints validate;
+each slot retains its own interval and shared-clock lifecycle.
+
+Stories may declare `presentation.playgroundFirst` to start with a single open
+sandbox and offer the guided text/formulas below it. The optional story mounts
+when opened and is destroyed when closed. `AtlasStoryLibrary.forParameters`
+copies a valid current setup into that guide and ends its declared numerical
+timeline at the chosen input, without changing the authored story. This is a
+presentation choice shared by the host, not a separate simulation application.
+
 ## Discovery and reference
 
 `concept-atlas.js` and `atlas-regions.js` own the atlas memberships. Topography
