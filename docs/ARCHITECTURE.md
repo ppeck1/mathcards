@@ -94,6 +94,16 @@ copies a valid current setup into that guide and ends its declared numerical
 timeline at the chosen input, without changing the authored story. This is a
 presentation choice shared by the host, not a separate simulation application.
 
+The `strategy` family installs mixed-strategy and repeated-game experiments
+through `src/strategic-games.js`. `src/strategy-visuals.js` is a pure SVG/table
+layer; stories, terms, previews and canonical records stay separate. The
+mixed model computes independent joint probabilities and expected point
+payoffs. The repeated model computes simultaneous decisions from an immutable
+completed prefix. Its whole round count is discrete, while its discount factor
+can follow continuously. Neither provider adds an action loop, random source,
+inspector or second simulation host. The independent Python reference checks
+outcome enumeration and full response traces rather than calling the renderer.
+
 ## Discovery and reference
 
 `concept-atlas.js` and `atlas-regions.js` own the atlas memberships. Topography

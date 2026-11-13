@@ -35,6 +35,32 @@ const duelTextOnly = { 'sponge-duel': ['p_i', 'V_j', 'i', 'j'] };
 const duelIntegration = JSON.parse(
   fs.readFileSync(new URL('../content/planning/duel-integration.json', import.meta.url), 'utf8')
 );
+const strategyTextOnly = {
+  'mixed-strategies': [],
+  'repeated-games': ['t', 'u_A(t)', 'u_B(t)']
+};
+const strategyIntegration = JSON.parse(
+  fs.readFileSync(new URL('../content/planning/strategy-integration.json', import.meta.url), 'utf8')
+);
+
+test('strategy text-only bindings are exactly the declared round index and indexed payoff functions', () => {
+  assert.deepEqual(
+    Object.fromEntries(
+      Object.entries(strategyIntegration.bindings).map(([slug, bindings]) => [
+        slug,
+        Object.entries(bindings)
+          .filter(([, keys]) => !keys.length)
+          .map(([token]) => token)
+      ])
+    ),
+    strategyTextOnly
+  );
+  for (const [slug, bindings] of Object.entries(strategyIntegration.bindings))
+    for (const [token, keys] of Object.entries(bindings)) {
+      assert.deepEqual(Symbols.keysFor(slug, token), keys);
+      assert.deepEqual(Metadata.bindings[slug][token], keys);
+    }
+});
 
 test('duel text-only bindings are exactly the declared indexed functions and player labels', () => {
   assert.deepEqual(
@@ -169,6 +195,8 @@ test('every mapped canonical grammar token resolves to an actual rendered quanti
   for (const [slug, tokens] of Object.entries(essentialChangeTextOnly))
     for (const token of tokens) textOnly.add(slug + ':' + token);
   for (const [slug, tokens] of Object.entries(duelTextOnly))
+    for (const token of tokens) textOnly.add(slug + ':' + token);
+  for (const [slug, tokens] of Object.entries(strategyTextOnly))
     for (const token of tokens) textOnly.add(slug + ':' + token);
   let mapped = 0,
     unmapped = 0,

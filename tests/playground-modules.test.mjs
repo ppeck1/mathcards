@@ -188,7 +188,9 @@ expectedIds.push(
   'dimensional-analysis',
   'measurement-error',
   'uncertainty-propagation',
-  'sponge-duel'
+  'sponge-duel',
+  'mixed-strategies',
+  'repeated-games'
 );
 const format = value => (value == null ? 'undefined' : String(Number(value.toPrecision(7))));
 const context = (id, view) => ({ id, view, format, compact: false, camera: 0.65 });

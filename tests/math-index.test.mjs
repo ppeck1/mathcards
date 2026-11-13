@@ -262,13 +262,19 @@ test('pasted Greek symbols preserve case and remain distinct from partial deriva
       'transition-function',
       'tape-transition',
       'normal-test-power-symbol-3',
-      'essential-change-input-radius'
+      'essential-change-input-radius',
+      'strategy-discount'
     ])
   );
   assert.deepEqual(
     index.get('essential-change-input-radius').usedBy.map(use => use.slug),
     ['continuity'],
     'the input-radius meaning remains local to the continuity lesson'
+  );
+  assert.deepEqual(
+    index.get('strategy-discount').usedBy.map(use => use.slug),
+    ['repeated-games'],
+    'the payoff-discount meaning stays local to the repeated-game lesson'
   );
   assert.deepEqual(ids(index.search('Δ')), [
     'delta-capital',

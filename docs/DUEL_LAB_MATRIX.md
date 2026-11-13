@@ -1,5 +1,10 @@
 # Duel Lab matrix
 
+Historical checkpoint: local commit `dc0b16c` (2026-11-13). Counts and
+measurements below describe that build. The subsequent
+[strategy expansion matrix](STRATEGY_EXPANSION_MATRIX.md) records the current
+mixed-strategy and repeated-game extension.
+
 Local review branch: `codex/local-roadmap-completion`. Date: 2026-11-13.
 The live site is unchanged. This checkpoint adds one quantitative experiment
 after the six lessons recorded in the [measurement checkpoint](MEASUREMENT_EXPANSION_MATRIX.md).

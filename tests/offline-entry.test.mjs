@@ -37,7 +37,8 @@ test('the editable offline entry loads all installed working model and story fam
     'AtlasInference',
     'AtlasNumberFoundations',
     'AtlasSpatialFoundations',
-    'AtlasDynamicsExtensions'
+    'AtlasDynamicsExtensions',
+    'AtlasStrategicGames'
   ];
   for (const family of modelFamilies)
     for (const method of [
@@ -76,7 +77,8 @@ test('the editable offline entry loads all installed working model and story fam
     'AtlasInferenceStories',
     'AtlasNumberFoundationStories',
     'AtlasSpatialFoundationStories',
-    'AtlasDynamicsExtensionStories'
+    'AtlasDynamicsExtensionStories',
+    'AtlasStrategyStories'
   ];
   for (const family of storyFamilies)
     for (const method of ['all', 'forSlug'])
@@ -87,7 +89,12 @@ test('the editable offline entry loads all installed working model and story fam
       );
   assert.ok(scripts.indexOf('computation.js') < scripts.indexOf('model-registry.js'));
   assert.ok(scripts.indexOf('computation-stories.js') < scripts.indexOf('story-library.js'));
-  for (const name of ['number-foundations', 'spatial-foundations', 'dynamics-extensions'])
+  for (const name of [
+    'number-foundations',
+    'spatial-foundations',
+    'dynamics-extensions',
+    'strategic-games'
+  ])
     assert.ok(
       scripts.indexOf(name + '.js') < scripts.indexOf('model-registry.js'),
       name + ' precedes model routing'
@@ -95,7 +102,8 @@ test('the editable offline entry loads all installed working model and story fam
   for (const name of [
     'number-foundation-stories',
     'spatial-foundation-stories',
-    'dynamics-extension-stories'
+    'dynamics-extension-stories',
+    'strategy-stories'
   ])
     assert.ok(
       scripts.indexOf(name + '.js') < scripts.indexOf('story-library.js'),
@@ -171,6 +179,7 @@ test('the editable offline entry loads all installed working model and story fam
     'delta-small',
     'essential-change-input-radius',
     'normal-test-power-symbol-3',
+    'strategy-discount',
     'tape-transition',
     'transition-function'
   ]);

@@ -1,5 +1,18 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Add two local game-theory modules beside Duel Lab: mixed strategies in a
+  stipulated two-direction training shootout and repeated choices in a shared
+  garden-work dilemma. Connect probabilities, action history, score formulas
+  and distinct Geometry/Graph views through the existing host and clock.
+- Separate a mixed profile's expected score, its worst-case guarantee and the
+  declared game's equilibrium value. Choose repeated actions simultaneously
+  from previous actual history, expose one explicit mistake and sum discounted
+  score contributions without treating the observed window as an end game.
+- Add ten original worked examples, scoped terms and symbols, index links and
+  a current review matrix. The catalog reaches 359 cards and 1,799 examples;
+  the 192 guided introductions remain unchanged. Keep all work local and the
+  live site unchanged.
+
 - Add a local Duel Lab beside the existing game-theory introduction: an original
   sponge arena, Throw/Step decisions, exact backward induction, readable action
   comparisons, a decision-table Graph view and a reproducible recorded trial.

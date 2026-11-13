@@ -184,6 +184,8 @@
     if(unit==='stage')return['local-explanation-stage'];
     if(['boardsteps','board steps','steps'].includes(unit)&&['sponge-duel','reference:duel-board-step'].includes(slug))return['duel-board-step'];
     if(['turn','turns'].includes(unit)&&['sponge-duel','reference:duel-turn-unit'].includes(slug))return['duel-turn-unit'];
+    if(['payoffpoints','points','payoff points'].includes(unit)&&['mixed-strategies','repeated-games','reference:strategy-payoff-points'].includes(slug))return['strategy-payoff-points'];
+    if(['round','rounds'].includes(unit)&&['mixed-strategies','repeated-games','reference:strategy-round-unit'].includes(slug))return['strategy-round-unit'];
     if(['h','hour','hours'].includes(unit)&&['constant','reference:essential-number-unit-hours'].includes(slug))return['essential-number-unit-hours'];
     if(unit==='credits'&&['constant','reference:essential-number-unit-credits'].includes(slug))return['essential-number-unit-credits'];
     if(['item','items'].includes(unit)&&['natural-number','reference:essential-number-unit-items'].includes(slug))return['essential-number-unit-items'];

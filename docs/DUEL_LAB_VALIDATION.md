@@ -1,5 +1,10 @@
 # Duel Lab validation
 
+Historical checkpoint: local commit `dc0b16c` (2026-11-13). Counts, hashes and
+measurements below describe that build. The subsequent
+[strategy expansion validation](STRATEGY_EXPANSION_VALIDATION.md) records the
+current extension.
+
 Date: 2026-11-13. Local branch: `codex/local-roadmap-completion`.
 This extension follows measurement commit `b1bb38b`. All code, generated
 artifacts and review records remain local; nothing is pushed or deployed.

@@ -1,0 +1,1209 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:mixed-strategies",
+  "slug": "mixed-strategies",
+  "type": "concept",
+  "title": "Mixed strategies: make a plan unpredictable",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-13T00:00:00Z",
+  "review": {
+    "mathematics": "Original bounded derivation with an independent numerical oracle; independent human review pending.",
+    "history": "No historical priority claims; independently review history before extending.",
+    "interaction": "Quantitative original module sharing the existing host; browser, phone and accessibility review pending."
+  },
+  "source_policy": "Primary teaching and research sources support the general strategic definitions. The payoff tables, scenarios, calculations, interaction design and code-native visuals are originally authored. No source exercises, transcript or media are copied.",
+  "aliases": [
+    "mixed strategy",
+    "mixed strategies",
+    "indifference game",
+    "training shootout"
+  ],
+  "branches": [
+    "game-theory",
+    "probability",
+    "information"
+  ],
+  "expressive_job": [
+    "evaluate",
+    "visualize",
+    "compare"
+  ],
+  "purpose": "How much unpredictability protects your score?",
+  "meaning": "A mixed strategy assigns probabilities to actions. For independent simultaneous choices, joint probabilities are products, and the expected payoff is the sum of each outcome probability times its stipulated reward. In the original direction-only training game, the unique fully mixed equilibrium equalizes each opponent’s pure-action values. The safe mix depends on the reward ratio; equal mixing is special to equal rewards.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:game-theory",
+      "math:concept:probability",
+      "math:concept:expected-value"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "At a training shootout, A chooses a direction while keeper B chooses a direction without seeing A’s current choice. The coach awards L points for Left against Right and R points for Right against Left; matching directions earn zero. Choose each player’s mix, then follow the four outcome areas into A’s expected score.",
+    "formal_latex": "\\begin{gathered}w_{LL}=pq,\\quad w_{LR}=p(1-q),\\quad w_{RL}=(1-p)q,\\quad w_{RR}=(1-p)(1-q),\\\\c_{LR}=Lw_{LR},\\quad c_{RL}=Rw_{RL},\\quad E_A=c_{LR}+c_{RL},\\\\p^*=\\frac{R}{L+R},\\quad q^*=\\frac{L}{L+R},\\quad v=\\frac{LR}{L+R}.\\end{gathered}",
+    "signature": {
+      "p": "A chooses Left",
+      "q": "B chooses Left",
+      "L": "Left mismatch reward",
+      "R": "Right mismatch reward",
+      "w_{LL}": "LL joint probability",
+      "w_{LR}": "LR joint probability",
+      "w_{RL}": "RL joint probability",
+      "w_{RR}": "RR joint probability",
+      "c_{LR}": "Left contribution",
+      "c_{RL}": "Right contribution",
+      "E_A": "A expected score",
+      "p^*": "A equilibrium mix",
+      "q^*": "B equilibrium mix",
+      "v": "Equilibrium game value",
+      "W_A": "A guaranteed score",
+      "g_A": "A available improvement",
+      "g_B": "B available improvement"
+    },
+    "conditions": [
+      "A and B choose simultaneously and independently from Left and Right. A earns 0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+      "The rewards L and R are positive stipulated payoff points, from 0.5 to 4 in this sandbox. These utilities are not empirical goal probabilities.",
+      "At the unique fully mixed equilibrium, A equalizes the keeper’s two column values and B equalizes the shooter’s two row values. This is an indifference calculation for the declared positive-reward matrix.",
+      "The worst-case score holds A’s p fixed and lets B choose its best counteraction. Unilateral-improvement values compare one player’s changed strategy while the other mix stays fixed."
+    ],
+    "domain_notes": "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded.",
+    "proof_status": "Original stipulated-model derivation checked numerically; independent mathematical and teaching review pending.",
+    "source_refs": [
+      "source:strategy:yale-mixed",
+      "source:strategy:original-mixed"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Mixed strategies: make a plan unpredictable",
+    "expression_latex": "\\begin{gathered}w_{LL}=pq,\\quad w_{LR}=p(1-q),\\quad w_{RL}=(1-p)q,\\quad w_{RR}=(1-p)(1-q),\\\\c_{LR}=Lw_{LR},\\quad c_{RL}=Rw_{RL},\\quad E_A=c_{LR}+c_{RL},\\\\p^*=\\frac{R}{L+R},\\quad q^*=\\frac{L}{L+R},\\quad v=\\frac{LR}{L+R}.\\end{gathered}",
+    "formation_rule": "A mixed strategy assigns probabilities to actions. For independent simultaneous choices, joint probabilities are products, and the expected payoff is the sum of each outcome probability times its stipulated reward. In the original direction-only training game, the unique fully mixed equilibrium equalizes each opponent’s pure-action values. The safe mix depends on the reward ratio; equal mixing is special to equal rewards.",
+    "precedence": "Resolve the declared inputs and stage outcomes before weighting and adding their payoff contributions.",
+    "symbols": [
+      {
+        "token": "p",
+        "role": "A chooses Left",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "q",
+        "role": "B chooses Left",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "L",
+        "role": "Left mismatch reward",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "R",
+        "role": "Right mismatch reward",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "w_{LL}",
+        "role": "LL joint probability",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "w_{LR}",
+        "role": "LR joint probability",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "w_{RL}",
+        "role": "RL joint probability",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "w_{RR}",
+        "role": "RR joint probability",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "c_{LR}",
+        "role": "Left contribution",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "c_{RL}",
+        "role": "Right contribution",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "E_A",
+        "role": "A expected score",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "p^*",
+        "role": "A equilibrium mix",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "q^*",
+        "role": "B equilibrium mix",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "v",
+        "role": "Equilibrium game value",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "W_A",
+        "role": "A guaranteed score",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "g_A",
+        "role": "A available improvement",
+        "type": "Declared game quantity or bound index"
+      },
+      {
+        "token": "g_B",
+        "role": "B available improvement",
+        "type": "Declared game quantity or bound index"
+      }
+    ],
+    "ast": {
+      "id": "ast:mixed-strategies:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:p",
+          "kind": "variable",
+          "type": "Declared game input",
+          "symbol": "p",
+          "scope_ref": "scope:mixed-strategies"
+        },
+        {
+          "id": "n:q",
+          "kind": "variable",
+          "type": "Declared game input",
+          "symbol": "q",
+          "scope_ref": "scope:mixed-strategies"
+        },
+        {
+          "id": "n:left",
+          "kind": "variable",
+          "type": "Declared game input",
+          "symbol": "L",
+          "scope_ref": "scope:mixed-strategies"
+        },
+        {
+          "id": "n:right",
+          "kind": "variable",
+          "type": "Declared game input",
+          "symbol": "R",
+          "scope_ref": "scope:mixed-strategies"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried bounded strategy model",
+          "ref": "\\begin{gathered}w_{LL}=pq,\\quad w_{LR}=p(1-q),\\quad w_{RL}=(1-p)q,\\quad w_{RR}=(1-p)(1-q),\\\\c_{LR}=Lw_{LR},\\quad c_{RL}=Rw_{RL},\\quad E_A=c_{LR}+c_{RL},\\\\p^*=\\frac{R}{L+R},\\quad q^*=\\frac{L}{L+R},\\quad v=\\frac{LR}{L+R}.\\end{gathered}"
+        },
+        {
+          "id": "n:partial-0",
+          "kind": "apply",
+          "type": "Partially specified game model",
+          "function": "n:rule",
+          "argument": "n:p"
+        },
+        {
+          "id": "n:partial-1",
+          "kind": "apply",
+          "type": "Partially specified game model",
+          "function": "n:partial-0",
+          "argument": "n:q"
+        },
+        {
+          "id": "n:partial-2",
+          "kind": "apply",
+          "type": "Partially specified game model",
+          "function": "n:partial-1",
+          "argument": "n:left"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Payoff points",
+          "function": "n:partial-2",
+          "argument": "n:right"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:mixed-strategies",
+          "kind": "modelExpression",
+          "free_variables": [
+            "p",
+            "q",
+            "L",
+            "R"
+          ],
+          "external_parameters": [
+            "Declared payoff table and response conventions"
+          ],
+          "domain_condition": "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the payoff score as a probability",
+        "status": "meaning mismatch",
+        "reason": "Payoff points and dimensionless probabilities are different quantities."
+      }
+    ],
+    "ast_coverage": "Curried typed outline with one application per declared input. Numerical model arithmetic remains separate from display formulas.",
+    "output_symbol_bindings": {
+      "p": "p",
+      "q": "q",
+      "L": "left",
+      "R": "right",
+      "w_{LL}": "wLL",
+      "w_{LR}": "wLR",
+      "w_{RL}": "wRL",
+      "w_{RR}": "wRR",
+      "c_{LR}": "cLR",
+      "c_{RL}": "cRL",
+      "E_A": "output",
+      "p^*": "equilibriumP",
+      "q^*": "equilibriumQ",
+      "v": "gameValue",
+      "W_A": "worstCase",
+      "g_A": "regretA",
+      "g_B": "regretB"
+    }
+  },
+  "properties": [
+    {
+      "claim": "The four independent joint weights sum to one.",
+      "conditions": "A and B choose simultaneously and independently from Left and Right. A earns 0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s. The rewards L and R are positive stipulated payoff points, from 0.5 to 4 in this sandbox. These utilities are not empirical goal probabilities.",
+      "derivation": "pq+p(1-q)+(1-p)q+(1-p)(1-q)=1.",
+      "status": "Original stipulated-model derivation",
+      "example_ref": "math:example:mixed-strategies:case-1"
+    },
+    {
+      "claim": "The equilibrium mixes make the opponent indifferent.",
+      "conditions": "The rewards L and R are positive stipulated payoff points, from 0.5 to 4 in this sandbox. These utilities are not empirical goal probabilities. At the unique fully mixed equilibrium, A equalizes the keeper’s two column values and B equalizes the shooter’s two row values. This is an indifference calculation for the declared positive-reward matrix.",
+      "derivation": "L(1-q^*)=Rq^*=v; p^*L=(1-p^*)R=v.",
+      "status": "Original bounded model property",
+      "example_ref": "math:example:mixed-strategies:case-4"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Independently review historical development before adding priority claims."
+    ],
+    "reader_text": "The source list supports the general definitions used by this original teaching model. This card makes no claim to have originated the strategic concepts."
+  },
+  "connections": [
+    {
+      "target": "math:concept:game-theory",
+      "type": "supports",
+      "conditions": "This link connects bounded lesson meanings; it does not expand the target’s qualification.",
+      "reason": "Compare the definitions of strategic response and expected payoffs.",
+      "target_status": "available",
+      "evidence_status": "Original editorial mathematical connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:probability",
+      "type": "supports",
+      "conditions": "This link connects bounded lesson meanings; it does not expand the target’s qualification.",
+      "reason": "Compare the definitions of strategic response and expected payoffs.",
+      "target_status": "available",
+      "evidence_status": "Original editorial mathematical connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:expected-value",
+      "type": "supports",
+      "conditions": "This link connects bounded lesson meanings; it does not expand the target’s qualification.",
+      "reason": "Compare the definitions of strategic response and expected payoffs.",
+      "target_status": "available",
+      "evidence_status": "Original editorial mathematical connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:repeated-games",
+      "type": "supports",
+      "conditions": "This link connects bounded lesson meanings; it does not expand the target’s qualification.",
+      "reason": "Compare the definitions of strategic response and expected payoffs.",
+      "target_status": "available",
+      "evidence_status": "Original editorial mathematical connection",
+      "source_refs": []
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:mixed-strategies:case-1",
+      "title": "A tempting mix can be exploitable",
+      "role": "applied_model",
+      "question": "How much unpredictability protects your score?",
+      "setting": "At a training shootout, A chooses a direction while keeper B chooses a direction without seeing A’s current choice. The coach awards L points for Left against Right and R points for Right against Left; matching directions earn zero. Choose each player’s mix, then follow the four outcome areas into A’s expected score.",
+      "assumptions": [
+        "A and B choose simultaneously and independently from Left and Right. A earns 0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from 0.5 to 4 in this sandbox. These utilities are not empirical goal probabilities."
+      ],
+      "inputs": {
+        "p": 0.65,
+        "q": 0.35,
+        "L": 2,
+        "R": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "w_{LR}=p(1-q)=169/400",
+          "reason": "Multiply the independent direction probabilities."
+        },
+        {
+          "index": 2,
+          "expression": "E_A=p(1-q)L+(1-p)qR=387/400",
+          "reason": "Weight each scoring outcome by its stipulated payoff."
+        },
+        {
+          "index": 3,
+          "expression": "p^*=\\frac{R}{L+R},\\quad q^*=\\frac{L}{L+R},\\quad v=\\frac{LR}{L+R}",
+          "reason": "Compare the current mixes with the matrix-specific equilibrium."
+        }
+      ],
+      "result": {
+        "approximate": 0.9675
+      },
+      "interpretation": "The current q makes A’s high-reward Left choice attractive. That expected score does not say what A guarantees if the keeper changes its own choice.",
+      "independent_check": {
+        "method": "Independent Python direct outcome enumeration.",
+        "expected": "A payoff 0.9675 points."
+      },
+      "limits": "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded.",
+      "preset": {
+        "p": 0.65,
+        "q": 0.35,
+        "left": 2,
+        "right": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with independent numerical oracle; independent human review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A and B choose simultaneously and independently from Left and Right. A earns0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from0.5 to4 in this sandbox. These utilities are not empirical goal probabilities."
+      ]
+    },
+    {
+      "id": "math:example:mixed-strategies:case-2",
+      "title": "A certain direction can be matched",
+      "role": "applied_model",
+      "question": "How much unpredictability protects your score?",
+      "setting": "At a training shootout, A chooses a direction while keeper B chooses a direction without seeing A’s current choice. The coach awards L points for Left against Right and R points for Right against Left; matching directions earn zero. Choose each player’s mix, then follow the four outcome areas into A’s expected score.",
+      "assumptions": [
+        "A and B choose simultaneously and independently from Left and Right. A earns 0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from 0.5 to 4 in this sandbox. These utilities are not empirical goal probabilities."
+      ],
+      "inputs": {
+        "p": 1,
+        "q": 1,
+        "L": 2,
+        "R": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "w_{LR}=p(1-q)=0",
+          "reason": "Multiply the independent direction probabilities."
+        },
+        {
+          "index": 2,
+          "expression": "E_A=p(1-q)L+(1-p)qR=0",
+          "reason": "Weight each scoring outcome by its stipulated payoff."
+        },
+        {
+          "index": 3,
+          "expression": "p^*=\\frac{R}{L+R},\\quad q^*=\\frac{L}{L+R},\\quad v=\\frac{LR}{L+R}",
+          "reason": "Compare the current mixes with the matrix-specific equilibrium."
+        }
+      ],
+      "result": {
+        "approximate": 0
+      },
+      "interpretation": "Both participants always select Left, so the matching outcome has probability one and earns zero. The keeper can exploit a completely predictable shooter.",
+      "independent_check": {
+        "method": "Independent Python direct outcome enumeration.",
+        "expected": "A payoff 0.0 points."
+      },
+      "limits": "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded.",
+      "preset": {
+        "p": 1,
+        "q": 1,
+        "left": 2,
+        "right": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with independent numerical oracle; independent human review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A and B choose simultaneously and independently from Left and Right. A earns0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from0.5 to4 in this sandbox. These utilities are not empirical goal probabilities."
+      ]
+    },
+    {
+      "id": "math:example:mixed-strategies:case-3",
+      "title": "A successful pure action is not a guarantee",
+      "role": "applied_model",
+      "question": "How much unpredictability protects your score?",
+      "setting": "At a training shootout, A chooses a direction while keeper B chooses a direction without seeing A’s current choice. The coach awards L points for Left against Right and R points for Right against Left; matching directions earn zero. Choose each player’s mix, then follow the four outcome areas into A’s expected score.",
+      "assumptions": [
+        "A and B choose simultaneously and independently from Left and Right. A earns 0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from 0.5 to 4 in this sandbox. These utilities are not empirical goal probabilities."
+      ],
+      "inputs": {
+        "p": 1,
+        "q": 0,
+        "L": 2,
+        "R": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "w_{LR}=p(1-q)=1",
+          "reason": "Multiply the independent direction probabilities."
+        },
+        {
+          "index": 2,
+          "expression": "E_A=p(1-q)L+(1-p)qR=2",
+          "reason": "Weight each scoring outcome by its stipulated payoff."
+        },
+        {
+          "index": 3,
+          "expression": "p^*=\\frac{R}{L+R},\\quad q^*=\\frac{L}{L+R},\\quad v=\\frac{LR}{L+R}",
+          "reason": "Compare the current mixes with the matrix-specific equilibrium."
+        }
+      ],
+      "result": {
+        "approximate": 2
+      },
+      "interpretation": "A earns the full Left reward against this fixed Right choice. If the keeper switches, the same predictable A choice earns zero.",
+      "independent_check": {
+        "method": "Independent Python direct outcome enumeration.",
+        "expected": "A payoff 2.0 points."
+      },
+      "limits": "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded.",
+      "preset": {
+        "p": 1,
+        "q": 0,
+        "left": 2,
+        "right": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with independent numerical oracle; independent human review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A and B choose simultaneously and independently from Left and Right. A earns0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from0.5 to4 in this sandbox. These utilities are not empirical goal probabilities."
+      ]
+    },
+    {
+      "id": "math:example:mixed-strategies:case-4",
+      "title": "Unequal rewards need unequal equilibrium mixes",
+      "role": "applied_model",
+      "question": "How much unpredictability protects your score?",
+      "setting": "At a training shootout, A chooses a direction while keeper B chooses a direction without seeing A’s current choice. The coach awards L points for Left against Right and R points for Right against Left; matching directions earn zero. Choose each player’s mix, then follow the four outcome areas into A’s expected score.",
+      "assumptions": [
+        "A and B choose simultaneously and independently from Left and Right. A earns 0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from 0.5 to 4 in this sandbox. These utilities are not empirical goal probabilities."
+      ],
+      "inputs": {
+        "p": 0.25,
+        "q": 0.75,
+        "L": 3,
+        "R": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "w_{LR}=p(1-q)=1/16",
+          "reason": "Multiply the independent direction probabilities."
+        },
+        {
+          "index": 2,
+          "expression": "E_A=p(1-q)L+(1-p)qR=3/4",
+          "reason": "Weight each scoring outcome by its stipulated payoff."
+        },
+        {
+          "index": 3,
+          "expression": "p^*=\\frac{R}{L+R},\\quad q^*=\\frac{L}{L+R},\\quad v=\\frac{LR}{L+R}",
+          "reason": "Compare the current mixes with the matrix-specific equilibrium."
+        }
+      ],
+      "result": {
+        "approximate": 0.75
+      },
+      "interpretation": "The reward ratio changes the mix. A uses Left one quarter of the time and B uses Left three quarters; both players make the opponent indifferent.",
+      "independent_check": {
+        "method": "Independent Python direct outcome enumeration.",
+        "expected": "A payoff 0.75 points."
+      },
+      "limits": "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded.",
+      "preset": {
+        "p": 0.25,
+        "q": 0.75,
+        "left": 3,
+        "right": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with independent numerical oracle; independent human review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A and B choose simultaneously and independently from Left and Right. A earns0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from0.5 to4 in this sandbox. These utilities are not empirical goal probabilities."
+      ]
+    },
+    {
+      "id": "math:example:mixed-strategies:case-5",
+      "title": "A balanced score can be protected",
+      "role": "applied_model",
+      "question": "How much unpredictability protects your score?",
+      "setting": "At a training shootout, A chooses a direction while keeper B chooses a direction without seeing A’s current choice. The coach awards L points for Left against Right and R points for Right against Left; matching directions earn zero. Choose each player’s mix, then follow the four outcome areas into A’s expected score.",
+      "assumptions": [
+        "A and B choose simultaneously and independently from Left and Right. A earns 0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from 0.5 to 4 in this sandbox. These utilities are not empirical goal probabilities."
+      ],
+      "inputs": {
+        "p": 0.5,
+        "q": 0.1,
+        "L": 1,
+        "R": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "w_{LR}=p(1-q)=9/20",
+          "reason": "Multiply the independent direction probabilities."
+        },
+        {
+          "index": 2,
+          "expression": "E_A=p(1-q)L+(1-p)qR=1/2",
+          "reason": "Weight each scoring outcome by its stipulated payoff."
+        },
+        {
+          "index": 3,
+          "expression": "p^*=\\frac{R}{L+R},\\quad q^*=\\frac{L}{L+R},\\quad v=\\frac{LR}{L+R}",
+          "reason": "Compare the current mixes with the matrix-specific equilibrium."
+        }
+      ],
+      "result": {
+        "approximate": 0.5
+      },
+      "interpretation": "With equal rewards, mixing equally protects half a point against every keeper mix. The current q changes the outcome areas but leaves that protected score unchanged.",
+      "independent_check": {
+        "method": "Independent Python direct outcome enumeration.",
+        "expected": "A payoff 0.5 points."
+      },
+      "limits": "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded.",
+      "preset": {
+        "p": 0.5,
+        "q": 0.1,
+        "left": 1,
+        "right": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with independent numerical oracle; independent human review pending.",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A and B choose simultaneously and independently from Left and Right. A earns0 for matching directions, L for Left against Right, and R for Right against Left; B’s utility is the negative of A’s.",
+        "The rewards L and R are positive stipulated payoff points, from0.5 to4 in this sandbox. These utilities are not empirical goal probabilities."
+      ]
+    }
+  ],
+  "interactive": {
+    "component_id": "component:mixed-strategies",
+    "renderer_id": "mixed-strategies-visual-model",
+    "renderer_version": "1",
+    "model_id": "mixed-strategies-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:mixed-strategies:expression",
+    "interaction_status": "implemented",
+    "description": "A mixed strategy assigns probabilities to actions. For independent simultaneous choices, joint probabilities are products, and the expected payoff is the sum of each outcome probability times its stipulated reward. In the original direction-only training game, the unique fully mixed equilibrium equalizes each opponent’s pure-action values. The safe mix depends on the reward ratio; equal mixing is special to equal rewards.",
+    "compute": "\\begin{gathered}w_{LL}=pq,\\quad w_{LR}=p(1-q),\\quad w_{RL}=(1-p)q,\\quad w_{RR}=(1-p)(1-q),\\\\c_{LR}=Lw_{LR},\\quad c_{RL}=Rw_{RL},\\quad E_A=c_{LR}+c_{RL},\\\\p^*=\\frac{R}{L+R},\\quad q^*=\\frac{L}{L+R},\\quad v=\\frac{LR}{L+R}.\\end{gathered}",
+    "numeric_tolerance": 1e-12,
+    "invariants": [
+      "The four joint weights are nonnegative and sum to one.",
+      "The main score is the sum of joint-weighted payoff contributions.",
+      "At the positive-reward equilibrium each opponent is indifferent between its two pure actions."
+    ],
+    "limits": [
+      "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded."
+    ],
+    "fallback": "Read the fixed payoff table, five worked cases and searchable definitions.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ],
+    "mode": "quantitative",
+    "controls": [
+      {
+        "id": "p",
+        "type": "number",
+        "default": 0.65,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "q",
+        "type": "number",
+        "default": 0.35,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "left",
+        "type": "number",
+        "default": 2,
+        "min": 0.5,
+        "max": 4,
+        "step": 0.25
+      },
+      {
+        "id": "right",
+        "type": "number",
+        "default": 1,
+        "min": 0.5,
+        "max": 4,
+        "step": 0.25
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "p": 0.65,
+          "q": 0.35,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 0.9675
+      },
+      {
+        "input": {
+          "p": 1,
+          "q": 1,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "p": 1,
+          "q": 0,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "p": 0.25,
+          "q": 0.75,
+          "left": 3,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 0.75
+      },
+      {
+        "input": {
+          "p": 0.5,
+          "q": 0.1,
+          "left": 1,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 0.5
+      },
+      {
+        "input": {
+          "p": 0,
+          "q": 0,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "p": 0,
+          "q": 1,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "p": 0,
+          "q": 0.35,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 0.35
+      },
+      {
+        "input": {
+          "p": 1,
+          "q": 0.35,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 1.3
+      },
+      {
+        "input": {
+          "p": 0.65,
+          "q": 0,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 1.3
+      },
+      {
+        "input": {
+          "p": 0.65,
+          "q": 1,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 0.35
+      },
+      {
+        "input": {
+          "p": 0.2,
+          "q": 0.9,
+          "left": 0.5,
+          "right": 4
+        },
+        "status": "valid",
+        "output": 2.89
+      },
+      {
+        "input": {
+          "p": 0.8,
+          "q": 0.1,
+          "left": 4,
+          "right": 0.5
+        },
+        "status": "valid",
+        "output": 2.89
+      },
+      {
+        "input": {
+          "p": 0.5,
+          "q": 0.5,
+          "left": 0.5,
+          "right": 0.5
+        },
+        "status": "valid",
+        "output": 0.25
+      },
+      {
+        "input": {
+          "p": 0.5,
+          "q": 0.5,
+          "left": 4,
+          "right": 4
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "p": 0.3333333333333333,
+          "q": 0.6666666666666666,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 0.6666666666666666
+      },
+      {
+        "input": {
+          "p": 0.000001,
+          "q": 0.999999,
+          "left": 2,
+          "right": 1
+        },
+        "status": "valid",
+        "output": 0.999998000003
+      },
+      {
+        "input": {
+          "p": 0.371,
+          "q": 0.209,
+          "left": 0.500001,
+          "right": 3.999999
+        },
+        "status": "valid",
+        "output": 0.672574662
+      },
+      {
+        "input": {
+          "p": -0.01,
+          "q": 0.35,
+          "left": 2,
+          "right": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "p": 0.65,
+          "q": 1.01,
+          "left": 2,
+          "right": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "p": 0.65,
+          "q": 0.35,
+          "left": 0,
+          "right": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "p": 0.65,
+          "q": 0.35,
+          "left": 2,
+          "right": 4.01
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "p": 0.65,
+          "q": "0.5",
+          "left": 2,
+          "right": 1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "p": 0.65,
+          "q": 0.35,
+          "left": null,
+          "right": 1
+        },
+        "status": "invalid_parameters"
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How much unpredictability protects your score?",
+      "answer": "A mixed strategy assigns probabilities to actions. For independent simultaneous choices, joint probabilities are products, and the expected payoff is the sum of each outcome probability times its stipulated reward. In the original direction-only training game, the unique fully mixed equilibrium equalizes each opponent’s pure-action values. The safe mix depends on the reward ratio; equal mixing is special to equal rewards."
+    },
+    {
+      "prompt": "What does the main score measure?",
+      "answer": "The joint-probability-weighted expected payoff, not a goal probability."
+    },
+    {
+      "prompt": "Does the observed result prove equilibrium?",
+      "answer": "Equilibrium in this positive-reward matrix follows from both indifference conditions, not one successful realized direction pair."
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Joint probability rectangles and weighted payoff marks."
+    },
+    {
+      "kind": "graph",
+      "description": "Pure-action expected values and the chosen mixed score on common payoff axes."
+    },
+    {
+      "kind": "substitution",
+      "description": "A declared input follows its formula into the same measured score shown in the scene."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A tempting mix can be exploitable",
+      "mapping": "The current q makes A’s high-reward Left choice attractive. That expected score does not say what A guarantees if the keeper changes its own choice.",
+      "limitations": "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:mixed-strategies:case-1"
+    },
+    {
+      "context": "A certain direction can be matched",
+      "mapping": "Both participants always select Left, so the matching outcome has probability one and earns zero. The keeper can exploit a completely predictable shooter.",
+      "limitations": "Both probabilities lie in the closed unit interval. The model computes expected utility exactly from four joint weights; it does not sample individual plays or estimate sporting performance. Positive rewards avoid degenerate payoff matrices. Displayed equilibrium diagnostics may use a stated numerical tolerance, while the formulas and underlying payoff values remain unrounded.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:mixed-strategies:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:strategy:yale-mixed",
+    "source:strategy:original-mixed"
+  ],
+  "review_gaps": [
+    "Independent mathematical and teaching review remains pending.",
+    "Browser, phone, keyboard, motion-preference and assistive-technology review remains pending.",
+    "This is a bounded original illustration with stipulated payoff points; empirical behavioral validation is outside its scope."
+  ],
+  "change_log": [
+    "Original quantitative strategy companion with five worked cases, independent fixtures, linked stories and two distinct views."
+  ],
+  "glossary": [
+    {
+      "id": "strategy-mixing",
+      "title": "Mixed strategy in the training game",
+      "definition": "A probability distribution over the player’s two actions. The sandbox combines A and B’s independent distributions to calculate expected score; it does not sample a kick.",
+      "example": "With p=0.65, A chooses Left with probability 0.65 and Right with probability 0.35.",
+      "symbols": []
+    },
+    {
+      "id": "strategy-shooter-mix",
+      "title": "A left-choice probability",
+      "definition": "The probability that the shooter A selects Left in the direction-only training game. The complementary Right probability is 1−p.",
+      "example": "With p=0.65, A’s two choice probabilities are 0.65 and 0.35.",
+      "symbols": [
+        "p"
+      ]
+    },
+    {
+      "id": "strategy-keeper-mix",
+      "title": "B left-choice probability",
+      "definition": "The probability that keeper B selects Left, independently of A’s current choice. The complementary Right probability is 1−q.",
+      "example": "With q=0.35, B selects Left with probability 0.35.",
+      "symbols": [
+        "q"
+      ]
+    },
+    {
+      "id": "strategy-left-reward",
+      "title": "Left scoring reward",
+      "definition": "The stipulated positive payoff points earned by A when A chooses Left and B chooses Right. A earns zero when the directions match.",
+      "example": "If L=2, that unmatched direction pair earns A 2 payoff points.",
+      "symbols": [
+        "L"
+      ]
+    },
+    {
+      "id": "strategy-right-reward",
+      "title": "Right scoring reward",
+      "definition": "The stipulated positive payoff points earned by A when A chooses Right and B chooses Left. It can differ from L.",
+      "example": "With R=1, a successful Right choice earns one point.",
+      "symbols": [
+        "R"
+      ]
+    },
+    {
+      "id": "strategy-joint-ll",
+      "title": "Joint LL choice weight",
+      "definition": "The joint probability that both players choose Left; independence gives pq. Matching directions earn zero A points.",
+      "example": "For p=0.65 and q=0.35, this area is 0.2275.",
+      "symbols": [
+        "w_{LL}"
+      ]
+    },
+    {
+      "id": "strategy-joint-lr",
+      "title": "Joint LR choice weight",
+      "definition": "The joint probability that A chooses Left and B chooses Right; independence gives p(1−q).",
+      "example": "At the default mixes, this probability is 0.4225.",
+      "symbols": [
+        "w_{LR}"
+      ]
+    },
+    {
+      "id": "strategy-joint-rl",
+      "title": "Joint RL choice weight",
+      "definition": "The joint probability that A chooses Right and B chooses Left; independence gives (1−p)q.",
+      "example": "At the default mixes, this probability is 0.1225.",
+      "symbols": [
+        "w_{RL}"
+      ]
+    },
+    {
+      "id": "strategy-joint-rr",
+      "title": "Joint RR choice weight",
+      "definition": "The joint probability that both choose Right; independence gives (1−p)(1−q). Matching directions earn zero A points.",
+      "example": "At the default mixes, this probability is 0.2275.",
+      "symbols": [
+        "w_{RR}"
+      ]
+    },
+    {
+      "id": "strategy-left-contribution",
+      "title": "Weighted Left scoring contribution",
+      "definition": "The joint LR probability multiplied by its stipulated L-point reward. This is an expected-payoff contribution in points, not a probability.",
+      "example": "At the default setup, 0.4225×2=0.845 payoff points.",
+      "symbols": [
+        "c_{LR}"
+      ]
+    },
+    {
+      "id": "strategy-right-contribution",
+      "title": "Weighted Right scoring contribution",
+      "definition": "The joint RL probability multiplied by the R-point reward, measured in payoff points.",
+      "example": "At the default setup, 0.1225×1=0.1225 payoff points.",
+      "symbols": [
+        "c_{RL}"
+      ]
+    },
+    {
+      "id": "strategy-expected-payoff",
+      "title": "Expected score of A",
+      "definition": "The probability-weighted mean of A’s four outcome payoffs. In this model E_A=p(1−q)L+(1−p)qR. The numerical score need not be a probability.",
+      "example": "The default expected score is 0.845+0.1225=0.9675 points per play.",
+      "symbols": [
+        "E_A"
+      ]
+    },
+    {
+      "id": "strategy-equilibrium-p",
+      "title": "A equilibrium mixing probability",
+      "definition": "The A mix that equalizes the keeper’s two column values in the positive-reward game: R/(L+R).",
+      "example": "For L=3 and R=1, p*=1/4.",
+      "symbols": [
+        "p^*",
+        "p^{*}"
+      ]
+    },
+    {
+      "id": "strategy-equilibrium-q",
+      "title": "B equilibrium mixing probability",
+      "definition": "The B mix that equalizes A’s two pure-action values: L/(L+R).",
+      "example": "For L=3 and R=1, q*=3/4.",
+      "symbols": [
+        "q^*",
+        "q^{*}"
+      ]
+    },
+    {
+      "id": "strategy-game-value",
+      "title": "Value of the stipulated zero-sum game",
+      "definition": "The expected A score at the unique fully mixed equilibrium, LR/(L+R). A can guarantee this value with p*, and B can cap A’s score at it with q*.",
+      "example": "For L=3 and R=1, v=3/4 payoff point.",
+      "symbols": [
+        "v"
+      ]
+    },
+    {
+      "id": "strategy-security",
+      "title": "A guaranteed score",
+      "definition": "The smaller of A’s expected scores against the keeper’s two pure actions. It is min{pL,(1−p)R}; it differs from the expected score against one particular q.",
+      "example": "With L=R=1 and p=1/2, A guarantees 1/2 against every q.",
+      "symbols": [
+        "W_A"
+      ]
+    },
+    {
+      "id": "strategy-regret-a",
+      "title": "A unilateral improvement",
+      "definition": "The extra expected payoff A could obtain by changing only A’s mix while B’s q stays fixed: max{L(1−q),Rq}−E_A.",
+      "example": "A zero value says A is already responding optimally to that q.",
+      "symbols": [
+        "g_A"
+      ]
+    },
+    {
+      "id": "strategy-regret-b",
+      "title": "B unilateral improvement",
+      "definition": "The reduction in A’s score B could achieve by changing only B’s mix while A’s p stays fixed: E_A−min{(1−p)R,pL}. B’s own payoff is the negative of A’s.",
+      "example": "At an equilibrium both players’ unilateral improvements are zero.",
+      "symbols": [
+        "g_B"
+      ]
+    },
+    {
+      "id": "strategy-indifference",
+      "title": "Indifference between supported actions",
+      "definition": "Two actions are indifferent when they have equal expected payoff against the opponent’s fixed mix. In this positive-reward game, equilibrium uses both actions and equalizes each opponent’s two pure values.",
+      "example": "At q*=3/4 with L=3,R=1, both A actions have value 3/4.",
+      "symbols": []
+    },
+    {
+      "id": "strategy-zero-sum",
+      "title": "Zero-sum scoring convention",
+      "definition": "The stipulated keeper payoff is the negative of the shooter’s score. Their utilities sum to zero; this is a game rule rather than a claim about real sporting preferences.",
+      "example": "An A payoff of 2 is paired with B payoff−2.",
+      "symbols": []
+    },
+    {
+      "id": "strategy-best-response",
+      "title": "Best response in the training game",
+      "definition": "An action or mix that maximizes A’s expected payoff, or minimizes that same payoff for B, while holding the opponent’s mix fixed.",
+      "example": "At q=0, A maximizes score by choosing Left with certainty.",
+      "symbols": []
+    },
+    {
+      "id": "strategy-payoff-points",
+      "title": "Payoff point unit",
+      "definition": "A stipulated utility-score unit used for the original training and garden games. Scores and discounted scores are measured in points; probabilities remain dimensionless.",
+      "example": "A score of 2 points is not a 200% chance.",
+      "symbols": [
+        "payoffPoints",
+        "payoff points",
+        "points"
+      ]
+    },
+    {
+      "id": "strategy-player-a",
+      "title": "Player A in the strategy games",
+      "definition": "The fixed participant whose expected training score or discounted garden score is the primary readout. A names the participant, while the strategy symbol names that participant’s prescribed plan.",
+      "example": "A is the shooter in the training game and one of the two neighbors in the garden game.",
+      "symbols": [
+        "A"
+      ]
+    },
+    {
+      "id": "strategy-player-b",
+      "title": "Player B in the strategy games",
+      "definition": "The other fixed participant. In the zero-sum training game B’s utility is the negative of A’s score; in the garden game B receives a separate payoff from the same simultaneous action pair.",
+      "example": "B is the keeper in the training game; mutual garden cooperation gives both A and B three stage points.",
+      "symbols": [
+        "B"
+      ]
+    }
+  ]
+}

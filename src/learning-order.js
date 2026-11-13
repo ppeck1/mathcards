@@ -358,6 +358,8 @@
   "game-of-life",
   "game-theory",
   "sponge-duel",
+  "mixed-strategies",
+  "repeated-games",
   "catastrophe-theory"
 ]);
   const ranks=new Map(slugs.map((slug,i)=>[slug,i]));

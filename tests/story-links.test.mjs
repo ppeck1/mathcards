@@ -43,6 +43,7 @@ test('story links load offline and describe the actual variable and authored ste
         name === 'local-completion.js' ||
         name === 'plot-view.js' ||
         name === 'sponge-duel.js' ||
+        name === 'strategic-games.js' ||
         /^essential-(?:number|space|change)\.js$/.test(name) ||
         /^measurement-(?:geometry|models)\.js$/.test(name) ||
         name === 'story-library.js' ||
@@ -59,6 +60,7 @@ test('story links load offline and describe the actual variable and authored ste
     ['measurement-geometry.js', 'measurement-geometry-stories.js'],
     ['measurement-models.js', 'measurement-models-stories.js'],
     ['sponge-duel.js', 'duel-stories.js'],
+    ['strategic-games.js', 'strategy-stories.js'],
     ['story-library.js', 'story-links.js']
   ]) {
     assert.ok(

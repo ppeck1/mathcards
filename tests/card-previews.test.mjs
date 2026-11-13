@@ -48,6 +48,7 @@ test('the card library loads offline with the existing model helpers and escapes
   Object.assign(context, {AtlasEssentialNumber:require('../src/essential-number.js'),AtlasEssentialNumberPreviews:require('../src/essential-number-previews.js'),AtlasEssentialSpace:require('../src/essential-space.js'),AtlasEssentialSpacePreviews:require('../src/essential-space-previews.js'),AtlasEssentialChange:require('../src/essential-change.js'),AtlasEssentialChangePreviews:require('../src/essential-change-previews.js')});
   Object.assign(context, {AtlasMeasurementGeometry:require('../src/measurement-geometry.js'),AtlasMeasurementGeometryPreviews:require('../src/measurement-geometry-previews.js'),AtlasMeasurementModels:require('../src/measurement-models.js'),AtlasMeasurementModelsPreviews:require('../src/measurement-models-previews.js')});
   Object.assign(context, {AtlasSpongeDuel:require('../src/sponge-duel.js'),AtlasDuelPreviews:require('../src/duel-previews.js')});
+  Object.assign(context, {AtlasStrategicGames:require('../src/strategic-games.js'),AtlasStrategyPreviews:require('../src/strategy-previews.js')});
   vm.runInContext(fs.readFileSync(new URL('../src/card-previews.js', import.meta.url), 'utf8'), context);
   assert.equal(context.AtlasCardPreviews.list().length, Modules.list().length);
   for (const slug of Previews.list()) assert.equal(context.AtlasCardPreviews.render(slug), Previews.render(slug));

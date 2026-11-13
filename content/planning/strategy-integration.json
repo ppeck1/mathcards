@@ -1,0 +1,187 @@
+{
+  "slugs": [
+    "mixed-strategies",
+    "repeated-games"
+  ],
+  "bindings": {
+    "mixed-strategies": {
+      "p": [
+        "p"
+      ],
+      "q": [
+        "q"
+      ],
+      "L": [
+        "left"
+      ],
+      "R": [
+        "right"
+      ],
+      "w_{LL}": [
+        "wLL"
+      ],
+      "w_{LR}": [
+        "wLR"
+      ],
+      "w_{RL}": [
+        "wRL"
+      ],
+      "w_{RR}": [
+        "wRR"
+      ],
+      "c_{LR}": [
+        "cLR"
+      ],
+      "c_{RL}": [
+        "cRL"
+      ],
+      "E_A": [
+        "output"
+      ],
+      "p^*": [
+        "equilibriumP"
+      ],
+      "q^*": [
+        "equilibriumQ"
+      ],
+      "v": [
+        "gameValue"
+      ],
+      "W_A": [
+        "worstCase"
+      ],
+      "g_A": [
+        "regretA"
+      ],
+      "g_B": [
+        "regretB"
+      ]
+    },
+    "repeated-games": {
+      "N": [
+        "rounds"
+      ],
+      "\\delta": [
+        "discount"
+      ],
+      "m": [
+        "mistakeAt"
+      ],
+      "\\sigma_A": [
+        "strategyA"
+      ],
+      "\\sigma_B": [
+        "strategyB"
+      ],
+      "u_{A,N}": [
+        "lastPayoffA"
+      ],
+      "u_{B,N}": [
+        "lastPayoffB"
+      ],
+      "\\delta^{N-1}": [
+        "lastWeight"
+      ],
+      "\\delta^{N-1}u_{A,N}": [
+        "lastWeightedA"
+      ],
+      "G_A(N)": [
+        "output"
+      ],
+      "G_B(N)": [
+        "discountedB"
+      ],
+      "t": [],
+      "u_A(t)": [],
+      "u_B(t)": []
+    }
+  },
+  "ports": {
+    "mixed-strategies": [
+      {
+        "id": "input:p",
+        "direction": "input",
+        "key": "p",
+        "label": "A chooses Left",
+        "type": "mixed-action-probability",
+        "unit": "1",
+        "description": "A’s independent Left-choice probability;1−p is the Right probability."
+      },
+      {
+        "id": "input:q",
+        "direction": "input",
+        "key": "q",
+        "label": "B chooses Left",
+        "type": "mixed-action-probability",
+        "unit": "1",
+        "description": "B’s independent Left-choice probability."
+      },
+      {
+        "id": "input:left",
+        "direction": "input",
+        "key": "left",
+        "label": "Left mismatch reward",
+        "type": "training-payoff",
+        "unit": "payoffPoints",
+        "description": "A’s stipulated points for Left against Right."
+      },
+      {
+        "id": "input:right",
+        "direction": "input",
+        "key": "right",
+        "label": "Right mismatch reward",
+        "type": "training-payoff",
+        "unit": "payoffPoints",
+        "description": "A’s stipulated points for Right against Left."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "A expected score",
+        "type": "expected-game-payoff",
+        "unit": "payoffPoints",
+        "description": "The joint-probability-weighted expected payoff, not a goal probability."
+      }
+    ],
+    "repeated-games": [
+      {
+        "id": "input:rounds",
+        "direction": "input",
+        "key": "rounds",
+        "label": "Observed rounds",
+        "type": "observed-round-count",
+        "unit": "rounds",
+        "description": "A whole observed prefix, not an announced terminal horizon."
+      },
+      {
+        "id": "input:discount",
+        "direction": "input",
+        "key": "discount",
+        "label": "Future payoff factor",
+        "type": "payoff-discount-factor",
+        "unit": "1",
+        "description": "Each successive round’s payoff weight is multiplied by δ."
+      },
+      {
+        "id": "input:mistakeAt",
+        "direction": "input",
+        "key": "mistakeAt",
+        "label": "A action-flip round",
+        "type": "explicit-action-flip-round",
+        "unit": "rounds",
+        "description": "One explicit action flip for A;0 means disabled."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "A discounted score",
+        "type": "discounted-prefix-payoff",
+        "unit": "payoffPoints",
+        "description": "The sum of A’s weighted payoffs over exactly the displayed history."
+      }
+    ]
+  },
+  "policy": "Two original bounded game-theory lessons. Preserve all 192 guided introductions. Expected payoffs, probabilities and discounted observed prefixes retain distinct meanings; strategies use shared host timing."
+}
