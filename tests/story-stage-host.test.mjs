@@ -1,0 +1,390 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const Player = require('../src/life-story.js');
+const Models = require('../src/models.js');
+const Scenes = require('../src/story-scenes.js');
+const Stories = require('../src/calculus-field-stories.js');
+const Motion = require('../src/motion.js');
+const Readable = require('../src/readable-values.js');
+const Journey = require('../src/story-journey.js');
+const Links = require('../src/story-links.js');
+const Modules = require('../src/playground-modules.js');
+const plain = value => JSON.parse(JSON.stringify(value));
+
+// This adapts the existing discrete-story harness. The actual story player,
+// calculation-flow controller, follower, model and scene renderer execute with
+// controlled frames. HTML parsing, CSS layout and browser events are not mocked
+// into claims of device qualification.
+const text = value => ({
+  nodeType: 3,
+  nodeName: '#text',
+  nodeValue: String(value),
+  get textContent() {
+    return this.nodeValue;
+  }
+});
+class Element {
+  constructor(name = 'div', width = 500) {
+    this.nodeType = 1;
+    this.nodeName = this.tagName = name.toUpperCase();
+    this.childNodes = [];
+    this.dataset = {};
+    this.attrs = {};
+    this.selectors = new Map();
+    this.groups = new Map();
+    this.listeners = new Map();
+    this.style = {};
+    this.className = '';
+    this.clientWidth = width;
+    this.classList = {
+      contains: value => this.className.split(/\s+/).includes(value),
+      toggle() {},
+      add() {},
+      remove() {}
+    };
+  }
+  get firstChild() {
+    return this.childNodes[0];
+  }
+  get textContent() {
+    return this.childNodes.map(node => node.textContent).join('');
+  }
+  set textContent(value) {
+    this.childNodes = [text(value)];
+  }
+  set innerHTML(value) {
+    this.textContent = value;
+    if (value.includes('data-story-index='))
+      this.groups.set(
+        '.life-reader-step',
+        [0, 1, 2, 3].map(() => new Element('div', this.clientWidth))
+      );
+  }
+  get innerHTML() {
+    return this.textContent;
+  }
+  append(...nodes) {
+    this.childNodes.push(...nodes);
+  }
+  replaceChildren(...nodes) {
+    this.childNodes = nodes;
+  }
+  insertBefore(node) {
+    this.append(node);
+  }
+  before() {}
+  after() {}
+  scrollIntoView(options) {
+    this.scrollCalls ??= [];
+    this.scrollCalls.push(options);
+  }
+  closest(selector) {
+    return selector === 'li' ? new Element('li', this.clientWidth) : null;
+  }
+  contains() {
+    return false;
+  }
+  setAttribute(key, value) {
+    this.attrs[key] = String(value);
+  }
+  getAttribute(key) {
+    return this.attrs[key] ?? null;
+  }
+  hasAttribute(key) {
+    return Object.hasOwn(this.attrs, key);
+  }
+  querySelector(key) {
+    if (!this.selectors.has(key)) {
+      const node = new Element('div', this.clientWidth);
+      if (key.startsWith('[data-formula=') || key === '.life-reader-formula')
+        node.className = 'life-formula';
+      this.selectors.set(key, node);
+    }
+    return this.selectors.get(key);
+  }
+  querySelectorAll(key) {
+    return this.groups.get(key) || [];
+  }
+  addEventListener(key, listener) {
+    this.listeners.set(key, listener);
+  }
+  removeEventListener(key) {
+    this.listeners.delete(key);
+  }
+}
+function harness({ width = 500, reducedMotion = false, story = Stories.forSlug('gradient') } = {}) {
+  const host = new Element('section', width),
+    slider = new Element('input', width),
+    camera = story.presentation?.stage === 'spatial' ? new Element('input', width) : null,
+    frames = new Map(),
+    seen = [],
+    created = [];
+  let now = 1000,
+    nextFrame = 0;
+  slider.dataset.storyParam = 'x';
+  slider.value = String(story.timeline.from);
+  slider.setAttribute('data-story-param', 'x');
+  if (camera) {
+    camera.dataset.stageCamera = '';
+    camera.value = '65';
+    camera.setAttribute('data-stage-camera', '');
+  }
+  host.selectors.set('[data-story-param="x"]', slider);
+  host.selectors.set('[data-stage-camera]', camera);
+  host.groups.set('[data-story-param]', [slider]);
+  const play = host.querySelector('[data-play]'),
+    timeline = host.querySelector('[data-timeline]');
+  host.groups.set('input[type=range]', [slider, timeline, ...(camera ? [camera] : [])]);
+  host.groups.set('button,input,select', [slider, timeline, ...(camera ? [camera] : []), play]);
+  host.groups.set(
+    '[data-step]',
+    story.steps.map((_, index) => {
+      const button = host.querySelector('[data-step="' + index + '"]');
+      button.dataset.step = String(index);
+      return button;
+    })
+  );
+  const request = callback => {
+      frames.set(++nextFrame, callback);
+      return nextFrame;
+    },
+    cancel = id => frames.delete(id);
+  const media = { matches: reducedMotion, addEventListener() {}, removeEventListener() {} };
+  const context = vm.createContext({
+    document: {
+      hidden: false,
+      createElement: name => {
+        const node = new Element(name, width);
+        created.push(node);
+        return node;
+      },
+      createTextNode: text,
+      addEventListener() {},
+      removeEventListener() {}
+    },
+    matchMedia: query =>
+      query.includes('prefers-reduced-motion')
+        ? media
+        : { matches: width <= 760, addEventListener() {}, removeEventListener() {} },
+    performance: { now: () => now },
+    requestAnimationFrame: request,
+    cancelAnimationFrame: cancel,
+    AtlasModels: Models,
+    AtlasModules: Modules,
+    AtlasStoryScenes: {
+      ...Scenes,
+      render(id, p, options) {
+        const html = Scenes.render(id, p, options);
+        seen.push({
+          parameters: plain(p),
+          options: plain(options),
+          output: Models.evaluate(id, p).output,
+          html
+        });
+        return html;
+      }
+    },
+    AtlasMotion: {
+      ...Motion,
+      createFollower: options =>
+        Motion.createFollower({
+          ...options,
+          requestFrame: request,
+          cancelFrame: cancel,
+          now: () => now
+        })
+    },
+    AtlasReadableValues: {
+      ...Readable,
+      createPacer: () => Readable.createPacer({ now: () => now })
+    },
+    AtlasPlayground: {
+      renderInto: (node, html) => {
+        node.innerHTML = html;
+      }
+    },
+    AtlasStoryLinks: { ...Links, paint() {} },
+    AtlasSemanticLinks: { paint() {} },
+    AtlasStoryJourney: Journey,
+    AtlasSceneInput: { bind: () => ({ destroy() {} }) },
+    AtlasSceneInspector: {
+      mount: () => ({ update() {}, settle() {}, destroy() {}, viewOptions: () => ({}) })
+    }
+  });
+  for (const file of ['calculation-flow.js', 'life-story.js'])
+    vm.runInContext(fs.readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'), context, {
+      filename: file
+    });
+  const player = context.AtlasLifeStory.mount(host, { story });
+  const advanceFrame = elapsed => {
+    now += elapsed;
+    const callbacks = [...frames.values()];
+    frames.clear();
+    for (const callback of callbacks) callback(now);
+  };
+  const turnView = value => {
+    camera.onpointerdown?.({ target: camera });
+    host.listeners.get('focusin')?.({ target: camera, type: 'focusin' });
+    camera.value = String(value);
+    camera.oninput?.({ target: camera });
+    camera.onchange?.({ target: camera });
+    host.listeners.get('pointerup')?.({ target: camera });
+  };
+  return {
+    story,
+    host,
+    slider,
+    camera,
+    play,
+    player,
+    frames,
+    seen,
+    created,
+    turnView,
+    advanceFrame
+  };
+}
+
+test('only opted-in stories forward the spatial stage and actual width while separating mathematical and viewing controls', () => {
+  const story = Stories.forSlug('gradient');
+  for (const width of [360, 500, 760]) {
+    const options = Player.sceneOptions(story, width);
+    assert.equal(options.storyStage, 'spatial');
+    assert.equal(options.stageReference, story.parameters);
+    assert.equal(options.storyWidth, width);
+    assert.equal(options.compact, width < 480);
+  }
+  const ordinary = Stories.forSlug('chain-rule');
+  assert.deepEqual(Player.sceneOptions(ordinary, 500), {
+    view: 'geometry',
+    compact: false,
+    sceneControl: true
+  });
+  const html = Player.markup(story, story.parameters);
+  assert.equal((html.match(/data-story-param="/g) || []).length, 1);
+  assert.equal((html.match(/data-stage-camera/g) || []).length, 1);
+  assert.match(html, /Viewing angle, changes the view only/);
+  assert.doesNotMatch(Player.markup(ordinary, ordinary.parameters), /data-stage-camera/);
+  for (const selected of [story, ordinary]) {
+    const h = harness({ story: selected, width: 360 });
+    try {
+      const body = h.host.querySelector('[data-body="0"]');
+      body.dataset.body = '0';
+      const token = body.childNodes.find(node => node.dataset?.tokenKey === 'x');
+      assert.ok(token, 'The real story compiler produces the clickable quantity.');
+      token.closest = selector =>
+        selector === '[data-link-role]'
+          ? token
+          : selector === '[data-body],[data-formula],[data-story-index]'
+            ? body
+            : null;
+      h.host.contains = candidate => candidate === token;
+      const scene = h.host.querySelector('.life-scene');
+      const connection = h.created.find(node => node.className === 'life-connection');
+      h.host.listeners.get('click')({ target: token, type: 'click' });
+      const spatial = selected.presentation?.stage === 'spatial';
+      assert.equal(scene.scrollCalls?.length || 0, spatial ? 1 : 0);
+      assert.equal(connection.scrollCalls?.length || 0, spatial ? 0 : 1);
+    } finally {
+      h.player.destroy();
+    }
+  }
+});
+
+test('a real camera drag redraws only the projection without changing model values, trace state or pending clocks', () => {
+  const h = harness();
+  try {
+    const before = plain(h.player.getParameters()),
+      first = h.seen.at(-1),
+      output = first.output;
+    assert.equal(h.frames.size, 0);
+    assert.equal(first.options.storyWidth, 500);
+    assert.equal(first.options.camera, 0.65);
+    h.turnView(0);
+    const last = h.seen.at(-1);
+    assert.equal(last.options.camera, 0);
+    assert.notEqual(last.html, first.html, 'The actual scene is reprojected.');
+    assert.deepEqual(last.parameters, before);
+    assert.deepEqual(plain(h.player.getParameters()), before);
+    assert.equal(last.output, output);
+    assert.equal(
+      last.options.storyFocus,
+      first.options.storyFocus,
+      'A viewing drag does not start the mathematical trace.'
+    );
+    assert.equal(h.frames.size, 0, 'The real calculation-flow controller starts no view-only RAF.');
+    h.slider.value = '0.75';
+    h.slider.oninput();
+    assert.ok(
+      h.frames.size > 0,
+      'A mathematical edit still starts the existing follower and trace.'
+    );
+    h.advanceFrame(250);
+    h.advanceFrame(250);
+    h.advanceFrame(1000);
+    assert.equal(h.player.getParameters().x, 0.75);
+    const settled = plain(h.player.getParameters()),
+      frames = [...h.frames.keys()];
+    h.turnView(100);
+    assert.deepEqual(plain(h.player.getParameters()), settled);
+    assert.deepEqual([...h.frames.keys()], frames);
+  } finally {
+    h.player.destroy();
+  }
+  assert.equal(h.camera.oninput, null);
+  assert.equal(h.frames.size, 0);
+});
+
+test('camera edits preserve live playback, reduced motion and destruction use the existing lifecycle', () => {
+  const h = harness();
+  try {
+    h.play.onclick();
+    h.advanceFrame(200);
+    h.advanceFrame(200);
+    const before = plain(h.player.getParameters()),
+      pending = [...h.frames.keys()];
+    assert.ok(pending.length > 0);
+    assert.equal(h.play.getAttribute('aria-pressed'), 'true');
+    h.turnView(25);
+    assert.deepEqual(plain(h.player.getParameters()), before);
+    assert.deepEqual(
+      [...h.frames.keys()],
+      pending,
+      'Turning the view neither forks nor restarts the existing clocks.'
+    );
+    h.advanceFrame(500);
+    assert.ok(
+      h.player.getParameters().x > before.x,
+      'The same playback continues its authored progression.'
+    );
+    const lateCamera = h.camera.oninput;
+    h.player.destroy();
+    const renders = h.seen.length;
+    assert.equal(h.frames.size, 0);
+    assert.equal(h.camera.oninput, null);
+    lateCamera();
+    assert.equal(h.seen.length, renders, 'A retained callback cannot redraw a destroyed story.');
+  } finally {
+    h.player.destroy();
+  }
+  const reduced = harness({ width: 360, reducedMotion: true });
+  try {
+    reduced.turnView(100);
+    assert.equal(reduced.frames.size, 0);
+    assert.equal(reduced.seen.at(-1).options.compact, true);
+    reduced.play.onclick();
+    assert.equal(reduced.player.getParameters().x, reduced.story.timeline.to);
+    assert.equal(reduced.frames.size, 0);
+    const atGoal = plain(reduced.player.getParameters());
+    reduced.turnView(0);
+    assert.deepEqual(plain(reduced.player.getParameters()), atGoal);
+    assert.equal(reduced.frames.size, 0);
+  } finally {
+    reduced.player.destroy();
+  }
+  assert.equal(reduced.camera.oninput, null);
+});

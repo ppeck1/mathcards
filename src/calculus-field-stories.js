@@ -46,7 +46,7 @@
       assumptions:['The coordinates use perpendicular axes with compatible metre scales, and F represents height in metres.','The chosen quadratic coefficients have inverse-metre units, making every term of the height formula a length.','This is an original constructed smooth terrain sketch; it is not a survey, a physical calibration or a navigation recommendation.','The derivative is local. A tangent prediction for a finite move is an approximation, and this particular slice cannot describe all possible directions.'],sourceRefs:['source:openstax:partial-derivatives']
     },
     {
-      id:'story:hill-local-uphill-direction',slug:'gradient',scene:'hill-input-plane-gradient',view:'spatial',unit:'m/m',title:'Find the initial uphill direction on the same hill',eyebrow:'A local terrain sketch · gradients',
+      id:'story:hill-local-uphill-direction',slug:'gradient',scene:'hill-input-plane-gradient',presentation:{stage:'spatial',controlHint:'Drag the coordinate slider and follow the slices into the gradient. The viewing angle changes the picture only.'},view:'spatial',unit:'m/m',title:'Find the initial uphill direction on the same hill',eyebrow:'A local terrain sketch · gradients',
       summary:'Combine the two local slopes into one input-plane vector and read its direction and norm.',
       context:'Use the same constructed height sketch F(x,y) = 4 − 0.5x² − 0.25y², with x, y and height in metres. A teaching rover model asks which horizontal direction would initially increase this height most rapidly per metre traveled. We compare directions at one point; we do not simulate a route to a peak.',
       question:'At (1, 0.5), which initial horizontal direction is steepest uphill, and what is that local rate?',

@@ -1,5 +1,10 @@
 # Strategy expansion validation
 
+Historical checkpoint: local commit `4f482d21` (2026-11-13). Counts, hashes and
+measurements below describe that strategy build. The subsequent
+[story-stage matrix](STORY_STAGE_MATRIX.md) records the current presentation
+pilot and links its separate validation record.
+
 Date: 2026-11-13. Local branch: `codex/local-roadmap-completion`.
 This extension follows Duel Lab commit `dc0b16c`. All source, generated pages,
 written exports and review records remain local; nothing is pushed or deployed.

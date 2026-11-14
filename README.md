@@ -25,13 +25,24 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
-The latest two experiments expand game theory: [Mixed strategies](START_HERE.html#card/mixed-strategies)
+The latest presentation pilot gives the [Gradient](START_HERE.html#card/gradient),
+[Directional derivative](START_HERE.html#card/directional-derivative) and
+[Tangent plane](START_HERE.html#card/tangent-plane) stories a larger spatial
+stage. A height-colored mesh, selected sections, analytic vectors and local
+plane comparisons make the active calculation visible. Controls stay beside
+the scene, with the calculation underneath and one active chapter at a time.
+A separate view control changes the camera without changing the mathematics.
+The adapter reuses the existing host and clock; no cards, models or rendering
+engine are added. See the [story-stage matrix](docs/STORY_STAGE_MATRIX.md) and
+[validation record](docs/STORY_STAGE_VALIDATION.md).
+
+The preceding two experiments expand game theory: [Mixed strategies](START_HERE.html#card/mixed-strategies)
 connects independent choices, joint probability areas and expected scores to a
 two-action equilibrium. [Repeated games](START_HERE.html#card/repeated-games)
 follows shared garden work through a simultaneous action history, one explicit
 mistake and discounted score contributions. Both use the same host and keep
 their mathematical quantities distinct. See the
-[current matrix](docs/STRATEGY_EXPANSION_MATRIX.md) and
+[strategy matrix](docs/STRATEGY_EXPANSION_MATRIX.md) and
 [validation record](docs/STRATEGY_EXPANSION_VALIDATION.md).
 
 The preceding [Duel Lab](START_HERE.html#card/sponge-duel) lets you play both
@@ -60,6 +71,10 @@ The release version comes from [package.json](package.json). The generated
 [build manifest](dist/build-manifest.json) records built card and example counts,
 source hash and review status; [content/cards/](content/cards/) contains the
 canonical lessons. Dated validation records describe the release they tested.
+
+![Spatial story stages for the gradient, directional derivative and tangent plane.](docs/presentation-story-stage/overview.png)
+
+[Story-stage matrix and remaining review](docs/STORY_STAGE_MATRIX.md)
 
 ![Mixed probabilities and a repeated action history, rendered from their actual models.](docs/presentation-strategy/overview.png)
 

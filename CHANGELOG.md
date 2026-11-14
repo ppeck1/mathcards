@@ -1,5 +1,19 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Give three existing calculus stories an opt-in spatial stage: gradient,
+  directional derivative and tangent plane. Use an original height-colored
+  mesh, measured sections, analytic vectors and local plane/error comparisons
+  to connect the active chapter with its calculation.
+- Use the available story width, keep controls beside the scene and the
+  calculation below them, and show only the active chapter's prose. Separate
+  the view control from mathematical parameters and reuse the shared clock.
+  Preserve the standard playground views and fall back outside the authored
+  hill settings; add no cards, mathematical models or rendering engine.
+- Record MathBox/Grafar design inspiration and verified MIT license sources
+  without copying demo code or assets. Add source-generated spatial proofs
+  and a review matrix; keep browser, phone and teaching review open and all
+  work local.
+
 - Add two local game-theory modules beside Duel Lab: mixed strategies in a
   stipulated two-direction training shootout and repeated choices in a shared
   garden-work dilemma. Connect probabilities, action history, score formulas

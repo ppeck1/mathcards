@@ -1172,6 +1172,385 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 
 .life-story-host[data-guided=true] .life-controls{display:block}
 
+/* Opt-in visual essay shell. Geometry and time remain owned by the story host. */
+.life-story-host[data-story-stage='spatial'] .life-camera {
+  display: block;
+  min-width: 0;
+  color: #25483d;
+  font-size: 14px;
+  font-weight: 600;
+}
+.life-story-host[data-story-stage='spatial'] .life-camera > span {
+  display: block;
+  color: #425e52;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.life-story-host[data-story-stage='spatial'] .life-reader {
+  display: none;
+}
+.life-story-host[data-story-stage='spatial'] .life-timeline-label {
+  display: none;
+}
+.life-story-host[data-story-stage='spatial'] .story-stage-scene .story-cue {
+  opacity: 0.82;
+}
+.life-story-host[data-story-stage='spatial']
+  .story-stage-scene
+  .story-cue[data-story-active='true'],
+.life-story-host[data-story-stage='spatial']
+  .story-stage-scene
+  .story-cue[data-semantic-active='true'] {
+  opacity: 1;
+}
+.life-story-host[data-story-stage='spatial'] {
+  --stage-ink: #eaf4ef;
+  --stage-muted: #b4cbd0;
+  margin-block: 12px 44px;
+}
+.life-story-host[data-story-stage='spatial'] .life-heading {
+  max-width: 860px;
+  margin-bottom: 24px;
+}
+.life-story-host[data-story-stage='spatial'] .life-heading h2 {
+  max-width: 22ch;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 10px 0 14px;
+}
+.life-story-host[data-story-stage='spatial'] .life-heading > p:last-child {
+  max-width: 66ch;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.life-story-host[data-story-stage='spatial'] .life-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+.life-story-host[data-story-stage='spatial'] .life-copy {
+  padding-top: 6px;
+  min-width: 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-context {
+  font-size: 15px;
+  line-height: 1.85;
+  max-width: 60ch;
+}
+.life-story-host[data-story-stage='spatial'] .life-question {
+  font-size: 22px;
+  line-height: 1.5;
+  margin: 22px 0;
+  padding-left: 16px;
+  border-left-color: #2b766d;
+}
+.life-story-host[data-story-stage='spatial'] .life-view {
+  top: 20px;
+}
+.life-story-host[data-story-stage='spatial'] .life-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #34505a;
+  border-radius: 22px;
+  background: #101f2b;
+  box-shadow: 0 20px 48px #102a2724;
+}
+.life-story-host[data-story-stage='spatial'] .life-stage-header {
+  order: 0;
+  align-items: baseline;
+  padding: 18px 22px 10px;
+  color: var(--stage-muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.life-story-host[data-story-stage='spatial'] .life-stage-header > span:first-child {
+  max-width: 75%;
+}
+.life-story-host[data-story-stage='spatial'] .life-stage-header .live-dot {
+  border-radius: 50%;
+}
+.life-story-host[data-story-stage='spatial'] .life-scene {
+  order: 1;
+  min-width: 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-scene > figure > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.life-story-host[data-story-stage='spatial'] .life-scene figcaption {
+  min-height: 0;
+  padding: 8px 22px 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--stage-muted);
+}
+.life-story-host[data-story-stage='spatial'] .life-readout {
+  order: 2;
+  padding: 16px 22px;
+  min-height: 72px;
+  font-size: 14px;
+  gap: 18px;
+  color: var(--stage-muted);
+}
+.life-story-host[data-story-stage='spatial'] .life-readout strong {
+  font-size: clamp(24px, 2vw, 30px);
+  min-inline-size: 7ch;
+  color: #ffcf88;
+}
+.life-story-host[data-story-stage='spatial'] .life-reading-hint {
+  order: 3;
+  font-size: 12px;
+}
+.life-story-host[data-story-stage='spatial'] .life-connection {
+  order: 4;
+  padding: 18px 22px;
+  border-top: 1px solid #ffffff1b;
+  background: #101f2b;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+.life-story-host[data-story-stage='spatial'] .life-connection :focus-visible {
+  outline-color: #a0e5ee;
+}
+.life-story-host[data-story-stage='spatial'] .life-step-context > span {
+  font-size: 11px;
+}
+.life-story-host[data-story-stage='spatial'] .life-step-context strong {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.life-story-host[data-story-stage='spatial'] .life-connection p {
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps {
+  margin-block: 18px;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps > li {
+  padding: 14px 0 14px 14px;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps > li.is-current {
+  border-inline-start-color: var(--story-focus);
+  background: #ffffff70;
+}
+.life-story-host[data-story-stage='spatial']
+  .life-steps
+  > li:not(.is-current)
+  > :is(p, .life-formula) {
+  display: none;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps > li > button {
+  min-height: 44px;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps button strong {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.life-story-host[data-story-stage='spatial'] .life-step-number {
+  padding: 8px;
+  min-width: 32px;
+  text-align: center;
+}
+.life-story-host[data-story-stage='spatial'] .life-formula {
+  font-size: 14px;
+  line-height: 1.9;
+}
+.life-story-host[data-story-stage='spatial'] .life-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+  padding: 20px 2px 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-controls .life-variable {
+  grid-column: auto;
+  grid-row: auto;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #25483d;
+}
+.life-story-host[data-story-stage='spatial'] .life-variable > span {
+  color: #0b6071;
+}
+.life-story-host[data-story-stage='spatial'] .life-controls input[type='range'] {
+  height: 36px;
+  margin: 8px 0 0;
+}
+.life-story-host[data-story-stage='spatial']
+  .life-controls
+  :is(.life-choice, .life-playback, .life-timeline-label, .life-hint, .life-actions) {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  margin: 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-playback {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.life-story-host[data-story-stage='spatial'] .life-playback .button {
+  min-height: 44px;
+  font-size: 13px;
+  padding: 11px 17px;
+}
+.life-story-host[data-story-stage='spatial'] .life-hint {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #425e52;
+}
+.life-story-host[data-story-stage='spatial'] .life-actions {
+  gap: 12px 22px;
+}
+.life-story-host[data-story-stage='spatial'] .life-actions button {
+  min-height: 44px;
+  font-size: 13px;
+}
+.life-story-host[data-story-stage='spatial'] .life-step-nav button {
+  min-height: 44px;
+  font-size: 13px;
+}
+.life-story-host[data-story-stage='spatial'] .life-reader-counter {
+  font-size: 12px;
+}
+.life-story-host[data-story-stage='spatial'] .calculation-stage {
+  min-height: 92px;
+  padding: 12px;
+  gap: 8px;
+}
+.life-story-host[data-story-stage='spatial'] .calculation-stage-label {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.life-story-host[data-story-stage='spatial'] .calculation-expression {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.life-story-host[data-story-stage='spatial'] .calculation-trace {
+  min-height: 44px;
+  font-size: 12px;
+}
+.life-story-host[data-story-stage='spatial'] .life-work {
+  margin-top: 18px;
+}
+.life-story-host[data-story-stage='spatial'] .life-work .life-connection {
+  border-radius: 12px;
+  padding: 18px;
+}
+.life-story-host[data-story-stage='spatial'] .life-assumptions {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.life-story-host[data-story-stage='spatial'] :is(button, input, select, summary):focus-visible {
+  outline: 3px solid #2b766d;
+  outline-offset: 4px;
+}
+.life-story-host[data-story-stage='spatial']
+  .life-stage-wrap
+  :is(button, input, select, summary):focus-visible {
+  outline-color: #a0e5ee;
+}
+@media (max-width: 1000px) {
+  .life-story-host[data-story-stage='spatial'] .life-layout {
+    grid-template-columns: minmax(230px, 0.85fr) minmax(0, 1.35fr);
+    gap: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .life-story-host[data-story-stage='spatial'] .life-heading > p:last-child {
+    display: none;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-heading h2 {
+    font-size: clamp(28px, 7vw, 36px);
+    max-width: 24ch;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-view {
+    position: static;
+    order: -1;
+    width: 100%;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-copy {
+    width: 100%;
+    padding: 0;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-stage-wrap {
+    border-radius: 16px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-stage-header {
+    padding: 15px 16px 8px;
+    font-size: 10px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-stage-header > span:last-child {
+    font-size: 10px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-scene figcaption {
+    padding: 6px 16px 16px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-connection {
+    padding: 16px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-readout {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-reader .life-reader-body {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-reader .life-reader-formula {
+    font-size: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .life-story-host[data-story-stage='spatial'] .life-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .life-story-host[data-story-stage='spatial'] .calculation-stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .life-story-host[data-story-stage='spatial'] .calculation-stage {
+    min-height: 70px;
+  }
+  .life-story-host[data-story-stage='spatial'] .calculation-stage:not(:last-child)::after {
+    content: '↓';
+    right: 50%;
+    top: auto;
+    bottom: -15px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-step-nav {
+    gap: 6px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-step-nav button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .life-story-host[data-story-stage='spatial'] {
+    scroll-behavior: auto;
+  }
+  .life-story-host[data-story-stage='spatial'] * {
+    transition: none;
+    animation: none;
+  }
+}
+
 .calculation-flow{margin:12px 0 6px;padding-top:12px;border-top:1px solid #ffffff1b;min-width:0}
 .calculation-flow-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#a2babf;font:9px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.5px}
 .calculation-trace{border:0;background:transparent;color:#c9e7df;font:inherit;cursor:pointer;padding:5px 0;min-height:30px}
@@ -30912,7 +31291,7 @@ globalThis.AtlasCatalog = {"build_version":"0.34.0","cards":[{"aliases":["absolu
       assumptions:['The coordinates use perpendicular axes with compatible metre scales, and F represents height in metres.','The chosen quadratic coefficients have inverse-metre units, making every term of the height formula a length.','This is an original constructed smooth terrain sketch; it is not a survey, a physical calibration or a navigation recommendation.','The derivative is local. A tangent prediction for a finite move is an approximation, and this particular slice cannot describe all possible directions.'],sourceRefs:['source:openstax:partial-derivatives']
     },
     {
-      id:'story:hill-local-uphill-direction',slug:'gradient',scene:'hill-input-plane-gradient',view:'spatial',unit:'m/m',title:'Find the initial uphill direction on the same hill',eyebrow:'A local terrain sketch · gradients',
+      id:'story:hill-local-uphill-direction',slug:'gradient',scene:'hill-input-plane-gradient',presentation:{stage:'spatial',controlHint:'Drag the coordinate slider and follow the slices into the gradient. The viewing angle changes the picture only.'},view:'spatial',unit:'m/m',title:'Find the initial uphill direction on the same hill',eyebrow:'A local terrain sketch · gradients',
       summary:'Combine the two local slopes into one input-plane vector and read its direction and norm.',
       context:'Use the same constructed height sketch F(x,y) = 4 − 0.5x² − 0.25y², with x, y and height in metres. A teaching rover model asks which horizontal direction would initially increase this height most rapidly per metre traveled. We compare directions at one point; we do not simulate a route to a peak.',
       question:'At (1, 0.5), which initial horizontal direction is steepest uphill, and what is that local rate?',
@@ -30952,7 +31331,7 @@ globalThis.AtlasCatalog = {"build_version":"0.34.0","cards":[{"aliases":["absolu
   const hill={x:1,y:.5,a:-.5,b:-.25,c:4};
   const stories=freeze([
     {
-      id:'story:hill-chosen-bearing',slug:'directional-derivative',scene:'chosen-direction-on-hill',view:'spatial',unit:'m/m',title:'Choose which way to take the first step',eyebrow:'The same local hill · a chosen direction',
+      id:'story:hill-chosen-bearing',slug:'directional-derivative',scene:'chosen-direction-on-hill',presentation:{stage:'spatial',controlHint:'Turn the direction slider to move the bearing and surface slice together. The viewing angle changes the picture only.'},view:'spatial',unit:'m/m',title:'Choose which way to take the first step',eyebrow:'The same local hill · a chosen direction',
       summary:'Turn a horizontal direction at one fixed point and follow its two components into the initial height rate.',
       context:'Return to the constructed hill F(x,y)=4−0.5x²−0.25y² at (1,0.5). East, north and height use metres. A walking direction is measured counterclockwise from east: 0 degrees is east, 90 is north and 180 is west. We calculate an initial height rate, not the height change of a whole walk.',
       question:'At (1,0.5), what initial height change per metre does a westward direction give?',
@@ -30972,7 +31351,7 @@ globalThis.AtlasCatalog = {"build_version":"0.34.0","cards":[{"aliases":["absolu
       assumptions:['The hill is an original quadratic teaching sketch, not measured terrain or a walking-route recommendation.','Horizontal axes are perpendicular and equally scaled, with compatible metre units; quadratic coefficients have inverse-metre units.','The field is differentiable at the selected point, and the chosen direction has unit Euclidean length.','A directional derivative gives a local first-order rate. A finite walk requires reevaluating the field along the path.'],sourceRefs:['source:openstax:gradient-directional']
     },
     {
-      id:'story:hill-short-height-prediction',slug:'tangent-plane',scene:'nearby-height-and-plane',view:'spatial',unit:'m',title:'Estimate a nearby height, then check it',eyebrow:'The same local hill · a small displacement',
+      id:'story:hill-short-height-prediction',slug:'tangent-plane',scene:'nearby-height-and-plane',presentation:{stage:'spatial',controlHint:'Move the displacement slider and compare the predicted point with the actual surface. The viewing angle changes the picture only.'},view:'spatial',unit:'m',title:'Estimate a nearby height, then check it',eyebrow:'The same local hill · a small displacement',
       summary:'Use the height and two local slopes to make a nearby prediction, then show the actual height and signed error.',
       context:'A teaching survey sketch uses the same hill F(x,y)=4−0.5x²−0.25y². At base point (1,0.5), height is 3.4375 m and the eastward partial is −1 m/m. A small eastward move keeps the north coordinate fixed. The tangent plane gives a quick local prediction that we can check against the original formula.',
       question:'After moving 0.4 m east from (1,0.5), what height does the tangent plane predict, and how far is it from the actual model height?',
@@ -60119,13 +60498,492 @@ return freeze(data);
   return Object.freeze({forSlug,quantityFor,focusFor,paint});
 });
 
+/* Original spatial storytelling adapter. Reference ideas, never imported demo code. */
+(function (root, factory) {
+  const node = typeof module === 'object' && module.exports;
+  const api = factory(
+    node ? require('./models.js') : root.AtlasModels,
+    node ? require('./calculus-fields.js') : root.AtlasCalculusFields
+  );
+  if (node) module.exports = api;
+  root.AtlasStoryStage = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Models, Fields) {
+  'use strict';
+  const ids = Object.freeze(['gradient', 'directional-derivative', 'tangent-plane']);
+  const C = {
+    bg: '#101f2b',
+    grid: '#35515d',
+    muted: '#b4cbd0',
+    ink: '#edf6f1',
+    cyan: '#77d8e8',
+    violet: '#c4a9fa',
+    gold: '#f5cf78',
+    mint: '#c6f276',
+    orange: '#ffb089'
+  };
+  const supported = id => ids.includes(id),
+    finite = Number.isFinite,
+    clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const n = v => (finite(v) ? Number(v.toFixed(5)) : 0);
+  const f = v => (finite(v) ? String(Number(v.toPrecision(4))).replace('-', '−') : 'Unavailable');
+  const esc = v =>
+    String(v ?? '').replace(
+      /[&<>"']/g,
+      c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+    );
+  const world = (x, y, height) => ({ x, y, height });
+  function layout(options = {}) {
+    const width =
+      finite(options.storyWidth) && options.storyWidth > 0
+        ? clamp(Math.round(options.storyWidth), 300, 900)
+        : options.compact
+          ? 360
+          : 760;
+    const height = width < 360 ? 420 : width < 620 ? 460 : 520;
+    return {
+      width,
+      height,
+      scale: Math.min(84, width * 0.1362),
+      floorY: height - 110,
+      stacked: width < 620
+    };
+  }
+  function project(point, options = {}) {
+    if (!point || ![point.x, point.y, point.height].every(finite)) return null;
+    const frame = layout(options),
+      camera = finite(options.camera) ? clamp(options.camera, 0, 1) : 0.65;
+    const yaw = 0.3 + 0.7 * camera,
+      pitch = 0.36,
+      scale = frame.scale;
+    const across = point.x * Math.cos(yaw) - point.y * Math.sin(yaw),
+      depth = point.x * Math.sin(yaw) + point.y * Math.cos(yaw);
+    return {
+      x: frame.width / 2 + scale * across,
+      y: frame.floorY + scale * (Math.sin(pitch) * depth - Math.cos(pitch) * point.height),
+      depth: Math.cos(pitch) * depth + Math.sin(pitch) * point.height
+    };
+  }
+  function allowed(id, p, options) {
+    if (!supported(id) || !options.stageReference || !options.controlBounds) return false;
+    const reference = options.stageReference;
+    // This first adapter is an authored hill setting, not a general surface viewer.
+    if (
+      reference.a !== -0.5 ||
+      reference.b !== -0.25 ||
+      reference.c !== 4 ||
+      p.a !== -0.5 ||
+      p.b !== -0.25 ||
+      p.c !== 4
+    )
+      return false;
+    for (const key of Object.keys(reference)) {
+      const bound = options.controlBounds[key];
+      if (bound) {
+        if (!finite(p[key]) || p[key] < bound.min || p[key] > bound.max) return false;
+      } else if (p[key] !== reference[key]) return false;
+    }
+    return Math.abs(p.x) <= 1.5 && Math.abs(p.y) <= 1.5;
+  }
+  function sampleSlice(p, ux, uy) {
+    let low = -5,
+      high = 5;
+    for (const [origin, direction] of [
+      [p.x, ux],
+      [p.y, uy]
+    ]) {
+      if (Math.abs(direction) < 1e-12) continue;
+      const a = (-2 - origin) / direction,
+        b = (2 - origin) / direction;
+      low = Math.max(low, Math.min(a, b));
+      high = Math.min(high, Math.max(a, b));
+    }
+    if (low > high) return [];
+    return Array.from({ length: 65 }, (_, i) => {
+      const t = low + ((high - low) * i) / 64,
+        x = p.x + t * ux,
+        y = p.y + t * uy;
+      return world(x, y, Fields.fieldAt(p, x, y).height);
+    });
+  }
+  function geometry(id, input, options = {}) {
+    if (!supported(id)) return null;
+    const result = Models.evaluate(id, input);
+    if (!result.valid || !allowed(id, result.parameters, options)) return null;
+    const p = { ...result.parameters },
+      field = { x: p.x, y: p.y, a: p.a, b: p.b, c: p.c },
+      base = world(p.x, p.y, result.height),
+      floor = world(p.x, p.y, 0);
+    const mesh = Fields.surfaceMesh(field, 16);
+    const gradient = result.gradientNorm
+      ? {
+          start: floor,
+          xTip: world(p.x + 0.7 * result.partialX, p.y, 0),
+          tip: world(p.x + 0.7 * result.partialX, p.y + 0.7 * result.partialY, 0),
+          scale: 0.7
+        }
+      : null;
+    const data = {
+      p,
+      result,
+      mesh: mesh.cells,
+      rows: mesh.rows,
+      base,
+      floor,
+      gradient,
+      sliceX: sampleSlice(p, 1, 0),
+      sliceY: sampleSlice(p, 0, 1),
+      direction: null,
+      plane: null
+    };
+    if (id === 'directional-derivative') {
+      const run = 0.5,
+        ux = result.directionX,
+        uy = result.directionY,
+        q = world(p.x + run * ux, p.y + run * uy, result.height),
+        qx = world(q.x, q.y, result.height + run * result.directionalXTerm),
+        tip = world(q.x, q.y, result.height + run * result.directionalSlope);
+      const fan = [
+        floor,
+        ...Array.from({ length: 33 }, (_, i) => {
+          const angle = (result.angleRadians * i) / 32;
+          return world(p.x + 0.75 * Math.cos(angle), p.y + 0.75 * Math.sin(angle), 0);
+        })
+      ];
+      data.direction = {
+        start: floor,
+        tip: world(p.x + 0.75 * ux, p.y + 0.75 * uy, 0),
+        slice: sampleSlice(p, ux, uy),
+        run,
+        tangent: [
+          world(p.x - run * ux, p.y - run * uy, result.height - run * result.directionalSlope),
+          tip
+        ],
+        horizontal: [base, q],
+        xContribution: [q, qx],
+        yContribution: [qx, tip],
+        fan
+      };
+    }
+    if (id === 'tangent-plane') {
+      const dxBounds = options.controlBounds.dx || { min: p.dx, max: p.dx },
+        dyBounds = options.controlBounds.dy || { min: p.dy, max: p.dy };
+      const x0 = Math.max(-2, p.x + Math.min(0, dxBounds.min) - 0.25),
+        x1 = Math.min(2, p.x + Math.max(0, dxBounds.max) + 0.25),
+        y0 = Math.max(-2, p.y + Math.min(0, dyBounds.min) - 0.65),
+        y1 = Math.min(2, p.y + Math.max(0, dyBounds.max) + 0.65);
+      const planeAt = (x, y) =>
+        world(x, y, result.baseHeight + result.partialX * (x - p.x) + result.partialY * (y - p.y));
+      const actual = world(result.targetX, result.targetY, result.actualHeight),
+        predicted = world(result.targetX, result.targetY, result.predictedHeight);
+      if ([actual.height, predicted.height].some(z => z < 0 || z > 4.25)) return null;
+      data.plane = {
+        corners: [
+          [x0, y0],
+          [x1, y0],
+          [x1, y1],
+          [x0, y1]
+        ].map(([x, y]) => planeAt(x, y)),
+        actual,
+        predicted,
+        error: [predicted, actual],
+        displacement: [floor, world(result.targetX, result.targetY, 0)]
+      };
+    }
+    return data;
+  }
+  const text = (x, y, value, color = C.muted, size = 14, anchor = 'start') =>
+    `<text x="${n(x)}" y="${n(y)}" fill="${color}" font-size="${size}" text-anchor="${anchor}">${esc(value)}</text>`;
+  const attrs = values =>
+    Object.entries(values)
+      .map(([key, value]) => ` ${key}="${esc(value)}"`)
+      .join('');
+  const cue = (keys, role, body, extra = {}) =>
+    `<g class="story-cue" data-story-part="${role}" data-quantity="${keys}"${attrs(extra)}>${body}</g>`;
+  const coordinates = points => points.map(p => [p.x, p.y, p.height].join(',')).join(';');
+  function render(id, p, options = {}) {
+    const data = geometry(id, p, options);
+    if (!data) return null;
+    const { result: r, base, floor } = data,
+      frame = layout(options),
+      compact = frame.stacked,
+      w = frame.width,
+      h = frame.height,
+      P = point => project(point, options);
+    const namespace =
+      'story-stage-' +
+      Array.from(String(options.id || id))
+        .map(c => (/[A-Za-z0-9-]/.test(c) ? c : '_' + c.codePointAt(0).toString(16) + '_'))
+        .join('');
+    const line = (a, b, color, width = 2, extra = '') => {
+      const u = P(a),
+        v = P(b);
+      return `<path d="M${n(u.x)} ${n(u.y)}L${n(v.x)} ${n(v.y)}" fill="none" stroke="${color}" stroke-width="${width}" ${extra}/>`;
+    };
+    const path = (points, color, width = 2, extra = '') =>
+      `<path d="${points
+        .map((point, i) => {
+          const q = P(point);
+          return (i ? 'L' : 'M') + n(q.x) + ' ' + n(q.y);
+        })
+        .join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" ${extra}/>`;
+    const poly = (points, color, extra = '') =>
+      `<polygon points="${points
+        .map(point => {
+          const q = P(point);
+          return n(q.x) + ',' + n(q.y);
+        })
+        .join(' ')}" fill="${color}" ${extra}/>`;
+    const dot = (point, color, radius = 5, extra = '') => {
+      const q = P(point);
+      return `<circle cx="${n(q.x)}" cy="${n(q.y)}" r="${radius}" fill="${color}" ${extra}/>`;
+    };
+    const arrow = (a, b, color, width = 3) => {
+      const u = P(a),
+        v = P(b),
+        angle = Math.atan2(v.y - u.y, v.x - u.x),
+        length = Math.hypot(v.x - u.x, v.y - u.y),
+        size = Math.min(9, length * 0.35);
+      return (
+        line(a, b, color, width) +
+        `<path d="M${n(v.x - size * Math.cos(angle - 0.45))} ${n(v.y - size * Math.sin(angle - 0.45))}L${n(v.x)} ${n(v.y)}L${n(v.x - size * Math.cos(angle + 0.45))} ${n(v.y - size * Math.sin(angle + 0.45))}" fill="none" stroke="${color}" stroke-width="${width}"/>`
+      );
+    };
+    let context = '';
+    for (let i = 0; i <= 8; i++) {
+      const t = -2 + i * 0.5;
+      context +=
+        line(world(-2, t, 0), world(2, t, 0), C.grid, 1) +
+        line(world(t, -2, 0), world(t, 2, 0), C.grid, 1);
+    }
+    const origin = world(-2, -2, 0),
+      heightOrigin = world(-2, 2, 0);
+    for (const [tip, label, color] of [
+      [world(2.1, -2, 0), 'x', C.cyan],
+      [world(-2, 2.1, 0), 'y', C.violet],
+      [world(-2, 2, 4.2), 'height (m)', C.muted]
+    ]) {
+      const q = P(tip);
+      context +=
+        line(label === 'height (m)' ? heightOrigin : origin, tip, color, 1.4) +
+        text(clamp(q.x + 8, 24, w - 95), clamp(q.y - 8, 74, h - 65), label, color, 13);
+    }
+    for (const height of [0, 2, 4]) {
+      const point = world(-2, 2, height),
+        q = P(point);
+      context += text(q.x - 9, q.y + 4, height, C.muted, 13, 'end');
+    }
+    const mesh = data.mesh
+      .map(cell => ({ ...cell, depth: cell.corners.reduce((s, p) => s + P(p).depth, 0) / 4 }))
+      .sort((a, b) => a.depth - b.depth);
+    for (const cell of mesh) {
+      const height = cell.corners.reduce((sum, p) => sum + p.height, 0) / 4,
+        t = clamp((height - 1) / 3, 0, 1);
+      const color = `rgb(${Math.round(30 + 34 * t)},${Math.round(60 + 72 * t)},${Math.round(79 + 61 * t)})`;
+      context += poly(
+        cell.corners,
+        color,
+        `data-role="stage-surface-cell" data-world-vertices="${coordinates(cell.corners)}" stroke="${color}" stroke-width=".6"`
+      );
+    }
+    for (const row of data.rows) context += path(row, '#9dc7c8', 0.65, 'stroke-opacity=".28"');
+    for (let i = 0; i < data.rows.length; i++)
+      context += path(
+        data.rows.map(row => row[i]),
+        '#9dc7c8',
+        0.65,
+        'stroke-opacity=".28"'
+      );
+    let body = `<g class="story-stage-context" data-story-part="reference" data-quantity="a b c" clip-path="url(#${namespace}-clip)">${context}</g>`;
+    const at = P(base);
+    body += `<g clip-path="url(#${namespace}-clip)">`;
+    body += cue(
+      'x y height' + (id === 'tangent-plane' ? ' baseHeight' : ''),
+      'input',
+      line(floor, base, C.cyan, 1.5, 'stroke-dasharray="4 5"') +
+        dot(floor, C.cyan, 4) +
+        `<circle cx="${n(at.x)}" cy="${n(at.y)}" r="24" fill="url(#${namespace}-glow)"/>` +
+        dot(
+          base,
+          C.cyan,
+          6,
+          `stroke="${C.bg}" stroke-width="2" data-role="stage-base" data-world="${coordinates([base])}"`
+        )
+    );
+    if (id === 'gradient') {
+      body += cue('y partialX', 'intermediate', path(data.sliceX, C.cyan, 2.5));
+      body += cue('x partialY', 'intermediate', path(data.sliceY, C.violet, 2.5));
+      if (data.gradient) {
+        const g = data.gradient;
+        body += cue(
+          'partialX partialY gradientNorm output',
+          'output',
+          arrow(g.start, g.tip, C.gold, 3.5),
+          {
+            'data-role': 'stage-gradient',
+            'data-world-start': coordinates([g.start]),
+            'data-world-tip': coordinates([g.tip]),
+            'data-display-scale': g.scale
+          }
+        );
+        body += cue(
+          'partialX partialY',
+          'intermediate',
+          line(g.start, g.xTip, C.cyan, 1.5, 'stroke-dasharray="3 4"') +
+            line(g.xTip, g.tip, C.violet, 1.5, 'stroke-dasharray="3 4"')
+        );
+      }
+    }
+    if (data.direction) {
+      const d = data.direction;
+      body += cue(
+        'angleDegrees angleRadians',
+        'input',
+        poly(d.fan, C.gold, 'fill-opacity=".12"') + arrow(d.start, d.tip, C.gold, 3),
+        { 'data-role': 'stage-bearing', 'data-world-tip': coordinates([d.tip]) }
+      );
+      if (data.gradient)
+        body += cue(
+          'partialX partialY gradientNorm',
+          'reference',
+          arrow(data.gradient.start, data.gradient.tip, C.violet, 2)
+        );
+      body += cue('directionX directionY', 'input', path(d.slice, C.cyan, 3), {
+        'data-role': 'stage-direction-slice',
+        'data-world-points': coordinates(d.slice)
+      });
+      body += cue('directionalSlope output', 'output', path(d.tangent, C.gold, 3.5), {
+        'data-role': 'stage-direction-tangent',
+        'data-world-points': coordinates(d.tangent),
+        'data-world-run': d.run
+      });
+      body += cue(
+        'directionX directionY',
+        'intermediate',
+        path(d.horizontal, C.muted, 1.5, 'stroke-dasharray="3 4"')
+      );
+      body += cue('directionalXTerm', 'intermediate', path(d.xContribution, C.violet, 4), {
+        'data-world-points': coordinates(d.xContribution)
+      });
+      body += cue('directionalYTerm', 'intermediate', path(d.yContribution, C.gold, 4), {
+        'data-world-points': coordinates(d.yContribution)
+      });
+    }
+    if (data.plane) {
+      const plane = data.plane;
+      body += cue(
+        'partialX partialY baseHeight linearXTerm linearYTerm',
+        'intermediate',
+        poly(
+          plane.corners,
+          C.violet,
+          'fill-opacity=".25" stroke="' + C.violet + '" stroke-width="1.8"'
+        ),
+        { 'data-role': 'stage-tangent-plane', 'data-world-vertices': coordinates(plane.corners) }
+      );
+      body += cue(
+        'dx dy targetX targetY',
+        'input',
+        path(plane.displacement, C.cyan, 2, 'stroke-dasharray="4 4"') +
+          line(plane.displacement[1], plane.actual, C.cyan, 1.2, 'stroke-dasharray="3 4"')
+      );
+      body += cue(
+        'predictedHeight output',
+        'output',
+        dot(plane.predicted, 'none', 7, `stroke="${C.gold}" stroke-width="2"`),
+        { 'data-role': 'stage-plane-prediction', 'data-world': coordinates([plane.predicted]) }
+      );
+      body += cue('actualHeight', 'output', dot(plane.actual, C.mint, 4), {
+        'data-role': 'stage-actual-height',
+        'data-world': coordinates([plane.actual])
+      });
+      body += cue('approximationError', 'output', path(plane.error, C.orange, 3), {
+        'data-role': 'stage-plane-error',
+        'data-world-points': coordinates(plane.error)
+      });
+    }
+    body += '</g>';
+    body += text(
+      20,
+      27,
+      id === 'gradient'
+        ? 'Two slices. One uphill vector.'
+        : id === 'directional-derivative'
+          ? 'Turn the direction. Watch its slice.'
+          : 'Move the target. Check the plane.',
+      C.ink,
+      compact ? 17 : 21
+    );
+    body += text(20, 51, 'Fixed hill · surface height 1–4 m', C.muted, 13);
+    const fy = compact ? h - 40 : h - 38,
+      secondX = compact ? 20 : w * 0.54,
+      secondY = compact ? h - 15 : h - 38;
+    if (id === 'gradient') {
+      body += cue(
+        'partialX partialY',
+        'intermediate',
+        text(20, fy, 'Slope components: ' + f(r.partialX) + ', ' + f(r.partialY), C.violet, 14)
+      );
+      body += cue(
+        'unitGradientX unitGradientY',
+        'output',
+        text(
+          secondX,
+          secondY,
+          r.stationary
+            ? 'Zero gradient; unit direction unavailable'
+            : 'Unit direction: ' + f(r.unitGradientX) + ', ' + f(r.unitGradientY),
+          C.gold,
+          14
+        )
+      );
+    } else if (id === 'directional-derivative') {
+      body += cue(
+        'directionalXTerm',
+        'intermediate',
+        text(20, fy, 'East contribution: ' + f(r.directionalXTerm), C.violet, 14)
+      );
+      body += cue(
+        'directionalYTerm',
+        'intermediate',
+        text(secondX, secondY, 'North contribution: ' + f(r.directionalYTerm), C.gold, 14)
+      );
+    } else {
+      body += cue(
+        'actualHeight',
+        'output',
+        text(20, fy, 'Actual height ≈ ' + f(r.actualHeight) + ' m', C.mint, 14)
+      );
+      body += cue(
+        'approximationError',
+        'output',
+        text(secondX, secondY, 'Signed error ≈ ' + f(r.approximationError) + ' m', C.orange, 14)
+      );
+    }
+    const description =
+      id === 'gradient'
+        ? 'The cyan and violet curves are actual coordinate slices of the hill. The gold gradient arrow lies in the horizontal input plane at one fixed display scale; it is not a surface normal or a simulated climbing path.'
+        : id === 'directional-derivative'
+          ? 'The gold bearing chooses a unit horizontal direction. Cyan is the corresponding actual surface slice; the gold tangent gives its initial signed rate. Purple and gold vertical segments show the two slope contributions over a fixed half-metre run.'
+          : 'The purple patch is the actual local affine plane, covering both base and target. The gold ring is its prediction, the mint point is the field height at the same target, and the orange segment is actual minus predicted.';
+    const caption =
+      id === 'gradient'
+        ? 'Cyan and violet trace coordinate slices. Gold shows the gradient in the input plane.'
+        : id === 'directional-derivative'
+          ? 'The bearing turns the cyan slice. Its gold tangent shows the local signed rate.'
+          : 'The plane stays fixed. Gold predicts, mint marks the field, and orange measures the gap.';
+    return `<figure class="visualization-frame story-stage-scene" data-stage-model="${id}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${namespace}-title ${namespace}-desc"><title id="${namespace}-title">${esc(caption)}</title><desc id="${namespace}-desc">${esc(description)} The mesh samples the fixed quadratic hill on the square minus two to two. Horizontal and height coordinates use the same metre scale before projection. Surface colors follow height. Viewing angle changes the projection only.</desc><defs><clipPath id="${namespace}-clip"><rect x="12" y="60" width="${w - 24}" height="${h - 120}"/></clipPath><radialGradient id="${namespace}-glow"><stop stop-color="${C.cyan}" stop-opacity=".3"/><stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="${C.bg}"/><g font-family="system-ui,sans-serif">${body}</g></svg><figcaption>${esc(caption)}</figcaption></figure>`;
+  }
+  return Object.freeze({ supported, layout, geometry, project, render });
+});
+
 /* Contextual scenes use the same evaluated quantities as the adjacent story. */
 (function(root,factory){
   const models=typeof module==='object'&&module.exports?require('./models.js'):root.AtlasModels;
   const everyday=typeof module==='object'&&module.exports?require('./model-registry.js'):(root.AtlasModelRegistry||root.AtlasEveryday);
   const trace=typeof module==='object'&&module.exports?require('./chaos-trace.js'):root.AtlasChaosTrace;
-  const api=factory(models,everyday,trace);if(typeof module==='object'&&module.exports)module.exports=api;root.AtlasStoryScenes=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(M,D,Trace){
+  const stage=typeof module==='object'&&module.exports?require('./story-stage.js'):root.AtlasStoryStage;
+  const api=factory(models,everyday,trace,stage);if(typeof module==='object'&&module.exports)module.exports=api;root.AtlasStoryScenes=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(M,D,Trace,Stage){
   'use strict';
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const f=value=>Number.isFinite(value)?Number(value.toPrecision(5)).toLocaleString('en-US',{maximumFractionDigits:5}):'Undefined';
@@ -60200,6 +61058,7 @@ return freeze(data);
   }
   function render(slug,p,options={}){
     const id='story-'+String(options.id||slug).replace(/[^A-Za-z0-9_-]/g,'-'), r=M.evaluate(slug,p);
+    if(options.storyStage==='spatial'&&(options.view||'spatial')==='spatial'&&Stage?.supported(slug)){const scene=Stage.render(slug,p,options);if(scene)return scene;}
     if(D.has(slug)&&!D.isLegacy?.(slug))return D.render(slug,p,{...options,id,view:options.view||'geometry'});
     if(r.status==='invalid_parameters'||(!Number.isFinite(r.output)&&!(slug==='derivative'&&Number.isFinite(r.fa)&&Number.isFinite(r.analytic))))return frame(id,'This story needs valid inputs',text(65,175,r.message||'Choose inputs inside the supported range.',colors.orange,20),'The current parameters do not define a valid scene.');
     const mismatch=slug==='function-composition'&&(p.order!=='f_after_g'||p.a!==1||p.b!==0||p.c!==0||p.m!==2||p.n!==1||p.x<0||p.x>4)||slug==='real-logarithm'&&(p.base!==2||p.argument<0.125||p.argument>16)||slug==='derivative'&&(p.preset!=='cubic'||p.a<0||p.a>3);
@@ -60393,7 +61252,7 @@ return freeze(data);
     const compact=!!story.presentation?.compact;
     return Object.freeze({compact,sceneReadout:compact,sceneControl:!compact,stepNavigation:!compact,timeline:!compact,replay:!compact});
   }
-  function sceneOptions(story,width){return {view:story.view||'geometry',compact:Number.isFinite(width)&&width>0&&width<480,sceneControl:presentation(story).sceneControl};}
+  function sceneOptions(story,width){return {view:story.view||'geometry',compact:Number.isFinite(width)&&width>0&&width<480,sceneControl:presentation(story).sceneControl,...(story.presentation?.stage==='spatial'?{storyStage:'spatial',stageReference:story.parameters,...(Number.isFinite(width)&&width>0?{storyWidth:width}:{})}:{})};}
   function markup(story,params,references=''){
     const policy=presentation(story),compact=policy.compact;
     const steps='<ol class="life-steps">'+story.steps.map((s,i)=>'<li><button type="button" data-step="'+i+'" aria-label="Show step '+(i+1)+': '+esc(s.title)+'"><span class="life-step-number">0'+(i+1)+'</span><strong>'+esc(s.title)+'</strong><span aria-hidden="true">↗</span></button><p data-body="'+i+'"></p><div class="life-formula" data-formula="'+i+'"></div></li>').join('')+'</ol>';
@@ -60401,7 +61260,8 @@ return freeze(data);
     const worked=compact?'<details class="life-work"><summary>'+esc(story.presentation?.workLabel||'Follow the calculation')+'</summary>'+steps+answer+'</details>':steps+answer;
     const variables=story.variables.map(v=>'<label class="life-variable">'+esc(v.label)+' <span><b data-variable-value="'+esc(v.key)+'"></b> '+esc(v.unit)+'</span><input type="range" data-story-param="'+esc(v.key)+'" min="'+v.min+'" max="'+v.max+'" step="'+(v.discrete?esc(v.step||1):'any')+'" value="'+params[v.key]+'" aria-label="'+esc(v.label)+'"></label>').join('');
     const choices=(story.choices||[]).map(choice=>'<label class="life-choice">'+esc(choice.label)+'<select data-story-choice="'+esc(choice.key)+'">'+choice.options.map(option=>'<option value="'+esc(option.value)+'" '+(params[choice.key]===option.value?'selected':'')+'>'+esc(option.label)+'</option>').join('')+'</select></label>').join('');
-    return '<div class="life-heading"><p class="eyebrow">'+esc(story.presentation?.eyebrow||'A REAL-WORLD STORY · TRY IT AS YOU READ')+'</p><h2>'+esc(story.title)+'</h2>'+(compact?'':'<p>'+esc(story.summary)+'</p>')+'</div><div class="life-layout"><div class="life-copy"><p class="life-context">'+esc(story.context)+'</p>'+(story.presentation?.guided?'<div class="guided-case-context"><strong data-case-title></strong><p data-case-given></p></div>':'')+'<h3 class="life-question">'+esc(story.question)+'</h3>'+worked+'<details class="life-assumptions"><summary>'+esc(story.presentation?.guided?'Conditions behind the general rule':'What this story assumes')+'</summary><ul>'+story.assumptions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="fine">'+esc(story.presentation?.guided?'Some worked cases intentionally change a condition. Check the selected givens and reasoning before applying the general rule.':'An illustrative scenario with chosen values.')+'</p><p class="fine">References for the underlying rules:<br>'+references+'</p></details></div><div class="life-view"><div class="life-stage-wrap"><div class="life-stage-header"><span><i class="live-dot"></i> '+esc(story.eyebrow)+'</span><span data-running>READY TO PLAY</span></div><div class="life-scene"></div>'+(policy.sceneReadout?'':'<div class="life-readout"><span data-input></span><strong data-result></strong></div>')+'</div><div class="life-controls">'+choices+variables+'<div class="life-playback"><button class="button" type="button" data-play>'+(story.presentation?.playLabel||(compact?'Play change':'Play whole story'))+' <span aria-hidden="true">▶</span></button>'+(policy.replay?'<button class="button secondary" type="button" data-replay>Start again ↺</button>':'')+(policy.timeline?'<span data-progress>0%</span>':'')+'</div>'+(policy.timeline?'<label class="life-timeline-label">Story timeline<input type="range" min="0" max="1" step="any" value="0" data-timeline aria-label="Story timeline"></label>':'')+'<p class="life-hint">'+esc(story.presentation?.controlHint||'Drag to follow the highlighted variable. Tap a colored value in the explanation to find its mark in the scene.')+'</p><div class="life-actions"><button class="text-link" type="button" data-explore>Explore these values in the playground ↓</button><button class="text-link" type="button" data-keep>Keep this moment ↗</button></div></div></div></div>';
+    const stageControls=story.presentation?.stage==='spatial'?'<label class="life-camera">Viewing angle <input type="range" min="0" max="100" step="1" value="65" data-stage-camera aria-label="Viewing angle, changes the view only"><span>Turn the view; mathematical values stay fixed.</span></label>':'';
+    return '<div class="life-heading"><p class="eyebrow">'+esc(story.presentation?.eyebrow||'A REAL-WORLD STORY · TRY IT AS YOU READ')+'</p><h2>'+esc(story.title)+'</h2>'+(compact?'':'<p>'+esc(story.summary)+'</p>')+'</div><div class="life-layout"><div class="life-copy"><p class="life-context">'+esc(story.context)+'</p>'+(story.presentation?.guided?'<div class="guided-case-context"><strong data-case-title></strong><p data-case-given></p></div>':'')+'<h3 class="life-question">'+esc(story.question)+'</h3>'+worked+'<details class="life-assumptions"><summary>'+esc(story.presentation?.guided?'Conditions behind the general rule':'What this story assumes')+'</summary><ul>'+story.assumptions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="fine">'+esc(story.presentation?.guided?'Some worked cases intentionally change a condition. Check the selected givens and reasoning before applying the general rule.':'An illustrative scenario with chosen values.')+'</p><p class="fine">References for the underlying rules:<br>'+references+'</p></details></div><div class="life-view"><div class="life-stage-wrap"><div class="life-stage-header"><span><i class="live-dot"></i> '+esc(story.eyebrow)+'</span><span data-running>READY TO PLAY</span></div><div class="life-scene"></div>'+(policy.sceneReadout?'':'<div class="life-readout"><span data-input></span><strong data-result></strong></div>')+'</div><div class="life-controls">'+choices+variables+stageControls+'<div class="life-playback"><button class="button" type="button" data-play>'+(story.presentation?.playLabel||(compact?'Play change':'Play whole story'))+' <span aria-hidden="true">▶</span></button>'+(policy.replay?'<button class="button secondary" type="button" data-replay>Start again ↺</button>':'')+(policy.timeline?'<span data-progress>0%</span>':'')+'</div>'+(policy.timeline?'<label class="life-timeline-label">Story timeline<input type="range" min="0" max="1" step="any" value="0" data-timeline aria-label="Story timeline"></label>':'')+'<p class="life-hint">'+esc(story.presentation?.controlHint||'Drag to follow the highlighted variable. Tap a colored value in the explanation to find its mark in the scene.')+'</p><div class="life-actions"><button class="text-link" type="button" data-explore>Explore these values in the playground ↓</button><button class="text-link" type="button" data-keep>Keep this moment ↗</button></div></div></div></div>';
   }
   function mount(host,options){
     const story=options.story,slug=story.slug,timeline=story.timeline,variable=story.variables.find(v=>v.key===timeline.key),params=parametersAt(story,0);
@@ -60410,16 +61270,16 @@ return freeze(data);
     const link=Links.forSlug(slug),pacer=Readable.createPacer(),installedModule=globalThis.AtlasModules?.get(slug);
     const media=matchMedia('(prefers-reduced-motion: reduce)');
     const references=(options.sources||[]).filter(source=>story.sourceRefs.includes(source.id)&&/^https:\/\//.test(source.url)).map(source=>'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+' ↗</a>').join('<br>');
-    let destroyed=false,playing=false,clock=null,last=null,progress=0,playProgress=0,phase=0,display={...params};
+    let destroyed=false,playing=false,clock=null,last=null,progress=0,playProgress=0,phase=0,display={...params},stageCamera=.65;
     let activeStep=0,focus=story.steps[0].focus||'reference',followProgress=false,displaySettled=true,interacting=false;
     let playKind='whole',stepRun=null,selectedQuantity=null,calculation=null,inspector=null,semanticKeys=[];
     const unit=story.unit??(slug==='derivative'?'m/s':slug==='function-composition'?'m²':slug==='real-logarithm'?'stops':slug==='ratio-scale'?'g':slug==='linear-model'?'L':'px');
     host.innerHTML=markup(story,params,references);
     const scene=host.querySelector('.life-scene'),play=host.querySelector('[data-play]');
-    const policy=presentation(story),compact=policy.compact;host.dataset.guided=String(!!story.presentation?.guided);host.dataset.presentation=compact?'compact':'full';
+    const policy=presentation(story),compact=policy.compact,spatialStage=story.presentation?.stage==='spatial';if(spatialStage)host.dataset.storyStage='spatial';else delete host.dataset.storyStage;host.dataset.guided=String(!!story.presentation?.guided);host.dataset.presentation=compact?'compact':'full';
     const connection=document.createElement('div');connection.className='life-connection';
     connection.innerHTML='<div class="life-step-context"><span data-step-context></span><strong data-focus-title></strong></div><p data-focus-description></p><div class="life-link-keys" aria-label="Find a quantity in the scene">'+['reference','input','intermediate','output'].filter(role=>!story.presentation?.guided||role!=='reference').map(role=>'<button type="button" data-link-role="'+role+'" aria-pressed="false">'+esc(role==='input'?variable.symbol+' · '+link.variableLabel:role==='intermediate'?'The transformation':role==='output'?'The result':'The reference')+'</button>').join('')+'</div>';
-    if(compact)host.querySelector('.life-work').insertBefore(connection,host.querySelector('.life-steps'));else scene.before(connection);
+    if(compact)host.querySelector('.life-work').insertBefore(connection,host.querySelector('.life-steps'));else if(spatialStage)host.querySelector('.life-view').append(connection);else scene.before(connection);
     const reader=document.createElement('details');reader.className='life-reader';reader.open=matchMedia('(max-width:760px)').matches;
     reader.innerHTML='<summary>Read this step</summary>'+story.steps.map((step,i)=>'<div class="life-reader-step" data-story-index="'+i+'" '+(i?'hidden':'')+'><p class="life-reader-body"></p><div class="life-reader-formula life-formula"></div></div>').join('');
     const legend=connection.querySelector('.life-link-keys'),keyFold=document.createElement('details');keyFold.className='life-key-fold';keyFold.innerHTML='<summary>Scene key</summary>';keyFold.append(legend);
@@ -60474,7 +61334,7 @@ return freeze(data);
       if(destroyed)return;display={...p};phase+=(meta.dt||0)/1000;
       if(followProgress){const index=Journey.stepAt(story,coordinate(p));if(index!==activeStep){activeStep=index;selectedQuantity=null;focus=story.steps[index].focus||Links.focusFor(slug,index).focus;if(playing)beginTrace({restart:true});}}
       const settled=!!meta.settled&&!playing&&!interacting,showText=pacer.take({settled,force:meta.forceText}),reading={settled};displaySettled=settled;
-      P.renderInto(scene,Scenes.render(slug,p,{id:'life-'+slug,...sceneOptions(story,scene.clientWidth),storyFocus:focus,controlBounds,...inspector?.viewOptions()}),{preserveText:!showText,formatText:text=>Readable.formatText(text,reading)});Motion.paintGradients(scene,p,phase,media.matches);paintLinks();
+      P.renderInto(scene,Scenes.render(slug,p,{id:'life-'+slug,...sceneOptions(story,scene.clientWidth),storyFocus:focus,controlBounds,...(spatialStage?{camera:stageCamera,stepIndex:activeStep,storyProgress:coordinate(p)}:{}),...inspector?.viewOptions()}),{preserveText:!showText,formatText:text=>Readable.formatText(text,reading)});Motion.paintGradients(scene,p,phase,media.matches);paintLinks();
       if(!showText)return;
       inspector?.update(p,reading);
       const values=Scenes.values(slug,p);if(story.presentation?.guided){Readable.writeText(host.querySelector('[data-case-title]'),values.caseTitle);Readable.writeText(host.querySelector('[data-case-given]'),values.caseGiven);for(const part of guidedFormulas){const value=values[part.key];if(typeof value==='string'&&part.value!==value){part.node.innerHTML=globalThis.AtlasMathDisplay.formula(value);part.value=value;}}}calculation?.update(values,reading);const current=Readable.format(Scenes.primaryValue(slug,p),reading)+' '+unit;
@@ -60546,7 +61406,7 @@ return freeze(data);
     if(policy.timeline)host.querySelector('[data-timeline]').oninput=ev=>{stop(false,false);beginTrace();stepRun=null;selectedQuantity=null;followProgress=true;update(frameAt(Number(ev.target.value)));};
     function manual(key=variable.key){stop(false,false);if(story.presentation?.guided){calculation?.cancel();stepRun=null;selectedQuantity=null;followProgress=true;return;}if(!interacting)beginTrace();stepRun=null;const quantity=Links.quantityFor(slug,key);selectedQuantity=quantity?{...quantity,key}:null;followProgress=false;focus='input';}
     function endInteraction(){if(interacting){interacting=false;follower.settle();}}
-    host.querySelectorAll('input[type=range]').forEach(input=>{input.onpointerdown=()=>{interacting=true;beginTrace({restart:true});};input.onchange=()=>{interacting=false;follower.settle();};});
+    host.querySelectorAll('input[type=range]').forEach(input=>{if(input.dataset.stageCamera!==undefined)return;input.onpointerdown=()=>{interacting=true;beginTrace({restart:true});};input.onchange=()=>{interacting=false;follower.settle();};});
     host.addEventListener('pointerup',endInteraction);host.addEventListener('pointercancel',endInteraction);
     host.querySelectorAll('[data-story-choice]').forEach(select=>{select.onchange=()=>{manual(select.dataset.storyChoice);update({[select.dataset.storyChoice]:select.value},true);};});
     host.querySelectorAll('[data-story-param]').forEach(input=>{input.oninput=()=>{manual(input.dataset.storyParam);update({[input.dataset.storyParam]:Number(input.value)});};});
@@ -60554,7 +61414,7 @@ return freeze(data);
     const selectLink=event=>{
       const token=event.target.closest('[data-link-role]');if(!token||!host.contains(token))return;
       const row=token.closest('[data-body],[data-formula],[data-story-index]'),index=row?Number(row.dataset.body??row.dataset.formula??row.dataset.storyIndex):activeStep,key=token.dataset.tokenKey;
-      if(row&&!reader.contains(token)&&event.type==='click'&&matchMedia('(max-width:760px)').matches)(compact?scene:connection).scrollIntoView({block:'start',behavior:media.matches?'instant':'smooth'});
+      if(row&&!reader.contains(token)&&event.type==='click'&&matchMedia('(max-width:760px)').matches)(compact||spatialStage?scene:connection).scrollIntoView({block:'start',behavior:media.matches?'instant':'smooth'});
       if(token.dataset.linkRole===focus&&index===activeStep&&selectedQuantity?.key===key)return;
       calculation?.cancel();if(playing)stop();if(index!==activeStep)stepRun=null;
       const quantity=key?Links.quantityFor(slug,key):null;selectedQuantity=quantity?{...quantity,key}:null;
@@ -60564,6 +61424,7 @@ return freeze(data);
     host.addEventListener('click',selectLink);host.addEventListener('focusin',selectLink);
     host.querySelector('[data-explore]').onclick=()=>{stop();options.onExplore?.({...params});};
     host.querySelector('[data-keep]').onclick=()=>{stop();options.onCapture?.({...params});};
+    const cameraControl=host.querySelector('[data-stage-camera]');if(cameraControl)cameraControl.oninput=()=>{if(destroyed)return;const value=Number(cameraControl.value);if(Number.isFinite(value)){stageCamera=clamp(value/100);draw(display,{settled:displaySettled});}};
     const input=Input.bind(scene,{getValue:key=>params[key],onStart:meta=>{interacting=meta.source==='pointer';manual();beginTrace({restart:meta.source==='pointer'});},onEnd:endInteraction,onChange:(key,value,meta)=>{const v=story.variables.find(v=>v.key===key);if(v)update({[key]:Math.max(v.min,Math.min(v.max,value))},meta?.source==='keyboard');}});
     const inspectorHost=document.createElement('div');scene.after(inspectorHost);
     inspector=globalThis.AtlasSceneInspector.mount(inspectorHost,{slug,readable:Readable,models:M,reducedMotion:()=>media.matches,onViewChange:()=>{if(!globalThis.AtlasFractalLens.paint(scene,inspector.viewOptions().lens))draw(display,{settled:displaySettled});},onParameters:next=>{manual(Object.keys(next)[0]);beginTrace({restart:true});update(next);},onReplay:()=>{stop();stepRun=null;selectedQuantity=null;followProgress=true;update(frameAt(0),true);if(media.matches){update(frameAt(1),true);announce('Story complete. '+conclusionAt(params));}else startClock('whole');}});
@@ -69002,7 +69863,7 @@ function vocabulary(c){
  return '<section id="vocabulary"><details class="card-vocabulary"><summary>Definitions used in this card · '+terms.length+'</summary><div><p>Look up a symbol or a mathematical word, then follow its meaning back to the cards that use it.</p><div class="card-term-links">'+links.join('')+'</div></div></details></section>';
 }
 function dossier(c){const sources=C.sources.filter(s=>JSON.stringify(c).includes(s.id));return '<div class="dossier"><section id="meaning"><h2>01 / What this lets you express</h2><p>'+esc(c.meaning)+'</p><div class="readable-math">'+math(c.slug)+'</div><h3>The formal setting</h3><p>'+esc(c.definition.setting)+'</p><ul>'+c.definition.conditions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="fine">'+esc(c.definition.domain_notes)+'</p><details><summary class="fine">Definition TeX, signature and review status</summary><pre class="formal-tex">'+esc(c.definition.formal_latex)+'</pre><div class="table-wrap"><table><tbody>'+Object.entries(c.definition.signature).map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+e(v)+'</td></tr>').join('')+'</tbody></table></div><p>'+esc(c.definition.proof_status)+'</p></details><h3>Properties and their conditions</h3>'+c.properties.map(p=>'<div class="property"><p><strong>'+e(p.claim)+'</strong></p><p class="fine">Conditions: '+e(p.conditions)+'<br>'+e(p.status)+'</p>'+(p.derivation?'<p>'+globalThis.AtlasMathDisplay.formula(p.derivation)+'</p>':'')+'</div>').join('')+'</section><section id="grammar"><h2>02 / Read the grammar</h2><p>'+esc(c.grammar.pronunciation)+'</p><div class="symbol-list">'+c.grammar.symbols.map((s,i)=>'<button class="symbol-button" data-symbol="'+i+'" aria-pressed="false">'+globalThis.AtlasMathDisplay.formula(s.token,{inline:true})+'</button>').join('')+'</div><div class="inspector" id="symbol-inspector">Select a symbol to inspect its role and input/output type.</div><h3>Formation and scope</h3><p>'+esc(c.grammar.formation_rule)+'</p><p>'+esc(c.grammar.precedence)+'</p><details><summary>Semantic expression outline</summary><p class="fine">'+esc(c.grammar.ast_coverage)+'</p><div class="table-wrap"><table><thead><tr><th>Semantic node</th><th>Role</th><th>Declared type</th></tr></thead><tbody id="ast-body"></tbody></table></div></details><h3>Tempting expressions to inspect</h3>'+c.grammar.parse_errors.map(er=>'<div class="property"><code>'+esc(er.input)+'</code><p class="fine">'+esc(er.status.replace(/_/g,' '))+' · '+esc(er.reason)+'</p></div>').join('')+'</section><section id="examples"><h2>03 / Worked examples <span class="badge">'+c.examples.length+' examples</span></h2><p>Each case has its own conditions, reasoning and limits.</p>'+c.examples.map((ex,i)=>'<details class="example" id="'+esc(ex.id)+'"><summary><span><span class="role">0'+(i+1)+' · '+esc(ex.role.replace(/_/g,' '))+'</span>'+esc(ex.title)+'</span></summary><div class="inside"><p>'+esc(ex.setting)+'</p><h3>Given</h3>'+globalThis.AtlasMathDisplay.inputs(c,ex.inputs)+(c.interactive.mode==='guided'?'':'<h3>Case assumptions</h3><ul>'+ex.assumptions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>')+'<h3>Conditions to check</h3><ul>'+ex.conditions_to_check.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><ol class="steps">'+ex.steps.map(s=>'<li><div><code>'+globalThis.AtlasMathDisplay.formula(s.expression)+'</code><br><span class="fine">'+esc(s.reason)+'</span></div></li>').join('')+'</ol><div class="example-result">'+globalThis.AtlasMathDisplay.formula(ex.result.conclusion??ex.result.exact??ex.result.approximate??JSON.stringify(ex.result))+'</div><p>'+esc(ex.interpretation)+'</p><p class="fine"><strong>Independent check.</strong> '+esc(ex.independent_check.method)+' '+esc(ex.independent_check.expected)+'</p><p class="fine"><strong>Limit.</strong> '+esc(ex.limits)+'</p><div class="actions">'+(ex.preset?'<button class="button secondary small" data-example-preset="'+i+'">Load experiment</button>':'<span class="fine">Written example</span>')+'<a class="fine" href="#card/'+c.slug+'/example/'+encodeURIComponent(ex.id)+'">Link to this example</a></div></div></details>').join('')+'<h3>Application mappings</h3>'+c.applications.map(a=>'<div class="property"><strong>'+esc(a.context)+'</strong><p>'+esc(a.mapping)+'</p><p class="fine">'+esc(a.evidence_kind.replace(/_/g,' '))+' · '+esc(a.limitations)+'</p></div>').join('')+'</section><section id="connections"><h2>04 / Find your own connections</h2><label class="observe-toggle"><input type="checkbox" id="observe" '+(observe?'checked':'')+'> Observe first · hide curated explanations</label><p class="fine">Keep a possible connection in your notebook before revealing the proposed relationships.</p><div id="connections-content"></div></section><section id="history"><h2>05 / History and development</h2><span class="badge">'+esc(c.history.status.replace(/_/g,' ').toUpperCase())+'</span><p>'+esc(c.history.reader_text)+'</p>'+c.history.claims.map(h=>'<div class="property"><p class="eyebrow">'+esc(h.claim_kind)+' · '+esc(h.date.start_year)+'</p><p>'+esc(h.statement)+'</p><p class="fine">'+esc(h.evidence_status)+' · '+esc(h.locator)+'<br>'+esc(h.uncertainty)+'</p></div>').join('')+'<h3>Open research strands</h3><ul>'+c.history.research_tasks.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></section><section id="sources"><h2>06 / Sources and editorial status</h2>'+sources.map(s=>'<div class="source">'+(/^https:\/\//.test(s.url)?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+' ↗</a>':'<strong>'+esc(s.title)+'</strong>')+'<p>'+esc(s.locator)+'<br>'+esc(s.verification)+'</p></div>').join('')+'<p class="fine">Draft content · revision '+esc(c.revision)+'. '+(c.interactive.mode==='guided'?'Guided introduction available in this edition.':'Interactive model available in this edition.')+'</p><ul>'+c.review_gaps.filter(g=>!g.toLowerCase().includes('renderer not implemented')).map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul><button class="button secondary small" id="export-card">Export canonical card JSON</button></section></div>';}
-function cardPage(slug,leaf){clearStudios();const c=bySlug(slug);if(!c)return missing();const p=getState(slug),story=LS.forSlug(slug),compact=!!story?.presentation?.compact,labFirst=story?.presentation?.playgroundFirst===true;const labMarkup='<details id="lab" class="card-playground"'+(labFirst?' open':'')+'><summary>'+esc(labFirst?'Interactive sandbox · actions, odds and replay':c.interactive.mode==='guided'?'Open the guide · stages and relationships':'Open the playground · other inputs and views')+'</summary><div data-card-playground></div></details>',storyMarkup=labFirst?'<details id="story" class="companion-story"><summary>Story and formulas · a path to this setup</summary><div class="life-story-host" data-card-story></div></details>':'<section id="story" class="life-story-host"></section>',experience=labFirst?labMarkup+storyMarkup:storyMarkup+labMarkup;main.innerHTML='<a class="breadcrumb" href="#explore">← All ideas</a><div class="page-head'+(compact?' page-head-compact':'')+'"><div><p class="eyebrow">'+esc(c.branches.join(' / '))+' <span class="badge">DRAFT</span></p><h1>'+esc(c.title)+'</h1>'+(compact?'':'<p>'+esc(c.purpose)+'</p>')+'</div>'+(compact?'<details class="card-options"><summary>Card options</summary>':'')+'<div class="actions"><a class="button secondary" href="#atlas/'+atlasData.pathForCard(slug).join('/')+'">Place on map ↗</a><button class="button secondary" id="compare-card">Compare ↔</button><button class="button" id="capture-top">Keep experiment ↗</button></div>'+(compact?'</details>':'')+'</div><div class="card-layout'+(compact?' card-layout-compact':'')+'"><nav class="outline" aria-label="Card sections">'+[['story',c.interactive.mode==='guided'?'Guided story':'Real-life story'],['lab','Playground'],['vocabulary','Definitions'],['meaning','Meaning'],['grammar','Grammar'],['examples','Examples'],['connections','Connections'],['history','History'],['sources','Sources']].map(([id,l])=>'<a href="#card/'+slug+'/section/'+id+'">'+l+'</a>').join('')+'</nav><div>'+experience+vocabulary(c)+dossier(c)+'</div></div>';
+function cardPage(slug,leaf){clearStudios();const c=bySlug(slug);if(!c)return missing();const p=getState(slug),story=LS.forSlug(slug),compact=!!story?.presentation?.compact||story?.presentation?.stage==='spatial',labFirst=story?.presentation?.playgroundFirst===true;const labMarkup='<details id="lab" class="card-playground"'+(labFirst?' open':'')+'><summary>'+esc(labFirst?'Interactive sandbox · actions, odds and replay':c.interactive.mode==='guided'?'Open the guide · stages and relationships':'Open the playground · other inputs and views')+'</summary><div data-card-playground></div></details>',storyMarkup=labFirst?'<details id="story" class="companion-story"><summary>Story and formulas · a path to this setup</summary><div class="life-story-host" data-card-story></div></details>':'<section id="story" class="life-story-host"></section>',experience=labFirst?labMarkup+storyMarkup:storyMarkup+labMarkup;main.innerHTML='<a class="breadcrumb" href="#explore">← All ideas</a><div class="page-head'+(compact?' page-head-compact':'')+'"><div><p class="eyebrow">'+esc(c.branches.join(' / '))+' <span class="badge">DRAFT</span></p><h1>'+esc(c.title)+'</h1>'+(compact?'':'<p>'+esc(c.purpose)+'</p>')+'</div>'+(compact?'<details class="card-options"><summary>Card options</summary>':'')+'<div class="actions"><a class="button secondary" href="#atlas/'+atlasData.pathForCard(slug).join('/')+'">Place on map ↗</a><button class="button secondary" id="compare-card">Compare ↔</button><button class="button" id="capture-top">Keep experiment ↗</button></div>'+(compact?'</details>':'')+'</div><div class="card-layout'+(compact?' card-layout-compact':'')+'"><nav class="outline" aria-label="Card sections">'+[['story',c.interactive.mode==='guided'?'Guided story':'Real-life story'],['lab','Playground'],['vocabulary','Definitions'],['meaning','Meaning'],['grammar','Grammar'],['examples','Examples'],['connections','Connections'],['history','History'],['sources','Sources']].map(([id,l])=>'<a href="#card/'+slug+'/section/'+id+'">'+l+'</a>').join('')+'</nav><div>'+experience+vocabulary(c)+dossier(c)+'</div></div>';
 const labFold=document.getElementById('lab');let labStudio=null;function openLab(){if(!labFold.isConnected)return null;if(!labStudio){const target=labFold.querySelector('[data-card-playground]');target.innerHTML=lab(c,p,'card');labStudio=wireLab(target.querySelector('.lab'),c,p,()=>{updateAst(c,p);syncSymbol(c,p);});}labFold.open=true;return labStudio;}labFold.addEventListener('toggle',()=>{if(!labFold.isConnected)return;if(labFold.open&&!labStudio)openLab();else if(!labFold.open)labStudio?.pause?.();});if(!story||labFirst)openLab();if(story){let storyStudio=null;const storyRoot=document.getElementById('story');function mountStory(){if(storyStudio||!storyRoot.isConnected)return;const target=labFirst?storyRoot.querySelector('[data-card-story]'):storyRoot;storyStudio=L.mount(target,{story:labFirst&&M.validateParams(slug,p).valid?(LS.forParameters?.(slug,p)||story):story,sources:C.sources,onExplore:params=>{Object.assign(p,params);openLab()?.refresh();updateAst(c,p);syncSymbol(c,p);document.getElementById('lab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},onCapture:params=>openCapture(c,params)});activeStudios.add(storyStudio);}if(labFirst)storyRoot.addEventListener('toggle',()=>{if(!storyRoot.isConnected)return;if(storyRoot.open)mountStory();else if(storyStudio){storyStudio.destroy();activeStudios.delete(storyStudio);storyStudio=null;storyRoot.querySelector('[data-card-story]').innerHTML='';}});else mountStory();}updateAst(c,p);document.getElementById('capture-top').onclick=()=>openCapture(c,p);document.getElementById('compare-card').onclick=()=>{work=[{slug,parameters:{...p}},{slug,parameters:{...p,...(slug==='function-composition'?{order:p.order==='f_after_g'?'g_after_f':'f_after_g'}:{})}}];location.hash='workbench';};document.getElementById('export-card').onclick=()=>download(c.slug+'.json',JSON.stringify(c,null,2));document.getElementById('observe').onchange=ev=>{observe=ev.target.checked;connections(c);};connections(c);
 main.querySelectorAll('[data-symbol]').forEach(b=>b.onclick=()=>{main.querySelectorAll('[data-symbol]').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false');});b.classList.add('selected');b.setAttribute('aria-pressed','true');syncSymbol(c,p);});
 main.querySelectorAll('[data-example-preset]').forEach(b=>b.onclick=()=>{const ex=c.examples[Number(b.dataset.examplePreset)];const next={...M.defaults(c.slug),...ex.preset};if(M.validateParams(c.slug,next).valid){Object.assign(p,next);cardPage(slug,'lab');}else message('This example is a written case, outside the installed model controls.');});if(leaf){const el=document.getElementById(leaf);if(el){if(el===labFold)openLab();else if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();}else message('That section or example is unavailable.');}}

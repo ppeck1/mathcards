@@ -79,6 +79,18 @@ Story text, calculation stages and scene marks use declared quantity keys via
 An operator or logical binder need not have an invented geometric counterpart.
 The host's readable-value pacer keeps numbers legible while the scene changes.
 
+An authored story may opt into `presentation.stage: 'spatial'`. The pure
+`src/story-stage.js` adapter uses existing model results and field geometry for
+the gradient, directional-derivative and tangent-plane pilot. It validates the
+fixed hill and story-control bounds, then returns scoped SVG; unsupported
+settings return to the ordinary scene provider. Responsive framing, semantic
+slices and a view-only orthographic camera live in this adapter. `life-story.js`
+retains parameters, clock, pacing, trace and teardown ownership. The camera
+changes projection only and is excluded from mathematical slider handlers.
+`src/story-stage.css` scopes the larger scene and chapter presentation to the
+opted-in host. General playground views remain independent. See the
+[presentation matrix](STORY_STAGE_MATRIX.md) for scope and qualification.
+
 `src/scene-tools.js` selects trusted, scoped interaction adapters for providers
 whose actions need more than ordinary sliders. The sponge-duel adapter in
 `src/duel-tools.js` calls the pure model's validated actions through the host;

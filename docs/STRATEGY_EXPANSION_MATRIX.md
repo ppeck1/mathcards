@@ -1,5 +1,10 @@
 # Mixed strategies and repeated games matrix
 
+Historical checkpoint: local commit `4f482d21` (2026-11-13). Counts and results
+below describe that strategy build. The subsequent
+[story-stage matrix](STORY_STAGE_MATRIX.md) records the current presentation
+pilot and its separate verification scope.
+
 Local review branch: `codex/local-roadmap-completion`. Date: 2026-11-13.
 The live site is unchanged. This checkpoint extends the earlier
 [Duel Lab](DUEL_LAB_MATRIX.md) with two separate quantitative modules.
