@@ -1,5 +1,19 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Expand the local spatial-story presentation from three to six existing
+  lessons. Show a fixed-y partial-derivative section with its local signed rise,
+  four actual discrete gradient-descent updates on a cost bowl, and the exact
+  continuous gradient-flow response from `(2,1)` with velocity and cost-rate
+  comparisons. Keep all three flow inputs available in the story.
+- Share pure drawing, layout and projection tools between the hill adapter and
+  a separate cost-story adapter. Preserve one host, clock and numerical pacer;
+  keep the view control separate from model inputs. Declare normalized cost
+  coordinates, the fixed 0–8 cost scale and the 0.45 height-display factor.
+- Preserve the `da32094d` three-story results as a historical checkpoint. Add a
+  current expansion matrix and qualification record, with current tests,
+  startup and device review tracked separately. The catalog remains at 359
+  cards, 1,799 examples and 725 declared views; nothing is pushed or deployed.
+
 - Give three existing calculus stories an opt-in spatial stage: gradient,
   directional derivative and tangent plane. Use an original height-colored
   mesh, measured sections, analytic vectors and local plane/error comparisons

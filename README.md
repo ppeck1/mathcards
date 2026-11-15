@@ -25,16 +25,29 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
-The latest presentation pilot gives the [Gradient](START_HERE.html#card/gradient),
+The latest local visual expansion brings spatial stages to six existing
+stories. [Partial derivative](START_HERE.html#card/partial-derivative) adds a
+fixed-y section and local signed rise;
+[Gradient descent](START_HERE.html#card/gradient-descent) lifts four discrete
+updates onto the cost bowl; and
+[Gradient flow](START_HERE.html#card/gradient-flow) follows the exact continuous
+response from `(2,1)`, connecting velocity and cost change. The flow story keeps
+its time and two bowl-coefficient controls available.
+
+They join [Gradient](START_HERE.html#card/gradient),
 [Directional derivative](START_HERE.html#card/directional-derivative) and
-[Tangent plane](START_HERE.html#card/tangent-plane) stories a larger spatial
-stage. A height-colored mesh, selected sections, analytic vectors and local
-plane comparisons make the active calculation visible. Controls stay beside
-the scene, with the calculation underneath and one active chapter at a time.
-A separate view control changes the camera without changing the mathematics.
-The adapter reuses the existing host and clock; no cards, models or rendering
-engine are added. See the [story-stage matrix](docs/STORY_STAGE_MATRIX.md) and
-[validation record](docs/STORY_STAGE_VALIDATION.md).
+[Tangent plane](START_HERE.html#card/tangent-plane). Shared drawing tools and
+separate hill/cost adapters reuse one story host, clock and readable-value
+pacer. Controls stay beside the scene, calculations follow them, and a separate
+view control changes only the camera. Cost coordinates are normalized, with a
+fixed 0–8 cost scale and a declared 0.45 height-display factor; the image does
+not equate cost with metres. No cards, models, index meanings, declared views or
+rendering engine are added. See the [current story-stage matrix](docs/STORY_STAGE_MATRIX.md)
+and [expansion validation](docs/STORY_STAGE_EXPANSION_VALIDATION.md).
+
+The [initial three-story checkpoint](docs/STORY_STAGE_VALIDATION.md), local
+commit `da32094d`, retains its earlier tests, visual proofs and startup record.
+Those results do not qualify the current expansion.
 
 The preceding two experiments expand game theory: [Mixed strategies](START_HERE.html#card/mixed-strategies)
 connects independent choices, joint probability areas and expected scores to a
@@ -72,9 +85,13 @@ The release version comes from [package.json](package.json). The generated
 source hash and review status; [content/cards/](content/cards/) contains the
 canonical lessons. Dated validation records describe the release they tested.
 
-![Spatial story stages for the gradient, directional derivative and tangent plane.](docs/presentation-story-stage/overview.png)
+![Expanded spatial stories connect a partial derivative, discrete descent and continuous flow to their calculations.](docs/presentation-story-stage-expansion/overview.png)
 
 [Story-stage matrix and remaining review](docs/STORY_STAGE_MATRIX.md)
+
+![The initial gradient, directional-derivative and tangent-plane story stages.](docs/presentation-story-stage/overview.png)
+
+[Historical three-story validation](docs/STORY_STAGE_VALIDATION.md)
 
 ![Mixed probabilities and a repeated action history, rendered from their actual models.](docs/presentation-strategy/overview.png)
 

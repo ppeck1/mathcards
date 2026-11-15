@@ -1,11 +1,12 @@
 # Spatial story stage design
 
-Local prototype. The work remains on the existing local branch; this document
+Local visual expansion, 2026-11-15, following checkpoint `da32094d`.
+The work remains on the existing local branch; this document
 does not authorize publishing or adoption of a third-party rendering engine.
 
 The requested reference is a richer mathematical presentation: depth, coherent
 surfaces and curves, meaningful color, and a camera that helps explain a change.
-The first implementation uses an original SVG layer in the existing story host.
+The presentation uses original SVG layers in the existing story host.
 No source code, diagram, screenshot, shader or other asset is copied from the
 referenced demonstrations.
 
@@ -18,7 +19,7 @@ buttons, focus state, readout, calculation stages and accessibility semantics.
 
 | Principle | Implemented shell behavior | Mathematical ownership |
 |---|---|---|
-| One focal scene | A restrained dark frame contains the scene; a separate calculation panel follows the controls. | A pure scene provider supplies the surface, point, vector, curve or plane. |
+| One focal scene | A restrained dark frame contains the scene; a separate calculation panel follows the controls. | Separate pure hill and cost adapters supply surfaces, points, vectors, curves and planes through shared drawing tools. |
 | A visible chapter path | Every chapter button stays available, with the selected chapter's text and formula expanded. | The story host owns `.is-current`, selected step and semantic focus. |
 | Calm values | Stable tabular digits, readable formulas and a quiet readout avoid ornamental counters or flashes. | The existing readable-value pacer controls numerical updates. |
 | Continuous geometry | The shell adds no CSS animation or ambient motion. | The host supplies time and validated parameter changes to the provider. |
@@ -40,15 +41,46 @@ Traces and flow must follow the same model used in the accompanying formula.
 Colors and attractive meshes do not establish a theorem or replace readable
 labels, explicit scales and an ordinary Graph view.
 
-The implemented pilot covers the existing gradient, directional-derivative and
-tangent-plane stories. `src/story-stage.js` exposes pure geometry, layout,
-projection and rendering functions. It accepts the authored fixed hill and its
-declared control bounds; unsupported settings fall back to the original view.
+The stage covers six existing stories: partial derivative, gradient,
+directional derivative, tangent plane, gradient descent and gradient flow.
+`src/story-stage-tools.js` contains shared pure drawing, layout and projection
+tools. `src/story-stage.js` retains the hill adapter and provides the facade;
+`src/story-cost-stage.js` supplies the separate cost-story adapter. Each accepts
+only its authored reference and declared bounds. Unsupported settings fall
+back to the original provider.
+
+The partial-derivative scene holds y fixed while exposing its section, local
+tangent and signed rise. The descent scene lifts four actual discrete updates
+onto the bowl and identifies the next endpoint. The flow scene uses the exact
+continuous exponential response from `(2,1)`, its local velocity and cost-rate
+tangent. Its time and two bowl-coefficient inputs remain available; changing
+the camera cannot change their values or mathematical result.
+
+Hill coordinates retain their declared world-unit interpretation. Cost x/y
+coordinates are normalized, with a fixed 0–8 cost axis and a 0.45
+height-display factor before projection. The cost image does not equate its
+vertical display scale with metres. Every profile must state its units,
+bounds and display factors rather than infer them from attractive geometry.
+
 No additional mathematical model, public card, reference meaning, random
 experiment or automatic background animation is introduced. The original
 Geometry, Graph and general Spatial playground providers remain available.
 
-## Qualification record
+## Current qualification
+
+Current verification passes: 1,496 JavaScript tests, 34 Python tests, 31
+focused checks and 372 source-rendered scenes. All three fixed startup attempts
+pass the unchanged 1,500 ms proxy gate (maximum 1125.6 ms). Source/build
+identities and detailed scope are recorded in the
+[expansion validation](STORY_STAGE_EXPANSION_VALIDATION.md). Browser, phone,
+touch, keyboard and assistive-technology review remain open. The shared host
+continues to own one clock and readable-value pacer; the drawing tools and
+adapters add no autonomous animation loop.
+
+## Historical qualification record
+
+The results below describe the three-story checkpoint `da32094d`
+(2026-11-13). They do not qualify the current extraction or added stories.
 
 | Check | State |
 |---|---|
@@ -60,5 +92,5 @@ Geometry, Graph and general Spatial playground providers remain available.
 | Browser, phone, touch, keyboard and screen-reader review | Open; source inspection does not qualify actual layout or interaction. |
 
 Exact tests, source-generated proofs, startup measurements and artifact hashes
-are in the [validation record](STORY_STAGE_VALIDATION.md). Static SVG or CSS inspection alone is
+for that checkpoint are in the [historical validation record](STORY_STAGE_VALIDATION.md). Static SVG or CSS inspection alone is
 not evidence of physical-device legibility or browser accessibility behavior.

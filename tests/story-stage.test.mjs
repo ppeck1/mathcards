@@ -10,6 +10,7 @@ const Models = require('../src/models.js');
 const Fields = require('../src/calculus-fields.js');
 const CalculusStories = require('../src/calculus-field-stories.js');
 const LocalStories = require('../src/local-change-stories.js');
+const DynamicsStories = require('../src/dynamics-extension-stories.js');
 const Scenes = require('../src/story-scenes.js');
 const ids = ['gradient', 'directional-derivative', 'tangent-plane'];
 const near = (actual, expected, tolerance = 1e-9) =>
@@ -18,7 +19,8 @@ const near = (actual, expected, tolerance = 1e-9) =>
     `${actual} ≈ ${expected}`
   );
 const hill = ({ x, y }) => 4 - 0.5 * x * x - 0.25 * y * y;
-const storyFor = id => CalculusStories.forSlug(id) || LocalStories.forSlug(id);
+const storyFor = id =>
+  CalculusStories.forSlug(id) || LocalStories.forSlug(id) || DynamicsStories.forSlug(id);
 const optionsFor = id => {
   const story = storyFor(id);
   return {
@@ -334,12 +336,10 @@ test('the adapter runs offline without clocks or entropy and preserves caller-ow
   };
   Object.defineProperty(sandbox, 'document', { get: forbidden });
   const context = vm.createContext(sandbox);
-  vm.runInContext(
-    fs.readFileSync(new URL('../src/story-stage.js', import.meta.url), 'utf8'),
-    context
-  );
+  for (const file of ['story-stage-tools.js', 'story-cost-stage.js', 'story-stage.js'])
+    vm.runInContext(fs.readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'), context);
   const beforeKeys = Object.keys(sandbox).sort();
-  for (const id of ids) {
+  for (const id of [...ids, 'partial-derivative', 'gradient-descent', 'gradient-flow']) {
     const p = { ...storyFor(id).parameters },
       options = optionsFor(id),
       before = JSON.stringify({ p, options });

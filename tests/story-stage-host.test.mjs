@@ -6,8 +6,10 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const Player = require('../src/life-story.js');
 const Models = require('../src/models.js');
+const Registry = require('../src/model-registry.js');
 const Scenes = require('../src/story-scenes.js');
 const Stories = require('../src/calculus-field-stories.js');
+const StoryLibrary = require('../src/story-library.js');
 const Motion = require('../src/motion.js');
 const Readable = require('../src/readable-values.js');
 const Journey = require('../src/story-journey.js');
@@ -118,28 +120,45 @@ class Element {
 }
 function harness({ width = 500, reducedMotion = false, story = Stories.forSlug('gradient') } = {}) {
   const host = new Element('section', width),
-    slider = new Element('input', width),
+    sliders = new Map(
+      story.variables.map(variable => {
+        const input = new Element('input', width);
+        input.dataset.storyParam = variable.key;
+        input.value = String(
+          variable.key === story.timeline.key ? story.timeline.from : story.parameters[variable.key]
+        );
+        input.setAttribute('data-story-param', variable.key);
+        return [variable.key, input];
+      })
+    ),
+    slider = sliders.get(story.timeline.key),
     camera = story.presentation?.stage === 'spatial' ? new Element('input', width) : null,
     frames = new Map(),
     seen = [],
     created = [];
   let now = 1000,
     nextFrame = 0;
-  slider.dataset.storyParam = 'x';
-  slider.value = String(story.timeline.from);
-  slider.setAttribute('data-story-param', 'x');
   if (camera) {
     camera.dataset.stageCamera = '';
     camera.value = '65';
     camera.setAttribute('data-stage-camera', '');
   }
-  host.selectors.set('[data-story-param="x"]', slider);
+  for (const [key, input] of sliders) host.selectors.set('[data-story-param="' + key + '"]', input);
   host.selectors.set('[data-stage-camera]', camera);
-  host.groups.set('[data-story-param]', [slider]);
+  host.groups.set('[data-story-param]', [...sliders.values()]);
   const play = host.querySelector('[data-play]'),
     timeline = host.querySelector('[data-timeline]');
-  host.groups.set('input[type=range]', [slider, timeline, ...(camera ? [camera] : [])]);
-  host.groups.set('button,input,select', [slider, timeline, ...(camera ? [camera] : []), play]);
+  host.groups.set('input[type=range]', [
+    ...sliders.values(),
+    timeline,
+    ...(camera ? [camera] : [])
+  ]);
+  host.groups.set('button,input,select', [
+    ...sliders.values(),
+    timeline,
+    ...(camera ? [camera] : []),
+    play
+  ]);
   host.groups.set(
     '[data-step]',
     story.steps.map((_, index) => {
@@ -238,6 +257,7 @@ function harness({ width = 500, reducedMotion = false, story = Stories.forSlug('
     story,
     host,
     slider,
+    sliders,
     camera,
     play,
     player,
@@ -382,6 +402,90 @@ test('camera edits preserve live playback, reduced motion and destruction use th
     const atGoal = plain(reduced.player.getParameters());
     reduced.turnView(0);
     assert.deepEqual(plain(reduced.player.getParameters()), atGoal);
+    assert.equal(reduced.frames.size, 0);
+  } finally {
+    reduced.player.destroy();
+  }
+  assert.equal(reduced.camera.oninput, null);
+});
+
+test('the added stages retain their own mathematical controls and continuous flow uses the same host clock', () => {
+  for (const id of ['partial-derivative', 'gradient-descent', 'gradient-flow']) {
+    const story = StoryLibrary.forSlug(id),
+      options = Player.sceneOptions(story, 500),
+      html = Player.markup(story, story.parameters);
+    assert.equal(options.view, 'spatial', id);
+    assert.equal(options.storyStage, 'spatial', id);
+    assert.equal(options.stageReference, story.parameters, id);
+    assert.ok(
+      Registry.specs(id).views.includes(story.view || 'geometry'),
+      id + ' retains a declared provider view'
+    );
+    assert.equal((html.match(/data-story-param="/g) || []).length, story.variables.length, id);
+    assert.equal((html.match(/data-stage-camera/g) || []).length, 1, id);
+    for (const variable of story.variables)
+      assert.ok(html.includes('data-story-param="' + variable.key + '"'), variable.key);
+    const mounted = harness({ story });
+    try {
+      assert.equal(mounted.seen.at(-1).options.view, 'spatial');
+      assert.match(mounted.seen.at(-1).html, /class="[^"]*story-stage-scene/);
+      assert.ok(mounted.seen.at(-1).html.includes('data-stage-model="' + id + '"'));
+    } finally {
+      mounted.player.destroy();
+    }
+  }
+  const story = StoryLibrary.forSlug('gradient-flow'),
+    h = harness({ story });
+  try {
+    assert.deepEqual([...h.sliders.keys()], ['time', 'a', 'b']);
+    h.play.onclick();
+    h.advanceFrame(200);
+    h.advanceFrame(200);
+    const parameters = plain(h.player.getParameters()),
+      before = h.seen.at(-1),
+      pending = [...h.frames.keys()];
+    assert.ok(pending.length > 0);
+    h.turnView(0);
+    const after = h.seen.at(-1);
+    assert.deepEqual(plain(h.player.getParameters()), parameters);
+    assert.deepEqual(after.parameters, before.parameters);
+    assert.equal(after.output, before.output);
+    assert.equal(after.options.storyFocus, before.options.storyFocus);
+    assert.notEqual(after.html, before.html);
+    assert.deepEqual([...h.frames.keys()], pending);
+    h.advanceFrame(500);
+    assert.ok(h.player.getParameters().time > parameters.time);
+  } finally {
+    h.player.destroy();
+  }
+  assert.equal(h.frames.size, 0);
+  assert.equal(h.camera.oninput, null);
+  for (const slider of h.sliders.values()) assert.equal(slider.oninput, null);
+
+  const reduced = harness({ story, reducedMotion: true, width: 360 });
+  try {
+    reduced.sliders.get('time').value = '1';
+    reduced.sliders.get('time').oninput();
+    for (const [key, value] of [
+      ['a', 1.5],
+      ['b', 1.25]
+    ]) {
+      const input = reduced.sliders.get(key);
+      input.value = String(value);
+      input.oninput();
+      assert.equal(reduced.player.getParameters()[key], value);
+      const last = reduced.seen.at(-1);
+      assert.equal(last.parameters[key], value);
+      assert.equal(last.output, Models.evaluate('gradient-flow', last.parameters).cost);
+    }
+    const parameters = plain(reduced.player.getParameters());
+    reduced.turnView(100);
+    assert.deepEqual(plain(reduced.player.getParameters()), parameters);
+    assert.equal(reduced.frames.size, 0);
+    reduced.play.onclick();
+    assert.equal(reduced.player.getParameters().time, story.timeline.to);
+    assert.equal(reduced.player.getParameters().a, 1.5);
+    assert.equal(reduced.player.getParameters().b, 1.25);
     assert.equal(reduced.frames.size, 0);
   } finally {
     reduced.player.destroy();

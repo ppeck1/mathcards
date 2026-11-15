@@ -3,66 +3,24 @@
   const node = typeof module === 'object' && module.exports;
   const api = factory(
     node ? require('./models.js') : root.AtlasModels,
-    node ? require('./calculus-fields.js') : root.AtlasCalculusFields
+    node ? require('./calculus-fields.js') : root.AtlasCalculusFields,
+    node ? require('./story-stage-tools.js') : root.AtlasStoryStageTools,
+    node ? require('./story-cost-stage.js') : root.AtlasStoryCostStage
   );
   if (node) module.exports = api;
   root.AtlasStoryStage = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (Models, Fields) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Models, Fields, Tools, Cost) {
   'use strict';
-  const ids = Object.freeze(['gradient', 'directional-derivative', 'tangent-plane']);
-  const C = {
-    bg: '#101f2b',
-    grid: '#35515d',
-    muted: '#b4cbd0',
-    ink: '#edf6f1',
-    cyan: '#77d8e8',
-    violet: '#c4a9fa',
-    gold: '#f5cf78',
-    mint: '#c6f276',
-    orange: '#ffb089'
-  };
-  const supported = id => ids.includes(id),
-    finite = Number.isFinite,
-    clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const n = v => (finite(v) ? Number(v.toFixed(5)) : 0);
-  const f = v => (finite(v) ? String(Number(v.toPrecision(4))).replace('-', '−') : 'Unavailable');
-  const esc = v =>
-    String(v ?? '').replace(
-      /[&<>"']/g,
-      c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
-    );
+  const ids = Object.freeze([
+    'partial-derivative',
+    'gradient',
+    'directional-derivative',
+    'tangent-plane'
+  ]);
+  const supported = id => ids.includes(id) || Cost.supported(id),
+    finite = Number.isFinite;
   const world = (x, y, height) => ({ x, y, height });
-  function layout(options = {}) {
-    const width =
-      finite(options.storyWidth) && options.storyWidth > 0
-        ? clamp(Math.round(options.storyWidth), 300, 900)
-        : options.compact
-          ? 360
-          : 760;
-    const height = width < 360 ? 420 : width < 620 ? 460 : 520;
-    return {
-      width,
-      height,
-      scale: Math.min(84, width * 0.1362),
-      floorY: height - 110,
-      stacked: width < 620
-    };
-  }
-  function project(point, options = {}) {
-    if (!point || ![point.x, point.y, point.height].every(finite)) return null;
-    const frame = layout(options),
-      camera = finite(options.camera) ? clamp(options.camera, 0, 1) : 0.65;
-    const yaw = 0.3 + 0.7 * camera,
-      pitch = 0.36,
-      scale = frame.scale;
-    const across = point.x * Math.cos(yaw) - point.y * Math.sin(yaw),
-      depth = point.x * Math.sin(yaw) + point.y * Math.cos(yaw);
-    return {
-      x: frame.width / 2 + scale * across,
-      y: frame.floorY + scale * (Math.sin(pitch) * depth - Math.cos(pitch) * point.height),
-      depth: Math.cos(pitch) * depth + Math.sin(pitch) * point.height
-    };
-  }
+  const { layout, project } = Tools;
   function allowed(id, p, options) {
     if (!supported(id) || !options.stageReference || !options.controlBounds) return false;
     const reference = options.stageReference;
@@ -106,7 +64,8 @@
     });
   }
   function geometry(id, input, options = {}) {
-    if (!supported(id)) return null;
+    if (Cost.supported(id)) return Cost.geometry(id, input, options);
+    if (!ids.includes(id)) return null;
     const result = Models.evaluate(id, input);
     if (!result.valid || !allowed(id, result.parameters, options)) return null;
     const p = { ...result.parameters },
@@ -133,8 +92,20 @@
       sliceX: sampleSlice(p, 1, 0),
       sliceY: sampleSlice(p, 0, 1),
       direction: null,
-      plane: null
+      plane: null,
+      partial: null
     };
+    if (id === 'partial-derivative') {
+      const run = 0.5,
+        q = world(p.x + run, p.y, result.height),
+        tip = world(q.x, q.y, result.height + run * result.partialX);
+      data.partial = {
+        run,
+        tangent: [world(p.x - run, p.y, result.height - run * result.partialX), tip],
+        horizontal: [base, q],
+        rise: [q, tip]
+      };
+    }
     if (id === 'directional-derivative') {
       const run = 0.5,
         ux = result.directionX,
@@ -191,108 +162,18 @@
     }
     return data;
   }
-  const text = (x, y, value, color = C.muted, size = 14, anchor = 'start') =>
-    `<text x="${n(x)}" y="${n(y)}" fill="${color}" font-size="${size}" text-anchor="${anchor}">${esc(value)}</text>`;
-  const attrs = values =>
-    Object.entries(values)
-      .map(([key, value]) => ` ${key}="${esc(value)}"`)
-      .join('');
-  const cue = (keys, role, body, extra = {}) =>
-    `<g class="story-cue" data-story-part="${role}" data-quantity="${keys}"${attrs(extra)}>${body}</g>`;
-  const coordinates = points => points.map(p => [p.x, p.y, p.height].join(',')).join(';');
   function render(id, p, options = {}) {
+    if (Cost.supported(id)) return Cost.render(id, p, options);
     const data = geometry(id, p, options);
     if (!data) return null;
-    const { result: r, base, floor } = data,
-      frame = layout(options),
-      compact = frame.stacked,
+    const { result: r, base, floor } = data;
+    const stage = Tools.scene({ ...options, id: options.id || id });
+    const { frame, namespace, C, P, text, cue, coordinates, f, n, line, path, poly, dot, arrow } =
+      stage;
+    const compact = frame.stacked,
       w = frame.width,
-      h = frame.height,
-      P = point => project(point, options);
-    const namespace =
-      'story-stage-' +
-      Array.from(String(options.id || id))
-        .map(c => (/[A-Za-z0-9-]/.test(c) ? c : '_' + c.codePointAt(0).toString(16) + '_'))
-        .join('');
-    const line = (a, b, color, width = 2, extra = '') => {
-      const u = P(a),
-        v = P(b);
-      return `<path d="M${n(u.x)} ${n(u.y)}L${n(v.x)} ${n(v.y)}" fill="none" stroke="${color}" stroke-width="${width}" ${extra}/>`;
-    };
-    const path = (points, color, width = 2, extra = '') =>
-      `<path d="${points
-        .map((point, i) => {
-          const q = P(point);
-          return (i ? 'L' : 'M') + n(q.x) + ' ' + n(q.y);
-        })
-        .join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" ${extra}/>`;
-    const poly = (points, color, extra = '') =>
-      `<polygon points="${points
-        .map(point => {
-          const q = P(point);
-          return n(q.x) + ',' + n(q.y);
-        })
-        .join(' ')}" fill="${color}" ${extra}/>`;
-    const dot = (point, color, radius = 5, extra = '') => {
-      const q = P(point);
-      return `<circle cx="${n(q.x)}" cy="${n(q.y)}" r="${radius}" fill="${color}" ${extra}/>`;
-    };
-    const arrow = (a, b, color, width = 3) => {
-      const u = P(a),
-        v = P(b),
-        angle = Math.atan2(v.y - u.y, v.x - u.x),
-        length = Math.hypot(v.x - u.x, v.y - u.y),
-        size = Math.min(9, length * 0.35);
-      return (
-        line(a, b, color, width) +
-        `<path d="M${n(v.x - size * Math.cos(angle - 0.45))} ${n(v.y - size * Math.sin(angle - 0.45))}L${n(v.x)} ${n(v.y)}L${n(v.x - size * Math.cos(angle + 0.45))} ${n(v.y - size * Math.sin(angle + 0.45))}" fill="none" stroke="${color}" stroke-width="${width}"/>`
-      );
-    };
-    let context = '';
-    for (let i = 0; i <= 8; i++) {
-      const t = -2 + i * 0.5;
-      context +=
-        line(world(-2, t, 0), world(2, t, 0), C.grid, 1) +
-        line(world(t, -2, 0), world(t, 2, 0), C.grid, 1);
-    }
-    const origin = world(-2, -2, 0),
-      heightOrigin = world(-2, 2, 0);
-    for (const [tip, label, color] of [
-      [world(2.1, -2, 0), 'x', C.cyan],
-      [world(-2, 2.1, 0), 'y', C.violet],
-      [world(-2, 2, 4.2), 'height (m)', C.muted]
-    ]) {
-      const q = P(tip);
-      context +=
-        line(label === 'height (m)' ? heightOrigin : origin, tip, color, 1.4) +
-        text(clamp(q.x + 8, 24, w - 95), clamp(q.y - 8, 74, h - 65), label, color, 13);
-    }
-    for (const height of [0, 2, 4]) {
-      const point = world(-2, 2, height),
-        q = P(point);
-      context += text(q.x - 9, q.y + 4, height, C.muted, 13, 'end');
-    }
-    const mesh = data.mesh
-      .map(cell => ({ ...cell, depth: cell.corners.reduce((s, p) => s + P(p).depth, 0) / 4 }))
-      .sort((a, b) => a.depth - b.depth);
-    for (const cell of mesh) {
-      const height = cell.corners.reduce((sum, p) => sum + p.height, 0) / 4,
-        t = clamp((height - 1) / 3, 0, 1);
-      const color = `rgb(${Math.round(30 + 34 * t)},${Math.round(60 + 72 * t)},${Math.round(79 + 61 * t)})`;
-      context += poly(
-        cell.corners,
-        color,
-        `data-role="stage-surface-cell" data-world-vertices="${coordinates(cell.corners)}" stroke="${color}" stroke-width=".6"`
-      );
-    }
-    for (const row of data.rows) context += path(row, '#9dc7c8', 0.65, 'stroke-opacity=".28"');
-    for (let i = 0; i < data.rows.length; i++)
-      context += path(
-        data.rows.map(row => row[i]),
-        '#9dc7c8',
-        0.65,
-        'stroke-opacity=".28"'
-      );
+      h = frame.height;
+    const context = stage.surface({ mesh: data.mesh, rows: data.rows });
     let body = `<g class="story-stage-context" data-story-part="reference" data-quantity="a b c" clip-path="url(#${namespace}-clip)">${context}</g>`;
     const at = P(base);
     body += `<g clip-path="url(#${namespace}-clip)">`;
@@ -309,6 +190,30 @@
           `stroke="${C.bg}" stroke-width="2" data-role="stage-base" data-world="${coordinates([base])}"`
         )
     );
+    if (data.partial) {
+      const d = data.partial;
+      body += cue(
+        'y',
+        'reference',
+        poly([world(-2, p.y, 0), ...data.sliceX, world(2, p.y, 0)], C.cyan, 'fill-opacity=".10"'),
+        { 'data-role': 'stage-fixed-y', 'data-fixed-y': p.y }
+      );
+      body += cue('x y height', 'input', path(data.sliceX, C.cyan, 3), {
+        'data-role': 'stage-partial-slice',
+        'data-world-points': coordinates(data.sliceX)
+      });
+      body += cue('partialX output', 'output', path(d.tangent, C.gold, 3.5), {
+        'data-role': 'stage-partial-tangent',
+        'data-world-points': coordinates(d.tangent),
+        'data-world-run': d.run
+      });
+      body += cue(
+        'partialX',
+        'intermediate',
+        path(d.horizontal, C.muted, 1.5, 'stroke-dasharray="3 4"') + path(d.rise, C.violet, 3),
+        { 'data-role': 'stage-partial-rise', 'data-world-points': coordinates(d.rise) }
+      );
+    }
     if (id === 'gradient') {
       body += cue('y partialX', 'intermediate', path(data.sliceX, C.cyan, 2.5));
       body += cue('x partialY', 'intermediate', path(data.sliceY, C.violet, 2.5));
@@ -405,11 +310,13 @@
     body += text(
       20,
       27,
-      id === 'gradient'
-        ? 'Two slices. One uphill vector.'
-        : id === 'directional-derivative'
-          ? 'Turn the direction. Watch its slice.'
-          : 'Move the target. Check the plane.',
+      id === 'partial-derivative'
+        ? 'One slice. One local slope.'
+        : id === 'gradient'
+          ? 'Two slices. One uphill vector.'
+          : id === 'directional-derivative'
+            ? 'Turn the direction. Watch its slice.'
+            : 'Move the target. Check the plane.',
       C.ink,
       compact ? 17 : 21
     );
@@ -417,7 +324,14 @@
     const fy = compact ? h - 40 : h - 38,
       secondX = compact ? 20 : w * 0.54,
       secondY = compact ? h - 15 : h - 38;
-    if (id === 'gradient') {
+    if (id === 'partial-derivative') {
+      body += cue('height', 'input', text(20, fy, 'Height ≈ ' + f(r.height) + ' m', C.cyan, 14));
+      body += cue(
+        'partialX output',
+        'output',
+        text(secondX, secondY, 'East slope: ' + f(r.partialX) + ' m/m', C.gold, 14)
+      );
+    } else if (id === 'gradient') {
       body += cue(
         'partialX partialY',
         'intermediate',
@@ -460,18 +374,28 @@
       );
     }
     const description =
-      id === 'gradient'
-        ? 'The cyan and violet curves are actual coordinate slices of the hill. The gold gradient arrow lies in the horizontal input plane at one fixed display scale; it is not a surface normal or a simulated climbing path.'
-        : id === 'directional-derivative'
-          ? 'The gold bearing chooses a unit horizontal direction. Cyan is the corresponding actual surface slice; the gold tangent gives its initial signed rate. Purple and gold vertical segments show the two slope contributions over a fixed half-metre run.'
-          : 'The purple patch is the actual local affine plane, covering both base and target. The gold ring is its prediction, the mint point is the field height at the same target, and the orange segment is actual minus predicted.';
+      id === 'partial-derivative'
+        ? 'The cyan section holds the north coordinate fixed. The selected height is separate from the gold tangent slope. The purple signed rise over a half-metre eastward run equals that run times the evaluated partial derivative; it is a local tangent prediction, not the finite height change on the curved field.'
+        : id === 'gradient'
+          ? 'The cyan and violet curves are actual coordinate slices of the hill. The gold gradient arrow lies in the horizontal input plane at one fixed display scale; it is not a surface normal or a simulated climbing path.'
+          : id === 'directional-derivative'
+            ? 'The gold bearing chooses a unit horizontal direction. Cyan is the corresponding actual surface slice; the gold tangent gives its initial signed rate. Purple and gold vertical segments show the two slope contributions over a fixed half-metre run.'
+            : 'The purple patch is the actual local affine plane, covering both base and target. The gold ring is its prediction, the mint point is the field height at the same target, and the orange segment is actual minus predicted.';
     const caption =
-      id === 'gradient'
-        ? 'Cyan and violet trace coordinate slices. Gold shows the gradient in the input plane.'
-        : id === 'directional-derivative'
-          ? 'The bearing turns the cyan slice. Its gold tangent shows the local signed rate.'
-          : 'The plane stays fixed. Gold predicts, mint marks the field, and orange measures the gap.';
-    return `<figure class="visualization-frame story-stage-scene" data-stage-model="${id}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${namespace}-title ${namespace}-desc"><title id="${namespace}-title">${esc(caption)}</title><desc id="${namespace}-desc">${esc(description)} The mesh samples the fixed quadratic hill on the square minus two to two. Horizontal and height coordinates use the same metre scale before projection. Surface colors follow height. Viewing angle changes the projection only.</desc><defs><clipPath id="${namespace}-clip"><rect x="12" y="60" width="${w - 24}" height="${h - 120}"/></clipPath><radialGradient id="${namespace}-glow"><stop stop-color="${C.cyan}" stop-opacity=".3"/><stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="${C.bg}"/><g font-family="system-ui,sans-serif">${body}</g></svg><figcaption>${esc(caption)}</figcaption></figure>`;
+      id === 'partial-derivative'
+        ? 'Cyan follows one fixed-north slice. Gold gives its local eastward slope.'
+        : id === 'gradient'
+          ? 'Cyan and violet trace coordinate slices. Gold shows the gradient in the input plane.'
+          : id === 'directional-derivative'
+            ? 'The bearing turns the cyan slice. Its gold tangent shows the local signed rate.'
+            : 'The plane stays fixed. Gold predicts, mint marks the field, and orange measures the gap.';
+    return stage.wrap(body, {
+      model: id,
+      caption,
+      description:
+        description +
+        ' The mesh samples the fixed quadratic hill on the square minus two to two. Horizontal and height coordinates use the same metre scale before projection. Surface colors follow height. Viewing angle changes the projection only.'
+    });
   }
   return Object.freeze({ supported, layout, geometry, project, render });
 });

@@ -126,17 +126,28 @@
         scene: 'gradient-flow-continuation',
         unit: 'cost units',
         title: 'What makes a continuously corrected position lose potential?',
-        eyebrow: 'History, movement and local coordinates',
+        eyebrow: 'A camera mount · continuous alignment',
         presentation: {
-          compact: true,
+          stage: 'spatial',
           controlHint:
-            'Change one declared input and follow the same state through text, calculation and marks.'
+            'Move time along the exact path, or change a return rate to reshape the bowl. The viewing angle changes the picture only.'
         },
         summary:
-          'Evaluate the exact exponential response of each coordinate from the fixed start (2,1), substitute it into the quadratic potential, and use the chain rule to obtain minus the squared gradient norm.',
+          'An ideal camera mount continuously corrects two normalized alignment errors. Follow its exact path and read the falling cost above that same point.',
         context:
-          'An ideal camera mount starts two units horizontally and one unit vertically from alignment. Its controller continuously corrects each coordinate using the negative gradient of a quadratic cost. Change the two return rates. The point can curve toward alignment while the cost falls continuously.',
+          'An ideal camera mount begins with normalized horizontal and vertical alignment errors (2,1). Its controller continuously reduces each error at its selected return rate. The bowl height is a constructed cost, not physical height: V=(a x²+b y²)/2. Time follows the exact exponential response; changing a or b changes both the response and the cost bowl. This is a normalized teaching model, not a device calibration.',
         question: 'What makes a continuously corrected position lose potential?',
+        assumptions: [
+          'This is a normalized camera-alignment teaching model with fixed initial errors (2,1), not a measured device calibration.',
+          'Both return rates remain positive. Each coordinate follows its exact exponential response; no numerical integration steps are used.',
+          'Cost is the stated positive quadratic potential. Its units and the normalized setting coordinates are distinct, and the view uses a declared vertical display scale.',
+          'The local velocity tangent is a scaled instantaneous direction, not a prediction of the finite future trajectory.'
+        ],
+        sourceRefs: ['source:dynamics-extension:gradient'],
+        conclusion:
+          'Both alignment errors decay exponentially toward zero. Along this exact response the cost derivative is minus the squared gradient norm, so the cost decreases toward its minimum without reaching it at a finite displayed time.',
+        conclusionTemplate:
+          'At t={{time}}, the errors are ({{x}},{{y}}), the cost is {{cost}}, and its rate is {{dissipation}}. The exact response approaches alignment continuously; the local tangent describes its current direction.',
         variables: [
           {
             key: 'time',
@@ -183,71 +194,71 @@
             from: 0,
             to: 0.25,
             focus: 'reference',
-            title: 'Keep the mathematical object in view',
-            body: 'Evaluate the exact exponential response of each coordinate from the fixed start (2,1), substitute it into the quadratic potential, and use the chain rule to obtain minus the squared gradient norm.',
-            formula: 'ṙ = −∇V; dV/dt = −‖∇V‖²',
-            focusLabel: 'The object and the rule',
+            title: 'Start from the same misalignment',
+            body: 'Start at (2,1). Horizontal rate a={{a}} and vertical rate b={{b}} define one cost bowl, whose starting cost is {{initialCost}}.',
+            formula: 'V(x,y) = ({{a}}x² + {{b}}y²)/2',
+            focusLabel: 'The bowl measures the remaining misalignment',
             focusDescription:
-              'Evaluate the exact exponential response of each coordinate from the fixed start (2,1), substitute it into the quadratic potential, and use the chain rule to obtain minus the squared gradient norm.'
+              'The fixed starting point lies on the same evaluated cost surface as every later point. The height axis shows cost units.'
           },
           {
             id: 'input',
             from: 0.25,
             to: 0.5,
             focus: 'input',
-            title: 'Change Elapsed time t',
-            body: 'Elapsed time t is {{time}}. Follow that input in the selected model.',
-            formula: 't={{time}}',
-            focusLabel: 'Selected input',
+            title: 'Follow time into both coordinates',
+            body: 'At time t={{time}}, the mount has errors x={{x}} and y={{y}}. The cyan path ends at this exact current point.',
+            formula: 'x=2e^(−{{a}}×{{time}})={{x}}; y=e^(−{{b}}×{{time}})={{y}}',
+            focusLabel: 'Time selects the endpoint of the continuous path',
             focusDescription:
-              'The input selects the current whole step or coordinate while the other declared conditions stay visible.'
+              'The path samples the analytic response up to the selected time. It does not turn elapsed time into a sequence of numerical updates.'
           },
           {
             id: 'calculate',
             from: 0.5,
             to: 0.75,
             focus: 'intermediate',
-            title: 'Follow the calculation',
-            body: 'Evaluate the exact exponential response of each coordinate from the fixed start (2,1), substitute it into the quadratic potential, and use the chain rule to obtain minus the squared gradient norm.',
-            formula: 'x={{x}}; y={{y}}; V={{cost}}; dV/dt={{dissipation}}',
-            focusLabel: 'The evaluated intermediate quantities',
+            title: 'Read the current correction direction',
+            body: 'Here the gradient is ({{gradientX}},{{gradientY}}). The controller moves against it with velocity ({{velocityX}},{{velocityY}}); the gold tangent shows that local direction.',
+            formula: '(dx/dt,dy/dt)=(−{{gradientX}},−{{gradientY}})=({{velocityX}},{{velocityY}})',
+            focusLabel: 'The tangent connects the gradient to motion',
             focusDescription:
-              'Evaluate the exact exponential response of each coordinate from the fixed start (2,1), substitute it into the quadratic potential, and use the chain rule to obtain minus the squared gradient norm.'
+              'The displayed tangent includes its vertical cost rate. Its endpoint is a scaled local direction, not a future solution point.'
           },
           {
             id: 'solve',
             from: 0.75,
             to: 1,
             focus: 'output',
-            title: 'Read the result in its setting',
-            body: 'The potential is {{output}}, with rate of change {{dissipation}}.',
-            formula: 'x={{x}}; y={{y}}; V={{cost}}; dV/dt={{dissipation}}',
-            focusLabel: 'Current result',
+            title: 'Check how quickly the cost falls',
+            body: 'At the selected time, the cost is {{cost}}. Its current rate {{dissipation}} equals minus the squared gradient length, so this ideal response keeps reducing cost.',
+            formula: 'V={{cost}}; dV/dt=−({{gradientX}}²+{{gradientY}}²)={{dissipation}}',
+            focusLabel: 'The selected point and cost rate describe one state',
             focusDescription:
-              'Evaluate the exact exponential response of each coordinate from the fixed start (2,1), substitute it into the quadratic potential, and use the chain rule to obtain minus the squared gradient norm.'
+              'The mint point is the evaluated current state. Bowl height and color share a fixed cost scale; rate is reported separately in cost units per time unit.'
           }
         ],
         calculation: [
           {
             role: 'input',
             label: 'Choose the elapsed time',
-            template: 't={{time}}',
+            template: 't={{time}}; a={{a}}; b={{b}}',
             description:
-              'Evaluate the exact exponential response of each coordinate from the fixed start (2,1), substitute it into the quadratic potential, and use the chain rule to obtain minus the squared gradient norm.'
+              'Time chooses the current state; the two rates determine the bowl and its response.'
           },
           {
             role: 'intermediate',
             label: 'Resolve the two coordinates',
-            template: 'x={{x}}; y={{y}}',
+            template: 'x=2e^(−at)={{x}}; y=e^(−bt)={{y}}',
             description:
-              'Evaluate the exact exponential response of each coordinate from the fixed start (2,1), substitute it into the quadratic potential, and use the chain rule to obtain minus the squared gradient norm.'
+              'The exact exponential coordinates locate the same point shown on the surface.'
           },
           {
             role: 'output',
             label: 'Read the falling cost',
             template: 'V={{output}}; dV/dt={{dissipation}}',
             description:
-              'Evaluate the exact exponential response of each coordinate from the fixed start (2,1), substitute it into the quadratic potential, and use the chain rule to obtain minus the squared gradient norm.'
+              'The cost is the actual surface value; its derivative is minus the squared gradient norm, not a finite cost difference.'
           }
         ]
       },
@@ -1519,6 +1530,42 @@
       unit: '',
       description:
         'Names the chosen north or south stereographic chart; a different chart gives coordinates for the same object point.'
+    };
+  const flow = data.stories.find(story => story.slug === 'gradient-flow');
+  data.links['gradient-flow'] = {
+    ...data.links['gradient-flow'],
+    effectLabel: flow.summary,
+    steps: flow.steps.map(step => ({
+      focus: step.focus,
+      label: step.focusLabel,
+      description: step.focusDescription
+    }))
+  };
+  const flowQuantities = data.quantities['gradient-flow'];
+  flowQuantities.initialCost = {
+    label: 'Starting quadratic cost',
+    role: 'reference',
+    unit: 'cost units',
+    description:
+      'Evaluate the selected quadratic at the fixed initial errors (2,1); changing either return rate also changes this starting cost.'
+  };
+  for (const key of ['x', 'y'])
+    flowQuantities[key] = { ...flowQuantities[key], unit: 'normalized settings' };
+  for (const key of ['cost', 'output'])
+    flowQuantities[key] = { ...flowQuantities[key], unit: 'cost units' };
+  flowQuantities.dissipation = { ...flowQuantities.dissipation, unit: 'cost units per time unit' };
+  for (const key of ['gradientX', 'gradientY'])
+    flowQuantities[key] = { ...flowQuantities[key], unit: 'normalized settings per time unit' };
+  for (const [key, label] of [
+    ['velocityX', 'Horizontal correction velocity'],
+    ['velocityY', 'Vertical correction velocity']
+  ])
+    flowQuantities[key] = {
+      label,
+      role: 'intermediate',
+      unit: 'normalized settings per time unit',
+      description:
+        'The negative of the matching gradient component gives this exact continuous correction velocity.'
     };
   const freeze = v => {
     if (v && typeof v === 'object' && !Object.isFrozen(v)) {

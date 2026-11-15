@@ -53,7 +53,7 @@
     const compact=!!story.presentation?.compact;
     return Object.freeze({compact,sceneReadout:compact,sceneControl:!compact,stepNavigation:!compact,timeline:!compact,replay:!compact});
   }
-  function sceneOptions(story,width){return {view:story.view||'geometry',compact:Number.isFinite(width)&&width>0&&width<480,sceneControl:presentation(story).sceneControl,...(story.presentation?.stage==='spatial'?{storyStage:'spatial',stageReference:story.parameters,...(Number.isFinite(width)&&width>0?{storyWidth:width}:{})}:{})};}
+  function sceneOptions(story,width){return {view:story.presentation?.stage==='spatial'?'spatial':story.view||'geometry',compact:Number.isFinite(width)&&width>0&&width<480,sceneControl:presentation(story).sceneControl,...(story.presentation?.stage==='spatial'?{storyStage:'spatial',stageReference:story.parameters,...(Number.isFinite(width)&&width>0?{storyWidth:width}:{})}:{})};}
   function markup(story,params,references=''){
     const policy=presentation(story),compact=policy.compact;
     const steps='<ol class="life-steps">'+story.steps.map((s,i)=>'<li><button type="button" data-step="'+i+'" aria-label="Show step '+(i+1)+': '+esc(s.title)+'"><span class="life-step-number">0'+(i+1)+'</span><strong>'+esc(s.title)+'</strong><span aria-hidden="true">↗</span></button><p data-body="'+i+'"></p><div class="life-formula" data-formula="'+i+'"></div></li>').join('')+'</ol>';
