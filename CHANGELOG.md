@@ -1,5 +1,23 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Read the full prepared catalog and reference through eager JSON.parse
+  projections, preserving their data and validation while reducing large-object
+  script parsing. Skip no-op primitive recursion during reference deep freezing.
+  Retain the failed startup observations and fixed paired experiments.
+
+- Separate the unchanged startup-budget case from parallel functional tests.
+  Run both fixed stages once, preserve the 1,500 ms limit and fail on either
+  result. Retain the earlier contended timing failure as evidence.
+
+- Give Explore lesson links distinct accessible names and label each card by
+  its heading. Add Jump to results, section-and-topic search context, coalesced
+  polite announcements, consistent focus treatment and 44 px tile actions.
+- Extract pure card and lesson-navigation renderers, mark the current route or
+  story-to-playground section, and remove the always-current first outline item.
+  Track checks in the Explore keyboard and accessibility matrix; physical-phone,
+  screen-reader and complete keyboard review remain open. No cards, mathematical
+  models or index meanings are added; nothing is pushed or deployed.
+
 - Keep the path from an Explore collection to a lesson and back. Add deliberate
   section/topic history stops, replace the current entry for search and page
   changes, and retain expanded page counts in browse routes. Restore a chosen

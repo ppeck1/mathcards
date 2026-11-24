@@ -124,7 +124,7 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 .card-layout > div { min-width: 0; }
 .outline { gap: 7px; }
 .outline a { font-size: 11px; padding: 10px 12px; border-left: 2px solid #dce2d8; }
-.outline a:first-child, .outline a.active, .outline a[aria-current="true"] { color: #2b6e4b; border-color: #619753; font-weight: 650; background: linear-gradient(90deg, #e7eedf, transparent); }
+.outline a[aria-current="location"] { color: #2b6e4b; border-color: #619753; font-weight: 650; background: linear-gradient(90deg, #e7eedf, transparent); }
 .panel { border-color: #d6dfcf; box-shadow: 0 5px 22px #17272a04; }
 .lab-header { padding: 18px 22px; gap: 12px; }
 .lab-title { display: flex; flex-wrap: wrap; gap: 8px 13px; align-items: center; min-width: 0; }
@@ -273,7 +273,7 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
   .card-layout { display: block; }
   .outline { position: static; flex-direction: row; flex-wrap: wrap; padding: 0 0 19px; gap: 6px; }
   .outline a { border: 1px solid var(--line); border-radius: 6px; font-size: 10px; padding: 7px 10px; }
-  .outline a:first-child, .outline a.active, .outline a[aria-current="true"] { background: #e7eedf; border-color: #bed0ae; }
+  .outline a[aria-current="location"] { background: #e7eedf; border-color: #bed0ae; }
   .work-panels { gap: 16px; }
   .work-panel .lab-visual { padding: 15px; }
   .work-panel .lab-header { padding: 14px 15px; }

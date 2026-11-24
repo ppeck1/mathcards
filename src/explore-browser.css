@@ -15,6 +15,7 @@
 .explore-search > div {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 20px;
 }
 .explore-search input {
@@ -25,6 +26,20 @@
   border: 1px solid #aabdb1;
   border-radius: 8px;
   font-size: 14px;
+  flex: 1 1 300px;
+  min-width: 180px;
+  max-width: 560px;
+}
+.explore-results-jump {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #aabdb1;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 600;
 }
 .explore-search [data-explore-search-scope] {
   color: #536861;
@@ -40,6 +55,7 @@
 }
 .explore-directory-head h2,
 .explore-results-head h2 {
+  scroll-margin-top: 24px;
   font:
     400 clamp(28px, 3vw, 39px) / 1.15 Georgia,
     serif;
@@ -173,7 +189,27 @@
 }
 .explore-results h2:focus-visible {
   outline: 2px solid #bd753d;
-  outline-offset: 5px;
+  outline-offset: 6px;
+}
+.explore-directory-head h2:focus,
+#card-title:focus,
+#main section[id][tabindex='-1']:focus,
+#main details[id][tabindex='-1']:focus {
+  outline: none;
+}
+.explore-directory-head h2:focus-visible,
+#card-title:focus-visible,
+#main section[id][tabindex='-1']:focus-visible,
+#main details[id][tabindex='-1']:focus-visible {
+  outline: 2px solid #bd753d;
+  outline-offset: 6px;
+}
+.explore-browser [data-explore-card] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 5px;
 }
 .explore-result-count {
   color: #536861;
@@ -266,6 +302,14 @@
     align-items: stretch;
     flex-direction: column;
     gap: 10px;
+  }
+  .explore-search input {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+  }
+  .explore-results-jump {
+    align-self: flex-start;
   }
   .explore-search {
     margin-bottom: 28px;

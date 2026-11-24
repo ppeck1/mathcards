@@ -106,12 +106,13 @@ class Element {
   }
 }
 
-function fixture(initialState = {}) {
+function fixture(initialState = {}, options = {}) {
   const host = new Element();
   const navigations = [];
   const rendered = [];
   const queries = [];
   const controller = Browser.mount(host, {
+    ...options,
     collection,
     initialState,
     search(query) {
@@ -148,6 +149,34 @@ function fixture(initialState = {}) {
       const target = new Element({ 'data-explore-select': '' });
       target.value = value;
       host.listeners.get('change')?.({ target });
+    }
+  };
+}
+
+function announcementClock() {
+  let next = 0;
+  const pending = new Map(),
+    scheduled = [],
+    cancelled = [];
+  return {
+    pending,
+    scheduled,
+    cancelled,
+    setTimeout(callback, delay) {
+      const id = next++;
+      const request = { id, callback, delay };
+      pending.set(id, request);
+      scheduled.push(request);
+      return id;
+    },
+    clearTimeout(id) {
+      pending.delete(id);
+      cancelled.push(id);
+    },
+    flush() {
+      const requests = [...pending.values()];
+      pending.clear();
+      requests.forEach(request => request.callback());
     }
   };
 }
@@ -198,6 +227,207 @@ test('Explore overview presents all eight atlas sections and renders only six st
   assert.match(f.host.innerHTML, /more than one section/);
   assert.equal((f.host.innerHTML.match(/role="status"/g) || []).length, 1);
   f.controller.destroy();
+});
+
+test('search and its jump control identify one labelled results region and describe the complete scope', () => {
+  const state = { mode: 'list', sectionId: 'spaces', topicId: 'spaces:fractals-and-spaces' };
+  const html = Browser.markup({ collection, initialState: state, renderCard });
+  assert.match(html, /id="explore-results" aria-labelledby="explore-results-title"/);
+  assert.equal((html.match(/id="explore-results"/g) || []).length, 1);
+  assert.equal((html.match(/aria-controls="explore-results"/g) || []).length, 2);
+  assert.match(html, /placeholder="Search Fractals and spaces…"/);
+  assert.match(html, /data-explore-search-scope>Shape and space · Fractals and spaces<\/span>/);
+  assert.match(html, /data-explore-action="results"[^>]*>Jump to results/);
+  const f = fixture(state);
+  f.click('data-explore-topic', '');
+  assert.equal(f.host.querySelector('[data-explore-search-scope]').textContent, 'Shape and space');
+  assert.equal(f.input.placeholder, 'Search Shape and space…');
+  f.click('data-explore-action', 'home');
+  assert.equal(
+    f.host.querySelector('[data-explore-search-scope]').textContent,
+    'Across the whole atlas'
+  );
+  f.controller.destroy();
+});
+
+test('jumping to results focuses the list heading without repainting, searching or changing the route', () => {
+  const f = fixture(),
+    before = f.body.innerHTML,
+    state = f.controller.getState();
+  const rendered = f.rendered.length,
+    input = f.input;
+  f.click('data-explore-action', 'results');
+  const heading = f.body.querySelector('#explore-results-title');
+  assert.deepEqual(heading.focusCalls, [{ preventScroll: true }]);
+  assert.deepEqual(heading.scrollCalls, [{ block: 'start' }]);
+  assert.equal(f.body.querySelector('#explore-directory-title').focusCalls.length, 0);
+  assert.equal(f.body.innerHTML, before);
+  assert.equal(f.rendered.length, rendered);
+  assert.equal(f.queries.length, 0);
+  assert.equal(f.navigations.length, 0);
+  assert.deepEqual(f.controller.getState(), state);
+  assert.equal(f.host.querySelector('[data-explore-query]'), input);
+  f.controller.destroy();
+});
+
+test('search results repaint immediately while only the latest settled count is announced', () => {
+  const clock = announcementClock(),
+    f = fixture({ mode: 'list' }, { announcements: clock });
+  const status = f.host.querySelector('[data-explore-status]');
+  assert.equal(
+    status.textContent,
+    '',
+    'Mount does not automatically announce beside the page title.'
+  );
+  f.type('en');
+  assert.equal(clock.pending.size, 1);
+  assert.equal(clock.scheduled[0].delay, 300);
+  assert.equal(status.textContent, '');
+  const first = clock.scheduled[0];
+  f.type('entropy');
+  assert.deepEqual(f.queries, ['en', 'entropy']);
+  assert.equal(clock.pending.size, 1);
+  assert.deepEqual(clock.cancelled, [first.id], 'The zero-valued timer ID is cancelled correctly.');
+  first.callback();
+  assert.equal(
+    status.textContent,
+    '',
+    'A stale cancelled callback cannot announce an earlier count.'
+  );
+  const expected = collection.select({ matchingSlugs: search('entropy') });
+  assert.match(
+    f.body.innerHTML,
+    new RegExp('Showing ' + expected.visible.length + ' of ' + expected.total + ' matching ideas')
+  );
+  clock.flush();
+  assert.equal(
+    status.textContent,
+    'Showing ' + expected.visible.length + ' of ' + expected.total + ' matching ideas. All ideas'
+  );
+  assert.equal(clock.pending.size, 0);
+  f.controller.destroy();
+});
+
+test('deliberate filters announce immediately and cancel a pending search count', () => {
+  const clock = announcementClock(),
+    f = fixture({ mode: 'list' }, { announcements: clock });
+  const status = f.host.querySelector('[data-explore-status]');
+  f.type('entropy');
+  const stale = clock.scheduled.at(-1);
+  f.click('data-explore-section', 'uncertainty');
+  assert.equal(clock.pending.size, 0);
+  assert.match(status.textContent, /matching ideas\. Chance and inference$/);
+  const current = status.textContent;
+  stale.callback();
+  assert.equal(status.textContent, current);
+  f.type('no such lesson');
+  const discarded = clock.scheduled.at(-1);
+  f.click('data-explore-action', 'clear');
+  assert.equal(clock.pending.size, 0);
+  assert.match(status.textContent, /Chance and inference$/);
+  discarded.callback();
+  assert.match(status.textContent, /Chance and inference$/);
+  f.controller.destroy();
+});
+
+test('unchanged live messages are not rewritten when a filter is selected again', () => {
+  const clock = announcementClock(),
+    f = fixture({ mode: 'list' }, { announcements: clock }),
+    status = f.host.querySelector('[data-explore-status]'),
+    writes = [];
+  let value = status.textContent;
+  Object.defineProperty(status, 'textContent', {
+    get: () => value,
+    set(next) {
+      writes.push(next);
+      value = next;
+    }
+  });
+  f.click('data-explore-section', 'numbers');
+  f.click('data-explore-section', 'numbers');
+  assert.equal(writes.length, 1, 'Re-selecting the same filter does not repeat its live message.');
+  f.type('prime');
+  f.type('prime');
+  assert.equal(
+    writes.filter(text => text === '').length,
+    1,
+    'Only the first pending search clears the previous status.'
+  );
+  clock.flush();
+  assert.equal(writes.length, 3);
+  f.controller.destroy();
+});
+
+test('separate settled searches announce only changed result counts or titles', () => {
+  const clock = announcementClock(),
+    f = fixture({ mode: 'list' }, { announcements: clock }),
+    status = f.host.querySelector('[data-explore-status]'),
+    writes = [];
+  let value = status.textContent;
+  Object.defineProperty(status, 'textContent', {
+    get: () => value,
+    set(next) {
+      writes.push(next);
+      value = next;
+    }
+  });
+  f.type('no-such-lesson-one');
+  clock.flush();
+  assert.equal(status.textContent, 'Showing 0 of 0 matching ideas. All ideas');
+  f.type('no-such-lesson-two');
+  assert.equal(
+    status.textContent,
+    '',
+    'Typing can clear the old status without forgetting its published message.'
+  );
+  clock.flush();
+  assert.deepEqual(writes.filter(Boolean), ['Showing 0 of 0 matching ideas. All ideas']);
+  f.type('entropy');
+  clock.flush();
+  const expected = collection.select({ matchingSlugs: search('entropy') });
+  assert.ok(expected.total > 0);
+  assert.equal(
+    status.textContent,
+    'Showing ' + expected.visible.length + ' of ' + expected.total + ' matching ideas. All ideas'
+  );
+  assert.equal(
+    writes.filter(Boolean).length,
+    2,
+    'A changed result count is still announced after settling.'
+  );
+  f.type('no-such-lesson-three');
+  clock.flush();
+  assert.equal(
+    writes.filter(Boolean).length,
+    3,
+    'Returning to a different count is announced even if that message occurred earlier.'
+  );
+  f.controller.destroy();
+});
+
+test('empty-results jumps and teardown cancel deferred announcements without changing collection state', () => {
+  const clock = announcementClock(),
+    f = fixture({ mode: 'list', sectionId: 'numbers' }, { announcements: clock });
+  const status = f.host.querySelector('[data-explore-status]');
+  f.type('no such lesson');
+  assert.match(f.body.innerHTML, /No matching ideas here/);
+  const stale = clock.scheduled.at(-1),
+    state = f.controller.getState(),
+    before = f.body.innerHTML;
+  f.click('data-explore-action', 'results');
+  assert.equal(clock.pending.size, 0);
+  assert.equal(f.body.querySelector('#explore-results-title').focusCalls.length, 1);
+  assert.deepEqual(f.controller.getState(), state);
+  assert.equal(f.body.innerHTML, before);
+  assert.equal(f.navigations.length, 1, 'Only the query changes history, not the jump.');
+  stale.callback();
+  assert.equal(status.textContent, '');
+  f.type('prime');
+  const destroyed = clock.scheduled.at(-1);
+  f.controller.destroy();
+  assert.equal(clock.pending.size, 0);
+  destroyed.callback();
+  assert.equal(status.textContent, '');
 });
 
 test('expanded browse paths preserve query tokens and reject malformed pagination', () => {

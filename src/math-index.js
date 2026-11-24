@@ -16,7 +16,8 @@
     );
   const freeze = value => {
     if (value && typeof value === 'object' && !Object.isFrozen(value)) {
-      Object.values(value).forEach(freeze);
+      for (const child of Object.values(value))
+        if (child && typeof child === 'object') freeze(child);
       Object.freeze(value);
     }
     return value;

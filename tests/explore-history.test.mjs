@@ -10,6 +10,7 @@ const Collection = require('../src/explore-collection.js');
 const Regions = require('../src/atlas-regions.js');
 const Order = require('../src/learning-order.js');
 const Navigation = require('../src/explore-navigation.js');
+const Card = require('../src/explore-card.js');
 const source = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 const cards = Order.order(
   fs
@@ -106,16 +107,24 @@ class Element {
     return this.nodes.get(selector);
   }
   querySelectorAll(selector) {
-    const slugs = [...this.innerHTML.matchAll(/data-explore-card="([^"]+)"/g)].map(
-      ([, slug]) => slug
-    );
-    const links = slugs.map(slug => {
+    const records = [...this.innerHTML.matchAll(/<a\b[^>]*\bdata-explore-card="([^"]+)"[^>]*>/g)];
+    const links = records.map(([markup, slug]) => {
       if (!this.links.has(slug)) {
         const link = new Element({ 'data-explore-card': slug, href: '#card/' + slug });
         link.tagName = 'A';
         this.links.set(slug, link);
       }
-      return this.links.get(slug);
+      const link = this.links.get(slug),
+        name = markup.match(/aria-label="([^"]*)"/)?.[1];
+      if (name !== undefined)
+        link.setAttribute(
+          'aria-label',
+          name.replace(
+            /&(amp|lt|gt|quot|#39);/g,
+            (_, entity) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[entity]
+          )
+        );
+      return link;
     });
     if (selector === '[data-explore-card]') return links;
     if (selector === '.card-tile') return links.map(link => ({ querySelector: () => link }));
@@ -239,6 +248,7 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     LS: { forSlug: () => null },
     mini: () => '<svg aria-hidden="true"></svg>',
     AtlasExploreBrowser: Browser,
+    AtlasExploreCard: Card,
     searchData: {
       search(query) {
         return matchingSlugs(query).map(slug => ({ id: slug }));
@@ -311,6 +321,7 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     'plainNavigation',
     'openExploreCard',
     'navigateLessonSection',
+    'focusLessonSection',
     'exploreReturnMarkup',
     'returnToExplore',
     'restoreExplorePosition',
@@ -341,6 +352,11 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
       .querySelectorAll('[data-explore-card]')
       .find(item => item.dataset.exploreCard === slug);
     assert.ok(link, 'Lesson is rendered in this actual collection: ' + slug);
+    assert.equal(
+      link.getAttribute('aria-label'),
+      'Play the story: ' + cards.find(card => card.slug === slug).title,
+      'The actual tile renderer names the opened lesson.'
+    );
     const event = {
       target: link,
       defaultPrevented: false,
@@ -544,6 +560,11 @@ test('expanded cards survive lesson opening and browser Back with exact focus re
     .querySelectorAll('[data-explore-card]')
     .find(link => link.dataset.exploreCard === slug);
   assert.equal(restoredLink.focusCalls.length, 1);
+  assert.equal(
+    restoredLink.getAttribute('aria-label'),
+    'Play the story: ' + cards.find(card => card.slug === slug).title,
+    'The returned focus target retains its specific lesson name.'
+  );
   assert.deepEqual(restoredLink.scrollCalls, [{ block: 'center', behavior: 'auto' }]);
   assert.equal(
     browser.host().scrollCalls.length,

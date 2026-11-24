@@ -70,6 +70,20 @@ lesson-section links, restores a visible card or collection heading on return,
 and leaves modified/new-tab links to the browser. These helpers write no
 browser storage and own no mathematical state or animation clock.
 
+`src/explore-card.js` renders the existing tile structure with one heading
+identity per card, a named article and a story-link name containing the card
+title. It escapes authored text and accepts trusted preview markup from the
+existing renderer. `src/lesson-navigation.js` produces the native lesson outline
+and its selected section from the route, worked-example identity or lab-first
+profile. Explicit story-to-playground handoffs update the same section mark;
+the outline does not track manual scrolling.
+
+The Explore controller provides a persistent results jump and describes the
+selected topic in search scope. Its single pending 300 ms announcement timeout
+coalesces typing updates independently of immediate visual results. Deliberate
+actions and teardown cancel pending speech updates; repeated settled messages
+are suppressed. This presentation timeout owns no mathematical progression.
+
 ## Mathematics, representations and the shared host
 
 `src/model-registry.js` selects a trusted provider by a stable slug. A provider
@@ -217,6 +231,12 @@ evidence. They do not establish real touch ergonomics, complete CSS layout,
 screen-reader math, learning outcomes or independent mathematical review. Those
 gates remain explicit in the current release/branch review matrix.
 
+`npm test` uses `tools/run_tests.cjs` to run functional cases with two workers,
+then the unchanged startup-budget case serially after those workers exit. Each
+stage runs once, and either failure fails the overall command. The 1,500 ms
+threshold remains in the original test. The registered-case guard rejects a
+renamed or missing timing case instead of allowing an empty filtered run to pass.
+
 
 ## Incremental formatting policy
 
@@ -352,6 +372,14 @@ bounds return the existing finite fallback. The scale choice is view metadata,
 not saved mathematical state or a new animation mechanism.
 
 ## Generated-artifact writes
+
+The catalog and reference builders quote their original JSON text for eager
+`JSON.parse` assignments. HTML-sensitive characters and line separators are
+escaped in the outer JavaScript string. The catalog retains negative zero;
+neither projection evaluates source text or postpones validation. The reference
+compiler still validates authoring data before compiling and writing. Runtime
+hydration keeps every use/context and deep-freezes object children while
+avoiding recursive calls for primitive leaves.
 
 `tools/generated_io.py` and `tools/generated_io.cjs` compare final bytes before
 writing. Changed public artifacts are staged in an exclusive sibling temporary

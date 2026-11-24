@@ -142,11 +142,42 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('all small perturbations',structural['scope_note'])
 
     def test_catalog_inline_is_inert(self):
-        payload={'cards':[{'title':'</script><img src=x onerror=alert(1)>'}]}
+        payload={'cards':[{'title':'</ScRiPt><img src=x onerror=alert(1)> & "quotes"'}],
+                 'negative_zero':-0.0,'positive_zero':0.0,'separators':'before\u2028middle\u2029after',
+                 'literal_escapes':r'\u2028\u2029', 'syntax':'");globalThis.executed=true;//'}
         encoded=catalog_script(payload)
         self.assertNotIn('</script',encoded.lower())
         value=encoded.split('globalThis.AtlasCatalog = ',1)[1].rstrip('\n;')
-        self.assertEqual(json.loads(value),payload)
+        self.assertTrue(value.startswith('JSON.parse(') and value.endswith(')'))
+        text=json.loads(value[len('JSON.parse('):-1])
+        self.assertEqual(text,json.dumps(payload,ensure_ascii=False,sort_keys=True,separators=(',',':')))
+        self.assertIn('-0.0',text)
+        decoded=json.loads(text)
+        self.assertEqual(decoded,payload)
+        self.assertEqual(math.copysign(1,decoded['negative_zero']),-1)
+        self.assertEqual(math.copysign(1,decoded['positive_zero']),1)
+        for character in ['&','<','>','\u2028','\u2029']:
+            self.assertNotIn(character,encoded)
+
+    def test_catalog_json_parse_is_eager_and_inert_in_classic_script(self):
+        import subprocess
+        payload={'negative_zero':-0.0,'text':'</script><script>globalThis.executed=true</script>',
+                 'separators':'a\u2028b\u2029c','literal_escapes':r'\u2028\u2029','cards':[]}
+        script="""const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const input=JSON.parse(fs.readFileSync(0,'utf8')),context=vm.createContext({});
+vm.runInContext(input.source,context,{timeout:1000});
+assert.deepEqual(Object.keys(context),['AtlasCatalog']);
+assert.equal(context.executed,undefined);
+assert.equal(Object.is(context.AtlasCatalog.negative_zero,-0),true);
+assert.equal(context.AtlasCatalog.text,input.expected.text);
+assert.equal(context.AtlasCatalog.separators,input.expected.separators);
+assert.equal(context.AtlasCatalog.literal_escapes,input.expected.literal_escapes);
+assert.equal(Array.isArray(context.AtlasCatalog.cards),true);
+process.stdout.write(JSON.stringify({pass:true}));"""
+        result=subprocess.run(['node','-e',script],input=json.dumps({'source':catalog_script(payload),'expected':payload}),
+                              cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertTrue(json.loads(result.stdout)['pass'])
 
     def test_export_determinism_and_private_boundary(self):
         with tempfile.TemporaryDirectory() as tmp:

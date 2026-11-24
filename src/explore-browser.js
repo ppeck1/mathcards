@@ -145,6 +145,17 @@
       : 'Showing ' + visible.length + ' of ' + selection.total + ' matching ideas';
     return { selection, visible, title, description, count, overview };
   }
+  function scopeText(collection, state) {
+    const section = collection.getSection(state.sectionId),
+      topic = section?.topics.find(item => item.id === state.topicId);
+    return {
+      description: section
+        ? section.title + (topic ? ' · ' + topic.title : '')
+        : 'Across the whole atlas',
+      placeholder:
+        'Search ' + (topic?.title || section?.title || 'all ' + collection.total + ' ideas') + '…'
+    };
+  }
   function content(collection, state, options, view = results(collection, state, options)) {
     const { selection, visible, overview } = view;
     const scope = overview
@@ -212,7 +223,7 @@
         : '';
     return (
       scope +
-      '<section class="explore-results" aria-labelledby="explore-results-title"><div class="explore-results-head"><div><p class="eyebrow">' +
+      '<section class="explore-results" id="explore-results" aria-labelledby="explore-results-title"><div class="explore-results-head"><div><p class="eyebrow">' +
       (overview ? 'Start with something familiar' : 'Your collection') +
       '</p><h2 id="explore-results-title" tabindex="-1">' +
       esc(view.title) +
@@ -251,13 +262,14 @@
     return shell(collection, state, { search, renderCard });
   }
   function shell(collection, state, rendering, view = results(collection, state, rendering)) {
+    const scope = scopeText(collection, state);
     return (
-      '<section class="explore-browser" aria-label="Browse mathematical ideas"><div class="explore-search"><label for="explore-query">Find an idea, symbol or application</label><div><input id="explore-query" data-explore-query type="search" maxlength="160" placeholder="Search ' +
-      esc(collection.getSection(state.sectionId)?.title || 'all ' + collection.total + ' ideas') +
-      '…" value="' +
+      '<section class="explore-browser" aria-label="Browse mathematical ideas"><div class="explore-search"><label for="explore-query">Find an idea, symbol or application</label><div><input id="explore-query" data-explore-query type="search" maxlength="160" placeholder="' +
+      esc(scope.placeholder) +
+      '" value="' +
       esc(state.query) +
-      '" aria-describedby="explore-search-scope"><span id="explore-search-scope" data-explore-search-scope>' +
-      esc(collection.getSection(state.sectionId)?.title || 'Across the whole atlas') +
+      '" aria-describedby="explore-search-scope" aria-controls="explore-results"><button type="button" class="explore-results-jump" data-explore-action="results" aria-controls="explore-results">Jump to results <span aria-hidden="true">↓</span></button><span id="explore-search-scope" data-explore-search-scope>' +
+      esc(scope.description) +
       '</span></div></div><p class="sr-only" data-explore-status role="status" aria-live="polite" aria-atomic="true"></p><div data-explore-content>' +
       content(collection, state, rendering, view) +
       '</div></section>'
@@ -286,17 +298,45 @@
       body = host.querySelector('[data-explore-content]'),
       status = host.querySelector('[data-explore-status]'),
       scope = host.querySelector('[data-explore-search-scope]');
+    const timers = options.announcements || globalThis,
+      schedule = timers.setTimeout.bind(timers),
+      unschedule = timers.clearTimeout.bind(timers);
+    let announcementTimer = null,
+      announcementVersion = 0,
+      lastPublishedAnnouncement = '';
+    function cancelAnnouncement() {
+      announcementVersion++;
+      if (announcementTimer !== null) unschedule(announcementTimer);
+      announcementTimer = null;
+    }
+    function writeAnnouncement(text) {
+      if (text && text === lastPublishedAnnouncement) return;
+      if (status.textContent !== text) status.textContent = text;
+      if (text) lastPublishedAnnouncement = text;
+    }
+    function announce(text, kind) {
+      cancelAnnouncement();
+      if (kind !== 'search') {
+        writeAnnouncement(text);
+        return;
+      }
+      writeAnnouncement('');
+      const version = announcementVersion;
+      announcementTimer = schedule(() => {
+        if (!alive || version !== announcementVersion) return;
+        announcementTimer = null;
+        writeAnnouncement(text);
+      }, 300);
+    }
     function paint({ focus = false, previousCount = null, kind } = {}) {
       if (!alive) return;
       state = normalize(collection, state);
       view = results(collection, state, rendering);
       body.innerHTML = content(collection, state, rendering, view);
-      status.textContent = view.count + '. ' + view.title;
-      scope.textContent = collection.getSection(state.sectionId)?.title || 'Across the whole atlas';
-      query.placeholder =
-        'Search ' +
-        (collection.getSection(state.sectionId)?.title || 'all ' + collection.total + ' ideas') +
-        '…';
+      announce(view.count + '. ' + view.title, kind);
+      const scopeDescription = scopeText(collection, state);
+      scope.textContent = scopeDescription.description;
+      query.placeholder = scopeDescription.placeholder;
       if (query.value !== state.query) query.value = state.query;
       options.onNavigate?.(pathForState(state), { ...state }, { kind });
       if (previousCount !== null)
@@ -314,6 +354,13 @@
         '[data-explore-section], [data-explore-topic], [data-explore-action]'
       );
       if (!target || !host.contains(target) || !alive) return;
+      if (target.dataset.exploreAction === 'results') {
+        cancelAnnouncement();
+        const heading = body.querySelector('#explore-results-title');
+        heading?.focus({ preventScroll: true });
+        heading?.scrollIntoView({ block: 'start' });
+        return;
+      }
       let kind;
       if (target.hasAttribute('data-explore-section')) {
         kind = 'section';
@@ -376,6 +423,7 @@
       },
       destroy() {
         alive = false;
+        cancelAnnouncement();
         host.removeEventListener('click', click);
         host.removeEventListener('input', input);
         host.removeEventListener('change', change);

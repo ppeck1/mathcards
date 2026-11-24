@@ -30,13 +30,24 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
-The latest local browsing update keeps your place from an Explore collection
+The latest local browsing update gives each lesson link a distinct accessible
+name, labels its card and adds a persistent Jump to results action. Search
+describes the selected section and topic; polite result announcements wait for
+a pause in typing while the visible list updates immediately. The lesson
+outline marks the current section, and focus treatment is consistent across
+the browse-to-lesson handoff. Pure card and lesson-navigation modules keep
+these changes separate from mathematical models and story timing. See the
+[Explore keyboard and accessibility matrix](docs/EXPLORE_ACCESSIBILITY_MATRIX.md)
+for current checks and remaining physical-phone, screen-reader and complete
+keyboard-order review. All work remains local.
+
+The preceding local browsing update keeps your place from an Explore collection
 to a lesson and back. Section and topic choices become browser-history stops;
 search and Show more update the current collection. Expanded page counts stay
 in browse links. A lesson opened from Explore can offer a named return link
 and restore focus to the chosen card. Pure navigation helpers keep this
 per-entry context separate from story mechanics and browser storage. See the
-[Explore continuity matrix](docs/EXPLORE_CONTINUITY_MATRIX.md) for current checks
+[Explore continuity matrix](docs/EXPLORE_CONTINUITY_MATRIX.md) for its recorded checks
 and remaining browser, phone and accessibility review. All work remains local.
 
 The preceding local browsing update gives [Explore](START_HERE.html#explore)
@@ -222,7 +233,8 @@ contracts let the collection grow without rebuilding its interface.
 Use the live link above, or open `START_HERE.html` after downloading the repository.
 That single file includes the app and works offline without an account or API key.
 
-For source development, use Node.js 22 and Python 3.11:
+For source development, use Node.js 22.1.0 or newer and Python 3.11. The test
+runner uses Node's exact-name `--test-skip-pattern` before the isolated startup gate:
 
 ```sh
 npm ci --ignore-scripts
@@ -231,13 +243,15 @@ python tools/build.py
 npm run check:format
 python tools/check_source.py
 npm run check:scenes
-node --test --test-concurrency=2 tests/*.test.mjs
+npm test
 python tools/check.py
 python -m http.server 4173 --directory src
 ```
 
-Open `http://localhost:4173/`. The bounded test concurrency keeps the startup
-budget measurement from competing with many simultaneous reference compilers.
+Open `http://localhost:4173/`. `npm test` runs functional checks with two workers,
+then runs the unchanged startup-budget case in a serial stage. Both stages must
+pass; neither is retried. The [retained timing observation](docs/STARTUP_TEST_ISOLATION.json)
+explains why the timed case is separated from the reference compilers.
 To make a standalone ZIP, run `python tools/package.py`. Prettier is a pinned
 development tool; the published app has no npm runtime dependency.
 `npm run format` covers the declared incremental scope, excluding generated and

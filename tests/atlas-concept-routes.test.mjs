@@ -164,12 +164,14 @@ test('optional definition links resolve to actual prepared reader entries', () =
   const marker = 'globalThis.AtlasMathIndexData = ';
   const start = text.indexOf(marker);
   assert.ok(start >= 0, 'prepared reference data exists');
-  const prepared = JSON.parse(
-    text
-      .slice(start + marker.length)
-      .trim()
-      .replace(/;\s*$/, '')
-  );
+  const expression = text
+    .slice(start + marker.length)
+    .trim()
+    .replace(/;\s*$/, '');
+  const prepared =
+    expression.startsWith('JSON.parse(') && expression.endsWith(')')
+      ? JSON.parse(JSON.parse(expression.slice('JSON.parse('.length, -1)))
+      : JSON.parse(expression);
   const definitions = new Map(prepared.entries.map(entry => [entry.id, entry]));
   for (const route of Routes.records) {
     if (!route.definitionId) continue;
