@@ -11,6 +11,7 @@ const Fields = require('../src/calculus-fields.js');
 const CalculusStories = require('../src/calculus-field-stories.js');
 const LocalStories = require('../src/local-change-stories.js');
 const DynamicsStories = require('../src/dynamics-extension-stories.js');
+const StoryLibrary = require('../src/story-library.js');
 const Scenes = require('../src/story-scenes.js');
 const ids = ['gradient', 'directional-derivative', 'tangent-plane'];
 const near = (actual, expected, tolerance = 1e-9) =>
@@ -20,7 +21,10 @@ const near = (actual, expected, tolerance = 1e-9) =>
   );
 const hill = ({ x, y }) => 4 - 0.5 * x * x - 0.25 * y * y;
 const storyFor = id =>
-  CalculusStories.forSlug(id) || LocalStories.forSlug(id) || DynamicsStories.forSlug(id);
+  CalculusStories.forSlug(id) ||
+  LocalStories.forSlug(id) ||
+  DynamicsStories.forSlug(id) ||
+  StoryLibrary.forSlug(id);
 const optionsFor = id => {
   const story = storyFor(id);
   return {
@@ -336,20 +340,38 @@ test('the adapter runs offline without clocks or entropy and preserves caller-ow
   };
   Object.defineProperty(sandbox, 'document', { get: forbidden });
   const context = vm.createContext(sandbox);
-  for (const file of ['story-stage-tools.js', 'story-cost-stage.js', 'story-stage.js'])
+  for (const file of [
+    'story-stage-tools.js',
+    'story-cost-stage.js',
+    'story-geometry-stage.js',
+    'story-stage.js'
+  ])
     vm.runInContext(fs.readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'), context);
   const beforeKeys = Object.keys(sandbox).sort();
-  for (const id of [...ids, 'partial-derivative', 'gradient-descent', 'gradient-flow']) {
+  for (const id of [
+    ...ids,
+    'partial-derivative',
+    'gradient-descent',
+    'gradient-flow',
+    'cross-product',
+    'sphere-measurement'
+  ]) {
     const p = { ...storyFor(id).parameters },
       options = optionsFor(id),
       before = JSON.stringify({ p, options });
     const first = context.AtlasStoryStage.render(id, p, options);
     assert.equal(context.AtlasStoryStage.render(id, p, options), first);
     assert.equal(JSON.stringify({ p, options }), before);
-    const geometry = Stage.geometry(id, p, options),
-      oldHeight = geometry.mesh[0].corners[0].height;
-    geometry.mesh[0].corners[0].height = 1000;
-    assert.equal(Stage.geometry(id, p, options).mesh[0].corners[0].height, oldHeight);
+    const geometry = Stage.geometry(id, p, options);
+    if (id === 'cross-product') {
+      const oldX = geometry.u.x;
+      geometry.u.x = 1000;
+      assert.equal(Stage.geometry(id, p, options).u.x, oldX);
+    } else {
+      const oldHeight = geometry.mesh[0].corners[0].height;
+      geometry.mesh[0].corners[0].height = 1000;
+      assert.equal(Stage.geometry(id, p, options).mesh[0].corners[0].height, oldHeight);
+    }
   }
   assert.deepEqual(Object.keys(sandbox).sort(), beforeKeys);
   assert.equal(forbiddenCalls, 0);

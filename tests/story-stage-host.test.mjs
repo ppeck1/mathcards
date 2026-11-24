@@ -492,3 +492,67 @@ test('the added stages retain their own mathematical controls and continuous flo
   }
   assert.equal(reduced.camera.oninput, null);
 });
+
+test('geometry stories preserve model views, one mathematical control and the shared view-only lifecycle', () => {
+  for (const id of ['cross-product', 'sphere-measurement']) {
+    const story = StoryLibrary.forSlug(id),
+      options = Player.sceneOptions(story, 360),
+      html = Player.markup(story, story.parameters);
+    assert.doesNotMatch(
+      html,
+      /\\(?:quad|frac|pi)\b/,
+      'The story displays readable mathematics, not raw TeX commands.'
+    );
+    assert.ok(Registry.specs(id).views.includes(story.view || 'geometry'));
+    assert.equal(options.view, 'spatial');
+    assert.equal(options.storyStage, 'spatial');
+    assert.equal((html.match(/data-story-param="/g) || []).length, story.variables.length);
+    assert.equal((html.match(/data-stage-camera/g) || []).length, 1);
+    const h = harness({ story, width: 360 });
+    try {
+      assert.ok(h.seen.at(-1).html.includes('data-stage-model="' + id + '"'));
+      h.play.onclick();
+      h.advanceFrame(200);
+      h.advanceFrame(200);
+      const before = plain(h.player.getParameters()),
+        last = h.seen.at(-1),
+        pending = [...h.frames.keys()];
+      assert.ok(pending.length > 0);
+      h.turnView(0);
+      assert.deepEqual(plain(h.player.getParameters()), before);
+      assert.equal(h.seen.at(-1).output, last.output);
+      assert.equal(h.seen.at(-1).options.storyFocus, last.options.storyFocus);
+      assert.notEqual(h.seen.at(-1).html, last.html);
+      assert.deepEqual([...h.frames.keys()], pending);
+    } finally {
+      h.player.destroy();
+    }
+    assert.equal(h.frames.size, 0);
+    assert.equal(h.camera.oninput, null);
+    for (const input of h.sliders.values()) assert.equal(input.oninput, null);
+    const reduced = harness({ story, reducedMotion: true, width: 500 });
+    try {
+      const variable = story.variables[0],
+        input = reduced.sliders.get(variable.key),
+        value = id === 'cross-product' ? -90 : 4;
+      input.value = String(value);
+      input.oninput();
+      assert.equal(reduced.player.getParameters()[variable.key], value);
+      assert.equal(
+        reduced.seen.at(-1).output,
+        Models.evaluate(id, reduced.player.getParameters()).output
+      );
+      assert.ok(reduced.seen.at(-1).html.includes('data-stage-model="' + id + '"'));
+      const before = plain(reduced.player.getParameters());
+      reduced.turnView(100);
+      assert.deepEqual(plain(reduced.player.getParameters()), before);
+      assert.equal(reduced.frames.size, 0);
+      reduced.play.onclick();
+      assert.equal(reduced.player.getParameters()[variable.key], story.timeline.to);
+      assert.equal(reduced.frames.size, 0);
+    } finally {
+      reduced.player.destroy();
+    }
+    assert.equal(reduced.camera.oninput, null);
+  }
+});

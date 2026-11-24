@@ -1,5 +1,17 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Expand the local spatial-story presentation from six to eight existing
+  lessons. Connect cross-product edge angle, parallelogram area and a separate
+  normal direction; connect a spherical tank's radius, great circle, surface
+  area and volume. Keep area-vector units distinct from edge length and suppress
+  normal direction at zero area. A flat great-circle area does not measure volume.
+- Add a pure geometry-story adapter behind the existing stage facade. Reuse
+  drawing tools, one host, clock and numerical pacer; apply uniform three-axis
+  fitting and center translation without changing raw mathematical coordinates.
+  Rebuild index links, update the matrix and prepare a fresh local review
+  instance. Record its actual opening and qualification separately; preserve
+  `d2da2b50` results as historical evidence. Nothing is pushed or deployed.
+
 - Expand the local spatial-story presentation from three to six existing
   lessons. Show a fixed-y partial-derivative section with its local signed rise,
   four actual discrete gradient-descent updates on a cost bowl, and the exact

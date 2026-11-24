@@ -78,7 +78,7 @@
           step: 0.05
         }
       ],
-      formula: 'd=2r,\\quad A=4\\pi r^2,\\quad V=\\frac{4}{3}\\pi r^3.',
+      formula: 'd = 2r; A = 4πr²; V = (4/3)πr³',
       stages: [
         [
           'Set one center-to-surface distance',
@@ -238,11 +238,18 @@
       title: spec.title,
       question: spec.title,
       eyebrow: 'One dimension, connected measurements',
-      presentation: {
-        compact: true,
-        controlHint:
-          'Follow the selected radius or side count through the formula into its actual shape and measurement. Pause for a closer reading.'
-      },
+      presentation:
+        slug === 'sphere-measurement'
+          ? {
+              stage: 'spatial',
+              controlHint:
+                'Change the radius and follow it through the great circle, sphere surface and volume. The viewing angle changes the picture only.'
+            }
+          : {
+              compact: true,
+              controlHint:
+                'Follow the selected radius or side count through the formula into its actual shape and measurement. Pause for a closer reading.'
+            },
       summary: spec.summary,
       context: spec.context,
       variables: spec.variables,

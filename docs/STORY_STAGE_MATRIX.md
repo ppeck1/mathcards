@@ -1,38 +1,42 @@
 # Story stage presentation matrix
 
-Local review branch: `codex/local-roadmap-completion`. Date: 2026-11-15.
-This local visual expansion follows the three-story checkpoint `da32094d`.
+Local review branch: `codex/local-roadmap-completion`. Date: 2026-11-24.
+This local geometry expansion follows the six-story checkpoint `d2da2b50`.
 The live site is unchanged. It adds no cards, mathematical models, reference meanings or declared
 views: the catalog remains at 359 cards, 1,799 examples and 725 views, with all
 192 guided introductions and supplied book-subject evidence unchanged.
 
-The stage now covers six existing stories:
+The stage now covers eight existing stories:
 [Partial derivative](../START_HERE.html#card/partial-derivative),
 [Gradient](../START_HERE.html#card/gradient),
 [Directional derivative](../START_HERE.html#card/directional-derivative) and
 [Tangent plane](../START_HERE.html#card/tangent-plane), plus
 [Gradient descent](../START_HERE.html#card/gradient-descent) and
-[Gradient flow](../START_HERE.html#card/gradient-flow). The active chapter,
+[Gradient flow](../START_HERE.html#card/gradient-flow),
+[Cross product](../START_HERE.html#card/cross-product) and
+[Sphere measurement](../START_HERE.html#card/sphere-measurement). The active chapter,
 controls and calculation remain tied to the same evaluated quantities. General
 Geometry, Graph and Spatial playground views remain available independently.
 
 | Existing story | Connected visual and calculation | Representation boundary | Current review state |
 |---|---|---|---|
-| Partial derivative | A fixed-y surface section, gold local tangent and signed rise connect the changing x input to its partial derivative. | The local tangent's rise is a linear contribution, distinct from the actual curved section. | Source geometry and host checks pass; browser/phone review open. |
-| Gradient | Analytic gradient components and their combined input-plane arrow follow the same evaluated hill. | The input-plane arrow retains the declared fixed 0.7 display multiplier. | Source checks pass; original compact proof unchanged. |
-| Directional derivative | A unit bearing selects the surface section and local tangent, with signed component contributions. | The direction is a unit vector; a camera turn does not change the directional derivative. | Source checks pass; original compact proof unchanged. |
-| Tangent plane | Plane prediction, actual surface point and signed error remain separate against fixed contextual bounds. | The plane is a local approximation, not the actual surface. | Source checks pass; original compact proof unchanged. |
-| Gradient descent | Four evaluated discrete updates are lifted to the cost bowl, with the next endpoint highlighted. | Update points follow the existing discrete rule. The connecting path is not a claim that the updates are continuous gradient flow. | Source geometry and host checks pass; browser/phone review open. |
-| Gradient flow | The exact exponential response from `(2,1)` is shown with its analytic local velocity and cost-rate tangent. Time and both bowl coefficients remain available as story inputs. | Cost x/y coordinates are normalized. The cost axis is fixed at 0–8, and the height-display factor is 0.45; this is not metre-for-metre physical height. | Source geometry and host checks pass; browser/phone review open. |
+| Partial derivative | A fixed-y surface section, gold local tangent and signed rise connect the changing x input to its partial derivative. | The local tangent's rise is a linear contribution, distinct from the actual curved section. | Source regressions pass; prior proof images byte-identical. |
+| Gradient | Analytic gradient components and their combined input-plane arrow follow the same evaluated hill. | The input-plane arrow retains the declared fixed 0.7 display multiplier. | Source regressions pass; prior proof images byte-identical. |
+| Directional derivative | A unit bearing selects the surface section and local tangent, with signed component contributions. | The direction is a unit vector; a camera turn does not change the directional derivative. | Source regressions pass; prior proof images byte-identical. |
+| Tangent plane | Plane prediction, actual surface point and signed error remain separate against fixed contextual bounds. | The plane is a local approximation, not the actual surface. | Source regressions pass; prior proof images byte-identical. |
+| Gradient descent | Four evaluated discrete updates are lifted to the cost bowl, with the next endpoint highlighted. | Update points follow the existing discrete rule. The connecting path is not a claim that the updates are continuous gradient flow. | Source regressions pass; prior proof images byte-identical. |
+| Gradient flow | The exact exponential response from `(2,1)` is shown with its analytic local velocity and cost-rate tangent. Time and both bowl coefficients remain available as story inputs. | Cost x/y coordinates are normalized. The cost axis is fixed at 0–8, and the height-display factor is 0.45; this is not metre-for-metre physical height. | Source regressions pass; prior proof images byte-identical. |
+| Cross product | Turning the authored two-metre edge against a three-metre edge changes the actual parallelogram, signed normal component and area. A separate normal-direction mark follows orientation. | Edge coordinates are metres; the cross-product components are square metres. A normalized direction arrow has a declared display length, and zero area has no normal direction. | Added geometry treatment; source and host checks pass; browser/phone review open. |
+| Sphere measurement | The selected tank radius controls the sphere, its great circle and the diameter, surface-area and volume calculations. | Radius 0.25–5 m uses fixed framing and uniform three-axis scale. Great-circle area and spherical surface area are square metres; volume is cubic metres. A flat circular area does not measure capacity. | Added geometry treatment; source and host checks pass; browser/phone review open. |
 
 | Reference idea | Actual pilot implementation | Mathematical and implementation limits | Review state |
 |---|---|---|---|
 | [MathBox hyperbolic example](https://github.com/unconed/mathbox/blob/master/examples/math/hyperbolic.html): a quiet wire surface with two accented sections | A height-colored, depth-sorted mesh provides context while selected sections, points and outputs remain distinct. | The hill adapter retains `f(x,y)=4−0.5x²−0.25y²`; the cost adapter represents its own existing cost model. Neither adds the reference's saddle or a hyperbolic-geometry lesson. Mesh cells are sampled approximations; analytic readings come from the existing models. | Current geometry and binding checks pass; actual browser and phone layout review open. |
 | [MathBox procedural example](https://github.com/unconed/mathbox/blob/master/examples/math/procedural.html): layered surface, grid and vector marks | The gradient story shows the actual analytic gradient on an input plane with a declared fixed 0.7 display multiplier. Directional change uses a unit bearing, its real surface section, a local tangent and signed component contributions. | The reference's procedural vectors are not the gradient of its shown surface. The pilot uses evaluated derivatives rather than copying those index/time expressions. No ambient vector motion or new timer is introduced. | Current encoding regressions pass; human interpretation review open. |
 | [MathBox Hopf example](https://github.com/unconed/mathbox/blob/master/examples/math/hopf.html): a highlighted structure against subdued spatial context | The tangent-plane story keeps a quiet surface and plane context while distinguishing the plane prediction, actual surface point and signed error. Active story roles emphasize the relevant marks. | This is an existing tangent-plane calculation, not a Hopf fibration, four-dimensional projection or topology lesson. The reference's random deformation and autonomous wobble are not transferred. | Current source and fixed-bound checks pass; teaching and depth-perception review open. |
-| [Grafar reactive data flow](https://github.com/thoughtspile/grafar/blob/master/README.md): mapped data and separate representations | Shared pure tools support separate hill and cost adapters behind the story-stage facade. The host retains parameters, reading pace and animation ownership. | No Grafar or MathBox engine, demo code or assets are installed. The adapters opt in only to the six authored story profiles and their allowed bounds; other settings fall back to the normal provider. | Current adapter and fallback regressions pass; browser lifecycle review remains separate. |
-| Scene-first presentation | The responsive stage uses actual available width. Controls sit beside the scene, calculations follow the controls, and only the active chapter's prose is shown. Duplicate “Read this step” and timeline presentations are hidden for this pilot. | A larger scene does not replace the formula or imply a new mathematical quantity. Default compact framing is 360×460 and desktop framing is 760×520; narrower widths use their declared layout rather than simply shrinking a desktop SVG. | Current source proofs pass at 300, 360, 500 and 760 pixels; actual CSS and touch review remain open. |
-| Stable spatial comparison | The hill stage retains uniform world-unit scaling before orthographic projection. The cost stage declares normalized x/y coordinates and a fixed 0.45 height-display factor. A separate view slider changes only camera orientation. | Screen lengths depend on projection and the declared profile scale; cost is not treated as metres. Mathematical parameters and reported results stay fixed through camera changes. Tangent-plane context uses fixed story-control bounds. | Current camera and geometry-invariance checks pass; physical input and reduced-motion preference review open. |
+| [Grafar reactive data flow](https://github.com/thoughtspile/grafar/blob/master/README.md): mapped data and separate representations | Shared pure tools support separate hill, cost and geometry adapters behind the story-stage facade. The host retains parameters, reading pace and animation ownership. | No Grafar or MathBox engine, demo code or assets are installed. The adapters opt in only to the eight authored story profiles and their allowed bounds; other settings fall back to the normal provider. | Current adapter and fallback regressions pass; browser lifecycle review remains separate. |
+| Scene-first presentation | The responsive stage uses actual available width. Controls sit beside the scene, calculations follow the controls, and only the active chapter's prose is shown. Duplicate “Read this step” and timeline presentations are hidden for this pilot. | A larger scene does not replace the formula or imply a new mathematical quantity. Default compact framing is 360×460 and desktop framing is 760×520; narrower widths use their declared layout rather than simply shrinking a desktop SVG. | Expanded source proofs pass; actual CSS/touch review remains open. |
+| Stable spatial comparison | The hill stage retains uniform world-unit scaling before orthographic projection. The cost stage declares normalized x/y coordinates and a fixed 0.45 height-display factor. Geometry fitting uses a uniform three-axis scale and center translation. A separate view slider changes only camera orientation. | Screen lengths depend on projection and the declared profile scale; cost is not treated as metres. Mathematical parameters and reported results stay fixed through camera changes. Tangent-plane context uses fixed story-control bounds. | Current camera and geometry-invariance checks pass; physical input and reduced-motion preference review open. |
 
 The reference examples were inspected as source. Their rendered WebGL animations
 were not watched or certified in this checkpoint. The transferable ideas are
@@ -46,7 +50,33 @@ permission notices. The pilot uses original code and assets, records the design
 inspiration and vendors neither library. Any later import of their code would
 need the applicable notices and a separate check of dependencies or shaders.
 
-| Current expansion verification | Result and scope | Still needed |
+| Current geometry expansion verification | Result and scope | Still needed |
+|---|---|---|
+| JavaScript and focused regressions | Pass: 1,503 full-suite tests; final readable-formula edit rechecked by 62 focused tests, including 25 stage checks | Physical-device behavior and complete manual interaction review remain open. |
+| Python pipeline and notation | Pass: 35 tests; final notation pass resolves 161,061 occurrences, zero unresolved/review items. | Independent mathematical and teaching review. |
+| Source, formatting and shared SVG markup | Pass: 275 authored files, declared Prettier scope and 3,259 SVG fragments with 1,450 slot pairs. | Real layout and accessibility-tree behavior. |
+| Geometry presentation proofs | Pass: 484 scenes, 4,475 labels, zero glyph issues; all six prior compact/desktop PNGs byte-identical. | Physical phone readability and touch. |
+| Startup and offline delivery | Pass: final three gate attempts; median 919.4 ms, maximum 937.2 ms under 1,500 ms. Offline resource and ZIP checks pass. | Real loading, delivery and memory; exact identities and report limits are in the geometry validation. |
+| Local review instance | Opened and preserved: sphere story, radius 2 m, volume 33.5103 m³; readable formula verified | Desktop smoke check only; phone and assistive technology remain open. |
+| Browser, phone and accessibility | Desktop opening and one parameter-to-formula update verified through the local HTTP preview. Full browser, phone and accessibility review remains open. | Layout, touch, keyboard, focus, motion preference, storage and screen-reader review. |
+| Publishing | Excluded. | A future explicit instruction before any push or deployment. |
+
+The [current geometry-stage validation](STORY_GEOMETRY_STAGE_VALIDATION.md)
+carries completed results and artifact identities. The current
+[overview](presentation-story-geometry-stage/overview.png) and
+[startup report](STARTUP_STORY_GEOMETRY_STAGE.json) belong to this checkpoint
+when generated; the older results below do not qualify the new adapter.
+
+
+## Historical six-story checkpoint
+
+The following results belong to local commit `d2da2b50` (2026-11-15), before
+this geometry adapter and uniform fitting extension. They qualify that earlier
+artifact, not the current eight-story source. Its
+[validation](STORY_STAGE_EXPANSION_VALIDATION.md) and
+[startup report](STARTUP_STORY_STAGE_EXPANSION.json) remain unchanged.
+
+| Prior six-story verification | Result and scope | Still needed at that checkpoint |
 |---|---|---|
 | JavaScript and focused regressions | Pass: 1,496 full-suite tests, zero failures/skips; 31 focused tests include 18 stage tests | Actual browser and physical-device behavior remain separate. |
 | Python pipeline and notation | Pass: 34 tests and 161,064 resolved notation occurrences; zero unresolved/review items | Independent mathematical and teaching review. |
@@ -60,7 +90,7 @@ need the applicable notices and a separate check of dependencies or shaders.
 
 The following results belong to local commit `da32094d` (2026-11-13), before
 this expansion and shared-tool extraction. They are retained as observations
-of that artifact and do not qualify the current six-story source.
+of that artifact and do not qualify the current eight-story source.
 
 | Prior verification | Result and scope | Still needed at that checkpoint |
 |---|---|---|
@@ -96,7 +126,7 @@ causal speedup or a phone load-time guarantee.
 
 The [earlier validation record](STORY_STAGE_VALIDATION.md) retains the prior
 artifact identities and check boundaries. The
-[current expansion validation](STORY_STAGE_EXPANSION_VALIDATION.md) carries
-the six-story results, current proofs and startup identity. Its new proof
+[historical six-story validation](STORY_STAGE_EXPANSION_VALIDATION.md) carries
+that checkpoint’s results, proofs and startup identity. Its proof
 [overview](presentation-story-stage-expansion/overview.png) is generated as part
 of that qualification, separately from the retained earlier boards.

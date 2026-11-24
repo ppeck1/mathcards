@@ -1,6 +1,6 @@
 # Spatial story stage design
 
-Local visual expansion, 2026-11-15, following checkpoint `da32094d`.
+Local visual expansion, 2026-11-24, following checkpoint `d2da2b50`.
 The work remains on the existing local branch; this document
 does not authorize publishing or adoption of a third-party rendering engine.
 
@@ -19,7 +19,7 @@ buttons, focus state, readout, calculation stages and accessibility semantics.
 
 | Principle | Implemented shell behavior | Mathematical ownership |
 |---|---|---|
-| One focal scene | A restrained dark frame contains the scene; a separate calculation panel follows the controls. | Separate pure hill and cost adapters supply surfaces, points, vectors, curves and planes through shared drawing tools. |
+| One focal scene | A restrained dark frame contains the scene; a separate calculation panel follows the controls. | Separate pure hill, cost and geometry adapters supply surfaces, points, vectors, curves and planes through shared drawing tools. |
 | A visible chapter path | Every chapter button stays available, with the selected chapter's text and formula expanded. | The story host owns `.is-current`, selected step and semantic focus. |
 | Calm values | Stable tabular digits, readable formulas and a quiet readout avoid ornamental counters or flashes. | The existing readable-value pacer controls numerical updates. |
 | Continuous geometry | The shell adds no CSS animation or ambient motion. | The host supplies time and validated parameter changes to the provider. |
@@ -41,11 +41,13 @@ Traces and flow must follow the same model used in the accompanying formula.
 Colors and attractive meshes do not establish a theorem or replace readable
 labels, explicit scales and an ordinary Graph view.
 
-The stage covers six existing stories: partial derivative, gradient,
-directional derivative, tangent plane, gradient descent and gradient flow.
+The stage covers eight existing stories: partial derivative, gradient,
+directional derivative, tangent plane, gradient descent, gradient flow,
+cross product and sphere measurement.
 `src/story-stage-tools.js` contains shared pure drawing, layout and projection
 tools. `src/story-stage.js` retains the hill adapter and provides the facade;
-`src/story-cost-stage.js` supplies the separate cost-story adapter. Each accepts
+`src/story-cost-stage.js` supplies the separate cost-story adapter, and
+`src/story-geometry-stage.js` supplies the geometry-story adapter. Each accepts
 only its authored reference and declared bounds. Unsupported settings fall
 back to the original provider.
 
@@ -55,6 +57,19 @@ onto the bowl and identifies the next endpoint. The flow scene uses the exact
 continuous exponential response from `(2,1)`, its local velocity and cost-rate
 tangent. Its time and two bowl-coefficient inputs remain available; changing
 the camera cannot change their values or mathematical result.
+
+The cross-product story retains the authored three-metre and two-metre edges.
+Turning the second edge changes the actual parallelogram area and the sign of
+the normal component. The normal arrow shows a normalized direction with a
+declared display length; it does not turn square metres into an extra physical
+edge. A zero-area configuration has no normal direction to display.
+
+The sphere story uses the selected radius for the actual spherical surface and
+its great-circle section. Diameter uses metres, the two areas use square metres,
+and volume uses cubic metres. The flat great circle is a section of the sphere,
+not a picture whose area measures the tank's capacity. Geometry fitting uses a
+uniform three-axis scale and center translation, preserving raw model values
+and spatial proportions. Framing stays fixed across the declared radius range.
 
 Hill coordinates retain their declared world-unit interpretation. Cost x/y
 coordinates are normalized, with a fixed 0–8 cost axis and a 0.45
@@ -68,16 +83,29 @@ Geometry, Graph and general Spatial playground providers remain available.
 
 ## Current qualification
 
-Current verification passes: 1,496 JavaScript tests, 34 Python tests, 31
-focused checks and 372 source-rendered scenes. All three fixed startup attempts
-pass the unchanged 1,500 ms proxy gate (maximum 1125.6 ms). Source/build
-identities and detailed scope are recorded in the
-[expansion validation](STORY_STAGE_EXPANSION_VALIDATION.md). Browser, phone,
-touch, keyboard and assistive-technology review remain open. The shared host
-continues to own one clock and readable-value pacer; the drawing tools and
-adapters add no autonomous animation loop.
+The feature passed 1,503 JavaScript tests and 35 Python tests. The final
+readable-formula correction passed 62 focused integration tests, notation,
+source/format checks and a deterministic rebuild. All three final startup
+gate attempts pass, with maximum 937.2 ms under 1,500 ms.
+The [geometry validation](STORY_GEOMETRY_STAGE_VALIDATION.md) records the exact
+artifact, test boundaries and preserved earlier measurement.
 
-## Historical qualification record
+A fresh local browser instance is open and preserved on the sphere story.
+The radius-to-volume update and readable reference formula were verified.
+This desktop smoke check does not qualify the whole browser flow, physical
+phone, touch or assistive technology. The shared host still owns the clock
+and readable-number pacer; adapters start no autonomous loop.
+
+## Historical six-story qualification
+
+The six-story checkpoint `d2da2b50` (2026-11-15) passed 1,496 JavaScript tests,
+34 Python tests, 31 focused checks and 372 source-rendered scenes. Its three
+fixed startup attempts passed the 1,500 ms proxy gate, with maximum 1125.6 ms.
+Those observations qualify that earlier artifact, not the added geometry
+adapter or current fitting changes. Its [validation](STORY_STAGE_EXPANSION_VALIDATION.md)
+and [startup report](STARTUP_STORY_STAGE_EXPANSION.json) remain historical.
+
+## Historical three-story qualification
 
 The results below describe the three-story checkpoint `da32094d`
 (2026-11-13). They do not qualify the current extraction or added stories.

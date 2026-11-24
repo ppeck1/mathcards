@@ -87,8 +87,12 @@ scoped SVG; unsupported settings return to the ordinary scene provider.
 `src/story-cost-stage.js` separately adapts discrete gradient descent and exact
 continuous gradient flow. Its surface and path values retain model precision;
 the cost-height display scale is declared separately from normalized setting
-coordinates. Both adapters reuse pure projection, surface and SVG tools from
-`src/story-stage-tools.js`. `life-story.js`
+coordinates. `src/story-geometry-stage.js` separately adapts the oriented frame
+and sphere-measurement stories. Its uniform scale and center translation fit
+actual metre coordinates to the viewport without changing their mathematical
+values. Normal direction is a separate fixed-length orientation glyph, not an
+edge with square-metre length. All adapters reuse pure projection, surface and
+SVG tools from `src/story-stage-tools.js`. `life-story.js`
 retains parameters, clock, pacing, trace and teardown ownership. The camera
 changes projection only and is excluded from mathematical slider handlers.
 The story's default provider view remains one of that model's declared

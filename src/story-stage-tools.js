@@ -79,11 +79,36 @@
       Number.isFinite(options.verticalScale) && options.verticalScale > 0
         ? options.verticalScale
         : 1;
-    const P = point =>
-      project(
-        verticalScale === 1 ? point : { ...point, height: point.height * verticalScale },
-        options
-      );
+    const worldScale =
+      Number.isFinite(options.worldScale) && options.worldScale > 0 ? options.worldScale : 1;
+    const center =
+      options.center &&
+      [options.center.x, options.center.y, options.center.height].every(Number.isFinite)
+        ? options.center
+        : { x: 0, y: 0, height: 0 };
+    const originShift =
+      Number.isFinite(options.originY) && options.originY >= 0 && options.originY <= 1
+        ? h * options.originY - frame.floorY
+        : 0;
+    const P = point => {
+      if (!point) return null;
+      const transformed =
+        worldScale === 1 &&
+        verticalScale === 1 &&
+        center.x === 0 &&
+        center.y === 0 &&
+        center.height === 0
+          ? point
+          : {
+              x: (point.x - center.x) * worldScale,
+              y: (point.y - center.y) * worldScale,
+              height: (point.height - center.height) * worldScale * verticalScale
+            };
+      const projected = project(transformed, options);
+      return projected && originShift !== 0
+        ? { ...projected, y: projected.y + originShift }
+        : projected;
+    };
     const line = (a, b, color, width = 2, extra = '') => {
       const u = P(a),
         v = P(b);

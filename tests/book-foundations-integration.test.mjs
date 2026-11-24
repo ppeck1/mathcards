@@ -28,15 +28,32 @@ test('book additions register through the shared provider, canonical card, story
   }
 });
 
-test('guided goals retain one control and connect actual evaluated quantities through the shared story host',()=>{
+test('guided goals retain one mathematical control and connect actual evaluated quantities through the shared story host',()=>{
   const goals={'logical-connectives':1,quantifier:1,'cross-product':6,stability:1/256};
   for(const slug of slugs){
     const story=Stories.forSlug(slug),key=story.timeline.key;
-    assert.equal(story.presentation.compact,true);assert.equal(story.variables.length,1);
+    const markup=Life.markup(story,Life.parametersAt(story,0));
+    if(slug==='cross-product'){
+      assert.equal(story.presentation.stage,'spatial');
+      assert.notEqual(story.presentation.compact,true);
+      const policy=Life.presentation(story),options=Life.sceneOptions(story,500);
+      assert.equal(policy.compact,false);
+      assert.equal(policy.sceneReadout,false,'The existing host keeps the paced primary reading.');
+      assert.match(markup,/class="life-readout"/);
+      assert.equal((markup.match(/data-story-param="/g)||[]).length,1);
+      assert.equal((markup.match(/data-stage-camera/g)||[]).length,1);
+      assert.equal(options.storyStage,'spatial');assert.equal(options.view,'spatial');
+      assert.equal(options.stageReference,story.parameters);
+      assert.ok(Models.specs(slug).views.includes(story.view||'geometry'));
+      assert.doesNotMatch(markup,/undefined|NaN/);
+    }else{
+      assert.equal(story.presentation.compact,true);
+      assert.equal((markup.match(/type="range"/g)||[]).length,1);
+    }
+    assert.equal(story.variables.length,1);
     assert.equal(story.parameters[key],story.timeline.to);
     assert.equal(Life.parametersAt(story,0)[key],story.timeline.from);
     near(Models.evaluate(slug,Life.parametersAt(story,1)).output,goals[slug]);
-    assert.equal((Life.markup(story,Life.parametersAt(story,0)).match(/type="range"/g)||[]).length,1);
     const templates=[...story.steps.flatMap(step=>[step.body,step.formula]),...story.calculation.map(phase=>phase.template)];
     for(const t of [0,.25,.5,.75,1]){
       const p=Life.parametersAt(story,t),r=Models.evaluate(slug,p),values={...p,...r};assert.equal(r.valid,true);
