@@ -1,5 +1,15 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Segment Explore into eight visual atlas sections and 24 existing topics,
+  with six starter cards, twelve-card list pages, All ideas and global or
+  scoped search. Preserve learner ordering and access to every existing card;
+  show future unassigned cards through a fallback collection.
+- Separate pure collection projection from the browse controller, reuse the
+  atlas and prepared search data, and keep searches from restarting the live
+  hero. Add direct browse/query routes, native selection controls and readable
+  counts. Track current verification in the Explore sections matrix. No cards,
+  mathematical models or index meanings are added; nothing is pushed or deployed.
+
 - Expand the local spatial-story presentation from eight to ten existing
   lessons. Connect scalar triple product to the actual sheared solid, signed
   height and nonnegative volume; connect vector projection to its parallel

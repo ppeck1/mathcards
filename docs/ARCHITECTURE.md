@@ -47,6 +47,20 @@ projects them into inert, frozen `src/continuation-metadata.js`. This registry
 data contains no executable formulas or downloaded module paths. Providers,
 stories and views remain authored code in separate files.
 
+## Explore collections
+
+`src/explore-collection.js` projects the existing atlas regions and topics into
+learner-ordered collections. It owns no DOM, search engine, model values or
+animation state. Counts distinguish unique cards from overlapping territory
+memberships. An unassigned-card fallback keeps future lessons discoverable.
+
+`src/explore-browser.js` owns section/topic selection, query, pagination,
+browse-path encoding, focus and listener cleanup. `src/app.js` supplies shared
+search results and the existing card-preview renderer. The search field stays
+mounted while the collection repaints; filtering does not remount the live hero.
+The overview renders a small starter collection, and lists create more previews
+only on request. Presentation rules live in `src/explore-browser.css`.
+
 ## Mathematics, representations and the shared host
 
 `src/model-registry.js` selects a trusted provider by a stable slug. A provider

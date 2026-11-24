@@ -30,7 +30,17 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
-The latest local visual expansion brings spatial stages to ten existing
+The latest local browsing update gives [Explore](START_HERE.html#explore)
+eight visual subject sections shared with the atlas, then more specific topic
+filters. The opening view offers six starter cards; section and All ideas
+lists show twelve at a time, with global or scoped search and direct browse
+links. A pure collection module and separate browser controller keep this
+navigation independent of story mechanics and the live hero. No cards, models,
+terms or symbol meanings are added. See the
+[Explore sections matrix](docs/EXPLORE_SECTIONS_MATRIX.md) for current checks
+and remaining browser, phone and accessibility review. All work remains local.
+
+The preceding local visual expansion brings spatial stages to ten existing
 stories. [Scalar triple product](START_HERE.html#card/scalar-triple-product)
 connects a sheared three-dimensional frame to signed and nonnegative volume.
 Changing shear can change the solid without changing its volume;
