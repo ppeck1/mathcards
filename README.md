@@ -30,14 +30,23 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
-The latest local browsing update gives [Explore](START_HERE.html#explore)
+The latest local browsing update keeps your place from an Explore collection
+to a lesson and back. Section and topic choices become browser-history stops;
+search and Show more update the current collection. Expanded page counts stay
+in browse links. A lesson opened from Explore can offer a named return link
+and restore focus to the chosen card. Pure navigation helpers keep this
+per-entry context separate from story mechanics and browser storage. See the
+[Explore continuity matrix](docs/EXPLORE_CONTINUITY_MATRIX.md) for current checks
+and remaining browser, phone and accessibility review. All work remains local.
+
+The preceding local browsing update gives [Explore](START_HERE.html#explore)
 eight visual subject sections shared with the atlas, then more specific topic
 filters. The opening view offers six starter cards; section and All ideas
 lists show twelve at a time, with global or scoped search and direct browse
 links. A pure collection module and separate browser controller keep this
 navigation independent of story mechanics and the live hero. No cards, models,
 terms or symbol meanings are added. See the
-[Explore sections matrix](docs/EXPLORE_SECTIONS_MATRIX.md) for current checks
+[Explore sections matrix](docs/EXPLORE_SECTIONS_MATRIX.md) for its recorded checks
 and remaining browser, phone and accessibility review. All work remains local.
 
 The preceding local visual expansion brings spatial stages to ten existing

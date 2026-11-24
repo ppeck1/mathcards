@@ -28,7 +28,9 @@ const escape = value =>
 const renderCard = card =>
   '<article class="card-tile" data-card="' +
   card.slug +
-  '"><a href="#card/' +
+  '"><a data-explore-card="' +
+  card.slug +
+  '" href="#card/' +
   card.slug +
   '">' +
   escape(card.title) +
@@ -77,6 +79,12 @@ class Element {
     return this.nodes.get(selector);
   }
   querySelectorAll(selector) {
+    if (selector === '[data-explore-card]')
+      return [...this.innerHTML.matchAll(/data-explore-card="([^"]+)"/g)].map(([, slug], index) => {
+        if (!this.cardLinks[index]) this.cardLinks[index] = new Element();
+        this.cardLinks[index].dataset.exploreCard = slug;
+        return this.cardLinks[index];
+      });
     if (selector !== '.card-tile') return [];
     const count = (this.innerHTML.match(/class="card-tile"/g) || []).length;
     return Array.from({ length: count }, (_, index) => {
@@ -114,12 +122,13 @@ function fixture(initialState = {}) {
       rendered.push(card.slug);
       return renderCard(card);
     },
-    onNavigate(path, state) {
-      navigations.push({ path, state });
+    onNavigate(path, state, meta) {
+      navigations.push({ path, state, meta });
     }
   });
   const input = host.querySelector('[data-explore-query]');
   const body = host.querySelector('[data-explore-content]');
+  body.innerHTML = host.innerHTML;
   return {
     host,
     controller,
@@ -189,6 +198,125 @@ test('Explore overview presents all eight atlas sections and renders only six st
   assert.match(f.host.innerHTML, /more than one section/);
   assert.equal((f.host.innerHTML.match(/role="status"/g) || []).length, 1);
   f.controller.destroy();
+});
+
+test('expanded browse paths preserve query tokens and reject malformed pagination', () => {
+  for (const query of ['page', 'search', 'page/2/search/δ', 'search/page/1000', 'literal%2Fpage']) {
+    const state = {
+      mode: 'list',
+      sectionId: 'structures',
+      topicId: 'structures:linear-algebra',
+      query,
+      limit: 36
+    };
+    const path = Browser.pathForState(state);
+    assert.deepEqual(path.slice(0, 5), [
+      'browse',
+      'structures',
+      'structures:linear-algebra',
+      'page',
+      '3'
+    ]);
+    assert.deepEqual(Browser.stateFromPath(path.map(encodeURIComponent)), state);
+  }
+  assert.deepEqual(
+    Browser.stateFromPath(['browse', 'all', 'search', 'page', '2', 'search', 'δ']),
+    {
+      mode: 'list',
+      sectionId: 'all',
+      topicId: null,
+      query: 'page/2/search/δ',
+      limit: 12
+    },
+    'Everything after the search marker remains query text, including legacy multi-part queries.'
+  );
+  for (const invalid of ['', '0', '-1', '1.5', '02', 'Infinity', '1001', '999999']) {
+    const state = Browser.stateFromPath(['browse', 'numbers', 'page', invalid, 'search', 'prime']);
+    assert.equal(state.limit, 12, invalid);
+    assert.equal(state.query, 'prime', invalid);
+  }
+  const unknownTail = Browser.stateFromPath([
+    'browse',
+    'all',
+    'page',
+    '2',
+    'unexpected',
+    'search',
+    'x'
+  ]);
+  assert.equal(unknownTail.limit, 12);
+  assert.equal(unknownTail.query, '');
+  const finalPage = fixture(Browser.stateFromPath(['browse', 'all', 'page', '30']));
+  assert.equal(finalPage.controller.getState().limit, cards.length);
+  assert.equal(finalPage.rendered.length, cards.length);
+  const before = finalPage.body.innerHTML;
+  finalPage.click('data-explore-action', 'more');
+  assert.equal(
+    finalPage.body.innerHTML,
+    before,
+    'A stale final-page action cannot reset the collection.'
+  );
+  assert.equal(finalPage.navigations.length, 0);
+  finalPage.controller.destroy();
+  for (const limit of [Infinity, Number.MAX_VALUE, 372, 12000]) {
+    const f = fixture({ mode: 'list', limit });
+    assert.equal(f.controller.getState().limit, 12, String(limit));
+    assert.equal(f.rendered.length, 12, String(limit));
+    f.controller.destroy();
+  }
+});
+
+test('navigation metadata distinguishes user actions and Show more reuses the current query result', () => {
+  const f = fixture({ mode: 'list', query: 'a' });
+  assert.deepEqual(f.queries, ['a'], 'Initial query is evaluated once.');
+  assert.equal(f.navigations.length, 0);
+  f.click('data-explore-action', 'more');
+  assert.deepEqual(
+    f.queries,
+    ['a', 'a'],
+    'More performs one query for its new paint, not a duplicate for its previous count.'
+  );
+  assert.equal(f.navigations.at(-1).meta.kind, 'more');
+  assert.deepEqual(f.navigations.at(-1).path, ['browse', 'all', 'page', '2', 'search', 'a']);
+  f.type('entropy');
+  assert.equal(f.navigations.at(-1).meta.kind, 'search');
+  assert.equal(f.controller.getState().limit, 12);
+  f.click('data-explore-section', 'uncertainty');
+  assert.equal(f.navigations.at(-1).meta.kind, 'section');
+  f.click('data-explore-topic', collection.getSection('uncertainty').topics[0].id);
+  assert.equal(f.navigations.at(-1).meta.kind, 'topic');
+  f.select('numbers');
+  assert.equal(f.navigations.at(-1).meta.kind, 'section');
+  f.click('data-explore-action', 'clear');
+  assert.equal(f.navigations.at(-1).meta.kind, 'clear');
+  f.click('data-explore-action', 'home');
+  assert.equal(f.navigations.at(-1).meta.kind, 'home');
+  f.controller.destroy();
+});
+
+test('restoring a visible card focuses its exact link without navigation, query or hidden-card changes', () => {
+  const f = fixture({ mode: 'list', sectionId: 'numbers', limit: 24 });
+  const visible = collection.select({ sectionId: 'numbers', limit: 24 }).visible;
+  const slug = visible.at(-1).slug;
+  assert.match(f.host.innerHTML, /placeholder="Search Numbers…"/);
+  assert.equal(f.controller.focusCard(slug, { scroll: false }), true);
+  const link = f.body
+    .querySelectorAll('[data-explore-card]')
+    .find(item => item.dataset.exploreCard === slug);
+  assert.deepEqual(link.focusCalls, [{ preventScroll: true }]);
+  assert.equal(link.scrollCalls.length, 0);
+  assert.equal(f.controller.focusCard(slug), true);
+  assert.deepEqual(link.scrollCalls, [{ block: 'center', behavior: 'auto' }]);
+  assert.equal(f.controller.focusCard(collection.getSection('numbers').cards[24].slug), false);
+  assert.equal(f.controller.focusCard('not-a-card'), false);
+  assert.equal(f.controller.focusCard('"] [data-explore-card]'), false);
+  assert.equal(f.controller.focusCard(null), false);
+  assert.equal(f.queries.length, 0);
+  assert.equal(f.navigations.length, 0);
+  const state = f.controller.getState();
+  f.controller.destroy();
+  assert.equal(f.controller.focusCard(slug), false);
+  assert.deepEqual(f.controller.getState(), state);
 });
 
 test('Explore list pagination reaches every actual lesson once and focuses the first added card', () => {
@@ -315,6 +443,7 @@ test('destroy removes delegated listeners and stale callbacks cannot repaint or 
   f.controller.destroy();
   assert.equal(f.host.listeners.size, 0);
   const before = f.controller.getState();
+  const markupBefore = f.body.innerHTML;
   handlers.get('click')({ target: new Element({ 'data-explore-section': 'numbers' }) });
   f.input.value = 'entropy';
   handlers.get('input')({ target: f.input });
@@ -323,5 +452,5 @@ test('destroy removes delegated listeners and stale callbacks cannot repaint or 
   handlers.get('change')({ target: select });
   assert.deepEqual(f.controller.getState(), before);
   assert.equal(f.navigations.length, 0);
-  assert.equal(f.body.innerHTML, '');
+  assert.equal(f.body.innerHTML, markupBefore);
 });

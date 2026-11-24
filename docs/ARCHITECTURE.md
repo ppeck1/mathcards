@@ -61,6 +61,15 @@ mounted while the collection repaints; filtering does not remount the live hero.
 The overview renders a small starter collection, and lists create more previews
 only on request. Presentation rules live in `src/explore-browser.css`.
 
+`src/explore-navigation.js` normalizes bounded browse paths and validates a
+versioned `history.state.mathcardsExplore` record for the exact browser entry.
+It uses the existing search callback to validate the saved visible collection.
+Section/topic choices add useful history stops; query and page changes replace
+the current stop. The application preserves valid collection context through
+lesson-section links, restores a visible card or collection heading on return,
+and leaves modified/new-tab links to the browser. These helpers write no
+browser storage and own no mathematical state or animation clock.
+
 ## Mathematics, representations and the shared host
 
 `src/model-registry.js` selects a trusted provider by a stable slug. A provider

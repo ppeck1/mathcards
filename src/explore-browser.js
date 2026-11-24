@@ -39,19 +39,31 @@
       return { mode: 'overview', sectionId: 'all', topicId: null, query: '', limit: pageSize };
     try {
       const parts = path.map(part => decodeURIComponent(String(part)));
-      const searchAt = parts.indexOf('search', 2);
+      let cursor = 2,
+        topicId = null,
+        limit = pageSize;
+      if (parts[cursor] && parts[cursor] !== 'page' && parts[cursor] !== 'search')
+        topicId = parts[cursor++];
+      if (parts[cursor] === 'page') {
+        const count = parts[cursor + 1];
+        if (/^[1-9]\d{0,3}$/.test(count || '') && Number(count) <= 1000)
+          limit = Number(count) * pageSize;
+        cursor += 2;
+      }
+      const query =
+        parts[cursor] === 'search'
+          ? parts
+              .slice(cursor + 1)
+              .join('/')
+              .slice(0, 160)
+          : '';
+      if (parts[cursor] && parts[cursor] !== 'search') limit = pageSize;
       return {
         mode: 'list',
         sectionId: parts[1] || 'all',
-        topicId: parts[2] && parts[2] !== 'search' ? parts[2] : null,
-        query:
-          searchAt < 0
-            ? ''
-            : parts
-                .slice(searchAt + 1)
-                .join('/')
-                .slice(0, 160),
-        limit: pageSize
+        topicId,
+        query,
+        limit
       };
     } catch (_) {
       return stateFromPath();
@@ -63,18 +75,28 @@
       'browse',
       state.sectionId || 'all',
       ...(state.topicId ? [state.topicId] : []),
+      ...(Number.isFinite(state.limit) && state.limit > pageSize
+        ? ['page', String(Math.ceil(state.limit / pageSize))]
+        : []),
       ...(state.query ? ['search', state.query] : [])
     ];
   }
   function normalize(collection, input = {}) {
     const scope = collection.normalize(input);
     const query = String(input.query || '').slice(0, 160),
-      mode = input.mode === 'list' || query.trim() ? 'list' : 'overview';
+      mode = input.mode === 'list' || query.trim() ? 'list' : 'overview',
+      lastPageLimit = Math.max(pageSize, Math.ceil(collection.total / pageSize) * pageSize),
+      requestedLimit = Number.isFinite(input.limit)
+        ? Math.max(pageSize, Math.ceil(input.limit / pageSize) * pageSize)
+        : pageSize;
     return {
       ...(mode === 'overview' ? { sectionId: 'all', topicId: null } : scope),
       mode,
       query,
-      limit: Number.isFinite(input.limit) ? Math.max(pageSize, Math.floor(input.limit)) : pageSize
+      limit:
+        requestedLimit > lastPageLimit
+          ? pageSize
+          : Math.min(requestedLimit, Math.max(pageSize, collection.total))
     };
   }
   function directory(collection) {
@@ -216,18 +238,28 @@
     collection,
     initialState = {},
     search = () => [],
-    renderCard = card => '<a href="#card/' + esc(card.slug) + '">' + esc(card.title) + '</a>'
+    renderCard = card =>
+      '<a data-explore-card="' +
+      esc(card.slug) +
+      '" href="#card/' +
+      esc(card.slug) +
+      '">' +
+      esc(card.title) +
+      '</a>'
   }) {
     const state = normalize(collection, initialState);
+    return shell(collection, state, { search, renderCard });
+  }
+  function shell(collection, state, rendering, view = results(collection, state, rendering)) {
     return (
-      '<section class="explore-browser" aria-label="Browse mathematical ideas"><div class="explore-search"><label for="explore-query">Find an idea, symbol or application</label><div><input id="explore-query" data-explore-query type="search" maxlength="160" placeholder="Search all ' +
-      collection.total +
-      ' ideas…" value="' +
+      '<section class="explore-browser" aria-label="Browse mathematical ideas"><div class="explore-search"><label for="explore-query">Find an idea, symbol or application</label><div><input id="explore-query" data-explore-query type="search" maxlength="160" placeholder="Search ' +
+      esc(collection.getSection(state.sectionId)?.title || 'all ' + collection.total + ' ideas') +
+      '…" value="' +
       esc(state.query) +
       '" aria-describedby="explore-search-scope"><span id="explore-search-scope" data-explore-search-scope>' +
       esc(collection.getSection(state.sectionId)?.title || 'Across the whole atlas') +
       '</span></div></div><p class="sr-only" data-explore-status role="status" aria-live="polite" aria-atomic="true"></p><div data-explore-content>' +
-      content(collection, state, { search, renderCard }) +
+      content(collection, state, rendering, view) +
       '</div></section>'
     );
   }
@@ -239,17 +271,25 @@
       search: options.search || (() => []),
       renderCard:
         options.renderCard ||
-        (card => '<a href="#card/' + esc(card.slug) + '">' + esc(card.title) + '</a>')
+        (card =>
+          '<a data-explore-card="' +
+          esc(card.slug) +
+          '" href="#card/' +
+          esc(card.slug) +
+          '">' +
+          esc(card.title) +
+          '</a>')
     };
-    host.innerHTML = markup({ ...options, initialState: state, ...rendering });
+    let view = results(collection, state, rendering);
+    host.innerHTML = shell(collection, state, rendering, view);
     const query = host.querySelector('[data-explore-query]'),
       body = host.querySelector('[data-explore-content]'),
       status = host.querySelector('[data-explore-status]'),
       scope = host.querySelector('[data-explore-search-scope]');
-    function paint({ focus = false, previousCount = null } = {}) {
+    function paint({ focus = false, previousCount = null, kind } = {}) {
       if (!alive) return;
       state = normalize(collection, state);
-      const view = results(collection, state, rendering);
+      view = results(collection, state, rendering);
       body.innerHTML = content(collection, state, rendering, view);
       status.textContent = view.count + '. ' + view.title;
       scope.textContent = collection.getSection(state.sectionId)?.title || 'Across the whole atlas';
@@ -258,7 +298,7 @@
         (collection.getSection(state.sectionId)?.title || 'all ' + collection.total + ' ideas') +
         '…';
       if (query.value !== state.query) query.value = state.query;
-      options.onNavigate?.(pathForState(state), { ...state });
+      options.onNavigate?.(pathForState(state), { ...state }, { kind });
       if (previousCount !== null)
         body.querySelectorAll('.card-tile')[previousCount]?.querySelector('a')?.focus();
       else if (focus) {
@@ -274,7 +314,9 @@
         '[data-explore-section], [data-explore-topic], [data-explore-action]'
       );
       if (!target || !host.contains(target) || !alive) return;
-      if (target.hasAttribute('data-explore-section'))
+      let kind;
+      if (target.hasAttribute('data-explore-section')) {
+        kind = 'section';
         state = {
           ...state,
           mode: 'list',
@@ -282,24 +324,28 @@
           topicId: null,
           limit: pageSize
         };
-      else if (target.hasAttribute('data-explore-topic'))
+      } else if (target.hasAttribute('data-explore-topic')) {
+        kind = 'topic';
         state = { ...state, topicId: target.dataset.exploreTopic || null, limit: pageSize };
-      else if (target.dataset.exploreAction === 'more') {
-        const before = results(collection, state, rendering).visible.length;
+      } else if (target.dataset.exploreAction === 'more') {
+        if (view.overview || view.selection.remaining === 0) return;
+        const before = view.visible.length;
         state.limit += pageSize;
-        paint({ previousCount: before });
+        paint({ previousCount: before, kind: 'more' });
         return;
-      } else if (target.dataset.exploreAction === 'home')
+      } else if (target.dataset.exploreAction === 'home') {
+        kind = 'home';
         state = { mode: 'overview', sectionId: 'all', topicId: null, query: '', limit: pageSize };
-      else if (target.dataset.exploreAction === 'clear')
+      } else if (target.dataset.exploreAction === 'clear') {
+        kind = 'clear';
         state = { ...state, query: '', limit: pageSize };
-      else return;
-      paint({ focus: true });
+      } else return;
+      paint({ focus: true, kind });
     }
     function input(event) {
       if (event.target !== query || !alive) return;
       state = { ...state, mode: 'list', query: query.value, limit: pageSize };
-      paint();
+      paint({ kind: 'search' });
     }
     function change(event) {
       if (!event.target.matches('[data-explore-select]') || !alive) return;
@@ -310,13 +356,24 @@
         topicId: null,
         limit: pageSize
       };
-      paint({ focus: true });
+      paint({ focus: true, kind: 'section' });
     }
     host.addEventListener('click', click);
     host.addEventListener('input', input);
     host.addEventListener('change', change);
     return {
       getState: () => ({ ...state }),
+      focusCard(slug, { scroll = true } = {}) {
+        if (!alive || typeof slug !== 'string' || !view.visible.some(card => card.slug === slug))
+          return false;
+        const link = Array.from(body.querySelectorAll('[data-explore-card]')).find(
+          item => item.dataset.exploreCard === slug
+        );
+        if (!link) return false;
+        link.focus({ preventScroll: true });
+        if (scroll) link.scrollIntoView({ block: 'center', behavior: 'auto' });
+        return true;
+      },
       destroy() {
         alive = false;
         host.removeEventListener('click', click);

@@ -1,5 +1,14 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Keep the path from an Explore collection to a lesson and back. Add deliberate
+  section/topic history stops, replace the current entry for search and page
+  changes, and retain expanded page counts in browse routes. Restore a chosen
+  visible card when returning and initialize scoped search labels correctly.
+- Add pure, bounded per-entry navigation context and contextual lesson return
+  links. Preserve native modified-click behavior, reject malformed context and
+  track qualification in the Explore continuity matrix. No cards, mathematical
+  models or index meanings are added; nothing is pushed or deployed.
+
 - Segment Explore into eight visual atlas sections and 24 existing topics,
   with six starter cards, twelve-card list pages, All ideas and global or
   scoped search. Preserve learner ordering and access to every existing card;
