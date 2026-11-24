@@ -6,13 +6,14 @@
     node ? require('./calculus-fields.js') : root.AtlasCalculusFields,
     node ? require('./story-stage-tools.js') : root.AtlasStoryStageTools,
     node ? require('./story-cost-stage.js') : root.AtlasStoryCostStage,
-    node ? require('./story-geometry-stage.js') : root.AtlasStoryGeometryStage
+    node ? require('./story-geometry-stage.js') : root.AtlasStoryGeometryStage,
+    node ? require('./story-vector-stage.js') : root.AtlasStoryVectorStage
   );
   if (node) module.exports = api;
   root.AtlasStoryStage = api;
 })(
   typeof globalThis !== 'undefined' ? globalThis : this,
-  function (Models, Fields, Tools, Cost, Geometry) {
+  function (Models, Fields, Tools, Cost, Geometry, Vector) {
     'use strict';
     const ids = Object.freeze([
       'partial-derivative',
@@ -20,7 +21,8 @@
       'directional-derivative',
       'tangent-plane'
     ]);
-    const supported = id => ids.includes(id) || Cost.supported(id) || Geometry.supported(id),
+    const supported = id =>
+        ids.includes(id) || Cost.supported(id) || Geometry.supported(id) || Vector.supported(id),
       finite = Number.isFinite;
     const world = (x, y, height) => ({ x, y, height });
     const { layout, project } = Tools;
@@ -67,6 +69,7 @@
       });
     }
     function geometry(id, input, options = {}) {
+      if (Vector.supported(id)) return Vector.geometry(id, input, options);
       if (Geometry.supported(id)) return Geometry.geometry(id, input, options);
       if (Cost.supported(id)) return Cost.geometry(id, input, options);
       if (!ids.includes(id)) return null;
@@ -171,6 +174,7 @@
       return data;
     }
     function render(id, p, options = {}) {
+      if (Vector.supported(id)) return Vector.render(id, p, options);
       if (Geometry.supported(id)) return Geometry.render(id, p, options);
       if (Cost.supported(id)) return Cost.render(id, p, options);
       const data = geometry(id, p, options);

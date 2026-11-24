@@ -174,17 +174,17 @@
         scene: 'scalar-triple-product-scene',
         unit: 'm³',
         title: 'Why can a slanted storage frame keep the same volume?',
-        eyebrow: 'A constructed geometry and mechanics model',
+        eyebrow: 'A leaning storage frame · volume and orientation',
         presentation: {
-          compact: true,
+          stage: 'spatial',
           controlHint:
-            'Use one control per quantity. Follow its text, formula and exact marked vector or component.'
+            'Change a dimension or shear. Follow the highlighted term into the base, height and enclosed solid. The viewing angle changes the picture only.'
         },
         summary:
-          'For u=(a,0,0), v=(s,b,0) and w=(1,0.5,h), form v cross w and dot with u; the signed result is a b h.',
+          'Follow the base area and signed height into one oriented volume; then separate the sign from physical capacity.',
         context:
-          'A storage frame has one edge along the floor, a second floor edge that can shear sideways, and a third edge leaning upward or downward. Follow the cross product of two edges into its dot product with the remaining edge. The sign records orientation; the physical volume takes absolute value.',
-        question: 'Why can a slanted storage frame keep the same volume?',
+          'A storage frame has floor edges u=(a,0,0) and v=(s,b,0) metres. Its third edge w=(1,0.5,h) leans by fixed horizontal amounts and rises by signed height h. The sides can slant without changing the perpendicular base dimensions. Use the signed triple product to track orientation, and its absolute value to measure enclosed volume.',
+        question: 'Which changes alter capacity, and which only lean the frame?',
         variables: [
           {
             key: 'height',
@@ -237,77 +237,88 @@
         },
         steps: [
           {
-            id: '1',
-            from: 0.0,
+            id: 'reference',
+            from: 0,
             to: 0.25,
             focus: 'reference',
-            title: 'Keep the stated frame',
-            body: 'A constructed storage frame has edges u=(a,0,0), v=(s,b,0) and w=(1,0.5,h) metres. Changing shear slants it without changing its perpendicular dimensions.',
-            formula: 'T = u · (v × w); V = |T|',
-            focusLabel: 'Keep the stated frame',
+            title: 'Lay out the two floor edges',
+            focusLabel: 'The cyan and violet edges span the actual base',
             focusDescription:
-              'A storage frame has one edge along the floor, a second floor edge that can shear sideways, and a third edge leaning upward or downward. Follow the cross product of two edges into its dot product with the remaining edge. The sign records orientation; the physical volume takes absolute value.'
+              'The first edge follows x. Shear shifts the second edge sideways while its perpendicular width remains b. Their parallelogram has base area a times b.',
+            body: 'Length a={{length}} m, width b={{width}} m and shear s={{shear}} m give base area {{baseArea}} m². Height h={{height}} m is a separate dimension.',
+            formula: 'u=(a,0,0); v=(s,b,0); B=ab={{baseArea}} m²'
           },
           {
-            id: '2',
+            id: 'input',
             from: 0.25,
             to: 0.5,
             focus: 'input',
-            title: 'Set the signed height',
-            body: 'Change Signed third-edge height h and follow its actual mark.',
-            formula: 'h = {{height}} m',
-            focusLabel: 'Set the signed height',
+            title: 'Move the top above or below the base',
+            focusLabel: 'Signed height moves the same translated top face',
             focusDescription:
-              'A storage frame has one edge along the floor, a second floor edge that can shear sideways, and a third edge leaning upward or downward. Follow the cross product of two edges into its dot product with the remaining edge. The sign records orientation; the physical volume takes absolute value.'
+              'The third edge leans by one metre in x and half a metre in y. Its signed vertical component h, not the length of the leaning edge, is the perpendicular height.',
+            body: 'Choose height h={{height}} m. The third edge is (1,0.5,{{height}}) m. Length {{length}} m and width {{width}} m stay visible in the base.',
+            formula: 'w=(1,0.5,h); signed height={{height}} m'
           },
           {
-            id: '3',
+            id: 'calculate',
             from: 0.5,
             to: 0.75,
             focus: 'intermediate',
-            title: 'Measure the perpendicular base',
-            body: 'For u=(a,0,0), v=(s,b,0) and w=(1,0.5,h), form v cross w and dot with u; the signed result is a b h.',
-            formula: 'base area = {{baseArea}} m²',
-            focusLabel: 'Measure the perpendicular base',
+            title: 'Carry the cross product into the dot product',
+            focusLabel: 'The calculation uses v cross w before dotting with u',
             focusDescription:
-              'A storage frame has one edge along the floor, a second floor edge that can shear sideways, and a third edge leaning upward or downward. Follow the cross product of two edges into its dot product with the remaining edge. The sign records orientation; the physical volume takes absolute value.'
+              'The violet outline identifies the side face spanned by v and w. Its cross-product x component is b times h. Since u has only an x component, only that component contributes to this dot product; this is distinct from the normal to the base.',
+            body: 'At h={{height}}, v×w=({{nx}},{{ny}},{{nz}}) m². Dot with u=({{length}},0,0) m to obtain {{output}} m³.',
+            formula: 'T=u·(v×w)={{length}}×{{nx}}={{output}} m³'
           },
           {
-            id: '4',
+            id: 'solve',
             from: 0.75,
-            to: 1.0,
+            to: 1,
             focus: 'output',
-            title: 'Keep orientation and size separate',
-            body: 'The perpendicular extents give a signed product of 6 m³.',
-            formula: 'T = {{output}} m³; V = {{volume}} m³',
-            focusLabel: 'Keep orientation and size separate',
+            title: 'Read capacity separately from orientation',
+            focusLabel: 'The signed result and nonnegative volume answer different questions',
             focusDescription:
-              'A storage frame has one edge along the floor, a second floor edge that can shear sideways, and a third edge leaning upward or downward. Follow the cross product of two edges into its dot product with the remaining edge. The sign records orientation; the physical volume takes absolute value.'
+              'The sign is the orientation of the ordered edges. Enclosed volume is its absolute value. A zero height or zero base dimension collapses the solid; shear can change its shape without changing either reading.',
+            body: 'With h={{height}}, the signed product is {{output}} m³ and enclosed volume is {{volume}} m³. Changing shear {{shear}} changes the lean, while a={{length}} and b={{width}} set the base area.',
+            formula: 'T=abh={{output}} m³; V=|T|={{volume}} m³'
           }
         ],
         calculation: [
           {
             role: 'input',
-            label: 'Set the signed height',
-            template: 'h = {{height}} m',
+            label: 'Choose base dimensions and signed height',
+            template: 'a={{length}} m; b={{width}} m; s={{shear}} m; h={{height}} m',
             description:
-              'A storage frame has one edge along the floor, a second floor edge that can shear sideways, and a third edge leaning upward or downward. Follow the cross product of two edges into its dot product with the remaining edge. The sign records orientation; the physical volume takes absolute value.'
+              'Only perpendicular base extents and signed height enter the volume product; shear changes the actual frame shape.'
           },
           {
             role: 'intermediate',
-            label: 'Measure the perpendicular base',
-            template: 'base area = {{baseArea}} m²',
+            label: 'Follow the required cross product',
+            template: 'v×w=({{nx}},{{ny}},{{nz}}) m²; B={{baseArea}} m²',
             description:
-              'For u=(a,0,0), v=(s,b,0) and w=(1,0.5,h), form v cross w and dot with u; the signed result is a b h.'
+              'These are the components of v cross w, not the normal to the floor base u cross v.'
           },
           {
             role: 'output',
-            label: 'Keep orientation and size separate',
-            template: 'T = {{output}} m³; V = {{volume}} m³',
+            label: 'Separate orientation and capacity',
+            template: 'T={{length}}×{{nx}}={{output}} m³; V={{volume}} m³',
             description:
-              'A storage frame has one edge along the floor, a second floor edge that can shear sideways, and a third edge leaning upward or downward. Follow the cross product of two edges into its dot product with the remaining edge. The sign records orientation; the physical volume takes absolute value.'
+              'The sign belongs to the ordered triple. Capacity is nonnegative; collapsed dimensions give zero.'
           }
-        ]
+        ],
+        assumptions: [
+          'This is an ideal geometric storage frame, with straight edges in one right-handed orthonormal metre frame. No material strength or usable storage allowance is modeled.',
+          'The first two edges span a horizontal base. Their perpendicular extents are a and b, while shear s changes the base shape.',
+          'The third edge has fixed horizontal components (1,0.5) metres and signed vertical component h. Physical volume uses the absolute triple product.',
+          'A zero height, length or width makes a degenerate frame with zero enclosed volume.'
+        ],
+        sourceRefs: ['source:spatial-foundations:cross'],
+        conclusion:
+          'The base area is ab and the signed perpendicular height is h, so the oriented volume is abh. Reversing height reverses orientation without changing capacity; shear alone changes the lean.',
+        conclusionTemplate:
+          'At h={{height}} m, base area {{baseArea}} m² gives signed product {{output}} m³ and nonnegative volume {{volume}} m³.'
       },
       {
         id: 'story:coordinate-transformation:connected',
@@ -446,17 +457,17 @@
         scene: 'vector-projection-scene',
         unit: 'm',
         title: 'How much of a survey displacement follows the guide direction?',
-        eyebrow: 'A constructed geometry and mechanics model',
+        eyebrow: 'A survey displacement · along-guide and sideways travel',
         presentation: {
-          compact: true,
+          stage: 'spatial',
           controlHint:
-            'Use one control per quantity. Follow its text, formula and exact marked vector or component.'
+            'Change the displacement or guide. Follow the guide component and the residual that completes the same vector. The viewing angle changes the picture only.'
         },
         summary:
-          'Normalize the nonzero reference direction with a scaled norm, take the dot product with that unit direction, and multiply back by the unit direction. Subtract to obtain the orthogonal residual.',
+          'Resolve one displacement along a chosen guide, then keep the perpendicular remainder visible.',
         context:
-          'A survey displacement has three components. A guide direction tells us which part counts as along-guide travel. Normalize that direction, take the signed component, then compare the parallel arrow with the perpendicular residual that completes the displacement.',
-        question: 'How much of a survey displacement follows the guide direction?',
+          'A surveyor records a three-dimensional displacement u in metres, using perpendicular coordinate axes. A second nonzero vector v sets a guide direction. How much of the displacement follows that guide, and what remains sideways to it? Normalize the guide, take a signed component, and draw the parallel vector plus the residual that reconstructs u.',
+        question: 'Which part follows the guide, and which part is perpendicular to it?',
         variables: [
           {
             key: 'ux',
@@ -529,77 +540,88 @@
         },
         steps: [
           {
-            id: '1',
-            from: 0.0,
+            id: 'reference',
+            from: 0,
             to: 0.25,
             focus: 'reference',
-            title: 'Keep the stated frame',
-            body: 'A survey displacement is resolved along a chosen nonzero reference direction. Keep the parallel part separate from the perpendicular residual.',
-            formula: 'c = (u · v)/‖v‖; projᵥu = (u · v)/(v · v) v',
-            focusLabel: 'Keep the stated frame',
+            title: 'Keep the displacement and guide separate',
+            focusLabel: 'The two input arrows have different jobs',
             focusDescription:
-              'A survey displacement has three components. A guide direction tells us which part counts as along-guide travel. Normalize that direction, take the signed component, then compare the parallel arrow with the perpendicular residual that completes the displacement.'
+              'The displacement is the vector being resolved. The guide supplies an orientation; its length is removed by normalization before computing the signed scalar component.',
+            body: 'Displacement u=({{ux}},{{uy}},{{uz}}) m uses guide v=({{vx}},{{vy}},{{vz}}) m. The guide length is {{referenceNorm}} m.',
+            formula: 'u=({{ux}},{{uy}},{{uz}}) m; v=({{vx}},{{vy}},{{vz}}) m'
           },
           {
-            id: '2',
+            id: 'input',
             from: 0.25,
             to: 0.5,
             focus: 'input',
-            title: 'Choose a displacement component',
-            body: 'Change Measured displacement, x component and follow its actual mark.',
-            formula: 'u_x = {{ux}} m',
-            focusLabel: 'Choose a displacement component',
+            title: 'Normalize the current guide',
+            focusLabel: 'One direction weights all three displacement components',
             focusDescription:
-              'A survey displacement has three components. A guide direction tells us which part counts as along-guide travel. Normalize that direction, take the signed component, then compare the parallel arrow with the perpendicular residual that completes the displacement.'
+              'Dividing by the nonzero guide length produces a unit direction. Rescaling a guide by a positive number preserves that direction; a zero guide has no direction to normalize.',
+            body: 'For first displacement component {{ux}} m, the chosen guide gives unit direction ({{unitX}},{{unitY}},{{unitZ}}). Its length has been separated from its orientation.',
+            formula: 'v̂=v/|v|=({{unitX}},{{unitY}},{{unitZ}})'
           },
           {
-            id: '3',
+            id: 'calculate',
             from: 0.5,
             to: 0.75,
             focus: 'intermediate',
-            title: 'Use a unit guide direction',
-            body: 'Normalize the nonzero reference direction with a scaled norm, take the dot product with that unit direction, and multiply back by the unit direction. Subtract to obtain the orthogonal residual.',
-            formula: 'unit guide = ({{unitX}}, {{unitY}}, {{unitZ}})',
-            focusLabel: 'Use a unit guide direction',
+            title: 'Turn the signed component into a vector',
+            focusLabel: 'The mint parallel arrow lies on the guide line',
             focusDescription:
-              'A survey displacement has three components. A guide direction tells us which part counts as along-guide travel. Normalize that direction, take the signed component, then compare the parallel arrow with the perpendicular residual that completes the displacement.'
+              'The dot product gives a signed length along the unit guide. Multiplying that scalar by the same unit guide produces the three-dimensional projection vector.',
+            body: 'With first displacement component {{ux}} m, the signed along-guide component is {{parallel}} m. The parallel vector is p=({{px}},{{py}},{{pz}}) m.',
+            formula: 'c=u·v̂={{parallel}} m; p=cv̂=({{px}},{{py}},{{pz}}) m'
           },
           {
-            id: '4',
+            id: 'solve',
             from: 0.75,
-            to: 1.0,
+            to: 1,
             focus: 'output',
-            title: 'Separate parallel and perpendicular parts',
-            body: 'The parallel part is (1.5,1.5,0) m and the residual is (0.5,−0.5,1) m.',
-            formula: 'signed component = {{output}} m; residual = {{residualNorm}} m',
-            focusLabel: 'Separate parallel and perpendicular parts',
+            title: 'Complete the original displacement',
+            focusLabel: 'The gold residual runs from the projection tip to the original tip',
             focusDescription:
-              'A survey displacement has three components. A guide direction tells us which part counts as along-guide travel. Normalize that direction, take the signed component, then compare the parallel arrow with the perpendicular residual that completes the displacement.'
+              'Subtracting the projection leaves a vector orthogonal to the guide. The projection and this residual add back to the original displacement. The right-angle mark describes a world-space relationship, even when projection makes it appear oblique on the screen.',
+            body: 'For first displacement component {{ux}}, the residual is ({{rx}},{{ry}},{{rz}}) m, with length {{residualNorm}} m. It completes u together with p; the signed guide component remains {{output}} m.',
+            formula: 'r=u−p=({{rx}},{{ry}},{{rz}}) m; u=p+r; r·v=0'
           }
         ],
         calculation: [
           {
             role: 'input',
-            label: 'Choose a displacement component',
-            template: 'u_x = {{ux}} m',
+            label: 'Choose one displacement and a nonzero guide',
+            template: 'u=({{ux}},{{uy}},{{uz}}) m; v=({{vx}},{{vy}},{{vz}}) m',
             description:
-              'A survey displacement has three components. A guide direction tells us which part counts as along-guide travel. Normalize that direction, take the signed component, then compare the parallel arrow with the perpendicular residual that completes the displacement.'
+              'All components use the same orthonormal metre frame. The guide must be nonzero to define a direction.'
           },
           {
             role: 'intermediate',
-            label: 'Use a unit guide direction',
-            template: 'unit guide = ({{unitX}}, {{unitY}}, {{unitZ}})',
+            label: 'Normalize, then resolve along the guide',
+            template: '|v|={{referenceNorm}} m; c={{parallel}} m; p=({{px}},{{py}},{{pz}}) m',
             description:
-              'Normalize the nonzero reference direction with a scaled norm, take the dot product with that unit direction, and multiply back by the unit direction. Subtract to obtain the orthogonal residual.'
+              'The signed scalar component is a length; the projection is a vector in the same coordinate frame.'
           },
           {
             role: 'output',
-            label: 'Separate parallel and perpendicular parts',
-            template: 'signed component = {{output}} m; residual = {{residualNorm}} m',
+            label: 'Check the perpendicular remainder',
+            template: 'r=({{rx}},{{ry}},{{rz}}) m; |r|={{residualNorm}} m; c={{output}} m',
             description:
-              'A survey displacement has three components. A guide direction tells us which part counts as along-guide travel. Normalize that direction, take the signed component, then compare the parallel arrow with the perpendicular residual that completes the displacement.'
+              'The residual completes the original vector and is perpendicular to the guide. The zero-guide state has no defined component or projection.'
           }
-        ]
+        ],
+        assumptions: [
+          'The vectors are constructed survey-displacement examples in one right-handed orthonormal metre frame; no measurement uncertainty or navigation recommendation is modeled.',
+          'The guide must be nonzero. Selecting (0,0,0) deliberately gives an undefined direction and removes the projection geometry.',
+          'The signed scalar component differs from the projection vector and from the nonnegative residual length.',
+          'Positive rescaling of the guide preserves the projection. Reversing it changes the signed scalar component, while preserving the projection vector. The screen view can foreshorten true right angles.'
+        ],
+        sourceRefs: ['source:spatial-foundations:dot'],
+        conclusion:
+          'The guide gives a unit direction. Its signed component determines the parallel vector, and subtracting that vector leaves the orthogonal residual. Adding the two parts reconstructs the original displacement.',
+        conclusionTemplate:
+          'The signed component is {{parallel}} m, the projection is ({{px}},{{py}},{{pz}}) m, and the residual length is {{residualNorm}} m. A zero guide has no defined projection.'
       },
       {
         id: 'story:angular-velocity:connected',
@@ -1435,6 +1457,78 @@
       }
     }
   };
+  const quantity = (label, role, unit, description) => ({ label, role, unit, description });
+  const tripleQuantities = data.quantities['scalar-triple-product'];
+  for (const [key, label] of [
+    ['nx', 'Cross-product x component'],
+    ['ny', 'Cross-product y component'],
+    ['nz', 'Cross-product z component']
+  ])
+    tripleQuantities[key] = quantity(
+      label,
+      'intermediate',
+      'm²',
+      'This signed component belongs to v cross w in the fixed orthonormal frame; it is not the floor-base normal u cross v.'
+    );
+  tripleQuantities.baseArea = quantity(
+    'Floor base area',
+    'intermediate',
+    'm²',
+    'The first two edges span a parallelogram of area length times perpendicular width; changing shear alone preserves that area.'
+  );
+  tripleQuantities.volume = quantity(
+    'Nonnegative enclosed volume',
+    'output',
+    'm³',
+    'The absolute scalar triple product measures capacity; a reversed signed height changes orientation but not its magnitude.'
+  );
+  const projectionQuantities = data.quantities['vector-projection'];
+  for (const [key, label] of [
+    ['px', 'Parallel x component'],
+    ['py', 'Parallel y component'],
+    ['pz', 'Parallel z component']
+  ])
+    projectionQuantities[key] = quantity(
+      label,
+      'intermediate',
+      'm',
+      'This coordinate belongs to the projection vector along the chosen nonzero guide; the three coordinates form one vector.'
+    );
+  for (const [key, label] of [
+    ['rx', 'Residual x component'],
+    ['ry', 'Residual y component'],
+    ['rz', 'Residual z component']
+  ])
+    projectionQuantities[key] = quantity(
+      label,
+      'output',
+      'm',
+      'This coordinate belongs to the perpendicular residual, obtained by subtracting the parallel vector from the original displacement.'
+    );
+  projectionQuantities.parallel = quantity(
+    'Signed along-guide component',
+    'intermediate',
+    'm',
+    'The displacement dot the unit guide is a signed length; reversing the guide reverses this scalar without changing the projection vector.'
+  );
+  projectionQuantities.referenceNorm = quantity(
+    'Guide vector length',
+    'reference',
+    'm',
+    'The Euclidean length normalizes the guide before any component is computed; a zero guide has no unit direction.'
+  );
+  for (const slug of ['scalar-triple-product', 'vector-projection']) {
+    const story = data.stories.find(story => story.slug === slug);
+    data.links[slug] = {
+      ...data.links[slug],
+      effectLabel: story.summary,
+      steps: story.steps.map(step => ({
+        focus: step.focus,
+        label: step.focusLabel,
+        description: step.focusDescription
+      }))
+    };
+  }
   const freeze = v => {
     if (v && typeof v === 'object' && !Object.isFrozen(v)) {
       Object.values(v).forEach(freeze);

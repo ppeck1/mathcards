@@ -30,8 +30,27 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
-The latest local visual expansion brings spatial stages to eight existing
-stories. [Cross product](START_HERE.html#card/cross-product) connects a turning
+The latest local visual expansion brings spatial stages to ten existing
+stories. [Scalar triple product](START_HERE.html#card/scalar-triple-product)
+connects a sheared three-dimensional frame to signed and nonnegative volume.
+Changing shear can change the solid without changing its volume;
+collapsed dimensions remain visibly degenerate.
+[Vector projection](START_HERE.html#card/vector-projection) separates a measured
+displacement into its parallel component and perpendicular residual. Its signed
+scalar reading stays distinct from the projection vector; a zero guide does not
+define a direction.
+
+A separate pure vector-story adapter reuses the shared uniform drawing tools,
+story host, animation clock and readable-value pacer. All four volume controls
+and all six projection controls remain available. The camera changes the view
+only, and the standard playground views retain their existing declarations.
+The searchable index is rebuilt from existing terms and current story prose.
+See the [current story-stage matrix](docs/STORY_STAGE_MATRIX.md) and
+[vector-stage validation](docs/STORY_VECTOR_STAGE_VALIDATION.md). Qualification
+and the new review instance are recorded separately from earlier checkpoints.
+
+The preceding eight-story checkpoint, local commit `19c8d02b`, includes
+[Cross product](START_HERE.html#card/cross-product), which connects a turning
 edge to its parallelogram area and normal direction. The normal's square-metre
 magnitude remains separate from the metre-long edges; zero area has no normal
 direction. [Sphere measurement](START_HERE.html#card/sphere-measurement) connects
@@ -43,8 +62,10 @@ three-axis scale and center translation fit the view while preserving raw
 model coordinates. The same story host, animation clock and readable-value
 pacer connect text, formula and scene. A view control changes only the camera;
 the standard playground views keep their existing declarations. See the
-[current story-stage matrix](docs/STORY_STAGE_MATRIX.md) and
-[geometry-stage validation](docs/STORY_GEOMETRY_STAGE_VALIDATION.md).
+[story-stage matrix](docs/STORY_STAGE_MATRIX.md) and
+[historical geometry-stage validation](docs/STORY_GEOMETRY_STAGE_VALIDATION.md).
+Its tests, source proofs, startup record and desktop smoke check belong to that
+eight-story artifact, rather than the current vector expansion.
 
 The preceding six-story checkpoint, local commit `d2da2b50`, includes
 [Partial derivative](START_HERE.html#card/partial-derivative), with a
@@ -65,7 +86,7 @@ fixed 0–8 cost scale and a declared 0.45 height-display factor; the image does
 not equate cost with metres. No cards, models, index meanings, declared views or
 rendering engine are added. Its [expansion validation](docs/STORY_STAGE_EXPANSION_VALIDATION.md)
 retains the earlier test, proof and startup results; those results do not qualify
-the current eight-story expansion. The searchable index is rebuilt from the
+the current ten-story expansion. The searchable index is rebuilt from the
 existing terms and current story prose.
 
 The [initial three-story checkpoint](docs/STORY_STAGE_VALIDATION.md), local
@@ -108,7 +129,9 @@ The release version comes from [package.json](package.json). The generated
 source hash and review status; [content/cards/](content/cards/) contains the
 canonical lessons. Dated validation records describe the release they tested.
 
-![Cross-product area and direction, and sphere measurements, rendered from their actual models.](docs/presentation-story-geometry-stage/overview.png)
+![Signed volume and vector projection, rendered from their actual models.](docs/presentation-story-vector-stage/overview.png)
+
+![The preceding geometry expansion connects cross-product area and direction with sphere measurements.](docs/presentation-story-geometry-stage/overview.png)
 
 [Story-stage matrix and remaining review](docs/STORY_STAGE_MATRIX.md)
 

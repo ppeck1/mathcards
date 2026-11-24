@@ -1,5 +1,17 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Expand the local spatial-story presentation from eight to ten existing
+  lessons. Connect scalar triple product to the actual sheared solid, signed
+  height and nonnegative volume; connect vector projection to its parallel
+  component and orthogonal residual. Preserve collapsed cases and explicitly
+  undefined zero-guide directions instead of retaining stale geometry.
+- Add a pure vector-story adapter using the shared uniform fitting, camera,
+  host, clock and readable-value pacer. Keep all four volume controls and six
+  projection controls available. Rebuild index links, update the matrix and
+  record new qualification separately from the historical `19c8d02b` geometry
+  checkpoint. No cards, mathematical models, reference meanings or declared
+  views are added; all work remains local.
+
 - Expand the local spatial-story presentation from six to eight existing
   lessons. Connect cross-product edge angle, parallelogram area and a separate
   normal direction; connect a spherical tank's radius, great circle, surface

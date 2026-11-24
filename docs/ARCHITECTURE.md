@@ -91,7 +91,11 @@ coordinates. `src/story-geometry-stage.js` separately adapts the oriented frame
 and sphere-measurement stories. Its uniform scale and center translation fit
 actual metre coordinates to the viewport without changing their mathematical
 values. Normal direction is a separate fixed-length orientation glyph, not an
-edge with square-metre length. All adapters reuse pure projection, surface and
+edge with square-metre length. `src/story-vector-stage.js` adapts oriented
+volume and vector projection with fixed uniform framing. Its signed height,
+side face, parallel vector and residual come from the same model used by the
+story formulas. A zero guide produces no projection geometry and returns to
+the provider's explanation. All adapters reuse pure projection, surface and
 SVG tools from `src/story-stage-tools.js`. `life-story.js`
 retains parameters, clock, pacing, trace and teardown ownership. The camera
 changes projection only and is excluded from mathematical slider handlers.

@@ -344,6 +344,7 @@ test('the adapter runs offline without clocks or entropy and preserves caller-ow
     'story-stage-tools.js',
     'story-cost-stage.js',
     'story-geometry-stage.js',
+    'story-vector-stage.js',
     'story-stage.js'
   ])
     vm.runInContext(fs.readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'), context);
@@ -354,7 +355,9 @@ test('the adapter runs offline without clocks or entropy and preserves caller-ow
     'gradient-descent',
     'gradient-flow',
     'cross-product',
-    'sphere-measurement'
+    'sphere-measurement',
+    'scalar-triple-product',
+    'vector-projection'
   ]) {
     const p = { ...storyFor(id).parameters },
       options = optionsFor(id),
@@ -367,6 +370,14 @@ test('the adapter runs offline without clocks or entropy and preserves caller-ow
       const oldX = geometry.u.x;
       geometry.u.x = 1000;
       assert.equal(Stage.geometry(id, p, options).u.x, oldX);
+    } else if (id === 'scalar-triple-product') {
+      const oldX = geometry.vertices[0].x;
+      geometry.vertices[0].x = 1000;
+      assert.equal(Stage.geometry(id, p, options).vertices[0].x, oldX);
+    } else if (id === 'vector-projection') {
+      const oldX = geometry.projection.x;
+      geometry.projection.x = 1000;
+      assert.equal(Stage.geometry(id, p, options).projection.x, oldX);
     } else {
       const oldHeight = geometry.mesh[0].corners[0].height;
       geometry.mesh[0].corners[0].height = 1000;

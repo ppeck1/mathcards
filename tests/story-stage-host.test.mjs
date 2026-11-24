@@ -556,3 +556,99 @@ test('geometry stories preserve model views, one mathematical control and the sh
     assert.equal(reduced.camera.oninput, null);
   }
 });
+
+test('spatial vector stories keep every mathematical input separate from the camera and preserve the shared lifecycle', () => {
+  const edits = {
+    'scalar-triple-product': { height: -1, length: 2.5, width: 2, shear: -1.5 },
+    'vector-projection': { ux: 1.25, uy: -0.75, uz: 1.5, vx: 1, vy: 0.5, vz: -1 }
+  };
+  for (const id of ['scalar-triple-product', 'vector-projection']) {
+    const story = StoryLibrary.forSlug(id),
+      options = Player.sceneOptions(story, 360),
+      html = Player.markup(story, story.parameters);
+    assert.ok(Registry.specs(id).views.includes(story.view || 'geometry'));
+    assert.equal(story.presentation.stage, 'spatial');
+    assert.notEqual(story.presentation.compact, true);
+    assert.equal(options.view, 'spatial');
+    assert.equal(options.storyStage, 'spatial');
+    assert.equal(
+      (html.match(/data-story-param="/g) || []).length,
+      id === 'scalar-triple-product' ? 4 : 6
+    );
+    assert.equal((html.match(/data-stage-camera/g) || []).length, 1);
+    assert.doesNotMatch(html, /\\(?:quad|frac|pi|operatorname)\b|\{\{[^}]+\}\}|undefined=/);
+    assert.ok(
+      story.assumptions.length &&
+        story.sourceRefs.length &&
+        (story.conclusion || story.conclusionTemplate)
+    );
+    const h = harness({ story, width: 360 });
+    try {
+      assert.deepEqual(
+        [...h.sliders.keys()],
+        story.variables.map(variable => variable.key)
+      );
+      assert.ok(h.seen.at(-1).html.includes('data-stage-model="' + id + '"'));
+      h.play.onclick();
+      h.advanceFrame(200);
+      h.advanceFrame(200);
+      const parameters = plain(h.player.getParameters()),
+        previous = h.seen.at(-1),
+        pending = [...h.frames.keys()];
+      assert.ok(pending.length > 0);
+      h.turnView(0);
+      assert.deepEqual(plain(h.player.getParameters()), parameters);
+      assert.equal(h.seen.at(-1).output, previous.output);
+      assert.equal(h.seen.at(-1).options.storyFocus, previous.options.storyFocus);
+      assert.notEqual(h.seen.at(-1).html, previous.html);
+      assert.deepEqual([...h.frames.keys()], pending);
+      h.advanceFrame(300);
+    } finally {
+      h.player.destroy();
+    }
+    assert.equal(h.frames.size, 0);
+    assert.equal(h.camera.oninput, null);
+    for (const input of h.sliders.values()) assert.equal(input.oninput, null);
+
+    const reduced = harness({ story, reducedMotion: true, width: 500 });
+    try {
+      for (const [key, value] of Object.entries(edits[id])) {
+        const input = reduced.sliders.get(key);
+        input.value = String(value);
+        input.oninput();
+        assert.equal(reduced.player.getParameters()[key], value);
+        assert.equal(reduced.seen.at(-1).parameters[key], value);
+        assert.equal(
+          reduced.seen.at(-1).output,
+          Models.evaluate(id, reduced.player.getParameters()).output
+        );
+        assert.ok(reduced.seen.at(-1).html.includes('data-stage-model="' + id + '"'));
+      }
+      const parameters = plain(reduced.player.getParameters());
+      reduced.turnView(100);
+      assert.deepEqual(plain(reduced.player.getParameters()), parameters);
+      assert.equal(reduced.frames.size, 0);
+      if (id === 'vector-projection') {
+        for (const key of ['vx', 'vy', 'vz']) {
+          const input = reduced.sliders.get(key);
+          input.value = '0';
+          input.oninput();
+        }
+        const undefinedState = reduced.seen.at(-1);
+        assert.equal(undefinedState.output, null);
+        assert.doesNotMatch(
+          undefinedState.html,
+          /class="[^"]*\bstory-stage-scene\b|data-role="stage-vector-(?:projection|residual)"/
+        );
+        assert.match(undefinedState.html, /Choose a nonzero reference vector/);
+        reduced.sliders.get('vx').value = '1';
+        reduced.sliders.get('vx').oninput();
+        assert.ok(reduced.seen.at(-1).html.includes('data-stage-model="vector-projection"'));
+      }
+    } finally {
+      reduced.player.destroy();
+    }
+    assert.equal(reduced.frames.size, 0);
+    for (const input of reduced.sliders.values()) assert.equal(input.oninput, null);
+  }
+});

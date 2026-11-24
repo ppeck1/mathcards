@@ -1,6 +1,6 @@
 # Spatial story stage design
 
-Local visual expansion, 2026-11-24, following checkpoint `d2da2b50`.
+Local visual expansion, 2026-11-24, following checkpoint `19c8d02b`.
 The work remains on the existing local branch; this document
 does not authorize publishing or adoption of a third-party rendering engine.
 
@@ -19,7 +19,7 @@ buttons, focus state, readout, calculation stages and accessibility semantics.
 
 | Principle | Implemented shell behavior | Mathematical ownership |
 |---|---|---|
-| One focal scene | A restrained dark frame contains the scene; a separate calculation panel follows the controls. | Separate pure hill, cost and geometry adapters supply surfaces, points, vectors, curves and planes through shared drawing tools. |
+| One focal scene | A restrained dark frame contains the scene; a separate calculation panel follows the controls. | Separate pure hill, cost, geometry and vector adapters supply surfaces, points, vectors, curves and planes through shared drawing tools. |
 | A visible chapter path | Every chapter button stays available, with the selected chapter's text and formula expanded. | The story host owns `.is-current`, selected step and semantic focus. |
 | Calm values | Stable tabular digits, readable formulas and a quiet readout avoid ornamental counters or flashes. | The existing readable-value pacer controls numerical updates. |
 | Continuous geometry | The shell adds no CSS animation or ambient motion. | The host supplies time and validated parameter changes to the provider. |
@@ -41,13 +41,14 @@ Traces and flow must follow the same model used in the accompanying formula.
 Colors and attractive meshes do not establish a theorem or replace readable
 labels, explicit scales and an ordinary Graph view.
 
-The stage covers eight existing stories: partial derivative, gradient,
+The stage covers ten existing stories: partial derivative, gradient,
 directional derivative, tangent plane, gradient descent, gradient flow,
-cross product and sphere measurement.
+cross product, sphere measurement, scalar triple product and vector projection.
 `src/story-stage-tools.js` contains shared pure drawing, layout and projection
 tools. `src/story-stage.js` retains the hill adapter and provides the facade;
 `src/story-cost-stage.js` supplies the separate cost-story adapter, and
-`src/story-geometry-stage.js` supplies the geometry-story adapter. Each accepts
+`src/story-geometry-stage.js` supplies the geometry-story adapter.
+`src/story-vector-stage.js` supplies the separate volume/projection adapter. Each accepts
 only its authored reference and declared bounds. Unsupported settings fall
 back to the original provider.
 
@@ -71,6 +72,19 @@ not a picture whose area measures the tank's capacity. Geometry fitting uses a
 uniform three-axis scale and center translation, preserving raw model values
 and spatial proportions. Framing stays fixed across the declared radius range.
 
+The triple-product story uses actual metre-coordinate vertices of the sheared
+solid. Its signed result and nonnegative volume remain distinct, with collapse
+shown at zero height or base extent. The base normal is u×v, not the model's
+separate v×w intermediate. Changing shear may alter the shape without altering
+volume. All four declared mathematical inputs remain available.
+
+The projection story uses the actual projected vector p and residual r so that
+u=p+r and r·v=0. The scalar parallel reading is signed and distinct from p.
+Reversing the guide changes that scalar sign while preserving the projection;
+a zero guide has no defined direction and removes projection geometry. All six
+component inputs remain available. Uniform framing preserves raw metre values;
+camera movement changes their projection only.
+
 Hill coordinates retain their declared world-unit interpretation. Cost x/y
 coordinates are normalized, with a fixed 0–8 cost axis and a 0.45
 height-display factor before projection. The cost image does not equate its
@@ -83,14 +97,26 @@ Geometry, Graph and general Spatial playground providers remain available.
 
 ## Current qualification
 
-The feature passed 1,503 JavaScript tests and 35 Python tests. The final
+Current checks pass: 1,512 JavaScript tests, 35 Python tests, 60 focused
+integration checks and 1,748 source-rendered scenes. All three fixed startup
+gate attempts pass, with maximum 974.5 ms under 1,500 ms. The
+[vector validation](STORY_VECTOR_STAGE_VALIDATION.md) records exact artifacts,
+measured source and qualification boundaries. A fresh desktop volume-story
+instance is open: height changes the signed output, while shear changes the
+solid and preserves capacity. Its capture is retained in the validation.
+Full manual browser, phone, touch, keyboard and
+assistive-technology review remain open; adapters add no autonomous clock.
+
+## Historical eight-story qualification
+
+The `19c8d02b` eight-story feature passed 1,503 JavaScript tests and 35 Python tests. The final
 readable-formula correction passed 62 focused integration tests, notation,
 source/format checks and a deterministic rebuild. All three final startup
 gate attempts pass, with maximum 937.2 ms under 1,500 ms.
-The [geometry validation](STORY_GEOMETRY_STAGE_VALIDATION.md) records the exact
+Its [historical geometry validation](STORY_GEOMETRY_STAGE_VALIDATION.md) records the exact
 artifact, test boundaries and preserved earlier measurement.
 
-A fresh local browser instance is open and preserved on the sphere story.
+That checkpoint opened and preserved a local sphere-story instance.
 The radius-to-volume update and readable reference formula were verified.
 This desktop smoke check does not qualify the whole browser flow, physical
 phone, touch or assistive technology. The shared host still owns the clock
