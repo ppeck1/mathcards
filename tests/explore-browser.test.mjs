@@ -627,6 +627,89 @@ test('empty search offers a scoped clear and home restores the overview without 
   f.controller.destroy();
 });
 
+test('a global empty search offers one effective clear action instead of searching the same scope again', () => {
+  const clock = announcementClock(),
+    f = fixture({ mode: 'list', limit: 24 }, { announcements: clock }),
+    input = f.input;
+  f.type('no such global lesson');
+  assert.match(f.body.innerHTML, /Showing 0 of 0 matching ideas/);
+  assert.doesNotMatch(f.body.innerHTML, /Search all ideas|Browse all ideas|Clear search in this/);
+  assert.equal((f.body.innerHTML.match(/data-explore-action="clear"/g) || []).length, 1);
+  assert.match(f.body.innerHTML, /data-explore-action="clear">Clear search<\/button>/);
+  const stale = clock.scheduled.at(-1);
+  f.click('data-explore-action', 'clear');
+  assert.deepEqual(f.controller.getState(), {
+    mode: 'list',
+    sectionId: 'all',
+    topicId: null,
+    query: '',
+    limit: 12
+  });
+  assert.equal(f.navigations.at(-1).meta.kind, 'clear');
+  assert.deepEqual(f.navigations.at(-1).path, ['browse', 'all']);
+  assert.equal(f.host.querySelector('[data-explore-query]'), input);
+  assert.equal(input.value, '');
+  assert.equal((f.body.innerHTML.match(/class="card-tile"/g) || []).length, 12);
+  assert.match(f.body.innerHTML, new RegExp('Showing 12 of ' + cards.length + ' matching ideas'));
+  assert.equal(f.body.querySelector('#explore-results-title').focusCalls.length, 1);
+  assert.equal(clock.pending.size, 0);
+  const recoveredStatus = f.host.querySelector('[data-explore-status]').textContent;
+  stale.callback();
+  assert.equal(f.host.querySelector('[data-explore-status]').textContent, recoveredStatus);
+  f.controller.destroy();
+});
+
+test('scoped empty searches can broaden while retaining the query, then clear across the whole atlas', () => {
+  for (const scenario of [
+    {
+      sectionId: 'numbers',
+      topicId: null,
+      query: 'entropy',
+      clearLabel: 'Clear search in this section'
+    },
+    {
+      sectionId: 'spaces',
+      topicId: 'spaces:fractals-and-spaces',
+      query: 'no such scoped lesson',
+      clearLabel: 'Clear search in this topic'
+    }
+  ]) {
+    const f = fixture({ mode: 'list', sectionId: scenario.sectionId, topicId: scenario.topicId }),
+      input = f.input;
+    f.type(scenario.query);
+    assert.match(f.body.innerHTML, /Showing 0 of 0 matching ideas/);
+    assert.ok(f.body.innerHTML.includes('>' + scenario.clearLabel + '</button>'));
+    assert.equal((f.body.innerHTML.match(/data-explore-action="clear"/g) || []).length, 1);
+    assert.equal((f.body.innerHTML.match(/>Search all ideas<\/button>/g) || []).length, 1);
+    f.click('data-explore-section', 'all');
+    assert.deepEqual(f.controller.getState(), {
+      mode: 'list',
+      sectionId: 'all',
+      topicId: null,
+      query: scenario.query,
+      limit: 12
+    });
+    assert.equal(f.navigations.at(-1).meta.kind, 'section');
+    assert.deepEqual(f.navigations.at(-1).path, ['browse', 'all', 'search', scenario.query]);
+    const expected = collection.select({ matchingSlugs: search(scenario.query) });
+    assert.equal(
+      (f.body.innerHTML.match(/class="card-tile"/g) || []).length,
+      expected.visible.length
+    );
+    assert.doesNotMatch(f.body.innerHTML, /Search all ideas|Clear search in this/);
+    assert.equal((f.body.innerHTML.match(/data-explore-action="clear"/g) || []).length, 1);
+    f.click('data-explore-action', 'clear');
+    assert.equal(f.controller.getState().query, '');
+    assert.equal(f.controller.getState().sectionId, 'all');
+    assert.equal(f.controller.getState().topicId, null);
+    assert.equal(f.navigations.at(-1).meta.kind, 'clear');
+    assert.equal(f.host.querySelector('[data-explore-query]'), input);
+    assert.equal(input.value, '');
+    assert.equal((f.body.innerHTML.match(/class="card-tile"/g) || []).length, 12);
+    f.controller.destroy();
+  }
+});
+
 test('invalid section and foreign topic normalize safely and authored labels/query are escaped', () => {
   const f = fixture({ mode: 'list', sectionId: '__proto__', topicId: 'spaces:geometry' });
   assert.equal(f.controller.getState().sectionId, 'all');

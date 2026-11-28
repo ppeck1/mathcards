@@ -30,7 +30,14 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
-The latest local browsing update gives each lesson link a distinct accessible
+The latest local update fixes empty-search recovery and lesson section focus.
+Whole-atlas searches can clear a failed query; narrower searches can broaden
+while retaining it. Direct lesson links, repeated section choices and Definitions
+use the same reveal/focus handoff. See the
+[recovery and navigation matrix](docs/EXPLORE_RECOVERY_MATRIX.md) for current
+checks and remaining browser, phone and assistive-technology review.
+
+The earlier local browsing update gives each lesson link a distinct accessible
 name, labels its card and adds a persistent Jump to results action. Search
 describes the selected section and topic; polite result announcements wait for
 a pause in typing while the visible list updates immediately. The lesson

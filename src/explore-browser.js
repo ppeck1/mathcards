@@ -204,12 +204,29 @@
             .join('') +
           '</div>'
         : '';
+    const scoped = Boolean(selection.section || selection.topic),
+      clearLabel = selection.topic
+        ? 'Clear search in this topic'
+        : selection.section
+          ? 'Clear search in this section'
+          : 'Clear search';
     const empty =
-      '<div class="empty"><h3>No matching ideas here.</h3><p>Try another term or section.</p>' +
+      '<div class="empty"><h3>No matching ideas here.</h3><p>' +
+      (scoped
+        ? 'Try another term or search across the atlas.'
+        : 'Try another term or clear the search.') +
+      '</p>' +
       (state.query
-        ? '<button type="button" class="button secondary" data-explore-action="clear">Clear search in this section</button>'
+        ? '<button type="button" class="button secondary" data-explore-action="clear">' +
+          clearLabel +
+          '</button>'
         : '') +
-      '<button type="button" class="button secondary" data-explore-section="all">Search all ideas</button></div>';
+      (scoped
+        ? '<button type="button" class="button secondary" data-explore-section="all">' +
+          (state.query ? 'Search all ideas' : 'Browse all ideas') +
+          '</button>'
+        : '') +
+      '</div>';
     const cards = visible.length
       ? '<div class="cards" id="cards">' + visible.map(options.renderCard).join('') + '</div>'
       : '<div id="cards">' + empty + '</div>';
@@ -232,8 +249,10 @@
       '</p></div>' +
       (overview
         ? '<button type="button" class="explore-text-button" data-explore-section="all">See every idea ↗</button>'
-        : state.query
-          ? '<button type="button" class="explore-text-button" data-explore-action="clear">Clear search</button>'
+        : state.query && visible.length
+          ? '<button type="button" class="explore-text-button" data-explore-action="clear">' +
+            clearLabel +
+            '</button>'
           : '') +
       '</div>' +
       topics +

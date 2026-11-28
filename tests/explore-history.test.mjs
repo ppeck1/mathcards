@@ -11,6 +11,7 @@ const Regions = require('../src/atlas-regions.js');
 const Order = require('../src/learning-order.js');
 const Navigation = require('../src/explore-navigation.js');
 const Card = require('../src/explore-card.js');
+const Lesson = require('../src/lesson-navigation.js');
 const source = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 const cards = Order.order(
   fs
@@ -48,6 +49,7 @@ class Element {
     this.listeners = new Map();
     this.nodes = new Map();
     this.links = new Map();
+    this.sectionLinks = new Map();
     this.focusCalls = [];
     this.scrollCalls = [];
     this.value = '';
@@ -64,6 +66,9 @@ class Element {
   }
   setAttribute(name, value) {
     this.attrs[name] = String(value);
+  }
+  removeAttribute(name) {
+    delete this.attrs[name];
   }
   getAttribute(name) {
     return this.attrs[name] ?? null;
@@ -102,11 +107,37 @@ class Element {
       if (selector === '[data-explore-content]') element.innerHTML = this.innerHTML;
       if (selector === '[data-explore-query]')
         element.value = this.innerHTML.match(/data-explore-query[^>]*value="([^"]*)"/)?.[1] || '';
+      if (selector.startsWith('#')) {
+        const record = [...this.innerHTML.matchAll(/<([a-z]+)\b[^>]*\bid="([^"]*)"[^>]*>/g)].find(
+          ([, , id]) => id === selector.slice(1)
+        );
+        if (record) {
+          element.tagName = record[1].toUpperCase();
+          element.open = /\sopen(?:\s|>)/.test(record[0]);
+        }
+      }
+      if (selector === 'details.card-vocabulary') {
+        element.tagName = 'DETAILS';
+        element.open = false;
+      }
       this.nodes.set(selector, element);
     }
     return this.nodes.get(selector);
   }
   querySelectorAll(selector) {
+    if (selector === '[data-lesson-section]')
+      return [...this.innerHTML.matchAll(/<a\b[^>]*\bdata-lesson-section="([^"]+)"[^>]*>/g)].map(
+        ([markup, id]) => {
+          if (!this.sectionLinks.has(id)) {
+            const link = new Element({ 'data-lesson-section': id });
+            const current = markup.match(/aria-current="([^"]*)"/)?.[1];
+            if (current) link.setAttribute('aria-current', current);
+            this.sectionLinks.set(id, link);
+          }
+          const link = this.sectionLinks.get(id);
+          return link;
+        }
+      );
     const records = [...this.innerHTML.matchAll(/<a\b[^>]*\bdata-explore-card="([^"]+)"[^>]*>/g)];
     const links = records.map(([markup, slug]) => {
       if (!this.links.has(slug)) {
@@ -134,6 +165,7 @@ class Element {
     this.html = '';
     this.nodes.clear();
     this.links.clear();
+    this.sectionLinks.clear();
     this.replacements++;
   }
   focus(options) {
@@ -230,6 +262,9 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     mounts = [],
     outside = [],
     scrolls = [];
+  const lessonMounts = [],
+    labOpens = [],
+    messages = [];
   const emit = (name, event) => {
     for (const listener of events.get(name) || []) listener(event);
   };
@@ -241,6 +276,7 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     exploreNavigation: Navigation.create({ collection, search: matchingSlugs }),
     exploreController: null,
     lastRoutedHash: null,
+    lessonHandoff: null,
     activeStudios: new Set(),
     cards,
     bySlug: slug => cards.find(card => card.slug === slug),
@@ -249,6 +285,7 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     mini: () => '<svg aria-hidden="true"></svg>',
     AtlasExploreBrowser: Browser,
     AtlasExploreCard: Card,
+    AtlasLessonNavigation: Lesson,
     searchData: {
       search(query) {
         return matchingSlugs(query).map(slug => ({ id: slug }));
@@ -270,24 +307,36 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
       }
     },
     updateCount() {},
+    message(value) {
+      messages.push(value);
+    },
     clearStudios() {
       context.activeStudios.forEach(studio => studio.destroy());
       context.activeStudios.clear();
       context.exploreController = null;
+      context.lessonHandoff = null;
     },
     explore(path) {
       context.clearStudios();
       mounts.push([...path]);
       context.mountExploreBrowser(path);
     },
-    cardPage(slug) {
+    cardPage(slug, leaf) {
+      const card = context.bySlug(slug);
+      if (!card) {
+        outside.push('missing');
+        return;
+      }
+      lessonMounts.push({ slug, leaf });
       main.innerHTML =
         context.exploreReturnMarkup(slug) +
         '<h1 id="card-title" tabindex="-1">' +
         esc(context.bySlug(slug)?.title || 'Unavailable') +
-        '</h1><details id="lab"></details><section id="examples"></section><section id="' +
+        '</h1>' +
+        Lesson.markup(card, { leaf }) +
+        '<details id="lab"></details><section id="vocabulary"><details class="card-vocabulary"></details></section><section id="examples"></section><details id="' +
         esc(context.bySlug(slug)?.examples[0].id || '') +
-        '"></section>';
+        '"></details>';
       if (main.innerHTML.includes('data-explore-return'))
         main
           .querySelector('[data-explore-return]')
@@ -298,6 +347,12 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
           main.removeEventListener('click', context.navigateLessonSection);
         }
       });
+      const lab = main.querySelector('#lab');
+      const handoff = context.installLessonHandoff(card, () => {
+        lab.open = true;
+        labOpens.push(slug);
+      });
+      context.enterLesson(leaf, handoff);
     }
   };
   for (const page of [
@@ -322,6 +377,10 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     'openExploreCard',
     'navigateLessonSection',
     'focusLessonSection',
+    'revealLessonTarget',
+    'installLessonHandoff',
+    'enterLesson',
+    'markLessonSection',
     'exploreReturnMarkup',
     'returnToExplore',
     'restoreExplorePosition',
@@ -369,8 +428,8 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     host().emit('click', event);
     return event;
   }
-  function clickLessonLink(href, modifiers = {}) {
-    const link = new Element({ href });
+  function clickLessonLink(href, modifiers = {}, attributes = {}) {
+    const link = new Element({ href, ...attributes });
     link.tagName = 'A';
     const event = {
       target: link,
@@ -390,6 +449,9 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     mounts,
     outside,
     scrolls,
+    lessonMounts,
+    labOpens,
+    messages,
     context,
     host,
     body,
@@ -697,7 +759,7 @@ test('same-lesson section and worked-example links preserve collection context a
   );
 });
 
-test('section and example link interception respects native modifiers, other cards, direct entry and malformed links', t => {
+test('section and example link interception respects native modifiers, downloads, targets, other cards and malformed links', t => {
   const browser = browserFixture(t, '#explore/browse/all/page/2');
   const slug = cards[19].slug;
   browser.clickCard(slug);
@@ -725,19 +787,127 @@ test('section and example link interception respects native modifiers, other car
     assert.equal(browser.clickLessonLink(href).defaultPrevented, false, href);
     assert.equal(browser.writes.length, before);
   }
+  for (const attributes of [{ download: '' }, { target: '_blank' }, { target: 'another-window' }]) {
+    const before = browser.writes.length;
+    assert.equal(
+      browser.clickLessonLink('#card/' + slug + '/section/examples', {}, attributes)
+        .defaultPrevented,
+      false
+    );
+    assert.equal(browser.writes.length, before);
+  }
+});
+
+test('direct lesson entries focus their heading and valid section/example targets without inventing Explore context', t => {
+  const slug = cards[19].slug;
+  const exampleHref = '#card/' + slug + '/example/' + encodeURIComponent(cards[19].examples[0].id);
   const direct = browserFixture(t, '#card/' + slug);
+  assert.equal(direct.main.querySelector('#card-title').focusCalls.length, 1);
   assert.equal(
     direct.clickLessonLink('#card/' + slug + '/section/examples').defaultPrevented,
-    false,
-    'Direct lesson visitors keep native anchor behavior and do not gain collection context.'
+    true,
+    'Normal same-card navigation supplies a focus handoff regardless of the entry point.'
   );
-  assert.equal(direct.writes.length, 0);
-  assert.equal(
-    direct.clickLessonLink(exampleHref).defaultPrevented,
-    false,
-    'Direct worked-example navigation remains native without a saved collection.'
+  assert.equal(direct.writes.length, 1);
+  assert.equal(direct.history.state, null);
+  assert.equal(direct.main.querySelector('#examples').focusCalls.length, 1);
+  assert.doesNotMatch(direct.main.innerHTML, /data-explore-return/);
+  assert.equal(direct.clickLessonLink(exampleHref).defaultPrevented, true);
+  assert.equal(direct.writes.length, 2);
+  assert.equal(direct.history.state, null);
+  const example = direct.main.querySelector('#' + cards[19].examples[0].id);
+  assert.equal(example.tagName, 'DETAILS');
+  assert.equal(example.open, true);
+  assert.equal(example.focusCalls.length, 1);
+  assert.doesNotMatch(direct.main.innerHTML, /data-explore-return/);
+});
+
+test('same-hash Playground revisits reopen and focus the existing fold without remounting or replacing edited values', t => {
+  const slug = cards[19].slug;
+  const browser = browserFixture(t, '#card/' + slug + '/section/lab');
+  const lab = browser.main.querySelector('#lab');
+  assert.equal(lab.open, true);
+  lab.open = false;
+  lab.value = 'edited control value';
+  const before = {
+    mounts: browser.lessonMounts.length,
+    replacements: browser.main.replacements,
+    writes: browser.writes.length,
+    entries: browser.entries.length
+  };
+  const handoff = browser.context.lessonHandoff;
+  assert.equal(browser.clickLessonLink(browser.location.hash).defaultPrevented, true);
+  assert.equal(browser.main.querySelector('#lab'), lab);
+  assert.equal(browser.context.lessonHandoff, handoff);
+  assert.equal(lab.open, true);
+  assert.equal(lab.value, 'edited control value');
+  assert.equal(lab.focusCalls.length, 2);
+  assert.equal(lab.scrollCalls.length, 2);
+  assert.deepEqual(
+    {
+      mounts: browser.lessonMounts.length,
+      replacements: browser.main.replacements,
+      writes: browser.writes.length,
+      entries: browser.entries.length
+    },
+    before
   );
-  assert.equal(direct.writes.length, 0);
+  browser.context.clearStudios();
+  const after = browser.labOpens.length;
+  assert.equal(handoff('lab'), false);
+  assert.equal(browser.labOpens.length, after);
+  assert.equal(browser.context.lessonHandoff, null);
+});
+
+test('Definitions navigation reveals only its known vocabulary fold and malformed routes mount a safe card fallback', t => {
+  const slug = cards[19].slug;
+  const browser = browserFixture(t, '#card/' + slug + '/section/vocabulary');
+  const vocabulary = browser.main.querySelector('#vocabulary');
+  const fold = vocabulary.querySelector('details.card-vocabulary');
+  assert.equal(fold.open, true);
+  fold.open = false;
+  const writes = browser.writes.length,
+    mounts = browser.lessonMounts.length;
+  browser.clickLessonLink(browser.location.hash);
+  assert.equal(fold.open, true);
+  assert.equal(browser.writes.length, writes);
+  assert.equal(browser.lessonMounts.length, mounts);
+  assert.equal(vocabulary.focusCalls.length, 2);
+  const malformed = '#card/' + slug + '/section/%E0%A4%A';
+  assert.doesNotThrow(() => {
+    browser.location.hash = malformed;
+  });
+  assert.equal(browser.lessonMounts.at(-1).slug, slug);
+  assert.equal(browser.lessonMounts.at(-1).leaf, null);
+  assert.match(browser.main.innerHTML, /id="card-title"/);
+  assert.equal(browser.main.querySelector('#card-title').focusCalls.length, 1);
+  assert.deepEqual(browser.scrolls.at(-1), [0, 0]);
+  const direct = browserFixture(t, malformed);
+  assert.equal(direct.lessonMounts[0].leaf, null);
+  assert.equal(direct.main.querySelector('#card-title').focusCalls.length, 1);
+});
+
+test('unknown and empty section leaves reveal the known card heading after a low-page visit', t => {
+  const slug = cards[19].slug,
+    browser = browserFixture(t, '#card/' + slug);
+  for (const leaf of ['deleted-id', '']) {
+    browser.context.window.scrollTo(0, 5000);
+    browser.location.hash = '#card/' + slug + '/section/' + leaf;
+    const title = browser.main.querySelector('#card-title');
+    assert.equal(browser.lessonMounts.at(-1).leaf, leaf);
+    assert.deepEqual(plain(title.focusCalls), [{ preventScroll: true }]);
+    assert.deepEqual(
+      plain(title.scrollCalls),
+      [{ block: 'start' }],
+      'The fallback must bring its focused title back into view, rather than leave focus offscreen.'
+    );
+    assert.deepEqual(
+      browser.scrolls.at(-1),
+      [0, 5000],
+      'The valid encoded route does not rely on the malformed/base-path window scroll reset.'
+    );
+  }
+  assert.ok(browser.messages.includes('That section or example is unavailable.'));
 });
 
 test('modified lesson clicks stay native and direct or stale lesson contexts do not gain return links', t => {

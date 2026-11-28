@@ -23,9 +23,27 @@
       ['sources', 'Sources']
     ].map(row => Object.freeze(row))
   );
+  function targetFor(card, leaf) {
+    if (typeof leaf !== 'string') return null;
+    if (
+      sections.some(([id]) => id === leaf) ||
+      card?.examples?.some(example => example.id === leaf)
+    )
+      return leaf;
+    return null;
+  }
+  function decodeLeaf(encoded) {
+    if (typeof encoded !== 'string') return null;
+    try {
+      return decodeURIComponent(encoded);
+    } catch (_) {
+      return null;
+    }
+  }
   function sectionFor(card, leaf, labFirst = false) {
-    if (typeof leaf === 'string' && sections.some(([id]) => id === leaf)) return leaf;
-    if (leaf && card?.examples?.some(example => example.id === leaf)) return 'examples';
+    const target = targetFor(card, leaf);
+    if (target && sections.some(([id]) => id === target)) return target;
+    if (target) return 'examples';
     return labFirst ? 'lab' : 'story';
   }
   function markup(card, { leaf, labFirst = false } = {}) {
@@ -53,5 +71,5 @@
       '</nav>'
     );
   }
-  return Object.freeze({ sectionFor, markup });
+  return Object.freeze({ targetFor, decodeLeaf, sectionFor, markup });
 });

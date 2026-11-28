@@ -78,11 +78,21 @@ and its selected section from the route, worked-example identity or lab-first
 profile. Explicit story-to-playground handoffs update the same section mark;
 the outline does not track manual scrolling.
 
+That module also resolves known section/example targets and safely decodes
+encoded leaves. A per-card handoff in the application reveals the target,
+updates its outline mark and focuses it. Direct entry and Explore entry use
+the same handoff. Repeating the current section reveals its existing disclosure
+without remounting its model or adding a history entry. Teardown invalidates
+the old handoff. Definitions opens only the known vocabulary disclosure.
+
 The Explore controller provides a persistent results jump and describes the
 selected topic in search scope. Its single pending 300 ms announcement timeout
 coalesces typing updates independently of immediate visual results. Deliberate
 actions and teardown cancel pending speech updates; repeated settled messages
 are suppressed. This presentation timeout owns no mathematical progression.
+Empty-state recovery follows the scope: a whole-atlas query can clear, while a
+narrower query can broaden without losing its text. Clear controls are not
+duplicated when the empty state already provides one.
 
 ## Mathematics, representations and the shared host
 

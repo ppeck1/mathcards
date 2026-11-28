@@ -1,5 +1,13 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Replace the whole-atlas empty-search dead end with one effective clear action;
+  retain query-preserving broadening for narrower searches. Share lesson target
+  resolution and reveal/focus across direct links, current-section revisits and
+  story handoffs. Reveal Definitions, guard malformed card leaves and preserve
+  existing playground values when reopening a section. Keep actual browser and
+  device review open in the recovery matrix. Retain the failed fixed startup
+  attempt and keep its unchanged budget open; all changes remain local.
+
 - Read the full prepared catalog and reference through eager JSON.parse
   projections, preserving their data and validation while reducing large-object
   script parsing. Skip no-op primitive recursion during reference deep freezing.
