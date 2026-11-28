@@ -6,7 +6,7 @@ Lesson titles open the local application; record links open the actual canonical
 
 | Regional projection | Count | Meaning |
 |---|---:|---|
-| Direct canonical lesson cards | 359 | Distinct lesson records placed on the regional map; routes add no cards. |
+| Direct canonical lesson cards | 363 | Distinct lesson records placed on the regional map; routes add no cards. |
 | Legacy concepts with bounded introductions | 40 | At least one existing lesson explicitly introduces the stated part of the concept. |
 | Legacy concepts with related preparation only | 0 | A dedicated introduction remains a gap; linked lessons supply preparation. |
 | Reviewed legacy concepts promoted to dedicated cards | 11 | Their own canonical cards supersede the earlier introductory or related routes. |

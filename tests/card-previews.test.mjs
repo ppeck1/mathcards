@@ -49,6 +49,7 @@ test('the card library loads offline with the existing model helpers and escapes
   Object.assign(context, {AtlasMeasurementGeometry:require('../src/measurement-geometry.js'),AtlasMeasurementGeometryPreviews:require('../src/measurement-geometry-previews.js'),AtlasMeasurementModels:require('../src/measurement-models.js'),AtlasMeasurementModelsPreviews:require('../src/measurement-models-previews.js')});
   Object.assign(context, {AtlasSpongeDuel:require('../src/sponge-duel.js'),AtlasDuelPreviews:require('../src/duel-previews.js')});
   Object.assign(context, {AtlasStrategicGames:require('../src/strategic-games.js'),AtlasStrategyPreviews:require('../src/strategy-previews.js')});
+  Object.assign(context, {AtlasThermalDynamics:require('../src/thermal-dynamics.js'),AtlasThermalDynamicsPreviews:require('../src/thermal-dynamics-previews.js'),AtlasNeuralDynamics:require('../src/neural-dynamics.js'),AtlasNeuralDynamicsPreviews:require('../src/neural-dynamics-previews.js')});
   vm.runInContext(fs.readFileSync(new URL('../src/card-previews.js', import.meta.url), 'utf8'), context);
   assert.equal(context.AtlasCardPreviews.list().length, Modules.list().length);
   for (const slug of Previews.list()) assert.equal(context.AtlasCardPreviews.render(slug), Previews.render(slug));

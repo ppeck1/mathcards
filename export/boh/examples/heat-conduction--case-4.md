@@ -1,0 +1,232 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:heat-conduction:case-4", "id": "math:example:heat-conduction:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:heat-conduction", "example_id": "math:example:heat-conduction:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "60aef9fdee473189bba68f0d893c41b2cbef8cfa84978774cc05a7df6fcb12e6", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e4b7301ce7e37450439b88f06e247666a74592377bfac549c995bb985d9cabb7"}, "purpose": "How does a larger face-temperature difference change the heat passing through each second?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e4b7301ce7e37450439b88f06e247666a74592377bfac549c995bb985d9cabb7", "status": "draft", "title": "Double the face area", "topics": ["mathematics", "thermodynamics", "measurement", "heat conduction through a wall"], "type": "reference", "updated": "2026-11-28T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Double the face area
+
+Parent card: math:concept:heat-conduction; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:heat-conduction; revision 0.1.0-draft. Setting: Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer. Expression: $\dot{Q}=\frac{kA\Delta T}{L},\qquad T_h=T_c+\Delta T,\qquad T_c=293\,\mathrm{K}$. Conditions required for a defined value (a case may test their violation): This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure. Scope: This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.
+
+Case unit math:example:heat-conduction:case-4. Setting: Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer. Inputs: {"area": 1, "conductivity": 2, "deltaT": 20, "thickness": 0.2}. Result: {"approximate": "200 W"}. Limits: This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.
+
+## Complete worked case
+
+- id: math:example:heat-conduction:case-4
+- title: Double the face area
+- role: applied_model
+- question: How does a larger face-temperature difference change the heat passing through each second?
+- setting: Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer.
+- assumptions:
+  - This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.
+- inputs:
+  - deltaT: 20
+  - conductivity: 2
+  - area: 1
+  - thickness: 0.2
+- steps:
+  - Item:
+    - index: 1
+    - expression: ΔT = 20; k = 2; A = 1; L = 0.2
+    - reason: Declare physical inputs and retain their units.
+  - Item:
+    - index: 2
+    - expression: R_th ≈ 0.1 K/W; Q̇ ≈ 200 W
+    - reason: Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model.
+- result:
+  - approximate: 200 W
+- interpretation: The heat rate doubles to 200 W while heat flux and temperature gradient stay unchanged.
+- independent check:
+  - method: Derive total thermal resistance with exact rational arithmetic, then divide the maintained temperature difference by that resistance. Independently divide the total heat rate by face area to check surface heat flux.
+  - expected: 200
+- limits: This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.
+- preset:
+  - deltaT: 20
+  - conductivity: 2
+  - area: 1
+  - thickness: 0.2
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent human review pending
+  - external source refs:
+    []
+- conditions to check:
+  - This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.
+
+## Written exploration recipe
+
+- component id: component:heat-conduction
+- renderer id: heat-conduction-visual-model
+- renderer version: 1
+- model id: heat-conduction-visual-model
+- model revision: 1
+- expression id: ast:heat-conduction:expression
+- interaction status: implemented
+- description: Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer.
+- controls:
+  - Item:
+    - id: deltaT
+    - type: number
+    - default: 20
+    - min: 0
+    - max: 40
+    - step: 0.2
+  - Item:
+    - id: conductivity
+    - type: number
+    - default: 2
+    - min: 0.1
+    - max: 2
+    - step: 0.01
+  - Item:
+    - id: area
+    - type: number
+    - default: 0.5
+    - min: 0.1
+    - max: 1
+    - step: 0.01
+  - Item:
+    - id: thickness
+    - type: number
+    - default: 0.2
+    - min: 0.1
+    - max: 1
+    - step: 0.01
+- expected cases:
+  - Item:
+    - input:
+      - deltaT: 20
+      - conductivity: 2
+      - area: 0.5
+      - thickness: 0.2
+    - status: valid
+    - output: 100.0
+  - Item:
+    - input:
+      - deltaT: 0
+      - conductivity: 2
+      - area: 0.5
+      - thickness: 0.2
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - deltaT: 20
+      - conductivity: 2
+      - area: 0.5
+      - thickness: 0.4
+    - status: valid
+    - output: 50.0
+  - Item:
+    - input:
+      - deltaT: 20
+      - conductivity: 2
+      - area: 1
+      - thickness: 0.2
+    - status: valid
+    - output: 200.0
+  - Item:
+    - input:
+      - deltaT: 40
+      - conductivity: 2
+      - area: 1
+      - thickness: 0.1
+    - status: valid
+    - output: 800.0
+  - Item:
+    - input:
+      - deltaT: 1
+      - conductivity: 0.1
+      - area: 0.1
+      - thickness: 1
+    - status: valid
+    - output: 0.010000000000000002
+  - Item:
+    - input:
+      - deltaT: 40
+      - conductivity: 0.1
+      - area: 1
+      - thickness: 1
+    - status: valid
+    - output: 4.0
+  - Item:
+    - input:
+      - deltaT: 10
+      - conductivity: 1
+      - area: 1
+      - thickness: 0.5
+    - status: valid
+    - output: 20.0
+  - Item:
+    - input:
+      - deltaT: 1e-06
+      - conductivity: 2
+      - area: 0.5
+      - thickness: 0.2
+    - status: valid
+    - output: 4.9999999999999996e-06
+  - Item:
+    - input:
+      - deltaT: 1e-20
+      - conductivity: 2
+      - area: 0.5
+      - thickness: 0.2
+    - status: precision_failure
+  - Item:
+    - input:
+      - deltaT: 5e-324
+      - conductivity: 2
+      - area: 0.5
+      - thickness: 0.2
+    - status: precision_failure
+  - Item:
+    - input:
+      - deltaT: 20
+      - conductivity: 0
+      - area: 0.5
+      - thickness: 0.2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - deltaT: 20
+      - conductivity: 2
+      - area: 0.5
+      - thickness: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - deltaT: -1
+      - conductivity: 2
+      - area: 0.5
+      - thickness: 0.2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - deltaT: 20
+      - conductivity: 2
+      - area: true
+      - thickness: 0.2
+    - status: invalid_parameters
+- compute: Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model.
+- numeric tolerance: 1e-10
+- invariants:
+  - This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.
+  - Stories, formulas, views, pins and data alternatives use the same evaluated state.
+- limits:
+  - This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.
+- fallback: Pause to read the quantities. Worked steps, the graph, model-data table and searchable definitions provide text and numeric alternatives.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+- mode: quantitative
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:thermal-dynamics:heat-conduction. [Mathcards · Original heat conduction through a wall](). Locator: content/cards/heat-conduction.json. Verification: unverified-offline. Rights: Original explanations, numerical scenarios and code-native diagrams; no source exercise or illustration reproduced.

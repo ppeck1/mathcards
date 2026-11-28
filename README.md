@@ -7,8 +7,8 @@ Local scratch directories, including `.local/`, are excluded from the ZIP.
 
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
-shape or graph. This local branch prepares 0.34.0 with **359 draft cards**:
-167 quantitative lessons and 192 guided worked-case introductions. Every one
+shape or graph. This local branch prepares 0.34.0 with **363 draft cards**:
+171 quantitative lessons and 192 guided worked-case introductions. Every one
 of the 295 eight-book roadmap subjects now has a bounded draft introduction.
 
 Each guided introduction lets you choose among five worked examples. The givens, three
@@ -18,8 +18,8 @@ philosophy use honest conceptual examples. Their stage control changes reading
 emphasis, not a mathematical quantity. Every new card declares a glossary and
 links its terms and symbols to the searchable index.
 
-The local catalog contains 1,799 examples, 3,510 numerical model fixtures,
-2,880 separate navigation fixtures, 2,158 written exports and 725 declared
+The local catalog contains 1,819 examples, 3,614 numerical model fixtures,
+2,880 separate navigation fixtures, 2,182 written exports and 733 declared
 views. The 295-subject inventory now has 295 bounded draft introductions and no preparation-only or unstarted planned
 rows. Those categories
 describe editorial coverage, not independent qualification of a subject.
@@ -30,7 +30,15 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
-The latest local update fixes empty-search recovery and lesson section focus.
+The latest library expansion adds heat conduction, heat-engine efficiency,
+passive membrane voltage and synaptic decay. Two small providers connect each
+lesson's original story, calculation, physical marks and Geometry/Graph views.
+The searchable index includes their terms and units, and explicit book-roadmap
+links retain the original guides alongside the experiments. See the
+[library expansion matrix](docs/DYNAMICS_LIBRARY_MATRIX.md) and
+[validation record](docs/DYNAMICS_LIBRARY_VALIDATION.md).
+
+The earlier local update fixes empty-search recovery and lesson section focus.
 Whole-atlas searches can clear a failed query; narrower searches can broaden
 while retaining it. Direct lesson links, repeated section choices and Definitions
 use the same reveal/focus handoff. See the

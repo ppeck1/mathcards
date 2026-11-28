@@ -115,6 +115,8 @@ def compute(model,p):
     from measurement_models_reference import compute as measurementmodels_compute
     from duel_reference import compute as duel_compute
     from strategy_reference import compute as strategy_compute
+    from thermal_dynamics_reference import compute as thermal_dynamics_compute
+    from neural_dynamics_reference import compute as neural_dynamics_compute
     from systems_reference import compute as systems_compute
     from inference_reference import compute as inference_compute
     from number_foundation_reference import compute as number_compute
@@ -137,7 +139,7 @@ def compute(model,p):
     from neural_bridge_reference import compute as neural_bridge_compute
     from information_bridge_reference import compute as information_bridge_compute
     from physics_bridge_reference import compute as physics_bridge_compute
-    for oracle in (strategy_compute, duel_compute, measurementgeometry_compute, measurementmodels_compute, essentialnumber_compute, essentialspace_compute, essentialchange_compute, systems_compute, inference_compute, number_compute, spatial_compute, dynamics_compute, algebra_compute, algorithm_compute, distribution_compute, analysis_compute, discrete_compute, estimation_compute, sampling_compute, design_compute, comparison_compute, number_extension_compute, geometry_extension_compute, number_insight_compute, plane_geometry_compute, spatial_insight_compute, neural_bridge_compute, information_bridge_compute, physics_bridge_compute):
+    for oracle in (thermal_dynamics_compute, neural_dynamics_compute, strategy_compute, duel_compute, measurementgeometry_compute, measurementmodels_compute, essentialnumber_compute, essentialspace_compute, essentialchange_compute, systems_compute, inference_compute, number_compute, spatial_compute, dynamics_compute, algebra_compute, algorithm_compute, distribution_compute, analysis_compute, discrete_compute, estimation_compute, sampling_compute, design_compute, comparison_compute, number_extension_compute, geometry_extension_compute, number_insight_compute, plane_geometry_compute, spatial_insight_compute, neural_bridge_compute, information_bridge_compute, physics_bridge_compute):
         result=oracle(model,p)
         if result is not None and result is not NotImplemented:return result
     if model=='turing-machine-visual-model':

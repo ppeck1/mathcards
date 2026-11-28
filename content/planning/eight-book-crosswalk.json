@@ -408,7 +408,13 @@
       "cards": [
         "synapses"
       ],
-      "scope_note": "Original offline guided introduction with five worked examples. The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
+      "scope_note": "Original offline guided introduction with five worked examples. The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only.",
+      "quantitative_extensions": [
+        {
+          "card": "synaptic-decay",
+          "scope_note": "Additional quantitative extension: one exponential conductance transient with a held driving difference and explicitly inward-positive current. It does not model firing, finite-rise kinetics or plasticity."
+        }
+      ]
     },
     {
       "concept_id": "membrane-potentials",
@@ -416,7 +422,13 @@
       "cards": [
         "membrane-potentials"
       ],
-      "scope_note": "Original offline guided introduction with five worked examples. This passive relaxation is not an action-potential model or a diagnostic interpretation. A formula fit does not identify an actual membrane mechanism without experimental evidence. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
+      "scope_note": "Original offline guided introduction with five worked examples. This passive relaxation is not an action-potential model or a diagnostic interpretation. A formula fit does not identify an actual membrane mechanism without experimental evidence. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only.",
+      "quantitative_extensions": [
+        {
+          "card": "passive-membrane",
+          "scope_note": "Additional quantitative extension: passive voltage relaxation toward a fixed rest, with elapsed time and a time constant. It has no continuing drive, spikes, active channels or biological calibration."
+        }
+      ]
     },
     {
       "concept_id": "excitation-and-inhibition",
@@ -1874,7 +1886,13 @@
       "cards": [
         "heat-and-work"
       ],
-      "scope_note": "Original offline guided introduction with five worked examples. These hypothetical balances are not a piston design, a material-property prediction or a claim that any proposed pressure-volume path is reversible. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
+      "scope_note": "Original offline guided introduction with five worked examples. These hypothetical balances are not a piston design, a material-property prediction or a claim that any proposed pressure-volume path is reversible. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only.",
+      "quantitative_extensions": [
+        {
+          "card": "heat-conduction",
+          "scope_note": "Additional quantitative extension: steady one-dimensional wall conduction measures a heat-transfer rate, not surface flux or heat accumulated over an unstated interval. No general heat-transfer or book-page coverage is claimed."
+        }
+      ]
     },
     {
       "concept_id": "heat-capacity",
@@ -2146,7 +2164,13 @@
       "cards": [
         "heat-engines"
       ],
-      "scope_note": "Original offline guided introduction with five worked examples. No real engine dimensions, rates, power levels or construction procedure follow from this equilibrium thermodynamic bound. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
+      "scope_note": "Original offline guided introduction with five worked examples. No real engine dimensions, rates, power levels or construction procedure follow from this equilibrium thermodynamic bound. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only.",
+      "quantitative_extensions": [
+        {
+          "card": "heat-engine-efficiency",
+          "scope_note": "Additional quantitative extension: an authored fraction of the Carnot ceiling connects per-cycle work, rejected heat and total reservoir entropy production. It does not construct or predict an actual engine."
+        }
+      ]
     },
     {
       "concept_id": "heat-pumps",

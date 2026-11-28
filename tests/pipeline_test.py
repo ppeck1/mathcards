@@ -18,8 +18,53 @@ from export_boh import canonical, build as build_export, prose
 from release import application_version, stamp_template
 from validate_package import compute
 from check_generated import artifact_errors
+from build_subject_inventory import compile_inventory, quantitative_extensions
 
 class PipelineTests(unittest.TestCase):
+    def test_quantitative_extensions_preserve_the_attributed_guide_and_book_evidence(self):
+        evidence=[{'book_id':'B01','evidence_status':'confirmed_scope','source_ids':['s1']}]
+        inventory={'schema_version':'1.0.0','title':'Fixture inventory',
+                   'books':[{'id':'B01'}],'domains':[{'id':'physics','label':'Physics'}],
+                   'concepts':[{'id':'heat','label':'Heat','domain_ids':['physics'],'book_evidence':evidence}],
+                   'sources':[{'id':'s1','book_id':'B01','url':'https://example.test/source'}],
+                   'proposed_cross_domain_bridges':[],'completeness':{},
+                   'counts':{'books':1,'domains':1,'distinct_concept_labels':1,'book_topic_mappings':1,
+                             'concepts_with_confirmed_scope':1,'provisional_only_concepts':0}}
+        link={'concept_id':'heat','status':'draft-introduction','cards':['guide'],'scope_note':'A bounded guide.',
+              'quantitative_extensions':[{'card':'experiment','scope_note':'One quantitative experiment.'}]}
+        crosswalk={'format_version':1,'links':[link]}
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'content/planning').mkdir(parents=True);(root/'content/cards').mkdir()
+            for name,data in [('eight-book-subject-inventory-v1.json',inventory),('eight-book-crosswalk.json',crosswalk)]:
+                (root/'content/planning'/name).write_text(json.dumps(data),encoding='utf-8')
+            for slug,mode in [('guide','guided'),('experiment','quantitative')]:
+                (root/'content/cards'/f'{slug}.json').write_text(json.dumps({'slug':slug,'interactive':{'mode':mode}}),encoding='utf-8')
+            original=(root/'content/planning/eight-book-crosswalk.json').read_bytes()
+            result=compile_inventory(root);row=result['concepts'][0]
+            self.assertEqual(row['cards'],['guide','experiment'])
+            self.assertEqual(row['evidence'],evidence)
+            self.assertEqual(row['status'],'draft-introduction')
+            self.assertEqual(row['scopeNote'],'A bounded guide. One quantitative experiment.')
+            self.assertEqual((root/'content/planning/eight-book-crosswalk.json').read_bytes(),original)
+            self.assertEqual(link['cards'],['guide'])
+
+    def test_quantitative_extensions_reject_unknown_guided_duplicate_and_unbounded_links(self):
+        cards={'guide':{'interactive':{'mode':'guided'}},'another-guide':{'interactive':{'mode':'guided'}},
+               'experiment':{'interactive':{'mode':'quantitative'}}}
+        base={'status':'draft-introduction','cards':['guide'],'scope_note':'Original guide.'}
+        self.assertEqual(quantitative_extensions(base,cards),([],[]))
+        bad=[None,{},[{'card':'missing','scope_note':'Bounded.'}],
+             [{'card':'guide','scope_note':'Bounded.'}],[{'card':'another-guide','scope_note':'Bounded.'}],
+             [{'card':'experiment','scope_note':''}],
+             [{'card':'experiment','scope_note':'Bounded.','execute':'untrusted'}],
+             [{'card':'experiment','scope_note':'First.'},{'card':'experiment','scope_note':'Again.'}]]
+        for extensions in bad:
+            with self.subTest(extensions=extensions),self.assertRaises(ValueError):
+                quantitative_extensions({**base,'quantitative_extensions':extensions},cards)
+        with self.assertRaises(ValueError):
+            quantitative_extensions({'status':'planned','cards':[],
+                                     'quantitative_extensions':[{'card':'experiment','scope_note':'Bounded.'}]},cards)
+
     def test_written_export_keeps_empty_containers_explicit_without_blank_indentation(self):
         self.assertEqual(prose([]), '[]')
         self.assertEqual(prose({}), '{}')
@@ -118,9 +163,9 @@ class PipelineTests(unittest.TestCase):
         for card in catalog['cards']:
             source=json.loads((ROOT/'content/cards'/(card['slug']+'.json')).read_text(encoding='utf-8'))
             self.assertEqual(source,card)
-        self.assertEqual(len(catalog['cards']),359)
-        self.assertEqual(sum(len(c['examples']) for c in catalog['cards']),1799)
-        self.assertEqual(sum(len(c['interactive']['expected_cases']) for c in catalog['cards'] if c['interactive'].get('mode')!='guided'),3510)
+        self.assertEqual(len(catalog['cards']),363)
+        self.assertEqual(sum(len(c['examples']) for c in catalog['cards']),1819)
+        self.assertEqual(sum(len(c['interactive']['expected_cases']) for c in catalog['cards'] if c['interactive'].get('mode')!='guided'),3614)
         self.assertEqual(sum(len(c['interactive']['expected_cases']) for c in catalog['cards'] if c['interactive'].get('mode')=='guided'),2880)
 
     def test_book_roadmap_preserves_topic_identity_and_honest_card_links(self):
@@ -184,7 +229,7 @@ process.stdout.write(JSON.stringify({pass:true}));"""
             a,b=Path(tmp)/'a',Path(tmp)/'b'
             ma,mb=build_export(a),build_export(b)
             self.assertEqual(ma,mb)
-            self.assertEqual(ma['document_count'],2158)
+            self.assertEqual(ma['document_count'],2182)
             for entry in ma['documents']:
                 self.assertEqual((a/entry['path']).read_bytes(),(b/entry['path']).read_bytes())
                 self.assertNotIn('notebook',entry['path'])

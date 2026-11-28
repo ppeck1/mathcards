@@ -44,16 +44,16 @@ const port = (slug, direction, key) =>
   Ports.forModule(slug).find(item => item.direction === direction && item.key === key);
 
 test('the three gap introductions extend the same canonical module, preview and export inventory', () => {
-  assert.equal(cards.length, 359);
+  assert.equal(cards.length, 363);
   assert.equal(
     cards.reduce((n, c) => n + c.examples.length, 0),
-    1799
+    1819
   );
   assert.equal(
     cards
       .filter(c => c.interactive.mode !== 'guided')
       .reduce((n, c) => n + c.interactive.expected_cases.length, 0),
-    3510
+    3614
   );
   assert.equal(
     cards
@@ -61,10 +61,10 @@ test('the three gap introductions extend the same canonical module, preview and 
       .reduce((n, c) => n + c.interactive.expected_cases.length, 0),
     2880
   );
-  assert.equal(cards.length + cards.reduce((n, c) => n + c.examples.length, 0), 2158);
+  assert.equal(cards.length + cards.reduce((n, c) => n + c.examples.length, 0), 2182);
   assert.equal(
     Modules.list().reduce((n, m) => n + m.views.length, 0),
-    725
+    733
   );
   assert.deepEqual(new Set(Modules.list().map(m => m.id)), new Set(cards.map(c => c.slug)));
   for (const slug of slugs) {
@@ -91,7 +91,7 @@ test('gap-driven placement deepens probability, statistics, algorithms and dynam
   const atlas = Regions.create({ cards, coverage });
   assert.equal(atlas.regions.length, 8);
   assert.equal(atlas.topics.length, 24);
-  assert.equal(atlas.availableCount, 359);
+  assert.equal(atlas.availableCount, 363);
   assert.equal(atlas.plannedCount, 0);
   assert.equal(atlas.introducedCount, 40);
   assert.equal(atlas.plannedCount + atlas.introducedCount, 40);
@@ -110,9 +110,9 @@ test('gap-driven placement deepens probability, statistics, algorithms and dynam
     assert.ok(!atlas.getTopic(topic).plannedConcepts.some(c => c.id === 'math:concept:' + slug));
   }
   assert.equal(atlas.getRegion('uncertainty').availableCount, 65);
-  assert.equal(atlas.getRegion('computation').availableCount, 73);
+  assert.equal(atlas.getRegion('computation').availableCount, 75);
   assert.equal(atlas.getRegion('change').availableCount, 37);
-  assert.equal(Topography.metrics(atlas.regions).maximum, 73);
+  assert.equal(Topography.metrics(atlas.regions).maximum, 75);
   const ordered = Order.order(cards).map(card => card.slug);
   assert.ok(ordered.indexOf('probability') < ordered.indexOf('conditional-probability'));
   assert.ok(ordered.indexOf('population-sample') < ordered.indexOf('variance'));

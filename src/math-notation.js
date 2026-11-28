@@ -58,6 +58,7 @@
   texFunctions.add('gcd');
   function classify(query,options={}){
     if(typeof query!=='string'||!query.trim())return[];if(options.kind==='unit')return unitIds(query,options);const raw=query.trim(),q=normalize(raw),result=[];const add=(...ids)=>result.push(...ids);
+    if(q==='\\dot'&&(options.slug==='heat-conduction'||String(options.slug||'').startsWith('reference:thermal-dynamics-heat-conduction')))return['thermal-dynamics-heat-conduction-symbol-output'];
     if(q==='rank'&&['wilcoxon-signed-rank','mann-whitney'].includes(options.slug))return['comparison-data-rank'];
     if(['least-common-multiple','reference:number-signal-labels'].includes(options.slug)&&['A','B'].includes(q))return['number-signal-labels'];
     if(['least-common-multiple','perfect-number','reference:divisibility'].includes(options.slug)&&['|','∣','d|n','d∣n'].includes(q))return['divisibility'];
@@ -181,6 +182,12 @@
   }
   function unitIds(query,{slug}={}){
     const q=normalize(query),unit=String(query).trim().toLowerCase();
+    const neuralReference=String(slug||'').startsWith('reference:neural-dynamics-');
+    if(q==='mV'&&(neuralReference||['passive-membrane','synaptic-decay'].includes(slug)))return['neural-dynamics-unit-mv'];
+    if(q==='nS'&&(neuralReference||slug==='synaptic-decay'))return['neural-dynamics-unit-ns'];
+    if(q==='pA'&&(neuralReference||slug==='synaptic-decay'))return['neural-dynamics-unit-pa'];
+    const thermalReference=String(slug||'').startsWith('reference:thermal-dynamics-');
+    if((slug==='heat-conduction'||thermalReference)&&['W','W/m^2','W/(m·K)','W/(mK)','W/m/K','K/W','K/m'].includes(q))return['thermal-dynamics-heat-conduction-units'];
     if(unit==='stage')return['local-explanation-stage'];
     if(['boardsteps','board steps','steps'].includes(unit)&&['sponge-duel','reference:duel-board-step'].includes(slug))return['duel-board-step'];
     if(['turn','turns'].includes(unit)&&['sponge-duel','reference:duel-turn-unit'].includes(slug))return['duel-turn-unit'];
@@ -363,7 +370,7 @@
       const compound=/^(?:N(?:[·.]|\s+)m|m\/s(?:²|\^2)?|ms\/item|L\/min|km\/h|(?:cm|mm|m)[²³]|px)(?![\p{L}\p{N}_/])/u.exec(rest);if(compound){emit(compound[0],i,'unit',{entryIds:unitIds(compound[0],{slug})});if(/^N/.test(compound[0])){emit('N',i,'unit',{entryIds:['newton']});emit('m',i+compound[0].lastIndexOf('m'),'unit',{entryIds:['measurement-unit-symbols']});}i+=compound[0].length;continue;}
       const differential=/^d[xtyθφ]\b/.exec(rest);if(differential&&(text.trim()===differential[0]||/∫|\\(?:int|iint|iiint|oint)\b|\\frac\s*\{d/.test(text))){emit(differential[0],i,'structured');i+=differential[0].length;continue;}
       const comparison=/^(?:!=|<=|>=|<>|\|->|->)/.exec(rest);if(comparison){emit(comparison[0],i,'operator');i+=comparison[0].length;continue;}
-      const word=/^[A-Za-z][A-Za-z0-9_]*/.exec(rest);if(word){const previous=text.slice(0,i).trimEnd().at(-1),unit=/^(?:m|cm|mm|g|kg|L|s|ms|min|h|N|J)$/.test(word[0])&&(/[0-9)\]²³]/.test(previous||'')||(word[0]==='min'&&text.trim()!=='min'))&&(!rest.slice(word[0].length).trimStart().startsWith('('));if(unit)emit(word[0],i,'unit',{entryIds:unitIds(word[0],{slug})});else if(Object.hasOwn(named,word[0]))emit(word[0],i,'identifier');else if(word[0].length===1&&text.trim()===word[0])emit(word[0],i,'identifier');i+=word[0].length;continue;}
+      const word=/^[A-Za-z][A-Za-z0-9_]*/.exec(rest);if(word){const previous=text.slice(0,i).trimEnd().at(-1),unit=(/^(?:m|cm|mm|g|kg|L|s|ms|min|h|N|J|mV|nS|pA)$/.test(word[0])||(word[0]==='W'&&(slug==='heat-conduction'||String(slug||'').startsWith('reference:thermal-dynamics-heat-conduction'))))&&(/[0-9)\]²³]/.test(previous||'')||(word[0]==='min'&&text.trim()!=='min'))&&(!rest.slice(word[0].length).trimStart().startsWith('('));if(unit)emit(word[0],i,'unit',{entryIds:unitIds(word[0],{slug})});else if(Object.hasOwn(named,word[0]))emit(word[0],i,'identifier');else if(word[0].length===1&&text.trim()===word[0])emit(word[0],i,'identifier');i+=word[0].length;continue;}
       if(Object.hasOwn(vulgar,c)||Object.hasOwn(glyphs,c)||subChars.has(c)||supChars.has(c)||mathLetter(c)||/\p{Sm}/u.test(c)){emit(c,i,Object.hasOwn(glyphs,c)&&/[()[\]{}]/.test(c)?'grouping':Object.hasOwn(glyphs,c)&&/[+\-*/=<>×·÷±]/.test(c)?'operator':'symbol');i+=c.length;continue;}
       // Numerals, prose punctuation and presentation icons do not become invented math entries.
       i+=c.length;

@@ -22,7 +22,7 @@ const esc = value =>
   );
 
 test('all canonical Explore tiles have distinct title bindings and named story links', () => {
-  assert.equal(cards.length, 359);
+  assert.equal(cards.length, 363);
   const ids = new Set(),
     names = new Set(),
     targets = new Set();

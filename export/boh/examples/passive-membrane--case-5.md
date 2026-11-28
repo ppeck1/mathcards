@@ -1,0 +1,385 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:passive-membrane:case-5", "id": "math:example:passive-membrane:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:passive-membrane", "example_id": "math:example:passive-membrane:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "60aef9fdee473189bba68f0d893c41b2cbef8cfa84978774cc05a7df6fcb12e6", "source_revision": "0.1.0-draft", "upstream_content_sha256": "8b331cded583ebe2e8bb0a136f103c687bbfa2bdbafa99dccf466065d3721b81"}, "purpose": "How does a displaced membrane voltage return toward rest?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "8b331cded583ebe2e8bb0a136f103c687bbfa2bdbafa99dccf466065d3721b81", "status": "draft", "title": "The end of the fastest allowed trace", "topics": ["mathematics", "computational-neuroscience", "differential-equations", "passive membrane"], "type": "reference", "updated": "2026-11-28T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# The end of the fastest allowed trace
+
+Parent card: math:concept:passive-membrane; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:passive-membrane; revision 0.1.0-draft. Setting: A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining. Expression: $q=\exp(-t/\tau),\qquad \Delta V_0=V_0-E,\qquad \Delta V(t)=\Delta V_0q,\qquad V(t)=E+\Delta V(t)$. Conditions required for a defined value (a case may test their violation): This single passive compartment has fixed rest E, time constant τ and initial voltage V₀, with no forcing after time zero, active channels, spikes or spatial structure. Time is 0–80 ms, τ is 5–40 ms, V₀ is −80 to −40 mV and E is −80 to −50 mV. The voltage is a convex combination of its starting and resting values. A nonzero residual too small to remain distinguishable from the resting voltage returns precision_failure. For a nonzero initial displacement, a positive elapsed-time ratio that underflows returns precision_failure. The scenario is an original constructed teaching model, not a biological measurement or firing prediction. Scope: This single passive compartment has fixed rest E, time constant τ and initial voltage V₀, with no forcing after time zero, active channels, spikes or spatial structure. Time is 0–80 ms, τ is 5–40 ms, V₀ is −80 to −40 mV and E is −80 to −50 mV. The voltage is a convex combination of its starting and resting values. A nonzero residual too small to remain distinguishable from the resting voltage returns precision_failure. For a nonzero initial displacement, a positive elapsed-time ratio that underflows returns precision_failure. The scenario is an original constructed teaching model, not a biological measurement or firing prediction.
+
+Case unit math:example:passive-membrane:case-5. Setting: A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining. Inputs: {"initial": -40, "rest": -80, "tau": 5, "time": 80}. Result: {"exact": "−80 + 40 exp(−16) mV"}. Limits: Use the declared model setting.
+
+## Complete worked case
+
+- id: math:example:passive-membrane:case-5
+- title: The end of the fastest allowed trace
+- role: original_worked_derivation
+- question: The end of the fastest allowed trace
+- setting: A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining.
+- assumptions:
+  - After the initial displacement there is no continuing input; rest remains -80 mV and the time constant remains 5 ms.
+- inputs:
+  - time: 80
+  - tau: 5
+  - initial: -40
+  - rest: -80
+- steps:
+  - Item:
+    - index: 1
+    - expression: t/\tau=80/5=16
+    - reason: Use the upper time bound and lower time-constant bound.
+  - Item:
+    - index: 2
+    - expression: V(80)=-80+40\exp(-16)
+    - reason: Keep the small surviving displacement rather than claiming exact arrival.
+- result:
+  - exact: −80 + 40 exp(−16) mV
+- interpretation: The remaining displacement is about 0.000004501 mV; the voltage is still distinguishable from rest in this input state.
+- independent check:
+  - method: Independent 400-digit Decimal exponential and arithmetic in the Python reference, evaluated from the represented inputs.
+  - expected: Reference primary output: -79.99999549859301 mV
+- limits: Use the declared model setting.
+- preset:
+  - time: 80
+  - tau: 5
+  - initial: -40
+  - rest: -80
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: Author-derived with a separate high-precision calculation; independent human teaching review pending.
+  - external source refs:
+    - source:neural-dynamics:passive-reference
+- conditions to check:
+  - Elapsed time 80 ms is within 0–80 ms and the positive time constant 5 ms is within 5–40 ms.
+  - Initial voltage -40 mV is within −80 to −40 mV and rest -80 mV is within −80 to −50 mV.
+
+## Written exploration recipe
+
+- component id: component:passive-membrane
+- renderer id: passive-membrane-visual-model
+- renderer version: 1
+- model id: passive-membrane-visual-model
+- model revision: 1
+- expression id: ast:passive-membrane:expression
+- interaction status: implemented
+- description: A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining.
+- controls:
+  - Item:
+    - id: time
+    - type: number
+    - default: 10
+    - min: 0
+    - max: 80
+    - step: 0.25
+  - Item:
+    - id: tau
+    - type: number
+    - default: 10
+    - min: 5
+    - max: 40
+    - step: 0.25
+  - Item:
+    - id: initial
+    - type: number
+    - default: -50
+    - min: -80
+    - max: -40
+    - step: 0.5
+  - Item:
+    - id: rest
+    - type: number
+    - default: -70
+    - min: -80
+    - max: -50
+    - step: 0.5
+- expected cases:
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -50
+      - rest: -70
+    - status: valid
+    - output: -62.64241117657115
+  - Item:
+    - input:
+      - time: 0
+      - tau: 20
+      - initial: -40
+      - rest: -80
+    - status: valid
+    - output: -40.0
+  - Item:
+    - input:
+      - time: 20
+      - tau: 20
+      - initial: -80
+      - rest: -60
+    - status: valid
+    - output: -67.35758882342884
+  - Item:
+    - input:
+      - time: 80
+      - tau: 5
+      - initial: -70
+      - rest: -70
+    - status: valid
+    - output: -70.0
+  - Item:
+    - input:
+      - time: 80
+      - tau: 5
+      - initial: -40
+      - rest: -80
+    - status: valid
+    - output: -79.99999549859301
+  - Item:
+    - input:
+      - time: 0
+      - tau: 10
+      - initial: -50
+      - rest: -70
+    - status: valid
+    - output: -50.0
+  - Item:
+    - input:
+      - time: 80
+      - tau: 10
+      - initial: -50
+      - rest: -70
+    - status: valid
+    - output: -69.99329074744195
+  - Item:
+    - input:
+      - time: -1
+      - tau: 10
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 81
+      - tau: 10
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: true
+      - tau: 10
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 2
+      - tau: 10
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: null
+      - tau: 10
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 5
+      - initial: -50
+      - rest: -70
+    - status: valid
+    - output: -67.29329433526775
+  - Item:
+    - input:
+      - time: 10
+      - tau: 40
+      - initial: -50
+      - rest: -70
+    - status: valid
+    - output: -54.423984338571906
+  - Item:
+    - input:
+      - time: 10
+      - tau: 4
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 41
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: true
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 2
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: null
+      - initial: -50
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -80
+      - rest: -70
+    - status: valid
+    - output: -73.67879441171442
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -40
+      - rest: -70
+    - status: valid
+    - output: -58.96361676485673
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -81
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -39
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: true
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: 2
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: null
+      - rest: -70
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -50
+      - rest: -80
+    - status: valid
+    - output: -68.96361676485672
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -50
+      - rest: -50
+    - status: valid
+    - output: -50.0
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -50
+      - rest: -81
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -50
+      - rest: -49
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -50
+      - rest: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -50
+      - rest: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 10
+      - tau: 10
+      - initial: -50
+      - rest: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 80
+      - tau: 5
+      - initial: -69.99999999999999
+      - rest: -70
+    - status: precision_failure
+  - Item:
+    - input:
+      - time: 5e-324
+      - tau: 10
+      - initial: -50
+      - rest: -70
+    - status: precision_failure
+  - Item:
+    - input:
+      - time: 5e-324
+      - tau: 10
+      - initial: -70
+      - rest: -70
+    - status: valid
+    - output: -70.0
+- invariants:
+  - The current and pinned scenes retain the same fixed physical axes.
+  - The time-zero value equals the stipulated initial value.
+  - The primary output agrees with the high-precision reference within the declared floating presentation.
+- limits:
+  - This single passive compartment has fixed rest E, time constant τ and initial voltage V₀, with no forcing after time zero, active channels, spikes or spatial structure. Time is 0–80 ms, τ is 5–40 ms, V₀ is −80 to −40 mV and E is −80 to −50 mV. The voltage is a convex combination of its starting and resting values. A nonzero residual too small to remain distinguishable from the resting voltage returns precision_failure. For a nonzero initial displacement, a positive elapsed-time ratio that underflows returns precision_failure. The scenario is an original constructed teaching model, not a biological measurement or firing prediction.
+- fallback: Read the physical quantities, formulas and five worked examples without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:neural-dynamics:passive-reference. [Neuronal Dynamics, §1.3.1: passive membrane](https://neuronaldynamics.epfl.ch/online/Ch1.S3.html). Locator: https://neuronaldynamics.epfl.ch/online/Ch1.S3.html. Verification: checked-online 2026-11-28 for the stated equations and sign convention only; not independent lesson review. Rights: Linked primary textbook reference; no source exercise, illustration or passage reproduced.
+
+- Source ID: source:neural-dynamics:passive-membrane. [Original lesson: Passive membrane: relaxation toward rest](). Locator: content/cards/passive-membrane.json. Verification: unverified-offline. Rights: Original constructed laboratory scenarios, calculations and code-native diagrams. No textbook exercise, figure or chapter text reproduced.

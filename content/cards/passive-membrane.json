@@ -1,0 +1,1001 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:passive-membrane",
+  "slug": "passive-membrane",
+  "type": "concept",
+  "title": "Passive membrane: relaxation toward rest",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-28T00:00:00Z",
+  "review": {
+    "mathematics": "Author-derived with independent high-precision reference cases; independent mathematical and teaching review pending.",
+    "history": "Primary textbook equations checked for the stated passive and synaptic models; no historical priority or exact-edition book claim.",
+    "interaction": "Quantitative fixed-scale Geometry and Graph views; browser, device and assistive-technology review pending."
+  },
+  "source_policy": "Original constructed teaching scenarios, worked calculations and code-native diagrams. Linked textbook equations support the bounded model; they do not certify the lesson or an empirical prediction.",
+  "aliases": [
+    "passive membrane"
+  ],
+  "branches": [
+    "computational-neuroscience",
+    "differential-equations"
+  ],
+  "expressive_job": [
+    "evaluate",
+    "visualize",
+    "compare"
+  ],
+  "purpose": "How does a displaced membrane voltage return toward rest?",
+  "meaning": "After an initial displacement, a single passive membrane voltage approaches its fixed resting value exponentially. The time constant sets the duration that leaves a fraction exp(−1) of the signed displacement. The voltage stays between its starting and resting values. A signed residual describes which side of rest the membrane remains on.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:exponential-change",
+      "math:concept:membrane-potentials"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining.",
+    "formal_latex": "q=\\exp(-t/\\tau),\\qquad \\Delta V_0=V_0-E,\\qquad \\Delta V(t)=\\Delta V_0q,\\qquad V(t)=E+\\Delta V(t)",
+    "signature": {
+      "t": "Elapsed time since the initial displacement",
+      "τ": "Positive membrane time constant",
+      "V₀": "Initial membrane voltage",
+      "E": "Fixed resting membrane voltage",
+      "q": "Fraction of initial displacement remaining",
+      "ΔV₀": "Signed initial voltage displacement from rest",
+      "ΔV(t)": "Signed voltage displacement remaining at time t",
+      "V(t)": "Membrane voltage at the chosen elapsed time"
+    },
+    "conditions": [
+      "This single passive compartment has fixed rest E, time constant τ and initial voltage V₀, with no forcing after time zero, active channels, spikes or spatial structure. Time is 0–80 ms, τ is 5–40 ms, V₀ is −80 to −40 mV and E is −80 to −50 mV. The voltage is a convex combination of its starting and resting values. A nonzero residual too small to remain distinguishable from the resting voltage returns precision_failure. For a nonzero initial displacement, a positive elapsed-time ratio that underflows returns precision_failure. The scenario is an original constructed teaching model, not a biological measurement or firing prediction."
+    ],
+    "domain_notes": "This single passive compartment has fixed rest E, time constant τ and initial voltage V₀, with no forcing after time zero, active channels, spikes or spatial structure. Time is 0–80 ms, τ is 5–40 ms, V₀ is −80 to −40 mV and E is −80 to −50 mV. The voltage is a convex combination of its starting and resting values. A nonzero residual too small to remain distinguishable from the resting voltage returns precision_failure. For a nonzero initial displacement, a positive elapsed-time ratio that underflows returns precision_failure. The scenario is an original constructed teaching model, not a biological measurement or firing prediction.",
+    "proof_status": "Exact exponential model solution with bounded numerical presentation; independent human review pending.",
+    "source_refs": [
+      "source:neural-dynamics:passive-membrane",
+      "source:neural-dynamics:passive-reference"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Passive membrane: relaxation toward rest",
+    "expression_latex": "q=\\exp(-t/\\tau),\\qquad \\Delta V_0=V_0-E,\\qquad \\Delta V(t)=\\Delta V_0q,\\qquad V(t)=E+\\Delta V(t)",
+    "formation_rule": "After an initial displacement, a single passive membrane voltage approaches its fixed resting value exponentially. The time constant sets the duration that leaves a fraction exp(−1) of the signed displacement. The voltage stays between its starting and resting values. A signed residual describes which side of rest the membrane remains on.",
+    "precedence": "Form the dimensionless time ratio first, evaluate the exponential fraction, then apply the physical scale and offset.",
+    "symbols": [
+      {
+        "token": "t",
+        "role": "Elapsed time since the initial displacement",
+        "type": "Declared physical quantity or dimensionless decay fraction"
+      },
+      {
+        "token": "τ",
+        "role": "Positive membrane time constant",
+        "type": "Declared physical quantity or dimensionless decay fraction"
+      },
+      {
+        "token": "V₀",
+        "role": "Initial membrane voltage",
+        "type": "Declared physical quantity or dimensionless decay fraction"
+      },
+      {
+        "token": "E",
+        "role": "Fixed resting membrane voltage",
+        "type": "Declared physical quantity or dimensionless decay fraction"
+      },
+      {
+        "token": "q",
+        "role": "Fraction of initial displacement remaining",
+        "type": "Declared physical quantity or dimensionless decay fraction"
+      },
+      {
+        "token": "ΔV₀",
+        "role": "Signed initial voltage displacement from rest",
+        "type": "Declared physical quantity or dimensionless decay fraction"
+      },
+      {
+        "token": "ΔV(t)",
+        "role": "Signed voltage displacement remaining at time t",
+        "type": "Declared physical quantity or dimensionless decay fraction"
+      },
+      {
+        "token": "V(t)",
+        "role": "Membrane voltage at the chosen elapsed time",
+        "type": "Declared physical quantity or dimensionless decay fraction"
+      }
+    ],
+    "ast": {
+      "id": "ast:passive-membrane:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:time",
+          "kind": "variable",
+          "type": "Real physical input",
+          "symbol": "t",
+          "scope_ref": "scope:passive-membrane"
+        },
+        {
+          "id": "n:tau",
+          "kind": "variable",
+          "type": "Real physical input",
+          "symbol": "τ",
+          "scope_ref": "scope:passive-membrane"
+        },
+        {
+          "id": "n:initial",
+          "kind": "variable",
+          "type": "Real physical input",
+          "symbol": "V₀",
+          "scope_ref": "scope:passive-membrane"
+        },
+        {
+          "id": "n:rest",
+          "kind": "variable",
+          "type": "Real physical input",
+          "symbol": "E",
+          "scope_ref": "scope:passive-membrane"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried bounded exponential decay rule",
+          "ref": "q=\\exp(-t/\\tau),\\qquad \\Delta V_0=V_0-E,\\qquad \\Delta V(t)=\\Delta V_0q,\\qquad V(t)=E+\\Delta V(t)"
+        },
+        {
+          "id": "n:bound-time",
+          "kind": "apply",
+          "type": "Partly specified physical rule",
+          "function": "n:rule",
+          "argument": "n:time"
+        },
+        {
+          "id": "n:bound-tau",
+          "kind": "apply",
+          "type": "Partly specified physical rule",
+          "function": "n:bound-time",
+          "argument": "n:tau"
+        },
+        {
+          "id": "n:bound-initial",
+          "kind": "apply",
+          "type": "Partly specified physical rule",
+          "function": "n:bound-tau",
+          "argument": "n:initial"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Physical output",
+          "function": "n:bound-initial",
+          "argument": "n:rest"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:passive-membrane",
+          "kind": "modelExpression",
+          "free_variables": [
+            "t",
+            "τ",
+            "V₀",
+            "E"
+          ],
+          "domain_condition": "This single passive compartment has fixed rest E, time constant τ and initial voltage V₀, with no forcing after time zero, active channels, spikes or spatial structure. Time is 0–80 ms, τ is 5–40 ms, V₀ is −80 to −40 mV and E is −80 to −50 mV. The voltage is a convex combination of its starting and resting values. A nonzero residual too small to remain distinguishable from the resting voltage returns precision_failure. For a nonzero initial displacement, a positive elapsed-time ratio that underflows returns precision_failure. The scenario is an original constructed teaching model, not a biological measurement or firing prediction."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "A nonpositive time constant or unsupported physical input",
+        "status": "invalid_parameters",
+        "reason": "Use a finite input inside every declared control bound."
+      }
+    ],
+    "ast_coverage": "Typed curried application of the four actual physical controls; the pure evaluator implements the declared exponential rule.",
+    "output_symbol_bindings": {
+      "t": "time",
+      "τ": "tau",
+      "V₀": "initial",
+      "E": "rest",
+      "q": "remainingFraction",
+      "ΔV₀": "initialOffset",
+      "ΔV(t)": "residual",
+      "V(t)": "output"
+    }
+  },
+  "properties": [
+    {
+      "claim": "One time constant retains the same fraction",
+      "conditions": "The declared fixed-parameter exponential model at elapsed times t≥0.",
+      "derivation": "\\Delta V(\\tau)=\\Delta V_0\\exp(-1)",
+      "status": "Original algebraic consequence of the stated model.",
+      "example_ref": "math:example:passive-membrane:case-1"
+    },
+    {
+      "claim": "The initial value is recovered at time zero",
+      "conditions": "The declared fixed-parameter exponential model at elapsed times t≥0.",
+      "derivation": "V(0)=E+(V_0-E)=V_0",
+      "status": "Original algebraic consequence of the stated model.",
+      "example_ref": "math:example:passive-membrane:case-1"
+    },
+    {
+      "claim": "Rest is a stationary solution",
+      "conditions": "The declared fixed-parameter exponential model at elapsed times t≥0.",
+      "derivation": "V_0=E\\implies V(t)=E",
+      "status": "Original algebraic consequence of the stated model.",
+      "example_ref": "math:example:passive-membrane:case-1"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Independent review of teaching and exact-edition book alignment before additional claims."
+    ],
+    "reader_text": "The linked primary textbook gives model equations; no origin or priority claim is made."
+  },
+  "examples": [
+    {
+      "id": "math:example:passive-membrane:case-1",
+      "title": "A displaced patch after one time constant",
+      "role": "original_worked_derivation",
+      "question": "A displaced patch after one time constant",
+      "setting": "A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining.",
+      "assumptions": [
+        "After the initial displacement there is no continuing input; rest remains -70 mV and the time constant remains 10 ms."
+      ],
+      "inputs": {
+        "time": 10,
+        "tau": 10,
+        "initial": -50,
+        "rest": -70
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "q=\\exp(-10/10)=\\exp(-1)",
+          "reason": "Express time in units of the time constant."
+        },
+        {
+          "index": 2,
+          "expression": "V(10)=-70+20\\exp(-1)",
+          "reason": "Keep the surviving displacement above rest."
+        }
+      ],
+      "result": {
+        "exact": "−70 + 20 exp(−1) mV"
+      },
+      "interpretation": "The membrane is about −62.64 mV, still above its fixed rest.",
+      "independent_check": {
+        "method": "Independent 400-digit Decimal exponential and arithmetic in the Python reference, evaluated from the represented inputs.",
+        "expected": "Reference primary output: -62.64241117657115 mV"
+      },
+      "limits": "Use the declared model setting.",
+      "preset": {
+        "time": 10,
+        "tau": 10,
+        "initial": -50,
+        "rest": -70
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with a separate high-precision calculation; independent human teaching review pending.",
+        "external_source_refs": [
+          "source:neural-dynamics:passive-reference"
+        ]
+      },
+      "conditions_to_check": [
+        "Elapsed time 10 ms is within 0–80 ms and the positive time constant 10 ms is within 5–40 ms.",
+        "Initial voltage -50 mV is within −80 to −40 mV and rest -70 mV is within −80 to −50 mV."
+      ]
+    },
+    {
+      "id": "math:example:passive-membrane:case-2",
+      "title": "The instant the observation starts",
+      "role": "original_worked_derivation",
+      "question": "The instant the observation starts",
+      "setting": "A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining.",
+      "assumptions": [
+        "After the initial displacement there is no continuing input; rest remains -80 mV and the time constant remains 20 ms."
+      ],
+      "inputs": {
+        "time": 0,
+        "tau": 20,
+        "initial": -40,
+        "rest": -80
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "q=\\exp(0)=1",
+          "reason": "No decay has elapsed."
+        },
+        {
+          "index": 2,
+          "expression": "V(0)=-80+40=-40",
+          "reason": "Recover the stipulated initial voltage exactly."
+        }
+      ],
+      "result": {
+        "exact": "−40 mV"
+      },
+      "interpretation": "The time-zero mark coincides with the initial marker.",
+      "independent_check": {
+        "method": "Independent 400-digit Decimal exponential and arithmetic in the Python reference, evaluated from the represented inputs.",
+        "expected": "Reference primary output: -40.0 mV"
+      },
+      "limits": "Use the declared model setting.",
+      "preset": {
+        "time": 0,
+        "tau": 20,
+        "initial": -40,
+        "rest": -80
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with a separate high-precision calculation; independent human teaching review pending.",
+        "external_source_refs": [
+          "source:neural-dynamics:passive-reference"
+        ]
+      },
+      "conditions_to_check": [
+        "Elapsed time 0 ms is within 0–80 ms and the positive time constant 20 ms is within 5–40 ms.",
+        "Initial voltage -40 mV is within −80 to −40 mV and rest -80 mV is within −80 to −50 mV."
+      ]
+    },
+    {
+      "id": "math:example:passive-membrane:case-3",
+      "title": "Begin below rest",
+      "role": "original_worked_derivation",
+      "question": "Begin below rest",
+      "setting": "A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining.",
+      "assumptions": [
+        "After the initial displacement there is no continuing input; rest remains -60 mV and the time constant remains 20 ms."
+      ],
+      "inputs": {
+        "time": 20,
+        "tau": 20,
+        "initial": -80,
+        "rest": -60
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta V_0=-80-(-60)=-20",
+          "reason": "The initial displacement is negative."
+        },
+        {
+          "index": 2,
+          "expression": "V(20)=-60-20\\exp(-1)",
+          "reason": "The surviving negative displacement places the voltage below rest."
+        }
+      ],
+      "result": {
+        "exact": "−60 − 20 exp(−1) mV"
+      },
+      "interpretation": "The voltage rises toward rest while its negative residual shrinks in magnitude.",
+      "independent_check": {
+        "method": "Independent 400-digit Decimal exponential and arithmetic in the Python reference, evaluated from the represented inputs.",
+        "expected": "Reference primary output: -67.35758882342884 mV"
+      },
+      "limits": "Use the declared model setting.",
+      "preset": {
+        "time": 20,
+        "tau": 20,
+        "initial": -80,
+        "rest": -60
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with a separate high-precision calculation; independent human teaching review pending.",
+        "external_source_refs": [
+          "source:neural-dynamics:passive-reference"
+        ]
+      },
+      "conditions_to_check": [
+        "Elapsed time 20 ms is within 0–80 ms and the positive time constant 20 ms is within 5–40 ms.",
+        "Initial voltage -80 mV is within −80 to −40 mV and rest -60 mV is within −80 to −50 mV."
+      ]
+    },
+    {
+      "id": "math:example:passive-membrane:case-4",
+      "title": "A patch already at rest",
+      "role": "original_worked_derivation",
+      "question": "A patch already at rest",
+      "setting": "A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining.",
+      "assumptions": [
+        "After the initial displacement there is no continuing input; rest remains -70 mV and the time constant remains 5 ms."
+      ],
+      "inputs": {
+        "time": 80,
+        "tau": 5,
+        "initial": -70,
+        "rest": -70
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta V_0=-70-(-70)=0",
+          "reason": "The initial and resting voltages agree."
+        },
+        {
+          "index": 2,
+          "expression": "V(80)=-70+0\\exp(-16)=-70",
+          "reason": "The stationary solution remains at rest."
+        }
+      ],
+      "result": {
+        "exact": "−70 mV"
+      },
+      "interpretation": "Time changes the decay factor, but multiplying zero leaves the voltage unchanged.",
+      "independent_check": {
+        "method": "Independent 400-digit Decimal exponential and arithmetic in the Python reference, evaluated from the represented inputs.",
+        "expected": "Reference primary output: -70.0 mV"
+      },
+      "limits": "Use the declared model setting.",
+      "preset": {
+        "time": 80,
+        "tau": 5,
+        "initial": -70,
+        "rest": -70
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with a separate high-precision calculation; independent human teaching review pending.",
+        "external_source_refs": [
+          "source:neural-dynamics:passive-reference"
+        ]
+      },
+      "conditions_to_check": [
+        "Elapsed time 80 ms is within 0–80 ms and the positive time constant 5 ms is within 5–40 ms.",
+        "Initial voltage -70 mV is within −80 to −40 mV and rest -70 mV is within −80 to −50 mV."
+      ]
+    },
+    {
+      "id": "math:example:passive-membrane:case-5",
+      "title": "The end of the fastest allowed trace",
+      "role": "original_worked_derivation",
+      "question": "The end of the fastest allowed trace",
+      "setting": "A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining.",
+      "assumptions": [
+        "After the initial displacement there is no continuing input; rest remains -80 mV and the time constant remains 5 ms."
+      ],
+      "inputs": {
+        "time": 80,
+        "tau": 5,
+        "initial": -40,
+        "rest": -80
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "t/\\tau=80/5=16",
+          "reason": "Use the upper time bound and lower time-constant bound."
+        },
+        {
+          "index": 2,
+          "expression": "V(80)=-80+40\\exp(-16)",
+          "reason": "Keep the small surviving displacement rather than claiming exact arrival."
+        }
+      ],
+      "result": {
+        "exact": "−80 + 40 exp(−16) mV"
+      },
+      "interpretation": "The remaining displacement is about 0.000004501 mV; the voltage is still distinguishable from rest in this input state.",
+      "independent_check": {
+        "method": "Independent 400-digit Decimal exponential and arithmetic in the Python reference, evaluated from the represented inputs.",
+        "expected": "Reference primary output: -79.99999549859301 mV"
+      },
+      "limits": "Use the declared model setting.",
+      "preset": {
+        "time": 80,
+        "tau": 5,
+        "initial": -40,
+        "rest": -80
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived with a separate high-precision calculation; independent human teaching review pending.",
+        "external_source_refs": [
+          "source:neural-dynamics:passive-reference"
+        ]
+      },
+      "conditions_to_check": [
+        "Elapsed time 80 ms is within 0–80 ms and the positive time constant 5 ms is within 5–40 ms.",
+        "Initial voltage -40 mV is within −80 to −40 mV and rest -80 mV is within −80 to −50 mV."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "neural-dynamics-passive-membrane-passive-relaxation",
+      "title": "Passive membrane relaxation",
+      "definition": "Exponential return of a single passive membrane voltage toward a fixed rest after the initial displacement, under the declared zero continuing-input model.",
+      "example": "A voltage starting above rest approaches it from above.",
+      "symbols": []
+    },
+    {
+      "id": "neural-dynamics-passive-membrane-membrane-time-constant",
+      "title": "Membrane time constant",
+      "definition": "The positive duration τ that leaves exp(−1), about 0.3679, of an initial voltage displacement. It sets the time scale rather than a finite arrival time.",
+      "example": "With τ=10 ms, a displacement of 20 mV becomes about 7.358 mV after 10 ms.",
+      "symbols": []
+    },
+    {
+      "id": "neural-dynamics-passive-membrane-signed-residual",
+      "title": "Signed membrane-voltage residual",
+      "definition": "The voltage relative to rest, V(t)−E, retaining its sign while its magnitude decays.",
+      "example": "A residual of −5 mV places the membrane five millivolts below rest.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Fixed physical rulers, decay fraction and signed quantities share actual story marks."
+    },
+    {
+      "kind": "graph",
+      "description": "Physical output against elapsed milliseconds, with fixed axes and an optional independently evaluated pinned family."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:exponential-change",
+      "type": "uses",
+      "conditions": "Use each linked lesson under its own model assumptions.",
+      "reason": "Connect exponential decay to the underlying neural quantity.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:membrane-potentials",
+      "type": "uses",
+      "conditions": "Use each linked lesson under its own model assumptions.",
+      "reason": "Connect exponential decay to the underlying neural quantity.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:passive-membrane",
+    "renderer_id": "passive-membrane-visual-model",
+    "renderer_version": "1",
+    "model_id": "passive-membrane-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:passive-membrane:expression",
+    "interaction_status": "implemented",
+    "description": "A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining.",
+    "controls": [
+      {
+        "id": "time",
+        "type": "number",
+        "default": 10,
+        "min": 0,
+        "max": 80,
+        "step": 0.25
+      },
+      {
+        "id": "tau",
+        "type": "number",
+        "default": 10,
+        "min": 5,
+        "max": 40,
+        "step": 0.25
+      },
+      {
+        "id": "initial",
+        "type": "number",
+        "default": -50,
+        "min": -80,
+        "max": -40,
+        "step": 0.5
+      },
+      {
+        "id": "rest",
+        "type": "number",
+        "default": -70,
+        "min": -80,
+        "max": -50,
+        "step": 0.5
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "valid",
+        "output": -62.64241117657115
+      },
+      {
+        "input": {
+          "time": 0,
+          "tau": 20,
+          "initial": -40,
+          "rest": -80
+        },
+        "status": "valid",
+        "output": -40.0
+      },
+      {
+        "input": {
+          "time": 20,
+          "tau": 20,
+          "initial": -80,
+          "rest": -60
+        },
+        "status": "valid",
+        "output": -67.35758882342884
+      },
+      {
+        "input": {
+          "time": 80,
+          "tau": 5,
+          "initial": -70,
+          "rest": -70
+        },
+        "status": "valid",
+        "output": -70.0
+      },
+      {
+        "input": {
+          "time": 80,
+          "tau": 5,
+          "initial": -40,
+          "rest": -80
+        },
+        "status": "valid",
+        "output": -79.99999549859301
+      },
+      {
+        "input": {
+          "time": 0,
+          "tau": 10,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "valid",
+        "output": -50.0
+      },
+      {
+        "input": {
+          "time": 80,
+          "tau": 10,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "valid",
+        "output": -69.99329074744195
+      },
+      {
+        "input": {
+          "time": -1,
+          "tau": 10,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 81,
+          "tau": 10,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": true,
+          "tau": 10,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": "2",
+          "tau": 10,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": null,
+          "tau": 10,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 5,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "valid",
+        "output": -67.29329433526775
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 40,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "valid",
+        "output": -54.423984338571906
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 4,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 41,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": true,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": "2",
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": null,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -80,
+          "rest": -70
+        },
+        "status": "valid",
+        "output": -73.67879441171442
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -40,
+          "rest": -70
+        },
+        "status": "valid",
+        "output": -58.96361676485673
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -81,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -39,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": true,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": "2",
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": null,
+          "rest": -70
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -50,
+          "rest": -80
+        },
+        "status": "valid",
+        "output": -68.96361676485672
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -50,
+          "rest": -50
+        },
+        "status": "valid",
+        "output": -50.0
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -50,
+          "rest": -81
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -50,
+          "rest": -49
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -50,
+          "rest": true
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -50,
+          "rest": "2"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 10,
+          "tau": 10,
+          "initial": -50,
+          "rest": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "time": 80,
+          "tau": 5,
+          "initial": -69.99999999999999,
+          "rest": -70
+        },
+        "status": "precision_failure"
+      },
+      {
+        "input": {
+          "time": 5e-324,
+          "tau": 10,
+          "initial": -50,
+          "rest": -70
+        },
+        "status": "precision_failure"
+      },
+      {
+        "input": {
+          "time": 5e-324,
+          "tau": 10,
+          "initial": -70,
+          "rest": -70
+        },
+        "status": "valid",
+        "output": -70.0
+      }
+    ],
+    "invariants": [
+      "The current and pinned scenes retain the same fixed physical axes.",
+      "The time-zero value equals the stipulated initial value.",
+      "The primary output agrees with the high-precision reference within the declared floating presentation."
+    ],
+    "limits": [
+      "This single passive compartment has fixed rest E, time constant τ and initial voltage V₀, with no forcing after time zero, active channels, spikes or spatial structure. Time is 0–80 ms, τ is 5–40 ms, V₀ is −80 to −40 mV and E is −80 to −50 mV. The voltage is a convex combination of its starting and resting values. A nonzero residual too small to remain distinguishable from the resting voltage returns precision_failure. For a nonzero initial displacement, a positive elapsed-time ratio that underflows returns precision_failure. The scenario is an original constructed teaching model, not a biological measurement or firing prediction."
+    ],
+    "fallback": "Read the physical quantities, formulas and five worked examples without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does a displaced membrane voltage return toward rest?",
+      "answer": "Follow elapsed time into a decay fraction, then multiply the initial displacement to find the residual and voltage."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A displaced patch after one time constant",
+      "mapping": "The membrane is about −62.64 mV, still above its fixed rest.",
+      "limitations": "Use the declared formal model.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:passive-membrane:case-1"
+    },
+    {
+      "context": "The instant the observation starts",
+      "mapping": "The time-zero mark coincides with the initial marker.",
+      "limitations": "Use the declared formal model.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:passive-membrane:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:neural-dynamics:passive-membrane",
+    "source:neural-dynamics:passive-reference"
+  ],
+  "review_gaps": [
+    "Independent human mathematical and teaching review.",
+    "Browser, phone and assistive-technology qualification."
+  ],
+  "change_log": [
+    "Two local quantitative neural decay lessons with connected stories, independent references, scoped notation and physical fixed-scale views."
+  ]
+}

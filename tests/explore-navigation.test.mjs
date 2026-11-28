@@ -77,9 +77,9 @@ test('lesson return context belongs to one canonical card and derives labels fro
 test('overview accepts only starter cards and future malformed or oversized paths cannot request unbounded previews', () => {
   assert.ok(nav.lessonEntry(null, { mode: 'overview' }, 'ratio-scale'));
   assert.equal(nav.lessonEntry(null, { mode: 'overview' }, 'fractal-geometry'), null);
-  const all = { mode: 'list', sectionId: 'all', limit: 359 };
-  assert.equal(nav.view(all).limit, 359);
-  assert.equal(nav.stateForHash(nav.hashFor(all)).limit, 359);
+  const all = { mode: 'list', sectionId: 'all', limit: cards.length };
+  assert.equal(nav.view(all).limit, cards.length);
+  assert.equal(nav.stateForHash(nav.hashFor(all)).limit, cards.length);
   for (const path of [
     '#explore/browse/all/page/999',
     '#explore/browse/__proto__',

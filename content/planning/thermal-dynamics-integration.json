@@ -1,0 +1,271 @@
+{
+  "slugs": [
+    "heat-conduction",
+    "heat-engine-efficiency"
+  ],
+  "bindings": {
+    "heat-conduction": {
+      "ΔT": [
+        "deltaT"
+      ],
+      "k": [
+        "conductivity"
+      ],
+      "A": [
+        "area"
+      ],
+      "L": [
+        "thickness"
+      ],
+      "Q̇": [
+        "output"
+      ],
+      "T_h": [
+        "hotTemperature"
+      ],
+      "T_c": [
+        "coldTemperature"
+      ]
+    },
+    "heat-engine-efficiency": {
+      "r": [
+        "reversibleFraction"
+      ],
+      "T_h": [
+        "hotTemperature"
+      ],
+      "T_c": [
+        "coldTemperature"
+      ],
+      "Q_h": [
+        "heatInput"
+      ],
+      "η_C": [
+        "carnotEfficiency"
+      ],
+      "η": [
+        "efficiency"
+      ],
+      "W_out": [
+        "output"
+      ],
+      "Q_c": [
+        "rejectedHeat"
+      ],
+      "S_gen": [
+        "entropyProduction"
+      ]
+    }
+  },
+  "ports": {
+    "heat-conduction": [
+      {
+        "id": "input:deltaT",
+        "direction": "input",
+        "key": "deltaT",
+        "label": "Face temperature difference",
+        "type": "temperature-difference",
+        "unit": "K",
+        "description": "Face temperature difference in the declared bounded experiment. This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      },
+      {
+        "id": "input:conductivity",
+        "direction": "input",
+        "key": "conductivity",
+        "label": "Thermal conductivity",
+        "type": "thermal-conductivity",
+        "unit": "W/m/K",
+        "description": "Thermal conductivity in the declared bounded experiment. This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      },
+      {
+        "id": "input:area",
+        "direction": "input",
+        "key": "area",
+        "label": "Square face area",
+        "type": "area",
+        "unit": "m2",
+        "description": "Square face area in the declared bounded experiment. This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      },
+      {
+        "id": "input:thickness",
+        "direction": "input",
+        "key": "thickness",
+        "label": "Wall thickness",
+        "type": "length",
+        "unit": "m",
+        "description": "Wall thickness in the declared bounded experiment. This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Steady total heat-transfer rate",
+        "type": "heat-rate",
+        "unit": "W",
+        "description": "Steady total heat-transfer rate. Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model."
+      }
+    ],
+    "heat-engine-efficiency": [
+      {
+        "id": "input:reversibleFraction",
+        "direction": "input",
+        "key": "reversibleFraction",
+        "label": "Fraction of Carnot ceiling",
+        "type": "carnot-fraction",
+        "unit": "1",
+        "description": "Fraction of Carnot ceiling in the declared bounded experiment. Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure."
+      },
+      {
+        "id": "input:hotTemperature",
+        "direction": "input",
+        "key": "hotTemperature",
+        "label": "Hot reservoir temperature",
+        "type": "absolute-temperature",
+        "unit": "K",
+        "description": "Hot reservoir temperature in the declared bounded experiment. Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure."
+      },
+      {
+        "id": "input:coldTemperature",
+        "direction": "input",
+        "key": "coldTemperature",
+        "label": "Cold reservoir temperature",
+        "type": "absolute-temperature",
+        "unit": "K",
+        "description": "Cold reservoir temperature in the declared bounded experiment. Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure."
+      },
+      {
+        "id": "input:heatInput",
+        "direction": "input",
+        "key": "heatInput",
+        "label": "Heat absorbed per cycle",
+        "type": "cycle-heat-input",
+        "unit": "J",
+        "description": "Heat absorbed per cycle in the declared bounded experiment. Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Work delivered in one cycle",
+        "type": "cycle-work",
+        "unit": "J",
+        "description": "Work delivered in one cycle. For the declared two-reservoir cycle, the Carnot efficiency is an upper bound determined by absolute temperatures. An original parameter selects a fraction of that bound. Multiplying efficiency by absorbed heat gives work per cycle; subtracting work gives rejected heat. Total reservoir entropy production is nonnegative and reaches zero at the reversible ceiling."
+      },
+      {
+        "id": "output:rejectedHeat",
+        "direction": "output",
+        "key": "rejectedHeat",
+        "label": "Heat delivered to the cold reservoir per cycle",
+        "type": "cycle-rejected-heat",
+        "unit": "J",
+        "description": "Heat delivered to the cold reservoir per cycle. For the declared two-reservoir cycle, the Carnot efficiency is an upper bound determined by absolute temperatures. An original parameter selects a fraction of that bound. Multiplying efficiency by absorbed heat gives work per cycle; subtracting work gives rejected heat. Total reservoir entropy production is nonnegative and reaches zero at the reversible ceiling."
+      },
+      {
+        "id": "output:entropyProduction",
+        "direction": "output",
+        "key": "entropyProduction",
+        "label": "Total reservoir entropy produced per cycle",
+        "type": "cycle-entropy-production",
+        "unit": "J/K",
+        "description": "Total reservoir entropy produced per cycle. For the declared two-reservoir cycle, the Carnot efficiency is an upper bound determined by absolute temperatures. An original parameter selects a fraction of that bound. Multiplying efficiency by absorbed heat gives work per cycle; subtracting work gives rejected heat. Total reservoir entropy production is nonnegative and reaches zero at the reversible ceiling."
+      }
+    ]
+  },
+  "atlas_placements": {
+    "heat-conduction": [
+      "applications:physical-models",
+      "change:dynamical-systems"
+    ],
+    "heat-engine-efficiency": [
+      "applications:physical-models",
+      "applications:optimization"
+    ]
+  },
+  "learner_anchors": {
+    "heat-conduction": [
+      "heat-balance",
+      "dimensional-analysis"
+    ],
+    "heat-engine-efficiency": [
+      "heat-conduction",
+      "heat-balance",
+      "gibbs-free-energy"
+    ]
+  },
+  "book_mappings": {
+    "heat-conduction": [
+      {
+        "subject": "heat-and-work",
+        "book": "B07",
+        "scope_note": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      },
+      {
+        "subject": "steady-states",
+        "book": "B07",
+        "scope_note": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      },
+      {
+        "subject": "flow-processes",
+        "book": "B07",
+        "scope_note": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      }
+    ],
+    "heat-engine-efficiency": [
+      {
+        "subject": "heat-engines",
+        "book": "B07",
+        "scope_note": "Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure."
+      },
+      {
+        "subject": "first-law",
+        "book": "B07",
+        "scope_note": "Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure."
+      },
+      {
+        "subject": "second-law",
+        "book": "B07",
+        "scope_note": "Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure."
+      }
+    ]
+  },
+  "notation_reader_keys": {
+    "heat-conduction": [
+      "thermal-dynamics-heat-conduction",
+      "thermal-dynamics-heat-conduction-conduction",
+      "thermal-dynamics-heat-conduction-rate",
+      "thermal-dynamics-heat-conduction-flux",
+      "thermal-dynamics-heat-conduction-resistance",
+      "thermal-dynamics-heat-conduction-gradient",
+      "thermal-dynamics-heat-conduction-symbol-deltat",
+      "thermal-dynamics-heat-conduction-symbol-conductivity",
+      "thermal-dynamics-heat-conduction-symbol-area",
+      "thermal-dynamics-heat-conduction-symbol-thickness",
+      "thermal-dynamics-heat-conduction-symbol-output",
+      "thermal-dynamics-heat-conduction-symbol-hottemperature",
+      "thermal-dynamics-heat-conduction-symbol-coldtemperature",
+      "thermal-dynamics-heat-conduction-units"
+    ],
+    "heat-engine-efficiency": [
+      "thermal-dynamics-heat-engine-efficiency",
+      "thermal-dynamics-heat-engine-efficiency-cycle",
+      "thermal-dynamics-heat-engine-efficiency-efficiency",
+      "thermal-dynamics-heat-engine-efficiency-carnot",
+      "thermal-dynamics-heat-engine-efficiency-rejection",
+      "thermal-dynamics-heat-engine-efficiency-entropy",
+      "thermal-dynamics-heat-engine-efficiency-symbol-reversiblefraction",
+      "thermal-dynamics-heat-engine-efficiency-symbol-hottemperature",
+      "thermal-dynamics-heat-engine-efficiency-symbol-coldtemperature",
+      "thermal-dynamics-heat-engine-efficiency-symbol-heatinput",
+      "thermal-dynamics-heat-engine-efficiency-symbol-carnotefficiency",
+      "thermal-dynamics-heat-engine-efficiency-symbol-efficiency",
+      "thermal-dynamics-heat-engine-efficiency-symbol-output",
+      "thermal-dynamics-heat-engine-efficiency-symbol-rejectedheat",
+      "thermal-dynamics-heat-engine-efficiency-symbol-entropyproduction",
+      "thermal-dynamics-heat-engine-efficiency-units"
+    ]
+  },
+  "pairs_ports": {
+    "heat-conduction": "Its watt heat-rate output is incompatible with the engine’s per-cycle joule heat input without an explicit duration model.",
+    "heat-engine-efficiency": "Work, heat and entropy outputs retain distinct roles and units; no implicit power connection."
+  }
+}

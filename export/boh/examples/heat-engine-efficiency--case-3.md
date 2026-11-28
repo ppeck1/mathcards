@@ -1,0 +1,240 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:heat-engine-efficiency:case-3", "id": "math:example:heat-engine-efficiency:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:heat-engine-efficiency", "example_id": "math:example:heat-engine-efficiency:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "60aef9fdee473189bba68f0d893c41b2cbef8cfa84978774cc05a7df6fcb12e6", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f8a09b378e3903c4752664bfb602d978e7b2985d9bae5156b34174d3bca2654d"}, "purpose": "How much of one cycle’s absorbed heat can leave as work?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f8a09b378e3903c4752664bfb602d978e7b2985d9bae5156b34174d3bca2654d", "status": "draft", "title": "Pass all heat to the cold reservoir", "topics": ["mathematics", "thermodynamics", "mathematical-physics", "heat-engine efficiency and its ceiling"], "type": "reference", "updated": "2026-11-28T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Pass all heat to the cold reservoir
+
+Parent card: math:concept:heat-engine-efficiency; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:heat-engine-efficiency; revision 0.1.0-draft. Setting: A model engine absorbs heat from a hot reservoir and completes a cycle. Some energy leaves as work; the rest goes to a cold reservoir. Move the chosen fraction of the reversible ceiling and keep track of all three per-cycle energies on one scale. Expression: $\eta_C=1-\frac{T_c}{T_h},\quad\eta=r\eta_C,\quad W_{\mathrm{out}}=\eta Q_h,\quad Q_c=Q_h-W_{\mathrm{out}},\quad S_{\mathrm{gen}}=\frac{Q_c}{T_c}-\frac{Q_h}{T_h}\ge0$. Conditions required for a defined value (a case may test their violation): Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure. Scope: Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure.
+
+Case unit math:example:heat-engine-efficiency:case-3. Setting: A model engine absorbs heat from a hot reservoir and completes a cycle. Some energy leaves as work; the rest goes to a cold reservoir. Move the chosen fraction of the reversible ceiling and keep track of all three per-cycle energies on one scale. Inputs: {"coldTemperature": 300, "heatInput": 200, "hotTemperature": 600, "reversibleFraction": 0}. Result: {"approximate": "0 J"}. Limits: Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure.
+
+## Complete worked case
+
+- id: math:example:heat-engine-efficiency:case-3
+- title: Pass all heat to the cold reservoir
+- role: applied_model
+- question: How much of one cycle’s absorbed heat can leave as work?
+- setting: A model engine absorbs heat from a hot reservoir and completes a cycle. Some energy leaves as work; the rest goes to a cold reservoir. Move the chosen fraction of the reversible ceiling and keep track of all three per-cycle energies on one scale.
+- assumptions:
+  - Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure.
+- inputs:
+  - reversibleFraction: 0
+  - hotTemperature: 600
+  - coldTemperature: 300
+  - heatInput: 200
+- steps:
+  - Item:
+    - index: 1
+    - expression: r = 0; T_h = 600; T_c = 300; Q_h = 200
+    - reason: Declare physical inputs and retain their units.
+  - Item:
+    - index: 2
+    - expression: η_C ≈ 0.5; η ≈ 0; W_out ≈ 0 J; Q_c ≈ 200 J
+    - reason: For the declared two-reservoir cycle, the Carnot efficiency is an upper bound determined by absolute temperatures. An original parameter selects a fraction of that bound. Multiplying efficiency by absorbed heat gives work per cycle; subtracting work gives rejected heat. Total reservoir entropy production is nonnegative and reaches zero at the reversible ceiling.
+- result:
+  - approximate: 0 J
+- interpretation: No work leaves; all 200 J goes to the cold reservoir and total reservoir entropy increases.
+- independent check:
+  - method: Use independent rational arithmetic for efficiency and the first-law energy balance; derive total reservoir entropy change from Q_c/T_c − Q_h/T_h rather than the simplified runtime production formula.
+  - expected: 0
+- limits: Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure.
+- preset:
+  - reversibleFraction: 0
+  - hotTemperature: 600
+  - coldTemperature: 300
+  - heatInput: 200
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent human review pending
+  - external source refs:
+    []
+- conditions to check:
+  - Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure.
+
+## Written exploration recipe
+
+- component id: component:heat-engine-efficiency
+- renderer id: heat-engine-efficiency-visual-model
+- renderer version: 1
+- model id: heat-engine-efficiency-visual-model
+- model revision: 1
+- expression id: ast:heat-engine-efficiency:expression
+- interaction status: implemented
+- description: A model engine absorbs heat from a hot reservoir and completes a cycle. Some energy leaves as work; the rest goes to a cold reservoir. Move the chosen fraction of the reversible ceiling and keep track of all three per-cycle energies on one scale.
+- controls:
+  - Item:
+    - id: reversibleFraction
+    - type: number
+    - default: 0.6
+    - min: 0
+    - max: 1
+    - step: 0.01
+  - Item:
+    - id: hotTemperature
+    - type: number
+    - default: 600
+    - min: 400
+    - max: 800
+    - step: 5
+  - Item:
+    - id: coldTemperature
+    - type: number
+    - default: 300
+    - min: 250
+    - max: 350
+    - step: 2
+  - Item:
+    - id: heatInput
+    - type: number
+    - default: 200
+    - min: 100
+    - max: 400
+    - step: 5
+- expected cases:
+  - Item:
+    - input:
+      - reversibleFraction: 0.6
+      - hotTemperature: 600
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: valid
+    - output: 60.0
+  - Item:
+    - input:
+      - reversibleFraction: 1
+      - hotTemperature: 600
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: valid
+    - output: 100.0
+  - Item:
+    - input:
+      - reversibleFraction: 0
+      - hotTemperature: 600
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - reversibleFraction: 1
+      - hotTemperature: 800
+      - coldTemperature: 250
+      - heatInput: 400
+    - status: valid
+    - output: 275.0
+  - Item:
+    - input:
+      - reversibleFraction: 0.75
+      - hotTemperature: 500
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: valid
+    - output: 60.0
+  - Item:
+    - input:
+      - reversibleFraction: 0.5
+      - hotTemperature: 400
+      - coldTemperature: 350
+      - heatInput: 100
+    - status: valid
+    - output: 6.25
+  - Item:
+    - input:
+      - reversibleFraction: 1
+      - hotTemperature: 400
+      - coldTemperature: 350
+      - heatInput: 100
+    - status: valid
+    - output: 12.5
+  - Item:
+    - input:
+      - reversibleFraction: 0
+      - hotTemperature: 800
+      - coldTemperature: 250
+      - heatInput: 400
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - reversibleFraction: 0.9999999999999999
+      - hotTemperature: 600
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: valid
+    - output: 99.99999999999999
+  - Item:
+    - input:
+      - reversibleFraction: 1e-06
+      - hotTemperature: 600
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: valid
+    - output: 9.999999999999999e-05
+  - Item:
+    - input:
+      - reversibleFraction: 1e-20
+      - hotTemperature: 600
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: precision_failure
+  - Item:
+    - input:
+      - reversibleFraction: 5e-324
+      - hotTemperature: 600
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: precision_failure
+  - Item:
+    - input:
+      - reversibleFraction: 1.1
+      - hotTemperature: 600
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - reversibleFraction: 0.6
+      - hotTemperature: 350
+      - coldTemperature: 300
+      - heatInput: 200
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - reversibleFraction: 0.6
+      - hotTemperature: 600
+      - coldTemperature: 0
+      - heatInput: 200
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - reversibleFraction: 0.6
+      - hotTemperature: 600
+      - coldTemperature: 300
+      - heatInput: 0
+    - status: invalid_parameters
+- compute: For the declared two-reservoir cycle, the Carnot efficiency is an upper bound determined by absolute temperatures. An original parameter selects a fraction of that bound. Multiplying efficiency by absorbed heat gives work per cycle; subtracting work gives rejected heat. Total reservoir entropy production is nonnegative and reaches zero at the reversible ceiling.
+- numeric tolerance: 1e-10
+- invariants:
+  - Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure.
+  - Stories, formulas, views, pins and data alternatives use the same evaluated state.
+- limits:
+  - Hot-reservoir temperature is 400–800 K, cold-reservoir temperature is 250–350 K, and absorbed heat is 100–400 J per cycle. The hypothetical efficiency is r times the Carnot bound with 0≤r≤1. This is an energy ledger, not a time-resolved mechanism or measured engine law. Reservoir entropy production is measured per cycle in J/K; the cyclic engine has zero net entropy change. Joules per cycle are energy, not power. A positive work contribution lost at the numerical ledger scale is reported as a precision failure.
+- fallback: Pause to read the quantities. Worked steps, the graph, model-data table and searchable definitions provide text and numeric alternatives.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+- mode: quantitative
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:thermal-dynamics:heat-engine-efficiency. [Mathcards · Original heat-engine efficiency and its ceiling](). Locator: content/cards/heat-engine-efficiency.json. Verification: unverified-offline. Rights: Original explanations, numerical scenarios and code-native diagrams; no source exercise or illustration reproduced.

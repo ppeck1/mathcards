@@ -96,6 +96,20 @@ duplicated when the empty state already provides one.
 
 ## Mathematics, representations and the shared host
 
+`thermal-dynamics.js` and `neural-dynamics.js` add bounded conduction, engine,
+passive-voltage and synaptic-current experiments. Stories, previews, reference
+entries and independent Python oracles remain separate family files. Inputs
+and intermediate/output quantities share the existing calculation and focus
+contracts. No family owns an animation clock. A temperature profile does not
+claim to depend on conductivity when its boundary temperatures are fixed;
+synaptic current is explicitly inward-positive at a held driving difference.
+
+The book inventory compiler accepts explicit `quantitative_extensions` on a
+guide's crosswalk row. Each extension must name an actual quantitative card and
+its own scope boundary. It appends links in the generated subject data without
+rewriting frozen guide fields, changing lesson status or promoting attributed
+book evidence. The guide authoring check continues to protect its original scope.
+
 `src/model-registry.js` selects a trusted provider by a stable slug. A provider
 supplies `has`, `defaults`, `controls`, `specs`, `validateParams`, `evaluate`,
 `curveValue` and `render`. Parameter validation, domain failures and arithmetic

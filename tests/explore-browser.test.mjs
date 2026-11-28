@@ -223,7 +223,7 @@ test('Explore overview presents all eight atlas sections and renders only six st
   );
   assert.equal(f.queries.length, 0);
   assert.equal(f.navigations.length, 0, 'Mounting does not rewrite the current route.');
-  assert.match(f.host.innerHTML, /Browse all 359 ideas/);
+  assert.match(f.host.innerHTML, /Browse all 363 ideas/);
   assert.match(f.host.innerHTML, /more than one section/);
   assert.equal((f.host.innerHTML.match(/role="status"/g) || []).length, 1);
   f.controller.destroy();
@@ -476,7 +476,21 @@ test('expanded browse paths preserve query tokens and reject malformed paginatio
   ]);
   assert.equal(unknownTail.limit, 12);
   assert.equal(unknownTail.query, '');
-  const finalPage = fixture(Browser.stateFromPath(['browse', 'all', 'page', '30']));
+  const pageSize = 12,
+    finalPageNumber = Math.ceil(cards.length / pageSize);
+  const previousPage = fixture(
+    Browser.stateFromPath(['browse', 'all', 'page', String(finalPageNumber - 1)])
+  );
+  assert.equal(previousPage.controller.getState().limit, (finalPageNumber - 1) * pageSize);
+  assert.equal(previousPage.rendered.length, (finalPageNumber - 1) * pageSize);
+  assert.ok(
+    previousPage.rendered.length < cards.length,
+    'The previous page leaves a partial page.'
+  );
+  previousPage.controller.destroy();
+  const finalPage = fixture(
+    Browser.stateFromPath(['browse', 'all', 'page', String(finalPageNumber)])
+  );
   assert.equal(finalPage.controller.getState().limit, cards.length);
   assert.equal(finalPage.rendered.length, cards.length);
   const before = finalPage.body.innerHTML;
@@ -488,7 +502,13 @@ test('expanded browse paths preserve query tokens and reject malformed paginatio
   );
   assert.equal(finalPage.navigations.length, 0);
   finalPage.controller.destroy();
-  for (const limit of [Infinity, Number.MAX_VALUE, 372, 12000]) {
+  for (const limit of [
+    Infinity,
+    Number.MAX_VALUE,
+    finalPageNumber * pageSize + 1,
+    (finalPageNumber + 1) * pageSize,
+    12000
+  ]) {
     const f = fixture({ mode: 'list', limit });
     assert.equal(f.controller.getState().limit, 12, String(limit));
     assert.equal(f.rendered.length, 12, String(limit));

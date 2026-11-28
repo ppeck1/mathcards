@@ -30,6 +30,29 @@ def unique(records, label):
     return set(ids)
 
 
+def quantitative_extensions(link, cards):
+    """Add bounded experiments without rewriting a frozen guide's attribution."""
+    extensions = link.get('quantitative_extensions', [])
+    if not isinstance(extensions, list):
+        raise ValueError('Quantitative extensions must be a list')
+    added, notes = [], []
+    seen = set(link['cards'])
+    for extension in extensions:
+        if not isinstance(extension, dict) or set(extension) != {'card', 'scope_note'}:
+            raise ValueError('An extension needs only a card and scope boundary')
+        slug, note = extension['card'], extension['scope_note']
+        if not isinstance(slug, str) or slug not in cards or slug in seen:
+            raise ValueError('Unknown or duplicate quantitative extension')
+        if cards[slug]['interactive'].get('mode', 'quantitative') != 'quantitative':
+            raise ValueError('A quantitative extension must link an executable experiment')
+        if link['status'] == 'planned' or not isinstance(note, str) or not note.strip():
+            raise ValueError('An extension needs an existing introduction and a scope boundary')
+        seen.add(slug)
+        added.append(slug)
+        notes.append(note.strip())
+    return added, notes
+
+
 def compile_inventory(root=ROOT):
     raw = (root / INVENTORY).read_bytes()
     inventory = json.loads(raw.decode('utf-8-sig'))
@@ -52,6 +75,7 @@ def compile_inventory(root=ROOT):
     link_map = {row['concept_id']: row for row in links}
     cards = [json.loads(path.read_text(encoding='utf-8')) for path in (root/'content/cards').glob('*.json')]
     available = {card['slug'] for card in cards}
+    card_map = {card['slug']: card for card in cards}
     rows = []
     mappings = 0
     confirmed = 0
@@ -85,11 +109,12 @@ def compile_inventory(root=ROOT):
             raise ValueError('Planned rows have no lessons; introductions and precursors require lessons')
         if not link.get('scope_note', '').strip():
             raise ValueError('Every mapping needs a scope boundary')
+        additions, extension_notes = quantitative_extensions(link, card_map)
         rows.append({
             'id': concept['id'], 'label': concept['label'],
             'subjects': concept['domain_ids'], 'evidence': evidence,
-            'status': link['status'], 'cards': link['cards'],
-            'scopeNote': link['scope_note'],
+            'status': link['status'], 'cards': [*link['cards'], *additions],
+            'scopeNote': ' '.join([link['scope_note'], *extension_notes]),
         })
     actual = {'books': len(books), 'domains': len(subjects),
               'distinct_concept_labels': len(concepts), 'book_topic_mappings': mappings,

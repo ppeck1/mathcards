@@ -1,5 +1,14 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Add four quantitative experiments in thermal and neural dynamics: steady wall
+  conduction, heat-engine efficiency, passive voltage relaxation and synaptic
+  decay. Reuse the shared story/playground hosts, readable values and separate
+  Geometry/Graph views; add twenty worked examples, independent numerical
+  references, physical previews and scoped terms/units. Preserve the supplied
+  book evidence and frozen guides through explicit quantitative extensions.
+  General textbook equation references are checked; independent lesson, device
+  and exact-edition review remain open. Keep the expanded branch local.
+
 - Replace the whole-atlas empty-search dead end with one effective clear action;
   retain query-preserving broadening for narrower searches. Share lesson target
   resolution and reveal/focus across direct links, current-section revisits and
