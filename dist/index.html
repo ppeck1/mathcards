@@ -418,6 +418,14 @@ body {
 .readable-math math.tml-display, .equation math.tml-display { width: max-content; min-width: 100%; margin-block: .3em; }
 .dossier, .dossier section { min-width: 0; }
 
+/* Property derivations retain their full MathML without widening the lesson. */
+.dossier .property > p:has(> math.tml-display) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-block: .25em;
+}
+
 /* Experience layer. Mathematical models and scene renderers are independent of this skin. */
 :root {
   --paper: #f4f5ef;
@@ -1535,8 +1543,8 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 .page-head-compact .card-options .actions{padding:8px 0}
 @media(min-width:761px){
  .life-story-host[data-presentation=compact] .life-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:end}
- .life-story-host[data-presentation=compact] .life-variable{grid-column:1;grid-row:1;margin-bottom:0}
- .life-story-host[data-presentation=compact] .life-playback{grid-column:2;grid-row:1;margin:0 0 7px}
+ .life-story-host[data-presentation=compact] .life-variable{grid-column:1;grid-row:auto;margin-bottom:0}
+ .life-story-host[data-presentation=compact] .life-playback{grid-column:2;grid-row:auto;margin:0 0 7px}
  .life-story-host[data-presentation=compact] .life-hint,.life-story-host[data-presentation=compact] .life-actions{grid-column:1/-1}
 }
 @media(max-width:760px){
@@ -29643,7 +29651,16 @@ root.AtlasLocalCompletionData=data;
 })(typeof globalThis!=='undefined'?globalThis:this,function(Legacy,Everyday,Discovery,Frontier,Foundations,Linear,Workflows,Calculus,LocalChange,Gaps,DataIteration,BookFoundations,Reasoning,Structures,ChanceInformation,InformationLinks,Computation,Inference,Systems,Numbers,SpaceModels,DynamicsModels,AlgebraModels,AlgorithmModels,DistributionModels,AnalysisModels,DiscreteModels,EstimationModels,SamplingModels,DesignModels,ComparisonModels,NumberExtensions,GeometryExtensions,NumberInsights,PlaneGeometry,SpatialInsights,NeuralBridges,InformationBridges,PhysicsBridges,LocalCompletion,EssentialNumber,EssentialSpace,EssentialChange,MeasurementGeometry,MeasurementModels,Duel,Strategy,ThermalDynamics,NeuralDynamics){
   'use strict';
   const providers=[Legacy,Everyday,Discovery,Frontier,Foundations,Linear,Workflows,Calculus,LocalChange,Gaps,DataIteration,BookFoundations,Reasoning,Structures,ChanceInformation,InformationLinks,Computation,Inference,Systems,Numbers,SpaceModels,DynamicsModels,AlgebraModels,AlgorithmModels,DistributionModels,AnalysisModels,DiscreteModels,EstimationModels,SamplingModels,DesignModels,ComparisonModels,NumberExtensions,GeometryExtensions,NumberInsights,PlaneGeometry,SpatialInsights,NeuralBridges,InformationBridges,PhysicsBridges,LocalCompletion,EssentialNumber,EssentialSpace,EssentialChange,MeasurementGeometry,MeasurementModels,Duel,Strategy,ThermalDynamics,NeuralDynamics].filter(Boolean);
-  const provider=slug=>providers.find(model=>model.has(slug));
+  // Installed families are fixed. Reuse a successful owner without repeating
+  // every family's lookup for defaults, validation, evaluation and rendering.
+  // Misses stay uncached so a provider can recognize a previously unknown slug.
+  const owners=new Map();
+  const provider=slug=>{
+    if(owners.has(slug))return owners.get(slug);
+    const model=providers.find(candidate=>candidate.has(slug));
+    if(model)owners.set(slug,model);
+    return model;
+  };
   const api={has:slug=>!!provider(slug),isLegacy:slug=>!!Legacy?.has(slug),isDiscovery:slug=>!!(Discovery?.has(slug)||Frontier?.has(slug)||Foundations?.has(slug)||Linear?.has(slug)||Workflows?.has(slug)||Calculus?.has(slug)||LocalChange?.has(slug)||Gaps?.has(slug)||DataIteration?.has(slug)||BookFoundations?.has(slug)||Reasoning?.has(slug)||Structures?.has(slug)||ChanceInformation?.has(slug)||InformationLinks?.has(slug)||Computation?.has(slug)||Inference?.has(slug)||Systems?.has(slug)||Numbers?.has(slug)||SpaceModels?.has(slug)||DynamicsModels?.has(slug)||AlgebraModels?.has(slug)||AlgorithmModels?.has(slug)||DistributionModels?.has(slug)||AnalysisModels?.has(slug)||DiscreteModels?.has(slug)||EstimationModels?.has(slug)||SamplingModels?.has(slug)||DesignModels?.has(slug)||ComparisonModels?.has(slug)||NumberExtensions?.has(slug)||GeometryExtensions?.has(slug)||NumberInsights?.has(slug)||PlaneGeometry?.has(slug)||SpatialInsights?.has(slug)||NeuralBridges?.has(slug)||InformationBridges?.has(slug)||PhysicsBridges?.has(slug)||LocalCompletion?.has(slug)||EssentialNumber?.has(slug)||EssentialSpace?.has(slug)||EssentialChange?.has(slug)||MeasurementGeometry?.has(slug)||MeasurementModels?.has(slug)||Duel?.has(slug)||Strategy?.has(slug)||ThermalDynamics?.has(slug)||NeuralDynamics?.has(slug))};
   for(const method of ['defaults','controls','specs','validateParams','evaluate','curveValue','render'])api[method]=(slug,...args)=>{
     const model=provider(slug);if(!model)throw new RangeError('Unknown model: '+slug);return model[method](slug,...args);
@@ -58644,6 +58661,8 @@ return Object.freeze({all:()=>stories.slice(),forSlug:slug=>stories.find(story=>
       eyebrow: 'A measured thermal ledger',
       presentation: {
         compact: true,
+        sceneReadout: false,
+        resultLabel: slug === 'heat-conduction' ? 'Heat-transfer rate' : 'Work per cycle',
         controlHint:
           'Change one physical input. Follow its formula into the wall, reservoir or energy mark.'
       },
@@ -59725,6 +59744,9 @@ return Object.freeze({all:()=>stories.slice(),forSlug:slug=>stories.find(story=>
   // neither evaluate accessors nor turn authored formula strings into code.
   function copy(value, active = new Set(), retained = null) {
     if (value === null || typeof value !== 'object') return value;
+    // Only registration supplies this cache. A retained branch has already
+    // passed every descriptor check and is deeply immutable in this realm.
+    if (retained?.has(value)) return value;
     if (!Array.isArray(value) && !record(value)) fail('Module data must contain plain objects and arrays.');
     if (active.has(value)) fail('Module data cannot contain cycles.');
     active.add(value);
@@ -59791,6 +59813,7 @@ return Object.freeze({all:()=>stories.slice(),forSlug:slug=>stories.find(story=>
 
   function createRegistry() {
     const modules = new Map();
+    const retained = new WeakSet();
 
     function validate(definition, input, keys) {
       if (!record(input)) return invalid({}, 'Parameters must be a plain object.');
@@ -59816,7 +59839,7 @@ return Object.freeze({all:()=>stories.slice(),forSlug:slug=>stories.find(story=>
 
     function register(input) {
       if (!record(input)) fail('A module definition must be a plain object.');
-      const retained = new WeakSet(), definition = copy(input, new Set(), retained);
+      const definition = copy(input, new Set(), retained);
       if (!idOK(definition.id)) fail('A module id must be a safe lower-case slug.');
       if (modules.has(definition.id)) throw new RangeError('Module already registered: ' + definition.id);
       if (!text(definition.version) || !text(definition.title)) fail('A module needs a version and title.');
@@ -61297,17 +61320,21 @@ return freeze(data);
   };
   function symbolKeys(id,token){
     if(typeof id!=='string'||typeof token!=='string')return[];
-    const module=registry.get(id);
+    const module=get(id);
     if(module?.symbols&&Object.prototype.hasOwnProperty.call(module.symbols,token))return module.symbols[token];
     return Symbols?.keysFor(id,token)||[];
   }
+  const factories=new Map(),order=new Set(),installing=new Set();
   for(const id of ids){
+    if(order.has(id))throw new RangeError('Module already registered: '+id);
+    order.add(id);
+    factories.set(id,()=>{
     const old=legacy[id],card=Catalog?.cards?.find(c=>c.slug===id),meta=old||D.specs(id);
     const controls=old?.controls||D.controls(id).map(field=>({...field,type:field.type||'number'}));
     const sweeps=meta.sweeps||controls.filter(field=>field.type==='number').map(({key,label,min,max})=>({key,label,min,max}));
     const primary=meta.axis||sweeps[0].key;
     const viewIds=old?['geometry','spatial','graph']:(meta.views||['geometry','graph']);
-    registry.register({
+    return registry.register({
       id,version:String(card?.interactive.model_revision||'1'),title:card?.title||meta.title,expression:meta.expression,unit:meta.unit||'',
       presentationKind:meta.presentationKind||'quantitative',interactionHint:meta.interactionHint||'Grab a glowing handle · arrow keys work too',defaults:()=>M.defaults(id),validateParams:p=>M.validateParams(id,p),evaluate:p=>M.evaluate(id,p),controls,sweeps,ports:Ports.forModule(id),
       views:viewIds.map(view=>({id:view,label:meta.viewLabels?.[view]||({geometry:'◈ Geometry',spatial:'⬡ 3D space',graph:'⌁ Graph'})[view],camera:view==='spatial',inspector:!(id==='fractal-geometry'&&view==='graph'),render:(p,context)=>(view==='spatial'&&old?S:view==='graph'&&Graphs.has(id)?Graphs:V).render(id,p,{...context,id:context.id||context.slot||id,view})})),
@@ -61321,8 +61348,40 @@ return freeze(data);
       validateInspectorState:state=>SceneTools?.supported(id)?SceneTools.validateState(id,state):Inspector.validateState(id,state),
       replay: meta.replay||(id==='chaos-theory'?{key:'generation',from:0,to:36,mode:'once'}:null)
     });
+    });
   }
-  return Object.freeze({...registry,symbolKeys});
+  function get(id){
+    const factory=factories.get(id);
+    if(!factory)return registry.get(id);
+    if(installing.has(id))throw new Error('Module materialization is already in progress: '+id);
+    installing.add(id);
+    try{
+      const definition=factory();
+      // A synchronous callback may explicitly unregister this pending module.
+      // Do not expose the late result or restore its removed declaration.
+      if(factories.get(id)!==factory||!order.has(id)){
+        registry.unregister(id);
+        return undefined;
+      }
+      factories.delete(id);
+      return definition;
+    }finally{installing.delete(id);}
+  }
+  function installAll(){for(const id of order)get(id);}
+  function register(input){
+    installAll();
+    if(installing.size)throw new Error('Cannot register modules during module materialization.');
+    const definition=registry.register(input);
+    order.add(definition.id);
+    return definition;
+  }
+  function unregister(id){
+    const pending=factories.delete(id),registered=registry.unregister(id),declared=order.delete(id);
+    return pending||registered||declared;
+  }
+  function list(){installAll();return Object.freeze([...order].map(id=>registry.get(id)));}
+  function createInstance(id,options={}){get(id);return registry.createInstance(id,options);}
+  return Object.freeze({...registry,register,get,has:id=>order.has(id),list,unregister,createInstance,symbolKeys});
 });
 
 /* A finite numeric slice of a registered model. No DOM, clocks, or formula parsing. */
@@ -64768,10 +64827,10 @@ return freeze(data);
   function formulaLiteral(text,nextRole,moving){return moving&&['intermediate','output'].includes(nextRole)?text.replace(/=\s*$/,value=>value.replace('=','≈')):text;}
   function presentation(story){
     const compact=!!story.presentation?.compact;
-    return Object.freeze({compact,sceneReadout:compact,sceneControl:!compact,stepNavigation:!compact,timeline:!compact,replay:!compact});
+    return Object.freeze({compact,sceneReadout:compact&&story.presentation?.sceneReadout!==false,sceneControl:!compact,stepNavigation:!compact,timeline:!compact,replay:!compact});
   }
   function sceneOptions(story,width){return {view:story.presentation?.stage==='spatial'?'spatial':story.view||'geometry',compact:Number.isFinite(width)&&width>0&&width<480,sceneControl:presentation(story).sceneControl,...(story.presentation?.stage==='spatial'?{storyStage:'spatial',stageReference:story.parameters,...(Number.isFinite(width)&&width>0?{storyWidth:width}:{})}:{})};}
-  function markup(story,params,references=''){
+  function markup(story,params,references='',assumptions=story.assumptions||[]){
     const policy=presentation(story),compact=policy.compact;
     const steps='<ol class="life-steps">'+story.steps.map((s,i)=>'<li><button type="button" data-step="'+i+'" aria-label="Show step '+(i+1)+': '+esc(s.title)+'"><span class="life-step-number">0'+(i+1)+'</span><strong>'+esc(s.title)+'</strong><span aria-hidden="true">↗</span></button><p data-body="'+i+'"></p><div class="life-formula" data-formula="'+i+'"></div></li>').join('')+'</ol>';
     const answer='<div class="life-answer" aria-live="off">'+(compact?'':'<span class="life-answer-value"></span>')+'<span class="life-answer-note"></span></div>';
@@ -64779,7 +64838,7 @@ return freeze(data);
     const variables=story.variables.map(v=>'<label class="life-variable">'+esc(v.label)+' <span><b data-variable-value="'+esc(v.key)+'"></b> '+esc(v.unit)+'</span><input type="range" data-story-param="'+esc(v.key)+'" min="'+v.min+'" max="'+v.max+'" step="'+(v.discrete?esc(v.step||1):'any')+'" value="'+params[v.key]+'" aria-label="'+esc(v.label)+'"></label>').join('');
     const choices=(story.choices||[]).map(choice=>'<label class="life-choice">'+esc(choice.label)+'<select data-story-choice="'+esc(choice.key)+'">'+choice.options.map(option=>'<option value="'+esc(option.value)+'" '+(params[choice.key]===option.value?'selected':'')+'>'+esc(option.label)+'</option>').join('')+'</select></label>').join('');
     const stageControls=story.presentation?.stage==='spatial'?'<label class="life-camera">Viewing angle <input type="range" min="0" max="100" step="1" value="65" data-stage-camera aria-label="Viewing angle, changes the view only"><span>Turn the view; mathematical values stay fixed.</span></label>':'';
-    return '<div class="life-heading"><p class="eyebrow">'+esc(story.presentation?.eyebrow||'A REAL-WORLD STORY · TRY IT AS YOU READ')+'</p><h2>'+esc(story.title)+'</h2>'+(compact?'':'<p>'+esc(story.summary)+'</p>')+'</div><div class="life-layout"><div class="life-copy"><p class="life-context">'+esc(story.context)+'</p>'+(story.presentation?.guided?'<div class="guided-case-context"><strong data-case-title></strong><p data-case-given></p></div>':'')+'<h3 class="life-question">'+esc(story.question)+'</h3>'+worked+'<details class="life-assumptions"><summary>'+esc(story.presentation?.guided?'Conditions behind the general rule':'What this story assumes')+'</summary><ul>'+story.assumptions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="fine">'+esc(story.presentation?.guided?'Some worked cases intentionally change a condition. Check the selected givens and reasoning before applying the general rule.':'An illustrative scenario with chosen values.')+'</p><p class="fine">References for the underlying rules:<br>'+references+'</p></details></div><div class="life-view"><div class="life-stage-wrap"><div class="life-stage-header"><span><i class="live-dot"></i> '+esc(story.eyebrow)+'</span><span data-running>READY TO PLAY</span></div><div class="life-scene"></div>'+(policy.sceneReadout?'':'<div class="life-readout"><span data-input></span><strong data-result></strong></div>')+'</div><div class="life-controls">'+choices+variables+stageControls+'<div class="life-playback"><button class="button" type="button" data-play>'+(story.presentation?.playLabel||(compact?'Play change':'Play whole story'))+' <span aria-hidden="true">▶</span></button>'+(policy.replay?'<button class="button secondary" type="button" data-replay>Start again ↺</button>':'')+(policy.timeline?'<span data-progress>0%</span>':'')+'</div>'+(policy.timeline?'<label class="life-timeline-label">Story timeline<input type="range" min="0" max="1" step="any" value="0" data-timeline aria-label="Story timeline"></label>':'')+'<p class="life-hint">'+esc(story.presentation?.controlHint||'Drag to follow the highlighted variable. Tap a colored value in the explanation to find its mark in the scene.')+'</p><div class="life-actions"><button class="text-link" type="button" data-explore>Explore these values in the playground ↓</button><button class="text-link" type="button" data-keep>Keep this moment ↗</button></div></div></div></div>';
+    return '<div class="life-heading"><p class="eyebrow">'+esc(story.presentation?.eyebrow||'A REAL-WORLD STORY · TRY IT AS YOU READ')+'</p><h2>'+esc(story.title)+'</h2>'+(compact?'':'<p>'+esc(story.summary)+'</p>')+'</div><div class="life-layout"><div class="life-copy"><p class="life-context">'+esc(story.context)+'</p>'+(story.presentation?.guided?'<div class="guided-case-context"><strong data-case-title></strong><p data-case-given></p></div>':'')+'<h3 class="life-question">'+esc(story.question)+'</h3>'+worked+'<details class="life-assumptions"><summary>'+esc(story.presentation?.guided?'Conditions behind the general rule':'What this story assumes')+'</summary><ul>'+assumptions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="fine">'+esc(story.presentation?.guided?'Some worked cases intentionally change a condition. Check the selected givens and reasoning before applying the general rule.':'An illustrative scenario with chosen values.')+'</p><p class="fine">References for the underlying rules:<br>'+references+'</p></details></div><div class="life-view"><div class="life-stage-wrap"><div class="life-stage-header"><span><i class="live-dot"></i> '+esc(story.eyebrow)+'</span><span data-running>READY TO PLAY</span></div><div class="life-scene"></div>'+(policy.sceneReadout?'<p class="sr-only life-current-reading">'+(story.presentation?.guided?'Current explanation stage: ':'Current result: ')+'<span data-result></span></p>':'<div class="life-readout"><span data-input></span><strong data-result></strong></div>')+'</div><div class="life-controls">'+choices+variables+stageControls+'<div class="life-playback"><button class="button" type="button" data-play>'+(story.presentation?.playLabel||(compact?'Play change':'Play whole story'))+' <span aria-hidden="true">▶</span></button>'+(policy.replay?'<button class="button secondary" type="button" data-replay>Start again ↺</button>':'')+(policy.timeline?'<span data-progress>0%</span>':'')+'</div>'+(policy.timeline?'<label class="life-timeline-label">Story timeline<input type="range" min="0" max="1" step="any" value="0" data-timeline aria-label="Story timeline"></label>':'')+'<p class="life-hint">'+esc(story.presentation?.controlHint||'Drag to follow the highlighted variable. Tap a colored value in the explanation to find its mark in the scene.')+'</p><div class="life-actions"><button class="text-link" type="button" data-explore>Explore these values in the playground ↓</button><button class="text-link" type="button" data-keep>Keep this moment ↗</button></div></div></div></div>';
   }
   function mount(host,options){
     const story=options.story,slug=story.slug,timeline=story.timeline,variable=story.variables.find(v=>v.key===timeline.key),params=parametersAt(story,0);
@@ -64787,12 +64846,14 @@ return freeze(data);
     const P=globalThis.AtlasPlayground,Motion=globalThis.AtlasMotion,Input=globalThis.AtlasSceneInput,Readable=globalThis.AtlasReadableValues,Links=globalThis.AtlasStoryLinks,Journey=globalThis.AtlasStoryJourney,Flow=globalThis.AtlasCalculationFlow;
     const link=Links.forSlug(slug),pacer=Readable.createPacer(),installedModule=globalThis.AtlasModules?.get(slug);
     const media=matchMedia('(prefers-reduced-motion: reduce)');
-    const references=(options.sources||[]).filter(source=>story.sourceRefs.includes(source.id)&&/^https:\/\//.test(source.url)).map(source=>'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+' ↗</a>').join('<br>');
+    const sourceRefs=Array.isArray(story.sourceRefs)?story.sourceRefs:Array.isArray(options.sourceRefs)?options.sourceRefs:[];
+    const references=(options.sources||[]).filter(source=>sourceRefs.includes(source.id)&&/^https:\/\//.test(source.url)).map(source=>'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+' ↗</a>').join('<br>');
     let destroyed=false,playing=false,clock=null,last=null,progress=0,playProgress=0,phase=0,display={...params},stageCamera=.65;
     let activeStep=0,focus=story.steps[0].focus||'reference',followProgress=false,displaySettled=true,interacting=false;
     let playKind='whole',stepRun=null,selectedQuantity=null,calculation=null,inspector=null,semanticKeys=[];
     const unit=story.unit??(slug==='derivative'?'m/s':slug==='function-composition'?'m²':slug==='real-logarithm'?'stops':slug==='ratio-scale'?'g':slug==='linear-model'?'L':'px');
-    host.innerHTML=markup(story,params,references);
+    const assumptions=Array.isArray(story.assumptions)?story.assumptions:Array.isArray(options.assumptions)?options.assumptions:[];
+    host.innerHTML=markup(story,params,references,assumptions);
     const scene=host.querySelector('.life-scene'),play=host.querySelector('[data-play]');
     const policy=presentation(story),compact=policy.compact,spatialStage=story.presentation?.stage==='spatial';if(spatialStage)host.dataset.storyStage='spatial';else delete host.dataset.storyStage;host.dataset.guided=String(!!story.presentation?.guided);host.dataset.presentation=compact?'compact':'full';
     const connection=document.createElement('div');connection.className='life-connection';
@@ -64856,8 +64917,8 @@ return freeze(data);
       if(!showText)return;
       inspector?.update(p,reading);
       const values=Scenes.values(slug,p);if(story.presentation?.guided){Readable.writeText(host.querySelector('[data-case-title]'),values.caseTitle);Readable.writeText(host.querySelector('[data-case-given]'),values.caseGiven);for(const part of guidedFormulas){const value=values[part.key];if(typeof value==='string'&&part.value!==value){part.node.innerHTML=globalThis.AtlasMathDisplay.formula(value);part.value=value;}}}calculation?.update(values,reading);const current=Readable.format(Scenes.primaryValue(slug,p),reading)+' '+unit;
-      if(!policy.sceneReadout)Readable.writeText(host.querySelector('[data-input]'),variable.symbol+(settled?' = ':' ≈ ')+Readable.format(p[variable.key],reading)+' '+variable.unit);
-      if(!policy.sceneReadout)Readable.writeText(host.querySelector('[data-result]'),(settled?'':'≈ ')+current);
+      if(!policy.sceneReadout)Readable.writeText(host.querySelector('[data-input]'),story.presentation?.resultLabel||variable.symbol+(settled?' = ':' ≈ ')+Readable.format(p[variable.key],reading)+' '+variable.unit);
+      Readable.writeText(host.querySelector('[data-result]'),(settled?'':'≈ ')+current);
       formulaText.forEach(part=>{if(part.hasValue)return;const value=Readable.mathLiteral(formulaLiteral(part.text,part.nextRole,!settled));if(part.node.nodeValue!==value)part.node.nodeValue=value;});
       tokens.forEach(token=>{
         const raw=Object.hasOwn(values,token.key)?values[token.key]:undefined,options=token.quantity?.precision?{settled:true,precision:token.quantity.precision}:reading;
@@ -71932,36 +71993,56 @@ return freeze(data);
       throw new TypeError('Unsupported prebuilt math index. Rebuild the application.');
     const entries = data.entries;
     const bySlug = new Set(data.cardSlugs);
-    const byId = new Map(entries.map(entry => [entry.id, entry]));
+    const byId = new Map(
+      entries.map(entry => {
+        if (!Array.isArray(entry?.aliases) || !Array.isArray(entry.usedBy))
+          throw new TypeError('Unsupported prebuilt math index entry. Rebuild the application.');
+        for (const usage of entry.usedBy) {
+          if (!Array.isArray(usage?.contexts))
+            throw new TypeError('Unsupported prebuilt math index entry. Rebuild the application.');
+          for (const context of usage.contexts)
+            if (context == null)
+              throw new TypeError(
+                'Unsupported prebuilt math index entry. Rebuild the application.'
+              );
+        }
+        return [entry.id, entry];
+      })
+    );
     const categoryList = categories
       .map(([id, title]) =>
         freeze({ id, title, count: entries.filter(entry => entry.category === id).length })
       )
       .filter(category => category.count);
     const categoryIds = new Set(categoryList.map(item => item.id));
-    const rows = entries.map((entry, index) => {
+    let cachedRows = null;
+    function searchRows() {
+      if (cachedRows) return cachedRows;
       // Search needs a meaning's text once. Keep every canonical use/context,
-      // while avoiding repeated normalization and temporary arrays for copies.
-      const meanings = new Set();
-      for (const usage of entry.usedBy)
-        for (const context of usage.contexts) meanings.add(context.meaning);
-      return {
-        entry,
-        index,
-        title: fold(entry.title),
-        aliases: entry.aliases.map(fold),
-        text: fold(
-          [
-            entry.title,
-            entry.definition,
-            entry.readAs,
-            ...entry.aliases,
-            ...entry.symbols,
-            ...meanings
-          ].join(' ')
-        )
-      };
-    });
+      // but prepare this derived text only when a search is first requested.
+      cachedRows = entries.map((entry, index) => {
+        const meanings = new Set();
+        for (const usage of entry.usedBy)
+          for (const context of usage.contexts) meanings.add(context.meaning);
+        return {
+          entry,
+          index,
+          title: fold(entry.title),
+          aliases: entry.aliases.map(fold),
+          text: fold(
+            [
+              entry.title,
+              entry.definition,
+              entry.readAs,
+              ...entry.aliases,
+              ...entry.symbols,
+              ...meanings
+            ].join(' ')
+          )
+        };
+      });
+      return cachedRows;
+    }
     let cachedSymbols = null;
     // This projection is prepared only when the reference is opened. It reads
     // the inert index, never scans cards, and preserves literal case/variants.
@@ -72027,6 +72108,7 @@ return freeze(data);
       return typeof id === 'string' ? byId.get(id) || null : null;
     }
     function search(query = '', options = {}) {
+      const rows = searchRows();
       const raw = typeof query === 'string' ? query.trim().slice(0, 240) : '',
         q = fold(raw),
         category = categoryIds.has(options.category) ? options.category : 'all',
@@ -72702,7 +72784,15 @@ globalThis.AtlasMathIndexData = JSON.parse("{\"formatVersion\":1,\"cardSlugs\":[
   let nextId=0;
   function create({cards=[],index,atlas,subjects}={}){
     if(!Array.isArray(cards)||!index||typeof index.search!=='function')throw new TypeError('Search needs cards and a definition index.');
-    const cardRows=cards.map(card=>({card,title:words(card.title),aliases:(card.aliases||[]).map(words),text:words([card.title,card.purpose,card.meaning,...(card.aliases||[]),...(card.branches||[]),...textValues(card.definition),...textValues(card.grammar?.symbols),...(card.examples||[]).flatMap(example=>[example.title,example.setting,example.interpretation])].join(' '))}));
+    let cachedCardRows=null;
+    // The first card/all query pays this one-time text projection. Definition,
+    // map and subject lookups keep using their complete independent providers.
+    // A first combined query also prepares the reference index's lazy rows.
+    function cardRows(){
+      if(cachedCardRows)return cachedCardRows;
+      cachedCardRows=cards.map(card=>({card,title:words(card.title),aliases:(card.aliases||[]).map(words),text:words([card.title,card.purpose,card.meaning,...(card.aliases||[]),...(card.branches||[]),...textValues(card.definition),...textValues(card.grammar?.symbols),...(card.examples||[]).flatMap(example=>[example.title,example.setting,example.interpretation])].join(' '))}));
+      return cachedCardRows;
+    }
     function search(query,{kind='all',limit=100}={}){
       if(typeof query!=='string')return[];
       const raw=query.trim().slice(0,160),q=words(raw)||raw;if(!raw)return[];
@@ -72716,7 +72806,7 @@ globalThis.AtlasMathIndexData = JSON.parse("{\"formatVersion\":1,\"cardSlugs\":[
       const results=[];
       if(kind==='all'||kind==='term')for(const entry of terms)results.push({kind:'term',id:entry.id,title:entry.title,symbols:entry.symbols||[],description:entry.definition,href:'#index/'+encodeURIComponent(entry.id)+(notation?'/search/'+encodeURIComponent(raw):''),entry});
       if(kind==='all'||kind==='card'){
-        const matched=cardRows.map(row=>({row,score:notation?(symbolsInCards.has(row.card.slug)?50:0):row.title===q?100:row.aliases.includes(q)?95:row.title.includes(q)?80:tokens.every(token=>row.text.includes(token))?50:directTermCards.has(row.card.slug)?35:0})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.row.card.title.localeCompare(b.row.card.title));
+        const matched=cardRows().map(row=>({row,score:notation?(symbolsInCards.has(row.card.slug)?50:0):row.title===q?100:row.aliases.includes(q)?95:row.title.includes(q)?80:tokens.every(token=>row.text.includes(token))?50:directTermCards.has(row.card.slug)?35:0})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.row.card.title.localeCompare(b.row.card.title));
         for(const {row} of matched)results.push({kind:'card',id:row.card.slug,title:row.card.title,description:row.card.purpose||row.card.meaning||'',href:'#card/'+row.card.slug});
       }
       if((kind==='all'||kind==='area')&&atlas?.areas?.search){
@@ -74541,7 +74631,7 @@ function markLessonSection(section){
 function cardPage(slug,leaf){clearStudios();const c=bySlug(slug);if(!c)return missing();const p=getState(slug),story=LS.forSlug(slug),compact=!!story?.presentation?.compact||story?.presentation?.stage==='spatial',labFirst=story?.presentation?.playgroundFirst===true;const labMarkup='<details id="lab" class="card-playground"'+(labFirst?' open':'')+'><summary>'+esc(labFirst?'Interactive sandbox · actions, odds and replay':c.interactive.mode==='guided'?'Open the guide · stages and relationships':'Open the playground · other inputs and views')+'</summary><div data-card-playground></div></details>',storyMarkup=labFirst?'<details id="story" class="companion-story"><summary>Story and formulas · a path to this setup</summary><div class="life-story-host" data-card-story></div></details>':'<section id="story" class="life-story-host"></section>',experience=labFirst?labMarkup+storyMarkup:storyMarkup+labMarkup;main.innerHTML=exploreReturnMarkup(slug)+'<div class="page-head'+(compact?' page-head-compact':'')+'"><div><p class="eyebrow">'+esc(c.branches.join(' / '))+' <span class="badge">DRAFT</span></p><h1 id="card-title" tabindex="-1">'+esc(c.title)+'</h1>'+(compact?'':'<p>'+esc(c.purpose)+'</p>')+'</div>'+(compact?'<details class="card-options"><summary>Card options</summary>':'')+'<div class="actions"><a class="button secondary" href="#atlas/'+atlasData.pathForCard(slug).join('/')+'">Place on map ↗</a><button class="button secondary" id="compare-card">Compare ↔</button><button class="button" id="capture-top">Keep experiment ↗</button></div>'+(compact?'</details>':'')+'</div><div class="card-layout'+(compact?' card-layout-compact':'')+'">'+globalThis.AtlasLessonNavigation.markup(c,{leaf,labFirst})+'<div>'+experience+vocabulary(c)+dossier(c)+'</div></div>';
 main.querySelector('[data-explore-return]')?.addEventListener('click',returnToExplore);
 main.addEventListener('click',navigateLessonSection);activeStudios.add({destroy(){main.removeEventListener('click',navigateLessonSection);}});
-const labFold=document.getElementById('lab');let labStudio=null;function openLab(){if(!labFold.isConnected)return null;if(!labStudio){const target=labFold.querySelector('[data-card-playground]');target.innerHTML=lab(c,p,'card');labStudio=wireLab(target.querySelector('.lab'),c,p,()=>{updateAst(c,p);syncSymbol(c,p);});}labFold.open=true;return labStudio;}labFold.addEventListener('toggle',()=>{if(!labFold.isConnected)return;if(labFold.open&&!labStudio)openLab();else if(!labFold.open)labStudio?.pause?.();});const handoff=installLessonHandoff(c,openLab);if(!story||labFirst)openLab();if(story){let storyStudio=null;const storyRoot=document.getElementById('story');function mountStory(){if(storyStudio||!storyRoot.isConnected)return;const target=labFirst?storyRoot.querySelector('[data-card-story]'):storyRoot;storyStudio=L.mount(target,{story:labFirst&&M.validateParams(slug,p).valid?(LS.forParameters?.(slug,p)||story):story,sources:C.sources,onExplore:params=>{Object.assign(p,params);openLab()?.refresh();handoff('lab',{scroll:false});updateAst(c,p);syncSymbol(c,p);document.getElementById('lab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},onCapture:params=>openCapture(c,params)});activeStudios.add(storyStudio);}if(labFirst)storyRoot.addEventListener('toggle',()=>{if(!storyRoot.isConnected)return;if(storyRoot.open)mountStory();else if(storyStudio){storyStudio.destroy();activeStudios.delete(storyStudio);storyStudio=null;storyRoot.querySelector('[data-card-story]').innerHTML='';}});else mountStory();}updateAst(c,p);document.getElementById('capture-top').onclick=()=>openCapture(c,p);document.getElementById('compare-card').onclick=()=>{work=[{slug,parameters:{...p}},{slug,parameters:{...p,...(slug==='function-composition'?{order:p.order==='f_after_g'?'g_after_f':'f_after_g'}:{})}}];location.hash='workbench';};document.getElementById('export-card').onclick=()=>download(c.slug+'.json',JSON.stringify(c,null,2));document.getElementById('observe').onchange=ev=>{observe=ev.target.checked;connections(c);};connections(c);
+const labFold=document.getElementById('lab');let labStudio=null;function openLab(){if(!labFold.isConnected)return null;if(!labStudio){const target=labFold.querySelector('[data-card-playground]');target.innerHTML=lab(c,p,'card');labStudio=wireLab(target.querySelector('.lab'),c,p,()=>{updateAst(c,p);syncSymbol(c,p);});}labFold.open=true;return labStudio;}labFold.addEventListener('toggle',()=>{if(!labFold.isConnected)return;if(labFold.open&&!labStudio)openLab();else if(!labFold.open)labStudio?.pause?.();});const handoff=installLessonHandoff(c,openLab);if(!story||labFirst)openLab();if(story){let storyStudio=null;const storyRoot=document.getElementById('story');function mountStory(){if(storyStudio||!storyRoot.isConnected)return;const target=labFirst?storyRoot.querySelector('[data-card-story]'):storyRoot;storyStudio=L.mount(target,{story:labFirst&&M.validateParams(slug,p).valid?(LS.forParameters?.(slug,p)||story):story,sources:C.sources,sourceRefs:c.source_refs,assumptions:c.definition.conditions,onExplore:params=>{Object.assign(p,params);openLab()?.refresh();handoff('lab',{scroll:false});updateAst(c,p);syncSymbol(c,p);document.getElementById('lab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},onCapture:params=>openCapture(c,params)});activeStudios.add(storyStudio);}if(labFirst)storyRoot.addEventListener('toggle',()=>{if(!storyRoot.isConnected)return;if(storyRoot.open)mountStory();else if(storyStudio){storyStudio.destroy();activeStudios.delete(storyStudio);storyStudio=null;storyRoot.querySelector('[data-card-story]').innerHTML='';}});else mountStory();}updateAst(c,p);document.getElementById('capture-top').onclick=()=>openCapture(c,p);document.getElementById('compare-card').onclick=()=>{work=[{slug,parameters:{...p}},{slug,parameters:{...p,...(slug==='function-composition'?{order:p.order==='f_after_g'?'g_after_f':'f_after_g'}:{})}}];location.hash='workbench';};document.getElementById('export-card').onclick=()=>download(c.slug+'.json',JSON.stringify(c,null,2));document.getElementById('observe').onchange=ev=>{observe=ev.target.checked;connections(c);};connections(c);
 main.querySelectorAll('[data-symbol]').forEach(b=>b.onclick=()=>{main.querySelectorAll('[data-symbol]').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false');});b.classList.add('selected');b.setAttribute('aria-pressed','true');syncSymbol(c,p);});
 main.querySelectorAll('[data-example-preset]').forEach(b=>b.onclick=()=>{const ex=c.examples[Number(b.dataset.examplePreset)];const next={...M.defaults(c.slug),...ex.preset};if(M.validateParams(c.slug,next).valid){Object.assign(p,next);cardPage(slug,'lab');}else message('This example is a written case, outside the installed model controls.');});enterLesson(leaf,handoff);}
 function syncSymbol(c,p){

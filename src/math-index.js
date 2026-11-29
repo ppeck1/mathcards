@@ -496,36 +496,56 @@
       throw new TypeError('Unsupported prebuilt math index. Rebuild the application.');
     const entries = data.entries;
     const bySlug = new Set(data.cardSlugs);
-    const byId = new Map(entries.map(entry => [entry.id, entry]));
+    const byId = new Map(
+      entries.map(entry => {
+        if (!Array.isArray(entry?.aliases) || !Array.isArray(entry.usedBy))
+          throw new TypeError('Unsupported prebuilt math index entry. Rebuild the application.');
+        for (const usage of entry.usedBy) {
+          if (!Array.isArray(usage?.contexts))
+            throw new TypeError('Unsupported prebuilt math index entry. Rebuild the application.');
+          for (const context of usage.contexts)
+            if (context == null)
+              throw new TypeError(
+                'Unsupported prebuilt math index entry. Rebuild the application.'
+              );
+        }
+        return [entry.id, entry];
+      })
+    );
     const categoryList = categories
       .map(([id, title]) =>
         freeze({ id, title, count: entries.filter(entry => entry.category === id).length })
       )
       .filter(category => category.count);
     const categoryIds = new Set(categoryList.map(item => item.id));
-    const rows = entries.map((entry, index) => {
+    let cachedRows = null;
+    function searchRows() {
+      if (cachedRows) return cachedRows;
       // Search needs a meaning's text once. Keep every canonical use/context,
-      // while avoiding repeated normalization and temporary arrays for copies.
-      const meanings = new Set();
-      for (const usage of entry.usedBy)
-        for (const context of usage.contexts) meanings.add(context.meaning);
-      return {
-        entry,
-        index,
-        title: fold(entry.title),
-        aliases: entry.aliases.map(fold),
-        text: fold(
-          [
-            entry.title,
-            entry.definition,
-            entry.readAs,
-            ...entry.aliases,
-            ...entry.symbols,
-            ...meanings
-          ].join(' ')
-        )
-      };
-    });
+      // but prepare this derived text only when a search is first requested.
+      cachedRows = entries.map((entry, index) => {
+        const meanings = new Set();
+        for (const usage of entry.usedBy)
+          for (const context of usage.contexts) meanings.add(context.meaning);
+        return {
+          entry,
+          index,
+          title: fold(entry.title),
+          aliases: entry.aliases.map(fold),
+          text: fold(
+            [
+              entry.title,
+              entry.definition,
+              entry.readAs,
+              ...entry.aliases,
+              ...entry.symbols,
+              ...meanings
+            ].join(' ')
+          )
+        };
+      });
+      return cachedRows;
+    }
     let cachedSymbols = null;
     // This projection is prepared only when the reference is opened. It reads
     // the inert index, never scans cards, and preserves literal case/variants.
@@ -591,6 +611,7 @@
       return typeof id === 'string' ? byId.get(id) || null : null;
     }
     function search(query = '', options = {}) {
+      const rows = searchRows();
       const raw = typeof query === 'string' ? query.trim().slice(0, 240) : '',
         q = fold(raw),
         category = categoryIds.has(options.category) ? options.category : 'all',

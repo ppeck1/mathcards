@@ -10,7 +10,15 @@
   let nextId=0;
   function create({cards=[],index,atlas,subjects}={}){
     if(!Array.isArray(cards)||!index||typeof index.search!=='function')throw new TypeError('Search needs cards and a definition index.');
-    const cardRows=cards.map(card=>({card,title:words(card.title),aliases:(card.aliases||[]).map(words),text:words([card.title,card.purpose,card.meaning,...(card.aliases||[]),...(card.branches||[]),...textValues(card.definition),...textValues(card.grammar?.symbols),...(card.examples||[]).flatMap(example=>[example.title,example.setting,example.interpretation])].join(' '))}));
+    let cachedCardRows=null;
+    // The first card/all query pays this one-time text projection. Definition,
+    // map and subject lookups keep using their complete independent providers.
+    // A first combined query also prepares the reference index's lazy rows.
+    function cardRows(){
+      if(cachedCardRows)return cachedCardRows;
+      cachedCardRows=cards.map(card=>({card,title:words(card.title),aliases:(card.aliases||[]).map(words),text:words([card.title,card.purpose,card.meaning,...(card.aliases||[]),...(card.branches||[]),...textValues(card.definition),...textValues(card.grammar?.symbols),...(card.examples||[]).flatMap(example=>[example.title,example.setting,example.interpretation])].join(' '))}));
+      return cachedCardRows;
+    }
     function search(query,{kind='all',limit=100}={}){
       if(typeof query!=='string')return[];
       const raw=query.trim().slice(0,160),q=words(raw)||raw;if(!raw)return[];
@@ -24,7 +32,7 @@
       const results=[];
       if(kind==='all'||kind==='term')for(const entry of terms)results.push({kind:'term',id:entry.id,title:entry.title,symbols:entry.symbols||[],description:entry.definition,href:'#index/'+encodeURIComponent(entry.id)+(notation?'/search/'+encodeURIComponent(raw):''),entry});
       if(kind==='all'||kind==='card'){
-        const matched=cardRows.map(row=>({row,score:notation?(symbolsInCards.has(row.card.slug)?50:0):row.title===q?100:row.aliases.includes(q)?95:row.title.includes(q)?80:tokens.every(token=>row.text.includes(token))?50:directTermCards.has(row.card.slug)?35:0})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.row.card.title.localeCompare(b.row.card.title));
+        const matched=cardRows().map(row=>({row,score:notation?(symbolsInCards.has(row.card.slug)?50:0):row.title===q?100:row.aliases.includes(q)?95:row.title.includes(q)?80:tokens.every(token=>row.text.includes(token))?50:directTermCards.has(row.card.slug)?35:0})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.row.card.title.localeCompare(b.row.card.title));
         for(const {row} of matched)results.push({kind:'card',id:row.card.slug,title:row.card.title,description:row.card.purpose||row.card.meaning||'',href:'#card/'+row.card.slug});
       }
       if((kind==='all'||kind==='area')&&atlas?.areas?.search){

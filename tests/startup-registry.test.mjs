@@ -263,3 +263,69 @@ test('optimized copying retains unsafe-key checks and immediate default output-p
   );
   assert.equal(reads, 0);
 });
+
+test('verified immutable metadata is reused across registrations while hidden branches still copy', () => {
+  let traversals = 0;
+  const shared = new Proxy(Object.freeze({ value: 4 }), {
+    ownKeys(target) {
+      traversals++;
+      return Reflect.ownKeys(target);
+    }
+  });
+  const registry = createRegistry();
+  const first = registry.register(definition({ metadata: shared }));
+  const inspected = traversals;
+  assert.ok(inspected > 0);
+  assert.equal(first.metadata, shared);
+  const second = registry.register(definition({ id: 'second-copy', metadata: shared }));
+  assert.equal(second.metadata, shared);
+  assert.equal(
+    traversals,
+    inspected,
+    'a previously verified immutable branch is not scanned again'
+  );
+  const hidden = Object.freeze(Object.defineProperty({}, 'detail', { value: shared }));
+  const third = registry.register(definition({ id: 'hidden-copy', metadata: hidden }));
+  assert.notEqual(third.metadata.detail, shared);
+  assert.equal(Object.isFrozen(third.metadata.detail), false);
+  assert.ok(traversals > inspected, 'hidden branches retain their existing copy semantics');
+});
+
+test('cached metadata never bypasses parameter copies or subsequent module validation', () => {
+  const shared = Object.freeze({ value: 4 });
+  const registry = createRegistry();
+  registry.register(definition({ metadata: shared }));
+  registry.register(
+    definition({
+      id: 'cached-parameters',
+      metadata: shared,
+      defaults: () => ({ amount: 2, nested: shared })
+    })
+  );
+  const parameters = registry.createInstance('cached-parameters').getParameters();
+  assert.notEqual(parameters.nested, shared);
+  parameters.nested.value = 9;
+  assert.equal(shared.value, 4);
+  assert.throws(
+    () =>
+      registry.register(
+        definition({
+          id: 'invalid-cached',
+          metadata: shared,
+          validateParams: () => ({ valid: false, parameters: {}, errors: [], warnings: [] })
+        })
+      ),
+    /defaults must pass/
+  );
+  const unsafe = Object.freeze(
+    Object.defineProperty({ shared }, 'hidden', {
+      get() {
+        throw Error('must not run');
+      }
+    })
+  );
+  assert.throws(
+    () => registry.register(definition({ id: 'unsafe-cached', metadata: unsafe })),
+    /accessors/
+  );
+});

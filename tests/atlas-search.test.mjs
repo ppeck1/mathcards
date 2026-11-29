@@ -17,11 +17,89 @@ const atlas={areas:{search:query=>query.toLowerCase().includes('linear')?[{id:'s
 const model=Search.create({cards,index,atlas});
 const MathIndex=require('../src/math-index.js');
 const realCards=fs.readdirSync(new URL('../content/cards/',import.meta.url)).filter(name=>name.endsWith('.json')).map(name=>JSON.parse(fs.readFileSync(new URL('../content/cards/'+name,import.meta.url),'utf8')));
-const realIndex=MathIndex.create({cards:realCards}),realAreas=require('../src/atlas-regions.js').create({cards:realCards}),realSearch=Search.create({cards:realCards,index:realIndex,atlas:{areas:realAreas}});
+let realData;
+function realFixture(){
+  if(!realData){
+    const realIndex=MathIndex.create({cards:realCards}),realAreas=require('../src/atlas-regions.js').create({cards:realCards});
+    realData={realIndex,realSearch:Search.create({cards:realCards,index:realIndex,atlas:{areas:realAreas}})};
+  }
+  return realData;
+}
 
 test('search adapter loads offline without DOM, storage or model evaluation',()=>{
   const context=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../src/atlas-search.js',import.meta.url),'utf8'),context);
   assert.equal(typeof context.AtlasSearch.create,'function');assert.ok(Object.isFrozen(Search));
+});
+
+test('card search text is prepared once only for a nonempty card or combined query',()=>{
+  const context=vm.createContext({});
+  vm.runInContext(`globalThis.normalizedInputs=[];const originalNormalize=String.prototype.normalize;String.prototype.normalize=function(...args){normalizedInputs.push(String(this));return originalNormalize.apply(this,args);};`,context);
+  vm.runInContext(fs.readFileSync(new URL('../src/atlas-search.js',import.meta.url),'utf8'),context);
+  const fixtureCards=[{slug:'fixture',title:'CARD_CORPUS Reader',aliases:['CARD_CORPUS Alias'],purpose:'CARD_CORPUS needle payload',definition:{nested:['A retained explanation.']}}];
+  const queried=[];
+  const fixtureIndex={search(query){queried.push(query);return[{id:'needle',title:'Needle definition',readAs:'needle definition',symbols:[],aliases:[],definition:'A complete definition.',usedBy:[]}];},isNotation:()=>false};
+  const fixtureAtlas={areas:{search:()=>[{id:'map:needle',regionId:'map',shortId:'needle',title:'Needle map',description:'A mapped area.',availableCount:1}]}};
+  const fixtureSubjects={books:[],search:()=>[{id:'needle-subject',label:'Needle subject',status:'planned',scopeNote:'A separately attributed subject.'}]};
+  const local=context.AtlasSearch.create({cards:fixtureCards,index:fixtureIndex,atlas:fixtureAtlas,subjects:fixtureSubjects});
+  const corpusNormalizations=()=>context.normalizedInputs.filter(text=>text.includes('CARD_CORPUS')).length;
+  assert.equal(corpusNormalizations(),0,'Creation does not build card rows.');
+  assert.deepEqual(JSON.parse(JSON.stringify(local.search(''))),[]);
+  assert.deepEqual(JSON.parse(JSON.stringify(local.search('   ',{kind:'card'}))),[]);
+  assert.deepEqual(JSON.parse(JSON.stringify(local.search(null,{kind:'all'}))),[]);
+  assert.equal(queried.length,0,'Empty and non-string queries do not reach the reference.');
+  for(const kind of ['term','area','subject']){
+    assert.equal(local.search('needle',{kind})[0].kind,kind);
+    assert.equal(corpusNormalizations(),0,kind+' queries do not normalize card text.');
+  }
+  const host=fixture(),view=local.mount(host.host,{compact:true});
+  assert.equal(corpusNormalizations(),0,'An empty header search does not build card rows.');
+  view.destroy();
+  assert.deepEqual(JSON.parse(JSON.stringify(local.search('needle',{kind:'card'}))).map(hit=>hit.id),['fixture']);
+  assert.equal(corpusNormalizations(),3,'First card query folds title, alias and complete card text.');
+  assert.ok(local.search('needle',{kind:'all'}).some(hit=>hit.kind==='card'&&hit.id==='fixture'));
+  assert.equal(local.search('no matching card',{kind:'card'}).length,0);
+  assert.equal(corpusNormalizations(),3,'Later card and combined queries reuse the same rows.');
+});
+
+test('lazy card rows preserve recursive text coverage, ranking, symbol scope and result limits',()=>{
+  const definitionOnly={slug:'recursive',title:'Nested fixture',purpose:'purposeword',meaning:'meaningword',branches:['branchword'],definition:{outer:[{inner:['deepdefinitionneedle']}]},grammar:{symbols:[{token:'x',role:{inner:['deepgrammarneedle']}}]},examples:[{title:'exampletitleneedle',setting:'examplesettingneedle',interpretation:'exampleinterpretationneedle'}]};
+  const emptyIndex={search:()=>[],isNotation:()=>false};
+  const recursive=Search.create({cards:[definitionOnly],index:emptyIndex});
+  for(const query of ['purposeword','meaningword','branchword','deepdefinitionneedle','deepgrammarneedle','exampletitleneedle','examplesettingneedle','exampleinterpretationneedle'])
+    assert.deepEqual(recursive.search(query,{kind:'card'}).map(hit=>hit.id),['recursive'],query);
+  const rankedCards=[{slug:'fallback',title:'Zeta bridge'},{slug:'body-beta',title:'Beta prose',purpose:'The target appears in this prose.'},{slug:'partial',title:'Target calibration'},{slug:'alias',title:'Alias match',aliases:['target']},{slug:'body-alpha',title:'Alpha prose',purpose:'The target appears in this prose.'},{slug:'exact',title:'Target'}];
+  const entry={id:'target',title:'Target',readAs:'target',symbols:[],aliases:[],definition:'A separately linked definition.',usedBy:[{slug:'fallback'}]};
+  const ranked=Search.create({cards:rankedCards,index:{search:()=>[entry],isNotation:()=>false}});
+  const ids=options=>ranked.search('target',options).map(hit=>hit.id);
+  assert.deepEqual(ids({kind:'card'}),['exact','alias','partial','body-alpha','body-beta','fallback']);
+  assert.deepEqual(ids({kind:'card',limit:2}),['exact','alias']);
+  assert.deepEqual(ids({kind:'all',limit:2}),['target','exact'],'Definitions retain their position before ranked cards.');
+  assert.deepEqual(ids({kind:'card',limit:0}),[]);
+  assert.deepEqual(ids({kind:'card',limit:-1}),[]);
+  const symbol=Search.create({cards:rankedCards,index:{search:()=>[{...entry,symbols:['δ'],usedBy:[{slug:'fallback'}]}],isNotation:()=>true}});
+  assert.deepEqual(symbol.search('δ',{kind:'card'}).map(hit=>hit.id),['fallback'],'Notation uses exact linked evidence rather than unrelated prose.');
+  const many=Search.create({cards:Array.from({length:305},(_,i)=>({slug:'card-'+i,title:'Target '+String(i).padStart(3,'0')})),index:emptyIndex});
+  assert.equal(many.search('target',{kind:'card',limit:10000}).length,300);
+  assert.equal(many.search('target',{kind:'card',limit:1.5}).length,100);
+});
+
+test('the first combined query prepares both complete lazy providers and later queries reuse them',()=>{
+  const context=vm.createContext({});
+  vm.runInContext(`globalThis.normalizedInputs=[];const originalNormalize=String.prototype.normalize;String.prototype.normalize=function(...args){normalizedInputs.push(String(this));return originalNormalize.apply(this,args);};`,context);
+  for(const file of ['math-index.js','atlas-search.js'])vm.runInContext(fs.readFileSync(new URL('../src/'+file,import.meta.url),'utf8'),context);
+  const prepared={formatVersion:1,cardSlugs:['fixture'],entries:[{id:'reference-reader',title:'REFERENCE_CORPUS Reader',category:'language',symbols:[],aliases:['REFERENCE_CORPUS Alias'],lookupAliases:[],readAs:'fixture reference',definition:'A retained diagonal explanation.',example:'A fixture example.',sources:[],relatedIds:[],contextual:false,usedBy:[{slug:'fixture',title:'Fixture',href:'#card/fixture',contexts:[{token:'x',meaning:'A complete retained meaning.',via:'grammar',location:'Grammar'}]}]}]};
+  const reference=context.AtlasMathIndex.hydrate(prepared);
+  const local=context.AtlasSearch.create({cards:[{slug:'fixture',title:'CARD_CORPUS Reader',aliases:['CARD_CORPUS Alias'],purpose:'A retained diagonal explanation.'}],index:reference});
+  const count=prefix=>context.normalizedInputs.filter(text=>text.includes(prefix)).length;
+  const referenceProseCount=()=>context.normalizedInputs.filter(text=>text.includes('REFERENCE_CORPUS')&&text.includes('A retained diagonal explanation.')).length;
+  assert.equal(count('REFERENCE_CORPUS'),0);
+  assert.equal(count('CARD_CORPUS'),0);
+  assert.deepEqual(JSON.parse(JSON.stringify(local.search('diagonal'))).map(hit=>[hit.kind,hit.id]),[['term','reference-reader'],['card','fixture']]);
+  assert.equal(referenceProseCount(),1,'First combined query prepares the complete definition text.');
+  assert.equal(count('CARD_CORPUS'),3,'The same query also prepares complete card text.');
+  assert.equal(local.search('no matching phrase').length,0);
+  assert.equal(referenceProseCount(),1);
+  assert.equal(count('CARD_CORPUS'),3);
 });
 
 test('notation lookup preserves delta case and links only actual cards using that exact symbol',()=>{
@@ -43,6 +121,7 @@ test('cards, definitions and map areas keep their own result types and working d
 });
 
 test('real dictionary symbol names, keyboard variants and scoped variable letters reach the right cards',()=>{
+  const {realIndex,realSearch}=realFixture();
   assert.ok(realSearch.search('-',{kind:'card'}).length>0);
   assert.ok(realSearch.search('minus',{kind:'card'}).length>0);
   assert.ok(realSearch.search('plus',{kind:'card'}).length>5);
@@ -69,6 +148,7 @@ test('results and search markup stay accessible and escape authored text',()=>{
 });
 
 test('two-letter forms retain matrix, network and literal-string meanings with their actual card links',()=>{
+  const {realSearch}=realFixture();
   for(const token of ['AB','BA']){
     const ab=token==='AB';
     assert.deepEqual(realSearch.search(token,{kind:'card'}).map(hit=>hit.id).sort(),ab?['algebraic-structures','matrix-product','minimum-spanning-tree','telegraphy','writing-systems']:['algebraic-structures','matrix-product','writing-systems']);

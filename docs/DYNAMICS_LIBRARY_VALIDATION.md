@@ -83,3 +83,7 @@ checks all archived bytes against current sources, including the standalone
 app, and excludes `.local/`, QA scratch files, repository metadata and secrets.
 The static artifact audit checks 53 documents and 709 local targets, one inline
 application script, no external resources and bundled vendor provenance.
+
+Follow-up on 2026-11-29: the [local release review](LOCAL_RELEASE_REVIEW_MATRIX.md)
+records later runtime, browser and presentation work. This document retains
+its own checkpoint's original observations and artifact identity.

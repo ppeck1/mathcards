@@ -174,6 +174,8 @@
       eyebrow: 'A measured thermal ledger',
       presentation: {
         compact: true,
+        sceneReadout: false,
+        resultLabel: slug === 'heat-conduction' ? 'Heat-transfer rate' : 'Work per cycle',
         controlHint:
           'Change one physical input. Follow its formula into the wall, reservoir or energy mark.'
       },

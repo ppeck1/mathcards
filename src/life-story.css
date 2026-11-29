@@ -92,8 +92,8 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 .page-head-compact .card-options .actions{padding:8px 0}
 @media(min-width:761px){
  .life-story-host[data-presentation=compact] .life-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:end}
- .life-story-host[data-presentation=compact] .life-variable{grid-column:1;grid-row:1;margin-bottom:0}
- .life-story-host[data-presentation=compact] .life-playback{grid-column:2;grid-row:1;margin:0 0 7px}
+ .life-story-host[data-presentation=compact] .life-variable{grid-column:1;grid-row:auto;margin-bottom:0}
+ .life-story-host[data-presentation=compact] .life-playback{grid-column:2;grid-row:auto;margin:0 0 7px}
  .life-story-host[data-presentation=compact] .life-hint,.life-story-host[data-presentation=compact] .life-actions{grid-column:1/-1}
 }
 @media(max-width:760px){

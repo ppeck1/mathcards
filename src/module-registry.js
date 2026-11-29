@@ -32,6 +32,9 @@
   // neither evaluate accessors nor turn authored formula strings into code.
   function copy(value, active = new Set(), retained = null) {
     if (value === null || typeof value !== 'object') return value;
+    // Only registration supplies this cache. A retained branch has already
+    // passed every descriptor check and is deeply immutable in this realm.
+    if (retained?.has(value)) return value;
     if (!Array.isArray(value) && !record(value)) fail('Module data must contain plain objects and arrays.');
     if (active.has(value)) fail('Module data cannot contain cycles.');
     active.add(value);
@@ -98,6 +101,7 @@
 
   function createRegistry() {
     const modules = new Map();
+    const retained = new WeakSet();
 
     function validate(definition, input, keys) {
       if (!record(input)) return invalid({}, 'Parameters must be a plain object.');
@@ -123,7 +127,7 @@
 
     function register(input) {
       if (!record(input)) fail('A module definition must be a plain object.');
-      const retained = new WeakSet(), definition = copy(input, new Set(), retained);
+      const definition = copy(input, new Set(), retained);
       if (!idOK(definition.id)) fail('A module id must be a safe lower-case slug.');
       if (modules.has(definition.id)) throw new RangeError('Module already registered: ' + definition.id);
       if (!text(definition.version) || !text(definition.title)) fail('A module needs a version and title.');

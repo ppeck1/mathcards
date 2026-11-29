@@ -6,7 +6,16 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(Legacy,Everyday,Discovery,Frontier,Foundations,Linear,Workflows,Calculus,LocalChange,Gaps,DataIteration,BookFoundations,Reasoning,Structures,ChanceInformation,InformationLinks,Computation,Inference,Systems,Numbers,SpaceModels,DynamicsModels,AlgebraModels,AlgorithmModels,DistributionModels,AnalysisModels,DiscreteModels,EstimationModels,SamplingModels,DesignModels,ComparisonModels,NumberExtensions,GeometryExtensions,NumberInsights,PlaneGeometry,SpatialInsights,NeuralBridges,InformationBridges,PhysicsBridges,LocalCompletion,EssentialNumber,EssentialSpace,EssentialChange,MeasurementGeometry,MeasurementModels,Duel,Strategy,ThermalDynamics,NeuralDynamics){
   'use strict';
   const providers=[Legacy,Everyday,Discovery,Frontier,Foundations,Linear,Workflows,Calculus,LocalChange,Gaps,DataIteration,BookFoundations,Reasoning,Structures,ChanceInformation,InformationLinks,Computation,Inference,Systems,Numbers,SpaceModels,DynamicsModels,AlgebraModels,AlgorithmModels,DistributionModels,AnalysisModels,DiscreteModels,EstimationModels,SamplingModels,DesignModels,ComparisonModels,NumberExtensions,GeometryExtensions,NumberInsights,PlaneGeometry,SpatialInsights,NeuralBridges,InformationBridges,PhysicsBridges,LocalCompletion,EssentialNumber,EssentialSpace,EssentialChange,MeasurementGeometry,MeasurementModels,Duel,Strategy,ThermalDynamics,NeuralDynamics].filter(Boolean);
-  const provider=slug=>providers.find(model=>model.has(slug));
+  // Installed families are fixed. Reuse a successful owner without repeating
+  // every family's lookup for defaults, validation, evaluation and rendering.
+  // Misses stay uncached so a provider can recognize a previously unknown slug.
+  const owners=new Map();
+  const provider=slug=>{
+    if(owners.has(slug))return owners.get(slug);
+    const model=providers.find(candidate=>candidate.has(slug));
+    if(model)owners.set(slug,model);
+    return model;
+  };
   const api={has:slug=>!!provider(slug),isLegacy:slug=>!!Legacy?.has(slug),isDiscovery:slug=>!!(Discovery?.has(slug)||Frontier?.has(slug)||Foundations?.has(slug)||Linear?.has(slug)||Workflows?.has(slug)||Calculus?.has(slug)||LocalChange?.has(slug)||Gaps?.has(slug)||DataIteration?.has(slug)||BookFoundations?.has(slug)||Reasoning?.has(slug)||Structures?.has(slug)||ChanceInformation?.has(slug)||InformationLinks?.has(slug)||Computation?.has(slug)||Inference?.has(slug)||Systems?.has(slug)||Numbers?.has(slug)||SpaceModels?.has(slug)||DynamicsModels?.has(slug)||AlgebraModels?.has(slug)||AlgorithmModels?.has(slug)||DistributionModels?.has(slug)||AnalysisModels?.has(slug)||DiscreteModels?.has(slug)||EstimationModels?.has(slug)||SamplingModels?.has(slug)||DesignModels?.has(slug)||ComparisonModels?.has(slug)||NumberExtensions?.has(slug)||GeometryExtensions?.has(slug)||NumberInsights?.has(slug)||PlaneGeometry?.has(slug)||SpatialInsights?.has(slug)||NeuralBridges?.has(slug)||InformationBridges?.has(slug)||PhysicsBridges?.has(slug)||LocalCompletion?.has(slug)||EssentialNumber?.has(slug)||EssentialSpace?.has(slug)||EssentialChange?.has(slug)||MeasurementGeometry?.has(slug)||MeasurementModels?.has(slug)||Duel?.has(slug)||Strategy?.has(slug)||ThermalDynamics?.has(slug)||NeuralDynamics?.has(slug))};
   for(const method of ['defaults','controls','specs','validateParams','evaluate','curveValue','render'])api[method]=(slug,...args)=>{
     const model=provider(slug);if(!model)throw new RangeError('Unknown model: '+slug);return model[method](slug,...args);

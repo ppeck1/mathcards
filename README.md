@@ -30,6 +30,14 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
+The latest local review initializes playground modules when requested, caches
+repeated routing and metadata checks, prepares full-text search on first use,
+separates compact story controls and
+keeps current results readable. It also repairs source-link handling for older
+stories. See the [release review matrix](docs/LOCAL_RELEASE_REVIEW_MATRIX.md)
+and [validation record](docs/LOCAL_RELEASE_REVIEW_VALIDATION.md) for measured
+startup results, browser coverage and remaining physical-device review.
+
 The latest library expansion adds heat conduction, heat-engine efficiency,
 passive membrane voltage and synaptic decay. Two small providers connect each
 lesson's original story, calculation, physical marks and Geometry/Graph views.

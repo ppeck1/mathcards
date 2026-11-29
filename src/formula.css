@@ -388,3 +388,11 @@ body {
 .readable-math math, .equation math { font-size: 1em; max-width: none; }
 .readable-math math.tml-display, .equation math.tml-display { width: max-content; min-width: 100%; margin-block: .3em; }
 .dossier, .dossier section { min-width: 0; }
+
+/* Property derivations retain their full MathML without widening the lesson. */
+.dossier .property > p:has(> math.tml-display) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-block: .25em;
+}

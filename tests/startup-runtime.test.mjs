@@ -179,3 +179,113 @@ test('search text deduplicates repeated meanings without changing any public usa
   assert.equal(index.entries[0].usedBy[0].contexts.length, 4);
   assert.deepEqual(data, before);
 });
+
+test('hydration defers only derived search text and prepares it once on the first search', () => {
+  const context = vm.createContext({});
+  vm.runInContext(
+    `globalThis.normalizedInputs = [];
+     const originalNormalize = String.prototype.normalize;
+     String.prototype.normalize = function (...args) {
+       normalizedInputs.push(String(this));
+       return originalNormalize.apply(this, args);
+     };`,
+    context
+  );
+  vm.runInContext(read('math-index.js'), context);
+  const data = {
+    formatVersion: 1,
+    cardSlugs: ['fixture'],
+    entries: [
+      {
+        id: 'fixture-reader',
+        title: 'REFERENCE_CORPUS Reader',
+        category: 'language',
+        symbols: ['x'],
+        aliases: ['REFERENCE_CORPUS Alias'],
+        lookupAliases: [],
+        readAs: 'the fixture reader',
+        definition: 'The original definition.',
+        example: 'An original fixture.',
+        sources: [{ title: 'Original source', url: 'https://example.org/reference' }],
+        relatedIds: [],
+        contextual: false,
+        usedBy: [
+          {
+            slug: 'fixture',
+            title: 'Fixture',
+            href: '#card/fixture',
+            contexts: [
+              {
+                token: 'x',
+                meaning: 'REFERENCE_CORPUS Hidden diagonal explanation',
+                via: 'grammar',
+                location: 'Original grammar'
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  };
+  const before = plain(data),
+    index = context.AtlasMathIndex.hydrate(data);
+  assert.equal(context.normalizedInputs.length, 0, 'Hydration does not normalize search prose.');
+  assert.deepEqual(plain(index.entries), before.entries);
+  assert.deepEqual(plain(index.get('fixture-reader')), before.entries[0]);
+  assert.deepEqual(plain(index.forCard('fixture')), before.entries);
+  assert.equal(index.categories[0].count, 1);
+  assert.equal(index.symbolCatalog().forms[0].symbol, 'x');
+  assert.equal(index.isNotation('x'), true);
+  assert.equal(
+    context.normalizedInputs.length,
+    0,
+    'Structural lookups do not prepare search text.'
+  );
+  assert.ok(Object.isFrozen(data.entries[0].usedBy[0].contexts[0]));
+  assert.ok(Object.isFrozen(data.entries[0].sources[0]));
+  assert.deepEqual(
+    plain(index.search('hidden diagonal')).map(entry => entry.id),
+    ['fixture-reader']
+  );
+  const rowNormalizations = () =>
+    context.normalizedInputs.filter(text => text.includes('REFERENCE_CORPUS')).length;
+  assert.equal(rowNormalizations(), 3, 'First search prepares title, alias and full meaning text.');
+  assert.deepEqual(
+    plain(index.search('original definition')).map(entry => entry.id),
+    ['fixture-reader']
+  );
+  assert.deepEqual(plain(index.search('x'))[0].usedBy, before.entries[0].usedBy);
+  assert.equal(index.search('no matching reader').length, 0);
+  assert.equal(rowNormalizations(), 3, 'Later searches reuse the same complete text rows.');
+  assert.deepEqual(plain(data), before);
+});
+
+test('malformed prepared entry structures still fail during hydration before any search', () => {
+  const entry = {
+    id: 'fixture-reader',
+    title: 'Fixture reader',
+    category: 'language',
+    symbols: [],
+    aliases: [],
+    lookupAliases: [],
+    usedBy: [{ slug: 'fixture', contexts: [{ meaning: 'Declared meaning' }] }]
+  };
+  for (const changed of [
+    { aliases: null },
+    { usedBy: null },
+    { usedBy: new Array(1) },
+    { usedBy: [null] },
+    { usedBy: [{ contexts: null }] },
+    { usedBy: [{ contexts: new Array(1) }] },
+    { usedBy: [{ contexts: [null] }] }
+  ])
+    assert.throws(
+      () =>
+        Index.hydrate({
+          formatVersion: 1,
+          cardSlugs: ['fixture'],
+          entries: [{ ...entry, ...changed }]
+        }),
+      TypeError
+    );
+});

@@ -53,3 +53,7 @@ Neural references are the EPFL Neuronal Dynamics sections on
 EPFL's synaptic current uses the opposite sign convention; the new card labels
 its inward-positive convention explicitly. These checks do not verify pages in
 the supplied eight books or replace independent mathematical/teaching review.
+
+Follow-up on 2026-11-29: the [local release review](LOCAL_RELEASE_REVIEW_MATRIX.md)
+records later runtime, browser and presentation work. This document retains
+its own checkpoint's original observations and artifact identity.

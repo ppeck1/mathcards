@@ -1,5 +1,15 @@
 # 0.34.0 — Eight-book expansion and consolidation (review branch)
 
+- Initialize installed playgrounds on first use, validating each before exposure
+  and preserving complete declaration-order listing for the Workbench. Cache
+  successful model routing and verified immutable registration metadata;
+  defer complete reference/card search text until its first use while preserving
+  all content and eager validation. Separate overlapping compact desktop controls,
+  show thermal results in the shared paced band, expose compact current readings
+  as accessible text, and fall back to explicit canonical source IDs for older
+  stories. Keep startup attempts and bounded browser results in the local release
+  review matrix; no deployment.
+
 - Add four quantitative experiments in thermal and neural dynamics: steady wall
   conduction, heat-engine efficiency, passive voltage relaxation and synaptic
   decay. Reuse the shared story/playground hosts, readable values and separate

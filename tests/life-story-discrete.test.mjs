@@ -61,7 +61,7 @@ class Element{
   addEventListener(key,value){this.listeners.set(key,value);}
   removeEventListener(key){this.listeners.delete(key);}
 }
-function harness(story=gridStory(),valid=p=>[1,3,5,7,9].includes(p.n)&&p.fixed===7,installedModule){
+function harness(story=gridStory(),valid=p=>[1,3,5,7,9].includes(p.n)&&p.fixed===7,installedModule,sourceOptions={}){
   const host=new Element(),slider=new Element('input'),created=[],frames=new Map(),seen=[],key=story.timeline.key;let now=1000,nextFrame=0;
   slider.dataset.storyParam=key;slider.value=String(story.timeline.from);
   host.selectors.set('[data-story-param="'+key+'"]',slider);host.groups.set('[data-story-param]',[slider]);
@@ -81,10 +81,89 @@ function harness(story=gridStory(),valid=p=>[1,3,5,7,9].includes(p.n)&&p.fixed==
     AtlasSceneInspector:{mount:()=>({update(){},settle(){},destroy(){},viewOptions:()=>({})})}
   });
   vm.runInContext(fs.readFileSync(new URL('../src/life-story.js',import.meta.url),'utf8'),context);
-  const player=context.AtlasLifeStory.mount(host,{story});
+  const player=context.AtlasLifeStory.mount(host,{story,...sourceOptions});
   const advanceFrame=elapsed=>{now+=elapsed;const callbacks=[...frames.values()];frames.clear();for(const callback of callbacks)callback(now);};
   return{host,slider,player,seen,created,frames,advanceFrame,advance(duration){for(let t=0;t<duration;t+=100)advanceFrame(100);}};
 }
+
+const referenceSources=[
+  {id:'rule:canonical',title:'Declared canonical rule',url:'https://example.org/canonical-rule'},
+  {id:'rule:story',title:'Declared story rule',url:'https://example.org/story-rule'},
+  {id:'rule:http',title:'An HTTP-only rule',url:'http://example.org/insecure-rule'},
+  {id:'source:offset-grid',title:'A declared whole-step path',url:'https://example.org/unrelated-rule'}
+];
+const renderedReferenceLinks=host=>Array.from(host.innerHTML.matchAll(/<a href="([^"]+)"/g),match=>match[1]);
+
+test('mounted legacy stories without sourceRefs use only declared canonical HTTPS references',()=>{
+  const story=gridStory();delete story.sourceRefs;
+  const h=harness(story,undefined,undefined,{sources:referenceSources,sourceRefs:['rule:canonical','rule:http','rule:missing']});
+  try{
+    assert.equal(h.player.getParameters().n,1,'The complete controller mounts despite missing story references');
+    assert.deepEqual(renderedReferenceLinks(h.host),['https://example.org/canonical-rule']);
+    assert.match(h.host.innerHTML,/Declared canonical rule/);
+    assert.doesNotMatch(h.host.innerHTML,/Declared story rule|An HTTP-only rule|unrelated-rule/);
+  }finally{h.player.destroy();assert.equal(h.frames.size,0);}
+});
+
+test('mounted legacy stories with no declared reference IDs do not infer links from a matching slug or title',()=>{
+  const story=gridStory();delete story.sourceRefs;
+  const h=harness(story,undefined,undefined,{sources:referenceSources});
+  try{
+    assert.equal(h.player.getParameters().n,1);
+    assert.deepEqual(renderedReferenceLinks(h.host),[],'A nonempty source catalog alone does not authorize a reference');
+    assert.doesNotMatch(h.host.innerHTML,/https?:\/\/example\.org\//);
+  }finally{h.player.destroy();assert.equal(h.frames.size,0);}
+});
+
+test('explicit mounted story references take precedence over canonical fallbacks and still exclude HTTP',()=>{
+  const story={...gridStory(),sourceRefs:['rule:story','rule:http']};
+  const h=harness(story,undefined,undefined,{sources:referenceSources,sourceRefs:['rule:canonical','source:offset-grid']});
+  try{
+    assert.deepEqual(renderedReferenceLinks(h.host),['https://example.org/story-rule']);
+    assert.match(h.host.innerHTML,/Declared story rule/);
+    assert.doesNotMatch(h.host.innerHTML,/Declared canonical rule|An HTTP-only rule|unrelated-rule/);
+  }finally{h.player.destroy();assert.equal(h.frames.size,0);}
+});
+
+test('an explicit empty mounted story reference list suppresses a nonempty canonical fallback',()=>{
+  const h=harness(gridStory(),undefined,undefined,{sources:referenceSources,sourceRefs:['rule:canonical']});
+  try{
+    assert.deepEqual(renderedReferenceLinks(h.host),[]);
+    assert.doesNotMatch(h.host.innerHTML,/https?:\/\/example\.org\//);
+  }finally{h.player.destroy();assert.equal(h.frames.size,0);}
+});
+
+test('direct legacy story markup accepts missing assumptions without inventing conditions',()=>{
+  const story=gridStory();delete story.assumptions;
+  const html=Player.markup(story,{n:1,fixed:7});
+  assert.match(html,/<details class="life-assumptions"><summary>What this story assumes<\/summary><ul><\/ul>/);
+  assert.match(html,/data-story-param="n"/,'The rest of the story still renders');
+});
+
+test('mounted legacy stories use declared canonical conditions when assumptions are missing',()=>{
+  const story=gridStory();delete story.assumptions;delete story.sourceRefs;
+  const h=harness(story,undefined,undefined,{
+    assumptions:['Select only the declared lattice positions.','Keep the fixed input equal to seven.'],
+    sources:referenceSources,sourceRefs:['rule:canonical']
+  });
+  try{
+    assert.equal(h.player.getParameters().n,1,'Both omitted optional fields allow the full controller to mount');
+    assert.match(h.host.innerHTML,/<ul><li>Select only the declared lattice positions\.<\/li><li>Keep the fixed input equal to seven\.<\/li><\/ul>/);
+    assert.deepEqual(renderedReferenceLinks(h.host),['https://example.org/canonical-rule']);
+  }finally{h.player.destroy();assert.equal(h.frames.size,0);}
+});
+
+test('explicit mounted story assumptions take precedence including an empty array',()=>{
+  for(const assumptions of [['Use this story-specific setting.'],[]]){
+    const story={...gridStory(),assumptions};
+    const h=harness(story,undefined,undefined,{assumptions:['An unused canonical fallback condition.']});
+    try{
+      assert.doesNotMatch(h.host.innerHTML,/An unused canonical fallback condition/);
+      if(assumptions.length)assert.match(h.host.innerHTML,/<ul><li>Use this story-specific setting\.<\/li><\/ul>/);
+      else assert.match(h.host.innerHTML,/<summary>What this story assumes<\/summary><ul><\/ul>/);
+    }finally{h.player.destroy();assert.equal(h.frames.size,0);}
+  }
+});
 
 test('the mounted story clock advances, pauses and resumes without rounding away its elapsed progress',()=>{
   const h=harness();

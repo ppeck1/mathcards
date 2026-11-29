@@ -192,12 +192,7 @@ expectedIds.push(
   'mixed-strategies',
   'repeated-games'
 );
-expectedIds.push(
-  'heat-conduction',
-  'heat-engine-efficiency',
-  'passive-membrane',
-  'synaptic-decay'
-);
+expectedIds.push('heat-conduction', 'heat-engine-efficiency', 'passive-membrane', 'synaptic-decay');
 const format = value => (value == null ? 'undefined' : String(Number(value.toPrecision(7))));
 const context = (id, view) => ({ id, view, format, compact: false, camera: 0.65 });
 const finiteScene = (html, label) => {
@@ -217,6 +212,289 @@ const finiteScene = (html, label) => {
         assert.ok(Number.isFinite(Number(token[0])), label + ' finite SVG coordinate ' + name);
     }
 };
+
+function lazyFixture({ declared = require('../src/continuation-metadata.js').ids } = {}) {
+  const Generic = require('../src/module-registry.js');
+  const calls = {
+    registrations: [],
+    specs: [],
+    controls: [],
+    defaults: [],
+    validation: [],
+    evaluation: []
+  };
+  const failing = new Set(),
+    hooks = new Map();
+  let rawRegistry;
+  const special = {
+    'function-composition': { x: 1, order: 'f_after_g', a: 1, b: 0, c: 0, m: 1, n: 0 },
+    'real-logarithm': { base: 2, argument: 4 },
+    derivative: { preset: 'cubic', a: 1, h: 0.1 }
+  };
+  const context = vm.createContext({
+    AtlasModuleRegistry: {
+      createRegistry() {
+        rawRegistry = Generic.createRegistry();
+        return Object.freeze({
+          ...rawRegistry,
+          register(input) {
+            calls.registrations.push(Object.getOwnPropertyDescriptor(input, 'id')?.value);
+            return rawRegistry.register(input);
+          }
+        });
+      }
+    },
+    AtlasModels: {
+      defaults(id) {
+        calls.defaults.push(id);
+        hooks.get(id)?.();
+        return { ...(special[id] || { x: 1 }) };
+      },
+      validateParams(id, parameters) {
+        calls.validation.push(id);
+        return { valid: !failing.has(id), parameters: { ...parameters }, errors: [], warnings: [] };
+      },
+      evaluate(id, parameters) {
+        calls.evaluation.push(id);
+        return { valid: true, output: parameters.x ?? 1 };
+      }
+    },
+    AtlasModelRegistry: {
+      specs(id) {
+        calls.specs.push(id);
+        return { title: id, expression: 'x', axis: 'x', unit: '1' };
+      },
+      controls(id) {
+        calls.controls.push(id);
+        return [{ key: 'x', label: 'Input x', min: 0, max: 4, step: 0.1 }];
+      }
+    },
+    AtlasVisuals: { render: () => '<svg viewBox="0 0 1 1"></svg>' },
+    AtlasSpatial: { render: () => '<svg viewBox="0 0 1 1"></svg>' },
+    AtlasExperiments: { forSlug: () => [] },
+    AtlasStoryLibrary: { forSlug: () => null },
+    AtlasSceneInspector: { supported: () => false, validateState: state => state },
+    AtlasSymbolBindings: { keysFor: (id, token) => (token === 'x' ? ['x'] : []) },
+    AtlasModuleGraphs: { has: () => false },
+    AtlasModulePorts: {
+      forModule: () => [
+        {
+          id: 'output:output',
+          label: 'Result',
+          direction: 'output',
+          key: 'output',
+          type: 'scalar',
+          unit: '1'
+        }
+      ]
+    },
+    AtlasContinuationMetadata: { ids: [...declared] }
+  });
+  vm.runInContext(
+    fs.readFileSync(new URL('../src/playground-modules.js', import.meta.url), 'utf8'),
+    context
+  );
+  return { api: context.AtlasModules, calls, failing, hooks, rawRegistry };
+}
+
+const customDefinition = id => ({
+  id,
+  version: '1',
+  title: 'Custom module',
+  defaults: () => ({ x: 1 }),
+  validateParams: parameters => ({
+    valid: true,
+    parameters: { ...parameters },
+    errors: [],
+    warnings: []
+  }),
+  evaluate: parameters => ({ valid: true, output: parameters.x }),
+  controls: [{ key: 'x', label: 'Input x', min: 0, max: 4 }],
+  sweeps: [{ key: 'x', label: 'Input x', min: 0, max: 4 }],
+  views: [{ id: 'geometry', label: 'Geometry', render: () => '<svg></svg>' }],
+  defaultView: 'geometry',
+  symbols: { x: ['output'] }
+});
+
+test('installed definitions remain pending until get, createInstance or symbolKeys requests one', () => {
+  const { api, calls, rawRegistry } = lazyFixture();
+  assert.ok(
+    Object.values(calls).every(values => values.length === 0),
+    'Loading declares factories without metadata/model work.'
+  );
+  assert.equal(api.has('synaptic-decay'), true);
+  assert.equal(api.has('constructor'), false);
+  assert.equal(api.has('missing-module'), false);
+  assert.equal(api.get('missing-module'), undefined);
+  assert.equal(
+    calls.registrations.length,
+    0,
+    'Availability checks do not materialize definitions.'
+  );
+  const definition = api.get('synaptic-decay');
+  assert.equal(calls.registrations.length, 1);
+  assert.deepEqual(calls.registrations, ['synaptic-decay']);
+  assert.equal(api.get('synaptic-decay'), definition);
+  assert.ok(Object.isFrozen(definition));
+  assert.ok(calls.defaults.includes('synaptic-decay'));
+  assert.ok(calls.validation.includes('synaptic-decay'));
+  assert.ok(
+    calls.evaluation.includes('synaptic-decay'),
+    'Output-port evaluation occurs before exposure.'
+  );
+  const instance = api.createInstance('passive-membrane');
+  assert.equal(instance.definition, api.get('passive-membrane'));
+  assert.equal(instance.evaluate().output, 1);
+  instance.destroy();
+  assert.deepEqual(api.symbolKeys('heat-conduction', 'x'), ['x']);
+  assert.deepEqual(calls.registrations, ['synaptic-decay', 'passive-membrane', 'heat-conduction']);
+  assert.equal(rawRegistry.list().length, 3);
+  assert.throws(() => api.createInstance('missing-module'), /Unknown module/);
+});
+
+test('listing materializes every remaining module in declaration order after arbitrary first requests', () => {
+  const { api, calls } = lazyFixture();
+  api.get(expectedIds.at(-1));
+  api.get(expectedIds[0]);
+  const result = api.list();
+  assert.deepEqual(
+    Array.from(result, module => module.id),
+    expectedIds
+  );
+  assert.ok(Object.isFrozen(result));
+  assert.equal(calls.registrations.length, expectedIds.length);
+  assert.equal(new Set(calls.registrations).size, expectedIds.length);
+  assert.deepEqual(Array.from(api.list()), Array.from(result));
+  assert.equal(
+    calls.registrations.length,
+    expectedIds.length,
+    'Repeated lists do not register again.'
+  );
+});
+
+test('unregister removes pending and installed declarations permanently and custom registration appends', () => {
+  const { api, calls, rawRegistry } = lazyFixture();
+  assert.equal(api.unregister('synaptic-decay'), true);
+  assert.equal(api.get('synaptic-decay'), undefined);
+  assert.equal(api.has('synaptic-decay'), false);
+  assert.equal(calls.registrations.length, 0);
+  api.get('passive-membrane');
+  assert.equal(api.unregister('passive-membrane'), true);
+  assert.equal(rawRegistry.has('passive-membrane'), false);
+  assert.equal(api.get('passive-membrane'), undefined);
+  assert.equal(api.unregister('passive-membrane'), false);
+  assert.throws(() => api.createInstance('passive-membrane'), /Unknown module/);
+  const custom = api.register(customDefinition('synaptic-decay'));
+  const remaining = expectedIds.filter(id => !['synaptic-decay', 'passive-membrane'].includes(id));
+  assert.equal(custom.id, 'synaptic-decay');
+  assert.deepEqual(
+    Array.from(api.list(), module => module.id),
+    [...remaining, 'synaptic-decay']
+  );
+  assert.deepEqual(
+    api.symbolKeys('synaptic-decay', 'x'),
+    ['output'],
+    'Custom symbols override the authored fallback.'
+  );
+  assert.equal(
+    api.get('passive-membrane'),
+    undefined,
+    'Listing does not resurrect a removed factory.'
+  );
+  assert.equal(calls.registrations.filter(id => id === 'passive-membrane').length, 1);
+});
+
+test('custom registration installs pending modules before generic duplicate and descriptor validation', () => {
+  const first = lazyFixture();
+  assert.throws(() => first.api.register(customDefinition('synaptic-decay')), /already registered/);
+  assert.deepEqual(first.calls.registrations.slice(0, expectedIds.length), expectedIds);
+  assert.equal(first.calls.registrations.length, expectedIds.length + 1);
+  const second = lazyFixture();
+  let reads = 0;
+  const malicious = { ...customDefinition('custom-module') };
+  Object.defineProperty(malicious, 'id', {
+    get() {
+      reads++;
+      return 'custom-module';
+    },
+    enumerable: true
+  });
+  assert.throws(() => second.api.register(malicious), /accessors/);
+  assert.equal(reads, 0, 'The wrapper does not read an unvalidated custom id.');
+  assert.deepEqual(second.calls.registrations.slice(0, expectedIds.length), expectedIds);
+  assert.equal(second.api.has('custom-module'), false);
+});
+
+test('failed and recursive materialization exposes no module and retains the factory for retry', () => {
+  const { api, calls, failing, hooks, rawRegistry } = lazyFixture();
+  failing.add('synaptic-decay');
+  assert.throws(() => api.get('synaptic-decay'), /defaults must pass/);
+  assert.equal(rawRegistry.has('synaptic-decay'), false);
+  assert.equal(api.has('synaptic-decay'), true);
+  failing.delete('synaptic-decay');
+  assert.equal(api.get('synaptic-decay').id, 'synaptic-decay');
+  assert.equal(calls.registrations.filter(id => id === 'synaptic-decay').length, 2);
+  hooks.set('passive-membrane', () => api.get('passive-membrane'));
+  assert.throws(() => api.get('passive-membrane'), /already in progress/);
+  assert.equal(rawRegistry.has('passive-membrane'), false);
+  hooks.delete('passive-membrane');
+  assert.equal(
+    api.get('passive-membrane').id,
+    'passive-membrane',
+    'The recursion guard clears after failure.'
+  );
+});
+
+test('list propagates pending failures and retries rather than omitting an invalid module', () => {
+  const { api, calls, failing } = lazyFixture();
+  failing.add('proof');
+  assert.throws(() => api.list(), /defaults must pass/);
+  assert.deepEqual(calls.registrations, ['turing-machine', 'proof']);
+  failing.delete('proof');
+  assert.deepEqual(
+    Array.from(api.list(), module => module.id),
+    expectedIds
+  );
+  assert.equal(calls.registrations.filter(id => id === 'turing-machine').length, 1);
+  assert.equal(calls.registrations.filter(id => id === 'proof').length, 2);
+});
+
+test('synchronous unregister during materialization does not expose or resurrect the late definition', () => {
+  const { api, hooks, rawRegistry } = lazyFixture();
+  hooks.set('synaptic-decay', () => api.unregister('synaptic-decay'));
+  assert.equal(api.get('synaptic-decay'), undefined);
+  assert.equal(api.has('synaptic-decay'), false);
+  assert.equal(rawRegistry.has('synaptic-decay'), false);
+  assert.equal(api.get('synaptic-decay'), undefined);
+  assert.ok(!Array.from(api.list(), module => module.id).includes('synaptic-decay'));
+});
+
+test('custom replacement cannot race an active factory after unregister removes its declaration', () => {
+  const { api, hooks, rawRegistry } = lazyFixture();
+  hooks.set('turing-machine', () => {
+    api.unregister('turing-machine');
+    api.register(customDefinition('turing-machine'));
+  });
+  assert.throws(() => api.get('turing-machine'), /during module materialization/);
+  assert.equal(api.has('turing-machine'), false);
+  assert.equal(rawRegistry.has('turing-machine'), false);
+  assert.ok(!Array.from(api.list(), module => module.id).includes('turing-machine'));
+  const replacement = api.register(customDefinition('turing-machine'));
+  assert.equal(
+    api.get('turing-machine'),
+    replacement,
+    'Replacement is valid after materialization unwinds.'
+  );
+  assert.equal(api.list().at(-1), replacement);
+});
+
+test('duplicate declared ids are rejected before lazy factories can silently replace each other', () => {
+  assert.throws(() => lazyFixture({ declared: ['turing-machine'] }), /Module already registered/);
+  assert.throws(
+    () => lazyFixture({ declared: ['extra-module', 'extra-module'] }),
+    /Module already registered/
+  );
+});
 
 test('finite-geometry validation permits mathematical prose and rejects nonfinite SVG attributes', () => {
   const scene = attributes =>

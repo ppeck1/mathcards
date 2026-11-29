@@ -446,3 +446,11 @@ pacing. Build-only reference compilation also joins existing reader IDs to
 actual canonical glossary declarations; unknown IDs cannot create definitions.
 The [measurement matrix](MEASUREMENT_EXPANSION_MATRIX.md) and
 [validation record](MEASUREMENT_EXPANSION_VALIDATION.md) own this checkpoint.
+
+Installed playground definitions are now backed by private per-module factories.
+Availability checks use declared IDs; get, instance creation and symbol lookup
+materialize and validate only the requested module. Complete listing materializes
+all definitions in their original order. Generic registry validation remains
+immediate, and retries/unregister/custom registration retain their contracts.
+All code stays bundled for offline use; this defers registration work, not
+network delivery. See the [local release review](LOCAL_RELEASE_REVIEW_MATRIX.md).

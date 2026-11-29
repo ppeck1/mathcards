@@ -47,17 +47,21 @@
   };
   function symbolKeys(id,token){
     if(typeof id!=='string'||typeof token!=='string')return[];
-    const module=registry.get(id);
+    const module=get(id);
     if(module?.symbols&&Object.prototype.hasOwnProperty.call(module.symbols,token))return module.symbols[token];
     return Symbols?.keysFor(id,token)||[];
   }
+  const factories=new Map(),order=new Set(),installing=new Set();
   for(const id of ids){
+    if(order.has(id))throw new RangeError('Module already registered: '+id);
+    order.add(id);
+    factories.set(id,()=>{
     const old=legacy[id],card=Catalog?.cards?.find(c=>c.slug===id),meta=old||D.specs(id);
     const controls=old?.controls||D.controls(id).map(field=>({...field,type:field.type||'number'}));
     const sweeps=meta.sweeps||controls.filter(field=>field.type==='number').map(({key,label,min,max})=>({key,label,min,max}));
     const primary=meta.axis||sweeps[0].key;
     const viewIds=old?['geometry','spatial','graph']:(meta.views||['geometry','graph']);
-    registry.register({
+    return registry.register({
       id,version:String(card?.interactive.model_revision||'1'),title:card?.title||meta.title,expression:meta.expression,unit:meta.unit||'',
       presentationKind:meta.presentationKind||'quantitative',interactionHint:meta.interactionHint||'Grab a glowing handle · arrow keys work too',defaults:()=>M.defaults(id),validateParams:p=>M.validateParams(id,p),evaluate:p=>M.evaluate(id,p),controls,sweeps,ports:Ports.forModule(id),
       views:viewIds.map(view=>({id:view,label:meta.viewLabels?.[view]||({geometry:'◈ Geometry',spatial:'⬡ 3D space',graph:'⌁ Graph'})[view],camera:view==='spatial',inspector:!(id==='fractal-geometry'&&view==='graph'),render:(p,context)=>(view==='spatial'&&old?S:view==='graph'&&Graphs.has(id)?Graphs:V).render(id,p,{...context,id:context.id||context.slot||id,view})})),
@@ -71,6 +75,38 @@
       validateInspectorState:state=>SceneTools?.supported(id)?SceneTools.validateState(id,state):Inspector.validateState(id,state),
       replay: meta.replay||(id==='chaos-theory'?{key:'generation',from:0,to:36,mode:'once'}:null)
     });
+    });
   }
-  return Object.freeze({...registry,symbolKeys});
+  function get(id){
+    const factory=factories.get(id);
+    if(!factory)return registry.get(id);
+    if(installing.has(id))throw new Error('Module materialization is already in progress: '+id);
+    installing.add(id);
+    try{
+      const definition=factory();
+      // A synchronous callback may explicitly unregister this pending module.
+      // Do not expose the late result or restore its removed declaration.
+      if(factories.get(id)!==factory||!order.has(id)){
+        registry.unregister(id);
+        return undefined;
+      }
+      factories.delete(id);
+      return definition;
+    }finally{installing.delete(id);}
+  }
+  function installAll(){for(const id of order)get(id);}
+  function register(input){
+    installAll();
+    if(installing.size)throw new Error('Cannot register modules during module materialization.');
+    const definition=registry.register(input);
+    order.add(definition.id);
+    return definition;
+  }
+  function unregister(id){
+    const pending=factories.delete(id),registered=registry.unregister(id),declared=order.delete(id);
+    return pending||registered||declared;
+  }
+  function list(){installAll();return Object.freeze([...order].map(id=>registry.get(id)));}
+  function createInstance(id,options={}){get(id);return registry.createInstance(id,options);}
+  return Object.freeze({...registry,register,get,has:id=>order.has(id),list,unregister,createInstance,symbolKeys});
 });
