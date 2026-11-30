@@ -571,7 +571,7 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 .visualization-frame { margin: 0; }
 .visualization-frame .visual-scene { display: block; width: 100%; height: auto; }
 .visual-stage > .visual-scene, .visual-stage > svg { width: 100%; height: auto; display: block; }
-.visual-stage .visual-scene { aspect-ratio: 1.9; }
+.visual-stage .visual-scene { aspect-ratio: auto; }
 .visual-stage > p { padding: 30px; color: #c0cfc9; font-size: 12px; line-height: 1.8; }
 .visual-caption { padding: 0 18px 15px; color: #aabdb5; font-size: 10px; line-height: 1.7; margin: -4px 0 0; }
 .visual-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0 18px 15px; font-size: 9px; color: #a4b8b0; line-height: 1.7; }
@@ -1265,7 +1265,7 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 .studio-metadata { display: flex; justify-content: space-between; gap: 12px; margin: 0 1px 13px; align-items: center; }
 .studio-metadata .scale-chip { color: #75816f; font-size: 9px; }
 .interaction-hint { font-size: 9px; color: #81907b; }
-.visual-stage { position: relative; isolation: isolate; }
+.visual-stage { position: relative; isolation: isolate; touch-action:pan-y; }
 .visual-stage[data-dragging] { cursor: grabbing; }
 .spatial-scene { width: 100%; display: block; }
 .visual-stage .spatial-scene { aspect-ratio: 760 / 440; }
@@ -1273,6 +1273,8 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 .spatial-frame .visual-caption { color: #a3b9c4; }
 .spatial-scene text { user-select: none; }
 [data-drag-param] { cursor: grab; touch-action: none; outline: none; }
+/* SVG group touch-action alone does not cover every painted descendant. */
+.visual-stage [data-drag-param] * { touch-action:none; }
 [data-drag-param]:active { cursor: grabbing; }
 .scene-handle-ring { transition: stroke-width .15s, opacity .15s; }
 [data-drag-param]:hover .scene-handle-ring, [data-drag-param]:focus .scene-handle-ring { stroke: #f5fcdd; stroke-width: 3; opacity: 1; filter: drop-shadow(0 0 6px #c6f27699); }
@@ -1409,6 +1411,24 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .story-result, .journey-pulse { animation: none; }
+}
+
+/* Phone graph text and native controls retain screen-space reading/touch sizes. */
+@media (max-width:600px) {
+  .visual-stage .visual-caption, .visual-stage .visual-legend { font-size:12px; line-height:1.6; }
+  .lab-controls label, .lab-controls .control-label, .lab .presets button { font-size:12px; }
+  .lab-controls input[type="number"], .lab-controls select { font-size:14px; }
+  .lab input[type="range"], .lab .timeline input { min-height:44px; touch-action:pan-y; }
+  .lab input[type="number"], .lab select, .lab .presets button, .lab .view-switch button, .lab .lab-transport button, .lab .focus-toggle, .work-module button { min-height:44px; }
+}
+
+@media (max-width:600px) {
+  .lab .readout-stats { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .lab .readout-stat { padding:0; border:0; }
+  .lab .readout-stat span { font-size:12px; min-height:0; margin-bottom:4px; }
+  .lab .readout-stat strong { font-size:26px; white-space:nowrap; overflow-wrap:normal; overflow-x:auto; max-width:100%; }
+  .lab .readout-stat small { font-size:11px; }
+  .lab .lab-insight { font-size:12px; line-height:1.65; }
 }
 
 .duel-scene svg { display: block; width: 100%; height: auto; }
@@ -2764,14 +2784,19 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
     return finite(y) ? y : null;
   }
 
-  function rail(slug, p) {
+  function rail(slug, p, compact = false) {
     const { axis } = definition(slug), rule = controls(slug).find(control => control.key === axis);
+    if (compact) {
+      const left=145,right=685,y=875,position=left+(p[axis]-rule.min)/(rule.max-rule.min)*(right-left);
+      return text(30,815,`${rule.label.toUpperCase()} · ${fmt(p[axis])} ${rule.unit}`,C.white,34,'start','pointer-events="none"')+
+        `<g class="scene-handle" data-story-part="input" role="slider" tabindex="0" data-quantity="${axis}" data-drag-param="${axis}" data-drag-min="${rule.min}" data-drag-max="${rule.max}" data-drag-x0="${left}" data-drag-x1="${right}" data-drag-step="${rule.step}" aria-label="${esc(rule.label)}. Drag this rail or use arrow keys." aria-orientation="horizontal" aria-valuemin="${rule.min}" aria-valuemax="${rule.max}" aria-valuenow="${p[axis]}" aria-valuetext="${esc(fmt(p[axis])+' '+rule.unit)}" style="cursor:ew-resize;touch-action:none"><rect class="scene-handle-hit" data-handle-hit-size="136" x="${left-68}" y="${y-68}" width="${right-left+136}" height="136" fill="transparent" pointer-events="all"/>${line(left,y,right,y,C.grid,'stroke-width="4" pointer-events="none"')}${line(left,y,position,y,C.cyan,'stroke-width="4" pointer-events="none"')}<circle cx="${num(position)}" cy="${y}" r="22" class="scene-handle-ring" fill="${C.cyan}" fill-opacity=".16" stroke="${C.cyan}"/><circle cx="${num(position)}" cy="${y}" r="7" fill="${C.cyan}"/></g>`;
+    }
     const position = 90 + (p[axis] - rule.min) / (rule.max - rule.min) * 590;
     return text(90, 350, `${rule.label.toUpperCase()} · ${fmt(p[axis])} ${rule.unit}`, C.white, 11) +
       `<g class="scene-handle" data-story-part="input" role="slider" tabindex="0" data-quantity="${axis}" data-drag-param="${axis}" data-drag-min="${rule.min}" data-drag-max="${rule.max}" data-drag-x0="90" data-drag-x1="680" data-drag-step="${rule.step}" aria-label="${esc(rule.label)}" aria-orientation="horizontal" aria-valuemin="${rule.min}" aria-valuemax="${rule.max}" aria-valuenow="${p[axis]}" aria-valuetext="${esc(fmt(p[axis]) + ' ' + rule.unit)}" style="cursor:ew-resize;touch-action:none"><rect x="70" y="356" width="630" height="40" fill="transparent"/>${line(90, 376, 680, 376, C.grid, 'stroke-width="3" stroke-linecap="round"')}${line(90, 376, position, 376, C.cyan, 'stroke-width="3" stroke-linecap="round"')}<circle cx="${num(position)}" cy="376" r="14" fill="${C.cyan}" fill-opacity=".16" stroke="${C.cyan}"/><circle cx="${num(position)}" cy="376" r="5" fill="${C.cyan}"/></g>`;
   }
-  function frame(id, title, body, caption, compact, axes = null) {
-    return `<figure class="visualization-frame everyday-frame"${compact ? ' data-compact="true"' : ''}><svg class="visual-scene everyday-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 410" role="group" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(caption)}</desc><defs><linearGradient id="${id}-mint" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.cyan}" stop-opacity=".25"/><stop offset="1" stop-color="${C.mint}" stop-opacity=".8"/></linearGradient><linearGradient id="${id}-water" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3a83a3" stop-opacity=".5"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".85"/></linearGradient><linearGradient id="${id}-sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${C.violet}" stop-opacity=".8"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".45"/></linearGradient></defs><rect width="760" height="410" rx="20" fill="${C.bg}"/><g font-family="Inter,system-ui,sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption></figure>`;
+  function frame(id, title, body, caption, compact, axes = null, mobileGraph = false, height = mobileGraph ? 960 : 410) {
+    return `<figure class="visualization-frame everyday-frame"${compact ? ' data-compact="true"' : ''}${mobileGraph ? ' data-native-mobile="true"' : ''}><svg class="visual-scene everyday-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 ${height}" role="group" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(caption)}</desc><defs><linearGradient id="${id}-mint" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.cyan}" stop-opacity=".25"/><stop offset="1" stop-color="${C.mint}" stop-opacity=".8"/></linearGradient><linearGradient id="${id}-water" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3a83a3" stop-opacity=".5"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".85"/></linearGradient><linearGradient id="${id}-sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${C.violet}" stop-opacity=".8"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".45"/></linearGradient></defs><rect width="760" height="${height}" rx="20" fill="${C.bg}"/><g font-family="Inter,system-ui,sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption></figure>`;
   }
   function recipe(result, id, pin, reference, linked) {
     const p = result.parameters;
@@ -2842,33 +2867,37 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
     }
     return results;
   }
-  function graph(slug, result, id, pin, peers) {
+  const compactNumber=value=>Math.abs(value)>=1000||value!==0&&Math.abs(value)<.01?value.toExponential(1).replace('e+','e'):String(Number(value.toPrecision(3)));
+  function graph(slug, result, id, pin, peers, compact = false) {
     const meta = definition(slug), p = result.parameters, xMax = meta.maximum;
     const samples = Array.from({ length: 81 }, (_, i) => ({ x: i * xMax / 80, y: curveValue(slug, p, i * xMax / 80) }));
     const pinSamples = pin ? samples.map(({ x }) => ({ x, y: curveValue(slug, pin.parameters, x) })) : [];
     const peerValues = graphParameters(slug, peers).flatMap(parameters => samples.map(({ x }) => curveValue(slug, parameters, x)));
     const yMax = Math.max(1, ...samples.map(sample => sample.y), ...pinSamples.map(sample => sample.y), ...peerValues);
-    const px = x => 90 + x / xMax * 590, py = y => 290 - y / yMax * 195;
+    const rect=compact?{x:145,y:135,width:540,height:520}:{x:90,y:95,width:590,height:195};
+    const {x:left,y:top,width,height}=rect,bottom=top+height,right=left+width;
+    const px = x => left + x / xMax * width, py = y => bottom - y / yMax * height;
     const path = points => points.filter(point => point.y !== null).map(({ x, y }, i) => `${i ? 'L' : 'M'}${num(px(x))} ${num(py(y))}`).join('');
     const xLabel = meta.axis === 'servings' ? 'Target servings' : slug === 'linear-model' ? 'Elapsed time' : 'Resize passes';
     const yLabel = slug === 'ratio-scale' ? 'Ingredient mass' : slug === 'linear-model' ? 'Water volume' : 'Photograph width';
     const Plot = typeof module === 'object' && module.exports ? require('./plot-view.js') : globalThis.AtlasPlotView;
-    const axes = Plot?.axesDescriptor?.({ x: { key: meta.axis, min: 0, max: xMax, label: xLabel, unit: slug === 'ratio-scale' ? 'servings' : slug === 'linear-model' ? 'min' : 'passes' }, y: { min: 0, max: yMax, label: yLabel, unit: meta.unit } }, { x: 90, y: 95, width: 590, height: 195 }) || null;
+    const axes = Plot?.axesDescriptor?.({ x: { key: meta.axis, min: 0, max: xMax, label: xLabel, unit: slug === 'ratio-scale' ? 'servings' : slug === 'linear-model' ? 'min' : 'passes' }, y: { min: 0, max: yMax, label: yLabel, unit: meta.unit } }, rect) || null;
     const curveQuantities = slug === 'ratio-scale' ? 'amount baseServings output' : slug === 'linear-model' ? 'initial rate output' : 'initial factor output';
-    let body = text(35, 33, 'THE WHOLE RELATIONSHIP', C.mint, 12) + text(725, 33, 'ZERO-BASED AXES', C.muted, 10, 'end');
-    for (let tick = 0; tick <= 4; tick++) {
-      const y = py(yMax * tick / 4), x = px(xMax * tick / 4);
-      body += line(90, y, 680, y) + text(77, y + 4, fmt(yMax * tick / 4), C.muted, 11, 'end');
-      body += line(x, 95, x, 290, C.grid, 'stroke-opacity=".55"') + text(x, 310, fmt(xMax * tick / 4), C.muted, 11, 'middle');
+    let body = compact ? text(30,53,'THE WHOLE RELATIONSHIP',C.mint,36) : text(35, 33, 'THE WHOLE RELATIONSHIP', C.mint, 12) + text(725, 33, 'ZERO-BASED AXES', C.muted, 10, 'end');
+    const ticks=compact?2:4;
+    for (let tick = 0; tick <= ticks; tick++) {
+      const y = py(yMax * tick / ticks), x = px(xMax * tick / ticks);
+      body += line(left,y,right,y) + text(left-(compact?18:13),y+(compact?12:4),compact?compactNumber(yMax*tick/ticks):fmt(yMax*tick/ticks),C.muted,compact?36:11,'end',compact?'data-native-tick="y" pointer-events="none"':'');
+      body += line(x,top,x,bottom,C.grid,'stroke-opacity=".55"') + text(x,bottom+(compact?49:20),compact?compactNumber(xMax*tick/ticks):fmt(xMax*tick/ticks),C.muted,compact?36:11,'middle',compact?'data-native-tick="x" pointer-events="none"':'');
     }
-    body += line(90, 290, 680, 290, C.muted) + line(90, 95, 90, 290, C.muted);
-    body += `<defs><clipPath id="${id}-graph-clip"><rect x="90" y="95" width="590" height="195"/></clipPath></defs><g data-plot-area="true" clip-path="url(#${id}-graph-clip)">`;
+    body += line(left,bottom,right,bottom,C.muted)+line(left,top,left,bottom,C.muted);
+    body += `<defs><clipPath id="${id}-graph-clip"><rect x="${left}" y="${top}" width="${width}" height="${height}"/></clipPath></defs><g data-plot-area="true" clip-path="url(#${id}-graph-clip)" pointer-events="none">`;
     body += `<path data-role="model-curve" data-series="output" data-label="${esc(yLabel)}" data-quantity="${curveQuantities}" d="${path(samples)}" fill="none" stroke="${C.mint}" stroke-width="3" stroke-linecap="round"/>`;
     if (pin) body += `<path data-role="baseline-curve" data-series="pinned-output" data-label="${esc('Pinned ' + yLabel)}" data-quantity="output" d="${path(pinSamples)}" fill="none" stroke="${C.orange}" stroke-width="2" stroke-dasharray="5 4"/>`;
     body += '</g>';
     const cx = px(p[meta.axis]), cy = py(result.output);
-    body += line(cx, cy, cx, 290, C.cyan, 'stroke-dasharray="4 4"') + `<circle data-role="current-point" data-quantity="${meta.axis} output" data-x="${p[meta.axis]}" data-y="${result.output}" cx="${num(cx)}" cy="${num(cy)}" r="7" fill="${C.cyan}" stroke="${C.bg}" stroke-width="2"/>`;
-    body += text(90, 78, `${meta.unit} · ${fmt(result.output)} now`, C.white, 14) + text(680, 329, meta.axis === 'servings' ? 'target servings' : slug === 'linear-model' ? 'time (min)' : 'resize passes', C.muted, 11, 'end');
+    body += line(cx, cy, cx, bottom, C.cyan, 'stroke-dasharray="4 4" pointer-events="none"') + `<circle data-role="current-point" data-quantity="${meta.axis} output" data-x="${p[meta.axis]}" data-y="${result.output}" cx="${num(cx)}" cy="${num(cy)}" r="7" fill="${C.cyan}" stroke="${C.bg}" stroke-width="2"/>`;
+    body += text(left,compact?105:78,`${meta.unit} · ${fmt(result.output)} now`,C.white,compact?36:14,'start',compact?'data-native-axis="y" pointer-events="none"':'') + text(right,bottom+(compact?104:39),meta.axis==='servings'?'target servings':slug==='linear-model'?'time (min)':'resize passes',C.muted,compact?36:11,'end',compact?'data-native-axis="x" pointer-events="none"':'');
     return { body, axes, caption: `${meta.title}: ${meta.expression}. The horizontal axis shows ${meta.axis === 'servings' ? 'target servings' : slug === 'linear-model' ? 'elapsed minutes' : 'resize passes'}; the vertical axis shows ${meta.unit}. The current output is ${fmt(result.output)} ${meta.unit}.` };
   }
   function render(slug, input, options = {}) {
@@ -2876,13 +2905,16 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
     const result = evaluate(slug, input);
     if (!result.valid) {
       const reason = result.message || result.errors.map(error => error.message).join(' ');
-      return frame(id, 'The input is outside this model', text(380, 174, '∅', C.orange, 44, 'middle') + text(380, 230, 'Check the variable values', C.white, 18, 'middle'), reason, options.compact);
+      const compactError=options.compact&&options.view==='graph';
+      const body=compactError?text(380,185,'∅',C.orange,100,'middle')+text(380,310,'CHECK THE VARIABLE VALUES',C.white,36,'middle'):text(380,174,'∅',C.orange,44,'middle')+text(380,230,'Check the variable values',C.white,18,'middle');
+      return frame(id,'The input is outside this model',body,reason,options.compact,null,compactError,compactError?500:410);
     }
     const validResult = parameters => { const r = parameters ? evaluate(slug, parameters) : null; return r?.valid ? r : null; };
     const pin = validResult(options.baseline), reference = validResult(options.reference);
     const linked=!!options.storyFocus;
-    const scene = options.view === 'graph' ? graph(slug, result, id, pin, options.graphPeers) : slug === 'ratio-scale' ? recipe(result, id, pin, reference,linked) : slug === 'linear-model' ? tank(result, id, pin, reference,linked) : photograph(result, id, pin, reference,linked);
-    return frame(id, definition(slug).title, scene.body + rail(slug, result.parameters), scene.caption, options.compact, scene.axes);
+    const compactGraph=options.compact&&options.view==='graph';
+    const scene = options.view === 'graph' ? graph(slug, result, id, pin, options.graphPeers, compactGraph) : slug === 'ratio-scale' ? recipe(result, id, pin, reference,linked) : slug === 'linear-model' ? tank(result, id, pin, reference,linked) : photograph(result, id, pin, reference,linked);
+    return frame(id, definition(slug).title, scene.body + rail(slug, result.parameters, compactGraph), scene.caption, options.compact, scene.axes, compactGraph);
   }
 
   return Object.freeze({ has, defaults, controls, specs, validateParams, evaluate, curveValue, render });
@@ -3639,7 +3671,8 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
   'use strict';
   const C = Object.freeze({ navy:'#111e2b', cyan:'#77d8e8', mint:'#c6f276', gold:'#f2ca76', violet:'#b6a3f0', orange:'#ffb08a', white:'#f3f8fb', muted:'#91a5b5', grid:'#294050' });
   const colors = [C.mint, C.cyan, C.gold, C.violet, C.orange];
-  const R = Object.freeze({ x:82, y:84, width:636, height:242 });
+  const DESKTOP = Object.freeze({ x:82, y:84, width:636, height:242 });
+  const COMPACT = Object.freeze({ x:145, y:135, width:540, height:520 });
   const finite = Number.isFinite;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
   const coordinate = value => Number(value.toFixed(3));
@@ -3667,7 +3700,7 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
     return Number(mantissa).toString() + (exponent === undefined ? '' : 'e' + Number(exponent));
   }
   function text(x, y, value, options = {}) {
-    return `<text x="${coordinate(x)}" y="${coordinate(y)}" fill="${options.color || C.muted}" font-size="${options.size || 12}"${options.anchor ? ` text-anchor="${options.anchor}"` : ''}${options.weight ? ` font-weight="${options.weight}"` : ''}${options.fullLabel ? ` aria-label="${esc(options.fullLabel)}"` : ''}>${esc(value)}</text>`;
+    return `<text x="${coordinate(x)}" y="${coordinate(y)}" fill="${options.color || C.muted}" font-size="${options.size || 12}"${options.anchor ? ` text-anchor="${options.anchor}"` : ''}${options.weight ? ` font-weight="${options.weight}"` : ''}${options.fullLabel ? ` aria-label="${esc(options.fullLabel)}"` : ''}${['x','y'].includes(options.axis) ? ` data-axis-tick="${options.axis}" data-axis-value="${options.value}"` : ''}>${esc(value)}</text>`;
   }
   function line(x1, y1, x2, y2, stroke, extra = '') {
     return `<line x1="${coordinate(x1)}" y1="${coordinate(y1)}" x2="${coordinate(x2)}" y2="${coordinate(y2)}" stroke="${stroke}" ${extra}/>`;
@@ -3677,7 +3710,7 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
   }
   // A native graph may declare its own projection without changing its drawing.
   // Empty x keys describe read-only coordinates, never an invented input handle.
-  function axesDescriptor(spec, rectangle = R) {
+  function axesDescriptor(spec, rectangle = DESKTOP) {
     if (!validAxis(spec?.x) || !validAxis(spec?.y) ||
       !rectangle || !['x','y','width','height'].every(key => finite(rectangle[key])) ||
       rectangle.width <= 0 || rectangle.height <= 0 ||
@@ -3700,12 +3733,12 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
     return t === 0 ? low : t === 1 ? high : low * (1 - t) + high * t;
   }
   function frame(id, title, description, body, caption, legend, compact, interactive = false, axes = null) {
-    return `<figure class="visualization-frame relationship-graph${compact ? ' relationship-graph-compact' : ''}"><svg class="visual-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 420" role="${interactive ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(description)}</desc><rect width="760" height="420" rx="20" fill="${C.navy}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
+    return `<figure class="visualization-frame relationship-graph${compact ? ' relationship-graph-compact' : ''}"><svg class="visual-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 ${compact ? 800 : 420}" role="${interactive ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(description)}</desc><rect width="760" height="${compact ? 800 : 420}" rx="20" fill="${C.navy}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
   }
   function unavailable(spec, id, compact) {
     const title = typeof spec?.title === 'string' ? spec.title : 'Relationship graph';
-    const reason = 'This graph needs finite, increasing horizontal and vertical bounds.';
-    const body = text(34, 34, compact ? shortLabel(title, 43) : title, {color:C.white,size:compact ? 30 : 22,weight:650}) + text(380, 202, 'Graph unavailable for this range', {color:C.gold,size:compact ? 28 : 22,anchor:'middle'}) + text(380, 232, 'Choose a valid range to explore the relationship.', {size:compact ? 24 : 15,anchor:'middle'});
+    const reason = spec?.valid===false && typeof spec.description==='string' ? spec.description : 'This graph needs finite, increasing horizontal and vertical bounds.';
+    const body = text(34, 34, compact ? shortLabel(title, 32) : title, {color:C.white,size:compact ? 36 : 22,weight:650}) + text(380, compact?340:202, spec?.valid===false?'Check the variable values':'Graph unavailable for this range', {color:C.gold,size:compact ? 36 : 22,anchor:'middle'}) + text(380, compact?405:232, 'Choose valid values with the controls.', {size:compact ? 36 : 15,anchor:'middle'});
     return frame(id, title, reason, body, reason, '', compact);
   }
   /**
@@ -3714,7 +3747,7 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
    * Nonfinite samples are gaps, never interpolated connections.
    */
   function render(spec, options = {}) {
-    const id = scope(options.id), compact = Boolean(options.compact);
+    const id = scope(options.id), compact = Boolean(options.compact), R = compact ? COMPACT : DESKTOP;
     const logY = spec?.y?.scale === 'log1p';
     if (!validAxis(spec?.x) || !validAxis(spec?.y) ||
       (spec.y.scale != null && !['linear','log1p'].includes(spec.y.scale)) ||
@@ -3732,24 +3765,32 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
       const x = px(value.x), y = py(value.y);
       return finite(x) && finite(y) ? { x, y } : null;
     };
-    let body = text(34, 34, compact ? shortLabel(title, 43) : title, {color:C.white,size:compact ? 30 : 22,weight:650});
+    let body = text(34, 34, compact ? shortLabel(title, 32) : title, {color:C.white,size:compact ? 36 : 22,weight:650});
     const yLabel = (spec.y.label || 'Result') + (logY ? ' · logarithmic spacing' : '');
-    body += text(R.x, 65, compact ? shortLabel(yLabel, 42) : yLabel, {color:C.mint,size:compact ? 28 : 18,fullLabel:compact ? yLabel : undefined});
+    body += text(R.x, compact ? 95 : 65, compact ? shortLabel(yLabel, 29) : yLabel, {color:C.mint,size:compact ? 36 : 18,fullLabel:compact ? yLabel : undefined});
     body += `<defs><clipPath id="${id}-clip"><rect x="${R.x}" y="${R.y}" width="${R.width}" height="${R.height}"/></clipPath></defs>`;
     body += `<rect x="${R.x}" y="${R.y}" width="${R.width}" height="${R.height}" rx="4" fill="${C.white}" fill-opacity=".018" stroke="${C.grid}"${logY ? ' data-y-scale="log1p"' : ''}/>`;
     const intervals = compact ? 2 : 4;
-    for (let index = 0; index <= intervals; index++) {
-      const t = index / intervals, x = R.x + t * R.width, y = R.y + R.height - t * R.height;
+    const values=Array.from({length:intervals+1},(_,i)=>i/intervals);
+    const ticks=(axis,fallback)=>{
+      if(!Array.isArray(axis.ticks))return fallback;
+      const entries=axis.ticks.map(item=>typeof item==='number'?{value:item}:item).filter(item=>item&&finite(item.value)&&item.value>=axis.min&&item.value<=axis.max).map(item=>({value:item.value,label:typeof item.label==='string'?item.label:undefined}));
+      return entries.length>=2&&entries.length<=8 ? entries : fallback;
+    };
+    for (const tick of ticks(spec.x,values.map(t=>({value:interpolate(spec.x.min,spec.x.max,t)})))) {
+      const x=px(tick.value);
       body += line(x, R.y, x, R.y + R.height, C.grid, 'stroke-opacity=".65"');
-      body += text(x, compact ? 354 : 348, axisNumber(interpolate(spec.x.min, spec.x.max, t), compact), {anchor:'middle',size:compact ? 26 : 16});
+      body += text(x, compact ? 697 : 348, tick.label ?? axisNumber(tick.value,compact), {anchor:'middle',size:compact ? 36 : 16,axis:'x',value:tick.value});
+    }
+    for (const tick of ticks(spec.y,values.map(t=>({value:!logY||t===0||t===1?interpolate(spec.y.min,spec.y.max,t):Math.expm1(interpolate(yLow,yHigh,t))})))) {
+      const y=py(tick.value);
       body += line(R.x, y, R.x + R.width, y, C.grid, 'stroke-opacity=".65"');
-      const yTick = !logY || t === 0 || t === 1 ? interpolate(spec.y.min, spec.y.max, t) : Math.expm1(interpolate(yLow, yHigh, t));
-      body += text(R.x - 12, y + 4, axisNumber(yTick, compact), {anchor:'end',size:compact ? 26 : 16});
+      body += text(R.x-12,y+(compact?8:4),tick.label ?? axisNumber(tick.value,compact),{anchor:'end',size:compact?36:16,axis:'y',value:tick.value});
     }
     if (spec.x.min <= 0 && spec.x.max >= 0) body += line(px(0), R.y, px(0), R.y + R.height, C.muted, 'data-role="zero-x" stroke-opacity=".55"');
     if (spec.y.min <= 0 && spec.y.max >= 0) body += line(R.x, py(0), R.x + R.width, py(0), C.muted, 'data-role="zero-y" stroke-opacity=".55"');
     const xLabel = (spec.x.label || spec.x.key || 'Input') + (spec.x.unit ? ` (${spec.x.unit})` : '');
-    body += text(R.x + R.width / 2, 381, compact ? shortLabel(xLabel, 42) : xLabel, {color:C.cyan,size:compact ? 28 : 18,anchor:'middle',fullLabel:compact ? xLabel : undefined});
+    body += text(R.x + R.width / 2, compact ? 742 : 381, compact ? shortLabel(xLabel, 30) : xLabel, {color:C.cyan,size:compact ? 36 : 18,anchor:'middle',fullLabel:compact ? xLabel : undefined});
     const series = Array.isArray(spec.series) ? spec.series : [];
     const legendItems = [];
     body += `<g data-plot-area="true" clip-path="url(#${id}-clip)">`;
@@ -3771,33 +3812,44 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
       if (dots) body += `<g ${metadata}>${dots}</g>`;
       legendItems.push(`<span><i style="background:${stroke}${item.dashed ? ';border-top:2px dashed currentColor;height:0' : ''}" aria-hidden="true"></i>${esc(label)}${item.dashed ? ' · dashed' : ''}</span>`);
     });
-    let draggableUsed = false;
+    // Endpoint conventions are explicit marks, never implied by interpolating
+    // through an undefined sample. They are inert quantities, not input handles.
+    for (const [index,item] of (Array.isArray(spec.markers) ? spec.markers : []).entries()) {
+      const projected=point(item);if(!projected)continue;
+      const stroke=color(item.color,index), label=item.label || (item.open ? 'Excluded endpoint' : 'Defined endpoint');
+      body+=`<circle data-series="${esc(item.id || 'endpoint-'+index)}" data-role="${item.open ? 'open-point' : 'defined-point'}" data-label="${esc(label)}" data-quantity="${esc(item.quantity || '')}" data-x="${item.x}" data-y="${item.y}" cx="${coordinate(projected.x)}" cy="${coordinate(projected.y)}" r="${compact ? 9 : 6}" fill="${item.open ? C.navy : stroke}" stroke="${stroke}" stroke-width="${compact ? 3 : 2}" pointer-events="none"><title>${esc(label)}</title></circle>`;
+    }
+    body += '</g>';
+    // Current observations and their hit layer live above peer curves and outside
+    // the clipping group. The whole touch target stays usable at axis endpoints.
+    let draggableUsed = false, handles = '';
     const current = Array.isArray(spec.current) ? spec.current : [];
     current.forEach((item, index) => {
       const projected = point(item);
-      if (!projected) return;
+      if (!projected || projected.x<R.x || projected.x>R.x+R.width || projected.y<R.y || projected.y>R.y+R.height) return;
       const stroke = color(item.color, index), quantity = String(item.quantity || spec.x.key || '');
       const draggable = !draggableUsed && item.draggable && typeof spec.x.key === 'string' && spec.x.key.length > 0;
       const label = item.label || 'Current value';
+      body += `<g data-quantity="${esc(quantity)}" pointer-events="none">`;
+      body += line(projected.x, R.y + R.height, projected.x, projected.y, stroke, 'stroke-opacity=".35" stroke-dasharray="3 5"');
+      body += line(R.x, projected.y, projected.x, projected.y, stroke, 'stroke-opacity=".35" stroke-dasharray="3 5"');
+      body += `<circle data-role="current-point" data-label="${esc(label)}" data-x="${item.x}" data-y="${item.y}" data-quantity="${esc(quantity)}" cx="${coordinate(projected.x)}" cy="${coordinate(projected.y)}" r="5" fill="${stroke}" stroke="${C.navy}" stroke-width="2"><title>${esc(label)}</title></circle></g>`;
       if (draggable) {
         draggableUsed = true;
         const step = finite(spec.x.step) && spec.x.step > 0 ? spec.x.step : (spec.x.max / 100 - spec.x.min / 100);
         const keys = Array.from(new Set((spec.x.key + ' ' + quantity).split(/\s+/).filter(Boolean))).join(' ');
-        body += `<g class="scene-handle" role="slider" tabindex="0" style="cursor:ew-resize;touch-action:none" data-quantity="${esc(keys)}" data-drag-param="${esc(spec.x.key)}" data-drag-min="${spec.x.min}" data-drag-max="${spec.x.max}" data-drag-x0="${R.x}" data-drag-x1="${R.x + R.width}" data-drag-step="${step}" aria-label="${esc(label + '. Drag horizontally or use arrow keys to change ' + (spec.x.label || spec.x.key) + '.')}" aria-orientation="horizontal" aria-valuemin="${spec.x.min}" aria-valuemax="${spec.x.max}" aria-valuenow="${item.x}" aria-valuetext="${esc(number(item.x) + (spec.x.unit ? ' ' + spec.x.unit : ''))}">`;
-      } else body += `<g data-quantity="${esc(quantity)}">`;
-      body += line(projected.x, R.y + R.height, projected.x, projected.y, stroke, 'stroke-opacity=".35" stroke-dasharray="3 5"');
-      body += line(R.x, projected.y, projected.x, projected.y, stroke, 'stroke-opacity=".35" stroke-dasharray="3 5"');
-      if (draggable) body += `<circle class="scene-handle-hit" cx="${coordinate(projected.x)}" cy="${coordinate(projected.y)}" r="22" fill="transparent" pointer-events="all"/><circle class="scene-handle-ring" cx="${coordinate(projected.x)}" cy="${coordinate(projected.y)}" r="13" fill="${stroke}" fill-opacity=".12" stroke="${stroke}" stroke-opacity=".5"/>`;
-      body += `<circle data-role="current-point" data-label="${esc(label)}" data-x="${item.x}" data-y="${item.y}" data-quantity="${esc(quantity)}" cx="${coordinate(projected.x)}" cy="${coordinate(projected.y)}" r="5" fill="${stroke}" stroke="${C.navy}" stroke-width="2"><title>${esc(label)}</title></circle></g>`;
+        const size = compact ? 136 : 44;
+        handles += `<g class="scene-handle" role="slider" tabindex="0" style="cursor:ew-resize;touch-action:none" data-quantity="${esc(keys)}" data-drag-param="${esc(spec.x.key)}" data-drag-min="${spec.x.min}" data-drag-max="${spec.x.max}" data-drag-x0="${R.x}" data-drag-x1="${R.x + R.width}" data-drag-step="${step}" aria-label="${esc(label + '. Drag horizontally or use arrow keys to change ' + (spec.x.label || spec.x.key) + '.')}" aria-orientation="horizontal" aria-valuemin="${spec.x.min}" aria-valuemax="${spec.x.max}" aria-valuenow="${item.x}" aria-valuetext="${esc(number(item.x) + (spec.x.unit ? ' ' + spec.x.unit : ''))}"><rect class="scene-handle-hit" data-handle-hit-size="${size}" x="${coordinate(projected.x-size/2)}" y="${coordinate(projected.y-size/2)}" width="${size}" height="${size}" fill="transparent" pointer-events="all"/><circle class="scene-handle-ring" cx="${coordinate(projected.x)}" cy="${coordinate(projected.y)}" r="13" fill="none" stroke="${stroke}" stroke-opacity=".5" pointer-events="none"/></g>`;
+      }
     });
-    body += '</g>';
-    const hint = draggableUsed ? 'Drag the highlighted point ↔ · arrow keys also work' : 'Read across from the input to the result';
-    body += text(380, 406, hint, {anchor:'middle',size:compact ? 24 : 15});
+    body += handles;
+    const hint = compact ? (draggableUsed?'Drag the point · arrow keys work':'Read the labeled coordinates') : draggableUsed ? 'Drag the highlighted point ↔ · arrow keys also work' : 'Read across from the input to the result';
+    body += text(380, compact ? 782 : 406, hint, {anchor:'middle',size:compact ? 36 : 15});
     const notes = Array.isArray(spec.notes) ? spec.notes.filter(note => typeof note === 'string' && note.trim()) : [];
     const caption = [description, ...notes].join(' ');
     // A shared graph may reuse these projected marks only when every declared
     // axis and plot bound agrees. No coordinates or units are inferred from text.
-    const axes = axesDescriptor(spec);
+    const axes = axesDescriptor(spec, R);
     return frame(id, title, description, body, caption, legendItems.join(''), compact, draggableUsed, axes);
   }
   return Object.freeze({ render, axesDescriptor });
@@ -31335,8 +31387,8 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
   function handle(key, value, min, max, x0, x1, body, label, options) {
     return `<g ${handleAttributes(key, value, min, max, x0, x1, label, options)}>${body}</g>`;
   }
-  function pointGrip(sx, sy, color, marker = '') {
-    return circle(sx, sy, 20, 'transparent', 'class="scene-handle-hit" pointer-events="all"') + circle(sx, sy, 14, color, 'class="scene-handle-ring" fill-opacity=".1" stroke="' + color + '" stroke-opacity=".65" stroke-width="1.2"') + circle(sx, sy, 5, color, `stroke="${C.bg}" stroke-width="2" ${marker}`);
+  function pointGrip(sx, sy, color, marker = '', compact = false) {
+    return circle(sx, sy, compact ? 68 : 20, 'transparent', `class="scene-handle-hit" pointer-events="all"${compact ? ' data-handle-hit-size="136"' : ''}`) + circle(sx, sy, compact ? 24 : 14, color, 'class="scene-handle-ring" fill-opacity=".1" stroke="' + color + '" stroke-opacity=".65" stroke-width="1.2"') + circle(sx, sy, compact ? 7 : 5, color, `stroke="${C.bg}" stroke-width="2" ${marker}`);
   }
   function formula(p) {
     const term = (coefficient, suffix, first) => coefficient === 0 ? '' : (first ? coefficient < 0 ? '−' : '' : coefficient < 0 ? ' − ' : ' + ') + (Math.abs(coefficient) === 1 && suffix ? '' : formatNumber(Math.abs(coefficient))) + suffix;
@@ -31344,14 +31396,21 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
     const aff = [[p.m, 'x'], [p.n, '']].filter(([value]) => value !== 0);
     return { f: poly.map(([value, suffix], index) => term(value, suffix, !index)).join('') || '0', g: aff.map(([value, suffix], index) => term(value, suffix, !index)).join('') || '0' };
   }
-  function frame(id, title, body, caption, legend = '', axes = null) {
-    return `<figure class="visualization-frame"><svg class="visual-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 400" role="${body.includes('data-drag-param=') ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(caption)}</desc><defs><linearGradient id="${id}-fill" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.mint}" stop-opacity=".08"/><stop offset="1" stop-color="${C.mint}" stop-opacity=".47"/></linearGradient><linearGradient id="${id}-cyan" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.cyan}" stop-opacity=".08"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".4"/></linearGradient><pattern id="${id}-negative" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="${C.white}" stroke-opacity=".18" stroke-width="2"/></pattern></defs><rect width="760" height="400" rx="20" fill="${C.bg}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
+  function frame(id, title, body, caption, legend = '', axes = null, layout = null) {
+    return `<figure class="visualization-frame"${layout?.compact ? ' data-compact="true" data-native-mobile="true"' : ''}><svg class="visual-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 ${layout?.height || 400}" role="${body.includes('data-drag-param=') ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(caption)}</desc><defs><linearGradient id="${id}-fill" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.mint}" stop-opacity=".08"/><stop offset="1" stop-color="${C.mint}" stop-opacity=".47"/></linearGradient><linearGradient id="${id}-cyan" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.cyan}" stop-opacity=".08"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".4"/></linearGradient><pattern id="${id}-negative" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="${C.white}" stroke-opacity=".18" stroke-width="2"/></pattern></defs><rect width="760" height="${layout?.height || 400}" rx="20" fill="${C.bg}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
   }
   function legend(items) {
     return items.map(([label, color]) => `<span><i style="background:${color}" aria-hidden="true"></i>${esc(label)}</span>`).join('');
   }
-  function invalid(id, result) {
+  function invalid(id, result, compact = false) {
     const reason = result.message || (result.errors || []).map(e => e.message).join(' ') || 'This input does not define a real value.';
+    if (compact) {
+      const body=circle(380,155,70,C.orange,'fill-opacity=".08" stroke="'+C.orange+'"')+
+        text(380,185,'∅',{fill:C.orange,size:100,anchor:'middle'})+
+        text(380,310,'NO REAL VALUE HERE',{fill:C.white,size:38,anchor:'middle',weight:650})+
+        text(380,390,'Check the variable values',{size:36,anchor:'middle'});
+      return frame(id,'The current input is outside the model domain',body,reason,'',null,{height:500,compact:true});
+    }
     let body = `<circle cx="380" cy="147" r="54" stroke="${C.orange}" fill="${C.orange}" fill-opacity=".06" stroke-opacity=".5"/>${text(380, 160, '∅', { fill: C.orange, size: 42, anchor: 'middle' })}`;
     body += text(380, 241, 'NO REAL VALUE HERE', { size: 17, fill: C.white, weight: 650, anchor: 'middle' });
     body += text(380, 274, reason.length > 91 ? reason.slice(0, 88) + '…' : reason, { size: 12, anchor: 'middle' });
@@ -31418,7 +31477,23 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
     return result;
   }
 
-  function plotKit(id, domain, rect = { x: 64, y: 83, w: 658, h: 244 }) {
+  // At the smallest shared stage width,36 SVG units render at about12 CSS px.
+  // Fewer ticks and a taller plot retain useful separation instead of scaling a
+  // desktop dashboard's small labels into an unreadable miniature.
+  function compactNumber(value) {
+    if (!finite(value) || value === 0) return value === 0 ? '0' : '';
+    const magnitude = Math.abs(value);
+    return magnitude >= 1000 || magnitude < .01
+      ? value.toExponential(1).replace('e+', 'e')
+      : String(Number(value.toPrecision(3)));
+  }
+  function mobileTicks(min,max) {
+    const span=max-min,zeroFraction=span ? -min/span : .5;
+    return [min,...(min<0&&max>0&&zeroFraction>.18&&zeroFraction<.82?[0]:[]),max];
+  }
+  const mobilePlot = Object.freeze({ x:145, y:135, w:540, h:520 });
+
+  function plotKit(id, domain, rect = { x: 64, y: 83, w: 658, h: 244 }, compact = false) {
     const { x, y, w, h } = rect, { xmin, xmax, ymin, ymax } = domain;
     // Divide each endpoint before subtracting to keep all finite log ranges drawable.
     const fraction = (value, low, high) => {
@@ -31428,19 +31503,19 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
     const px = value => x + fraction(value, xmin, xmax) * w;
     const py = value => y + h - fraction(value, ymin, ymax) * h;
     let grid = `<defs><clipPath id="${id}-clip"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/></clipPath></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.white}" fill-opacity=".015" stroke="${C.grid}"/>`;
-    niceTicks(xmin, xmax).forEach(value => {
+    (compact ? mobileTicks(xmin,xmax) : niceTicks(xmin,xmax)).forEach(value => {
       grid += line(px(value), y, px(value), y + h, C.grid, 'stroke-opacity=".6"');
-      grid += text(px(value), y + h + 21, formatNumber(value), { anchor: 'middle', size: 10 });
+      grid += text(px(value), y + h + (compact ? 49 : 21), compact ? compactNumber(value) : formatNumber(value), { anchor: 'middle', size: compact ? 36 : 10, extra: compact ? 'data-native-tick="x" pointer-events="none"' : '' });
     });
-    niceTicks(ymin, ymax, 4).forEach(value => {
+    (compact ? mobileTicks(ymin,ymax) : niceTicks(ymin,ymax,4)).forEach(value => {
       grid += line(x, py(value), x + w, py(value), C.grid, 'stroke-opacity=".6"');
-      grid += text(x - 10, py(value) + 3.5, formatNumber(value), { anchor: 'end', size: 10 });
+      grid += text(x - (compact ? 18 : 10), py(value) + (compact ? 11 : 3.5), compact ? compactNumber(value) : formatNumber(value), { anchor: 'end', size: compact ? 36 : 10, extra: compact ? 'data-native-tick="y" pointer-events="none"' : '' });
     });
     if (xmin <= 0 && xmax >= 0) grid += line(px(0), y, px(0), y + h, C.muted, 'stroke-opacity=".45"');
     if (ymin <= 0 && ymax >= 0) grid += line(x, py(0), x + w, py(0), C.muted, 'stroke-opacity=".45"');
-    grid += text(x + w, y + h + 39, domain.xLabel || 'x', { fill: C.cyan, anchor: 'end', size: 12 });
-    grid += text(x, y - 12, domain.yLabel || 'f(x)', { fill: C.cyan, size: 12 });
-    return { px, py, grid, rect, domain, clip: `clip-path="url(#${id}-clip)"` };
+    grid += text(x + w, y + h + (compact ? 104 : 39), domain.xLabel || 'x', { fill: C.cyan, anchor: 'end', size: compact ? 36 : 12, extra: compact ? 'data-native-axis="x" pointer-events="none"' : '' });
+    grid += text(x, y - (compact ? 30 : 12), domain.yLabel || 'f(x)', { fill: C.cyan, size: compact ? 36 : 12, extra: compact ? 'data-native-axis="y" pointer-events="none"' : '' });
+    return { px, py, grid, rect, domain, compact, clip: `clip-path="url(#${id}-clip)"` };
   }
 
   function samplePath(fn, plot, samples = 220) {
@@ -31483,28 +31558,28 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
     }
     return [...found.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, current]) => current);
   }
-  function point(plot, x, y, color, label, offset = 14, drag = null, quantity = '', plotRole = '') {
+  function point(plot, x, y, color, label, offset = 14, drag = null, quantity = '', plotRole = '', passive = false) {
     if (!finite(x) || !finite(y)) return '';
     const sx = plot.px(x), sy = plot.py(y), r = plot.rect;
     if (!finite(sx) || !finite(sy) || sx < r.x || sx > r.x + r.w || sy < r.y || sy > r.y + r.h) return '';
-    const marker = plotRole ? `data-role="${plotRole}"${plotRole === 'baseline-point' ? ' data-series="pinned-point"' : ''} data-x="${x}" data-y="${y}" data-label="${esc(label || 'Curve point')}"${quantity ? ` data-quantity="${esc(quantity)}"` : ''}` : '';
-    let body = (drag ? pointGrip(sx, sy, color, marker) : circle(sx, sy, 10, color, 'fill-opacity=".12"') + circle(sx, sy, 4, color, `stroke="${C.bg}" stroke-width="2" ${marker}`)) + (label ? text(Math.min(r.x + r.w - 10, Math.max(r.x + 10, sx + offset)), Math.min(r.y + r.h - 12, Math.max(r.y + 15, sy - 13)), label, { fill: color, size: 10, anchor: offset < 0 ? 'end' : 'start' }) : '');
+    const marker = plotRole ? `data-role="${plotRole}"${plotRole === 'baseline-point' ? ' data-series="pinned-point"' : ''} data-x="${x}" data-y="${y}" data-label="${esc(label || (plotRole === 'baseline-point' ? 'Pinned function point' : plotRole === 'current-point' ? 'Current function point' : 'Curve point'))}"${quantity ? ` data-quantity="${esc(quantity)}"` : ''}` : '';
+    let body = (drag ? pointGrip(sx, sy, color, marker, plot.compact) : circle(sx, sy, 10, color, 'fill-opacity=".12"') + circle(sx, sy, 4, color, `stroke="${C.bg}" stroke-width="2" ${marker}`)) + (label ? text(Math.min(r.x + r.w - 10, Math.max(r.x + 10, sx + offset)), Math.min(r.y + r.h - 12, Math.max(r.y + 15, sy - 13)), label, { fill: color, size: 10, anchor: offset < 0 ? 'end' : 'start', extra: plotRole || passive ? 'pointer-events="none"' : '' }) : '');
     const marked = quantity ? `<g data-quantity="${esc(quantity)}">${body}</g>` : body;
-    return drag ? handle(drag.key, drag.value, drag.min, drag.max, drag.x0, drag.x1, marked, drag.label, { step: drag.step }) : marked;
+    return drag ? handle(drag.key, drag.value, drag.min, drag.max, drag.x0, drag.x1, marked, drag.label, { step: drag.step }) : (plotRole || passive ? `<g pointer-events="none">${marked}</g>` : marked);
   }
 
-  function derivative(result, id, baseline, reference, graph, graphPeers) {
+  function derivative(result, id, baseline, reference, graph, graphPeers, compact = false) {
     const p = result.parameters, name = p.preset === 'cubic' ? 'x³' : p.preset === 'linear' ? '3x + 1' : '|x|';
     const presetBounds = preset => preset === 'cubic' ? [-75, 75] : preset === 'linear' ? [-13, 15] : [-0.4, 4.6];
     const peers = graph ? graphPeerResults('derivative', result, baseline, graphPeers) : null;
     const ranges = peers ? peers.map(peer => presetBounds(peer.parameters.preset)) : [presetBounds(p.preset)];
     const bounds = [Math.min(...ranges.map(range => range[0])), Math.max(...ranges.map(range => range[1]))];
-    const plot = plotKit(id, { xmin: -4.2, xmax: 4.2, ymin: bounds[0], ymax: bounds[1] }, { x: 64, y: 99, w: graph ? 658 : 430, h: 230 });
-    let body = tag(30, 32, 'THE SLOPE LAB');
-    body += text(30, 61, `f(x) = ${name}`, { fill: C.white, size: 22, weight: 650 });
-    body += text(730, 35, 'DRAG THE POINTS. WATCH THE GAP.', { size: 10, anchor: 'end' });
+    const plot = plotKit(id, { xmin: -4.2, xmax: 4.2, ymin: bounds[0], ymax: bounds[1] }, compact ? mobilePlot : { x: 64, y: 99, w: graph ? 658 : 430, h: 230 }, compact);
+    let body = compact ? text(30, 53, `f(x) = ${name}`, {fill:C.white,size:36,weight:650}) : tag(30, 32, 'THE SLOPE LAB');
+    if (!compact) {body += text(30, 61, `f(x) = ${name}`, { fill: C.white, size: 22, weight: 650 });
+      body += text(730, 35, 'DRAG THE POINTS. WATCH THE GAP.', { size: 10, anchor: 'end' });}
     body += plot.grid;
-    body += `<g ${plot.clip}${graph ? ' data-plot-area="true"' : ''}>${curve(samplePath(x => Models.curveValue('derivative', p, x), plot), C.mint, `class="visual-curve" data-quantity="function:f"${graph ? ' data-series="function" data-label="Function f(x)"' : ''}`)}`;
+    body += `<g ${plot.clip}${graph ? ' data-plot-area="true" pointer-events="none"' : ''}>${curve(samplePath(x => Models.curveValue('derivative', p, x), plot), C.mint, `class="visual-curve" data-quantity="function:f"${graph ? ' data-series="function" data-label="Function f(x)"' : ''}`)}`;
     if (result.analytic !== null) body += curve(samplePath(x => result.fa + result.analytic * (x - p.a), plot, 2), C.cyan, `data-quantity="analytic" stroke-dasharray="6 5" stroke-opacity=".8"${graph ? ' data-series="analytic-tangent" data-label="Analytic tangent"' : ''}`);
     if (p.preset === 'absolute' && p.a === 0) {
       body += curve(samplePath(x => x <= 0 ? -x : null, plot), C.cyan, `stroke-dasharray="5 5"${graph ? ' data-series="left-slope" data-label="Left limiting slope"' : ''}`);
@@ -31522,16 +31597,29 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
       if (baseline.output !== null) body += curve(samplePath(x => baseline.fa + baseline.output * (x - bp.a), plot, 2), C.orange, `stroke-dasharray="3 6" stroke-opacity=".35"${graph ? ' data-series="pinned-secant" data-label="Pinned secant"' : ''}`);
     }
     body += '</g>';
-    body += point(plot, p.a, result.fa, C.cyan, 'a', 14, {
+    body += point(plot, p.a, result.fa, C.cyan, compact ? '' : 'a', 14, {
       key: 'a', value: p.a, min: -3, max: 3, x0: plot.px(-3), x1: plot.px(3), step: .05,
       label: 'Point a. Drag horizontally or use arrow keys.'
     }, 'a fa', graph ? 'current-point' : '');
-    // A separate grip above the second point keeps h reachable when the
-    // secant collapses or the two points are only a fraction of a pixel apart.
-    if (p.h !== 0) body += point(plot, p.a + p.h, result.fah, C.orange, '', p.h >= 0 ? 14 : -14, null, 'a h fah');
-    const hx = plot.px(p.a + p.h), hy = Math.max(81, plot.py(result.fah) - 31);
-    const hGrip = line(hx, hy + 14, hx, plot.py(result.fah), C.orange, 'stroke-opacity=".5" stroke-dasharray="2 3"') + pointGrip(hx, hy, C.orange) + text(hx, hy - 19, 'h ↔', { fill: C.orange, anchor: 'middle', size: 10 });
-    body += handle('h', p.h, -1, 1, plot.px(p.a - 1), plot.px(p.a + 1), hGrip, 'Step h from a. Drag the orange grip horizontally or use arrow keys.', { step: .01 });
+    // The second function point is passive. In Graph, h has its own rail;
+    // Geometry retains the magnifier grip beside its local triangle.
+    if (p.h !== 0) body += point(plot, p.a + p.h, result.fah, C.orange, '', p.h >= 0 ? 14 : -14, null, 'a h fah', '', graph);
+    if (graph) {
+      // Put the second control on its own rail. Its target cannot cover a when
+      // h tends to zero, while the passive a+h dot retains its actual ordinate.
+      const x0 = compact ? mobilePlot.x : plot.px(p.a - 1), x1 = compact ? mobilePlot.x + mobilePlot.w : plot.px(p.a + 1);
+      const hx = x0 + (p.h + 1) / 2 * (x1 - x0), hy = compact ? 885 : 440;
+      const hit = compact ? 68 : 22;
+      const hGrip = `<rect data-handle-hit-size="${hit * 2}" class="scene-handle-hit" x="${n(x0-hit)}" y="${hy-hit}" width="${n(x1-x0+hit*2)}" height="${hit*2}" fill="transparent" pointer-events="all"/>` +
+        line(x0,hy,x1,hy,C.grid,'stroke-width="4" pointer-events="none"') + pointGrip(hx,hy,C.orange,'',compact);
+      body += text(30,compact ? 815 : 404,`STEP h · ${formatNumber(p.h)}`,{fill:C.orange,size:compact ? 36 : 14,extra:'pointer-events="none"'});
+      body += handle('h',p.h,-1,1,x0,x1,hGrip,'Step h from a. Drag the separate orange rail horizontally or use arrow keys.',{step:.01});
+      body += text(x0,compact ? 983 : 491,'−1',{size:compact ? 36 : 14,anchor:'middle',extra:'pointer-events="none"'}) + text(x1,compact ? 983 : 491,'+1',{size:compact ? 36 : 14,anchor:'middle',extra:'pointer-events="none"'});
+    } else {
+      const hx = plot.px(p.a + p.h), hy = Math.max(81, plot.py(result.fah) - 31);
+      const hGrip = line(hx, hy + 14, hx, plot.py(result.fah), C.orange, 'stroke-opacity=".5" stroke-dasharray="2 3"') + pointGrip(hx, hy, C.orange) + text(hx, hy - 19, 'h ↔', { fill: C.orange, anchor: 'middle', size: 10 });
+      body += handle('h', p.h, -1, 1, plot.px(p.a - 1), plot.px(p.a + 1), hGrip, 'Step h from a. Drag the orange grip horizontally or use arrow keys.', { step: .01 });
+    }
     if (!graph) {
       body += `<rect x="520" y="99" width="212" height="230" rx="12" fill="${C.white}" fill-opacity=".025" stroke="${C.grid}"/>`;
       body += text(537, 122, 'THE LOCAL TRIANGLE', { fill: C.white, size: 11, weight: 650 });
@@ -31554,10 +31642,10 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
       }
     }
     const analytic = result.analytic === null ? 'does not exist' : formatNumber(result.analytic);
-    body += text(30, 382, `SECANT  ${formatNumber(result.output)}     /     TANGENT  ${analytic}`, { fill: C.white, size: 12 });
+    if (!graph) body += text(30, 382, `SECANT  ${formatNumber(result.output)}     /     TANGENT  ${analytic}`, { fill: C.white, size: 12 });
     const caption = (p.h === 0 ? 'At h = 0 the secant quotient divides by zero. The analytic tangent is evaluated separately.' : `Run h = ${formatNumber(p.h)}; rise Δf = ${formatNumber(result.output * p.h)}. Secant slope = ${formatNumber(result.output)}; analytic derivative = ${analytic}.${result.analytic === null ? ' The two sides of the absolute-value corner disagree.' : ' Bring h toward zero to see the secant approach the tangent.'}`) + ' Drag the cyan point to move a; drag the orange grip to change h. Both handles also accept arrow keys.';
     return frame(id, 'Derivative as an actual rise over run on a curve', body, caption,
-      legend([['Function', C.mint], ['Point a / analytic tangent', C.cyan], ['Point a + h / secant', C.orange]]), graph ? axesFor(plot, 'a', 'Function input x', 'Function value f(x)') : null);
+      legend([['Function', C.mint], ['Point a / analytic tangent', C.cyan], ['Point a + h / secant', C.orange]]), graph ? axesFor(plot, 'a', 'Function input x', 'Function value f(x)') : null, graph ? {height:compact ? 1010 : 510,compact} : null);
   }
 
   function logGeometry(result, id, baseline, reference) {
@@ -31611,7 +31699,7 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
       legend([['Exponent', C.cyan], ['Argument magnitude', C.mint], ...(baseline && baseline.status === 'valid' ? [['Pinned comparison', C.orange]] : [])]));
   }
 
-  function graph(result, slug, id, baseline, reference, graphPeers) {
+  function graph(result, slug, id, baseline, reference, graphPeers, compact = false) {
     const p = result.parameters;
     let domain, fn = x => Models.curveValue(slug, p, x);
     const shared = graphPeerResults(slug, result, baseline, graphPeers);
@@ -31639,9 +31727,9 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
       const pad = Math.max(1, (high - low) * .12);
       domain = { xmin, xmax, ymin: low - pad, ymax: high + pad, xLabel: 'argument x', yLabel: shared ? 'Logarithm value' : `log${formatNumber(p.base)}(x)` };
     }
-    const plot = plotKit(id, domain);
-    let body = tag(30, 33, slug === 'function-composition' ? 'THE COMPOSED CURVE' : 'THE LOGARITHM CURVE');
-    body += text(730, 34, 'DRAG THE HIGHLIGHTED POINT ↔', { size: 10, anchor: 'end' });
+    const plot = plotKit(id, domain, compact ? mobilePlot : undefined, compact);
+    let body = compact ? text(30,53,slug === 'function-composition' ? 'COMPOSED FUNCTION' : 'REAL LOGARITHM',{fill:C.mint,size:36,weight:650}) : tag(30, 33, slug === 'function-composition' ? 'THE COMPOSED CURVE' : 'THE LOGARITHM CURVE');
+    if (!compact) body += text(730, 34, 'DRAG THE HIGHLIGHTED POINT ↔', { size: 10, anchor: 'end' });
     body += plot.grid;
     let path = samplePath(fn, plot, 360);
     // Log samples are geometric near zero, preserving detail for tiny positive arguments.
@@ -31653,7 +31741,7 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
         if (finite(sy)) path += (path ? ' L' : 'M') + n(plot.px(sx)) + ' ' + n(plot.py(sy));
       }
     }
-    body += `<g ${plot.clip} data-plot-area="true">${curve(path, C.mint, `class="visual-curve" data-series="function" data-label="${slug === 'function-composition' ? 'Composed function' : 'Logarithm function'}" data-quantity="${slug === 'function-composition' ? 'function:f function:g' : 'base function:logarithm'}"`)}`;
+    body += `<g ${plot.clip} data-plot-area="true" pointer-events="none">${curve(path, C.mint, `class="visual-curve" data-series="function" data-label="${slug === 'function-composition' ? 'Composed function' : 'Logarithm function'}" data-quantity="${slug === 'function-composition' ? 'function:f function:g' : 'base function:logarithm'}"`)}`;
     if (baseline && baseline.status === 'valid') body += curve(samplePath(x => Models.curveValue(slug, baseline.parameters, x), plot, 360), C.orange, `data-series="pinned-function" data-label="${slug === 'function-composition' ? 'Pinned composed function' : 'Pinned logarithm function'}" stroke-dasharray="5 5" stroke-opacity=".65"`);
     const x = slug === 'function-composition' ? p.x : p.argument, y = result.output;
     body += line(plot.px(x), plot.py(y), plot.px(x), plot.py(0), C.cyan, `data-quantity="${slug === 'function-composition' ? 'x' : 'argument'}" stroke-dasharray="4 5" stroke-opacity=".6"`);
@@ -31661,15 +31749,16 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
     const drag = slug === 'function-composition'
       ? { key: 'x', value: p.x, min: -10, max: 10, x0: plot.px(-10), x1: plot.px(10), step: .1, label: 'Input x on the composed curve. Drag horizontally or use arrow keys.' }
       : { key: 'argument', value: p.argument, min: Math.min(.125, p.argument), max: domain.xmax, x0: plot.px(Math.min(.125, p.argument)), x1: plot.px(domain.xmax), step: .125, label: 'Logarithm argument on the curve. Drag horizontally or use arrow keys.' };
-    body += point(plot, x, y, C.mint, `(${formatNumber(x)}, ${formatNumber(y)})`, x > (domain.xmin + domain.xmax) / 2 ? -14 : 14, drag, `${slug === 'function-composition' ? 'x' : 'argument'} output`, 'current-point');
+    body += point(plot, x, y, C.mint, compact ? '' : `(${formatNumber(x)}, ${formatNumber(y)})`, x > (domain.xmin + domain.xmax) / 2 ? -14 : 14, drag, `${slug === 'function-composition' ? 'x' : 'argument'} output`, 'current-point');
     if (baseline && baseline.status === 'valid') {
       const bx = slug === 'function-composition' ? baseline.parameters.x : baseline.parameters.argument;
-      body += point(plot, bx, baseline.output, C.orange, 'pinned', -14, null, '', 'baseline-point');
+      const crowded = compact || Math.abs(plot.px(bx)-plot.px(x)) < 120 && Math.abs(plot.py(baseline.output)-plot.py(y)) < 50;
+      body += point(plot, bx, baseline.output, C.orange, crowded ? '' : 'pinned', -14, null, '', 'baseline-point');
     }
-    body += text(30, 383, `x ∈ [${formatNumber(domain.xmin)}, ${formatNumber(domain.xmax)}]     y ∈ [${formatNumber(domain.ymin)}, ${formatNumber(domain.ymax)}]`, { size: 11 });
+    if (!compact) body += text(30, 383, `x ∈ [${formatNumber(domain.xmin)}, ${formatNumber(domain.xmax)}]     y ∈ [${formatNumber(domain.ymin)}, ${formatNumber(domain.ymax)}]`, { size: 11 });
     return frame(id, slug === 'function-composition' ? 'The selected function composition on coordinate axes' : 'A real logarithm on coordinate axes', body,
       `Drag the highlighted point horizontally, or focus it and use arrow keys. The point is (${formatNumber(x)}, ${formatNumber(y)}). Axes use the labeled linear scales; the visible range fits the current and comparison functions.`,
-      legend([['Current function', C.mint], ['Coordinate projection', C.cyan], ...(baseline && baseline.status === 'valid' ? [['Pinned comparison', C.orange]] : [])]), axesFor(plot, slug === 'function-composition' ? 'x' : 'argument', slug === 'function-composition' ? 'Input x' : 'Argument x', slug === 'function-composition' ? 'Composition value' : 'Logarithm value'));
+      legend([['Current function', C.mint], ['Coordinate projection', C.cyan], ...(baseline && baseline.status === 'valid' ? [['Pinned comparison', C.orange]] : [])]), axesFor(plot, slug === 'function-composition' ? 'x' : 'argument', slug === 'function-composition' ? 'Input x' : 'Argument x', slug === 'function-composition' ? 'Composition value' : 'Logarithm value'), compact ? {height:800,compact:true} : null);
   }
 
   function compactScene(markup, slug) {
@@ -31699,12 +31788,12 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
     const pin = baseline ? Models.evaluate(slug, baseline) : null;
     const ref = reference ? Models.evaluate(slug, reference) : null;
     let markup;
-    if (result.status === 'invalid_parameters' || (slug !== 'derivative' && result.status !== 'valid')) markup = invalid(safeId, result);
-    else if (slug === 'derivative') markup = derivative(result, safeId, pin, ref, view === 'graph', graphPeers);
-    else if (view === 'graph') markup = graph(result, slug, safeId, pin, ref, graphPeers);
+    if (result.status === 'invalid_parameters' || (slug !== 'derivative' && result.status !== 'valid')) markup = invalid(safeId, result, compact && view === 'graph');
+    else if (slug === 'derivative') markup = derivative(result, safeId, pin, ref, view === 'graph', graphPeers, compact && view === 'graph');
+    else if (view === 'graph') markup = graph(result, slug, safeId, pin, ref, graphPeers, compact);
     else if (slug === 'function-composition') markup = composition(result, safeId, pin, ref);
     else markup = logGeometry(result, safeId, pin, ref);
-    return compact ? compactScene(markup, slug) : markup;
+    return compact && !markup.includes('data-native-mobile="true"') ? compactScene(markup, slug) : markup;
   }
 
   function render(slug, params, options = {}) {
@@ -32063,13 +32152,1076 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
   return Object.freeze({ render, renderLegacy, volumeGeometry, logarithmGeometry, projection });
 });
 
+/* Remaining numeric graphs retain each lesson's mathematical coordinates. */
+(function (root, factory) {
+  const node = typeof module === 'object' && module.exports;
+  const api = factory(
+    node ? require('./models.js') : root.AtlasModels,
+    node ? require('./plot-view.js') : root.AtlasPlotView
+  );
+  if (node) module.exports = api;
+  root.AtlasRemainingNumericGraphs = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Models, Plot) {
+  'use strict';
+  const IDS = Object.freeze([
+    'probability-distribution',
+    'limit',
+    'numeral-system',
+    'inverse-function',
+    'geometric-series',
+    'floor-ceiling',
+    'channel-capacity'
+  ]);
+  const C = Object.freeze({
+    navy: '#111e2b',
+    mint: '#c6f276',
+    cyan: '#77d8e8',
+    gold: '#f2ca76',
+    violet: '#b6a3f0',
+    orange: '#ffb08a',
+    muted: '#91a5b5',
+    grid: '#294050',
+    white: '#f3f8fb'
+  });
+  const has = id => IDS.includes(id);
+  const finite = Number.isFinite;
+  const esc = value =>
+    String(value ?? '').replace(
+      /[&<>"']/g,
+      c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+    );
+  const n = value => Number(value.toFixed(5));
+  const f = value => Number(value.toPrecision(4)).toString().replace('e+', 'e');
+  function evaluate(id, parameters) {
+    try {
+      const r = Models.evaluate(id, parameters);
+      return r.valid ? r : null;
+    } catch (_) {
+      return null;
+    }
+  }
+  function snapshot(id, parameters, shape) {
+    if (!parameters || typeof parameters !== 'object' || Array.isArray(parameters)) return null;
+    const keys = Object.keys(shape),
+      descriptors = Object.getOwnPropertyDescriptors(parameters);
+    if (
+      Reflect.ownKeys(descriptors).length !== keys.length ||
+      keys.some(
+        key => !Object.hasOwn(descriptors, key) || !Object.hasOwn(descriptors[key], 'value')
+      )
+    )
+      return null;
+    return evaluate(id, parameters);
+  }
+  function contexts(id, result, options) {
+    const values = [
+        result.parameters,
+        ...(options.baseline ? [options.baseline] : []),
+        ...(Array.isArray(options.graphPeers) ? options.graphPeers : [])
+      ],
+      seen = new Map();
+    for (const p of values) {
+      const r = snapshot(id, p, result.parameters);
+      if (r) seen.set(JSON.stringify(r.parameters), r);
+    }
+    return [...seen.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, r]) => r);
+  }
+  function entries(id, result, options) {
+    const pin = options.baseline && snapshot(id, options.baseline, result.parameters);
+    return [
+      { r: result, prefix: '', color: C.gold },
+      ...(pin ? [{ r: pin, prefix: 'Pinned ', color: C.orange }] : [])
+    ];
+  }
+  function add(spec, entry, id, label, points, quantity, extra = {}) {
+    spec.series.push({
+      id: (entry.prefix ? 'pinned-' : '') + id,
+      label: entry.prefix + label,
+      color: entry.color,
+      quantity,
+      points,
+      dashed: !!entry.prefix,
+      ...extra
+    });
+  }
+  function marker(spec, entry, id, label, x, y, quantity, open = false, color = entry.color) {
+    spec.markers.push({
+      id: (entry.prefix ? 'pinned-' : '') + id,
+      label: entry.prefix + label,
+      x,
+      y,
+      quantity,
+      color,
+      open
+    });
+  }
+  function current(spec, entry, label, x, y, quantity, draggable = false) {
+    spec.current.push({
+      label: entry.prefix + label,
+      x,
+      y,
+      quantity,
+      color: entry.color,
+      draggable: draggable && !entry.prefix
+    });
+  }
+  function base(title, description, x, y, notes = []) {
+    return { valid: true, title, description, x, y, series: [], markers: [], current: [], notes };
+  }
+  function distribution(result, options) {
+    const spec = base(
+      'Probability at whole book counts',
+      'Each stem and dot is P(X=x), at one possible whole-number outcome. Moving q or r redistributes mass; the horizontal outcomes stay 0, 1 and 2.',
+      { key: '', label: 'Returned books x', min: 0, max: 2, unit: 'books', ticks: [0, 1, 2] },
+      { label: 'Probability P(X=x)', min: 0, max: 1, unit: '1' },
+      ['The three masses sum to one. No line interpolates probability between whole book counts.']
+    );
+    for (const e of entries('probability-distribution', result, options)) {
+      const points = e.r.rows.map(row => ({ x: row.outcome, y: row.probability }));
+      add(spec, e, 'masses', 'Outcome probability', points, 'probabilities p0 p1 p2', {
+        dots: true
+      });
+      add(
+        spec,
+        e,
+        'stems',
+        'Probability stems',
+        points.flatMap(p => [{ x: p.x, y: 0 }, p, { x: p.x, y: null }]),
+        'probabilities p0 p1 p2'
+      );
+      current(spec, e, 'Probability of two books', 2, e.r.p2, 'p2 output oneChance twoShare');
+    }
+    return spec;
+  }
+  function numeral(result, options) {
+    const spec = base(
+      'Place contributions',
+      'Each whole place index j contributes digit × baseʲ items. The contributions sum to the same item count even when the base changes.',
+      { key: '', label: 'Place index j', min: 0, max: 5, unit: 'place', ticks: [0, 1, 2, 3, 4, 5] },
+      { label: 'Contribution dⱼbʲ (items)', min: 0, max: 63, unit: 'items', ticks: [0, 32, 63] },
+      [
+        'All six places are shown. Missing leading digits have zero contribution. Stems compare contributions, not a continuous function of place index.'
+      ]
+    );
+    for (const e of entries('numeral-system', result, options)) {
+      const points = Array.from({ length: 6 }, (_, j) => ({
+        x: j,
+        y: e.r.places[j]?.contribution || 0
+      }));
+      add(spec, e, 'contributions', 'Place contribution', points, 'base places value output', {
+        dots: true
+      });
+      add(
+        spec,
+        e,
+        'stems',
+        'Contribution stems',
+        points.flatMap(p => [{ x: p.x, y: 0 }, p, { x: p.x, y: null }]),
+        'base places value output'
+      );
+    }
+    return spec;
+  }
+  function limit(result, options) {
+    const all = contexts('limit', result, options),
+      xmin = Math.min(...all.map(r => r.parameters.a - 1.2)),
+      xmax = Math.max(...all.map(r => r.parameters.a + 1.2));
+    const values = [];
+    for (const r of all) {
+      const p = r.parameters;
+      values.push(r.leftLimit, r.rightLimit, r.leftValue, r.rightValue);
+      if (r.functionAtPoint !== null) values.push(r.functionAtPoint);
+      if (p.mode === 'removable') values.push(xmin + p.a, xmax + p.a);
+    }
+    const lo = Math.min(...values),
+      hi = Math.max(...values),
+      pad = Math.max(0.4, (hi - lo) * 0.12);
+    const spec = base(
+      'Limits from both sides',
+      'The left and right branches approach the hollow endpoint levels. A filled point, when present, is the actual value f(a). The two-sided limit can fail even though f(a) is defined.',
+      { key: '', label: 'Function input x', min: xmin, max: xmax, unit: '1' },
+      { label: 'Function value f(x)', min: lo - pad, max: hi + pad, unit: 'units' },
+      [
+        'h controls the distance of the two probes, not the x-axis coordinate. Use its regular control to move both probes. Finite probes illustrate the stated algebraic families; they are not a proof of a general limit.'
+      ]
+    );
+    const epsilon = (xmax - xmin) * 1e-9;
+    for (const e of entries('limit', result, options)) {
+      const r = e.r,
+        p = r.parameters,
+        a = p.a,
+        removable = p.mode === 'removable';
+      add(
+        spec,
+        e,
+        'left-branch',
+        'Left function branch',
+        [
+          { x: xmin, y: removable ? xmin + a : r.leftLimit },
+          { x: a - epsilon, y: removable ? 2 * a - epsilon : r.leftLimit }
+        ],
+        'a mode leftLimit'
+      );
+      add(
+        spec,
+        e,
+        'right-branch',
+        'Right function branch',
+        [
+          { x: a + epsilon, y: removable ? 2 * a + epsilon : r.rightLimit },
+          { x: xmax, y: removable ? xmax + a : r.rightLimit }
+        ],
+        'a mode rightLimit'
+      );
+      marker(spec, e, 'left-end', 'Excluded left endpoint', a, r.leftLimit, 'leftLimit', true);
+      if (!removable)
+        marker(
+          spec,
+          e,
+          'right-end',
+          'Excluded right endpoint',
+          a,
+          r.rightLimit,
+          'rightLimit',
+          true
+        );
+      if (r.functionAtPoint !== null)
+        marker(
+          spec,
+          e,
+          'defined-value',
+          'Defined value f(a)',
+          a,
+          r.functionAtPoint,
+          'functionAtPoint'
+        );
+      current(spec, e, 'Left probe', r.leftX, r.leftValue, 'h leftX leftValue');
+      current(spec, e, 'Right probe', r.rightX, r.rightValue, 'h rightX rightValue');
+    }
+    return spec;
+  }
+  function series(result, options) {
+    const all = contexts('geometric-series', result, options),
+      values = all.flatMap(r => [0, ...r.partialSums]),
+      lo = Math.min(0, ...values),
+      hi = Math.max(4, ...values),
+      pad = (hi - lo) * 0.12;
+    const spec = base(
+      'Partial sums after whole commands',
+      'Dots are signed partial sums Sₖ after whole commands, beginning with the empty sum S₀=0. No fractional command is invented.',
+      { key: '', label: 'Commands added k', min: 0, max: 12, unit: 'commands', ticks: [0, 6, 12] },
+      { label: 'Signed displacement Sₖ (cm)', min: lo - pad, max: hi + pad, unit: 'cm' },
+      [
+        'Changing n determines how many partial sums are present. Negative ratios can alternate the corrections. A finite sum exists at r=1 and beyond; an infinite sum exists only when |r|<1. A convergent limit outside the finite-sum viewing range is omitted.'
+      ]
+    );
+    for (const e of entries('geometric-series', result, options)) {
+      const points = [0, ...e.r.partialSums].map((y, x) => ({ x, y }));
+      add(
+        spec,
+        e,
+        'partial-sums',
+        'Whole-command partial sums',
+        points,
+        'first ratio terms partialSums output',
+        { dots: true }
+      );
+      if (e.r.convergent && e.r.infiniteSum >= spec.y.min && e.r.infiniteSum <= spec.y.max)
+        add(
+          spec,
+          e,
+          'infinite-limit',
+          'Infinite sum limit',
+          [
+            { x: 0, y: e.r.infiniteSum },
+            { x: 12, y: e.r.infiniteSum }
+          ],
+          'infiniteSum',
+          { dashed: true, color: e.prefix ? C.orange : C.mint }
+        );
+      current(
+        spec,
+        e,
+        'Current finite sum',
+        e.r.parameters.terms,
+        e.r.output,
+        'terms partialSums output'
+      );
+    }
+    return spec;
+  }
+  // Decimal thresholds follow the same shortest-input-decimal interpretation as
+  // the model. Avoid 1.1 * 3 becoming the different input 3.3000000000000003.
+  function threshold(capacity, count) {
+    const [mantissa, power = '0'] = String(capacity).split('e'),
+      places = (mantissa.split('.')[1] || '').length - Number(power),
+      digits = BigInt(mantissa.replace('.', '')) * BigInt(count);
+    return Number(String(digits) + 'e' + String(-places));
+  }
+  function containers(result, options) {
+    const spec = base(
+      'Whole-container thresholds',
+      'Each horizontal segment is a constant number of needed containers. Its hollow left endpoint is excluded and its filled right endpoint is included. Zero liquid needs zero containers.',
+      {
+        key: 'amount',
+        label: 'Liquid volume v',
+        min: 0,
+        max: 30,
+        step: 0.25,
+        value: result.parameters.amount,
+        unit: 'L'
+      },
+      {
+        label: 'Containers needed ⌈v/c⌉',
+        min: 0,
+        max: 30,
+        unit: 'containers',
+        ticks: [0, 10, 20, 30]
+      },
+      [
+        'Capacity c stays fixed along each step graph. No diagonal connector invents a fractional container count. Floor and ceiling agree at an exact integer quotient.'
+      ]
+    );
+    for (const e of entries('floor-ceiling', result, options)) {
+      const capacity = e.r.parameters.capacity,
+        points = [];
+      for (let count = 1; count <= 30; count++) {
+        const a = threshold(capacity, count - 1),
+          b = Math.min(30, threshold(capacity, count));
+        if (a >= 30) break;
+        const epsilon = Math.min(capacity * 1e-9, (b - a) / 4);
+        points.push({ x: a + epsilon, y: count }, { x: b, y: count }, { x: b, y: null });
+        marker(
+          spec,
+          e,
+          'step-open-' + count,
+          'Excluded step endpoint',
+          a,
+          count,
+          'capacity needed output',
+          true
+        );
+        marker(
+          spec,
+          e,
+          'step-closed-' + count,
+          'Included step endpoint',
+          b,
+          count,
+          'capacity needed output'
+        );
+      }
+      add(spec, e, 'needed-steps', 'Needed containers', points, 'amount capacity needed output');
+      marker(spec, e, 'zero', 'Zero liquid', 0, 0, 'amount needed output');
+      current(
+        spec,
+        e,
+        'Containers needed',
+        e.r.parameters.amount,
+        e.r.needed,
+        'amount needed output',
+        true
+      );
+    }
+    return spec;
+  }
+  function capacity(result, options) {
+    const spec = base(
+      'A channel limit and a chosen input mix',
+      'Capacity C is the best mutual information per use of the stated binary symmetric channel. The second curve is the information I supplied by the chosen input probability q.',
+      {
+        key: 'errorChance',
+        label: 'Flip probability p',
+        min: 0,
+        max: 1,
+        step: 0.01,
+        value: result.parameters.errorChance,
+        unit: '1'
+      },
+      { label: 'Information per channel use', min: 0, max: 1, unit: 'bit/use' },
+      [
+        'At p=½ both curves are zero. At p=0 and p=1 a known channel is invertible. Capacity is an asymptotic bound, not the success chance of an individual message.'
+      ]
+    );
+    for (const e of entries('channel-capacity', result, options)) {
+      const samples = Array.from({ length: 201 }, (_, i) => {
+        const x = i / 200;
+        return { x, r: Models.evaluate('channel-capacity', { ...e.r.parameters, errorChance: x }) };
+      });
+      add(
+        spec,
+        e,
+        'capacity',
+        'Capacity C',
+        samples.map(({ x, r }) => ({ x, y: r.capacity })),
+        'errorChance capacity output',
+        { color: e.prefix ? C.orange : C.mint }
+      );
+      add(
+        spec,
+        e,
+        'information',
+        'Chosen-mix information I',
+        samples.map(({ x, r }) => ({ x, y: r.mutualInformation })),
+        'errorChance inputChance mutualInformation'
+      );
+      current(
+        spec,
+        { ...e, color: e.prefix ? C.orange : C.mint },
+        'Capacity',
+        e.r.parameters.errorChance,
+        e.r.capacity,
+        'errorChance capacity output',
+        true
+      );
+      current(
+        spec,
+        e,
+        'Chosen-mix information',
+        e.r.parameters.errorChance,
+        e.r.mutualInformation,
+        'errorChance inputChance mutualInformation'
+      );
+    }
+    return spec;
+  }
+  function inverse(result, options) {
+    const all = contexts('inverse-function', result, options),
+      range =
+        Math.max(8, ...all.flatMap(r => [Math.abs(r.output), Math.abs(r.parameters.reading)])) *
+        1.15;
+    const rect = options.compact
+      ? { x: 64, y: 90, width: 260, height: 260 }
+      : { x: 90, y: 84, width: 350, height: 350 };
+    const spec = base(
+      'Swap the coordinates',
+      'Equal centimetre scales on both axes make reflection across y=x literal. Cyan is the forward calibration; gold is its inverse. Their marked ordered pairs exchange coordinates.',
+      { key: '', label: 'First coordinate (cm)', min: -range, max: range, unit: 'cm' },
+      { label: 'Second coordinate (cm)', min: -range, max: range, unit: 'cm' },
+      [
+        'The observed reading y is a control, while both axes are mathematical coordinates. Use the existing input to move its reflected pair. Zero gain remains unsupported.'
+      ]
+    );
+    spec.native = { rect, width: options.compact ? 360 : 760, height: 500 };
+    spec.series.push({
+      id: 'identity',
+      label: 'Identity y=x',
+      color: C.grid,
+      quantity: 'identity',
+      points: [
+        { x: -range, y: -range },
+        { x: range, y: range }
+      ],
+      dashed: true
+    });
+    for (const e of entries('inverse-function', result, options)) {
+      const p = e.r.parameters;
+      add(
+        spec,
+        { ...e, color: e.prefix ? C.orange : C.cyan },
+        'forward',
+        'Forward calibration',
+        [
+          { x: -range, y: -range * p.gain + p.offset },
+          { x: range, y: range * p.gain + p.offset }
+        ],
+        'gain offset'
+      );
+      add(
+        spec,
+        e,
+        'inverse',
+        'Inverse calibration',
+        [
+          { x: -range, y: (-range - p.offset) / p.gain },
+          { x: range, y: (range - p.offset) / p.gain }
+        ],
+        'gain offset output'
+      );
+      current(
+        spec,
+        { ...e, color: e.prefix ? C.orange : C.cyan },
+        'Forward point',
+        e.r.output,
+        p.reading,
+        'output reading'
+      );
+      current(spec, e, 'Inverse point', p.reading, e.r.output, 'reading output');
+    }
+    return spec;
+  }
+  function describe(id, parameters, options = {}) {
+    if (!has(id)) throw new RangeError('No numeric relationship graph for ' + id);
+    let result;
+    try {
+      result = Models.evaluate(id, parameters);
+    } catch (_) {
+      result = null;
+    }
+    if (!result?.valid)
+      return {
+        valid: false,
+        title: 'Choose valid graph inputs',
+        description:
+          result?.errors?.map(error => error.message).join(' ') ||
+          'The input is outside this lesson’s declared numeric domain.',
+        errors: result?.errors || []
+      };
+    return {
+      'probability-distribution': distribution,
+      limit,
+      'numeral-system': numeral,
+      'inverse-function': inverse,
+      'geometric-series': series,
+      'floor-ceiling': containers,
+      'channel-capacity': capacity
+    }[id](result, options);
+  }
+  function inverseSvg(spec, options) {
+    const { rect: R, width, height } = spec.native,
+      range = spec.x.max,
+      id =
+        'remaining-inverse-' +
+        Array.from(String(options.id || options.slot || 'stage'))
+          .map(c => (/[A-Za-z0-9-]/.test(c) ? c : '_' + c.codePointAt(0).toString(16) + '_'))
+          .join('');
+    const px = x => R.x + ((x + range) / (2 * range)) * R.width,
+      py = y => R.y + R.height - ((y + range) / (2 * range)) * R.height;
+    const text = (x, y, value, color = C.muted, size = 18, anchor = 'start') =>
+      `<text x="${n(x)}" y="${n(y)}" fill="${color}" font-size="${size}" text-anchor="${anchor}">${esc(value)}</text>`;
+    const line = (a, b, c, d, color, extra = '') =>
+      `<line x1="${n(a)}" y1="${n(b)}" x2="${n(c)}" y2="${n(d)}" stroke="${color}" ${extra}/>`;
+    let body =
+      text(24, 32, spec.title, C.white, options.compact ? 23 : 28) +
+      text(R.x, 66, 'Coordinate 2 · cm', C.mint, options.compact ? 18 : 20);
+    body += `<defs><clipPath id="${id}-clip"><rect x="${R.x}" y="${R.y}" width="${R.width}" height="${R.height}"/></clipPath></defs>`;
+    for (const tick of [-range, 0, range]) {
+      body +=
+        line(px(tick), R.y, px(tick), R.y + R.height, C.grid) +
+        line(R.x, py(tick), R.x + R.width, py(tick), C.grid) +
+        text(px(tick), R.y + R.height + 23, f(tick), C.muted, options.compact ? 18 : 16, 'middle') +
+        text(R.x - 10, py(tick) + 5, f(tick), C.muted, options.compact ? 18 : 16, 'end');
+    }
+    body += text(
+      R.x + R.width / 2,
+      R.y + R.height + 47,
+      'Coordinate 1 · cm',
+      C.cyan,
+      options.compact ? 18 : 20,
+      'middle'
+    );
+    body += `<g data-plot-area="true" clip-path="url(#${id}-clip)">`;
+    for (const s of spec.series) {
+      const [a, b] = s.points;
+      body += `<path ${s.id === 'identity' ? '' : `data-series="${esc(s.id)}" `}data-label="${esc(s.label)}" data-quantity="${esc(s.quantity)}" d="M${n(px(a.x))} ${n(py(a.y))} L${n(px(b.x))} ${n(py(b.y))}" fill="none" stroke="${s.color}" stroke-width="2.8"${s.dashed ? ' stroke-dasharray="7 5"' : ''}/>`;
+    }
+    for (const p of spec.current) {
+      body += `<circle data-role="current-point" data-x="${p.x}" data-y="${p.y}" data-label="${esc(p.label)}" data-quantity="${esc(p.quantity)}" cx="${n(px(p.x))}" cy="${n(py(p.y))}" r="5" fill="${p.label.startsWith('Pinned ') ? 'none' : p.color}" stroke="${p.label.startsWith('Pinned ') ? p.color : C.navy}" stroke-width="2"><title>${esc(p.label)}</title></circle>`;
+    }
+    body += '</g>';
+    if (!options.compact) {
+      body +=
+        text(490, 130, 'Forward (x, y)', C.cyan, 20) +
+        text(490, 165, 'Inverse (y, x)', C.gold, 20) +
+        text(490, 200, 'Reflection in y=x', C.white, 18);
+    }
+    const legends = spec.series
+      .filter(s => s.id !== 'identity')
+      .map(
+        s => `<span><i style="background:${s.color}" aria-hidden="true"></i>${esc(s.label)}</span>`
+      )
+      .join('');
+    return `<figure class="visualization-frame relationship-graph inverse-relationship"><svg class="visual-scene" data-plot-axes="${esc(JSON.stringify(Plot.axesDescriptor(spec, R)))}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(spec.title)}</title><desc id="${id}-description">${esc(spec.description)}</desc><rect width="${width}" height="${height}" rx="20" fill="${C.navy}"/><g font-family="Inter,system-ui,sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc([spec.description, ...spec.notes].join(' '))}</figcaption><div class="visual-legend">${legends}</div></figure>`;
+  }
+  function render(id, parameters, options = {}) {
+    const spec = describe(id, parameters, options);
+    if (!spec.valid) {
+      const name =
+        'remaining-invalid-' +
+        Array.from(String(options.id || options.slot || 'graph'))
+          .map(c => (/[A-Za-z0-9-]/.test(c) ? c : '_' + c.codePointAt(0).toString(16) + '_'))
+          .join('');
+      return `<figure class="visualization-frame relationship-graph"><svg class="visual-scene" viewBox="0 0 360 230" role="img" aria-labelledby="${name}-title ${name}-description" xmlns="http://www.w3.org/2000/svg"><title id="${name}-title">${esc(spec.title)}</title><desc id="${name}-description">${esc(spec.description)}</desc><rect width="360" height="230" rx="20" fill="${C.navy}"/><text x="180" y="100" text-anchor="middle" font-family="Inter,system-ui,sans-serif" fill="${C.orange}" font-size="40">∅</text><text x="180" y="155" text-anchor="middle" font-family="Inter,system-ui,sans-serif" fill="${C.white}" font-size="21">Choose supported values</text></svg><figcaption class="visual-caption">${esc(spec.description)}</figcaption></figure>`;
+    }
+    return spec.native ? inverseSvg(spec, options) : Plot.render(spec, options);
+  }
+  return Object.freeze({ has, describe, render });
+});
+
+/* Bounded discrete and strategic projections. The shared host owns time and input. */
+(function (root, factory) {
+  const node = typeof module === 'object' && module.exports;
+  const api = factory(
+    node ? require('./models.js') : root.AtlasModels,
+    node ? require('./model-registry.js') : root.AtlasModelRegistry,
+    node ? require('./plot-view.js') : root.AtlasPlotView
+  );
+  if (node) module.exports = api;
+  root.AtlasRemainingStructuredGraphs = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Models, Providers, Plot) {
+  'use strict';
+  const ids = Object.freeze([
+    'finite-state-machine',
+    'quantifier-scope',
+    'relation',
+    'equivalence',
+    'inference',
+    'logical-connectives',
+    'quantifier',
+    'hamming-code',
+    'sponge-duel',
+    'mixed-strategies',
+    'repeated-games'
+  ]);
+  const has = id => typeof id === 'string' && ids.includes(id);
+  const colors = ['gold', 'cyan', 'violet'];
+  const caseLabel = 'Assignment: 0=FF, 1=FT, 2=TF, 3=TT';
+  const truthAxis = () => ({
+    label: 'Truth code: False=0, True=1',
+    min: 0,
+    max: 1,
+    unit: 'truth-value',
+    ticks: [
+      { value: 0, label: 'False' },
+      { value: 1, label: 'True' }
+    ]
+  });
+  const assignmentAxis = () => ({
+    key: '',
+    label: caseLabel,
+    min: 0,
+    max: 3,
+    step: 1,
+    unit: 'truth-assignment',
+    ticks: [
+      { value: 0, label: 'FF' },
+      { value: 1, label: 'FT' },
+      { value: 2, label: 'TF' },
+      { value: 3, label: 'TT' }
+    ]
+  });
+  const axis = (key, label, min, max, unit, step = 0.01) => ({
+    key,
+    label,
+    min,
+    max,
+    unit,
+    step,
+    ...(step === 1 ? { ticks: [min, Math.round((min + max) / 2), max] } : {})
+  });
+  const assignment = result => result.pTruth * 2 + result.qTruth;
+
+  // Pins and shared snapshots must be complete ordinary records. A partial or
+  // malformed saved state must never turn silently into a second default state.
+  function snapshot(id, parameters) {
+    if (!parameters || typeof parameters !== 'object' || Array.isArray(parameters)) return null;
+    try {
+      const fields = Object.keys(Models.defaults(id));
+      const descriptors = Object.getOwnPropertyDescriptors(parameters);
+      if (
+        Reflect.ownKeys(descriptors).length !== fields.length ||
+        fields.some(
+          key =>
+            !Object.hasOwn(descriptors, key) ||
+            !descriptors[key].enumerable ||
+            !Object.hasOwn(descriptors[key], 'value')
+        )
+      )
+        return null;
+      const checked = Models.validateParams(id, parameters);
+      return checked.valid ? Models.evaluate(id, checked.parameters) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+  function probes(id, parameters, key, min, max, step, valueKey, anchors = []) {
+    const xs = Array.from({ length: Math.round((max - min) / step) + 1 }, (_, i) => min + i * step);
+    xs.push(...anchors, parameters[key]);
+    return [...new Set(xs)]
+      .filter(x => Number.isFinite(x) && x >= min && x <= max)
+      .sort((a, b) => a - b)
+      .map(x => {
+        const r = Models.evaluate(id, { ...parameters, [key]: x });
+        return { x, y: r.valid && Number.isFinite(r[valueKey]) ? r[valueKey] : null };
+      });
+  }
+  function series(id, label, quantity, points, index = 0, dots = true) {
+    return { id, label, quantity, points, color: colors[index % colors.length], dots };
+  }
+  function current(label, x, y, quantity, draggable = false, index = 0) {
+    return { label, x, y, quantity, draggable, color: colors[index % colors.length] };
+  }
+  function truthPairs(id, p, r, definitions, x, notes) {
+    const selected = definitions[0];
+    return {
+      x,
+      y: truthAxis(),
+      series: definitions.map(([key, label], i) =>
+        series(
+          key,
+          label,
+          key + (i ? '' : ' output'),
+          probes(id, p, x.key, x.min, x.max, 0.5, key, [2, 3, 7, 12]),
+          i
+        )
+      ),
+      current: definitions.map(([key, label], i) =>
+        current(label, p[x.key], r[key], x.key + ' ' + key + (i ? '' : ' output'), !i, i)
+      ),
+      description: selected[1] + ' and its companion statement, against the actual requirement.',
+      notes: [
+        'Only False=0 and True=1 are possible. Dots are sampled requirements, including exact cut values and the current requirement; no line interpolates truth between them.',
+        ...notes
+      ]
+    };
+  }
+  function projection(id, p, r) {
+    if (id === 'finite-state-machine')
+      return {
+        x: axis('steps', 'Symbols already read k', 0, 8, 'symbols', 1),
+        y: {
+          label: 'Parity state: Even=0, Odd=1',
+          min: 0,
+          max: 1,
+          unit: 'parity-state-code',
+          ticks: [
+            { value: 0, label: 'Even' },
+            { value: 1, label: 'Odd' }
+          ]
+        },
+        series: [
+          series(
+            'state',
+            'State after each read prefix',
+            'stateCode output',
+            r.trace.map(row => ({ x: row.steps, y: row.stateCode }))
+          )
+        ],
+        current: [current('Current state', p.steps, r.stateCode, 'steps stateCode output')],
+        description:
+          'The exact parity state after each prefix already read. The selected input word is held fixed.',
+        notes: [
+          'Dots stop at the current reading position; unread states are not revealed. Even=0 and Odd=1 are category codes, not amounts or probabilities. No line invents half-states.',
+          'Even is accepting, but whole-word acceptance is decided only after all eight symbols. Use Symbols read to reveal the next prefix.'
+        ]
+      };
+    if (id === 'quantifier-scope') {
+      const all = ['allSomeTruth', 'Every desk has some station ∀∃'];
+      const some = ['someAllTruth', 'One station serves every desk ∃∀'];
+      return truthPairs(
+        id,
+        p,
+        r,
+        p.order === 'all-some' ? [all, some] : [some, all],
+        axis('reach', 'Cable reach h', 0, 12, 'm'),
+        [
+          'The ∀∃ statement first becomes true at h=3 m inclusive; ∃∀ first becomes true at h=7 m inclusive. The free desk probe does not alter either bound formula.'
+        ]
+      );
+    }
+    if (id === 'relation')
+      return {
+        x: axis('threshold', 'Required combined length h', 0, 26, 'cm'),
+        y: { label: 'Qualifying ordered pairs', min: 0, max: 36, unit: 'ordered-pairs' },
+        series: [
+          series(
+            'pairs',
+            'Pairs with x+y ≥ h',
+            'pairCount output',
+            probes(id, p, 'threshold', 0, 26, 1, 'pairCount')
+          )
+        ],
+        current: [
+          current(
+            'Current qualifying pair count',
+            p.threshold,
+            r.pairCount,
+            'threshold pairCount output',
+            true
+          )
+        ],
+        description:
+          'Count the 36 ordered choices meeting x+y ≥ h as the actual requirement h changes.',
+        notes: [
+          'Dots show whole-centimetre requirements and the current exact requirement. Counts change just above the even totals 4 through 24; equality still qualifies. Dots are never joined across a jump.',
+          'The two supplies are independent lists of lengths, so (x,y) and (y,x) are distinct choices. These counts are not probabilities.'
+        ]
+      };
+    if (['equivalence', 'inference', 'logical-connectives'].includes(id)) {
+      const rows = r.truthTable;
+      const selected = assignment(r);
+      const definitions =
+        id === 'equivalence'
+          ? [
+              ['leftTruth', 'Left: ' + r.leftFormula],
+              ['rightTruth', 'Right: ' + r.rightFormula]
+            ]
+          : id === 'inference'
+            ? [
+                ['conclusionTruth', 'Conclusion: ' + r.conclusionFormula],
+                ['premisesHold', 'All premises true'],
+                ['counterexample', 'Premises true, conclusion false']
+              ]
+            : [['output', 'Selected connective: ' + p.operation]];
+      const value = (row, key) => row[key];
+      return {
+        x: assignmentAxis(),
+        y: truthAxis(),
+        series: definitions.map(([key, label], index) =>
+          series(
+            key,
+            label,
+            key + (index ? '' : ' output'),
+            rows.map((row, x) => ({ x, y: value(row, key) })),
+            index
+          )
+        ),
+        current: definitions.map(([key, label], index) =>
+          current(
+            label,
+            selected,
+            r[key],
+            key + (index ? '' : ' output') + ' length width',
+            false,
+            index
+          )
+        ),
+        description:
+          'The complete four assignments of P and Q, with the actual measured panel selecting one assignment.',
+        notes: [
+          caseLabel +
+            '. P means length ≥6 cm; Q means width ≥4 cm. Assignment numbers identify cases, not a continuous measurement. No line connects different Boolean assignments.',
+          id === 'equivalence'
+            ? 'Equivalence requires the two formulas to match on every one of these four assignments. Matching only the selected panel is insufficient.'
+            : id === 'inference'
+              ? 'An argument is valid only when no assignment has all premises true and its conclusion false. A true current conclusion alone is insufficient.'
+              : 'This is the classical truth table of the selected connective. Inclusive OR includes the both-true case; material implication is not a claim of causation.'
+        ]
+      };
+    }
+    if (id === 'quantifier') {
+      const all = ['allTruth', 'Every strip ∀'];
+      const some = ['someTruth', 'At least one strip ∃'];
+      return truthPairs(
+        id,
+        p,
+        r,
+        p.mode === 'all' ? [all, some] : [some, all],
+        axis('threshold', 'Required strip length h', 0, 14, 'cm'),
+        [
+          'Every is true through h=2 cm inclusive. At least one is true through h=12 cm inclusive. The domain is exactly the six declared strips; this is not a statement about an infinite set.'
+        ]
+      );
+    }
+    if (id === 'hamming-code')
+      return {
+        x: axis('flippedBit', 'Flipped position j (0 means none)', 0, 7, 'position', 1),
+        y: {
+          label: 'Syndrome address (0 means no failure)',
+          min: 0,
+          max: 7,
+          unit: 'syndrome-address',
+          ticks: [0, 4, 7]
+        },
+        series: [
+          series(
+            'syndrome',
+            'Address from the failed parity checks',
+            'syndrome output',
+            probes(id, p, 'flippedBit', 0, 7, 1, 'syndrome')
+          )
+        ],
+        current: [
+          current(
+            'Current syndrome address',
+            p.flippedBit,
+            r.syndrome,
+            'flippedBit syndrome output'
+          )
+        ],
+        description:
+          'For each whole flipped position, the parity-check syndrome names that position. The selected four-bit data word is held fixed.',
+        notes: [
+          'Dots are discrete addresses, not a continuous signal. Zero means no flip; positions 1 through 7 are single-bit errors. No line invents a fractional bit position.',
+          'This construction corrects the declared zero-or-one-bit error only. The data-word choice changes encoded bits, while the single-error address relationship is unchanged.'
+        ]
+      };
+    if (id === 'sponge-duel') {
+      const rows = r.decisionTable[r.turn];
+      const aProbability = value => (value == null ? null : r.turn === 'a' ? value : 1 - value);
+      const actor = r.turn.toUpperCase();
+      return {
+        x: axis('', 'Decision separation d (whole steps)', 0, 12, 'boardSteps', 1),
+        y: { label: 'A win probability', min: 0, max: 1, unit: '1' },
+        series: [
+          ['throwValue', actor + ' throws now'],
+          ['stepValue', actor + ' steps, then best play'],
+          ['moveValue', actor + ' chooses a best action']
+        ].map(([key, label], index) =>
+          series(
+            key,
+            label + ': P(A wins)',
+            key,
+            rows.map(row => ({ x: row.gap, y: aProbability(row[key]) })),
+            index
+          )
+        ),
+        current: [
+          current(
+            'Current or last decision: P(A wins)',
+            r.gap,
+            r.output,
+            'gap output aWin moveValue'
+          )
+        ],
+        description:
+          'Alternative decisions if player ' +
+          actor +
+          ' moves at each whole separation. All three series use A’s win probability, including when B moves: P(A wins)=1−P(B wins).',
+        notes: [
+          'Throw and step are separate choices, not shares of one total. A chooses the larger A-win chance; B chooses the smaller A-win chance. Contact has no step alternative.',
+          'Dots are backward-induction decision states, not a replay path. The pinned or other module may have a different mover; each series names its mover. A seeded trial outcome does not replace these best-play probabilities.'
+        ]
+      };
+    }
+    if (id === 'mixed-strategies')
+      return {
+        x: axis('q', 'B chooses Left: probability q', 0, 1, '1'),
+        y: { label: 'A expected training points', min: 0, max: 4, unit: 'payoffPoints' },
+        series: [
+          series(
+            'aLeft',
+            'A always Left',
+            'aLeft',
+            [
+              { x: 0, y: p.left },
+              { x: 1, y: 0 }
+            ],
+            1,
+            false
+          ),
+          series(
+            'aRight',
+            'A always Right',
+            'aRight',
+            [
+              { x: 0, y: 0 },
+              { x: 1, y: p.right }
+            ],
+            2,
+            false
+          ),
+          series(
+            'output',
+            'A current mixture',
+            'output expectedA',
+            [
+              { x: 0, y: p.p * p.left },
+              { x: 1, y: (1 - p.p) * p.right }
+            ],
+            0,
+            false
+          )
+        ],
+        current: [
+          current(
+            'A expected score for these mixtures',
+            p.q,
+            r.output,
+            'q p output expectedA',
+            true
+          )
+        ],
+        description:
+          'A’s expected points against every possible B mixture, while A’s current mixture and the two rewards stay fixed.',
+        notes: [
+          'The straight lines are exact affine expectations, not sampled trial scores. A always Left earns left·(1−q); A always Right earns right·q; the current mixture weights those alternatives by p and 1−p.',
+          'The pure-choice lines cross at q=left/(left+right). A current mixture point alone is not evidence of a Nash equilibrium. B receives the negative of A’s points in this zero-sum model.'
+        ]
+      };
+    return {
+      x: axis('rounds', 'Observed round (future moves hidden)', 1, 24, 'rounds', 1),
+      y: { label: 'Discounted cumulative points', min: 0, max: 80, unit: 'payoffPoints' },
+      series: [
+        series(
+          'totalA',
+          'A cumulative points',
+          'output discountedA',
+          r.history.map(row => ({ x: row.round, y: row.totalA }))
+        ),
+        series(
+          'totalB',
+          'B cumulative points',
+          'discountedB',
+          r.history.map(row => ({ x: row.round, y: row.totalB })),
+          1
+        )
+      ],
+      current: [
+        current('A cumulative points now', p.rounds, r.discountedA, 'rounds output discountedA'),
+        current('B cumulative points now', p.rounds, r.discountedB, 'rounds discountedB', false, 1)
+      ],
+      description:
+        'Both players’ actual discounted cumulative scores, for the revealed whole-round prefix only.',
+      notes: [
+        'Dots are exact completed rounds; no line invents intermediate moves. Future rounds stay hidden. Each round uses the earlier action history and the declared deliberate flip of A’s action.',
+        'Weight for round t is δ^(t−1). The fixed 0–80 scale covers all declared 24-round cases at δ≤0.95, since each payoff is at most 5 points. Observing a prefix does not announce a final round or establish equilibrium.'
+      ]
+    };
+  }
+  function describe(id, parameters, options = {}) {
+    if (!has(id)) throw new RangeError('No structured graph for module: ' + id);
+    const result = Models.evaluate(id, parameters),
+      meta = Providers.specs(id);
+    if (!result.valid)
+      return {
+        valid: false,
+        title: meta.title + ' · graph',
+        description: 'Choose supported parameters to read this graph.',
+        errors: result.errors
+      };
+    const selected = projection(id, result.parameters, result);
+    const pin = snapshot(id, options.baseline);
+    const pinned = pin?.valid ? projection(id, pin.parameters, pin) : null;
+    if (pinned) {
+      selected.series.push(
+        ...pinned.series.map(item => ({
+          ...item,
+          id: 'pinned-' + item.id,
+          label: 'Pinned ' + item.label,
+          color: 'orange',
+          dashed: true
+        }))
+      );
+      selected.current.push(
+        ...pinned.current.map(item => ({
+          ...item,
+          label: 'Pinned ' + item.label,
+          color: 'orange',
+          draggable: false
+        }))
+      );
+      selected.notes.push('Orange series and markers retain the complete pinned parameter set.');
+    }
+    // Every vertical range is a declared fixed bound for the full supported
+    // domain, not a current-state fit. All peer/pin orders therefore use the
+    // same projection without evaluating, storing or defaulting peer records.
+    return { ...selected, valid: true, title: meta.title + ' · graph' };
+  }
+  function render(id, parameters, options = {}) {
+    const spec = describe(id, parameters, options);
+    return Plot.render(spec, options);
+  }
+  return Object.freeze({ has, describe, render });
+});
+
 /* Topic-owned graph descriptions; the plot view owns SVG, axes, and handles. */
 (function (root, factory) {
   const node = typeof module === 'object' && module.exports;
-  const api = factory(node ? require('./models.js') : root.AtlasModels, node ? require('./model-registry.js') : root.AtlasModelRegistry, node ? require('./plot-view.js') : root.AtlasPlotView);
+  const api = factory(node ? require('./models.js') : root.AtlasModels, node ? require('./model-registry.js') : root.AtlasModelRegistry, node ? require('./plot-view.js') : root.AtlasPlotView, node ? require('./remaining-numeric-graphs.js') : root.AtlasRemainingNumericGraphs, node ? require('./remaining-structured-graphs.js') : root.AtlasRemainingStructuredGraphs);
   if (node) module.exports = api;
   root.AtlasModuleGraphs = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (Models, Providers, Plot) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Models, Providers, Plot, Numeric, Structured) {
   'use strict';
   const COLOR = Object.freeze({ gold: '#f5cf78', cyan: '#77d8e8', violet: '#b8a1ff', orange: '#ffb08a' });
   const TOPICS = Object.freeze({
@@ -32134,7 +33286,8 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
       notes: ['Length c = √(a² + b²). Geometry’s attached squares measure areas; this graph measures the resulting length.']
     }
   });
-  const has = id => typeof id === 'string' && Object.hasOwn(TOPICS, id);
+  const isAdapted = id => !!(Numeric?.has(id) || Structured?.has(id));
+  const has = id => typeof id === 'string' && (Object.hasOwn(TOPICS, id) || isAdapted(id));
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   function checked(id, parameters) {
     if (!has(id)) throw new RangeError('No relationship graph for module: ' + id);
@@ -32191,6 +33344,8 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
     return envelope;
   }
   function describe(id, parameters, options = {}) {
+    if(Numeric?.has(id))return Numeric.describe(id,parameters,options);
+    if(Structured?.has(id))return Structured.describe(id,parameters,options);
     const result = checked(id, parameters), topic = TOPICS[id], meta = Providers.specs(id);
     if (!result.valid) return { valid: false, title: meta.title + ' · relationship graph', description: result.errors.map(error => error.message).join(' '), errors: result.errors };
     const p = result.parameters, axis = Providers.controls(id).find(control => control.key === meta.axis);
@@ -32229,15 +33384,14 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
       notes: [...topic.notes, ...(pin ? ['Dashed orange is your pinned parameter set; both states use the same axes.'] : [])]
     };
   }
-  function invalidFrame(spec, options) {
-    const id = 'module-graph-' + String(options.id || options.slot || 'stage').replace(/[^A-Za-z0-9_-]/g, '-');
-    return `<figure class="visualization-frame relationship-frame"${options.compact ? ' data-compact="true"' : ''}><svg class="visual-scene relationship-scene" viewBox="0 0 760 420" role="group" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(spec.title)}</title><desc id="${id}-description">${esc(spec.description)}</desc><rect width="760" height="420" rx="20" fill="#101e2b"/><g font-family="Inter,system-ui,sans-serif" text-anchor="middle"><text x="380" y="160" fill="#ffb08a" font-size="42">∅</text><text x="380" y="219" fill="#f0f7f6" font-size="19">Check the variable values</text><text x="380" y="251" fill="#98afbd" font-size="12">The input is outside this model’s declared range.</text></g></svg><figcaption class="visual-caption">${esc(spec.description)}</figcaption></figure>`;
-  }
+  function invalidFrame(spec, options) { return Plot.render(spec,options); }
   function render(id, parameters, options = {}) {
+    if(Numeric?.has(id))return Numeric.render(id,parameters,options);
+    if(Structured?.has(id))return Structured.render(id,parameters,options);
     const spec = describe(id, parameters, options);
     return spec.valid ? Plot.render(spec, options) : invalidFrame(spec, options);
   }
-  return Object.freeze({ has, describe, render });
+  return Object.freeze({ has, isAdapted, describe, render });
 });
 
 (function (root, factory) {
@@ -63330,10 +64484,10 @@ return freeze(data);
     return registry.register({
       id,version:String(card?.interactive.model_revision||'1'),title:card?.title||meta.title,expression:meta.expression,unit:meta.unit||'',
       presentationKind:meta.presentationKind||'quantitative',interactionHint:meta.interactionHint||'Grab a glowing handle · arrow keys work too',defaults:()=>M.defaults(id),validateParams:p=>M.validateParams(id,p),evaluate:p=>M.evaluate(id,p),controls,sweeps,ports:Ports.forModule(id),
-      views:viewIds.map(view=>({id:view,label:meta.viewLabels?.[view]||({geometry:'◈ Geometry',spatial:'⬡ 3D space',graph:'⌁ Graph'})[view],camera:view==='spatial',inspector:!(id==='fractal-geometry'&&view==='graph'),overlayInspectorIndependent:id==='chaos-theory'&&view==='graph',render:(p,context)=>(view==='spatial'&&old?S:view==='graph'&&Graphs.has(id)?Graphs:V).render(id,p,{...context,id:context.id||context.slot||id,view})})),
+      views:viewIds.map(view=>({id:view,label:meta.viewLabels?.[view]||({geometry:'◈ Geometry',spatial:'⬡ 3D space',graph:'⌁ Graph'})[view],camera:view==='spatial',inspector:!(id==='fractal-geometry'&&view==='graph'),overlayInspectorIndependent:(id==='chaos-theory'||id==='sponge-duel')&&view==='graph',render:(p,context)=>(view==='spatial'&&old?S:view==='graph'&&Graphs.has(id)?Graphs:V).render(id,p,{...context,id:context.id||context.slot||id,view})})),
       defaultView:meta.defaultView||'geometry',presets:meta.presets||[],experiments:Experiments.forSlug(id),story:Stories.forSlug(id),
       setting:old?.setting||card?.definition.setting||meta.title,limits:old?.limits||card?.definition.conditions.join(' ')||'Use the declared finite control ranges.',
-      readout:meta.readout||legacyReadout[id]||everydayReadout[id]||((p,r,{format:f,view})=>({expression:meta.expression+' → '+f(r.output)+' '+meta.unit,stats:sweeps.slice(0,3).map(({key,label})=>({label,value:p[key],note:'current input'})),insight:view==='graph'?'Follow '+meta.primaryLabel+' as '+controls.find(control=>control.key===primary).label+' changes. The graph holds the other controls fixed; its caption explains sampling and interpolation.':meta.insight||'Follow the highlighted input through the calculation into the geometry. Finite samples illustrate this model.'})),
+      readout:meta.readout||legacyReadout[id]||everydayReadout[id]||((p,r,{format:f,view})=>({expression:meta.expression+' → '+f(r.output)+' '+meta.unit,stats:sweeps.slice(0,3).map(({key,label})=>({label,value:p[key],note:'current input'})),insight:view==='graph'&&Graphs.isAdapted?.(id)?'Use the controls to change the model. The graph names the quantities and cases being compared; its caption explains which inputs vary across the plot.':view==='graph'?'Follow '+meta.primaryLabel+' as '+controls.find(control=>control.key===primary).label+' changes. The graph holds the other controls fixed; its caption explains sampling and interpolation.':meta.insight||'Follow the highlighted input through the calculation into the geometry. Finite samples illustrate this model.'})),
       canInterpolate:(a,b)=>M.evaluate(id,a).valid&&M.evaluate(id,b).valid&&controls.every(field=>!field.discrete||a[field.key]===b[field.key])&&(id!=='real-logarithm'||(a.base-1)*(b.base-1)>0)&&(typeof meta.canInterpolate!=='function'||meta.canInterpolate(a,b)),
       referenceWeight:(p,r)=>id==='real-logarithm'?Math.abs(p.argument||0):Math.max(Math.abs(r.output||0),Math.abs(r.intermediate||0),Math.abs(p.x||0)),
       primarySweep:primary,shareScale:id!=='derivative',
@@ -65290,10 +66444,12 @@ return freeze(data);
     } else if (name === 'circle' || name === 'ellipse') {
       next.setAttribute(
         'fill',
-        source.getAttribute('data-role') === 'current-point' ||
-          source.getAttribute('fill') === 'none'
-          ? 'none'
-          : color
+        source.getAttribute('data-role') === 'open-point'
+          ? '#111e2b'
+          : source.getAttribute('data-role') === 'current-point' ||
+              source.getAttribute('fill') === 'none'
+            ? 'none'
+            : color
       );
       if (source.getAttribute('data-role') === 'current-point')
         next.setAttribute('stroke-width', '2.5');
@@ -65453,7 +66609,7 @@ return freeze(data);
         color,
         dash: '11 5',
         reason: enabled
-          ? labels.peerLabel + ' appears as rose dashed marks on the same axes.'
+          ? labels.peerLabel + ' appears as rose comparison marks on the same axes.'
           : 'Matching axes. Turn on overlay to compare the other module.'
       };
       if (!enabled) return state;
@@ -65465,7 +66621,9 @@ return freeze(data);
       const series = [];
       let seriesIndex = 0;
       for (const node of outer) {
-        const isSeries = node.hasAttribute('data-series'),
+        const isSeries =
+            node.hasAttribute('data-series') &&
+            !['open-point', 'defined-point'].includes(node.getAttribute('data-role')),
           dash = isSeries ? seriesPattern(seriesIndex++) : '11 5';
         const copy = copiedMark(node, stage.ownerDocument, peer, dash);
         if (copy) group.appendChild(copy);

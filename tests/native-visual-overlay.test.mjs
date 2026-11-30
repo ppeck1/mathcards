@@ -218,7 +218,12 @@ test('only actual visible dots receive markers; native hit areas and handles rem
     assert.equal(handles.length, id === 'derivative' ? 2 : 1);
     assert.ok(handles.every(handle => handle.role === 'slider' && handle.tabindex === '0'));
     assert.equal(render(id, p, { view: 'geometry' }).includes('data-plot-axes'), false);
-    assert.deepEqual(axes(render(id, p, { graphPeers: [p], compact: true })), axes(html));
+    const compact = render(id, p, { graphPeers: [p], compact: true }),
+      mobileAxes = axes(compact);
+    assert.deepEqual(mobileAxes.x, axes(html).x);
+    assert.deepEqual(mobileAxes.y, axes(html).y);
+    assert.deepEqual(mobileAxes.plot, { x: 145, y: 135, width: 540, height: 520 });
+    projected(current(compact), mobileAxes);
   }
 });
 

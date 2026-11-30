@@ -163,10 +163,12 @@
     } else if (name === 'circle' || name === 'ellipse') {
       next.setAttribute(
         'fill',
-        source.getAttribute('data-role') === 'current-point' ||
-          source.getAttribute('fill') === 'none'
-          ? 'none'
-          : color
+        source.getAttribute('data-role') === 'open-point'
+          ? '#111e2b'
+          : source.getAttribute('data-role') === 'current-point' ||
+              source.getAttribute('fill') === 'none'
+            ? 'none'
+            : color
       );
       if (source.getAttribute('data-role') === 'current-point')
         next.setAttribute('stroke-width', '2.5');
@@ -326,7 +328,7 @@
         color,
         dash: '11 5',
         reason: enabled
-          ? labels.peerLabel + ' appears as rose dashed marks on the same axes.'
+          ? labels.peerLabel + ' appears as rose comparison marks on the same axes.'
           : 'Matching axes. Turn on overlay to compare the other module.'
       };
       if (!enabled) return state;
@@ -338,7 +340,9 @@
       const series = [];
       let seriesIndex = 0;
       for (const node of outer) {
-        const isSeries = node.hasAttribute('data-series'),
+        const isSeries =
+            node.hasAttribute('data-series') &&
+            !['open-point', 'defined-point'].includes(node.getAttribute('data-role')),
           dash = isSeries ? seriesPattern(seriesIndex++) : '11 5';
         const copy = copiedMark(node, stage.ownerDocument, peer, dash);
         if (copy) group.appendChild(copy);

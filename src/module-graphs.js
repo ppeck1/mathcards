@@ -1,10 +1,10 @@
 /* Topic-owned graph descriptions; the plot view owns SVG, axes, and handles. */
 (function (root, factory) {
   const node = typeof module === 'object' && module.exports;
-  const api = factory(node ? require('./models.js') : root.AtlasModels, node ? require('./model-registry.js') : root.AtlasModelRegistry, node ? require('./plot-view.js') : root.AtlasPlotView);
+  const api = factory(node ? require('./models.js') : root.AtlasModels, node ? require('./model-registry.js') : root.AtlasModelRegistry, node ? require('./plot-view.js') : root.AtlasPlotView, node ? require('./remaining-numeric-graphs.js') : root.AtlasRemainingNumericGraphs, node ? require('./remaining-structured-graphs.js') : root.AtlasRemainingStructuredGraphs);
   if (node) module.exports = api;
   root.AtlasModuleGraphs = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (Models, Providers, Plot) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Models, Providers, Plot, Numeric, Structured) {
   'use strict';
   const COLOR = Object.freeze({ gold: '#f5cf78', cyan: '#77d8e8', violet: '#b8a1ff', orange: '#ffb08a' });
   const TOPICS = Object.freeze({
@@ -69,7 +69,8 @@
       notes: ['Length c = √(a² + b²). Geometry’s attached squares measure areas; this graph measures the resulting length.']
     }
   });
-  const has = id => typeof id === 'string' && Object.hasOwn(TOPICS, id);
+  const isAdapted = id => !!(Numeric?.has(id) || Structured?.has(id));
+  const has = id => typeof id === 'string' && (Object.hasOwn(TOPICS, id) || isAdapted(id));
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   function checked(id, parameters) {
     if (!has(id)) throw new RangeError('No relationship graph for module: ' + id);
@@ -126,6 +127,8 @@
     return envelope;
   }
   function describe(id, parameters, options = {}) {
+    if(Numeric?.has(id))return Numeric.describe(id,parameters,options);
+    if(Structured?.has(id))return Structured.describe(id,parameters,options);
     const result = checked(id, parameters), topic = TOPICS[id], meta = Providers.specs(id);
     if (!result.valid) return { valid: false, title: meta.title + ' · relationship graph', description: result.errors.map(error => error.message).join(' '), errors: result.errors };
     const p = result.parameters, axis = Providers.controls(id).find(control => control.key === meta.axis);
@@ -164,13 +167,12 @@
       notes: [...topic.notes, ...(pin ? ['Dashed orange is your pinned parameter set; both states use the same axes.'] : [])]
     };
   }
-  function invalidFrame(spec, options) {
-    const id = 'module-graph-' + String(options.id || options.slot || 'stage').replace(/[^A-Za-z0-9_-]/g, '-');
-    return `<figure class="visualization-frame relationship-frame"${options.compact ? ' data-compact="true"' : ''}><svg class="visual-scene relationship-scene" viewBox="0 0 760 420" role="group" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(spec.title)}</title><desc id="${id}-description">${esc(spec.description)}</desc><rect width="760" height="420" rx="20" fill="#101e2b"/><g font-family="Inter,system-ui,sans-serif" text-anchor="middle"><text x="380" y="160" fill="#ffb08a" font-size="42">∅</text><text x="380" y="219" fill="#f0f7f6" font-size="19">Check the variable values</text><text x="380" y="251" fill="#98afbd" font-size="12">The input is outside this model’s declared range.</text></g></svg><figcaption class="visual-caption">${esc(spec.description)}</figcaption></figure>`;
-  }
+  function invalidFrame(spec, options) { return Plot.render(spec,options); }
   function render(id, parameters, options = {}) {
+    if(Numeric?.has(id))return Numeric.render(id,parameters,options);
+    if(Structured?.has(id))return Structured.render(id,parameters,options);
     const spec = describe(id, parameters, options);
     return spec.valid ? Plot.render(spec, options) : invalidFrame(spec, options);
   }
-  return Object.freeze({ has, describe, render });
+  return Object.freeze({ has, isAdapted, describe, render });
 });

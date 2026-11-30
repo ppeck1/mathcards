@@ -271,8 +271,26 @@ declare that an inspector only changes UI presentation; chaos uses this for its
 trace disclosure while preserving that saved setting. Peer series retain distinct
 dash patterns and labels rather than losing tangent, secant or pinned-reference
 roles. See the [overlay expansion matrix](OVERLAY_EXPANSION_MATRIX.md) and
-[validation record](OVERLAY_EXPANSION_VALIDATION.md) for current scope and bounded
-qualification.
+[validation record](OVERLAY_EXPANSION_VALIDATION.md) for that checkpoint’s scope
+and bounded qualification.
+
+The completion batch routes eighteen remaining quantitative Graph views through
+`remaining-numeric-graphs.js` and `remaining-structured-graphs.js`. They describe
+existing numerical quantities rather than changing the models. Discrete samples
+and explicit ticks retain whole case identities; inert endpoint markers preserve
+holes and open/closed inclusion without input bindings. Inverse coordinates use
+a square native projection so equal centimetre scales make reflection literal.
+The source default census covers 175 quantitative views, while the 192 guided
+relationship maps retain their conceptual presentation.
+
+Compact Plot/native projections reserve portrait space for larger labels and
+separate passive point artwork from the active hit layer. The shared host still
+owns input, animation, paced values and complete per-module settings. Caption
+collision and small-h touch fixes pass bounded native/browser qualification.
+Phone reading rows keep long numerical strings intact.
+The [completion matrix](GRAPH_ADAPTER_COMPLETION_MATRIX.md) and
+[validation](GRAPH_ADAPTER_COMPLETION_VALIDATION.md) retain this batch's scope;
+browser, startup and offline receipts qualify the local checkpoint.
 
 The Workbench wraps optional guided experiments in a closed disclosure. At
 narrow widths it moves the same control nodes next to the scene and restores

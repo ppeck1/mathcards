@@ -496,3 +496,34 @@ test('multi-quantity peer graphs retain distinct dash roles with a compact label
   Overlay.clear(h.stage);
   assert.equal(h.stage.querySelector('[data-workspace-overlay-legend]'), null);
 });
+
+test('excluded endpoints stay hollow and endpoint marks do not flood the comparison legend', () => {
+  const h = harness();
+  Overlay.paint(h.stage, h);
+  const source = h.source.querySelector('[data-plot-area="true"]');
+  for (let i = 0; i < 64; i++) {
+    const marker = new Node('circle', h.document, {
+      'data-series': 'endpoint-' + i,
+      'data-role': i % 2 ? 'defined-point' : 'open-point',
+      'data-label': i % 2 ? 'Included endpoint' : 'Excluded endpoint',
+      cx: String(i),
+      cy: '10',
+      r: '6',
+      fill: i % 2 ? '#c6f276' : '#111e2b'
+    });
+    source.appendChild(marker);
+  }
+  const result = Overlay.paint(h.stage, h);
+  assert.equal(result.series.length, 2);
+  assert.equal(h.stage.querySelector('[data-workspace-overlay-legend]').children.length, 2);
+  const layer = h.stage.querySelector('[data-workspace-overlay]');
+  assert.equal(
+    layer.querySelector('[data-role="peer-open-point"]').getAttribute('fill'),
+    '#111e2b'
+  );
+  assert.equal(
+    layer.querySelector('[data-role="peer-defined-point"]').getAttribute('fill'),
+    '#ff9bc7'
+  );
+  assert.equal(layer.querySelectorAll('[data-drag-param]').length, 0);
+});

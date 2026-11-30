@@ -1,5 +1,12 @@
 # 0.34.0 — Eight-book expansion and consolidation (unreleased review branch)
 
+- Complete the remaining 18 quantitative Graph adapters through two small
+  numeric/structured families. Preserve discrete case meanings, open/closed
+  endpoints, equal-scale inverse reflection, information quantities and game
+  histories. Add portrait graph labels and clearer point hit layers while
+  retaining each module's settings, pins and portable schema. Final browser,
+  startup and offline qualification are tracked in the local
+  [adapter completion matrix](docs/GRAPH_ADAPTER_COMPLETION_MATRIX.md).
 - Expand the shared graph overlay adapters to composition, logarithms,
   derivatives, recipes, linear models and image resizing. Share one symmetric
   viewing envelope across both states and pins; accept labeled read-only
