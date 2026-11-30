@@ -25,6 +25,15 @@ and [validation](docs/GRAPH_ADAPTER_COMPLETION_VALIDATION.md) for current scope
 and bounded browser/startup evidence. Tiny phone readings stay intact on their
 own rows. Everything stays local.
 
+The current local accessibility pass repairs keyboard focus after Restore, Connect,
+Disconnect, Delete and Undo, and preserves each module’s complete view when you
+navigate away and return. Expanded-view focus stays within available controls;
+graph sliders support arrows, Home/End and Page Up/Down. See the
+[Workbench accessibility matrix](docs/WORKBENCH_ACCESSIBILITY_MATRIX.md) and
+[validation record](docs/WORKBENCH_ACCESSIBILITY_VALIDATION.md) for the bounded
+keyboard, contrast, state and offline checks. Physical-device and screen-reader
+speech review remain open.
+
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
 shape or graph. This local branch prepares unreleased 0.34.0 with **367 draft cards**:

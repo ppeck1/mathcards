@@ -91,6 +91,21 @@
     if(focused){const handle=container.querySelector('[data-drag-param="'+focused+'"]');if(handle&&handle!==document.activeElement)handle.focus({preventScroll:true});}
   }
 
+  // Closed disclosures can retain layout boxes in Chromium. Their descendants
+  // are still excluded from native Tab order, as are disabled and inert fields.
+  function focusTargets(root) {
+    return Array.from(root.querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex]')).filter(element=>{
+      if(element.tabIndex<0||element.matches(':disabled')||element.closest('[hidden],[inert]')||!element.getClientRects().length)return false;
+      for(let parent=element.parentElement;parent;parent=parent.parentElement){
+        if(parent.tagName==='DETAILS'&&!parent.open){
+          const summary=Array.from(parent.children).find(child=>child.tagName==='SUMMARY');
+          if(!summary?.contains(element))return false;
+        }
+      }
+      return !['hidden','collapse'].includes(getComputedStyle(element).visibility);
+    });
+  }
+
   function mount(root, options) {
     const {slug, parameters:p, onChange, onCapture}=options,module=moduleFor(slug);
     const M={evaluate:(_id,parameters)=>module.evaluate(parameters),defaults:()=>module.defaults()};
@@ -104,7 +119,7 @@
     let view=module.defaultView, explicitView=false, camera=.65, restoringView=false,replayPath=null;
     let pinned=null, playing=false, pausedMode=false, frame=0, last=0, direction=1, speed=1, disposed=false, interacting=false;
     let sweep=selected.find(field=>field[0]===module.primarySweep)||selected[0], lastAnnounced=0, selectedStory=stories[0], prediction=null, phase='ready', storyPath=null, scalePath=null, lessonElapsed=0, sweepPosition=null;
-    let focused=false, focusReturn=null, originalOverflow='', inertElements=[];
+    let focused=false, focusReturn=null, originalOverflow='', inertElements=[], focusAttributes=[];
     surface.innerHTML=`<div class="visual-toolbar"><div class="view-switch" role="group" aria-label="Visualization mode">${module.views.map(item=>'<button type="button" data-view="'+escape(item.id)+'">'+escape(item.label)+'</button>').join('')}</div><button type="button" class="focus-toggle" aria-expanded="false" aria-label="Expand playground">⤢ Focus</button></div><div class="studio-metadata"><span class="scale-chip">${module.presentationKind==='guided'?'Guided reasoning':'Linked to your expression'}</span><span class="interaction-hint">${escape(module.interactionHint||'Grab a glowing handle · arrow keys work too')}</span></div><div class="visual-stage"></div><div class="camera-control"><label>Rotate the view <input type="range" min="0.15" max="1" step=".01" value=".65" aria-label="Spatial viewing angle"></label><span>Same values. Another perspective.</span></div><div class="lab-transport"><button class="button motion-toggle" type="button" aria-pressed="false">▶ Animate</button><label class="sweep-label">Vary <select class="sweep-select" aria-label="Variable to animate">`+selected.map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+`</select></label><label class="speed-label"><span class="sr-only">Animation speed</span><select class="speed-select" aria-label="Animation speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button class="button secondary pin-toggle" type="button" aria-pressed="false">◎ Pin comparison</button></div><div class="timeline"><div><span class="timeline-label">Scrub the input</span><output class="timeline-value"></output></div><input type="range" min="0" max="100" step=".1" value="0" aria-label="Scrub the experiment"></div><div class="journey-status" hidden></div><div class="live-readout"></div><p class="lab-insight"></p><details class="model-data"><summary>Read the model as data</summary><p class="model-data-status"></p><div class="model-data-content"></div></details><section class="experiment-deck" aria-label="Guided experiments"><div class="deck-heading"><div><p class="eyebrow">FOLLOW A QUESTION</p><h3>What do you think will happen?</h3></div><span>Predict. Play. Notice.</span></div><div class="story-tabs" role="group" aria-label="Choose an experiment">`+stories.map((story,i)=>'<button type="button" data-story="'+story.id+'" aria-pressed="'+(i===0)+'"><span>0'+(i+1)+'</span>'+escape(story.title)+'</button>').join('')+`</div><div class="story-content"></div></section><p class="sr-only lab-status" role="status" aria-live="polite"></p>`;
     const stage=surface.querySelector('.visual-stage'), playButton=surface.querySelector('.motion-toggle'), pinButton=surface.querySelector('.pin-toggle');
     const numeric=root.querySelector('.output'), timeline=surface.querySelector('.timeline input'), storyContent=surface.querySelector('.story-content');
@@ -171,7 +186,11 @@
       timeline.value=Number.isFinite(t)?Math.max(0,Math.min(100,t*100)):0;
       surface.querySelector('.timeline-label').textContent=storyPath?'Scrub this experiment':sweep?'Scrub '+sweep[1]:'';
       const inputLabel=module.controls.find(field=>field.key===key)?.label||selected.find(field=>field[0]===key)?.[1]||key;
-      if(showText)Readable.writeText(surface.querySelector('.timeline-value'),storyPath&&!storyPath.sweep?(t===1?'After':'Before'):key?inputLabel+' = '+format(displayed[key],{settled}):'');
+      if(showText){
+        const reading=storyPath&&!storyPath.sweep?(t===1?'After':'Before'):key?inputLabel+' = '+format(displayed[key],{settled}):'';
+        Readable.writeText(surface.querySelector('.timeline-value'),reading);
+        timeline.setAttribute('aria-valuetext',reading);timeline.setAttribute('aria-label',storyPath?'Scrub this experiment':'Scrub '+inputLabel);
+      }
       surface.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
       surface.querySelector('.view-switch').setAttribute('aria-label','Visualization mode. '+activeView().label+' selected.');
       surface.querySelector('.sweep-select').value=sweep?.[0]||'';
@@ -396,26 +415,32 @@
       manual();const preset=module.presets?.find(item=>item.id===button.dataset.preset);if(preset)Object.assign(p,preset.parameters);draw(true,true,true);
     });
     const focusButton=surface.querySelector('.focus-toggle');
-    function setFocus(next) {
+    function setFocus(next,{restoreFocus=true}={}) {
       if(focused===next)return;focused=next;
       if(next){
         focusReturn=document.activeElement;originalOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+        focusAttributes=['role','aria-modal','aria-label','tabindex'].map(name=>[name,root.getAttribute(name)]);
         root.classList.add('studio-focused');root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Expanded visual playground');
+        root.setAttribute('tabindex','-1');
         let element=root;
         while(element.parentElement){for(const sibling of element.parentElement.children)if(sibling!==element){inertElements.push([sibling,sibling.inert]);sibling.inert=true;}element=element.parentElement;if(element===document.body)break;}
       }else{
-        root.classList.remove('studio-focused');root.removeAttribute('role');root.removeAttribute('aria-modal');root.removeAttribute('aria-label');
-        document.body.style.overflow=originalOverflow;inertElements.forEach(([element,value])=>element.inert=value);inertElements=[];focusReturn?.focus?.({preventScroll:true});
+        root.classList.remove('studio-focused');for(const [name,value] of focusAttributes){if(value===null)root.removeAttribute(name);else root.setAttribute(name,value);}focusAttributes=[];
+        document.body.style.overflow=originalOverflow;inertElements.forEach(([element,value])=>element.inert=value);inertElements=[];
       }
       focusButton.textContent=next?'↙ Exit focus':'⤢ Focus';focusButton.setAttribute('aria-expanded',String(next));focusButton.setAttribute('aria-label',next?'Exit expanded playground':'Expand playground');
+      if(next)focusButton.focus({preventScroll:true});
+      else if(restoreFocus&&focusReturn?.isConnected&&!focusReturn.closest('[inert]'))focusReturn.focus({preventScroll:true});
+      if(!next)focusReturn=null;
     }
     focusButton.onclick=()=>setFocus(!focused);
     const focusKeys=event=>{
       if(!focused)return;if(event.key==='Escape'){event.preventDefault();setFocus(false);return;}
       if(event.key==='Tab'){
-        const targets=Array.from(root.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select,textarea,summary,[tabindex="0"]')).filter(element=>element.getClientRects().length);
+        const targets=focusTargets(root);
         const first=targets[0],last=targets[targets.length-1];
-        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+        if(!first){event.preventDefault();root.focus({preventScroll:true});}
+        else if(!targets.includes(document.activeElement)||event.shiftKey&&document.activeElement===first||!event.shiftKey&&document.activeElement===last){event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});}
       }
     };
     root.addEventListener('keydown',focusKeys);
@@ -452,7 +477,7 @@
     }
     root.querySelector('[data-capture]').disabled=typeof onCapture!=='function';
     paintStory();draw();
-    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){workspaceMedia?.removeEventListener('change',placeWorkspaceControls);dataDetails.ontoggle=null;setFocus(false);disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
+    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){workspaceMedia?.removeEventListener('change',placeWorkspaceControls);dataDetails.ontoggle=null;setFocus(false,{restoreFocus:false});disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
   }
   return Object.freeze({mount,markup,renderInto:updateScene,resolveReplay});
 });

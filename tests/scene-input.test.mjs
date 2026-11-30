@@ -65,6 +65,28 @@ test('fractional derivative intervals and small positive steps stay finite and b
   assert.equal(input.keyValue(nonsymmetric, 1, 'Home'), 0.125);
 });
 
+test('page keys use the same bounded large increment as shifted arrows', () => {
+  for (const shift of [false, true]) {
+    assert.equal(input.keyValue(relative, 3, 'PageUp', shift), 4);
+    assert.equal(input.keyValue(relative, 3, 'PageDown', shift), 2);
+    assert.equal(input.keyValue(relative, 9.9, 'PageUp', shift), 10);
+    assert.equal(input.keyValue(relative, -9.9, 'PageDown', shift), -10);
+  }
+  const discrete = { min: 0, max: 12, x0: 0, x1: 500, step: 1 };
+  assert.equal(input.keyValue(discrete, 3, 'PageUp'), 12);
+  assert.equal(input.keyValue(discrete, 11, 'PageDown'), 1);
+});
+
+test('pointer motion remains continuous independently of authored keyboard increments', () => {
+  const discrete = Object.freeze({ ...absolute, min:0, max:12, step:1 });
+  assert.equal(input.pointerValue(discrete, 3, 100, 225), 3.75);
+  assert.equal(input.dragValue(discrete, 3, 100, 225), 4);
+  assert.equal(input.keyValue(discrete, 3, 'ArrowRight'), 4);
+  assert.equal(input.pointerValue(discrete, 3, 100, -100), 0);
+  assert.equal(input.pointerValue(discrete, 3, 100, 700), 12);
+  assert.equal(input.pointerValue({ ...discrete, mode:'relative' }, 3, 200, 225), 3.75);
+});
+
 test('invalid specifications and nonfinite event values return null without poisoning the model', () => {
   const invalid = [null, undefined, {}, 7,
     { ...absolute, min: NaN }, { ...absolute, max: Infinity },

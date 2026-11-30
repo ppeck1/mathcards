@@ -8,7 +8,7 @@ const Modules=require('../src/playground-modules.js');
 const clone=value=>JSON.parse(JSON.stringify(value));
 
 class Node{
-  constructor(tag='span'){this.tagName=tag.toUpperCase();this.childNodes=[];this.listeners=new Map();this.hidden=false;this.disabled=false;this.dataset={};this._value='';this.open=false;}
+  constructor(tag='span'){this.tagName=tag.toUpperCase();this.childNodes=[];this.listeners=new Map();this.hidden=false;this.disabled=false;this.dataset={};this._value='';this.open=false;this.focusCalls=[];}
   get textContent(){return this.childNodes.map(child=>child.nodeType===3?child.nodeValue:child.textContent).join('');}
   set textContent(value){this.childNodes=[{nodeType:3,nodeValue:String(value)}];}
   get value(){return this._value;}
@@ -20,6 +20,7 @@ class Node{
   removeEventListener(event,handler){this.listeners.get(event)?.delete(handler);}
   trigger(event){if(event==='click'&&(this.hidden||this.disabled))return Promise.resolve();return Promise.all([...(this.listeners.get(event)||[])].map(handler=>handler({target:this})));}
   click(){return this.trigger('click');}
+  focus(options){if(this.hidden||this.disabled)return;this.ownerDocument.activeElement=this;this.focusCalls.push(options);}
   listenerCount(){return [...this.listeners.values()].reduce((sum,listeners)=>sum+listeners.size,0);}
 }
 function disk(initial=null){const data=new Map(initial?[ [Store.storageKey,initial] ]:[]);return{getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)};}
@@ -30,7 +31,9 @@ function request(title='A measured connection'){
 function fixture({store=Store.createStore({storage:disk(),modules:Modules}),capture,onRestore,selectedId}={}){
   const names=['name','details','summary','select','save','restore','delete','undo','export','import','file','recovery','status','warning','compatibility','raw','raw-details'];
   const nodes=Object.fromEntries(names.map(name=>[name,new Node(name==='select'?'select':['save','restore','delete','undo','export','import','recovery'].includes(name)?'button':['details','raw-details'].includes(name)?'details':name==='name'||name==='file'?'input':'span')]));
-  const host=new Node('section');host.matches=selector=>selector==='.workspace-library';host.querySelector=selector=>nodes[selector.slice('[data-workspace-'.length,-1)]||null;host.ownerDocument={createElement:tag=>new Node(tag)};
+  const host=new Node('section');host.matches=selector=>selector==='.workspace-library';host.querySelector=selector=>nodes[selector.slice('[data-workspace-'.length,-1)]||null;
+  const document={activeElement:null,body:new Node('body'),createElement:tag=>Object.assign(new Node(tag),{ownerDocument:document})};document.activeElement=document.body;
+  for(const node of [host,document.body,...Object.values(nodes)])node.ownerDocument=document;
   const downloads=[],messages=[],restores=[];let captures=0;
   const panel=Library.mount(host,{store,selectedId,capture:()=>{captures++;return capture?capture():request();},onRestore:workspace=>{restores.push(workspace);return onRestore?onRestore(workspace):{ok:true};},download:(...args)=>downloads.push(args),onMessage:message=>messages.push(message)});
   return{host,nodes,store,panel,downloads,messages,restores,get captures(){return captures;},save:()=>nodes.save.trigger('click')};
@@ -90,4 +93,78 @@ test('corrupt stored bytes remain available through recovery and capture errors 
   assert.equal(view.nodes.warning.hidden,false);assert.equal(view.nodes.recovery.hidden,false);assert.equal(view.nodes.details.open,true);
   await view.nodes.recovery.trigger('click');assert.equal(view.downloads[0][1],'{broken workspace bytes');assert.match(view.downloads[0][0],/recovery\.json$/);
   await view.save();assert.equal(view.store.list().length,0);assert.match(view.nodes.status.textContent,/Pause failed safely/);assert.equal(view.nodes.status.dataset.error,'true');
+});
+
+test('library markup connects visible labels and compatibility, keeps a mounted atomic status, and excludes the proxy file input from Tab',()=>{
+  const html=Library.markup();
+  assert.match(html,/<span id="workspace-select-label">Choose a saved workspace<\/span><select aria-labelledby="workspace-select-label" aria-describedby="workspace-compatibility"/);
+  assert.match(html,/id="workspace-compatibility" data-workspace-compatibility/);
+  assert.match(html,/<button[^>]*aria-describedby="workspace-compatibility"[^>]*data-workspace-restore/);
+  assert.match(html,/<p class="workspace-library-status" role="status" aria-live="polite" aria-atomic="true" data-workspace-status><\/p>/);
+  assert.match(html,/<input[^>]*type="file"[^>]*tabindex="-1"/);
+});
+
+test('focused deletion hands off to Undo and successful undo returns to the saved selector without changing the saved state',async t=>{
+  const view=fixture();t.after(()=>view.panel.destroy());await view.save();const original=view.store.list()[0];
+  view.nodes.delete.focus();await view.nodes.delete.trigger('click');
+  assert.equal(view.nodes.delete.disabled,true);assert.equal(view.host.ownerDocument.activeElement,view.nodes.undo);
+  assert.deepEqual(view.nodes.undo.focusCalls,[{preventScroll:true}]);
+  await view.nodes.undo.trigger('click');
+  assert.equal(view.nodes.undo.hidden,true);assert.equal(view.host.ownerDocument.activeElement,view.nodes.select);
+  assert.deepEqual(view.store.get(original.id),original);
+});
+
+test('stale undo moves its focused action to newer saved work and cannot replace it',async t=>{
+  const view=fixture();t.after(()=>view.panel.destroy());await view.save();
+  view.nodes.delete.focus();await view.nodes.delete.trigger('click');
+  const newer=view.store.add(request('Newer work')).workspace;
+  await view.nodes.undo.trigger('click');
+  assert.equal(view.nodes.undo.hidden,true);assert.equal(view.host.ownerDocument.activeElement,view.nodes.select);
+  assert.equal(view.nodes.select.value,newer.id);assert.deepEqual(view.store.list(),[newer]);
+  assert.equal(view.nodes.status.dataset.error,'true');
+});
+
+test('background refresh and actions do not steal focus from another control',async t=>{
+  const view=fixture();t.after(()=>view.panel.destroy());await view.save();view.nodes.name.focus();
+  view.panel.refresh();assert.equal(view.host.ownerDocument.activeElement,view.nodes.name);
+  await view.nodes.delete.trigger('click');assert.equal(view.host.ownerDocument.activeElement,view.nodes.name);
+  await view.nodes.undo.trigger('click');assert.equal(view.host.ownerDocument.activeElement,view.nodes.name);
+  assert.deepEqual(view.nodes.undo.focusCalls,[]);assert.deepEqual(view.nodes.select.focusCalls,[]);
+});
+
+test('keyboard-initiated import focuses the saved selector on success and Import on errors or cancellation',async t=>{
+  const source=fixture();await source.save();const raw=source.store.exportBackup();source.panel.destroy();
+  const view=fixture();t.after(()=>view.panel.destroy());
+  const start=async()=>{view.nodes.import.focus();await view.nodes.import.trigger('click');};
+  await start();view.nodes.file.files=[{size:raw.length,text:async()=>raw}];await view.nodes.file.trigger('change');
+  assert.equal(view.host.ownerDocument.activeElement,view.nodes.select);assert.equal(view.restores.length,0);assert.equal(view.nodes.details.open,true);
+  await start();view.nodes.file.files=[{size:3,text:async()=>'{!'}];await view.nodes.file.trigger('change');
+  assert.equal(view.host.ownerDocument.activeElement,view.nodes.import);assert.equal(view.nodes.status.dataset.error,'true');
+  await start();view.nodes.file.files=[{size:8*1024*1024+1,text:()=>assert.fail('An oversized file must not be read')}];await view.nodes.file.trigger('change');
+  assert.equal(view.host.ownerDocument.activeElement,view.nodes.import);
+  await start();view.nodes.file.focus();await view.nodes.file.trigger('cancel');
+  assert.equal(view.host.ownerDocument.activeElement,view.nodes.import);
+  await start();view.nodes.file.files=[];view.nodes.file.focus();await view.nodes.file.trigger('change');
+  assert.equal(view.host.ownerDocument.activeElement,view.nodes.import);
+  assert.ok(view.messages.every(message=>typeof message==='string'),'The host message callback retains its string contract');
+});
+
+test('an asynchronous import commits without stealing focus after the user moves elsewhere',async t=>{
+  const source=fixture();await source.save();const raw=source.store.exportBackup();source.panel.destroy();
+  const view=fixture();t.after(()=>view.panel.destroy());let finish;
+  view.nodes.import.focus();await view.nodes.import.trigger('click');
+  view.nodes.file.files=[{size:raw.length,text:()=>new Promise(resolve=>{finish=resolve;})}];
+  const pending=view.nodes.file.trigger('change');view.nodes.name.focus();finish(raw);await pending;
+  assert.equal(view.store.list().length,1);assert.equal(view.host.ownerDocument.activeElement,view.nodes.name);
+  assert.deepEqual(view.nodes.select.focusCalls,[]);
+});
+
+test('cancelling a later file choice invalidates an earlier import without committing or moving unrelated focus',async t=>{
+  const source=fixture();await source.save();const raw=source.store.exportBackup();source.panel.destroy();
+  const view=fixture();t.after(()=>view.panel.destroy());let finish;
+  view.nodes.import.focus();await view.nodes.import.trigger('click');
+  view.nodes.file.files=[{size:raw.length,text:()=>new Promise(resolve=>{finish=resolve;})}];
+  const pending=view.nodes.file.trigger('change');await view.nodes.import.trigger('click');
+  view.nodes.name.focus();await view.nodes.file.trigger('cancel');finish(raw);await pending;
+  assert.equal(view.store.list().length,0);assert.equal(view.host.ownerDocument.activeElement,view.nodes.name);
 });

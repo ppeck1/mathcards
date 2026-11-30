@@ -1278,6 +1278,16 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 [data-drag-param]:active { cursor: grabbing; }
 .scene-handle-ring { transition: stroke-width .15s, opacity .15s; }
 [data-drag-param]:hover .scene-handle-ring, [data-drag-param]:focus .scene-handle-ring { stroke: #f5fcdd; stroke-width: 3; opacity: 1; filter: drop-shadow(0 0 6px #c6f27699); }
+.visual-stage [data-drag-param]:focus-visible { outline: 3px solid #f5fcdd; outline-offset: 4px; }
+.visual-stage [data-drag-param]:focus-visible .scene-handle-ring { stroke-width: 3px; vector-effect: non-scaling-stroke; }
+#workspace-selection-status:focus { outline: 3px solid #477d5b; outline-offset: 4px; border-radius: 2px; }
+@media (forced-colors: active) {
+ /* The diagrams retain their dark backgrounds in forced colors. Keep a
+    contrasting outer outline; a dark system Highlight alone can disappear. */
+ .visual-stage [data-drag-param]:focus-visible { forced-color-adjust: none; outline-color: #f5fcdd; }
+ #workspace-selection-status:focus { outline-color: Highlight; }
+ .visual-stage [data-drag-param]:focus-visible .scene-handle-ring { stroke: #f5fcdd; filter: none; }
+}
 .spatial-drag-rail:focus > circle, .spatial-drag-rail:hover > circle { stroke: #f4ffdb; filter: drop-shadow(0 0 5px #c6f27688); }
 .camera-control { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; border-bottom: 1px solid #e3e8df; padding: 13px 1px; }
 .camera-control[hidden] { display: none; }
@@ -2039,12 +2049,12 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 .workspace-link-heading { display: flex; gap: 18px; align-items: center; justify-content: space-between; }
 .workspace-link-heading .eyebrow { margin: 0 0 7px; font-size: 9px; }
 .workspace-link-heading h2 { margin: 0; font-size: 21px; font-family: Georgia, serif; font-weight: 400; }
-.workspace-link-mode { font-size: 11px; color: #697866; }
+.workspace-link-mode { font-size: 11px; color: #596a58; }
 .workspace-link-intro { font-size: 13px; line-height: 1.6; margin: 12px 0 16px; color: #596a58; }
 .workspace-link-fields { display: grid; grid-template-columns: 110px minmax(0,1fr) minmax(0,1fr) auto; align-items: end; gap: 14px; }
 .workspace-link-fields label { display: grid; gap: 7px; font-size: 11px; font-weight: 600; }
 .workspace-link-fields select { width: 100%; min-width: 0; min-height: 42px; padding: 10px 12px; border: 1px solid #d4dcd0; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 400; color: #314535; background: #fff; }
-.workspace-link-fields select:focus-visible { outline: 2px solid #789e78; outline-offset: 2px; }
+.workspace-linker button:focus-visible, .workspace-linker select:focus-visible, .workspace-linker summary:focus-visible { outline: 3px solid #477d5b; outline-offset: 3px; }
 .workspace-link-actions { display: flex; gap: 8px; }
 .workspace-link-actions .button { margin: 0; min-height: 41px; }
 .workspace-link-actions [hidden] { display: none; }
@@ -2068,6 +2078,7 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 .work-module { min-width: 0; padding: 16px 18px; border: 1px solid #cddacb; border-radius: 12px; background: #f4f6ef; }
 .work-module[data-active="true"] { border-color: #377a68; box-shadow: inset 0 3px #377a68; background: #eef4eb; }
 .work-module .work-top { margin-bottom: 12px; }
+.work-module .work-top label { color: #52644d; font-size: 12px; }
 .work-module .work-select { width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
 .work-module-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .work-module-bottom output { min-width: 0; overflow-wrap: anywhere; font: 600 17px/1.5 ui-monospace, Consolas, monospace; color: #275b50; font-variant-numeric: tabular-nums; }
@@ -2115,7 +2126,7 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 .workspace-save-row h2 { margin: 0 0 5px; font-family: Georgia,serif; font-size: 20px; font-weight: 400; }
 .workspace-name-label,.workspace-restore-row>label { display: grid; gap: 7px; font-size: 11px; font-weight: 600; }
 .workspace-library input[type="text"],.workspace-library select { width: 100%; min-width: 0; min-height: 42px; padding: 10px 12px; border: 1px solid #d4dcd0; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 400; color: #314535; background: white; box-sizing: border-box; }
-.workspace-library input[type="text"]:focus-visible,.workspace-library select:focus-visible { outline: 2px solid #789e78; outline-offset: 2px; }
+.workspace-library input[type="text"]:focus-visible,.workspace-library select:focus-visible { outline: 3px solid #477d5b; outline-offset: 4px; }
 .workspace-library .button { margin: 0; min-height: 42px; }
 .workspace-library-details { margin-top: 13px; font-size: 12px; color: #52644d; }
 .workspace-library-details>summary { cursor: pointer; width: fit-content; }
@@ -2124,6 +2135,7 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 .workspace-backup-actions { margin-top: 14px; }
 .workspace-library-status,.workspace-library-warning,.workspace-compatibility,.workspace-library-note { font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
 .workspace-library-status { margin: 12px 0 0; color: #42633c; }
+.workspace-library-status:empty { margin: 0; }
 .workspace-library-status[data-error="true"],.workspace-library-warning { color: #805721; }
 .workspace-library-warning { padding: 10px 12px; border-left: 2px solid #c49a4d; background: #faf2e2; margin: 12px 0 0; }
 .workspace-compatibility { margin: 12px 0; }
@@ -62379,16 +62391,17 @@ return Object.freeze({all:()=>stories.slice(),forSlug:slug=>stories.find(story=>
     if (!valid(spec) || !Number.isFinite(value)) return null;
     if (key === 'Home') return spec.min;
     if (key === 'End') return spec.max;
-    const direction = {ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[key];
+    const direction = {ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:1,PageDown:-1}[key];
     if (!direction) return null;
-    return snap(value + direction * (spec.step || (spec.max-spec.min)/100) * (shift ? 10 : 1), spec);
+    const largeStep = shift || key === 'PageUp' || key === 'PageDown';
+    return snap(value + direction * (spec.step || (spec.max-spec.min)/100) * (largeStep ? 10 : 1), spec);
   }
   function bind(stage, options) {
     let active = null, pending = null, frame = null;
     const request = options.requestFrame || (callback => requestAnimationFrame(callback));
     const cancel = options.cancelFrame || (id => cancelAnimationFrame(id));
     function specification(handle) {
-      return {key:handle.dataset.dragParam, min:Number(handle.dataset.dragMin), max:Number(handle.dataset.dragMax), x0:Number(handle.dataset.dragX0), x1:Number(handle.dataset.dragX1), step:Number(handle.dataset.dragStep)||.01, mode:handle.dataset.dragMode||'absolute'};
+      return {key:handle.dataset.dragParam, min:Number(handle.dataset.dragMin), max:Number(handle.dataset.dragMax), x0:Number(handle.dataset.dragX0), x1:Number(handle.dataset.dragX1), step:handle.dataset.dragStep === undefined ? .01 : Number(handle.dataset.dragStep), mode:handle.dataset.dragMode||'absolute'};
     }
     function sceneX(event) {
       const svg=stage.querySelector('svg'), matrix=svg?.getScreenCTM();
@@ -62430,10 +62443,16 @@ return Object.freeze({all:()=>stories.slice(),forSlug:slug=>stories.find(story=>
       active=null;delete stage.dataset.dragging;options.onEnd?.({source:'pointer'});
     };
     const keyboard=event=>{
+      // Leave browser, assistive-technology, and composition shortcuts alone.
+      if(event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
       const handle=event.target.closest?.('[data-drag-param]');if(!handle||!stage.contains(handle))return;
-      const spec=specification(handle), value=keyValue(spec,options.getValue(spec.key),event.key,event.shiftKey);
+      if(handle.getAttribute?.('aria-disabled')==='true')return;
+      const spec=specification(handle), current=options.getValue(spec.key), value=keyValue(spec,current,event.key,event.shiftKey);
       if(value===null)return;
-      event.preventDefault();options.onStart?.({source:'keyboard'});options.onChange(spec.key,value,{source:'keyboard'});options.onEnd?.({source:'keyboard'});
+      event.preventDefault();
+      // Consume a slider key at its endpoint without pausing or rewriting state.
+      if(value===current)return;
+      options.onStart?.({source:'keyboard'});options.onChange(spec.key,value,{source:'keyboard'});options.onEnd?.({source:'keyboard'});
     };
     stage.addEventListener('pointerdown',start);stage.addEventListener('pointermove',update);
     stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);stage.addEventListener('keydown',keyboard);
@@ -64676,6 +64695,21 @@ return freeze(data);
     if(focused){const handle=container.querySelector('[data-drag-param="'+focused+'"]');if(handle&&handle!==document.activeElement)handle.focus({preventScroll:true});}
   }
 
+  // Closed disclosures can retain layout boxes in Chromium. Their descendants
+  // are still excluded from native Tab order, as are disabled and inert fields.
+  function focusTargets(root) {
+    return Array.from(root.querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex]')).filter(element=>{
+      if(element.tabIndex<0||element.matches(':disabled')||element.closest('[hidden],[inert]')||!element.getClientRects().length)return false;
+      for(let parent=element.parentElement;parent;parent=parent.parentElement){
+        if(parent.tagName==='DETAILS'&&!parent.open){
+          const summary=Array.from(parent.children).find(child=>child.tagName==='SUMMARY');
+          if(!summary?.contains(element))return false;
+        }
+      }
+      return !['hidden','collapse'].includes(getComputedStyle(element).visibility);
+    });
+  }
+
   function mount(root, options) {
     const {slug, parameters:p, onChange, onCapture}=options,module=moduleFor(slug);
     const M={evaluate:(_id,parameters)=>module.evaluate(parameters),defaults:()=>module.defaults()};
@@ -64689,7 +64723,7 @@ return freeze(data);
     let view=module.defaultView, explicitView=false, camera=.65, restoringView=false,replayPath=null;
     let pinned=null, playing=false, pausedMode=false, frame=0, last=0, direction=1, speed=1, disposed=false, interacting=false;
     let sweep=selected.find(field=>field[0]===module.primarySweep)||selected[0], lastAnnounced=0, selectedStory=stories[0], prediction=null, phase='ready', storyPath=null, scalePath=null, lessonElapsed=0, sweepPosition=null;
-    let focused=false, focusReturn=null, originalOverflow='', inertElements=[];
+    let focused=false, focusReturn=null, originalOverflow='', inertElements=[], focusAttributes=[];
     surface.innerHTML=`<div class="visual-toolbar"><div class="view-switch" role="group" aria-label="Visualization mode">${module.views.map(item=>'<button type="button" data-view="'+escape(item.id)+'">'+escape(item.label)+'</button>').join('')}</div><button type="button" class="focus-toggle" aria-expanded="false" aria-label="Expand playground">⤢ Focus</button></div><div class="studio-metadata"><span class="scale-chip">${module.presentationKind==='guided'?'Guided reasoning':'Linked to your expression'}</span><span class="interaction-hint">${escape(module.interactionHint||'Grab a glowing handle · arrow keys work too')}</span></div><div class="visual-stage"></div><div class="camera-control"><label>Rotate the view <input type="range" min="0.15" max="1" step=".01" value=".65" aria-label="Spatial viewing angle"></label><span>Same values. Another perspective.</span></div><div class="lab-transport"><button class="button motion-toggle" type="button" aria-pressed="false">▶ Animate</button><label class="sweep-label">Vary <select class="sweep-select" aria-label="Variable to animate">`+selected.map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+`</select></label><label class="speed-label"><span class="sr-only">Animation speed</span><select class="speed-select" aria-label="Animation speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button class="button secondary pin-toggle" type="button" aria-pressed="false">◎ Pin comparison</button></div><div class="timeline"><div><span class="timeline-label">Scrub the input</span><output class="timeline-value"></output></div><input type="range" min="0" max="100" step=".1" value="0" aria-label="Scrub the experiment"></div><div class="journey-status" hidden></div><div class="live-readout"></div><p class="lab-insight"></p><details class="model-data"><summary>Read the model as data</summary><p class="model-data-status"></p><div class="model-data-content"></div></details><section class="experiment-deck" aria-label="Guided experiments"><div class="deck-heading"><div><p class="eyebrow">FOLLOW A QUESTION</p><h3>What do you think will happen?</h3></div><span>Predict. Play. Notice.</span></div><div class="story-tabs" role="group" aria-label="Choose an experiment">`+stories.map((story,i)=>'<button type="button" data-story="'+story.id+'" aria-pressed="'+(i===0)+'"><span>0'+(i+1)+'</span>'+escape(story.title)+'</button>').join('')+`</div><div class="story-content"></div></section><p class="sr-only lab-status" role="status" aria-live="polite"></p>`;
     const stage=surface.querySelector('.visual-stage'), playButton=surface.querySelector('.motion-toggle'), pinButton=surface.querySelector('.pin-toggle');
     const numeric=root.querySelector('.output'), timeline=surface.querySelector('.timeline input'), storyContent=surface.querySelector('.story-content');
@@ -64756,7 +64790,11 @@ return freeze(data);
       timeline.value=Number.isFinite(t)?Math.max(0,Math.min(100,t*100)):0;
       surface.querySelector('.timeline-label').textContent=storyPath?'Scrub this experiment':sweep?'Scrub '+sweep[1]:'';
       const inputLabel=module.controls.find(field=>field.key===key)?.label||selected.find(field=>field[0]===key)?.[1]||key;
-      if(showText)Readable.writeText(surface.querySelector('.timeline-value'),storyPath&&!storyPath.sweep?(t===1?'After':'Before'):key?inputLabel+' = '+format(displayed[key],{settled}):'');
+      if(showText){
+        const reading=storyPath&&!storyPath.sweep?(t===1?'After':'Before'):key?inputLabel+' = '+format(displayed[key],{settled}):'';
+        Readable.writeText(surface.querySelector('.timeline-value'),reading);
+        timeline.setAttribute('aria-valuetext',reading);timeline.setAttribute('aria-label',storyPath?'Scrub this experiment':'Scrub '+inputLabel);
+      }
       surface.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
       surface.querySelector('.view-switch').setAttribute('aria-label','Visualization mode. '+activeView().label+' selected.');
       surface.querySelector('.sweep-select').value=sweep?.[0]||'';
@@ -64981,26 +65019,32 @@ return freeze(data);
       manual();const preset=module.presets?.find(item=>item.id===button.dataset.preset);if(preset)Object.assign(p,preset.parameters);draw(true,true,true);
     });
     const focusButton=surface.querySelector('.focus-toggle');
-    function setFocus(next) {
+    function setFocus(next,{restoreFocus=true}={}) {
       if(focused===next)return;focused=next;
       if(next){
         focusReturn=document.activeElement;originalOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+        focusAttributes=['role','aria-modal','aria-label','tabindex'].map(name=>[name,root.getAttribute(name)]);
         root.classList.add('studio-focused');root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Expanded visual playground');
+        root.setAttribute('tabindex','-1');
         let element=root;
         while(element.parentElement){for(const sibling of element.parentElement.children)if(sibling!==element){inertElements.push([sibling,sibling.inert]);sibling.inert=true;}element=element.parentElement;if(element===document.body)break;}
       }else{
-        root.classList.remove('studio-focused');root.removeAttribute('role');root.removeAttribute('aria-modal');root.removeAttribute('aria-label');
-        document.body.style.overflow=originalOverflow;inertElements.forEach(([element,value])=>element.inert=value);inertElements=[];focusReturn?.focus?.({preventScroll:true});
+        root.classList.remove('studio-focused');for(const [name,value] of focusAttributes){if(value===null)root.removeAttribute(name);else root.setAttribute(name,value);}focusAttributes=[];
+        document.body.style.overflow=originalOverflow;inertElements.forEach(([element,value])=>element.inert=value);inertElements=[];
       }
       focusButton.textContent=next?'↙ Exit focus':'⤢ Focus';focusButton.setAttribute('aria-expanded',String(next));focusButton.setAttribute('aria-label',next?'Exit expanded playground':'Expand playground');
+      if(next)focusButton.focus({preventScroll:true});
+      else if(restoreFocus&&focusReturn?.isConnected&&!focusReturn.closest('[inert]'))focusReturn.focus({preventScroll:true});
+      if(!next)focusReturn=null;
     }
     focusButton.onclick=()=>setFocus(!focused);
     const focusKeys=event=>{
       if(!focused)return;if(event.key==='Escape'){event.preventDefault();setFocus(false);return;}
       if(event.key==='Tab'){
-        const targets=Array.from(root.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select,textarea,summary,[tabindex="0"]')).filter(element=>element.getClientRects().length);
+        const targets=focusTargets(root);
         const first=targets[0],last=targets[targets.length-1];
-        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+        if(!first){event.preventDefault();root.focus({preventScroll:true});}
+        else if(!targets.includes(document.activeElement)||event.shiftKey&&document.activeElement===first||!event.shiftKey&&document.activeElement===last){event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});}
       }
     };
     root.addEventListener('keydown',focusKeys);
@@ -65037,7 +65081,7 @@ return freeze(data);
     }
     root.querySelector('[data-capture]').disabled=typeof onCapture!=='function';
     paintStory();draw();
-    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){workspaceMedia?.removeEventListener('change',placeWorkspaceControls);dataDetails.ontoggle=null;setFocus(false);disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
+    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){workspaceMedia?.removeEventListener('change',placeWorkspaceControls);dataDetails.ontoggle=null;setFocus(false,{restoreFocus:false});disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
   }
   return Object.freeze({mount,markup,renderInto:updateScene,resolveReplay});
 });
@@ -65387,7 +65431,7 @@ return freeze(data);
 })(typeof globalThis!=='undefined'?globalThis:this,function(Links,Readable){
   'use strict';
   const unitName=unit=>({'1':'unitless',m2:'m²','m/s2':'m/s²',deg:'°'})[unit]||unit;
-  function markup(){return '<section class="workspace-linker" aria-labelledby="workspace-link-title"><div class="workspace-link-heading"><div><p class="eyebrow">LET ONE IDEA FEED ANOTHER</p><h2 id="workspace-link-title">Connect a quantity.</h2></div><span class="workspace-link-mode">One direction · two independent modules</span></div><p class="workspace-link-intro">Choose a quantity to drive an input in the other module. The kind of quantity and its unit must match.</p><div class="workspace-link-fields"><label>Direction<select data-link-direction aria-label="Connection direction"><option value="forward">A → B</option><option value="reverse">B → A</option></select></label><label><span data-source-label>From A</span><select data-link-source aria-label="Source quantity"></select></label><label><span data-target-label>Into B</span><select data-link-target aria-label="Receiving input"></select></label><div class="workspace-link-actions"><button class="button" type="button" data-connect>Connect</button><button class="button secondary" type="button" data-disconnect hidden>Disconnect</button></div></div><div class="workspace-link-reading" aria-live="off"><span data-source-reading></span><span aria-hidden="true">→</span><span data-target-reading></span></div><p class="workspace-link-status" role="status" aria-live="polite" data-link-status></p><details class="workspace-link-meaning"><summary>What these quantities mean</summary><p data-source-meaning></p><p data-target-meaning></p><p>Values are checked against the receiving model. No unit conversion or clamping is applied. Editing the receiving value disconnects the link. Links last for this visit to the workbench.</p></details></section>';}
+  function markup(){return '<section class="workspace-linker" aria-labelledby="workspace-link-title"><div class="workspace-link-heading"><div><p class="eyebrow">LET ONE IDEA FEED ANOTHER</p><h2 id="workspace-link-title">Connect a quantity.</h2></div><span class="workspace-link-mode">One direction · two independent modules</span></div><p class="workspace-link-intro">Choose a quantity to drive an input in the other module. The kind of quantity and its unit must match.</p><div class="workspace-link-fields"><label>Direction<select data-link-direction aria-label="Connection direction"><option value="forward">A → B</option><option value="reverse">B → A</option></select></label><label><span id="workspace-link-source-label" data-source-label>From A</span><span id="workspace-link-source-kind" class="sr-only">Source quantity</span><select data-link-source aria-labelledby="workspace-link-source-label workspace-link-source-kind"></select></label><label><span id="workspace-link-target-label" data-target-label>Into B</span><span id="workspace-link-target-kind" class="sr-only">Receiving input</span><select data-link-target aria-labelledby="workspace-link-target-label workspace-link-target-kind"></select></label><div class="workspace-link-actions"><button class="button" type="button" data-connect aria-describedby="workspace-link-status">Connect</button><button class="button secondary" type="button" data-disconnect aria-describedby="workspace-link-status" hidden>Disconnect</button></div></div><div class="workspace-link-reading" aria-live="off"><span data-source-reading></span><span aria-hidden="true">→</span><span data-target-reading></span></div><p id="workspace-link-status" class="workspace-link-status" role="status" aria-live="polite" aria-atomic="true" data-link-status></p><details class="workspace-link-meaning"><summary>What these quantities mean</summary><p data-source-meaning></p><p data-target-meaning></p><p>Values are checked against the receiving model. No unit conversion or clamping is applied. Editing the receiving value disconnects the link. Links last for this visit to the workbench.</p></details></section>';}
   function mount(host,options){
     const element=host.matches?.('.workspace-linker')?host:host.querySelector('.workspace-linker');
     if(!element)throw new TypeError('The workspace connection panel is missing.');
@@ -65488,8 +65532,9 @@ return freeze(data);
     const changeDirection=()=>{session.disconnect('Direction changed. Choose Connect to start the new link.');populate();paint(true);options.onChange?.();};
     const changeSource=()=>{session.disconnect('Source quantity changed. Choose Connect to start the new link.');populate(true);paint(true);options.onChange?.();};
     const changeTarget=()=>{session.disconnect('Receiving input changed. Choose Connect to start the new link.');paint(true);options.onChange?.();};
-    const start=()=>{session.connect(descriptor());paint(true);options.onChange?.();};
-    const stop=()=>{session.disconnect('Disconnected. Both modules are independent.');paint(true);options.onChange?.();};
+    function handoff(wasFocused,...targets){if(wasFocused)targets.find(node=>!node.hidden&&!node.disabled)?.focus({preventScroll:true});}
+    const start=()=>{const wasFocused=element.ownerDocument.activeElement===connect;session.connect(descriptor());paint(true);handoff(wasFocused,disconnect,connect,sourceSelect,direction);options.onChange?.();};
+    const stop=()=>{const wasFocused=element.ownerDocument.activeElement===disconnect;session.disconnect('Disconnected. Both modules are independent.');paint(true);handoff(wasFocused,connect,sourceSelect,direction);options.onChange?.();};
     const events=[[direction,'change',changeDirection],[sourceSelect,'change',changeSource],[targetSelect,'change',changeTarget],[connect,'click',start],[disconnect,'click',stop]];
     for(const[node,event,handler]of events)node.addEventListener(event,handler);
     refresh();
@@ -66659,17 +66704,25 @@ return freeze(data);
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
   const MAX_BYTES=8*1024*1024;
-  function markup(){return '<section class="workspace-library" aria-labelledby="workspace-library-title"><div class="workspace-save-row"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2 id="workspace-library-title">Keep this workspace.</h2></div><label class="workspace-name-label">Name<input type="text" maxlength="200" placeholder="Name this experiment" aria-label="Saved workspace name" data-workspace-name></label><button class="button" type="button" data-workspace-save>Save workspace</button></div><p class="workspace-library-status" role="status" aria-live="polite" data-workspace-status hidden></p><p class="workspace-library-warning" role="alert" data-workspace-warning hidden></p><details class="workspace-library-details" data-workspace-details><summary data-workspace-summary>Saved workspaces (0)</summary><div class="workspace-restore-row"><label>Choose a saved workspace<select aria-label="Saved workspace" data-workspace-select></select></label><div class="workspace-library-actions"><button class="button secondary" type="button" data-workspace-restore>Restore workspace</button><button class="button secondary" type="button" data-workspace-delete>Delete saved workspace</button><button class="button secondary" type="button" data-workspace-undo hidden>Undo deletion</button></div></div><p class="workspace-compatibility" data-workspace-compatibility></p><details class="workspace-raw-details" data-workspace-raw-details hidden><summary>Saved configuration</summary><pre class="formal-tex" data-workspace-raw></pre></details><div class="workspace-backup-actions"><button class="button secondary small" type="button" data-workspace-export>Export workspace backup</button><button class="button secondary small" type="button" data-workspace-import>Import workspace backup</button><button class="button secondary small" type="button" data-workspace-recovery hidden>Download original stored data</button><input class="sr-only" type="file" accept=".json,application/json" aria-label="Choose workspace backup" data-workspace-file></div><p class="workspace-library-note">Saved privately in this browser. Export a backup to keep another copy. Restored workspaces start paused; importing a backup does not change the current experiment.</p></details></section>';}
+  function markup(){return '<section class="workspace-library" aria-labelledby="workspace-library-title"><div class="workspace-save-row"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2 id="workspace-library-title">Keep this workspace.</h2></div><label class="workspace-name-label">Name<input type="text" maxlength="200" placeholder="Name this experiment" aria-label="Saved workspace name" data-workspace-name></label><button class="button" type="button" data-workspace-save>Save workspace</button></div><p class="workspace-library-status" role="status" aria-live="polite" aria-atomic="true" data-workspace-status></p><p class="workspace-library-warning" role="alert" data-workspace-warning hidden></p><details class="workspace-library-details" data-workspace-details><summary data-workspace-summary>Saved workspaces (0)</summary><div class="workspace-restore-row"><label><span id="workspace-select-label">Choose a saved workspace</span><select aria-labelledby="workspace-select-label" aria-describedby="workspace-compatibility" data-workspace-select></select></label><div class="workspace-library-actions"><button class="button secondary" type="button" aria-describedby="workspace-compatibility" data-workspace-restore>Restore workspace</button><button class="button secondary" type="button" data-workspace-delete>Delete saved workspace</button><button class="button secondary" type="button" data-workspace-undo hidden>Undo deletion</button></div></div><p class="workspace-compatibility" id="workspace-compatibility" data-workspace-compatibility></p><details class="workspace-raw-details" data-workspace-raw-details hidden><summary>Saved configuration</summary><pre class="formal-tex" data-workspace-raw></pre></details><div class="workspace-backup-actions"><button class="button secondary small" type="button" data-workspace-export>Export workspace backup</button><button class="button secondary small" type="button" data-workspace-import>Import workspace backup</button><button class="button secondary small" type="button" data-workspace-recovery hidden>Download original stored data</button><input class="sr-only" type="file" tabindex="-1" accept=".json,application/json" aria-label="Choose workspace backup" data-workspace-file></div><p class="workspace-library-note">Saved privately in this browser. Export a backup to keep another copy. Restored workspaces start paused; importing a backup does not change the current experiment.</p></details></section>';}
   function mount(host,options){
     const element=host.matches?.('.workspace-library')?host:host.querySelector('.workspace-library');
     if(!element)throw new TypeError('The saved workspace controls are missing.');
     const {store}=options;if(!store||typeof store.list!=='function')throw new TypeError('Workspace controls need a private workspace store.');
     const node=selector=>element.querySelector(selector),name=node('[data-workspace-name]'),select=node('[data-workspace-select]'),details=node('[data-workspace-details]');
-    const save=node('[data-workspace-save]'),restore=node('[data-workspace-restore]'),remove=node('[data-workspace-delete]'),undo=node('[data-workspace-undo]'),file=node('[data-workspace-file]');
-    let disposed=false,selectedId=options.selectedId||'',undoBackup=null,undoExpected=null,deletedId='',importGeneration=0,restoring=false;
+    const save=node('[data-workspace-save]'),restore=node('[data-workspace-restore]'),remove=node('[data-workspace-delete]'),undo=node('[data-workspace-undo]'),file=node('[data-workspace-file]'),importButton=node('[data-workspace-import]');
+    let disposed=false,selectedId=options.selectedId||'',undoBackup=null,undoExpected=null,deletedId='',importGeneration=0,importFocusPending=false,restoring=false;
     const write=(target,value)=>{const text=String(value??'');if(target.textContent!==text)target.textContent=text;};
+    const focused=target=>element.ownerDocument.activeElement===target;
+    const focus=target=>{if(!disposed&&!target.hidden&&!target.disabled)target.focus?.({preventScroll:true});};
+    const focusSelection=()=>focus(select.disabled?node('[data-workspace-summary]'):select);
+    function returnImportFocus(wanted,target){
+      if(!wanted||disposed)return;
+      const active=element.ownerDocument.activeElement;
+      if(active===importButton||active===file||active===element.ownerDocument.body)focus(target);
+    }
     function report(message,error=false){
-      if(disposed)return;const status=node('[data-workspace-status]');write(status,message);status.hidden=!message;status.dataset.error=String(error);options.onMessage?.(message);
+      if(disposed)return;const status=node('[data-workspace-status]');write(status,message);status.dataset.error=String(error);options.onMessage?.(message);
     }
     function clearUndo(){undoBackup=null;undoExpected=null;deletedId='';undo.hidden=true;}
     function selection(){return selectedId?store.get(selectedId):null;}
@@ -66716,38 +66769,44 @@ return freeze(data);
     }
     function deleteSelected(){
       if(disposed||!selectedId)return;
+      const returnFocus=focused(remove);
       try{
         const backup=store.exportBackup(),id=selectedId,result=store.remove(id);
         if(!result.ok){report(result.error||'The saved workspace could not be deleted.',true);return;}
         undoBackup=backup;undoExpected=store.exportBackup();deletedId=id;selectedId='';refresh();report('Saved workspace deleted. Undo deletion is available until another save or import.');
+        if(returnFocus)focus(undo);
       }catch(error){report(error.message||'The saved workspace could not be deleted.',true);}
     }
     function undoDeletion(){
       if(disposed||!undoBackup)return;
+      const returnFocus=focused(undo);
       try{
-        if(store.exportBackup()!==undoExpected){clearUndo();refresh();report('The saved workspace list changed. Deletion undo cannot replace newer records.',true);return;}
+        if(store.exportBackup()!==undoExpected){clearUndo();refresh();report('The saved workspace list changed. Deletion undo cannot replace newer records.',true);if(returnFocus)focusSelection();return;}
         const result=store.importBackup(undoBackup,{mode:'replace'});
         if(!result.ok){report(result.error||'Deletion could not be undone.',true);return;}
-        selectedId=deletedId;clearUndo();refresh();report('Deletion undone.');
+        selectedId=deletedId;clearUndo();refresh();report('Deletion undone.');if(returnFocus)focusSelection();
       }catch(error){report(error.message||'Deletion could not be undone.',true);}
     }
     async function importSelected(){
-      if(disposed)return;const entry=file.files?.[0];if(!entry)return;
+      if(disposed)return;const entry=file.files?.[0],returnFocus=importFocusPending||focused(file);importFocusPending=false;
       const generation=++importGeneration;
-      if(entry.size>MAX_BYTES){report('Choose a workspace backup smaller than 8 MB.',true);file.value='';return;}
+      if(!entry){returnImportFocus(returnFocus,importButton);return;}
+      if(entry.size>MAX_BYTES){report('Choose a workspace backup smaller than 8 MB.',true);file.value='';returnImportFocus(returnFocus,importButton);return;}
+      let imported=false;
       try{
         const raw=await entry.text();if(disposed||generation!==importGeneration)return;
         const result=store.importBackup(raw);if(disposed)return;
         if(!result.ok){report(result.error||'The workspace backup did not pass validation. No records changed.',true);return;}
-        clearUndo();details.open=true;refresh();report(result.warning||'Workspace backup imported. Choose Restore workspace to open a saved experiment.');
+        clearUndo();details.open=true;refresh();report(result.warning||'Workspace backup imported. Choose Restore workspace to open a saved experiment.');imported=true;
       }catch(error){if(!disposed&&generation===importGeneration)report('The workspace backup could not be read. Choose an accessible JSON file.',true);}
-      finally{if(!disposed&&generation===importGeneration)file.value='';}
+      finally{if(!disposed&&generation===importGeneration){file.value='';returnImportFocus(returnFocus,imported&&!select.disabled?select:importButton);}}
     }
     function exportBackup(){if(disposed)return;try{options.download('expression-atlas-workspaces.json',store.exportBackup(),'application/json');report('Workspace backup exported.');}catch(error){report(error.message||'The workspace backup could not be exported.',true);}}
     function recoverOriginal(){if(disposed)return;try{const raw=store.exportRecovery();if(raw===null)return;options.download('expression-atlas-workspace-recovery.json',raw,'application/json');report('Original stored workspace data downloaded.');}catch(error){report(error.message||'The original stored data could not be downloaded.',true);}}
     const choose=()=>{selectedId=select.value;refresh();};
-    const openImport=()=>{if(!disposed)file.click();};
-    const events=[[save,'click',saveCurrent],[restore,'click',restoreSelected],[remove,'click',deleteSelected],[undo,'click',undoDeletion],[select,'change',choose],[file,'change',importSelected],[node('[data-workspace-export]'),'click',exportBackup],[node('[data-workspace-import]'),'click',openImport],[node('[data-workspace-recovery]'),'click',recoverOriginal]];
+    const openImport=()=>{if(disposed)return;importGeneration++;importFocusPending=focused(importButton);file.click();};
+    const cancelImport=()=>{if(disposed)return;importGeneration++;const returnFocus=importFocusPending||focused(file);importFocusPending=false;returnImportFocus(returnFocus,importButton);};
+    const events=[[save,'click',saveCurrent],[restore,'click',restoreSelected],[remove,'click',deleteSelected],[undo,'click',undoDeletion],[select,'change',choose],[file,'change',importSelected],[file,'cancel',cancelImport],[node('[data-workspace-export]'),'click',exportBackup],[importButton,'click',openImport],[node('[data-workspace-recovery]'),'click',recoverOriginal]];
     for(const[target,event,handler]of events)target.addEventListener(event,handler);
     refresh();
     return Object.freeze({refresh,destroy(){if(disposed)return;disposed=true;importGeneration++;for(const[target,event,handler]of events)target.removeEventListener(event,handler);}});
@@ -78792,15 +78851,15 @@ const activeStudios=new Set();
 let exploreController=null,lastRoutedHash=null,lessonHandoff=null;
 let workspaceSession=null,workspaceReadPacer=null,workspaceLastPaint=null,workspaceOverlayEnabled=true,workspacePeerRevision=0,workspaceLinkRefreshing=false;
 let workspaceLinker=null,workspaceLibrary=null,workspaceRuntime=null,selectedWorkspaceId=null,atlasController=null,indexController=null,searchController=null,subjectController=null;
-function clearStudios(){headerSearch.close();subjectController?.destroy();subjectController=null;indexController?.destroy();indexController=null;searchController?.destroy();searchController=null;atlasController?.destroy();atlasController=null;workspaceLibrary?.destroy();workspaceLibrary=null;workspaceRuntime=null;workspaceLinker?.destroy();workspaceLinker=null;workspaceSession?.destroy();workspaceSession=null;workspaceLastPaint=null;activeStudios.forEach(studio=>studio.destroy());activeStudios.clear();exploreController=null;lessonHandoff=null;}
+function clearStudios(){syncWork();headerSearch.close();subjectController?.destroy();subjectController=null;indexController?.destroy();indexController=null;searchController?.destroy();searchController=null;atlasController?.destroy();atlasController=null;workspaceLibrary?.destroy();workspaceLibrary=null;workspaceRuntime=null;workspaceLinker?.destroy();workspaceLinker=null;workspaceSession?.destroy();workspaceSession=null;workspaceLastPaint=null;activeStudios.forEach(studio=>studio.destroy());activeStudios.clear();exploreController=null;lessonHandoff=null;}
 let observe=false, capture=null, deleteUndo=null;
-const states={};let work=[{slug:'function-composition',parameters:M.defaults('function-composition')},{slug:'linear-model',parameters:M.defaults('linear-model')}];
+const states={};let workspaceActiveSlot='work-0';let work=[{slug:'function-composition',parameters:M.defaults('function-composition')},{slug:'linear-model',parameters:M.defaults('linear-model')}];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const readable=s=>String(s??'').replace(/\\circ/g,'∘').replace(/\\log_b/g,'logᵦ').replace(/\\ln/g,'ln').replace(/\\ne/g,'≠').replace(/\\approx/g,'≈').replace(/\\to/g,'→').replace(/\\infty/g,'∞').replace(/\\in/g,'∈').replace(/\\quad/g,' ').replace(/\\,/g,' ').replace(/\\iff/g,'⇔').replace(/\\times/g,'×').replace(/\\Delta/g,'Δ').replace(/\\operatorname\{([^}]+)\}/g,'$1');
 const e=v=>esc(readable(v));
 const fmt=v=>v===null||v===undefined?'Undefined':!Number.isFinite(v)?'Unavailable':V.formatNumber(v);
 const getState=s=>states[s]||(states[s]=M.defaults(s));
-function message(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(message.timer);message.timer=setTimeout(()=>{el.hidden=true;},4000);}
+function message(t,{announce=true}={}){const el=document.getElementById('toast');el.setAttribute('aria-live',announce?'polite':'off');el.textContent=t;el.hidden=false;clearTimeout(message.timer);message.timer=setTimeout(()=>{el.hidden=true;},4000);}
 function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function updateCount(){document.getElementById('note-count').textContent=notebook.list().length;}
 function math(slug,small=false){
@@ -78945,7 +79004,13 @@ function workContext(slug){
  const module=Modules.get(slug);return {slug,title:module.title,expressive_job:module.jobs||['explore'],definition:{setting:module.setting||module.title,conditions:[module.limits||'Use the declared control ranges.'],signature:module.signature||{output:module.unit||'Declared module output'}},interactive:{limits:[module.limits||'Use the declared control ranges.']},history:{reader_text:'Local module; no historical account is claimed.'}};
 }
 function workspaceSlots(){return workspaceSession?workspaceSession.getSlots().map((slot,index)=>({...slot,label:index?'B':'A',motion:workspaceSession.getActiveId()===slot.id?main.querySelector('[data-slot="'+slot.id+'"]')?.dataset.motion||'paused':'paused',indicator:main.querySelector('[data-link-badge="'+slot.id+'"]')})):[];}
-function syncWork(){if(workspaceSession)work=workspaceSession.getSlots().map(slot=>({slug:slot.module.id,parameters:slot.parameters}));}
+function syncWork(){
+ if(!workspaceSession)return;
+ // Retain ordinary in-memory data before a route destroys the one mounted host.
+ // Reading a view includes inspector changes that do not edit any parameter.
+ work=workspaceSession.getSlots().map(slot=>({slug:slot.module.id,parameters:{...slot.parameters},viewState:slot.controller.getViewState()}));
+ const active=workspaceSession.getActiveId();if(active)workspaceActiveSlot=active;
+}
 function workspaceChanged(index){syncWork();refreshWorkspaceLinks('work-'+index);}
 function workspacePeerDisplay(active,peer,painted){
  const state=workspaceLinker?.getState(),connection=state?.connection;
@@ -79002,7 +79067,7 @@ function paintWorkspace(frame){
  const toggle=main.querySelector('[data-work-overlay]'),status=main.querySelector('[data-work-overlay-status]');
  if(toggle){toggle.disabled=!overlay.available;toggle.checked=workspaceOverlayEnabled&&overlay.available;}
  globalThis.AtlasReadableValues.writeText(status,overlay.reason||('Graph '+peer.label+' shares these axes.'));
- main.querySelectorAll('[data-work-active]').forEach(button=>{const pressed=String(button.dataset.workActive===activeId);if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);});
+ main.querySelectorAll('[data-work-active]').forEach(button=>{const pressed=String(button.dataset.workActive===activeId),slot=slots.find(item=>item.id===button.dataset.workActive);if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);const label='Inspect '+slot.label+' · '+slot.module.title;if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label);});
  main.querySelectorAll('[data-work-module]').forEach(node=>{const selected=String(node.dataset.workModule===activeId),overlaid=String(!!overlay.visible&&node.dataset.workModule===peer.id);if(node.dataset.active!==selected)node.dataset.active=selected;if(node.dataset.overlayPeer!==overlaid)node.dataset.overlayPeer=overlaid;});
  globalThis.AtlasReadableValues.writeText(main.querySelector('[data-work-current]'),'Inspecting '+active.label+' · '+active.module.title);
  const resting=painted?.settled??active.motion==='paused';
@@ -79017,8 +79082,8 @@ function paintWorkspace(frame){
 }
 
 function applyWorkspaceConfiguration(slots,connection){
- const viewing=workspaceSession?.getActiveId()||'work-0';work=slots.map(slot=>({slug:slot.module_id,parameters:{...slot.parameters}}));workbench();
- for(const slot of slots){const controller=workspaceSession.controller(slot.id);const result=controller?.restoreViewState({view:slot.view,camera:slot.camera,baseline:slot.baseline,inspector:slot.inspector});if(!result?.valid)throw new Error(result?.errors?.map(error=>error.message).join(' ')||'A saved view could not be restored.');}
+ const viewing=workspaceSession?.getActiveId()||workspaceActiveSlot;
+ const configuration=slots.map(slot=>({slug:slot.module_id,parameters:{...slot.parameters},viewState:{view:slot.view,camera:slot.camera,baseline:slot.baseline,inspector:slot.inspector}}));workbench(configuration);
  const selected=workspaceSession.activate(viewing);if(!selected.valid)throw new Error(selected.errors?.[0]?.message||'The selected module could not reopen.');
  const restored=workspaceLinker.restoreConnection(connection);if(!restored.restored)throw new Error(restored.error?.reason||'The saved connection could not be restored.');
  // Each slot restores quietly; refresh shared viewing references only after
@@ -79026,25 +79091,28 @@ function applyWorkspaceConfiguration(slots,connection){
  activeStudios.forEach(studio=>studio.redraw?.());comparison();return{ok:true};
 }
 function restoreSavedWorkspace(record){
+ const libraryOpen=main.querySelector('[data-workspace-details]')?.open,focused=document.activeElement,fromLibrary=!!focused?.closest?.('.workspace-library');
  selectedWorkspaceId=record.id;const result=workspaceRuntime.restore(record);
- if(result.ok)message('Workspace restored in the shared playground. Both modules are paused.');
+ if(libraryOpen){const details=main.querySelector('[data-workspace-details]');if(details)details.open=true;}
+ if(result.ok){message('Workspace restored in the shared playground. Both modules are paused.');if(fromLibrary)main.querySelector('[data-work-current]')?.focus();}
  else if(result.recovery){
   clearStudios();main.innerHTML='<section class="panel"><h1>The workspace could not reopen.</h1><p>Your previous configuration is available for recovery.</p><button class="button" id="recover-previous-workspace">Download previous workspace</button><p id="workspace-restore-error" role="alert"></p></section>';
   document.getElementById('workspace-restore-error').textContent=result.error;
   document.getElementById('recover-previous-workspace').onclick=()=>{const recovery=WorkspaceStore.createStore({storage:null,modules:Modules}),saved=recovery.add(result.recovery);download('expression-atlas-workspace-recovery.json',saved.ok?recovery.exportBackup():JSON.stringify({kind:'math-atlas-workspace-recovery',workspace:result.recovery}));};
- }else message(result.error||'The workspace could not be restored.');
+  if(fromLibrary)document.getElementById('recover-previous-workspace').focus();
+ }else{message(result.error||'The workspace could not be restored.');if(fromLibrary&&!focused.isConnected)main.querySelector('[data-work-current]')?.focus();}
  return result;
 }
-function workbench(){
- clearStudios();workspaceReadPacer=globalThis.AtlasReadableValues.createPacer();workspaceOverlayEnabled=true;workspacePeerRevision=0;workspaceLinkRefreshing=false;
+function workbench(configuration){
+ clearStudios();if(configuration)work=configuration;workspaceReadPacer=globalThis.AtlasReadableValues.createPacer();workspacePeerRevision=0;workspaceLinkRefreshing=false;
  const choices=Modules.list();
- main.innerHTML='<div class="page-head"><div><p class="eyebrow">A place to connect ideas</p><h1>One shared playground.</h1><p>Choose a module to inspect. Its inputs, views and pins stay with it when you switch. Connect a quantity to make one idea change another.</p></div></div><section class="work-shared" aria-label="Shared mathematical playground"><div class="work-modules" role="group" aria-label="Modules in this playground">'+work.map((w,i)=>'<section class="work-module" data-work-module="work-'+i+'"><div class="work-top"><label for="choose-'+i+'">MODULE '+(i?'B':'A')+'</label><select class="work-select" id="choose-'+i+'">'+choices.map(module=>'<option value="'+module.id+'" '+(w.slug===module.id?'selected':'')+'>'+esc(module.title)+'</option>').join('')+'</select></div><div class="work-module-bottom"><button class="button secondary small" type="button" data-work-active="work-'+i+'" aria-controls="workspace-playground" aria-pressed="false">Inspect '+(i?'B':'A')+'</button><output data-work-value="work-'+i+'" aria-label="Module '+(i?'B':'A')+' current result"></output></div><div class="work-link-badge" data-link-badge="work-'+i+'" hidden></div></section>').join('')+'</div><div class="work-shared-heading"><p data-work-current></p><label><input type="checkbox" data-work-overlay checked> Show matching graphs together</label></div><p class="fine work-overlay-status" data-work-overlay-status></p><div id="workspace-playground"></div></section><section class="workspace-actions" aria-label="Save and connect modules">'+WorkspaceLibrary.markup()+WorkspacePanel.markup()+'</section><details class="comparison"><summary>Compare the structure</summary><div id="comparison-content"></div></details>';
- workspaceSession=WorkspaceSession.create({modules:Modules,slots:work.map((item,index)=>({id:'work-'+index,module_id:item.slug,parameters:item.parameters})),mount:slot=>{
+ main.innerHTML='<div class="page-head"><div><p class="eyebrow">A place to connect ideas</p><h1>One shared playground.</h1><p>Choose a module to inspect. Its inputs, views and pins stay with it when you switch. Connect a quantity to make one idea change another.</p></div></div><section class="work-shared" aria-label="Shared mathematical playground"><div class="work-modules" role="group" aria-label="Modules in this playground">'+work.map((w,i)=>'<section class="work-module" data-work-module="work-'+i+'"><div class="work-top"><label for="choose-'+i+'">MODULE '+(i?'B':'A')+'</label><select class="work-select" id="choose-'+i+'">'+choices.map(module=>'<option value="'+module.id+'" '+(w.slug===module.id?'selected':'')+'>'+esc(module.title)+'</option>').join('')+'</select></div><div class="work-module-bottom"><button class="button secondary small" type="button" data-work-active="work-'+i+'" aria-controls="workspace-playground" aria-pressed="false">Inspect '+(i?'B':'A')+'</button><output data-work-value="work-'+i+'" aria-live="off" aria-label="Module '+(i?'B':'A')+' current result"></output></div><div class="work-link-badge" data-link-badge="work-'+i+'" hidden></div></section>').join('')+'</div><div class="work-shared-heading"><p id="workspace-selection-status" tabindex="-1" data-work-current></p><label><input type="checkbox" data-work-overlay checked> Show matching graphs together</label></div><p class="fine work-overlay-status" data-work-overlay-status></p><div id="workspace-playground"></div></section><section class="workspace-actions" aria-label="Save and connect modules">'+WorkspaceLibrary.markup()+WorkspacePanel.markup()+'</section><details class="comparison"><summary>Compare the structure</summary><div id="comparison-content"></div></details>';
+ workspaceSession=WorkspaceSession.create({modules:Modules,slots:work.map((item,index)=>({id:'work-'+index,module_id:item.slug,parameters:item.parameters,...(item.viewState?{viewState:item.viewState}:{})})),mount:slot=>{
   const host=main.querySelector('#workspace-playground'),card=workContext(slot.module.id);workspaceLastPaint=null;host.innerHTML=lab(card,slot.parameters,slot.id);
   const studio=wireLab(host.querySelector('.lab'),card,slot.parameters,()=>workspaceChanged(Number(slot.id.slice(-1))),{workspace:true,graphPeers:workspaceGraphPeers,onPaint:frame=>paintWorkspace(frame)}),destroy=studio.destroy.bind(studio);
   studio.destroy=()=>{activeStudios.delete(studio);destroy();};return studio;
  },onChange:(id,reason)=>{syncWork();if(id!==workspaceSession.getActiveId()&&['parameters','replace','view'].includes(reason))workspacePeerRevision++;if(workspaceLinkRefreshing)paintWorkspace();else refreshWorkspaceScene();}});
- const initial=workspaceSession.activate('work-0');if(!initial.valid)throw new Error(initial.errors?.[0]?.message||'The shared playground could not open.');
+ const initial=workspaceSession.activate(workspaceActiveSlot);if(!initial.valid)throw new Error(initial.errors?.[0]?.message||'The shared playground could not open.');
  main.querySelectorAll('[data-work-active]').forEach(button=>button.onclick=()=>{
   const result=workspaceSession.activate(button.dataset.workActive);if(!result.valid)message(result.errors?.[0]?.message||'This module could not open.');
   syncWork();refreshWorkspaceLinks();
@@ -79053,7 +79121,7 @@ function workbench(){
  main.querySelector('[data-work-overlay]').onchange=event=>{workspaceOverlayEnabled=event.target.checked;paintWorkspace();};
  workspaceLinker=WorkspacePanel.mount(main,{getSlots:workspaceSlots,onChange:()=>{workspacePeerRevision++;refreshWorkspaceScene();}});
  workspaceRuntime=WorkspaceRuntime.create({modules:Modules,getSlots:workspaceSlots,getConnection:()=>workspaceLinker.getState().connection,replace:applyWorkspaceConfiguration});
- workspaceLibrary=WorkspaceLibrary.mount(main,{store:savedWorkspaces,capture:()=>workspaceRuntime.capture(),onRestore:restoreSavedWorkspace,download,onMessage:message,selectedId:selectedWorkspaceId});paintWorkspace();
+ workspaceLibrary=WorkspaceLibrary.mount(main,{store:savedWorkspaces,capture:()=>workspaceRuntime.capture(),onRestore:restoreSavedWorkspace,download,onMessage:text=>message(text,{announce:false}),selectedId:selectedWorkspaceId});paintWorkspace();
 }
 function replaceWorkPanel(index,slug){
  const changed=workspaceSession?.replaceModule('work-'+index,slug);if(!changed?.valid){message(changed?.errors?.[0]?.message||'This module could not open.');document.getElementById('choose-'+index).value=work[index].slug;return;}

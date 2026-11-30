@@ -26,6 +26,7 @@ class Node {
   removeEventListener(event,handler){this.listeners.get(event)?.delete(handler);}
   trigger(event){if(event==='click'&&(this.disabled||this.hidden))return;for(const handler of [...(this.listeners.get(event)||[])])handler({target:this,preventDefault(){}});}
   listenerCount(){return [...this.listeners.values()].reduce((total,handlers)=>total+handlers.size,0);}
+  focus(){this.ownerDocument.activeElement=this;this.focusCount=(this.focusCount||0)+1;}
 }
 
 function timers(t){
@@ -45,7 +46,8 @@ function fixture({sourceType='length',targetType=sourceType,sourceUnit='m',targe
   const host=new Node('section');
   host.matches=selector=>selector==='.workspace-linker';
   host.querySelector=selector=>nodes[selector.slice(1,-1)]||null;
-  host.ownerDocument={createElement:tag=>new Node(tag)};
+  host.ownerDocument={activeElement:null,createElement:tag=>new Node(tag)};
+  for(const node of Object.values(nodes))node.ownerDocument=host.ownerDocument;
   const validateSource=parameters=>({valid:Number.isFinite(parameters.value),parameters:{...parameters},errors:[]});
   const validateTarget=parameters=>({valid:Number.isFinite(parameters.width)&&parameters.width>=0&&parameters.width<=max,parameters:{...parameters},errors:[{message:'Use a width from 0 to '+max+'.'}]});
   const source={id:'source-module',version:'1',ports:[{id:'output:output',label:'Calculated size',direction:'output',key:'output',type:sourceType,unit:sourceUnit,description:'The calculated size from the first experiment.'}],validateParams:validateSource,evaluate:parameters=>({valid:true,output:parameters.value})};
@@ -274,4 +276,50 @@ test('changing a link choice notifies the shared scene after disconnecting witho
       assert.equal(view.slots[1].parameters.width,4,selector);
     }finally{view.panel.destroy();}
   }
+});
+
+test('explicit focused link actions hand focus to the visible inverse action',t=>{
+  const view=fixture();t.after(()=>view.panel.destroy());
+  const connect=view.nodes['data-connect'],disconnect=view.nodes['data-disconnect'],doc=view.host.ownerDocument;
+  connect.focus();connect.trigger('click');
+  assert.equal(connect.hidden,true);assert.equal(disconnect.hidden,false);assert.equal(doc.activeElement,disconnect);
+  assert.equal(disconnect.focusCount,1);
+  disconnect.trigger('click');
+  assert.equal(disconnect.hidden,true);assert.equal(connect.hidden,false);assert.equal(doc.activeElement,connect);
+  assert.equal(connect.focusCount,2);
+  assert.equal(view.panel.getState().phase,'idle');assert.equal(view.slots[1].parameters.width,4);
+});
+
+test('disconnecting an invalid held link returns to its source selector instead of a disabled Connect',t=>{
+  const view=fixture({value:5,max:10});t.after(()=>view.panel.destroy());view.connect();
+  const source=view.nodes['data-link-source'],connect=view.nodes['data-connect'],disconnect=view.nodes['data-disconnect'];
+  view.slots[0].parameters.value=20;view.panel.refresh('a');
+  assert.equal(view.panel.getState().phase,'blocked');assert.equal(connect.disabled,true);
+  disconnect.focus();disconnect.trigger('click');
+  assert.equal(view.host.ownerDocument.activeElement,source);assert.equal(source.disabled,false);
+  assert.equal(view.slots[1].parameters.width,5,'The focus handoff does not alter the held receiving value.');
+  assert.equal(view.panel.getState().phase,'idle');
+});
+
+test('background refreshes, restoration and programmatic actions never move focus away from an active field',t=>{
+  const view=fixture({value:4,targetValue:4});t.after(()=>view.panel.destroy());
+  const source=view.nodes['data-link-source'],doc=view.host.ownerDocument;
+  source.focus();view.connect();
+  assert.equal(doc.activeElement,source,'A click invoked while another field owns focus is not a keyboard handoff.');
+  view.slots[0].parameters.value=5;view.panel.refresh('a');assert.equal(doc.activeElement,source);
+  view.slots[0].parameters.value=20;view.panel.refresh('a');assert.equal(doc.activeElement,source);
+  view.nodes['data-disconnect'].trigger('click');assert.equal(doc.activeElement,source);
+  view.panel.restoreConnection(null);assert.equal(doc.activeElement,source);
+  assert.equal(source.focusCount,1,'Only the original focus action was requested.');
+});
+
+test('link selectors include their visible directional labels and actions share an atomic status description',()=>{
+  const markup=Panel.markup();
+  for(const [prefix,visible,suffix]of [['source','From A','Source quantity'],['target','Into B','Receiving input']]){
+    assert.ok(markup.includes('id="workspace-link-'+prefix+'-label" data-'+prefix+'-label>'+visible+'</span>'));
+    assert.ok(markup.includes('id="workspace-link-'+prefix+'-kind" class="sr-only">'+suffix+'</span>'));
+    assert.ok(markup.includes('data-link-'+prefix+' aria-labelledby="workspace-link-'+prefix+'-label workspace-link-'+prefix+'-kind"'));
+  }
+  assert.match(markup,/id="workspace-link-status"[^>]*role="status"[^>]*aria-atomic="true"/);
+  assert.equal((markup.match(/aria-describedby="workspace-link-status"/g)||[]).length,2);
 });

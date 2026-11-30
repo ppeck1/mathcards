@@ -21,6 +21,16 @@
 [data-drag-param]:active { cursor: grabbing; }
 .scene-handle-ring { transition: stroke-width .15s, opacity .15s; }
 [data-drag-param]:hover .scene-handle-ring, [data-drag-param]:focus .scene-handle-ring { stroke: #f5fcdd; stroke-width: 3; opacity: 1; filter: drop-shadow(0 0 6px #c6f27699); }
+.visual-stage [data-drag-param]:focus-visible { outline: 3px solid #f5fcdd; outline-offset: 4px; }
+.visual-stage [data-drag-param]:focus-visible .scene-handle-ring { stroke-width: 3px; vector-effect: non-scaling-stroke; }
+#workspace-selection-status:focus { outline: 3px solid #477d5b; outline-offset: 4px; border-radius: 2px; }
+@media (forced-colors: active) {
+ /* The diagrams retain their dark backgrounds in forced colors. Keep a
+    contrasting outer outline; a dark system Highlight alone can disappear. */
+ .visual-stage [data-drag-param]:focus-visible { forced-color-adjust: none; outline-color: #f5fcdd; }
+ #workspace-selection-status:focus { outline-color: Highlight; }
+ .visual-stage [data-drag-param]:focus-visible .scene-handle-ring { stroke: #f5fcdd; filter: none; }
+}
 .spatial-drag-rail:focus > circle, .spatial-drag-rail:hover > circle { stroke: #f4ffdb; filter: drop-shadow(0 0 5px #c6f27688); }
 .camera-control { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; border-bottom: 1px solid #e3e8df; padding: 13px 1px; }
 .camera-control[hidden] { display: none; }
