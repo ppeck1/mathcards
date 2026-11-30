@@ -229,7 +229,10 @@
     }
     function paint(settings = {}) {
       const writable = !!latest && typeof options.onParameters === 'function',
-        locked = !latest || latest.shot !== 'none';
+        locked = !latest || latest.shot !== 'none',
+        focused = [...Object.values(actionButtons), replay].find(
+          button => doc.activeElement === button
+        );
       actionButtons.step.disabled = !writable || locked || result?.canStep !== true;
       actionButtons.throw.disabled = !writable || locked || result?.canThrow !== true;
       actionButtons.best.disabled = !writable || locked || !(result?.canStep || result?.canThrow);
@@ -240,6 +243,12 @@
         latest.shot === 'none' ||
         !Number.isInteger(result?.recordedEnd) ||
         typeof options.onReplay !== 'function';
+      // An explicit move can make its own button unavailable. Keep keyboard
+      // focus on the next available action rather than on a disabled control.
+      if (focused?.disabled)
+        [actionButtons.throw, replay, actionButtons.restart, oddsToggle]
+          .find(button => !button.disabled && !button.hidden)
+          ?.focus?.({ preventScroll: true });
       if (!result?.valid) {
         Readable.writeText(status, 'Choose valid duel settings to make a move.');
         Readable.writeText(outcome, 'The outcome is unavailable.');

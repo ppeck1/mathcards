@@ -40,6 +40,11 @@ same mathematical data and shared playground remain in place. Scope and remainin
 manual review are tracked in the [reference navigation matrix](docs/REFERENCE_KEYBOARD_MATRIX.md)
 and [validation record](docs/REFERENCE_KEYBOARD_VALIDATION.md).
 
+Subjects, global search and lesson tools now have bounded keyboard coverage,
+with stable focus and retained settings through lesson sections and history. See the [application keyboard matrix](docs/APPLICATION_KEYBOARD_MATRIX.md)
+and [validation](docs/APPLICATION_KEYBOARD_VALIDATION.md) for scope and remaining
+manual checks.
+
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
 shape or graph. This local branch prepares unreleased 0.34.0 with **367 draft cards**:

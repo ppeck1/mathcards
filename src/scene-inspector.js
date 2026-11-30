@@ -114,9 +114,11 @@
       const about=element('details','scene-inspector-about'),summary=element('summary','','About the zoom');about.append(summary,depth,note);
       host.append(row, scale, actions, about);
       const syncControls = () => {
+        const focused = [out, plus, reset].find(control => doc.activeElement === control);
         slider.value = String(levelFromZoom(targetZoom));
         slider.setAttribute('aria-valuetext', `${Readable.format(targetZoom, { settled: true, precision: 4 })} times magnification; refinement unchanged`);
         out.disabled = targetZoom <= 1; plus.disabled = targetZoom >= 27 - 1e-10; reset.disabled = targetZoom <= 1;
+        if (focused?.disabled) slider.focus?.({ preventScroll: true });
       };
       paintZoom = ({ settled = false, force = false } = {}) => {
         if (!zoomPacer.take({ settled, force })) return;
@@ -150,7 +152,9 @@
       listen(slider, 'input', () => changeZoom(zoomFromLevel(Number(slider.value))));
       updateMath = (parameters, settings = {}) => {
         const value = parameters.depth, valid = finite(value), complete = valid && value >= 5 - 1e-8;
+        const focused = doc.activeElement === refine;
         refine.disabled = !valid || complete; refine.hidden = complete;
+        if (focused && refine.disabled) slider.focus?.({ preventScroll: true });
         if (statsPacer.take(settings)) Readable.writeText(depth, valid ? `Finite outline: level ${Readable.format(value, settings)} of 5. Each completed level makes segments one third as long.` : 'Finite outline: refinement level unavailable.');
       };
       syncControls(); paintZoom({ settled: true });
@@ -168,8 +172,12 @@
       replay.hidden = typeof options.onReplay !== 'function';
       const actions = element('div', 'scene-inspector-actions');
       const next = button('One generation →', 'next-generation', () => {
-        const result = Models?.evaluate?.('chaos-theory', latestParameters);
-        const snapshot = Trace?.snapshot(latestParameters, result);
+        // Explicit steps follow the committed input, even while the drawing
+        // is still approaching it. Repeated keyboard actions must not replay
+        // the same displayed generation.
+        const parameters = typeof options.getParameters === 'function' ? options.getParameters() : latestParameters;
+        const result = Models?.evaluate?.('chaos-theory', parameters);
+        const snapshot = Trace?.snapshot(parameters, result);
         if (!snapshot?.valid || snapshot.atEnd) return;
         traceExpanded = true; traceDetails.open = true;
         options.onParameters?.({ generation: snapshot.nextTarget });
@@ -210,7 +218,9 @@
         Readable.writeText(values.currentGap, Readable.format(snapshot.currentGap, settings));
         Readable.writeText(values.amplification, Readable.format(snapshot.amplification, settings) + (snapshot.amplification === null ? '' : '×'));
         const step = Trace?.snapshot(parameters, result);
+        const focused = doc.activeElement === next;
         next.disabled = !step?.valid || step.atEnd;
+        if (focused && next.disabled) traceSummary.focus?.({ preventScroll: true });
         if (!step?.valid) return;
         const exact = value => Readable.format(value, { settled: true, precision: 7 });
         Readable.writeText(traceTitle, `Generation ${step.n} → ${step.nextGeneration} · same rule for both paths`);

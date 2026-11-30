@@ -276,6 +276,8 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     exploreNavigation: Navigation.create({ collection, search: matchingSlugs }),
     exploreController: null,
     lastRoutedHash: null,
+    pendingHeaderTarget: null,
+    headerSearch: { close() {} },
     lessonHandoff: null,
     activeStudios: new Set(),
     cards,
@@ -385,7 +387,8 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     'returnToExplore',
     'restoreExplorePosition',
     'onExplorePopState',
-    'restoreRouteFocus'
+    'restoreRouteFocus',
+    'reuseLessonRoute'
   ];
   vm.runInContext(
     helpers.map(actual).join('\n') +
@@ -722,7 +725,7 @@ test('same-lesson section and worked-example links preserve collection context a
   assert.equal(
     browser.main.listeners.get('click').size,
     1,
-    'Outline navigation replaces its listener instead of accumulating handlers.'
+    'Outline navigation keeps one listener instead of accumulating handlers.'
   );
   const exampleId = cards[19].examples[0].id;
   const exampleHref = '#card/' + slug + '/example/' + encodeURIComponent(exampleId);
@@ -821,6 +824,30 @@ test('direct lesson entries focus their heading and valid section/example target
   assert.equal(example.open, true);
   assert.equal(example.focusCalls.length, 1);
   assert.doesNotMatch(direct.main.innerHTML, /data-explore-return/);
+});
+
+test('different same-lesson sections and browser Back retain the actual edited playground node', t => {
+  const slug = cards[19].slug,
+    browser = browserFixture(t, '#card/' + slug + '/section/lab');
+  const lab = browser.main.querySelector('#lab'),
+    handoff = browser.context.lessonHandoff;
+  lab.value = 'edited control value';
+  const mounts = browser.lessonMounts.length,
+    replacements = browser.main.replacements;
+  browser.clickLessonLink('#card/' + slug + '/section/meaning');
+  browser.clickLessonLink(
+    '#card/' + slug + '/example/' + encodeURIComponent(cards[19].examples[0].id)
+  );
+  assert.equal(browser.main.querySelector('#lab'), lab);
+  assert.equal(browser.history.back(), true);
+  assert.equal(browser.history.back(), true);
+  assert.equal(browser.location.hash, '#card/' + slug + '/section/lab');
+  assert.equal(browser.main.querySelector('#lab'), lab);
+  assert.equal(lab.value, 'edited control value');
+  assert.equal(browser.context.lessonHandoff, handoff);
+  assert.equal(browser.lessonMounts.length, mounts);
+  assert.equal(browser.main.replacements, replacements);
+  assert.equal(browser.main.listeners.get('click').size, 1);
 });
 
 test('same-hash Playground revisits reopen and focus the existing fold without remounting or replacing edited values', t => {

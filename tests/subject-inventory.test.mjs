@@ -199,9 +199,17 @@ test('generated planning data is inert, immutable at runtime and rejects unresol
 test('actual mount filters, paging and cleanup keep a single set of scoped listeners', () => {
   const handlers = new Map(),
     results = { innerHTML: '' },
+    count = { textContent: '' },
+    controls = new Map(),
     host = {
       innerHTML: '',
-      querySelector: () => results,
+      querySelector: selector => {
+        if (selector === '[data-subject-results]') return results;
+        if (selector === '[data-subject-count]') return count;
+        if (!controls.has(selector)) controls.set(selector, { value: '' });
+        return controls.get(selector);
+      },
+      contains: () => true,
       addEventListener: (name, handler) => handlers.set(name, handler),
       removeEventListener: (name, handler) => {
         assert.equal(handlers.get(name), handler);
@@ -209,13 +217,14 @@ test('actual mount filters, paging and cleanup keep a single set of scoped liste
       }
     };
   const mounted = browser.mount(host);
-  assert.equal(handlers.size, 3);
+  assert.equal(handlers.size, 4);
   assert.match(host.innerHTML, /showing 12/);
   handlers.get('click')({
     target: { closest: selector => (selector === '[data-subject-more]' ? {} : null) }
   });
   assert.equal(mounted.getState().limit, 24);
-  assert.match(results.innerHTML, /showing 24/);
+  assert.match(count.textContent, /showing 24/);
+  assert.match(results.innerHTML, /subject-concept/);
   const target = { value: 'lattice', matches: selector => selector === '[data-subject-query]' };
   handlers.get('input')({ target });
   assert.equal(mounted.getState().query, 'lattice');

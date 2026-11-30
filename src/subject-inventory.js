@@ -150,7 +150,9 @@
         (selected ? ' subject-selected' : '') +
         '" id="subject-' +
         esc(concept.id) +
-        '"><div class="subject-concept-heading"><h2><a href="#subjects/' +
+        '"><div class="subject-concept-heading"><h2><a data-subject-heading="' +
+        esc(concept.id) +
+        '" href="#subjects/' +
         encodeURIComponent(concept.id) +
         '">' +
         esc(concept.label) +
@@ -176,25 +178,33 @@
       const selected = state.selected ? byId.get(state.selected) : null;
       if (selected)
         return (
-          '<div class="subject-result-heading"><p>Selected subject</p><button type="button" data-subject-clear>Return to matching subjects</button></div>' +
+          '<div class="subject-result-heading"><button type="button" data-subject-clear>Return to matching subjects</button></div>' +
           conceptMarkup(selected, { selected: true })
         );
       const results = search(state.query, state),
         visible = results.slice(0, state.limit);
       return (
-        '<p class="subject-result-count" role="status">' +
-        results.length +
-        ' matching subjects' +
-        (results.length ? ' · showing ' + visible.length : '') +
-        '</p>' +
         (visible.length
           ? '<div class="subject-concepts">' +
             visible.map(concept => conceptMarkup(concept)).join('') +
             '</div>'
           : '<p>No matching subjects. Try fewer words or clear a filter.</p>') +
         (visible.length < results.length
-          ? '<button class="button secondary" type="button" data-subject-more>Show 12 more subjects</button>'
+          ? '<button class="button secondary" type="button" data-subject-more>' +
+            moreLabel(Math.min(12, results.length - visible.length)) +
+            '</button>'
           : '')
+      );
+    }
+    function moreLabel(amount) {
+      return 'Show ' + amount + ' more subject' + (amount === 1 ? '' : 's');
+    }
+    function resultCount(state) {
+      const selected = byId.get(state.selected);
+      if (selected) return 'Selected subject: ' + selected.label;
+      const count = search(state.query, state).length;
+      return (
+        count + ' matching subjects' + (count ? ' · showing ' + Math.min(count, state.limit) : '')
       );
     }
     function initial(options = {}) {
@@ -204,14 +214,21 @@
         book: books.has(options.book) ? options.book : 'all',
         status: Object.hasOwn(statusLabels, options.status) ? options.status : 'all',
         selected: byId.has(options.selected) ? options.selected : '',
-        limit: 12
+        limit:
+          Number.isSafeInteger(options.limit) && options.limit >= 12
+            ? Math.min(options.limit, Math.max(12, Math.ceil(concepts.length / 12) * 12))
+            : 12
       };
     }
     function markup(options = {}) {
       const state = initial(options),
         scope = 'subject-browser-' + String(options.id || 'page').replace(/[^A-Za-z0-9_-]/g, '-');
       return (
-        '<section class="subject-browser"><p class="eyebrow">An expanding reading map</p><h1>Follow a subject.</h1><p>Browse ' +
+        '<section class="subject-browser" aria-labelledby="' +
+        scope +
+        '-title"><p class="eyebrow">An expanding reading map</p><h1 id="' +
+        scope +
+        '-title">Follow a subject.</h1><p>Browse ' +
         counts.total +
         ' planning subjects across ' +
         counts.subjects +
@@ -227,7 +244,11 @@
         scope +
         '-query">Search subjects<input id="' +
         scope +
-        '-query" data-subject-query type="search" maxlength="160" autocomplete="off" value="' +
+        '-query" data-subject-query type="search" maxlength="160" autocomplete="off" aria-controls="' +
+        scope +
+        '-results" aria-describedby="' +
+        scope +
+        '-help" value="' +
         esc(state.query) +
         '" placeholder="Entropy, lattice, confidence interval…"></label><label for="' +
         scope +
@@ -280,7 +301,13 @@
               '</option>'
           )
           .join('') +
-        '</select></label></div><div data-subject-results>' +
+        '</select></label></div><div class="subject-filter-actions"><button class="button secondary" type="button" data-subject-reset>Clear filters</button><p class="subject-keyboard-help" id="' +
+        scope +
+        '-help">Search or choose a filter. Enter from search goes to the first subject; Escape clears the search. Show more continues with the next 12.</p></div><p class="subject-result-count" data-subject-count role="status" aria-live="polite" aria-atomic="true">' +
+        esc(resultCount(state)) +
+        '</p><div id="' +
+        scope +
+        '-results" data-subject-results role="region" aria-label="Subject results">' +
         resultsMarkup(state) +
         '</div><details class="subject-source-policy"><summary>About this reading roadmap</summary><p>' +
         esc(copy.provenance || 'Attributed planning data.') +
@@ -297,11 +324,31 @@
       let state = initial(options),
         destroyed = false;
       host.innerHTML = markup({ ...options, id: 'mount-' + ++nextId });
-      const results = host.querySelector('[data-subject-results]');
+      const results = host.querySelector('[data-subject-results]'),
+        count = host.querySelector('[data-subject-count]'),
+        controls = {
+          query: host.querySelector('[data-subject-query]'),
+          subject: host.querySelector('[data-subject-area]'),
+          book: host.querySelector('[data-subject-book]'),
+          status: host.querySelector('[data-subject-status]')
+        };
+      const focus = target => {
+        if (!destroyed) target?.focus?.();
+      };
+      const heading = id =>
+        Array.from(results.querySelectorAll?.('[data-subject-heading]') || []).find(
+          node => node.getAttribute('data-subject-heading') === id
+        );
+      function announce() {
+        count.textContent = resultCount(state);
+      }
       function paint() {
-        if (!destroyed) results.innerHTML = resultsMarkup(state);
+        if (destroyed) return;
+        results.innerHTML = resultsMarkup(state);
+        announce();
       }
       function changed(event) {
+        if (destroyed) return;
         const key = event.target?.matches?.('[data-subject-query]')
           ? 'query'
           : event.target?.matches?.('[data-subject-area]')
@@ -312,16 +359,78 @@
                 ? 'status'
                 : null;
         if (!key) return;
-        state = { ...state, [key]: event.target.value, limit: 12, selected: '' };
+        const value = key === 'query' ? event.target.value.slice(0, 160) : event.target.value;
+        if (state[key] === value && !state.selected) return;
+        state = { ...state, [key]: value, limit: 12, selected: '' };
         paint();
         options.onChange?.({ ...state });
       }
       function click(event) {
-        if (event.target?.closest?.('[data-subject-more]')) {
+        if (destroyed) return;
+        const more = event.target?.closest?.('[data-subject-more]'),
+          clear = event.target?.closest?.('[data-subject-clear]'),
+          reset = event.target?.closest?.('[data-subject-reset]'),
+          ownsFocus = target => event.detail === 0 || host.ownerDocument?.activeElement === target;
+        if (more && host.contains(more)) {
+          const focused = ownsFocus(more),
+            matches = search(state.query, state),
+            previous = Math.min(matches.length, state.limit),
+            list = results.querySelector?.('.subject-concepts');
           state = { ...state, limit: state.limit + 12 };
-          paint();
-        } else if (event.target?.closest?.('[data-subject-clear]')) {
+          // Appending a batch preserves earlier cards, open evidence and their
+          // actual nodes instead of replacing the entire result subtree.
+          if (list && typeof list.insertAdjacentHTML === 'function') {
+            list.insertAdjacentHTML(
+              'beforeend',
+              matches
+                .slice(previous, state.limit)
+                .map(concept => conceptMarkup(concept))
+                .join('')
+            );
+            const remaining = Math.max(0, matches.length - state.limit);
+            if (!remaining) more.remove();
+            else more.textContent = moreLabel(Math.min(12, remaining));
+            announce();
+          } else paint();
+          options.onChange?.({ ...state });
+          if (focused) focus(heading(matches[previous]?.id) || controls.query);
+        } else if (clear && host.contains(clear)) {
+          const focused = ownsFocus(clear),
+            previous = state.selected;
           state = { ...state, selected: '' };
+          paint();
+          options.onChange?.({ ...state });
+          if (focused) focus(heading(previous) || controls.query);
+        } else if (reset && host.contains(reset)) {
+          const focused = ownsFocus(reset);
+          state = initial();
+          for (const [key, control] of Object.entries(controls)) control.value = state[key];
+          paint();
+          options.onChange?.({ ...state });
+          if (focused) focus(controls.query);
+        }
+      }
+      function keydown(event) {
+        if (
+          destroyed ||
+          event.defaultPrevented ||
+          event.isComposing ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.target !== controls.query
+        )
+          return;
+        if (event.key === 'Enter') {
+          const target = results.querySelector?.('[data-subject-heading]');
+          if (target) {
+            event.preventDefault();
+            focus(target);
+          }
+        } else if (event.key === 'Escape' && state.query) {
+          event.preventDefault();
+          controls.query.value = '';
+          state = { ...state, query: '', selected: '', limit: 12 };
           paint();
           options.onChange?.({ ...state });
         }
@@ -329,6 +438,7 @@
       host.addEventListener('input', changed);
       host.addEventListener('change', changed);
       host.addEventListener('click', click);
+      host.addEventListener('keydown', keydown);
       return Object.freeze({
         getState: () => ({ ...state }),
         destroy() {
@@ -337,6 +447,7 @@
           host.removeEventListener('input', changed);
           host.removeEventListener('change', changed);
           host.removeEventListener('click', click);
+          host.removeEventListener('keydown', keydown);
         }
       });
     }

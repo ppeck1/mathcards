@@ -183,3 +183,7 @@
   .lab .readout-stat small { font-size:11px; }
   .lab .lab-insight { font-size:12px; line-height:1.65; }
 }
+
+/* The calculation-result jump is a keyboard reading destination. */
+.lab-surface .story-result:focus { outline: 3px solid #477d5b; outline-offset: 4px; }
+@media (forced-colors: active) { .lab-surface .story-result:focus { outline-color: Highlight; } }

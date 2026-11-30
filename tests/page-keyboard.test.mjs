@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 const navigation = source.slice(
-  source.indexOf('function restoreRouteFocus('),
+  source.indexOf('function reuseLessonRoute('),
   source.indexOf("\ndocument.getElementById('cancel-capture')")
 );
 
@@ -43,7 +43,8 @@ function fixture({ page = 'atlas', modal = false, handoff = false } = {}) {
       replaceChildren() {
         events.push('replace main');
       },
-      querySelectorAll: () => [heading]
+      querySelectorAll: () => [heading],
+      contains: node => node === heading || node === mounted
     },
     mounted = { isConnected: true },
     paint = name => () => {
@@ -53,6 +54,9 @@ function fixture({ page = 'atlas', modal = false, handoff = false } = {}) {
     context = vm.createContext({
       document,
       main,
+      lastRoutedHash: null,
+      pendingHeaderTarget: null,
+      lessonHandoff: null,
       location: { hash: '#' + page },
       window: { scrollTo() {} },
       capture: { parameters: { x: 2 } },
@@ -125,5 +129,11 @@ test('route fallback skips a hidden alternate view heading', () => {
     };
   h.context.main.querySelectorAll = () => [hiddenHeading, h.heading];
   h.context.route();
+  assert.equal(h.document.activeElement, h.heading);
+});
+
+test('a followed header suggestion can request content focus while its header input remains connected', () => {
+  const h = fixture();
+  h.context.restoreRouteFocus(h.oldButton, true);
   assert.equal(h.document.activeElement, h.heading);
 });

@@ -153,8 +153,8 @@
       });
       if(!compact)Readable.writeText(answer.querySelector('.life-answer-value'),(settled?'Current reading: ':'Moving reading: ')+current);
       Readable.writeText(answer.querySelector('.life-answer-note'),story.presentation?.guided?[values.caseReason1,values.caseReason2,values.caseInterpretation][(p.stage||1)-1]:atGoal(p)?conclusionAt(p):compact?'Set '+variable.label.toLowerCase()+' to '+format(story.parameters[variable.key])+' '+variable.unit+' to check the question.':'Move to the final story marker to check the original question.');answer.classList.toggle('is-solved',atGoal(p));
-      story.variables.forEach(v=>Readable.writeText(host.querySelector('[data-variable-value="'+v.key+'"]'),Readable.format(p[v.key],v.precision?{settled:true,precision:v.precision}:reading)));
-      if(policy.timeline)Readable.writeText(host.querySelector('[data-progress]'),Math.round(coordinate(p)*100)+'%');
+      story.variables.forEach(v=>{const value=Readable.format(p[v.key],v.precision?{settled:true,precision:v.precision}:reading);Readable.writeText(host.querySelector('[data-variable-value="'+v.key+'"]'),value);host.querySelector('[data-story-param="'+v.key+'"]').setAttribute('aria-valuetext',value+(v.unit?' '+v.unit:''));});
+      if(policy.timeline){const value=Math.round(coordinate(p)*100)+'%';Readable.writeText(host.querySelector('[data-progress]'),value);host.querySelector('[data-timeline]').setAttribute('aria-valuetext',value+' through the story');}
     }
     const follower=Motion.createFollower({initial:params,onFrame:draw,reducedMotion:()=>media.matches,canInterpolate:(a,b)=>M.validateParams(slug,a).valid&&M.validateParams(slug,b).valid&&story.variables.every(v=>!v.discrete||a[v.key]===b[v.key])&&(typeof installedModule?.canInterpolate!=='function'||installedModule.canInterpolate(a,b))});
     function sync(){progress=coordinate(params);if(policy.timeline)host.querySelector('[data-timeline]').value=progress;story.variables.forEach(v=>host.querySelector('[data-story-param="'+v.key+'"]').value=params[v.key]);}
@@ -201,10 +201,17 @@
       if(media.matches){update(stepRun.to,true);stepRun.elapsed=stepRun.duration;paintLinks();announce('Step '+(activeStep+1)+' complete. Choose Next when you are ready.');return;}
       startClock('step');
     }
+    function moveStep(button,delta){
+      const held=document.activeElement===button;
+      chooseStep(Journey.nextIndex(story,activeStep,delta));
+      // At an endpoint the pressed navigation button becomes disabled. Keep
+      // the next keyboard action on the persistent, enabled playback control.
+      if(held&&button.disabled)stepNav.querySelector('[data-play-step]').focus({preventScroll:true});
+    }
     play.onclick=start;
     stepNav.querySelector('[data-play-step]').onclick=playStep;
-    stepNav.querySelector('[data-step-back]').onclick=()=>chooseStep(Journey.nextIndex(story,activeStep,-1));
-    stepNav.querySelector('[data-step-next]').onclick=()=>chooseStep(Journey.nextIndex(story,activeStep,1));
+    stepNav.querySelector('[data-step-back]').onclick=event=>moveStep(event.currentTarget,-1);
+    stepNav.querySelector('[data-step-next]').onclick=event=>moveStep(event.currentTarget,1);
     if(policy.replay)host.querySelector('[data-replay]').onclick=()=>chooseStep(0);
     if(policy.timeline)host.querySelector('[data-timeline]').oninput=ev=>{stop(false,false);beginTrace();stepRun=null;selectedQuantity=null;followProgress=true;update(frameAt(Number(ev.target.value)));};
     function manual(key=variable.key){stop(false,false);if(story.presentation?.guided){calculation?.cancel();stepRun=null;selectedQuantity=null;followProgress=true;return;}if(!interacting)beginTrace();stepRun=null;const quantity=Links.quantityFor(slug,key);selectedQuantity=quantity?{...quantity,key}:null;followProgress=false;focus='input';}
@@ -230,7 +237,7 @@
     const cameraControl=host.querySelector('[data-stage-camera]');if(cameraControl)cameraControl.oninput=()=>{if(destroyed)return;const value=Number(cameraControl.value);if(Number.isFinite(value)){stageCamera=clamp(value/100);draw(display,{settled:displaySettled});}};
     const input=Input.bind(scene,{getValue:key=>params[key],onStart:meta=>{interacting=meta.source==='pointer';manual();beginTrace({restart:meta.source==='pointer'});},onEnd:endInteraction,onChange:(key,value,meta)=>{const v=story.variables.find(v=>v.key===key);if(v)update({[key]:Math.max(v.min,Math.min(v.max,value))},meta?.source==='keyboard');}});
     const inspectorHost=document.createElement('div');scene.after(inspectorHost);
-    inspector=globalThis.AtlasSceneInspector.mount(inspectorHost,{slug,readable:Readable,models:M,reducedMotion:()=>media.matches,onViewChange:()=>{if(!globalThis.AtlasFractalLens.paint(scene,inspector.viewOptions().lens))draw(display,{settled:displaySettled});},onParameters:next=>{manual(Object.keys(next)[0]);beginTrace({restart:true});update(next);},onReplay:()=>{stop();stepRun=null;selectedQuantity=null;followProgress=true;update(frameAt(0),true);if(media.matches){update(frameAt(1),true);announce('Story complete. '+conclusionAt(params));}else startClock('whole');}});
+    inspector=globalThis.AtlasSceneInspector.mount(inspectorHost,{slug,readable:Readable,models:M,getParameters:()=>({...params}),reducedMotion:()=>media.matches,onViewChange:()=>{if(!globalThis.AtlasFractalLens.paint(scene,inspector.viewOptions().lens))draw(display,{settled:displaySettled});},onParameters:next=>{manual(Object.keys(next)[0]);beginTrace({restart:true});update(next);},onReplay:()=>{stop();stepRun=null;selectedQuantity=null;followProgress=true;update(frameAt(0),true);if(media.matches){update(frameAt(1),true);announce('Story complete. '+conclusionAt(params));}else startClock('whole');}});
     const visibility=()=>{if(document.hidden){stop();inspector?.settle();}},reduced=()=>{stop();inspector?.settle();draw(params,{settled:true});};
     document.addEventListener('visibilitychange',visibility);media.addEventListener?.('change',reduced);
     sync();draw(params,{settled:true});
