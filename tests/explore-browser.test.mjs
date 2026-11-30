@@ -223,7 +223,7 @@ test('Explore overview presents all eight atlas sections and renders only six st
   );
   assert.equal(f.queries.length, 0);
   assert.equal(f.navigations.length, 0, 'Mounting does not rewrite the current route.');
-  assert.match(f.host.innerHTML, /Browse all 363 ideas/);
+  assert.match(f.host.innerHTML, /Browse all 367 ideas/);
   assert.match(f.host.innerHTML, /more than one section/);
   assert.equal((f.host.innerHTML.match(/role="status"/g) || []).length, 1);
   f.controller.destroy();

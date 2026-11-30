@@ -1,0 +1,538 @@
+{
+  "slugs": [
+    "divisibility-lattice",
+    "lattice-projection"
+  ],
+  "bindings": {
+    "divisibility-lattice": {
+      "r": [
+        "aTwos"
+      ],
+      "s": [
+        "aThrees"
+      ],
+      "u": [
+        "bTwos"
+      ],
+      "v": [
+        "bThrees"
+      ],
+      "a": [
+        "a"
+      ],
+      "b": [
+        "b"
+      ],
+      "∧": [
+        "meet"
+      ],
+      "∨": [
+        "join"
+      ],
+      "gcd": [
+        "meet"
+      ],
+      "lcm": [
+        "join"
+      ],
+      "min": [
+        "meetTwos",
+        "meetThrees"
+      ],
+      "max": [
+        "joinTwos",
+        "joinThrees"
+      ]
+    },
+    "lattice-projection": {
+      "r": [
+        "aTwos"
+      ],
+      "s": [
+        "aThrees"
+      ],
+      "u": [
+        "bTwos"
+      ],
+      "v": [
+        "bThrees"
+      ],
+      "a": [
+        "a"
+      ],
+      "b": [
+        "b"
+      ],
+      "∧": [
+        "meet"
+      ],
+      "∨": [
+        "join"
+      ],
+      "gcd": [
+        "meet"
+      ],
+      "lcm": [
+        "join"
+      ],
+      "min": [
+        "meetTwos",
+        "meetThrees"
+      ],
+      "max": [
+        "joinTwos",
+        "joinThrees"
+      ],
+      "φ": [
+        "projectedA",
+        "projectedB",
+        "projectedMeet",
+        "projectedJoin"
+      ],
+      "ν₂": [
+        "aTwos",
+        "bTwos"
+      ],
+      "d": []
+    }
+  },
+  "ports": {
+    "divisibility-lattice": [
+      {
+        "id": "input:aTwos",
+        "direction": "input",
+        "key": "aTwos",
+        "label": "Power of 2 in a",
+        "type": "prime-exponent-2",
+        "unit": "1",
+        "description": "Whole exponent in the fixed divisor carrier; a matching numeric value alone does not change its prime or role."
+      },
+      {
+        "id": "input:aThrees",
+        "direction": "input",
+        "key": "aThrees",
+        "label": "Power of 3 in a",
+        "type": "prime-exponent-3",
+        "unit": "1",
+        "description": "Whole exponent in the fixed divisor carrier; a matching numeric value alone does not change its prime or role."
+      },
+      {
+        "id": "input:bTwos",
+        "direction": "input",
+        "key": "bTwos",
+        "label": "Power of 2 in b",
+        "type": "prime-exponent-2",
+        "unit": "1",
+        "description": "Whole exponent in the fixed divisor carrier; a matching numeric value alone does not change its prime or role."
+      },
+      {
+        "id": "input:bThrees",
+        "direction": "input",
+        "key": "bThrees",
+        "label": "Power of 3 in b",
+        "type": "prime-exponent-3",
+        "unit": "1",
+        "description": "Whole exponent in the fixed divisor carrier; a matching numeric value alone does not change its prime or role."
+      },
+      {
+        "id": "output:a",
+        "direction": "output",
+        "key": "a",
+        "label": "First tray size",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "First tray size in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:b",
+        "direction": "output",
+        "key": "b",
+        "label": "Second tray size",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Second tray size in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:meet",
+        "direction": "output",
+        "key": "meet",
+        "label": "Greatest common divisor",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Greatest common divisor in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:join",
+        "direction": "output",
+        "key": "join",
+        "label": "Least common multiple",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Least common multiple in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:meetTwos",
+        "direction": "output",
+        "key": "meetTwos",
+        "label": "Power of 2 in the meet",
+        "type": "prime-exponent-2",
+        "unit": "1",
+        "description": "Power of 2 in the meet in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:meetThrees",
+        "direction": "output",
+        "key": "meetThrees",
+        "label": "Power of 3 in the meet",
+        "type": "prime-exponent-3",
+        "unit": "1",
+        "description": "Power of 3 in the meet in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:joinTwos",
+        "direction": "output",
+        "key": "joinTwos",
+        "label": "Power of 2 in the join",
+        "type": "prime-exponent-2",
+        "unit": "1",
+        "description": "Power of 2 in the join in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:joinThrees",
+        "direction": "output",
+        "key": "joinThrees",
+        "label": "Power of 3 in the join",
+        "type": "prime-exponent-3",
+        "unit": "1",
+        "description": "Power of 3 in the join in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:projectedA",
+        "direction": "output",
+        "key": "projectedA",
+        "label": "Power-of-two label of the first tray",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Power-of-two label of the first tray in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:projectedB",
+        "direction": "output",
+        "key": "projectedB",
+        "label": "Power-of-two label of the second tray",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Power-of-two label of the second tray in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:projectedMeet",
+        "direction": "output",
+        "key": "projectedMeet",
+        "label": "Label after taking the source meet",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Label after taking the source meet in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:projectedJoin",
+        "direction": "output",
+        "key": "projectedJoin",
+        "label": "Label after taking the source join",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Label after taking the source join in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:meetAfterProjection",
+        "direction": "output",
+        "key": "meetAfterProjection",
+        "label": "Meet after labeling both trays",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Meet after labeling both trays in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:joinAfterProjection",
+        "direction": "output",
+        "key": "joinAfterProjection",
+        "label": "Join after labeling both trays",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Join after labeling both trays in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Primary displayed divisor result",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Primary displayed divisor result in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      }
+    ],
+    "lattice-projection": [
+      {
+        "id": "input:aTwos",
+        "direction": "input",
+        "key": "aTwos",
+        "label": "Power of 2 in a",
+        "type": "prime-exponent-2",
+        "unit": "1",
+        "description": "Whole exponent in the fixed divisor carrier; a matching numeric value alone does not change its prime or role."
+      },
+      {
+        "id": "input:aThrees",
+        "direction": "input",
+        "key": "aThrees",
+        "label": "Power of 3 in a",
+        "type": "prime-exponent-3",
+        "unit": "1",
+        "description": "Whole exponent in the fixed divisor carrier; a matching numeric value alone does not change its prime or role."
+      },
+      {
+        "id": "input:bTwos",
+        "direction": "input",
+        "key": "bTwos",
+        "label": "Power of 2 in b",
+        "type": "prime-exponent-2",
+        "unit": "1",
+        "description": "Whole exponent in the fixed divisor carrier; a matching numeric value alone does not change its prime or role."
+      },
+      {
+        "id": "input:bThrees",
+        "direction": "input",
+        "key": "bThrees",
+        "label": "Power of 3 in b",
+        "type": "prime-exponent-3",
+        "unit": "1",
+        "description": "Whole exponent in the fixed divisor carrier; a matching numeric value alone does not change its prime or role."
+      },
+      {
+        "id": "output:a",
+        "direction": "output",
+        "key": "a",
+        "label": "First tray size",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "First tray size in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:b",
+        "direction": "output",
+        "key": "b",
+        "label": "Second tray size",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Second tray size in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:meet",
+        "direction": "output",
+        "key": "meet",
+        "label": "Greatest common divisor",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Greatest common divisor in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:join",
+        "direction": "output",
+        "key": "join",
+        "label": "Least common multiple",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Least common multiple in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:meetTwos",
+        "direction": "output",
+        "key": "meetTwos",
+        "label": "Power of 2 in the meet",
+        "type": "prime-exponent-2",
+        "unit": "1",
+        "description": "Power of 2 in the meet in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:meetThrees",
+        "direction": "output",
+        "key": "meetThrees",
+        "label": "Power of 3 in the meet",
+        "type": "prime-exponent-3",
+        "unit": "1",
+        "description": "Power of 3 in the meet in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:joinTwos",
+        "direction": "output",
+        "key": "joinTwos",
+        "label": "Power of 2 in the join",
+        "type": "prime-exponent-2",
+        "unit": "1",
+        "description": "Power of 2 in the join in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:joinThrees",
+        "direction": "output",
+        "key": "joinThrees",
+        "label": "Power of 3 in the join",
+        "type": "prime-exponent-3",
+        "unit": "1",
+        "description": "Power of 3 in the join in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:projectedA",
+        "direction": "output",
+        "key": "projectedA",
+        "label": "Power-of-two label of the first tray",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Power-of-two label of the first tray in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:projectedB",
+        "direction": "output",
+        "key": "projectedB",
+        "label": "Power-of-two label of the second tray",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Power-of-two label of the second tray in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:projectedMeet",
+        "direction": "output",
+        "key": "projectedMeet",
+        "label": "Label after taking the source meet",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Label after taking the source meet in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:projectedJoin",
+        "direction": "output",
+        "key": "projectedJoin",
+        "label": "Label after taking the source join",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Label after taking the source join in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:meetAfterProjection",
+        "direction": "output",
+        "key": "meetAfterProjection",
+        "label": "Meet after labeling both trays",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Meet after labeling both trays in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:joinAfterProjection",
+        "direction": "output",
+        "key": "joinAfterProjection",
+        "label": "Join after labeling both trays",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Join after labeling both trays in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Primary displayed divisor result",
+        "type": "positive-divisor",
+        "unit": "1",
+        "description": "Primary displayed divisor result in this fixed divisor model. The count is mathematical; no implicit physical unit or coordinate conversion is supplied."
+      }
+    ]
+  },
+  "atlas_placements": {
+    "divisibility-lattice": [
+      "foundations:sets-and-proof",
+      "numbers:real-numbers"
+    ],
+    "lattice-projection": [
+      "structures:algebraic-rules",
+      "foundations:sets-and-proof"
+    ]
+  },
+  "learner_anchors": {
+    "divisibility-lattice": [
+      "prime-factorization",
+      "greatest-common-divisor",
+      "meet-join"
+    ],
+    "lattice-projection": [
+      "divisibility-lattice",
+      "lattice-homomorphisms"
+    ]
+  },
+  "book_mappings": {
+    "divisibility-lattice": [
+      {
+        "subject": "lattice-theory",
+        "book": "B06",
+        "scope_note": "A dedicated exact 12-divisor example supplies meet, join, bounds and distributivity; broader theory and exact book pages remain unverified."
+      },
+      {
+        "subject": "bounds",
+        "book": "B06",
+        "scope_note": "A dedicated exact 12-divisor example supplies meet, join, bounds and distributivity; broader theory and exact book pages remain unverified."
+      },
+      {
+        "subject": "distributive-lattices",
+        "book": "B06",
+        "scope_note": "A dedicated exact 12-divisor example supplies meet, join, bounds and distributivity; broader theory and exact book pages remain unverified."
+      }
+    ],
+    "lattice-projection": [
+      {
+        "subject": "lattice-homomorphisms",
+        "book": "B06",
+        "scope_note": "An explicit coordinate projection preserves meet and join, with three-element fibers and separately checked endpoints. This does not complete the general subject or verify exact book pages."
+      },
+      {
+        "subject": "sublattices",
+        "book": "B06",
+        "scope_note": "An explicit coordinate projection preserves meet and join, with three-element fibers and separately checked endpoints. This does not complete the general subject or verify exact book pages."
+      }
+    ]
+  },
+  "notation_reader_keys": {
+    "divisibility-lattice": [
+      "order-structures-divisibility-lattice-concept",
+      "order-structures-divisibility-lattice-exponent-r",
+      "order-structures-divisibility-lattice-exponent-s",
+      "order-structures-divisibility-lattice-exponent-u",
+      "order-structures-divisibility-lattice-exponent-v",
+      "order-structures-divisibility-lattice-size-a",
+      "order-structures-divisibility-lattice-size-b",
+      "order-structures-divisibility-lattice-meet",
+      "order-structures-divisibility-lattice-join",
+      "order-structures-divisibility-lattice-minimum",
+      "order-structures-divisibility-lattice-maximum",
+      "order-structures-divisibility-lattice-hasse"
+    ],
+    "lattice-projection": [
+      "order-structures-lattice-projection-concept",
+      "order-structures-lattice-projection-exponent-r",
+      "order-structures-lattice-projection-exponent-s",
+      "order-structures-lattice-projection-exponent-u",
+      "order-structures-lattice-projection-exponent-v",
+      "order-structures-lattice-projection-size-a",
+      "order-structures-lattice-projection-size-b",
+      "order-structures-lattice-projection-meet",
+      "order-structures-lattice-projection-join",
+      "order-structures-lattice-projection-minimum",
+      "order-structures-lattice-projection-maximum",
+      "order-structures-lattice-projection-hasse",
+      "order-structures-lattice-projection-phi",
+      "order-structures-lattice-projection-valuation",
+      "order-structures-lattice-projection-divisor",
+      "order-structures-lattice-projection-fiber",
+      "order-structures-lattice-projection-homomorphism"
+    ]
+  },
+  "pairs_ports": {
+    "divisibility-lattice": "Exponent ports retain the named prime and whole bounds. A divisor output may be a legitimate mathematical value but is not an exponent and does not bypass the receiving module validation.",
+    "lattice-projection": "Exponent ports retain the named prime and whole bounds. A divisor output may be a legitimate mathematical value but is not an exponent and does not bypass the receiving module validation."
+  }
+}

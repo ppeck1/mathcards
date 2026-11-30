@@ -1,4 +1,19 @@
-# 0.34.0 — Eight-book expansion and consolidation (review branch)
+# 0.34.0 — Eight-book expansion and consolidation (unreleased review branch)
+
+- Add four quantitative cards in two modular families: a divisor lattice of 72,
+  its power-of-two lattice projection, Boltzmann populations and ideal mixing
+  entropy. Connect twenty original examples to their stories, calculations,
+  Geometry/Graph views and searchable terms. Preserve whole prime exponents,
+  operation-preserving map boundaries, group versus per-state probabilities,
+  and separate entropy/free-energy quantities. Keep existing guided cards and
+  attributed book evidence intact.
+- The current local library reaches 367 draft cards: 175 quantitative lessons
+  and 192 guided introductions, with 1,839 examples, 3,981 numerical fixtures
+  and 2,880 navigation fixtures (6,861 total), 2,206 written exports and 741
+  declared views. The [atlas depth matrix](docs/ATLAS_DEPTH_MATRIX.md) and
+  [validation record](docs/ATLAS_DEPTH_VALIDATION.md) own this checkpoint;
+  earlier measured results remain attached to their historical artifacts.
+  Version 0.34.0 stays unreleased and local; live 0.33.0 is unchanged.
 
 - Initialize installed playgrounds on first use, validating each before exposure
   and preserving complete declaration-order listing for the Workbench. Cache

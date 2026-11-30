@@ -5,14 +5,14 @@ renderer. The shared search adapter combines that provider with real cards and
 atlas areas. Neither provider starts an animation, accesses storage, or requires
 a browser when its script is loaded.
 
-The current 0.34.0 review candidate projects **1,357 entries** over **148 draft
-cards**: **1,314 authored definitions** and **43 contextual entries**. Its symbol
-catalog has **962 selectable forms across 1,004 meanings**. The
-[current notation audit](NOTATION_COVERAGE_0_34_0.json) and
-[current validation](VALIDATION_0_34_0_SIGNAL_PHYSICS.md) record the
-current evidence and the browser/phone review still pending. The API and
-authoring sections below describe the current provider; versioned sections
-preserve earlier checkpoints.
+The current local 0.34.0 candidate projects **3,613 entries** over **367 draft
+cards**: **3,570 authored definitions** and **43 contextual entries**. Its symbol
+catalog has **1,475 selectable forms across 2,270 meanings**. This expansion adds
+62 scoped definitions, including lattice projection, Boltzmann populations and
+physical mixing entropy. The [notation audit](NOTATION_COVERAGE_0_34_0.json) and
+[atlas depth validation](ATLAS_DEPTH_VALIDATION.md) record this checkpoint's
+evidence and remaining physical-device review. The API and authoring sections
+below describe the provider; versioned sections preserve earlier checkpoints.
 
 The [142-card checkpoint](VALIDATION_0_34_0_INSIGHTS.md) recorded 1,287
 entries, 1,244 authored definitions, 43 contextual entries, 940 forms and

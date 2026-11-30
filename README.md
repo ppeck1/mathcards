@@ -7,8 +7,8 @@ Local scratch directories, including `.local/`, are excluded from the ZIP.
 
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
-shape or graph. This local branch prepares 0.34.0 with **363 draft cards**:
-171 quantitative lessons and 192 guided worked-case introductions. Every one
+shape or graph. This local branch prepares unreleased 0.34.0 with **367 draft cards**:
+175 quantitative lessons and 192 guided worked-case introductions. Every one
 of the 295 eight-book roadmap subjects now has a bounded draft introduction.
 
 Each guided introduction lets you choose among five worked examples. The givens, three
@@ -18,9 +18,9 @@ philosophy use honest conceptual examples. Their stage control changes reading
 emphasis, not a mathematical quantity. Every new card declares a glossary and
 links its terms and symbols to the searchable index.
 
-The local catalog contains 1,819 examples, 3,614 numerical model fixtures,
-2,880 separate navigation fixtures, 2,182 written exports and 733 declared
-views. The 295-subject inventory now has 295 bounded draft introductions and no preparation-only or unstarted planned
+The local catalog contains 1,839 examples, 3,981 numerical model fixtures and
+2,880 separate navigation fixtures: 6,861 fixtures in total. It supplies 2,206
+written exports and 741 declared views. The 295-subject inventory now has 295 bounded draft introductions and no preparation-only or unstarted planned
 rows. Those categories
 describe editorial coverage, not independent qualification of a subject.
 
@@ -30,15 +30,27 @@ push, pull-request update or deployment is part of this checkpoint. The Duel
 Lab extension checks primary Yale references for its rule inspiration; the
 supplied video remains an unverified reference.
 
-The latest local review initializes playground modules when requested, caches
+The current local expansion adds [Divisibility lattice](START_HERE.html#card/divisibility-lattice),
+[Lattice projection](START_HERE.html#card/lattice-projection),
+[Boltzmann populations](START_HERE.html#card/boltzmann-populations) and
+[Ideal mixing entropy](START_HERE.html#card/ideal-mixing-entropy). Two small
+families connect twenty original worked examples, stories, formulas and
+distinct Geometry/Graph views through the existing hosts. Scoped terms and
+symbols link back to their cards; the earlier guided introductions and book
+evidence remain intact. See the [atlas depth matrix](docs/ATLAS_DEPTH_MATRIX.md)
+and [validation record](docs/ATLAS_DEPTH_VALIDATION.md) for this checkpoint.
+Version 0.34.0 remains unreleased and local; live 0.33.0 is unchanged.
+
+The preceding local release review initializes playground modules when requested, caches
 repeated routing and metadata checks, prepares full-text search on first use,
 separates compact story controls and
 keeps current results readable. It also repairs source-link handling for older
 stories. See the [release review matrix](docs/LOCAL_RELEASE_REVIEW_MATRIX.md)
-and [validation record](docs/LOCAL_RELEASE_REVIEW_VALIDATION.md) for measured
-startup results, browser coverage and remaining physical-device review.
+and [validation record](docs/LOCAL_RELEASE_REVIEW_VALIDATION.md) for its measured
+startup results, browser coverage and remaining physical-device review. Those
+observations belong to the preceding 363-card artifact.
 
-The latest library expansion adds heat conduction, heat-engine efficiency,
+The preceding library expansion adds heat conduction, heat-engine efficiency,
 passive membrane voltage and synaptic decay. Two small providers connect each
 lesson's original story, calculation, physical marks and Geometry/Graph views.
 The searchable index includes their terms and units, and explicit book-roadmap

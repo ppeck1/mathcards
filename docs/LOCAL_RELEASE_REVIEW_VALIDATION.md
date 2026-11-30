@@ -3,6 +3,10 @@
 Date: 2026-11-29. Parent: `b00f85dc`.
 Branch: `codex/local-roadmap-completion`. All work remains local.
 
+Next checkpoint: the [atlas depth expansion](ATLAS_DEPTH_MATRIX.md) and its
+[validation](ATLAS_DEPTH_VALIDATION.md). The counts, fingerprints and measured
+observations below retain their original release-review scope.
+
 ## Scope and unchanged data
 
 The catalog is still 363 cards, 1,819 examples and 733 declared views. Its

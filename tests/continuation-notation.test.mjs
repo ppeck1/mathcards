@@ -71,8 +71,10 @@ test('number operators keep products distinct from Greek pi and ordered selectio
   assert.ok(!ordered.records.some(record => record.resolvedIds.includes('probability')));
   assert.ok(Notation.classify('P(A)', { slug: 'probability' }).includes('probability'));
   assert.deepEqual(slugs(index.get('greatest-common-divisor-function')), [
+    'divisibility-lattice',
     'greatest-common-divisor',
     'irrational-square-root',
+    'lattice-projection',
     'least-common-multiple',
     'rational-number'
   ]);

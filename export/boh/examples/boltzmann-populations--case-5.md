@@ -1,0 +1,304 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:boltzmann-populations:case-5", "id": "math:example:boltzmann-populations:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:boltzmann-populations", "example_id": "math:example:boltzmann-populations:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "d72854d74a7756da2564c011f589ce43b2f1dd00c57602b55af4c3e1238c295e"}, "purpose": "Can an upper energy group be more likely than the lower group?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "d72854d74a7756da2564c011f589ce43b2f1dd00c57602b55af4c3e1238c295e", "status": "draft", "title": "The largest gap in the coldest allowed bath", "topics": ["mathematics", "statistical-mechanics", "probability", "boltzmann populations"], "type": "reference", "updated": "2026-11-30T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# The largest gap in the coldest allowed bath
+
+Parent card: math:concept:boltzmann-populations; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:boltzmann-populations; revision 0.1.0-draft. Setting: A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts. Expression: $\theta=\Delta E/k_B,\quad q=\exp(-\theta/T),\quad Z=1+gq,\quad p_0=1/Z,\quad p_s=q/Z,\quad p_u=gq/Z,\quad M=\theta p_u$. Conditions required for a defined value (a case may test their violation): Independent distinguishable, noninteracting units in thermal equilibrium with a bath at 200–1000 K. The lower group has one state at zero energy; the upper group has integer degeneracy g=1–4 and gap θ=ΔE/k_B from 0–2000 K. The partition function here belongs to one unit. Upper-group probability sums all g upper states; each individual upper state has probability q/Z. Energy divided by k_B has kelvin units but is not a bath temperature. At zero gap all individual states are equally likely. Quantum exclusion, interactions, transitions and empirical predictions are outside this constructed model. A positive unresolved gap ratio or mean energy below the normal numeric range returns precision_failure. Scope: Independent distinguishable, noninteracting units in thermal equilibrium with a bath at 200–1000 K. The lower group has one state at zero energy; the upper group has integer degeneracy g=1–4 and gap θ=ΔE/k_B from 0–2000 K. The partition function here belongs to one unit. Upper-group probability sums all g upper states; each individual upper state has probability q/Z. Energy divided by k_B has kelvin units but is not a bath temperature. At zero gap all individual states are equally likely. Quantum exclusion, interactions, transitions and empirical predictions are outside this constructed model. A positive unresolved gap ratio or mean energy below the normal numeric range returns precision_failure.
+
+Case unit math:example:boltzmann-populations:case-5. Setting: A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts. Inputs: {"degeneracy": 4, "gap": 2000, "temperature": 200}. Result: {"exact": "4 exp(−10)/(1+4 exp(−10))"}. Limits: Use the declared formal model.
+
+## Complete worked case
+
+- id: math:example:boltzmann-populations:case-5
+- title: The largest gap in the coldest allowed bath
+- role: original_worked_derivation
+- question: The largest gap in the coldest allowed bath
+- setting: A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts.
+- assumptions:
+  - The bath remains at 200 K; the independent units have one lower state and exactly 4 equal-energy upper states.
+- inputs:
+  - temperature: 200
+  - gap: 2000
+  - degeneracy: 4
+- steps:
+  - Item:
+    - index: 1
+    - expression: \theta/T=2000/200=10
+    - reason: Use the declared viewing boundaries.
+  - Item:
+    - index: 2
+    - expression: p_u=\frac{4\exp(-10)}{1+4\exp(-10)}
+    - reason: Retain the small nonzero group weight rather than labeling it zero.
+- result:
+  - exact: 4 exp(−10)/(1+4 exp(−10))
+- interpretation: Even four upper states together have a small but nonzero expected share in this cold-bath case.
+- independent check:
+  - method: Independent 450-digit Decimal state enumeration.
+  - expected: Reference output: 0.00018156674657977172 dimensionless probability
+- limits: Use the declared formal model.
+- preset:
+  - temperature: 200
+  - gap: 2000
+  - degeneracy: 4
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: Author-derived; independent numerical reference is not independent human teaching review.
+  - external source refs:
+    - source:statistical-physics:boltzmann-background
+    - source:statistical-physics:constants-background
+- conditions to check:
+  - Temperature 200 K, gap 2000 K and whole degeneracy 4 lie in the declared ranges.
+
+## Written exploration recipe
+
+- component id: component:boltzmann-populations
+- renderer id: boltzmann-populations-visual-model
+- renderer version: 1
+- model id: boltzmann-populations-visual-model
+- model revision: 1
+- expression id: ast:boltzmann-populations:expression
+- interaction status: implemented
+- description: A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts.
+- controls:
+  - Item:
+    - id: temperature
+    - type: number
+    - default: 500
+    - min: 200
+    - max: 1000
+    - step: 5
+  - Item:
+    - id: gap
+    - type: number
+    - default: 600
+    - min: 0
+    - max: 2000
+    - step: 5
+  - Item:
+    - id: degeneracy
+    - type: number
+    - default: 2
+    - min: 1
+    - max: 4
+    - step: 1
+- expected cases:
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 600
+      - degeneracy: 2
+    - status: valid
+    - output: 0.37593158741542193
+  - Item:
+    - input:
+      - temperature: 400
+      - gap: 0
+      - degeneracy: 1
+    - status: valid
+    - output: 0.5
+  - Item:
+    - input:
+      - temperature: 700
+      - gap: 0
+      - degeneracy: 4
+    - status: valid
+    - output: 0.8
+  - Item:
+    - input:
+      - temperature: 300
+      - gap: 600
+      - degeneracy: 1
+    - status: valid
+    - output: 0.11920292202211756
+  - Item:
+    - input:
+      - temperature: 200
+      - gap: 2000
+      - degeneracy: 4
+    - status: valid
+    - output: 0.00018156674657977172
+  - Item:
+    - input:
+      - temperature: 200
+      - gap: 600
+      - degeneracy: 2
+    - status: valid
+    - output: 0.09055700148725813
+  - Item:
+    - input:
+      - temperature: 1000
+      - gap: 600
+      - degeneracy: 2
+    - status: valid
+    - output: 0.5232699726119603
+  - Item:
+    - input:
+      - temperature: 199
+      - gap: 600
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 1001
+      - gap: 600
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: true
+      - gap: 600
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 2
+      - gap: 600
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: null
+      - gap: 600
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 0
+      - degeneracy: 2
+    - status: valid
+    - output: 0.6666666666666666
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 2000
+      - degeneracy: 2
+    - status: valid
+    - output: 0.0353368440280961
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: -1
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 2001
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: true
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 2
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: null
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 600
+      - degeneracy: 1
+    - status: valid
+    - output: 0.23147521650098235
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 600
+      - degeneracy: 4
+    - status: valid
+    - output: 0.5464393591277013
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 600
+      - degeneracy: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 600
+      - degeneracy: 5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 600
+      - degeneracy: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 600
+      - degeneracy: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 600
+      - degeneracy: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 600
+      - degeneracy: 1.5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 5e-324
+      - degeneracy: 2
+    - status: precision_failure
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 2.2250738585072014e-308
+      - degeneracy: 2
+    - status: precision_failure
+  - Item:
+    - input:
+      - temperature: 500
+      - gap: 4.450147717014403e-308
+      - degeneracy: 2
+    - status: valid
+    - output: 0.6666666666666666
+- invariants:
+  - Each view and pin keeps the same physical scale.
+  - Whole degeneracy is never interpolated through fractional states.
+  - The primary quantity agrees with an independent high-precision reference within stated floating precision.
+- limits:
+  - Independent distinguishable, noninteracting units in thermal equilibrium with a bath at 200–1000 K. The lower group has one state at zero energy; the upper group has integer degeneracy g=1–4 and gap θ=ΔE/k_B from 0–2000 K. The partition function here belongs to one unit. Upper-group probability sums all g upper states; each individual upper state has probability q/Z. Energy divided by k_B has kelvin units but is not a bath temperature. At zero gap all individual states are equally likely. Quantum exclusion, interactions, transitions and empirical predictions are outside this constructed model. A positive unresolved gap ratio or mean energy below the normal numeric range returns precision_failure.
+- fallback: Read the declared physical quantities, formulas and five worked examples without motion.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:statistical-physics:boltzmann-background. [David Tong, Statistical Physics: canonical ensemble and partition function](https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html). Locator: David Tong, Statistical Physics, §1.3 The Canonical Ensemble and §1.3.1 The Partition Function, Eqs. (1.20)–(1.22), plus the degeneracy-weighted energy-level sum in §1.3.. Verification: checked-online 2026-11-30 for the stated formulas/constants only; independent lesson review pending. Rights: Linked primary reference; no source passage, exercise or diagram reproduced.
+
+- Source ID: source:statistical-physics:constants-background. [NIST CODATA 2022 fundamental constants table](https://physics.nist.gov/cuu/Constants/Table/allascii.txt). Locator: 2022 CODATA complete listing, retrieved rows 50 (Avogadro constant), 57 (Boltzmann constant) and 201 (molar gas constant).. Verification: checked-online 2026-11-30 for the stated formulas/constants only; independent lesson review pending. Rights: Linked primary reference; no source passage, exercise or diagram reproduced.
+
+- Source ID: source:statistical-physics:boltzmann-populations. [Mathcards · Original Boltzmann populations: a group and its microstates](). Locator: content/cards/boltzmann-populations.json. Verification: unverified-offline. Rights: Original constructed laboratory scenarios, worked calculations and code-native diagrams. No textbook exercise, figure or passage reproduced.

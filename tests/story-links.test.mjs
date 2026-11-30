@@ -47,6 +47,8 @@ test('story links load offline and describe the actual variable and authored ste
         /^essential-(?:number|space|change)\.js$/.test(name) ||
         /^measurement-(?:geometry|models)\.js$/.test(name) ||
         /^(?:thermal|neural)-dynamics\.js$/.test(name) ||
+        name === 'order-structures.js' ||
+        name === 'statistical-physics.js' ||
         name === 'story-library.js' ||
         name === 'story-links.js'
     );
@@ -66,6 +68,12 @@ test('story links load offline and describe the actual variable and authored ste
     ['neural-dynamics.js', 'neural-dynamics-stories.js'],
     ['thermal-dynamics-stories.js', 'story-library.js'],
     ['neural-dynamics-stories.js', 'story-library.js'],
+    ['plot-view.js', 'order-structures.js'],
+    ['plot-view.js', 'statistical-physics.js'],
+    ['order-structures.js', 'order-structures-stories.js'],
+    ['statistical-physics.js', 'statistical-physics-stories.js'],
+    ['order-structures-stories.js', 'story-library.js'],
+    ['statistical-physics-stories.js', 'story-library.js'],
     ['sponge-duel.js', 'duel-stories.js'],
     ['strategic-games.js', 'strategy-stories.js'],
     ['story-library.js', 'story-links.js']

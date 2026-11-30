@@ -3,6 +3,10 @@
 Date: 2026-11-29. Parent: `b00f85dc`.
 Branch: `codex/local-roadmap-completion`. No push, PR update or deployment.
 
+Next checkpoint: the [atlas depth expansion](ATLAS_DEPTH_MATRIX.md) and its
+[validation](ATLAS_DEPTH_VALIDATION.md). The figures and observations below
+remain evidence for this preceding release-review artifact.
+
 The library remains 363 draft cards: 171 quantitative experiments and 192
 guided introductions, with 1,819 examples and 733 declared views. This review
 changes runtime preparation and presentation, not mathematical content.

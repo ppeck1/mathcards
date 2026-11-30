@@ -56,8 +56,19 @@
   Object.assign(named,{lcm:['least-common-multiple-function']});
   Object.assign(named,{N_G:['graph-coloring-output-4']});
   texFunctions.add('gcd');
+  const orderCard=slug=>['divisibility-lattice','lattice-projection'].find(card=>slug===card||String(slug||'').startsWith('reference:order-structures-'+card))||null;
   function classify(query,options={}){
     if(typeof query!=='string'||!query.trim())return[];if(options.kind==='unit')return unitIds(query,options);const raw=query.trim(),q=normalize(raw),result=[];const add=(...ids)=>result.push(...ids);
+    const physics=slug=>slug==='boltzmann-populations'||String(slug||'').startsWith('reference:statistical-physics-boltzmann-populations-');
+    if(physics(options.slug)&&q==='θ')return['statistical-physics-boltzmann-populations-symbol-2'];
+    if(physics(options.slug)&&q==='g')return['statistical-physics-boltzmann-populations-symbol-3'];
+    const order=orderCard(options.slug);
+    if(order){
+      if(q==='∧'||/^gcd(?:\([\s\S]*\))?$/.test(q))return['order-structures-'+order+'-meet'];
+      if(q==='∨'||/^lcm(?:\([\s\S]*\))?$/.test(q))return['order-structures-'+order+'-join'];
+      if(order==='lattice-projection'&&['φ','ϕ'].includes(q))return['order-structures-lattice-projection-phi'];
+      if(order==='lattice-projection'&&/^ν_(?:\{2\}|2)(?:\([\s\S]*\))?$/.test(q))return['order-structures-lattice-projection-valuation','subscript'];
+    }
     if(q==='\\dot'&&(options.slug==='heat-conduction'||String(options.slug||'').startsWith('reference:thermal-dynamics-heat-conduction')))return['thermal-dynamics-heat-conduction-symbol-output'];
     if(q==='rank'&&['wilcoxon-signed-rank','mann-whitney'].includes(options.slug))return['comparison-data-rank'];
     if(['least-common-multiple','reference:number-signal-labels'].includes(options.slug)&&['A','B'].includes(q))return['number-signal-labels'];
@@ -182,6 +193,7 @@
   }
   function unitIds(query,{slug}={}){
     const q=normalize(query),unit=String(query).trim().toLowerCase();
+    if((['boltzmann-populations','ideal-mixing-entropy'].includes(slug)||String(slug||'').startsWith('reference:statistical-physics-'))&&['J/(mol·K)','J/(molK)','J/mol/K'].includes(q))return['statistical-physics-gas-constant-unit'];
     const neuralReference=String(slug||'').startsWith('reference:neural-dynamics-');
     if(q==='mV'&&(neuralReference||['passive-membrane','synaptic-decay'].includes(slug)))return['neural-dynamics-unit-mv'];
     if(q==='nS'&&(neuralReference||slug==='synaptic-decay'))return['neural-dynamics-unit-ns'];
@@ -296,6 +308,14 @@
     const children=(start,end)=>{if(end<=start)return;for(const child of extract(text.slice(start,end),{kind,slug}))records.push({...child,offset:child.offset+start,end:child.end+start});};
     const delimiters=(open,close)=>{emit(text[open],open,'grouping');emit(text[close],close,'grouping');};
     for(let i=0;i<text.length;){const rest=text.slice(i),c=String.fromCodePoint(text.codePointAt(i));
+      const thermalGap=(slug==='boltzmann-populations'||String(slug||'').startsWith('reference:statistical-physics-boltzmann-populations-'))&&/^(?:Δ|\\Delta\s*)E(?![\p{L}\p{N}_])/u.exec(rest);
+      if(thermalGap){emit(thermalGap[0],i,'structured',{entryIds:['statistical-physics-boltzmann-populations-energy-gap']});i+=thermalGap[0].length;continue;}
+      const mixing=slug==='ideal-mixing-entropy'||String(slug||'').startsWith('reference:statistical-physics-ideal-mixing-entropy-');
+      const physicalChange=mixing&&/^(?:Δ|\\Delta\s*)([SG])(?![\p{L}\p{N}_])/u.exec(rest);
+      if(physicalChange){emit(physicalChange[0],i,'structured',{entryIds:['statistical-physics-ideal-mixing-entropy-symbol-'+(physicalChange[1]==='S'?'8':'9')]});i+=physicalChange[0].length;continue;}
+      const valuationHead=orderCard(slug)==='lattice-projection'&&/^\\nu_(?:\{2\}|2)(?![\p{L}\p{N}_])/u.exec(rest);
+      if(valuationHead){emit(valuationHead[0],i,'structured',{entryIds:['order-structures-lattice-projection-valuation','subscript']});i+=valuationHead[0].length;continue;}
+
       if(/\s/u.test(c)){i+=c.length;continue;}
       if(['probability-distribution','expected-value','entropy',...informationCards].includes(slug)){
         const zeroEntropy=/^0\s*(?:\\log\s*_\s*\{?2\}?|log₂|log_2)\s*0(?![0-9])/.exec(rest);
@@ -370,7 +390,7 @@
       const compound=/^(?:N(?:[·.]|\s+)m|m\/s(?:²|\^2)?|ms\/item|L\/min|km\/h|(?:cm|mm|m)[²³]|px)(?![\p{L}\p{N}_/])/u.exec(rest);if(compound){emit(compound[0],i,'unit',{entryIds:unitIds(compound[0],{slug})});if(/^N/.test(compound[0])){emit('N',i,'unit',{entryIds:['newton']});emit('m',i+compound[0].lastIndexOf('m'),'unit',{entryIds:['measurement-unit-symbols']});}i+=compound[0].length;continue;}
       const differential=/^d[xtyθφ]\b/.exec(rest);if(differential&&(text.trim()===differential[0]||/∫|\\(?:int|iint|iiint|oint)\b|\\frac\s*\{d/.test(text))){emit(differential[0],i,'structured');i+=differential[0].length;continue;}
       const comparison=/^(?:!=|<=|>=|<>|\|->|->)/.exec(rest);if(comparison){emit(comparison[0],i,'operator');i+=comparison[0].length;continue;}
-      const word=/^[A-Za-z][A-Za-z0-9_]*/.exec(rest);if(word){const previous=text.slice(0,i).trimEnd().at(-1),unit=(/^(?:m|cm|mm|g|kg|L|s|ms|min|h|N|J|mV|nS|pA)$/.test(word[0])||(word[0]==='W'&&(slug==='heat-conduction'||String(slug||'').startsWith('reference:thermal-dynamics-heat-conduction'))))&&(/[0-9)\]²³]/.test(previous||'')||(word[0]==='min'&&text.trim()!=='min'))&&(!rest.slice(word[0].length).trimStart().startsWith('('));if(unit)emit(word[0],i,'unit',{entryIds:unitIds(word[0],{slug})});else if(Object.hasOwn(named,word[0]))emit(word[0],i,'identifier');else if(word[0].length===1&&text.trim()===word[0])emit(word[0],i,'identifier');i+=word[0].length;continue;}
+      const word=/^[A-Za-z][A-Za-z0-9_]*/.exec(rest);if(word){const previous=text.slice(0,i).trimEnd().at(-1),unit=(/^(?:m|cm|mm|g|kg|L|s|ms|min|h|N|J|mol|mV|nS|pA)$/.test(word[0])||(word[0]==='W'&&(slug==='heat-conduction'||String(slug||'').startsWith('reference:thermal-dynamics-heat-conduction'))))&&(/[0-9)\]²³]/.test(previous||'')||(word[0]==='min'&&text.trim()!=='min'))&&(!rest.slice(word[0].length).trimStart().startsWith('('));if(unit)emit(word[0],i,'unit',{entryIds:unitIds(word[0],{slug})});else if(Object.hasOwn(named,word[0]))emit(word[0],i,'identifier');else if(word[0].length===1&&text.trim()===word[0])emit(word[0],i,'identifier');i+=word[0].length;continue;}
       if(Object.hasOwn(vulgar,c)||Object.hasOwn(glyphs,c)||subChars.has(c)||supChars.has(c)||mathLetter(c)||/\p{Sm}/u.test(c)){emit(c,i,Object.hasOwn(glyphs,c)&&/[()[\]{}]/.test(c)?'grouping':Object.hasOwn(glyphs,c)&&/[+\-*/=<>×·÷±]/.test(c)?'operator':'symbol');i+=c.length;continue;}
       // Numerals, prose punctuation and presentation icons do not become invented math entries.
       i+=c.length;
@@ -410,6 +430,7 @@
         if(reference&&ownerScopes.length){if(Array.isArray(entry.formulaCards)&&!ownerScopes.some(slug=>entry.formulaCards.includes(slug)))return false;if(record.kind==='identifier'&&Array.isArray(entry.grammarCards)&&!ownerScopes.some(slug=>entry.grammarCards.includes(slug)))return false;}
         if(!reference&&Array.isArray(entry.formulaCards)&&!entry.formulaCards.includes(record.slug))return false;
         if(!reference&&entry.excludedFormulaCards?.includes(record.slug))return false;
+        if(reference&&ownerScopes.length&&ownerScopes.every(slug=>entry.excludedFormulaCards?.includes(slug)))return false;
         if(!reference&&record.kind==='identifier'&&Array.isArray(entry.grammarCards)&&!entry.grammarCards.includes(record.slug))return false;
         return true;
       });

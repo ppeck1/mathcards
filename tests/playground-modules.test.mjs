@@ -193,6 +193,12 @@ expectedIds.push(
   'repeated-games'
 );
 expectedIds.push('heat-conduction', 'heat-engine-efficiency', 'passive-membrane', 'synaptic-decay');
+expectedIds.push(
+  'divisibility-lattice',
+  'lattice-projection',
+  'boltzmann-populations',
+  'ideal-mixing-entropy'
+);
 const format = value => (value == null ? 'undefined' : String(Number(value.toPrecision(7))));
 const context = (id, view) => ({ id, view, format, compact: false, camera: 0.65 });
 const finiteScene = (html, label) => {

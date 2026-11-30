@@ -160,7 +160,9 @@ test('every mapped canonical grammar token resolves to an actual rendered quanti
     'open-set:b',
     'quantifier-scope:x',
     'quantifier-scope:y',
-    'quantifier-scope:o'
+    'quantifier-scope:o',
+    // A general source divisor is a bound element, not the current selected a or b.
+    'lattice-projection:d'
   ]);
   // These formal references are defined by the cards but are not values in
   // their focused scenes. A mark must never pretend to show an unshown value.

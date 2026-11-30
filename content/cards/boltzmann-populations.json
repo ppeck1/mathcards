@@ -1,0 +1,937 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:boltzmann-populations",
+  "slug": "boltzmann-populations",
+  "type": "concept",
+  "title": "Boltzmann populations: a group and its microstates",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-30T00:00:00Z",
+  "review": {
+    "mathematics": "Original derivations with independent high-precision reference cases; independent mathematical and teaching review pending.",
+    "history": "Primary academic formulas/constants checked; no historical priority or exact-edition book-page claim.",
+    "interaction": "Quantitative Geometry and Graph on fixed scales; browser, phone and assistive-technology review pending."
+  },
+  "source_policy": "Original fictional laboratories, worked examples and code-native diagrams. Primary references support stated formulas; no book exercise or figure is reproduced and no whole-theory qualification is claimed.",
+  "aliases": [
+    "boltzmann populations"
+  ],
+  "branches": [
+    "statistical-mechanics",
+    "probability"
+  ],
+  "expressive_job": [
+    "evaluate",
+    "visualize",
+    "compare"
+  ],
+  "purpose": "Can an upper energy group be more likely than the lower group?",
+  "meaning": "For one unit in a thermal bath, each microstate receives a weight exp(−energy/(k_B T)). This model has one lower state and g equally energetic upper states. The partition function normalizes all state weights. Upper-group probability adds the g upper probabilities, while one upper microstate has only one of those equal shares. The mean energy divided by k_B is an energy coordinate in kelvin units, not a temperature.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:probability-distribution",
+      "math:concept:expected-value",
+      "math:concept:exponential-change",
+      "math:concept:statistical-mechanics"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts.",
+    "formal_latex": "\\theta=\\Delta E/k_B,\\quad q=\\exp(-\\theta/T),\\quad Z=1+gq,\\quad p_0=1/Z,\\quad p_s=q/Z,\\quad p_u=gq/Z,\\quad M=\\theta p_u",
+    "signature": {
+      "T": "Bath temperature",
+      "θ": "Energy gap divided by the Boltzmann constant",
+      "g": "Whole number of equally energetic upper states",
+      "q": "Weight of one upper state relative to the lower state",
+      "Z": "Single-unit canonical partition function",
+      "p₀": "Probability of the single lower state",
+      "pₛ": "Probability of one upper microstate",
+      "pᵤ": "Probability of the entire upper energy group",
+      "M": "Mean energy divided by the Boltzmann constant"
+    },
+    "conditions": [
+      "Independent distinguishable, noninteracting units in thermal equilibrium with a bath at 200–1000 K. The lower group has one state at zero energy; the upper group has integer degeneracy g=1–4 and gap θ=ΔE/k_B from 0–2000 K. The partition function here belongs to one unit. Upper-group probability sums all g upper states; each individual upper state has probability q/Z. Energy divided by k_B has kelvin units but is not a bath temperature. At zero gap all individual states are equally likely. Quantum exclusion, interactions, transitions and empirical predictions are outside this constructed model. A positive unresolved gap ratio or mean energy below the normal numeric range returns precision_failure."
+    ],
+    "domain_notes": "Independent distinguishable, noninteracting units in thermal equilibrium with a bath at 200–1000 K. The lower group has one state at zero energy; the upper group has integer degeneracy g=1–4 and gap θ=ΔE/k_B from 0–2000 K. The partition function here belongs to one unit. Upper-group probability sums all g upper states; each individual upper state has probability q/Z. Energy divided by k_B has kelvin units but is not a bath temperature. At zero gap all individual states are equally likely. Quantum exclusion, interactions, transitions and empirical predictions are outside this constructed model. A positive unresolved gap ratio or mean energy below the normal numeric range returns precision_failure.",
+    "proof_status": "Exact bounded model formula with finite floating presentation; human review pending.",
+    "source_refs": [
+      "source:statistical-physics:boltzmann-populations",
+      "source:statistical-physics:boltzmann-background",
+      "source:statistical-physics:constants-background"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Boltzmann populations: a group and its microstates",
+    "expression_latex": "\\theta=\\Delta E/k_B,\\quad q=\\exp(-\\theta/T),\\quad Z=1+gq,\\quad p_0=1/Z,\\quad p_s=q/Z,\\quad p_u=gq/Z,\\quad M=\\theta p_u",
+    "formation_rule": "For one unit in a thermal bath, each microstate receives a weight exp(−energy/(k_B T)). This model has one lower state and g equally energetic upper states. The partition function normalizes all state weights. Upper-group probability adds the g upper probabilities, while one upper microstate has only one of those equal shares. The mean energy divided by k_B is an energy coordinate in kelvin units, not a temperature.",
+    "precedence": "Form dimensionless exponential or logarithm arguments, normalize probabilities or composition, then apply physical scaling.",
+    "symbols": [
+      {
+        "token": "T",
+        "role": "Bath temperature",
+        "type": "Declared physical quantity, state count or normalized probability"
+      },
+      {
+        "token": "θ",
+        "role": "Energy gap divided by the Boltzmann constant",
+        "type": "Declared physical quantity, state count or normalized probability"
+      },
+      {
+        "token": "g",
+        "role": "Whole number of equally energetic upper states",
+        "type": "Declared physical quantity, state count or normalized probability"
+      },
+      {
+        "token": "q",
+        "role": "Weight of one upper state relative to the lower state",
+        "type": "Declared physical quantity, state count or normalized probability"
+      },
+      {
+        "token": "Z",
+        "role": "Single-unit canonical partition function",
+        "type": "Declared physical quantity, state count or normalized probability"
+      },
+      {
+        "token": "p₀",
+        "role": "Probability of the single lower state",
+        "type": "Declared physical quantity, state count or normalized probability"
+      },
+      {
+        "token": "pₛ",
+        "role": "Probability of one upper microstate",
+        "type": "Declared physical quantity, state count or normalized probability"
+      },
+      {
+        "token": "pᵤ",
+        "role": "Probability of the entire upper energy group",
+        "type": "Declared physical quantity, state count or normalized probability"
+      },
+      {
+        "token": "M",
+        "role": "Mean energy divided by the Boltzmann constant",
+        "type": "Declared physical quantity, state count or normalized probability"
+      }
+    ],
+    "ast": {
+      "id": "ast:boltzmann-populations:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:temperature",
+          "kind": "variable",
+          "type": "Real physical input",
+          "symbol": "T",
+          "scope_ref": "scope:boltzmann-populations"
+        },
+        {
+          "id": "n:gap",
+          "kind": "variable",
+          "type": "Real physical input",
+          "symbol": "θ",
+          "scope_ref": "scope:boltzmann-populations"
+        },
+        {
+          "id": "n:degeneracy",
+          "kind": "variable",
+          "type": "Whole microstate count",
+          "symbol": "g",
+          "scope_ref": "scope:boltzmann-populations"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried bounded physical state rule",
+          "ref": "\\theta=\\Delta E/k_B,\\quad q=\\exp(-\\theta/T),\\quad Z=1+gq,\\quad p_0=1/Z,\\quad p_s=q/Z,\\quad p_u=gq/Z,\\quad M=\\theta p_u"
+        },
+        {
+          "id": "n:bound-temperature",
+          "kind": "apply",
+          "type": "Partially specified physical state",
+          "function": "n:rule",
+          "argument": "n:temperature"
+        },
+        {
+          "id": "n:bound-gap",
+          "kind": "apply",
+          "type": "Partially specified physical state",
+          "function": "n:bound-temperature",
+          "argument": "n:gap"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Physical output",
+          "function": "n:bound-gap",
+          "argument": "n:degeneracy"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:boltzmann-populations",
+          "kind": "modelExpression",
+          "free_variables": [
+            "T",
+            "θ",
+            "g"
+          ],
+          "domain_condition": "Independent distinguishable, noninteracting units in thermal equilibrium with a bath at 200–1000 K. The lower group has one state at zero energy; the upper group has integer degeneracy g=1–4 and gap θ=ΔE/k_B from 0–2000 K. The partition function here belongs to one unit. Upper-group probability sums all g upper states; each individual upper state has probability q/Z. Energy divided by k_B has kelvin units but is not a bath temperature. At zero gap all individual states are equally likely. Quantum exclusion, interactions, transitions and empirical predictions are outside this constructed model. A positive unresolved gap ratio or mean energy below the normal numeric range returns precision_failure."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "A fractional state count or out-of-range physical value",
+        "status": "invalid_parameters",
+        "reason": "Use every declared input domain; state degeneracy is an integer."
+      }
+    ],
+    "ast_coverage": "Typed curried application of every actual live control; pure evaluation implements the declared physical model.",
+    "output_symbol_bindings": {
+      "T": "temperature",
+      "θ": "gap",
+      "g": "degeneracy",
+      "q": "boltzmannFactor",
+      "Z": "partitionFunction",
+      "p₀": "lowerProbability",
+      "pₛ": "perUpperProbability",
+      "pᵤ": "output",
+      "M": "meanEnergyOverKb"
+    }
+  },
+  "properties": [
+    {
+      "claim": "Zero gap makes all microstates equally likely",
+      "conditions": "The declared fixed-parameter physical model and its stated zero extensions.",
+      "derivation": "\\theta=0\\implies p_0=p_s=1/(1+g),\\qquad p_u=g/(1+g)",
+      "status": "Original consequence of the stated equations.",
+      "example_ref": "math:example:boltzmann-populations:case-1"
+    },
+    {
+      "claim": "Group probabilities normalize to one",
+      "conditions": "The declared fixed-parameter physical model and its stated zero extensions.",
+      "derivation": "p_0+p_u=1,\\qquad p_u=gp_s",
+      "status": "Original consequence of the stated equations.",
+      "example_ref": "math:example:boltzmann-populations:case-1"
+    },
+    {
+      "claim": "The mean lies between the two level energies",
+      "conditions": "The declared fixed-parameter physical model and its stated zero extensions.",
+      "derivation": "0\\le M=\\theta p_u\\le\\theta",
+      "status": "Original consequence of the stated equations.",
+      "example_ref": "math:example:boltzmann-populations:case-1"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Independent teaching review and original-edition book alignment before adding historical claims."
+    ],
+    "reader_text": "Primary formulas are linked; no historical priority or exact-edition claim is made."
+  },
+  "connections": [
+    {
+      "target": "math:concept:probability-distribution",
+      "type": "uses",
+      "conditions": "Retain the linked lesson’s distinct quantities and model limits.",
+      "reason": "Connect this physical state comparison to its mathematical preparation.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:expected-value",
+      "type": "uses",
+      "conditions": "Retain the linked lesson’s distinct quantities and model limits.",
+      "reason": "Connect this physical state comparison to its mathematical preparation.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:exponential-change",
+      "type": "uses",
+      "conditions": "Retain the linked lesson’s distinct quantities and model limits.",
+      "reason": "Connect this physical state comparison to its mathematical preparation.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:statistical-mechanics",
+      "type": "uses",
+      "conditions": "Retain the linked lesson’s distinct quantities and model limits.",
+      "reason": "Connect this physical state comparison to its mathematical preparation.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:boltzmann-populations:case-1",
+      "title": "One upper state with no energy gap",
+      "role": "original_worked_derivation",
+      "question": "One upper state with no energy gap",
+      "setting": "A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts.",
+      "assumptions": [
+        "The bath remains at 400 K; the independent units have one lower state and exactly 1 equal-energy upper states."
+      ],
+      "inputs": {
+        "temperature": 400,
+        "gap": 0,
+        "degeneracy": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "q=\\exp(0)=1,\\quad Z=1+1=2",
+          "reason": "The two states have equal energy and equal weight."
+        },
+        {
+          "index": 2,
+          "expression": "p_u=1/2,\\quad M=0",
+          "reason": "The upper group is one of two equally likely states."
+        }
+      ],
+      "result": {
+        "exact": "1/2"
+      },
+      "interpretation": "The upper group has probability one half; the zero energy reference makes the mean energy zero.",
+      "independent_check": {
+        "method": "Independent 450-digit Decimal state enumeration.",
+        "expected": "Reference output: 0.5 dimensionless probability"
+      },
+      "limits": "Use the declared formal model.",
+      "preset": {
+        "temperature": 400,
+        "gap": 0,
+        "degeneracy": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent numerical reference is not independent human teaching review.",
+        "external_source_refs": [
+          "source:statistical-physics:boltzmann-background",
+          "source:statistical-physics:constants-background"
+        ]
+      },
+      "conditions_to_check": [
+        "Temperature 400 K, gap 0 K and whole degeneracy 1 lie in the declared ranges."
+      ]
+    },
+    {
+      "id": "math:example:boltzmann-populations:case-2",
+      "title": "Four upper states at the same energy as the lower state",
+      "role": "original_worked_derivation",
+      "question": "Four upper states at the same energy as the lower state",
+      "setting": "A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts.",
+      "assumptions": [
+        "The bath remains at 700 K; the independent units have one lower state and exactly 4 equal-energy upper states."
+      ],
+      "inputs": {
+        "temperature": 700,
+        "gap": 0,
+        "degeneracy": 4
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "q=1,\\quad Z=1+4=5",
+          "reason": "Count five microstates, not two groups."
+        },
+        {
+          "index": 2,
+          "expression": "p_s=1/5,\\quad p_u=4/5",
+          "reason": "Sum the four disjoint upper-state probabilities."
+        }
+      ],
+      "result": {
+        "exact": "4/5"
+      },
+      "interpretation": "The upper group is more likely because it contains four states, although every individual state is equally likely.",
+      "independent_check": {
+        "method": "Independent 450-digit Decimal state enumeration.",
+        "expected": "Reference output: 0.8 dimensionless probability"
+      },
+      "limits": "Use the declared formal model.",
+      "preset": {
+        "temperature": 700,
+        "gap": 0,
+        "degeneracy": 4
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent numerical reference is not independent human teaching review.",
+        "external_source_refs": [
+          "source:statistical-physics:boltzmann-background",
+          "source:statistical-physics:constants-background"
+        ]
+      },
+      "conditions_to_check": [
+        "Temperature 700 K, gap 0 K and whole degeneracy 4 lie in the declared ranges."
+      ]
+    },
+    {
+      "id": "math:example:boltzmann-populations:case-3",
+      "title": "A gap twice the bath energy scale",
+      "role": "original_worked_derivation",
+      "question": "A gap twice the bath energy scale",
+      "setting": "A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts.",
+      "assumptions": [
+        "The bath remains at 300 K; the independent units have one lower state and exactly 1 equal-energy upper states."
+      ],
+      "inputs": {
+        "temperature": 300,
+        "gap": 600,
+        "degeneracy": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\theta/T=600/300=2,\\quad q=\\exp(-2)",
+          "reason": "Compare the energy gap with the bath energy scale."
+        },
+        {
+          "index": 2,
+          "expression": "p_u=\\frac{\\exp(-2)}{1+\\exp(-2)}",
+          "reason": "Normalize the single upper-state weight with both groups."
+        }
+      ],
+      "result": {
+        "exact": "exp(−2)/(1+exp(−2))"
+      },
+      "interpretation": "The expected upper fraction is about 0.1192. No random particle count is sampled.",
+      "independent_check": {
+        "method": "Independent 450-digit Decimal state enumeration.",
+        "expected": "Reference output: 0.11920292202211756 dimensionless probability"
+      },
+      "limits": "Use the declared formal model.",
+      "preset": {
+        "temperature": 300,
+        "gap": 600,
+        "degeneracy": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent numerical reference is not independent human teaching review.",
+        "external_source_refs": [
+          "source:statistical-physics:boltzmann-background",
+          "source:statistical-physics:constants-background"
+        ]
+      },
+      "conditions_to_check": [
+        "Temperature 300 K, gap 600 K and whole degeneracy 1 lie in the declared ranges."
+      ]
+    },
+    {
+      "id": "math:example:boltzmann-populations:case-4",
+      "title": "Two upper states share a 600 K energy coordinate",
+      "role": "original_worked_derivation",
+      "question": "Two upper states share a 600 K energy coordinate",
+      "setting": "A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts.",
+      "assumptions": [
+        "The bath remains at 500 K; the independent units have one lower state and exactly 2 equal-energy upper states."
+      ],
+      "inputs": {
+        "temperature": 500,
+        "gap": 600,
+        "degeneracy": 2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "q=\\exp(-1.2),\\quad Z=1+2\\exp(-1.2)",
+          "reason": "The group weight includes the two distinct upper states."
+        },
+        {
+          "index": 2,
+          "expression": "p_u=\\frac{2\\exp(-1.2)}{1+2\\exp(-1.2)},\\quad M=600p_u",
+          "reason": "Use total group probability in the mean energy."
+        }
+      ],
+      "result": {
+        "exact": "2 exp(−1.2)/(1+2 exp(−1.2))"
+      },
+      "interpretation": "Each upper state has half the upper-group probability; the mean energy marker uses their combined expected share.",
+      "independent_check": {
+        "method": "Independent 450-digit Decimal state enumeration.",
+        "expected": "Reference output: 0.37593158741542193 dimensionless probability"
+      },
+      "limits": "Use the declared formal model.",
+      "preset": {
+        "temperature": 500,
+        "gap": 600,
+        "degeneracy": 2
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent numerical reference is not independent human teaching review.",
+        "external_source_refs": [
+          "source:statistical-physics:boltzmann-background",
+          "source:statistical-physics:constants-background"
+        ]
+      },
+      "conditions_to_check": [
+        "Temperature 500 K, gap 600 K and whole degeneracy 2 lie in the declared ranges."
+      ]
+    },
+    {
+      "id": "math:example:boltzmann-populations:case-5",
+      "title": "The largest gap in the coldest allowed bath",
+      "role": "original_worked_derivation",
+      "question": "The largest gap in the coldest allowed bath",
+      "setting": "A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts.",
+      "assumptions": [
+        "The bath remains at 200 K; the independent units have one lower state and exactly 4 equal-energy upper states."
+      ],
+      "inputs": {
+        "temperature": 200,
+        "gap": 2000,
+        "degeneracy": 4
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\theta/T=2000/200=10",
+          "reason": "Use the declared viewing boundaries."
+        },
+        {
+          "index": 2,
+          "expression": "p_u=\\frac{4\\exp(-10)}{1+4\\exp(-10)}",
+          "reason": "Retain the small nonzero group weight rather than labeling it zero."
+        }
+      ],
+      "result": {
+        "exact": "4 exp(−10)/(1+4 exp(−10))"
+      },
+      "interpretation": "Even four upper states together have a small but nonzero expected share in this cold-bath case.",
+      "independent_check": {
+        "method": "Independent 450-digit Decimal state enumeration.",
+        "expected": "Reference output: 0.00018156674657977172 dimensionless probability"
+      },
+      "limits": "Use the declared formal model.",
+      "preset": {
+        "temperature": 200,
+        "gap": 2000,
+        "degeneracy": 4
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "Author-derived; independent numerical reference is not independent human teaching review.",
+        "external_source_refs": [
+          "source:statistical-physics:boltzmann-background",
+          "source:statistical-physics:constants-background"
+        ]
+      },
+      "conditions_to_check": [
+        "Temperature 200 K, gap 2000 K and whole degeneracy 4 lie in the declared ranges."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "statistical-physics-boltzmann-populations-state-degeneracy",
+      "title": "Upper-level degeneracy",
+      "definition": "The number g of distinct microstates at the same upper energy. The lower group in this model has one microstate.",
+      "example": "At zero gap and g=4, each of the five states has probability one fifth, so the upper group has probability four fifths.",
+      "symbols": []
+    },
+    {
+      "id": "statistical-physics-boltzmann-populations-partition-function",
+      "title": "Single-unit partition function",
+      "definition": "The sum of the weights of all microstates of one unit, used to normalize its thermal probabilities. Independent units do not interact in this construction.",
+      "example": "One lower weight and g equal upper weights sum to Z=1+gq.",
+      "symbols": []
+    },
+    {
+      "id": "statistical-physics-boltzmann-populations-group-probability",
+      "title": "Energy-group probability",
+      "definition": "The probability of any state in the named energy group. Sum the probabilities of its disjoint microstates rather than confusing the group with one microstate.",
+      "example": "The upper group has g times the probability of one upper state.",
+      "symbols": []
+    },
+    {
+      "id": "statistical-physics-boltzmann-populations-energy-over-kb",
+      "title": "Energy in kelvin coordinates",
+      "definition": "An energy divided by the Boltzmann constant, with unit kelvin. This rescaling does not make the quantity a bath temperature.",
+      "example": "A level height of 600 K means an energy of 600 times the Boltzmann constant.",
+      "symbols": []
+    },
+    {
+      "id": "statistical-physics-boltzmann-populations-boltzmann-constant",
+      "title": "Boltzmann constant",
+      "definition": "The physical constant k_B relating temperature and energy scales. Its SI value is exactly 1.380649×10⁻²³ J/K; computed representations use ordinary floating arithmetic.",
+      "example": "The energy gap divided by the Boltzmann constant defines θ.",
+      "symbols": [
+        "k_B"
+      ]
+    },
+    {
+      "id": "statistical-physics-boltzmann-populations-energy-gap",
+      "title": "Physical energy gap",
+      "definition": "The upper-state energy minus the lower-state energy. Its physical unit is joule; this lesson controls and plots the scaled value θ=ΔE/k_B in kelvin energy units.",
+      "example": "The lower energy is chosen as zero and all g upper states share one gap.",
+      "symbols": [
+        "ΔE",
+        "\\Delta E"
+      ]
+    }
+  ],
+  "interactive": {
+    "component_id": "component:boltzmann-populations",
+    "renderer_id": "boltzmann-populations-visual-model",
+    "renderer_version": "1",
+    "model_id": "boltzmann-populations-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:boltzmann-populations:expression",
+    "interaction_status": "implemented",
+    "description": "A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts.",
+    "controls": [
+      {
+        "id": "temperature",
+        "type": "number",
+        "default": 500,
+        "min": 200,
+        "max": 1000,
+        "step": 5
+      },
+      {
+        "id": "gap",
+        "type": "number",
+        "default": 600,
+        "min": 0,
+        "max": 2000,
+        "step": 5
+      },
+      {
+        "id": "degeneracy",
+        "type": "number",
+        "default": 2,
+        "min": 1,
+        "max": 4,
+        "step": 1
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 600,
+          "degeneracy": 2
+        },
+        "status": "valid",
+        "output": 0.37593158741542193
+      },
+      {
+        "input": {
+          "temperature": 400,
+          "gap": 0,
+          "degeneracy": 1
+        },
+        "status": "valid",
+        "output": 0.5
+      },
+      {
+        "input": {
+          "temperature": 700,
+          "gap": 0,
+          "degeneracy": 4
+        },
+        "status": "valid",
+        "output": 0.8
+      },
+      {
+        "input": {
+          "temperature": 300,
+          "gap": 600,
+          "degeneracy": 1
+        },
+        "status": "valid",
+        "output": 0.11920292202211756
+      },
+      {
+        "input": {
+          "temperature": 200,
+          "gap": 2000,
+          "degeneracy": 4
+        },
+        "status": "valid",
+        "output": 0.00018156674657977172
+      },
+      {
+        "input": {
+          "temperature": 200,
+          "gap": 600,
+          "degeneracy": 2
+        },
+        "status": "valid",
+        "output": 0.09055700148725813
+      },
+      {
+        "input": {
+          "temperature": 1000,
+          "gap": 600,
+          "degeneracy": 2
+        },
+        "status": "valid",
+        "output": 0.5232699726119603
+      },
+      {
+        "input": {
+          "temperature": 199,
+          "gap": 600,
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 1001,
+          "gap": 600,
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": true,
+          "gap": 600,
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": "2",
+          "gap": 600,
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": null,
+          "gap": 600,
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 0,
+          "degeneracy": 2
+        },
+        "status": "valid",
+        "output": 0.6666666666666666
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 2000,
+          "degeneracy": 2
+        },
+        "status": "valid",
+        "output": 0.0353368440280961
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": -1,
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 2001,
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": true,
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": "2",
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": null,
+          "degeneracy": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 600,
+          "degeneracy": 1
+        },
+        "status": "valid",
+        "output": 0.23147521650098235
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 600,
+          "degeneracy": 4
+        },
+        "status": "valid",
+        "output": 0.5464393591277013
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 600,
+          "degeneracy": 0
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 600,
+          "degeneracy": 5
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 600,
+          "degeneracy": true
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 600,
+          "degeneracy": "2"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 600,
+          "degeneracy": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 600,
+          "degeneracy": 1.5
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 5e-324,
+          "degeneracy": 2
+        },
+        "status": "precision_failure"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 2.2250738585072014e-308,
+          "degeneracy": 2
+        },
+        "status": "precision_failure"
+      },
+      {
+        "input": {
+          "temperature": 500,
+          "gap": 4.450147717014403e-308,
+          "degeneracy": 2
+        },
+        "status": "valid",
+        "output": 0.6666666666666666
+      }
+    ],
+    "invariants": [
+      "Each view and pin keeps the same physical scale.",
+      "Whole degeneracy is never interpolated through fractional states.",
+      "The primary quantity agrees with an independent high-precision reference within stated floating precision."
+    ],
+    "limits": [
+      "Independent distinguishable, noninteracting units in thermal equilibrium with a bath at 200–1000 K. The lower group has one state at zero energy; the upper group has integer degeneracy g=1–4 and gap θ=ΔE/k_B from 0–2000 K. The partition function here belongs to one unit. Upper-group probability sums all g upper states; each individual upper state has probability q/Z. Energy divided by k_B has kelvin units but is not a bath temperature. At zero gap all individual states are equally likely. Quantum exclusion, interactions, transitions and empirical predictions are outside this constructed model. A positive unresolved gap ratio or mean energy below the normal numeric range returns precision_failure."
+    ],
+    "fallback": "Read the declared physical quantities, formulas and five worked examples without motion.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Can an upper energy group be more likely than the lower group?",
+      "answer": "Compare the gap with bath temperature, assign a weight to each state, then add the g upper states before normalizing."
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Actual probability areas, energy levels or amount ledgers use fixed physical scales and quantity marks."
+    },
+    {
+      "kind": "graph",
+      "description": "The primary output follows the declared axis, with fixed scale and a separately evaluated pinned family."
+    }
+  ],
+  "applications": [
+    {
+      "context": "One upper state with no energy gap",
+      "mapping": "The upper group has probability one half; the zero energy reference makes the mean energy zero.",
+      "limitations": "Use the bounded formal model.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:boltzmann-populations:case-1"
+    },
+    {
+      "context": "Four upper states at the same energy as the lower state",
+      "mapping": "The upper group is more likely because it contains four states, although every individual state is equally likely.",
+      "limitations": "Use the bounded formal model.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:boltzmann-populations:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:statistical-physics:boltzmann-populations",
+    "source:statistical-physics:boltzmann-background",
+    "source:statistical-physics:constants-background"
+  ],
+  "review_gaps": [
+    "Independent human mathematical and teaching review.",
+    "Browser, phone and assistive-technology qualification."
+  ],
+  "change_log": [
+    "Original bounded statistical-physics experiment, connected quantity story, independent high-precision cases and scoped reference readers."
+  ]
+}

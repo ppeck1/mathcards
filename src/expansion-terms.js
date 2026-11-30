@@ -34,7 +34,9 @@
       node ? require('./duel-terms.js') : root.AtlasDuelTerms,
       node ? require('./strategy-terms.js') : root.AtlasStrategyTerms,
       node ? require('./thermal-dynamics-terms.js') : root.AtlasThermalDynamicsTerms,
-      node ? require('./neural-dynamics-terms.js') : root.AtlasNeuralDynamicsTerms
+      node ? require('./neural-dynamics-terms.js') : root.AtlasNeuralDynamicsTerms,
+      node ? require('./order-structures-terms.js') : root.AtlasOrderStructuresTerms,
+      node ? require('./statistical-physics-terms.js') : root.AtlasStatisticalPhysicsTerms
     );
   if (node) module.exports = api;
   root.AtlasExpansionTerms = api;
@@ -73,7 +75,9 @@
     Duel,
     Strategy,
     ThermalDynamics,
-    NeuralDynamics
+    NeuralDynamics,
+    OrderStructures,
+    StatisticalPhysics
   ) {
     'use strict';
     const entries = new Map(),
@@ -111,7 +115,9 @@
       Duel,
       Strategy,
       ThermalDynamics,
-      NeuralDynamics
+      NeuralDynamics,
+      OrderStructures,
+      StatisticalPhysics
     ].filter(Boolean)) {
       for (const entry of provider.entries) {
         const previous = entries.get(entry.id),

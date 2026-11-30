@@ -1717,7 +1717,13 @@
       "cards": [
         "order-diagrams"
       ],
-      "scope_note": "Original offline guided introduction with five worked examples. This finite cover construction does not claim that every infinite order can be recovered from finite cover paths; dense orders can have no covers. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
+      "scope_note": "Original offline guided introduction with five worked examples. This finite cover construction does not claim that every infinite order can be recovered from finite cover paths; dense orders can have no covers. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only.",
+      "quantitative_extensions": [
+        {
+          "card": "divisibility-lattice",
+          "scope_note": "Additional quantitative extension: the 12 divisors of 72 form one declared finite order. Hasse height counts prime factors with multiplicity; meet and join are gcd and lcm. This does not characterize all partially ordered sets."
+        }
+      ]
     },
     {
       "concept_id": "meet-and-join",
@@ -1765,7 +1771,13 @@
       "cards": [
         "lattice-homomorphisms"
       ],
-      "scope_note": "Original offline guided introduction with five worked examples. Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
+      "scope_note": "Original offline guided introduction with five worked examples. Preserving order alone is weaker than preserving both lattice operations; the source and target signatures must be specified. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only.",
+      "quantitative_extensions": [
+        {
+          "card": "lattice-projection",
+          "scope_note": "Additional quantitative extension: the explicit projection d to the power of two in d maps the divisor lattice of 72 onto the divisor chain of 8, preserving gcd and lcm. It is not injective and is not a claim about arbitrary maps or geometric projections."
+        }
+      ]
     },
     {
       "concept_id": "congruences",
@@ -1924,7 +1936,13 @@
       "cards": [
         "heat-balance"
       ],
-      "scope_note": "Physical entropy change for finite constant-capacity bodies is measured in J/K; this is distinct from Shannon entropy in bits."
+      "scope_note": "Physical entropy change for finite constant-capacity bodies is measured in J/K; this is distinct from Shannon entropy in bits.",
+      "quantitative_extensions": [
+        {
+          "card": "ideal-mixing-entropy",
+          "scope_note": "Additional quantitative extension: the declared ideal binary mixing entropy is measured in joules per kelvin, with the continuous endpoint convention for x ln x. This is separate from Shannon entropy measured in bits; the empty amount is a limiting zero-material case."
+        }
+      ]
     },
     {
       "concept_id": "third-law",
@@ -1988,7 +2006,13 @@
       "cards": [
         "ideal-solutions"
       ],
-      "scope_note": "Original offline guided introduction with five worked examples. Real solutions can exhibit nonzero enthalpy of mixing and nonideal activities. Pure-endpoint component chemical potentials are not evaluated by taking ln 0 as a finite value. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
+      "scope_note": "Original offline guided introduction with five worked examples. Real solutions can exhibit nonzero enthalpy of mixing and nonideal activities. Pure-endpoint component chemical potentials are not evaluated by taking ln 0 as a finite value. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only.",
+      "quantitative_extensions": [
+        {
+          "card": "ideal-mixing-entropy",
+          "scope_note": "Additional quantitative extension: entropy and Gibbs free-energy changes for two distinct nonreacting ideal gas species mixed at common temperature and pressure. It does not assert general liquid miscibility, nonideal interactions or exact book-page coverage."
+        }
+      ]
     },
     {
       "concept_id": "dilute-solutions",
@@ -2156,7 +2180,13 @@
       "cards": [
         "statistical-mechanics"
       ],
-      "scope_note": "Original offline guided introduction with five worked examples. The toy microscopic spectrum is not a real-material model. Shannon entropy is dimensionless or measured in information units, whereas thermodynamic entropy includes a physical entropy scale. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only."
+      "scope_note": "Original offline guided introduction with five worked examples. The toy microscopic spectrum is not a real-material model. Shannon entropy is dimensionless or measured in information units, whereas thermodynamic entropy includes a physical entropy scale. Independent mathematics, sources and teaching review remain pending; the stage control is navigation only.",
+      "quantitative_extensions": [
+        {
+          "card": "boltzmann-populations",
+          "scope_note": "Additional quantitative extension: canonical probabilities of independent noninteracting units in two declared energy groups, with one lower state and a finite upper degeneracy. These are expected occupations, not sampled counts, interacting matter or quantum occupancy statistics."
+        }
+      ]
     },
     {
       "concept_id": "heat-engines",

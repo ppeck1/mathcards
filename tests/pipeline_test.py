@@ -163,9 +163,9 @@ class PipelineTests(unittest.TestCase):
         for card in catalog['cards']:
             source=json.loads((ROOT/'content/cards'/(card['slug']+'.json')).read_text(encoding='utf-8'))
             self.assertEqual(source,card)
-        self.assertEqual(len(catalog['cards']),363)
-        self.assertEqual(sum(len(c['examples']) for c in catalog['cards']),1819)
-        self.assertEqual(sum(len(c['interactive']['expected_cases']) for c in catalog['cards'] if c['interactive'].get('mode')!='guided'),3614)
+        self.assertEqual(len(catalog['cards']),367)
+        self.assertEqual(sum(len(c['examples']) for c in catalog['cards']),1839)
+        self.assertEqual(sum(len(c['interactive']['expected_cases']) for c in catalog['cards'] if c['interactive'].get('mode')!='guided'),3981)
         self.assertEqual(sum(len(c['interactive']['expected_cases']) for c in catalog['cards'] if c['interactive'].get('mode')=='guided'),2880)
 
     def test_book_roadmap_preserves_topic_identity_and_honest_card_links(self):
@@ -229,7 +229,7 @@ process.stdout.write(JSON.stringify({pass:true}));"""
             a,b=Path(tmp)/'a',Path(tmp)/'b'
             ma,mb=build_export(a),build_export(b)
             self.assertEqual(ma,mb)
-            self.assertEqual(ma['document_count'],2182)
+            self.assertEqual(ma['document_count'],2206)
             for entry in ma['documents']:
                 self.assertEqual((a/entry['path']).read_bytes(),(b/entry['path']).read_bytes())
                 self.assertNotIn('notebook',entry['path'])
