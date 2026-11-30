@@ -211,6 +211,8 @@
       }
       paintData(resting);
       if(pendingAnnounce&&settled&&performance.now()-lastAnnounced>300){surface.querySelector('.lab-status').textContent=readoutExpression?readoutExpression+'.':'Current output '+format(r.output)+'.';lastAnnounced=performance.now();pendingAnnounce=false;}
+      // A workspace can add an inert comparison layer after its host paints.
+      options.onPaint?.({stage,slug,slot:root.dataset.slot,parameters:{...displayed},result:r,view,camera,baseline:pinned,compact:compactMedia.matches,settled:resting,showText});
     }
     function draw(announce=false,notify=true,immediate=false) {
       if(disposed)return;
@@ -373,7 +375,7 @@
       surface.querySelector('.lab-status').textContent=activeView().label+' view selected.';
     });
     surface.querySelector('.camera-control input').oninput=event=>{camera=Number(event.target.value);draw(false,false);};
-    pinButton.onclick=()=>{follower.settle();pinned=pinned?null:{...p};draw(true,true,true);};
+    pinButton.onclick=()=>{if(!pinned&&!module.validateParams({...p}).valid){Readable.writeText(surface.querySelector('.lab-status'),'Enter supported inputs before pinning a comparison.');return;}follower.settle();pinned=pinned?null:{...p};draw(true,true,true);};
     surface.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{manual();selectedStory=stories.find(story=>story.id===button.dataset.story);prediction=null;phase='ready';paintStory();});
     const sceneInput=I.bind(stage,{getValue:key=>p[key],onStart:event=>{manual();interacting=event?.source==='pointer';},onChange:(key,value,event)=>{p[key]=value;draw(false,true,event?.source==='keyboard');},onEnd:()=>{interacting=false;draw(true,true,true);}});
     root.querySelectorAll('[data-param]').forEach(input=>{
@@ -426,9 +428,29 @@
     const inspectorHost=document.createElement('div');stage.after(inspectorHost);
     inspector=module.inspector?.(inspectorHost,{readable:Readable,models:M,reducedMotion:()=>reducedMedia.matches,onViewChange:()=>{if(disposed||restoringView||!usesInspector())return;if(!inspector?.paintView?.(stage))paint(root.dataset.motion==='paused');},onParameters:next=>{if(restoringView)return;manual();Object.assign(p,next);draw(true,true);},onReplay:request=>{if(restoringView||!module.replay)return false;const path=resolveReplay(module,p,request);if(!path)return false;manual();replayPath=path;scalePath=null;sweep=selected.find(field=>field[0]===path.key)||selected[0];direction=1;sweepPosition=path.from;Object.assign(p,{[path.key]:reducedMedia.matches?path.to:path.from});draw(true,true,true);if(!reducedMedia.matches)startMotion('once');return true;}});
     if(!inspector)inspectorHost.hidden=true;
+    const workspaceMedia=options.workspace?matchMedia('(max-width:760px)'):null;
+    let workspaceControls=null,workspaceControlsHome=null;
+    function placeWorkspaceControls(){
+      if(!workspaceControls||disposed)return;
+      const focused=workspaceControls.contains(document.activeElement)?document.activeElement:null;
+      if(workspaceMedia.matches)stage.after(workspaceControls);
+      else workspaceControlsHome.after(workspaceControls);
+      focused?.focus?.({preventScroll:true});
+    }
+    if(workspaceMedia){
+      workspaceControls=root.querySelector('.lab-controls');
+      workspaceControlsHome=document.createComment('Module controls stay in this single host.');
+      workspaceControls.before(workspaceControlsHome);
+      placeWorkspaceControls();workspaceMedia.addEventListener('change',placeWorkspaceControls);
+      if(stories.length){
+        const deck=surface.querySelector('.experiment-deck'),fold=document.createElement('details'),summary=document.createElement('summary');
+        fold.className='workspace-guided-experiments';summary.textContent='Follow a guided experiment';
+        deck.before(fold);fold.append(summary,deck);
+      }
+    }
     root.querySelector('[data-capture]').disabled=typeof onCapture!=='function';
     paintStory();draw();
-    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){dataDetails.ontoggle=null;setFocus(false);disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
+    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){workspaceMedia?.removeEventListener('change',placeWorkspaceControls);dataDetails.ontoggle=null;setFocus(false);disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
   }
   return Object.freeze({mount,markup,renderInto:updateScene,resolveReplay});
 });

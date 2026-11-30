@@ -5,6 +5,11 @@ the printed `http://127.0.0.1:…/` URL. The preview serves only the built app a
 an identity endpoint, returns fresh bytes on reload, and does not publish content.
 Local scratch directories, including `.local/`, are excluded from the ZIP.
 
+The Workbench now mounts one shared playground. Select either module without
+losing its settings, connect declared quantities, and overlay supported matching
+graphs in the same canvas. See the [shared Workbench matrix](docs/WORKBENCH_SHARED_MATRIX.md)
+and [validation](docs/WORKBENCH_SHARED_VALIDATION.md).
+
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
 shape or graph. This local branch prepares unreleased 0.34.0 with **367 draft cards**:
@@ -255,7 +260,7 @@ retains its earlier boards. Browser and phone qualification remain open.
   share the same inputs; selected lessons also have Spatial views.
 - Look up unfamiliar words and symbols in the searchable reference, then open
   the cards that use them.
-- Put modules side by side, compare saved readings and keep private notes.
+- Use one shared playground, compare module states and keep private notes.
 - Play both sides of Duel Lab, ask for a best move and replay a recorded trial.
 - Compare mixed choices and follow repeated-game rules through their actual history.
 

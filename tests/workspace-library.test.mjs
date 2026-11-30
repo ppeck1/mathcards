@@ -44,7 +44,7 @@ test('saving captures the complete workspace once and restores its copied state 
   const saved=store.list()[0];assert.equal(saved.title,view.nodes.name.value);assert.equal(view.nodes.select.childNodes[0].textContent,saved.title);
   assert.equal(view.nodes.summary.textContent,'Saved workspaces (1)');assert.equal(view.nodes.restore.disabled,false);
   assert.deepEqual(Store.createStore({storage,modules:Modules}).get(saved.id),saved,'A fresh store sees the same views, pins, modules, and link');
-  await view.nodes.restore.trigger('click');assert.deepEqual(view.restores,[saved]);assert.match(view.nodes.status.textContent,/Both panels are paused/);
+  await view.nodes.restore.trigger('click');assert.deepEqual(view.restores,[saved]);assert.match(view.nodes.status.textContent,/Both modules are paused/);
   view.restores[0].slots[0].parameters.a=99;assert.equal(store.get(saved.id).slots[0].parameters.a,3,'The restoring host receives a copy');
 });
 

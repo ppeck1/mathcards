@@ -1,5 +1,11 @@
 # 0.34.0 — Eight-book expansion and consolidation (unreleased review branch)
 
+- Rebuild the Workbench around one mounted playground and independent module
+  states. Switching retains inputs, views, cameras, pins and inspectors; typed
+  connections and existing backups keep their format. Supported Plot graphs
+  share exact axes with a distinct peer overlay. Mobile inputs stay near the
+  scene, before optional readings and guided experiments. See the
+  [shared Workbench matrix](docs/WORKBENCH_SHARED_MATRIX.md).
 - Add four quantitative cards in two modular families: a divisor lattice of 72,
   its power-of-two lattice projection, Boltzmann populations and ideal mixing
   entropy. Connect twenty original examples to their stories, calculations,

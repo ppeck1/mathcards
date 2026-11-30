@@ -29,7 +29,12 @@ test('initial Workbench choices differ and Notebook import has an accessible lab
  const declaration=source.match(/let work=(\[[^;]+);/)[1],context={M:{defaults:slug=>({module:slug})}};vm.runInContext('globalThis.choices='+declaration,vm.createContext(context));assert.deepEqual(Array.from(context.choices,c=>c.slug),['function-composition','linear-model']);
  const nodes=new Map(),main={innerHTML:'',querySelectorAll:()=>[]},notebookContext={main,notebook:{list:()=>[],status:()=>({})},esc,document:{getElementById(id){if(!nodes.has(id))nodes.set(id,{addEventListener(){}});return nodes.get(id);}}};
  vm.runInContext(actual('notebookPage','noteHtml'),vm.createContext(notebookContext));notebookContext.notebookPage();assert.match(main.innerHTML,/<label[^>]*for="import-file"[^>]*>Choose a notebook JSON backup<\/label>/);assert.match(main.innerHTML,/<input[^>]*type="file"[^>]*id="import-file"/);
- assert.ok(source.indexOf('class="work-panels"',source.indexOf('function workbench'))<source.indexOf('WorkspaceLibrary.markup()',source.indexOf('function workbench')));
+ const workbench=actual('workbench','replaceWorkPanel');
+ assert.ok(workbench.indexOf('class="work-shared"')>=0);
+ assert.ok(workbench.indexOf('class="work-shared"')<workbench.indexOf('WorkspaceLibrary.markup()'));
+ assert.match(workbench,/WorkspaceSession\.create/);
+ assert.equal((workbench.match(/wireLab\(/g)||[]).length,1,'Only the selected module mounts a playground.');
+ assert.doesNotMatch(workbench,/work-panels/);
 });
 
 function rgb(hex){return hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);}

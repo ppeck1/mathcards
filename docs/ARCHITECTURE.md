@@ -231,7 +231,13 @@ advanced subject. Preserve provisional mappings and page-level verification gaps
 ## Private state and explicit connections
 
 `notebook.js` stores individual observations; `workspace-store.js` stores named
-two-slot configurations. `workspace-runtime.js` captures/restores hosts;
+two-slot configurations. `workspace-session.js` keeps those two independent
+module records but mounts exactly one `playground.js` host. Selecting another
+module pauses and captures the old view, destroys that host, then mounts and
+restores the selected module in the same container. Stable controller proxies let
+links update inactive inputs without mounting another playground. View state,
+comparison pins and inspectors remain per module; saved slot IDs and backup
+schemas remain compatible. `workspace-runtime.js` captures/restores both records;
 `workspace-library.js` supplies their UI. Data stays in browser storage and
 portable JSON backups. Corrupt raw bytes, unavailable revisions and failed writes
 remain recoverable. Teaching builds and exports never read this personal state.
@@ -241,6 +247,21 @@ quantity ports. Names alone do not establish compatibility; meaning, type and
 units matter. Invalid source values preserve the last valid receiving state.
 There is no arbitrary downloaded module execution, cloud account synchronization
 or user-defined formula interpreter.
+
+`plot-view.js` exposes an inert, versioned axis descriptor. The optional
+`workspace-overlay.js` compares exact axes, units, ranges and scale under the
+same model identity, then copies only peer curves/dots/current markers into the
+selected graph's clipping group. Peer marks have distinct color, dash and quantity
+namespaces, with no copied axes, backgrounds, IDs or input handles. Unsupported
+or mismatched scenes use the same canvas one at a time. The overlay owns no
+animation clock; it follows the single host's paint callback. Linked peer display
+values follow the painted source without mutating the saved target.
+
+The Workbench wraps optional guided experiments in a closed disclosure. At
+narrow widths it moves the same control nodes next to the scene and restores
+them to the desktop control column on resize, retaining listeners and focus.
+Standalone lesson playgrounds retain their layout. See the
+[shared Workbench matrix](WORKBENCH_SHARED_MATRIX.md).
 
 ## Verification and remaining qualification
 

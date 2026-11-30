@@ -2042,6 +2042,49 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 @media(max-width:800px) { .workspace-link-fields { grid-template-columns: 105px minmax(0,1fr); } .workspace-link-actions { align-self: end; } }
 @media(max-width:500px) { .workspace-linker { padding: 19px 16px; } .workspace-link-heading { align-items: start; flex-direction: column; gap: 9px; } .workspace-link-fields { grid-template-columns: minmax(0,1fr); gap: 12px; } .workspace-link-fields select { min-height: 42px; } .workspace-link-reading { gap: 5px; flex-direction: column; align-items: start; } .workspace-link-fields .button { min-width: 120px; } }
 
+/* A single mounted playground, with independent module records in its dock. */
+.work-shared { min-width: 0; margin-bottom: 28px; }
+.work-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.work-module { min-width: 0; padding: 16px 18px; border: 1px solid #cddacb; border-radius: 12px; background: #f4f6ef; }
+.work-module[data-active="true"] { border-color: #377a68; box-shadow: inset 0 3px #377a68; background: #eef4eb; }
+.work-module .work-top { margin-bottom: 12px; }
+.work-module .work-select { width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.work-module-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.work-module-bottom output { min-width: 0; overflow-wrap: anywhere; font: 600 17px/1.5 ui-monospace, Consolas, monospace; color: #275b50; font-variant-numeric: tabular-nums; }
+.work-module [aria-pressed="true"] { background: #285e50; border-color: #285e50; color: #fff; }
+.work-module .work-link-badge { margin: 12px 0 0; }
+.work-shared-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin-top: 20px; }
+.work-shared-heading p { margin: 0; font-size: 15px; font-weight: 600; }
+.work-shared-heading label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; }
+.work-shared-heading input { width: 18px; height: 18px; accent-color: #285e50; }
+.work-overlay-status { margin: 2px 0 14px; min-height: 1.7em; }
+#workspace-playground { min-width: 0; }
+#workspace-playground .lab-title strong { font-size: 17px; }
+.work-shared ~ .comparison { padding: 20px 24px; border: 1px solid #d4dfd4; border-radius: 12px; }
+.comparison > summary { font: 400 23px/1.4 Georgia, serif; cursor: pointer; }
+@media(max-width:650px) {
+ .work-modules { grid-template-columns: minmax(0,1fr); gap: 10px; }
+ .work-module { padding: 12px 14px; }
+ .work-module .work-top { display: grid; grid-template-columns: 68px minmax(0,1fr); gap: 8px; }
+ .work-shared-heading { align-items: start; flex-direction: column; gap: 2px; }
+ .work-shared-heading p { font-size: 14px; }
+ .work-module-bottom output { font-size: 16px; }
+}
+
+.work-module[data-overlay-peer="true"] output { color: #a42a60; }
+
+.workspace-guided-experiments { border: 1px solid #cbd7c4; border-radius: 9px; padding: 12px 14px; margin-top: 16px; background: #f7f9f2; color: #314535; }
+.workspace-guided-experiments > summary { cursor: pointer; font-size: 14px; min-height: 24px; }
+.workspace-guided-experiments .experiment-deck { margin: 14px 0 0; }
+@media(max-width:760px) {
+ #workspace-playground .lab-surface > .lab-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; color: var(--ink); margin: 12px 0; padding: 16px; border: 1px solid #d4dfd4; border-radius: 9px; }
+ #workspace-playground .lab-controls .control-intro { display: none; }
+ #workspace-playground .lab-controls > .full, #workspace-playground .lab-controls > details { grid-column: 1 / -1; }
+}
+@media(max-width:500px) {
+ #workspace-playground .lab-surface > .lab-controls { grid-template-columns: minmax(0,1fr); }
+}
+
 .workspace-library { margin: 0 0 20px; padding: 18px 22px; border: 1px solid #dce3d7; border-radius: 14px; background: #fcfdf9; }
 .workspace-save-row { display: grid; grid-template-columns: minmax(180px,1fr) minmax(180px,1fr) auto; gap: 18px; align-items: end; }
 .workspace-save-row .eyebrow { margin: 0 0 7px; font-size: 9px; }
@@ -3615,8 +3658,8 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
   function interpolate(low, high, t) {
     return t === 0 ? low : t === 1 ? high : low * (1 - t) + high * t;
   }
-  function frame(id, title, description, body, caption, legend, compact, interactive = false) {
-    return `<figure class="visualization-frame relationship-graph${compact ? ' relationship-graph-compact' : ''}"><svg class="visual-scene" viewBox="0 0 760 420" role="${interactive ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(description)}</desc><rect width="760" height="420" rx="20" fill="${C.navy}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
+  function frame(id, title, description, body, caption, legend, compact, interactive = false, axes = null) {
+    return `<figure class="visualization-frame relationship-graph${compact ? ' relationship-graph-compact' : ''}"><svg class="visual-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 420" role="${interactive ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(description)}</desc><rect width="760" height="420" rx="20" fill="${C.navy}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
   }
   function unavailable(spec, id, compact) {
     const title = typeof spec?.title === 'string' ? spec.title : 'Relationship graph';
@@ -3668,7 +3711,7 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
     body += text(R.x + R.width / 2, 381, compact ? shortLabel(xLabel, 42) : xLabel, {color:C.cyan,size:compact ? 28 : 18,anchor:'middle',fullLabel:compact ? xLabel : undefined});
     const series = Array.isArray(spec.series) ? spec.series : [];
     const legendItems = [];
-    body += `<g clip-path="url(#${id}-clip)">`;
+    body += `<g data-plot-area="true" clip-path="url(#${id}-clip)">`;
     series.forEach((item, index) => {
       if (!item || typeof item !== 'object') return;
       const stroke = color(item.color, index), label = item.label || item.id || `Relationship ${index + 1}`;
@@ -3711,7 +3754,15 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
     body += text(380, 406, hint, {anchor:'middle',size:compact ? 24 : 15});
     const notes = Array.isArray(spec.notes) ? spec.notes.filter(note => typeof note === 'string' && note.trim()) : [];
     const caption = [description, ...notes].join(' ');
-    return frame(id, title, description, body, caption, legendItems.join(''), compact, draggableUsed);
+    // A shared graph may reuse these projected marks only when every declared
+    // axis and plot bound agrees. No coordinates or units are inferred from text.
+    const axes = {
+      version: 1,
+      x: {key:typeof spec.x.key === 'string' ? spec.x.key : '',min:spec.x.min,max:spec.x.max,unit:typeof spec.x.unit === 'string' ? spec.x.unit : '',label:typeof spec.x.label === 'string' && spec.x.label ? spec.x.label : typeof spec.x.key === 'string' && spec.x.key ? spec.x.key : 'Input',scale:'linear'},
+      y: {min:spec.y.min,max:spec.y.max,unit:typeof spec.y.unit === 'string' ? spec.y.unit : '',label:typeof spec.y.label === 'string' && spec.y.label ? spec.y.label : 'Result',scale:logY ? 'log1p' : 'linear'},
+      plot: {...R}
+    };
+    return frame(id, title, description, body, caption, legendItems.join(''), compact, draggableUsed, axes);
   }
   return Object.freeze({ render });
 });
@@ -63498,6 +63549,8 @@ return freeze(data);
       }
       paintData(resting);
       if(pendingAnnounce&&settled&&performance.now()-lastAnnounced>300){surface.querySelector('.lab-status').textContent=readoutExpression?readoutExpression+'.':'Current output '+format(r.output)+'.';lastAnnounced=performance.now();pendingAnnounce=false;}
+      // A workspace can add an inert comparison layer after its host paints.
+      options.onPaint?.({stage,slug,slot:root.dataset.slot,parameters:{...displayed},result:r,view,camera,baseline:pinned,compact:compactMedia.matches,settled:resting,showText});
     }
     function draw(announce=false,notify=true,immediate=false) {
       if(disposed)return;
@@ -63660,7 +63713,7 @@ return freeze(data);
       surface.querySelector('.lab-status').textContent=activeView().label+' view selected.';
     });
     surface.querySelector('.camera-control input').oninput=event=>{camera=Number(event.target.value);draw(false,false);};
-    pinButton.onclick=()=>{follower.settle();pinned=pinned?null:{...p};draw(true,true,true);};
+    pinButton.onclick=()=>{if(!pinned&&!module.validateParams({...p}).valid){Readable.writeText(surface.querySelector('.lab-status'),'Enter supported inputs before pinning a comparison.');return;}follower.settle();pinned=pinned?null:{...p};draw(true,true,true);};
     surface.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{manual();selectedStory=stories.find(story=>story.id===button.dataset.story);prediction=null;phase='ready';paintStory();});
     const sceneInput=I.bind(stage,{getValue:key=>p[key],onStart:event=>{manual();interacting=event?.source==='pointer';},onChange:(key,value,event)=>{p[key]=value;draw(false,true,event?.source==='keyboard');},onEnd:()=>{interacting=false;draw(true,true,true);}});
     root.querySelectorAll('[data-param]').forEach(input=>{
@@ -63713,9 +63766,29 @@ return freeze(data);
     const inspectorHost=document.createElement('div');stage.after(inspectorHost);
     inspector=module.inspector?.(inspectorHost,{readable:Readable,models:M,reducedMotion:()=>reducedMedia.matches,onViewChange:()=>{if(disposed||restoringView||!usesInspector())return;if(!inspector?.paintView?.(stage))paint(root.dataset.motion==='paused');},onParameters:next=>{if(restoringView)return;manual();Object.assign(p,next);draw(true,true);},onReplay:request=>{if(restoringView||!module.replay)return false;const path=resolveReplay(module,p,request);if(!path)return false;manual();replayPath=path;scalePath=null;sweep=selected.find(field=>field[0]===path.key)||selected[0];direction=1;sweepPosition=path.from;Object.assign(p,{[path.key]:reducedMedia.matches?path.to:path.from});draw(true,true,true);if(!reducedMedia.matches)startMotion('once');return true;}});
     if(!inspector)inspectorHost.hidden=true;
+    const workspaceMedia=options.workspace?matchMedia('(max-width:760px)'):null;
+    let workspaceControls=null,workspaceControlsHome=null;
+    function placeWorkspaceControls(){
+      if(!workspaceControls||disposed)return;
+      const focused=workspaceControls.contains(document.activeElement)?document.activeElement:null;
+      if(workspaceMedia.matches)stage.after(workspaceControls);
+      else workspaceControlsHome.after(workspaceControls);
+      focused?.focus?.({preventScroll:true});
+    }
+    if(workspaceMedia){
+      workspaceControls=root.querySelector('.lab-controls');
+      workspaceControlsHome=document.createComment('Module controls stay in this single host.');
+      workspaceControls.before(workspaceControlsHome);
+      placeWorkspaceControls();workspaceMedia.addEventListener('change',placeWorkspaceControls);
+      if(stories.length){
+        const deck=surface.querySelector('.experiment-deck'),fold=document.createElement('details'),summary=document.createElement('summary');
+        fold.className='workspace-guided-experiments';summary.textContent='Follow a guided experiment';
+        deck.before(fold);fold.append(summary,deck);
+      }
+    }
     root.querySelector('[data-capture]').disabled=typeof onCapture!=='function';
     paintStory();draw();
-    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){dataDetails.ontoggle=null;setFocus(false);disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
+    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){workspaceMedia?.removeEventListener('change',placeWorkspaceControls);dataDetails.ontoggle=null;setFocus(false);disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
   }
   return Object.freeze({mount,markup,renderInto:updateScene,resolveReplay});
 });
@@ -64065,7 +64138,7 @@ return freeze(data);
 })(typeof globalThis!=='undefined'?globalThis:this,function(Links,Readable){
   'use strict';
   const unitName=unit=>({'1':'unitless',m2:'m²','m/s2':'m/s²',deg:'°'})[unit]||unit;
-  function markup(){return '<section class="workspace-linker" aria-labelledby="workspace-link-title"><div class="workspace-link-heading"><div><p class="eyebrow">LET ONE IDEA FEED ANOTHER</p><h2 id="workspace-link-title">Connect a quantity.</h2></div><span class="workspace-link-mode">One direction · two independent modules</span></div><p class="workspace-link-intro">Choose a quantity to drive an input in the other panel. The kind of quantity and its unit must match.</p><div class="workspace-link-fields"><label>Direction<select data-link-direction aria-label="Connection direction"><option value="forward">A → B</option><option value="reverse">B → A</option></select></label><label><span data-source-label>From A</span><select data-link-source aria-label="Source quantity"></select></label><label><span data-target-label>Into B</span><select data-link-target aria-label="Receiving input"></select></label><div class="workspace-link-actions"><button class="button" type="button" data-connect>Connect</button><button class="button secondary" type="button" data-disconnect hidden>Disconnect</button></div></div><div class="workspace-link-reading" aria-live="off"><span data-source-reading></span><span aria-hidden="true">→</span><span data-target-reading></span></div><p class="workspace-link-status" role="status" aria-live="polite" data-link-status></p><details class="workspace-link-meaning"><summary>What these quantities mean</summary><p data-source-meaning></p><p data-target-meaning></p><p>Values are checked against the receiving model. No unit conversion or clamping is applied. Editing the receiving value disconnects the link. Links last for this visit to the workbench.</p></details></section>';}
+  function markup(){return '<section class="workspace-linker" aria-labelledby="workspace-link-title"><div class="workspace-link-heading"><div><p class="eyebrow">LET ONE IDEA FEED ANOTHER</p><h2 id="workspace-link-title">Connect a quantity.</h2></div><span class="workspace-link-mode">One direction · two independent modules</span></div><p class="workspace-link-intro">Choose a quantity to drive an input in the other module. The kind of quantity and its unit must match.</p><div class="workspace-link-fields"><label>Direction<select data-link-direction aria-label="Connection direction"><option value="forward">A → B</option><option value="reverse">B → A</option></select></label><label><span data-source-label>From A</span><select data-link-source aria-label="Source quantity"></select></label><label><span data-target-label>Into B</span><select data-link-target aria-label="Receiving input"></select></label><div class="workspace-link-actions"><button class="button" type="button" data-connect>Connect</button><button class="button secondary" type="button" data-disconnect hidden>Disconnect</button></div></div><div class="workspace-link-reading" aria-live="off"><span data-source-reading></span><span aria-hidden="true">→</span><span data-target-reading></span></div><p class="workspace-link-status" role="status" aria-live="polite" data-link-status></p><details class="workspace-link-meaning"><summary>What these quantities mean</summary><p data-source-meaning></p><p data-target-meaning></p><p>Values are checked against the receiving model. No unit conversion or clamping is applied. Editing the receiving value disconnects the link. Links last for this visit to the workbench.</p></details></section>';}
   function mount(host,options){
     const element=host.matches?.('.workspace-linker')?host:host.querySelector('.workspace-linker');
     if(!element)throw new TypeError('The workspace connection panel is missing.');
@@ -64074,7 +64147,7 @@ return freeze(data);
     const pacer=Readable.createPacer();
     const session=Links.createSession({getSlots:options.getSlots,apply:(id,parameters)=>{
       const slot=options.getSlots().find(item=>item.id===id);
-      return slot?.controller?.applyParameters(parameters)||{valid:false,errors:[{message:'The receiving playground is unavailable.'}]};
+      return slot?.controller?.applyParameters(parameters)||{valid:false,errors:[{message:'The receiving module is unavailable.'}]};
     }});
     function endpoints(){const slots=options.getSlots();return direction.value==='reverse'?[slots[1],slots[0]]:[slots[0],slots[1]];}
     function selected(){
@@ -64106,18 +64179,18 @@ return freeze(data);
       element.dataset.linkState=state.phase;
       connect.hidden=state.phase!=='idle';disconnect.hidden=state.phase==='idle';connect.disabled=!candidate.valid;
       let status;
-      if(state.phase==='linked')status='Connected. '+(target?.label||'The receiving panel')+' follows '+(source?.label||'the source panel')+'. Edit the receiving value to disconnect.';
+      if(state.phase==='linked')status='Connected. '+(target?.label||'The receiving module')+' follows '+(source?.label||'the source module')+'. Edit the receiving value to disconnect.';
       else if(state.phase==='blocked')status='Link paused: '+state.reason+' Last receiving value kept. It will resume when the value is valid.';
       else if(!candidate.valid)status=candidate.reason;
       else if(state.code&&state.code!=='idle'&&state.reason)status=state.reason;
-      else status=candidate.valid?'Ready to connect. Both panels stay independent until you choose Connect.':candidate.reason;
+      else status=candidate.valid?'Ready to connect. Both modules stay independent until you choose Connect.':candidate.reason;
       Readable.writeText(find('[data-link-status]'),status);
       Readable.writeText(find('[data-source-meaning]'),sourcePort?'From '+source.label+': '+(sourcePort.description||sourcePort.label+' · '+unitName(sourcePort.unit)):'This module declares no source quantities.');
       Readable.writeText(find('[data-target-meaning]'),targetPort?'Into '+target.label+': '+(targetPort.description||targetPort.label+' · '+unitName(targetPort.unit)):'This module declares no receiving inputs.');
       for(const slot of options.getSlots())if(slot.indicator){
         slot.indicator.hidden=state.phase==='idle';slot.indicator.dataset.linkPhase=state.phase;
         const receiving=slot.id===state.connection?.targetSlotId;
-        Readable.writeText(slot.indicator,state.phase==='blocked'?'Link paused · last receiving value kept':receiving?'Following '+(source?.label||'source')+' · '+(sourcePort?.label||'quantity')+' → '+(targetPort?.label||'input'):'Sending to '+(target?.label||'receiving panel')+' · '+(sourcePort?.label||'quantity'));
+        Readable.writeText(slot.indicator,state.phase==='blocked'?'Link paused · last receiving value kept':receiving?'Following '+(source?.label||'source')+' · '+(sourcePort?.label||'quantity')+' → '+(targetPort?.label||'input'):'Sending to '+(target?.label||'receiving module')+' · '+(sourcePort?.label||'quantity'));
       }
       const stateKey=state.phase+'|'+state.code,settled=source?.motion==='paused'&&target?.motion==='paused';
       if(pacer.take({force:force||stateKey!==lastState,settled})){
@@ -64167,7 +64240,7 @@ return freeze(data);
     const changeSource=()=>{session.disconnect('Source quantity changed. Choose Connect to start the new link.');populate(true);paint(true);};
     const changeTarget=()=>{session.disconnect('Receiving input changed. Choose Connect to start the new link.');paint(true);};
     const start=()=>{session.connect(descriptor());paint(true);options.onChange?.();};
-    const stop=()=>{session.disconnect('Disconnected. Both panels are independent.');paint(true);options.onChange?.();};
+    const stop=()=>{session.disconnect('Disconnected. Both modules are independent.');paint(true);options.onChange?.();};
     const events=[[direction,'change',changeDirection],[sourceSelect,'change',changeSource],[targetSelect,'change',changeTarget],[connect,'click',start],[disconnect,'click',stop]];
     for(const[node,event,handler]of events)node.addEventListener(event,handler);
     refresh();
@@ -64463,6 +64536,783 @@ return freeze(data);
   return Object.freeze({create});
 });
 
+/* One mounted playground, with independent mathematical and viewing state per
+   module. The caller owns DOM mounting; this service owns switching and recovery. */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.AtlasWorkspaceSession = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const own = (value, key) => Object.hasOwn(value, key);
+  const unsafe = new Set(['__proto__', 'prototype', 'constructor']);
+  const record = value => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === null || Object.getPrototypeOf(prototype) === null;
+  };
+  function copy(value, active = new Set()) {
+    if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+    if (typeof value === 'number' && Number.isFinite(value)) return value;
+    if (!value || typeof value !== 'object' || (!Array.isArray(value) && !record(value)))
+      throw new TypeError('Module state must contain finite, plain data.');
+    if (active.has(value)) throw new TypeError('Module state cannot contain cycles.');
+    const array = Array.isArray(value),
+      result = array ? [] : {};
+    const keys = Reflect.ownKeys(value).filter(key => !(array && key === 'length'));
+    if (array && keys.length !== value.length)
+      throw new TypeError('Module state arrays cannot have holes or extra fields.');
+    active.add(value);
+    for (const key of keys) {
+      if (typeof key !== 'string' || unsafe.has(key) || (array && !/^(0|[1-9]\d*)$/.test(key)))
+        throw new TypeError('Unsafe module state field.');
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!own(descriptor, 'value') || !descriptor.enumerable)
+        throw new TypeError('Module state cannot contain accessors or hidden fields.');
+      Object.defineProperty(result, key, {
+        value: copy(descriptor.value, active),
+        enumerable: true,
+        writable: true,
+        configurable: true
+      });
+    }
+    active.delete(value);
+    return result;
+  }
+  const errorText = error => (typeof error?.message === 'string' ? error.message : String(error));
+  const failure = (message, parameters, extra = {}) => ({
+    valid: false,
+    // A live numeric field can temporarily be NaN while the user edits it.
+    // Error payloads retain that field; saving/switching still requires finite data.
+    ...(parameters ? { parameters: { ...parameters } } : {}),
+    errors: [{ field: 'workspace', message }],
+    ...extra
+  });
+  function create(options) {
+    if (
+      !record(options) ||
+      !options.modules ||
+      typeof options.modules.get !== 'function' ||
+      typeof options.mount !== 'function' ||
+      !Array.isArray(options.slots) ||
+      options.slots.length !== 2
+    )
+      throw new TypeError(
+        'A workspace session needs modules, two slots, and a synchronous mount function.'
+      );
+    const { modules, mount, onChange } = options;
+    let disposed = false,
+      changing = false,
+      activeId = null,
+      live = null,
+      blocked = null,
+      stranded = null;
+    const slots = [];
+    function moduleFor(id) {
+      const module = modules.get(id);
+      if (!module) throw new RangeError('Unknown workspace module: ' + id);
+      return module;
+    }
+    function parametersFor(module, input) {
+      const parameters = copy(input),
+        defaults = copy(module.defaults());
+      if (
+        !record(parameters) ||
+        Object.keys(parameters).length !== Object.keys(defaults).length ||
+        Object.keys(defaults).some(key => !own(parameters, key))
+      )
+        throw new TypeError('Module parameters must contain exactly the declared keys.');
+      const checked = module.validateParams(copy(parameters));
+      if (!checked?.valid || !record(checked.parameters))
+        throw new TypeError(checked?.errors?.[0]?.message || 'Module parameters are unsupported.');
+      const normalized = copy(checked.parameters);
+      if (
+        Object.keys(normalized).length !== Object.keys(defaults).length ||
+        Object.keys(defaults).some(key => !own(normalized, key))
+      )
+        throw new TypeError('Validated parameters must retain the declared keys.');
+      if (
+        Object.values(normalized).some(
+          value => !['number', 'string', 'boolean'].includes(typeof value)
+        )
+      )
+        throw new TypeError('Module parameters need finite numbers or declared scalar values.');
+      return normalized;
+    }
+    function viewFor(module, input) {
+      const state = copy(input);
+      if (
+        !record(state) ||
+        Object.keys(state).length !== 4 ||
+        !['view', 'camera', 'baseline', 'inspector'].every(key => own(state, key))
+      )
+        throw new TypeError('A complete module view state is required.');
+      if (!module.views.some(view => view.id === state.view))
+        throw new TypeError('This module view is unavailable.');
+      if (!Number.isFinite(state.camera) || state.camera < 0.15 || state.camera > 1)
+        throw new TypeError('Use a camera angle from 0.15 to 1.');
+      if (state.baseline !== null) state.baseline = parametersFor(module, state.baseline);
+      const inspection = module.validateInspectorState
+        ? module.validateInspectorState(copy(state.inspector))
+        : { valid: state.inspector === null, state: null };
+      if (inspection !== true && inspection?.valid !== true)
+        throw new TypeError(
+          inspection?.errors?.[0]?.message || 'This module inspector state is unavailable.'
+        );
+      if (inspection !== true && own(inspection, 'state')) state.inspector = copy(inspection.state);
+      return state;
+    }
+    function initialView(module) {
+      return viewFor(module, {
+        view: module.defaultView,
+        camera: 0.65,
+        baseline: null,
+        inspector: null
+      });
+    }
+    function setParameters(slot, parameters) {
+      // Preserve the caller's parameter object: connections and the single host
+      // must always observe the same target record, including after replacement.
+      const next = copy(parameters);
+      for (const key of Object.keys(slot.parameters)) delete slot.parameters[key];
+      Object.assign(slot.parameters, next);
+    }
+    const find = id => slots.find(slot => slot.id === id);
+    const notify = (id, reason) => onChange?.(id, reason);
+    function saveLive(slot, pause = false) {
+      if (!live || slot.id !== activeId) return;
+      if (pause) live.pause();
+      const parameters = parametersFor(slot.module, live.getParameters());
+      const state = viewFor(slot.module, live.getViewState());
+      setParameters(slot, parameters);
+      slot.viewState = state;
+    }
+    function snapshot(slot) {
+      return {
+        id: slot.id,
+        module_id: slot.module.id,
+        parameters: copy(slot.parameters),
+        viewState: copy(slot.viewState)
+      };
+    }
+    function restoreRecord(slot, saved) {
+      slot.module = moduleFor(saved.module_id);
+      setParameters(slot, saved.parameters);
+      slot.viewState = copy(saved.viewState);
+    }
+    function mountSlot(slot) {
+      // The caller must clean up a partially created host if mount itself throws.
+      // Once a controller is returned, its lifecycle belongs to this session.
+      const controller = mount({
+        id: slot.id,
+        module_id: slot.module.id,
+        module: slot.module,
+        parameters: slot.parameters
+      });
+      try {
+        if (
+          !controller ||
+          typeof controller.then === 'function' ||
+          ![
+            'pause',
+            'getParameters',
+            'getViewState',
+            'restoreViewState',
+            'applyParameters',
+            'destroy'
+          ].every(key => typeof controller[key] === 'function')
+        )
+          throw new TypeError('Mount must return a complete synchronous playground controller.');
+        const restored = controller.restoreViewState(copy(slot.viewState));
+        if (!restored?.valid)
+          throw new Error(
+            restored?.errors?.[0]?.message || 'The module view could not be restored.'
+          );
+        return controller;
+      } catch (error) {
+        try {
+          controller?.destroy?.();
+        } catch (cleanupError) {
+          const combined = new Error(
+            errorText(error) + ' Cleanup failed: ' + errorText(cleanupError),
+            { cause: error }
+          );
+          combined.cleanupFailed = true;
+          combined.controller = controller;
+          throw combined;
+        }
+        throw error;
+      }
+    }
+    function transition(target, replacement = null) {
+      if (disposed) return failure('This workspace session is closed.');
+      if (blocked) return failure(blocked);
+      if (changing) return failure('A module switch is already in progress.');
+      if (!replacement && activeId === target.id && live) return { valid: true, activeId };
+      changing = true;
+      const previous = find(activeId);
+      let beforeTarget,
+        beforePrevious,
+        removed = false,
+        removing = false;
+      try {
+        if (previous) saveLive(previous, true);
+        beforeTarget = snapshot(target);
+        beforePrevious = previous ? snapshot(previous) : null;
+        // Destroy before mounting. At no time are two playgrounds mounted.
+        if (live) {
+          removing = true;
+          live.destroy();
+          removing = false;
+        }
+        live = null;
+        activeId = null;
+        removed = true;
+        if (replacement) restoreRecord(target, replacement);
+        const expected = copy(target.parameters);
+        live = mountSlot(target);
+        activeId = target.id;
+        const mounted = parametersFor(target.module, live.getParameters());
+        if (Object.keys(expected).some(key => mounted[key] !== expected[key]))
+          throw new Error('The mounted playground changed the selected module parameters.');
+        saveLive(target);
+      } catch (error) {
+        if (removing) {
+          blocked = 'The previous playground could not close. Reopen the workspace to recover.';
+          changing = false;
+          return failure(errorText(error), null, { rolledBack: false, recovery: beforePrevious });
+        }
+        if (!removed) {
+          changing = false;
+          return failure(errorText(error), null, { rolledBack: true, activeId });
+        }
+        if (error.cleanupFailed) {
+          blocked = 'A failed playground could not close. Reopen the workspace to recover.';
+          stranded = error.controller;
+          live = null;
+          activeId = null;
+          changing = false;
+          if (beforeTarget) restoreRecord(target, beforeTarget);
+          if (previous && beforePrevious) restoreRecord(previous, beforePrevious);
+          return failure(errorText(error), null, { rolledBack: false, recovery: beforePrevious });
+        }
+        // A completed mount may fail its final readback. Dispose it before any
+        // rollback attempt, then restore the previous module records exactly.
+        try {
+          live?.destroy();
+        } catch (cleanupError) {
+          blocked = 'A failed playground could not close. Reopen the workspace to recover.';
+          changing = false;
+          return failure(errorText(error) + ' Cleanup failed: ' + errorText(cleanupError), null, {
+            rolledBack: false,
+            recovery: beforePrevious
+          });
+        }
+        live = null;
+        activeId = null;
+        if (beforeTarget) restoreRecord(target, beforeTarget);
+        if (previous && beforePrevious) restoreRecord(previous, beforePrevious);
+        try {
+          if (previous) {
+            live = mountSlot(previous);
+            activeId = previous.id;
+            saveLive(previous);
+          }
+          changing = false;
+          return failure(errorText(error), null, { rolledBack: true, activeId });
+        } catch (rollbackError) {
+          try {
+            live?.destroy();
+          } catch (_) {
+            /* Explicit recovery is returned below. */
+          }
+          live = null;
+          activeId = null;
+          changing = false;
+          return failure(
+            errorText(error) + ' Previous module recovery failed: ' + errorText(rollbackError),
+            null,
+            { rolledBack: false, recovery: beforePrevious }
+          );
+        }
+      }
+      changing = false;
+      notify(target.id, replacement ? 'replace' : 'activate');
+      return { valid: true, activeId };
+    }
+    function proxyFor(slot) {
+      const available = () => !disposed && !changing && !blocked;
+      return Object.freeze({
+        get slug() {
+          return slot.module.id;
+        },
+        slot: slot.id,
+        pause() {
+          if (disposed) return;
+          if (activeId === slot.id && live) {
+            live.pause();
+            slot.viewState = viewFor(slot.module, live.getViewState());
+          }
+        },
+        getParameters() {
+          if (disposed) throw new Error('This workspace session is closed.');
+          if (activeId === slot.id && live) return { ...live.getParameters() };
+          return copy(slot.parameters);
+        },
+        getViewState() {
+          if (disposed) throw new Error('This workspace session is closed.');
+          if (activeId === slot.id && live)
+            slot.viewState = viewFor(slot.module, live.getViewState());
+          return copy(slot.viewState);
+        },
+        getBaseline() {
+          return this.getViewState().baseline;
+        },
+        restoreViewState(input) {
+          if (!available()) return failure('This workspace session is closed or switching.');
+          let state;
+          try {
+            state = viewFor(slot.module, input);
+          } catch (error) {
+            return failure(errorText(error));
+          }
+          if (activeId === slot.id && live) {
+            const restored = live.restoreViewState(copy(state));
+            if (!restored?.valid) return restored;
+            slot.viewState = viewFor(slot.module, live.getViewState());
+          } else slot.viewState = state;
+          notify(slot.id, 'view');
+          return { valid: true, errors: [] };
+        },
+        applyParameters(input, settings) {
+          if (!available())
+            return failure('This workspace session is closed or switching.', slot.parameters);
+          let parameters;
+          try {
+            const patch = copy(input);
+            if (!record(patch) || Object.keys(patch).some(key => !own(slot.parameters, key)))
+              throw new TypeError('Unknown module parameter.');
+            parameters = parametersFor(slot.module, { ...slot.parameters, ...patch });
+          } catch (error) {
+            return failure(errorText(error), slot.parameters);
+          }
+          if (activeId === slot.id && live) {
+            const result = live.applyParameters(copy(input), settings);
+            if (!result?.valid) return result;
+            saveLive(slot);
+          } else setParameters(slot, parameters);
+          // This is only a UI notification. The caller must not echo an incoming
+          // connection into another workspace-links refresh.
+          notify(slot.id, 'parameters');
+          return { valid: true, parameters: copy(slot.parameters), errors: [] };
+        },
+        redraw() {
+          if (!disposed && activeId === slot.id) live?.redraw?.();
+        },
+        refresh() {
+          if (!disposed && activeId === slot.id) live?.refresh?.();
+        },
+        selectQuantities(keys) {
+          return !disposed && activeId === slot.id ? live?.selectQuantities?.(keys) || 0 : 0;
+        }
+      });
+    }
+    for (let index = 0; index < options.slots.length; index++) {
+      const input = options.slots[index];
+      if (!record(input) || input.id !== 'work-' + index || typeof input.module_id !== 'string')
+        throw new TypeError('Workspace slots must be work-0 and work-1 in order.');
+      const module = moduleFor(input.module_id),
+        parameters = input.parameters === undefined ? copy(module.defaults()) : input.parameters;
+      if (!record(parameters))
+        throw new TypeError('Module parameters must be a mutable plain record.');
+      if (
+        !Object.isExtensible(parameters) ||
+        Reflect.ownKeys(parameters).some(key => {
+          const descriptor = Object.getOwnPropertyDescriptor(parameters, key);
+          return (
+            !descriptor.configurable ||
+            !descriptor.writable ||
+            !descriptor.enumerable ||
+            !own(descriptor, 'value')
+          );
+        })
+      )
+        throw new TypeError('Module parameters must be a mutable plain record.');
+      const checked = parametersFor(module, parameters);
+      const slot = {
+        id: input.id,
+        module,
+        parameters,
+        viewState: initialView(module),
+        controller: null
+      };
+      const state = own(input, 'viewState')
+        ? input.viewState
+        : ['view', 'camera', 'baseline', 'inspector'].some(key => own(input, key))
+          ? Object.fromEntries(
+              ['view', 'camera', 'baseline', 'inspector'].map(key => [key, input[key]])
+            )
+          : null;
+      if (state !== null) slot.viewState = viewFor(module, state);
+      setParameters(slot, checked);
+      slot.controller = proxyFor(slot);
+      slots.push(slot);
+    }
+    const publicSlots = slots.map(slot =>
+      Object.freeze({
+        id: slot.id,
+        get module_id() {
+          return slot.module.id;
+        },
+        get module() {
+          return slot.module;
+        },
+        parameters: slot.parameters,
+        controller: slot.controller
+      })
+    );
+    // No automatic mount: the caller installs its shared DOM first and then
+    // activates one slot. State for the other module stays ordinary data.
+    return Object.freeze({
+      activate(id) {
+        const slot = find(id);
+        return slot ? transition(slot) : failure('Unknown workspace slot.');
+      },
+      getSlots() {
+        return publicSlots.slice();
+      },
+      controller(id) {
+        return find(id)?.controller || null;
+      },
+      getActiveId() {
+        return activeId;
+      },
+      getActiveController() {
+        return live;
+      },
+      replaceModule(id, moduleId) {
+        if (disposed || changing || blocked)
+          return failure(blocked || 'This workspace session is closed or switching.');
+        const slot = find(id);
+        if (!slot) return failure('Unknown workspace slot.');
+        if (slot.module.id === moduleId) return { valid: true, unchanged: true, activeId };
+        let replacement;
+        try {
+          const module = moduleFor(moduleId);
+          replacement = {
+            id,
+            module_id: moduleId,
+            parameters: parametersFor(module, module.defaults()),
+            viewState: initialView(module)
+          };
+        } catch (error) {
+          return failure(errorText(error));
+        }
+        if (activeId === id) return transition(slot, replacement);
+        restoreRecord(slot, replacement);
+        notify(id, 'replace');
+        return { valid: true, activeId };
+      },
+      destroy() {
+        if (disposed) return;
+        disposed = true;
+        try {
+          (live || stranded)?.destroy();
+        } finally {
+          live = null;
+          stranded = null;
+          activeId = null;
+        }
+      }
+    });
+  }
+  return Object.freeze({ create });
+});
+
+/* One optional peer curve on explicitly matching graph axes. No clocks or shared model state. */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.AtlasWorkspaceOverlay = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const cache = new WeakMap();
+  const color = '#ff9bc7';
+  const namespace = 'http://www.w3.org/2000/svg';
+  const sameKeys = (value, keys) =>
+    value &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    Object.keys(value).length === keys.length &&
+    keys.every(key => Object.hasOwn(value, key));
+  const strings = (value, keys) => keys.every(key => typeof value[key] === 'string');
+  const finite = (value, keys) => keys.every(key => Number.isFinite(value[key]));
+  function normalizedAxes(value) {
+    if (!sameKeys(value, ['version', 'x', 'y', 'plot']) || value.version !== 1) return null;
+    const { x, y, plot } = value;
+    if (
+      !sameKeys(x, ['key', 'min', 'max', 'unit', 'label', 'scale']) ||
+      !strings(x, ['key', 'unit', 'label', 'scale']) ||
+      !x.key.trim() ||
+      !x.label.trim() ||
+      !finite(x, ['min', 'max']) ||
+      x.max <= x.min ||
+      x.scale !== 'linear'
+    )
+      return null;
+    if (
+      !sameKeys(y, ['min', 'max', 'unit', 'label', 'scale']) ||
+      !strings(y, ['unit', 'label', 'scale']) ||
+      !y.label.trim() ||
+      !finite(y, ['min', 'max']) ||
+      y.max <= y.min ||
+      !['linear', 'log1p'].includes(y.scale) ||
+      (y.scale === 'log1p' && y.min < 0)
+    )
+      return null;
+    if (
+      !sameKeys(plot, ['x', 'y', 'width', 'height']) ||
+      !finite(plot, ['x', 'y', 'width', 'height']) ||
+      plot.width <= 0 ||
+      plot.height <= 0
+    )
+      return null;
+    return {
+      version: 1,
+      x: { key: x.key, min: x.min, max: x.max, unit: x.unit, label: x.label, scale: x.scale },
+      y: { min: y.min, max: y.max, unit: y.unit, label: y.label, scale: y.scale },
+      plot: { x: plot.x, y: plot.y, width: plot.width, height: plot.height }
+    };
+  }
+  const moduleId = slot => slot?.module_id || slot?.module?.id;
+  const view = slot => slot?.viewState?.view || slot?.view || slot?.module?.defaultView;
+  function eligible(active, peer) {
+    if (typeof moduleId(active) !== 'string' || typeof moduleId(peer) !== 'string')
+      return 'Choose two modules to compare.';
+    if (moduleId(active) !== moduleId(peer))
+      return 'Use the same idea in both modules to compare its curves here.';
+    if (view(active) !== 'graph' || view(peer) !== 'graph')
+      return 'Choose Graph to compare matching curves here.';
+    return null;
+  }
+  function compatible({ active, peer } = {}) {
+    const reason = eligible(active, peer);
+    if (reason) return { available: false, reason };
+    const a = normalizedAxes(active.axes),
+      b = normalizedAxes(peer.axes);
+    if (!a || !b)
+      return {
+        available: false,
+        reason: 'This graph is available on its own in the shared canvas.'
+      };
+    if (JSON.stringify(a) !== JSON.stringify(b))
+      return {
+        available: false,
+        reason: 'These graph axes, units or scales differ. Select a module to inspect its own view.'
+      };
+    return { available: true, reason: 'Both graphs declare the same axes, units and scales.' };
+  }
+  function axes(svg) {
+    try {
+      return normalizedAxes(JSON.parse(svg?.getAttribute('data-plot-axes') || 'null'));
+    } catch (_) {
+      return null;
+    }
+  }
+  function clear(stage) {
+    const existing = stage?.querySelectorAll?.('[data-workspace-overlay]') || [];
+    for (const node of existing) node.remove();
+    return existing.length;
+  }
+  const geometryAttributes = new Set([
+    'd',
+    'points',
+    'x1',
+    'y1',
+    'x2',
+    'y2',
+    'cx',
+    'cy',
+    'r',
+    'rx',
+    'ry',
+    'transform',
+    'opacity',
+    'fill-opacity',
+    'stroke-opacity',
+    'stroke-width',
+    'stroke-linecap',
+    'stroke-linejoin',
+    'data-x',
+    'data-y',
+    'data-value'
+  ]);
+  const graphics = new Set(['g', 'path', 'circle', 'ellipse', 'line', 'polyline', 'polygon']);
+  function copiedMark(source, document, peer) {
+    const name = String(source.localName || source.nodeName).toLowerCase();
+    if (!graphics.has(name)) return null;
+    const next = document.createElementNS(namespace, name);
+    for (const attribute of Array.from(source.attributes || [])) {
+      if (geometryAttributes.has(attribute.name))
+        next.setAttribute(attribute.name, attribute.value);
+      if (attribute.name === 'data-quantity')
+        next.setAttribute(
+          attribute.name,
+          attribute.value
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .map(key => 'peer:' + encodeURIComponent(String(peer.id || 'peer')) + ':' + key)
+            .join(' ')
+        );
+      if (attribute.name === 'data-series')
+        next.setAttribute(
+          attribute.name,
+          'peer:' + encodeURIComponent(String(peer.id || 'peer')) + ':' + attribute.value
+        );
+      if (attribute.name === 'data-role')
+        next.setAttribute(attribute.name, 'peer-' + attribute.value);
+      if (attribute.name === 'data-label')
+        next.setAttribute(
+          attribute.name,
+          (peer.label || peer.id || 'Other module') + ' · ' + attribute.value
+        );
+    }
+    for (const child of Array.from(source.children || [])) {
+      const copy = copiedMark(child, document, peer);
+      if (copy) next.appendChild(copy);
+    }
+    next.setAttribute('stroke', color);
+    if (name === 'path' || name === 'line' || name === 'polyline' || name === 'polygon') {
+      next.setAttribute('stroke-dasharray', '11 5');
+      next.setAttribute(
+        'fill',
+        source.getAttribute('fill') === 'none' || !source.hasAttribute('fill') ? 'none' : color
+      );
+    } else if (name === 'circle' || name === 'ellipse') {
+      next.setAttribute(
+        'fill',
+        source.getAttribute('data-role') === 'current-point' ? 'none' : color
+      );
+      if (source.getAttribute('data-role') === 'current-point')
+        next.setAttribute('stroke-width', '2.5');
+    }
+    return next;
+  }
+  function peerTemplate(stage, peer, compact) {
+    const graph = peer.module?.views?.find(item => item.id === 'graph');
+    if (!graph || typeof graph.render !== 'function')
+      return { reason: 'The other module has no graph view.' };
+    if (peer.viewState?.inspector != null && graph.inspector !== false)
+      return { reason: 'This graph uses inspector settings that need its selected view.' };
+    let key;
+    try {
+      key = JSON.stringify([
+        peer.id,
+        peer.module.version,
+        peer.parameters,
+        peer.viewState,
+        compact
+      ]);
+    } catch (_) {
+      return { reason: 'The comparison inputs are not ordinary saved data.' };
+    }
+    const prior = cache.get(stage);
+    if (prior?.module === peer.module && prior.key === key) return prior;
+    let template;
+    try {
+      const parameters = { ...peer.parameters };
+      const checked = peer.module.validateParams?.({ ...parameters });
+      if (checked && !checked.valid)
+        template = { reason: 'Choose valid inputs for the other module.' };
+      else {
+        const state = peer.viewState || {},
+          holder = stage.ownerDocument.createElement('div');
+        const html = graph.render(parameters, {
+          id: 'workspace-peer-' + String(peer.id || 'peer'),
+          slot: peer.id,
+          view: 'graph',
+          compact,
+          camera: state.camera ?? 0.65,
+          baseline: state.baseline == null ? null : { ...state.baseline }
+        });
+        if (typeof html !== 'string') throw new TypeError('A graph must render inert markup.');
+        holder.innerHTML = html;
+        const svg = holder.querySelector('svg[data-plot-axes]'),
+          declared = axes(svg);
+        template = declared
+          ? { svg, axes: declared }
+          : { reason: 'The other graph is available on its own in the shared canvas.' };
+      }
+    } catch (_) {
+      template = { reason: 'The comparison graph is unavailable for these inputs.' };
+    }
+    const next = { ...template, key, module: peer.module };
+    cache.set(stage, next);
+    return next;
+  }
+  function paint(stage, { active, peer, enabled = true, compact = false } = {}) {
+    clear(stage);
+    const labels = {
+      activeLabel: active?.label || active?.id || 'Selected module',
+      peerLabel: peer?.label || peer?.id || 'Other module'
+    };
+    const unavailable = reason => ({ available: false, visible: false, ...labels, reason });
+    try {
+      const reason = eligible(active, peer);
+      if (reason) return unavailable(reason);
+      const svg = stage?.querySelector?.('svg[data-plot-axes]'),
+        declared = axes(svg),
+        area = svg?.querySelector('[data-plot-area="true"]');
+      if (!declared || !area || !stage.ownerDocument)
+        return unavailable('This graph is available on its own in the shared canvas.');
+      const template = peerTemplate(stage, peer, Boolean(compact));
+      if (template.reason) return unavailable(template.reason);
+      const checked = compatible({
+        active: { module_id: moduleId(active), view: view(active), axes: declared },
+        peer: { module_id: moduleId(peer), view: view(peer), axes: template.axes }
+      });
+      if (!checked.available) return unavailable(checked.reason);
+      const marks = Array.from(
+        template.svg.querySelectorAll('[data-series], [data-role="current-point"]')
+      );
+      const outer = marks.filter(
+        node => !marks.some(other => other !== node && other.contains(node))
+      );
+      if (!outer.length) return unavailable('The other graph has no comparison marks.');
+      const state = {
+        available: true,
+        visible: Boolean(enabled),
+        ...labels,
+        color,
+        dash: '11 5',
+        reason: enabled
+          ? labels.peerLabel + ' appears as rose dashed marks on the same axes.'
+          : 'Matching axes. Turn on overlay to compare the other module.'
+      };
+      if (!enabled) return state;
+      const group = stage.ownerDocument.createElementNS(namespace, 'g');
+      group.setAttribute('data-workspace-overlay', String(peer.id || 'peer'));
+      group.setAttribute('pointer-events', 'none');
+      group.setAttribute('role', 'img');
+      group.setAttribute('aria-label', labels.peerLabel + ' graph overlay on matching axes');
+      for (const node of outer) {
+        const copy = copiedMark(node, stage.ownerDocument, peer);
+        if (copy) group.appendChild(copy);
+      }
+      if (!group.children.length)
+        return unavailable('The other graph has no supported comparison marks.');
+      area.appendChild(group);
+      return state;
+    } catch (_) {
+      return unavailable('The graphs could not be compared on shared axes.');
+    }
+  }
+  return Object.freeze({ compatible, paint, clear });
+});
+
 /* Scoped private-workspace controls. Storage validation lives in workspace-store;
    capture and restoration belong to the shared host, not this view. */
 (function(root,factory){
@@ -64523,7 +65373,7 @@ return freeze(data);
       try{
         const result=await options.onRestore(workspace);if(disposed)return;
         if(result?.ok!==true)report(result?.error||'The workspace could not be restored.',true);
-        else report('Workspace restored. Both panels are paused.');
+        else report('Workspace restored. Both modules are paused.');
       }catch(error){if(!disposed)report(error.message||'The workspace could not be restored.',true);}
       finally{if(!disposed){restoring=false;refresh();}}
     }
@@ -76583,9 +77433,9 @@ globalThis.AtlasFormulaData = {"formatVersion":1,"compiler":{"name":"Temml","ver
 /* Mathematical Expression Atlas: curated content, allowlisted models, private experiments. */
 (function () {
 'use strict';
-const C=globalThis.AtlasCatalog, M=globalThis.AtlasModels, N=globalThis.AtlasNotebook, V=globalThis.AtlasVisuals, P=globalThis.AtlasPlayground, D=globalThis.AtlasModelRegistry, LS=globalThis.AtlasStoryLibrary, L=globalThis.AtlasLifeStory, Modules=globalThis.AtlasModules, WorkspacePanel=globalThis.AtlasWorkspacePanel, WorkspaceStore=globalThis.AtlasWorkspaceStore, WorkspaceRuntime=globalThis.AtlasWorkspaceRuntime, WorkspaceLibrary=globalThis.AtlasWorkspaceLibrary, Previews=globalThis.AtlasCardPreviews, ConceptAtlas=globalThis.AtlasConceptAtlas, AtlasExplorer=globalThis.AtlasExplorer, MathIndex=globalThis.AtlasMathIndex, Search=globalThis.AtlasSearch;
+const C=globalThis.AtlasCatalog, M=globalThis.AtlasModels, N=globalThis.AtlasNotebook, V=globalThis.AtlasVisuals, P=globalThis.AtlasPlayground, D=globalThis.AtlasModelRegistry, LS=globalThis.AtlasStoryLibrary, L=globalThis.AtlasLifeStory, Modules=globalThis.AtlasModules, WorkspacePanel=globalThis.AtlasWorkspacePanel, WorkspaceStore=globalThis.AtlasWorkspaceStore, WorkspaceRuntime=globalThis.AtlasWorkspaceRuntime, WorkspaceSession=globalThis.AtlasWorkspaceSession, WorkspaceOverlay=globalThis.AtlasWorkspaceOverlay, WorkspaceLibrary=globalThis.AtlasWorkspaceLibrary, Previews=globalThis.AtlasCardPreviews, ConceptAtlas=globalThis.AtlasConceptAtlas, AtlasExplorer=globalThis.AtlasExplorer, MathIndex=globalThis.AtlasMathIndex, Search=globalThis.AtlasSearch;
 const main=document.getElementById('main');
-if(!globalThis.AtlasStructures||!globalThis.AtlasStructureStories||!globalThis.AtlasReasoning||!globalThis.AtlasReasoningStories||!globalThis.AtlasBookFoundations||!globalThis.AtlasBookFoundationStories||!globalThis.AtlasDataIteration||!globalThis.AtlasDataIterationStories||!globalThis.AtlasMathDisplay||!C||!M||!N||!V||!P||!D||!LS||!L||!Modules||!WorkspacePanel||!WorkspaceStore||!WorkspaceRuntime||!WorkspaceLibrary||!Previews||!ConceptAtlas||!AtlasExplorer||!MathIndex||!Search||!globalThis.AtlasExploreCollection||!globalThis.AtlasExploreBrowser||!globalThis.AtlasExploreNavigation||!globalThis.AtlasExploreCard||!globalThis.AtlasLessonNavigation||!globalThis.AtlasGaps||!globalThis.AtlasGapStories||!globalThis.AtlasLocalChange||!globalThis.AtlasLocalChangeStories||!globalThis.AtlasMathNotation||!globalThis.AtlasCalculusFields||!globalThis.AtlasCalculusFieldStories||!globalThis.AtlasLinearWorkflows||!globalThis.AtlasLinearWorkflowStories||!globalThis.AtlasLinearAlgebra||!globalThis.AtlasLinearAlgebraStories||!globalThis.AtlasModelData||!globalThis.AtlasSemanticLinks||!globalThis.AtlasSymbolBindings||!globalThis.AtlasMotion||!globalThis.AtlasReadableValues||!globalThis.AtlasStoryLinks||!globalThis.AtlasStoryJourney||!globalThis.AtlasCalculationFlow||!globalThis.AtlasDiscovery||!globalThis.AtlasDiscoveryStories||!globalThis.AtlasFrontier||!globalThis.AtlasFrontierStories||!globalThis.AtlasFoundations||!globalThis.AtlasFoundationStories||!globalThis.AtlasSceneInspector||!globalThis.AtlasFractalLens||!globalThis.AtlasChaosTrace||!globalThis.AtlasSpatial||!globalThis.AtlasExperiments||!globalThis.AtlasSceneInput){main.textContent='The application files could not load. Open dist/index.html from the complete ZIP.';return;}
+if(!globalThis.AtlasStructures||!globalThis.AtlasStructureStories||!globalThis.AtlasReasoning||!globalThis.AtlasReasoningStories||!globalThis.AtlasBookFoundations||!globalThis.AtlasBookFoundationStories||!globalThis.AtlasDataIteration||!globalThis.AtlasDataIterationStories||!globalThis.AtlasMathDisplay||!C||!M||!N||!V||!P||!D||!LS||!L||!Modules||!WorkspacePanel||!WorkspaceStore||!WorkspaceRuntime||!WorkspaceSession||!WorkspaceOverlay||!WorkspaceLibrary||!Previews||!ConceptAtlas||!AtlasExplorer||!MathIndex||!Search||!globalThis.AtlasExploreCollection||!globalThis.AtlasExploreBrowser||!globalThis.AtlasExploreNavigation||!globalThis.AtlasExploreCard||!globalThis.AtlasLessonNavigation||!globalThis.AtlasGaps||!globalThis.AtlasGapStories||!globalThis.AtlasLocalChange||!globalThis.AtlasLocalChangeStories||!globalThis.AtlasMathNotation||!globalThis.AtlasCalculusFields||!globalThis.AtlasCalculusFieldStories||!globalThis.AtlasLinearWorkflows||!globalThis.AtlasLinearWorkflowStories||!globalThis.AtlasLinearAlgebra||!globalThis.AtlasLinearAlgebraStories||!globalThis.AtlasModelData||!globalThis.AtlasSemanticLinks||!globalThis.AtlasSymbolBindings||!globalThis.AtlasMotion||!globalThis.AtlasReadableValues||!globalThis.AtlasStoryLinks||!globalThis.AtlasStoryJourney||!globalThis.AtlasCalculationFlow||!globalThis.AtlasDiscovery||!globalThis.AtlasDiscoveryStories||!globalThis.AtlasFrontier||!globalThis.AtlasFrontierStories||!globalThis.AtlasFoundations||!globalThis.AtlasFoundationStories||!globalThis.AtlasSceneInspector||!globalThis.AtlasFractalLens||!globalThis.AtlasChaosTrace||!globalThis.AtlasSpatial||!globalThis.AtlasExperiments||!globalThis.AtlasSceneInput){main.textContent='The application files could not load. Open dist/index.html from the complete ZIP.';return;}
 const cards=globalThis.AtlasLearningOrder.order(C.cards);
 const bySlug=slug=>cards.find(c=>c.slug===slug);
 const atlasData=AtlasExplorer.create({cards:C.cards,sources:C.sources,coverage:C.coverage});
@@ -76603,8 +77453,9 @@ const notebook=N.createNotebook({storage,models:M,catalog:C});
 const savedWorkspaces=WorkspaceStore.createStore({storage,modules:Modules});
 const activeStudios=new Set();
 let exploreController=null,lastRoutedHash=null,lessonHandoff=null;
+let workspaceSession=null,workspaceReadPacer=null,workspaceLastPaint=null,workspaceOverlayEnabled=true;
 let workspaceLinker=null,workspaceLibrary=null,workspaceRuntime=null,selectedWorkspaceId=null,atlasController=null,indexController=null,searchController=null,subjectController=null;
-function clearStudios(){headerSearch.close();subjectController?.destroy();subjectController=null;indexController?.destroy();indexController=null;searchController?.destroy();searchController=null;atlasController?.destroy();atlasController=null;workspaceLibrary?.destroy();workspaceLibrary=null;workspaceRuntime=null;workspaceLinker?.destroy();workspaceLinker=null;activeStudios.forEach(studio=>studio.destroy());activeStudios.clear();exploreController=null;lessonHandoff=null;}
+function clearStudios(){headerSearch.close();subjectController?.destroy();subjectController=null;indexController?.destroy();indexController=null;searchController?.destroy();searchController=null;atlasController?.destroy();atlasController=null;workspaceLibrary?.destroy();workspaceLibrary=null;workspaceRuntime=null;workspaceLinker?.destroy();workspaceLinker=null;workspaceSession?.destroy();workspaceSession=null;workspaceLastPaint=null;activeStudios.forEach(studio=>studio.destroy());activeStudios.clear();exploreController=null;lessonHandoff=null;}
 let observe=false, capture=null, deleteUndo=null;
 const states={};let work=[{slug:'function-composition',parameters:M.defaults('function-composition')},{slug:'linear-model',parameters:M.defaults('linear-model')}];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -76624,7 +77475,7 @@ function math(slug,small=false){
 }
 
 function mini(slug){return Previews.render(slug,{id:'tile-'+slug,title:bySlug(slug).title});}
-function explore(path=[]){clearStudios();main.innerHTML=`<section class="experience-hero"><div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> A playground for mathematical intuition</p><h1>Don’t just solve it.<br><em>See it happen.</em></h1><p>Stretch a number. Follow its transformation. Watch a small change become something unexpected.</p><p class="hero-support">Mathematics makes more sense when you can feel how it moves.</p><div class="hero-actions"><a class="button" href="#card/function-composition">Enter the playground <span aria-hidden="true">↗</span></a><a class="text-link" href="#atlas">Explore the math atlas ↗</a><a class="text-link" href="#workbench">Compare two ideas →</a></div><div class="hero-footnote"><span>01 — Change an input</span><span>02 — Watch the shape</span><span>03 — Follow your curiosity</span></div></div><div class="hero-studio"><div class="demo-kicker"><span><i class="live-dot"></i> LIVE SKETCH / COMPOSITION</span><span>TRY IT ↓</span></div><div class="demo-equation"></div><div class="demo-scene"></div><div class="demo-control"><label for="demo-x">Move the input <span>x</span></label><input id="demo-x" type="range" min="0" max="4" step=".05" value="2" aria-label="Live sketch input x"><output for="demo-x" id="demo-value">2</output></div><div class="demo-footer"><span>Area grows with the value. See the difference?</span><a href="#card/function-composition" aria-label="Open composition playground">↗</a></div></div></section><div data-explore-browser></div><aside class="explore-note"><span class="symbol" aria-hidden="true">↔</span><div><strong>What changes? What stays the same?</strong><p>Put two experiments side by side. Pin a moment, try a different condition, and keep what you discover.</p></div><a href="#workbench">Open the workbench →</a></aside><p class="fine">An evolving atlas · ${cards.length} available lessons · ${cards.reduce((sum,card)=>sum+card.examples.length,0)} worked examples. Mathematical review and historical research remain in progress.</p>`;
+function explore(path=[]){clearStudios();main.innerHTML=`<section class="experience-hero"><div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> A playground for mathematical intuition</p><h1>Don’t just solve it.<br><em>See it happen.</em></h1><p>Stretch a number. Follow its transformation. Watch a small change become something unexpected.</p><p class="hero-support">Mathematics makes more sense when you can feel how it moves.</p><div class="hero-actions"><a class="button" href="#card/function-composition">Enter the playground <span aria-hidden="true">↗</span></a><a class="text-link" href="#atlas">Explore the math atlas ↗</a><a class="text-link" href="#workbench">Open the shared playground →</a></div><div class="hero-footnote"><span>01 — Change an input</span><span>02 — Watch the shape</span><span>03 — Follow your curiosity</span></div></div><div class="hero-studio"><div class="demo-kicker"><span><i class="live-dot"></i> LIVE SKETCH / COMPOSITION</span><span>TRY IT ↓</span></div><div class="demo-equation"></div><div class="demo-scene"></div><div class="demo-control"><label for="demo-x">Move the input <span>x</span></label><input id="demo-x" type="range" min="0" max="4" step=".05" value="2" aria-label="Live sketch input x"><output for="demo-x" id="demo-value">2</output></div><div class="demo-footer"><span>Area grows with the value. See the difference?</span><a href="#card/function-composition" aria-label="Open composition playground">↗</a></div></div></section><div data-explore-browser></div><aside class="explore-note"><span class="symbol" aria-hidden="true">↔</span><div><strong>What changes? What stays the same?</strong><p>Bring ideas into one playground. Switch modules, connect a quantity, and keep what you discover.</p></div><a href="#workbench">Open the workbench →</a></aside><p class="fine">An evolving atlas · ${cards.length} available lessons · ${cards.reduce((sum,card)=>sum+card.examples.length,0)} worked examples. Mathematical review and historical research remain in progress.</p>`;
 const demo={...M.defaults('function-composition'),x:2}, ref={...demo,x:4};let demoPhase=0;const demoPacer=globalThis.AtlasReadableValues.createPacer();
 const drawDemo=(d,meta={dt:0})=>{demoPhase+=(meta.dt||0)/1000;const settled=meta.settled!==false,showText=demoPacer.take({settled}),reading={settled},Readable=globalThis.AtlasReadableValues;const stage=main.querySelector('.demo-scene');P.renderInto(stage,V.render('function-composition',d,{id:'hero',reference:ref,compact:matchMedia('(max-width:600px)').matches}),{preserveText:!showText,formatText:text=>Readable.formatText(text,reading)});globalThis.AtlasMotion.paintGradients(stage,d,demoPhase,matchMedia('(prefers-reduced-motion: reduce)').matches);const handle=stage.querySelector('[data-drag-param]');if(handle){handle.dataset.dragMin='0';handle.dataset.dragMax='4';handle.dataset.dragStep='.05';handle.setAttribute('aria-valuemin','0');handle.setAttribute('aria-valuemax','4');}if(showText){P.renderInto(main.querySelector('.demo-equation'),'x → 2x + 1 → (2x + 1)² <span>'+(settled?'= ':'≈ ')+Readable.format(M.evaluate('function-composition',d).output,reading)+'</span>');Readable.writeText(document.getElementById('demo-value'),Readable.format(d.x,reading));}};
 const demoMotion=globalThis.AtlasMotion.createFollower({initial:demo,onFrame:drawDemo,reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
@@ -76714,7 +77565,7 @@ if(D.isDiscovery(c.slug)){const meta=D.specs(c.slug);html='<div class="equation"
 }else if(c.slug==='real-logarithm'){if(r.output===null||!r.valid){html='<div class="equation">'+math(c.slug)+'</div><div class="error">'+esc(r.message||r.status.replace(/_/g,' '))+' '+(p.base===1?'Every power of 1 is 1, so it cannot invert to give a unique exponent.':'The real logarithm requires a positive argument and a positive base other than 1.')+'</div><p class="lab-summary">No valid graph or previous answer is shown for this input.</p>';}else{html='<div class="equation">log<sub>'+fmt(p.base)+'</sub>('+fmt(p.argument)+') '+(r.exactDisplay!==null?'= '+esc(r.exactDisplay):'≈ '+fmt(r.output))+'</div>'+'<div class="result-grid"><div><span>Exponent y</span><strong>'+(r.exactDisplay!==null?esc(r.exactDisplay):fmt(r.output))+'</strong><small>'+(r.exactDisplay!==null?'Recognized exact identity':'Floating-point approximation')+'</small></div><div><span>Reconstruct x · bʸ</span><strong>'+fmt(r.inverse)+'</strong><small>Numerical inverse check</small></div></div><p class="lab-summary">'+(p.base>1?'Increasing':'Decreasing')+' for this fixed base. Equal ratios in x produce equal differences in the logarithm.</p><details><summary class="fine">Exponent ladder</summary><div class="table-wrap"><table><thead><tr><th>Exponent</th><th>Base to this power</th></tr></thead><tbody>'+[-2,-1,0,1,2,3].map(y=>'<tr><td>'+y+'</td><td>'+fmt(p.base**y)+'</td></tr>').join('')+'</tbody></table></div></details>';}}
 else{html='<div class="equation">f(x) = '+({cubic:'x³',linear:'3x + 1',absolute:'|x|'})[p.preset]+'</div>'+'<div class="result-grid"><div><span>Secant · finite quotient</span><strong>'+fmt(r.output)+'</strong><small>'+(p.h===0?'Undefined: division by zero':'h = '+fmt(p.h)+' · finite calculation')+'</small></div><div><span>Analytic derivative at a</span><strong>'+fmt(r.analytic)+'</strong><small>'+(r.analytic===null?'Left slope −1 ≠ right slope +1':'Exact analytic formula evaluated numerically')+'</small></div></div>'+(p.h===0?'<div class="error">At h = 0 the finite quotient is undefined. The analytic derivative is evaluated independently.</div>':'')+(r.analytic===null?'<div class="error">At the absolute-value corner, the one-sided slopes disagree: left −1, right +1. No ordinary two-sided derivative exists.</div>':'')+'<p class="lab-summary">The secant joins (a, f(a)) to (a+h, f(a+h)). The dashed tangent uses an analytic derivative when it exists.</p><details><summary class="fine">Signed-step comparison table</summary><div class="table-wrap"><table><thead><tr><th>h</th><th>Secant</th><th>Analytic</th></tr></thead><tbody>'+[-.1,-.01,0,.01,.1].map(h=>{const v=M.evaluate(c.slug,{...p,h});return '<tr><td>'+h+'</td><td>'+fmt(v.output)+'</td><td>'+fmt(v.analytic)+'</td></tr>';}).join('')+'</tbody></table></div></details>';}
 el.innerHTML=html+(r.warnings||[]).map(w=>'<p class="warning">'+esc(typeof w==='string'?w:w.message)+'</p>').join('');}
-function wireLab(root,c,p,onChange){let studio;studio=P.mount(root,{slug:c.slug,parameters:p,onChange:()=>{if(onChange)onChange();if(root.dataset.slot.startsWith('work-'))activeStudios.forEach(other=>{if(other!==studio)other.redraw?.();});},sharedScale:()=>Modules.get(c.slug).shareScale!==false&&root.dataset.slot.startsWith('work-')&&work.filter(w=>w.slug===c.slug).length>1,peerParameters:root.dataset.slot.startsWith('work-')?()=>[...work.filter(w=>w.slug===c.slug).map(w=>w.parameters),...Array.from(activeStudios).filter(s=>s.slug===c.slug).map(s=>s.getBaseline?.()).filter(Boolean)]:null,onCapture:c.id?()=>openCapture(c,p):undefined,renderNumeric:c.id?(el,params)=>renderOutput(el,c,params):undefined});activeStudios.add(studio);return studio;}
+function wireLab(root,c,p,onChange,options={}){let studio;studio=P.mount(root,{slug:c.slug,parameters:p,onChange:()=>{if(onChange)onChange();if(root.dataset.slot.startsWith('work-'))activeStudios.forEach(other=>{if(other!==studio)other.redraw?.();});},sharedScale:()=>Modules.get(c.slug).shareScale!==false&&root.dataset.slot.startsWith('work-')&&work.filter(w=>w.slug===c.slug).length>1,peerParameters:root.dataset.slot.startsWith('work-')?()=>[...work.filter(w=>w.slug===c.slug).map(w=>w.parameters),...(workspaceSession?workspaceSession.getSlots().filter(slot=>slot.module.id===c.slug).map(slot=>slot.controller.getBaseline()):Array.from(activeStudios).filter(s=>s.slug===c.slug).map(s=>s.getBaseline?.())).filter(Boolean)]:null,onCapture:c.id?()=>openCapture(c,p):undefined,renderNumeric:c.id?(el,params)=>renderOutput(el,c,params):undefined,...options});activeStudios.add(studio);return studio;}
 function vocabulary(c){
  const terms=mathIndex.forCard(c.slug),links=terms.map(term=>{const usage=term.usedBy.find(card=>card.slug===c.slug),symbols=[...new Set((usage?.contexts||[]).filter(context=>['grammar','formula','parameter'].includes(context.via)&&term.symbols?.includes(context.token)).map(context=>context.token))];return '<a href="#index/'+encodeURIComponent(term.id)+(symbols.length?'/search/'+encodeURIComponent(symbols[0]):'')+'">'+(symbols.length?'<span>'+esc(symbols.slice(0,2).join(' '))+'</span>':'')+esc(term.title)+'</a>';});
  return '<section id="vocabulary"><details class="card-vocabulary"><summary>Definitions used in this card · '+terms.length+'</summary><div><p>Look up a symbol or a mathematical word, then follow its meaning back to the cards that use it.</p><div class="card-term-links">'+links.join('')+'</div></div></details></section>';
@@ -76756,19 +77607,63 @@ function workContext(slug){
  const card=bySlug(slug);if(card)return card;
  const module=Modules.get(slug);return {slug,title:module.title,expressive_job:module.jobs||['explore'],definition:{setting:module.setting||module.title,conditions:[module.limits||'Use the declared control ranges.'],signature:module.signature||{output:module.unit||'Declared module output'}},interactive:{limits:[module.limits||'Use the declared control ranges.']},history:{reader_text:'Local module; no historical account is claimed.'}};
 }
-function workspaceSlots(){return work.map((item,index)=>{const id='work-'+index,root=main.querySelector('[data-slot="'+id+'"]');return{id,label:index?'B':'A',module:Modules.get(item.slug),parameters:item.parameters,controller:Array.from(activeStudios).find(studio=>studio.slot===id),motion:root?.dataset.motion||'paused',indicator:main.querySelector('[data-link-badge="'+id+'"]')};});}
-function workspaceChanged(index){workspaceLinker?.refresh('work-'+index);comparison();}
+function workspaceSlots(){return workspaceSession?workspaceSession.getSlots().map((slot,index)=>({...slot,label:index?'B':'A',motion:workspaceSession.getActiveId()===slot.id?main.querySelector('[data-slot="'+slot.id+'"]')?.dataset.motion||'paused':'paused',indicator:main.querySelector('[data-link-badge="'+slot.id+'"]')})):[];}
+function syncWork(){if(workspaceSession)work=workspaceSession.getSlots().map(slot=>({slug:slot.module.id,parameters:slot.parameters}));}
+function workspaceChanged(index){syncWork();workspaceLinker?.refresh('work-'+index);paintWorkspace();}
+function workspacePeerDisplay(active,peer,painted){
+ const state=workspaceLinker?.getState(),connection=state?.connection;
+ if(!painted||state?.phase!=='linked'||connection?.sourceSlotId!==active.id||connection?.targetSlotId!==peer.id)return peer;
+ const source=active.module.ports.find(port=>port.id===connection.sourcePortId),target=peer.module.ports.find(port=>port.id===connection.targetPortId);
+ if(!source||!target||target.direction!=='input'||source.direction==='output'&&!painted.result.valid)return peer;
+ const value=source.direction==='input'?painted.parameters[source.key]:painted.result[source.key];
+ if(!Number.isFinite(value))return peer;
+ const candidate={...peer.parameters,[target.key]:value},checked=peer.module.validateParams(candidate);
+ return checked.valid&&checked.parameters?.[target.key]===value?{...peer,parameters:checked.parameters}:peer;
+}
+function paintWorkspace(frame){
+ if(!workspaceSession)return;
+ const slots=workspaceSlots(),activeId=workspaceSession.getActiveId(),active=slots.find(slot=>slot.id===activeId),peer=slots.find(slot=>slot.id!==activeId);
+ if(!active||!peer||frame&&frame.slot!==activeId)return;
+ if(frame)workspaceLastPaint=frame;
+ const painted=workspaceLastPaint?.slot===activeId&&workspaceLastPaint.slug===active.module.id?workspaceLastPaint:null;
+ const visiblePeer=workspacePeerDisplay(active,peer,painted);
+ const stage=main.querySelector('#workspace-playground .visual-stage');
+ let overlay={available:false,reason:'Select Graph to see matching curves together.'};
+ if(stage){
+  const state=active.controller.getViewState(),peerState=peer.controller.getViewState();
+  // A graph comparison requests the peer graph without changing its saved view.
+  const peerGraph=peer.module.views.some(view=>view.id==='graph')?{...peerState,view:'graph'}:peerState;
+  overlay=WorkspaceOverlay.paint(stage,{active:{...active,viewState:state},peer:{...visiblePeer,viewState:peerGraph},enabled:workspaceOverlayEnabled,compact:painted?.compact??matchMedia('(max-width:600px)').matches});
+ }
+ const toggle=main.querySelector('[data-work-overlay]'),status=main.querySelector('[data-work-overlay-status]');
+ if(toggle){toggle.disabled=!overlay.available;toggle.checked=workspaceOverlayEnabled&&overlay.available;}
+ globalThis.AtlasReadableValues.writeText(status,overlay.reason||('Graph '+peer.label+' shares these axes.'));
+ main.querySelectorAll('[data-work-active]').forEach(button=>{const pressed=String(button.dataset.workActive===activeId);if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);});
+ main.querySelectorAll('[data-work-module]').forEach(node=>{const selected=String(node.dataset.workModule===activeId),overlaid=String(!!overlay.visible&&node.dataset.workModule===peer.id);if(node.dataset.active!==selected)node.dataset.active=selected;if(node.dataset.overlayPeer!==overlaid)node.dataset.overlayPeer=overlaid;});
+ globalThis.AtlasReadableValues.writeText(main.querySelector('[data-work-current]'),'Inspecting '+active.label+' · '+active.module.title);
+ const resting=painted?.settled??active.motion==='paused';
+ if(workspaceReadPacer?.take({settled:resting})){
+  for(const slot of slots){
+   const result=painted?.slot===slot.id?painted.result:slot.module.evaluate(slot.id===peer.id?visiblePeer.parameters:slot.parameters),port=slot.module.ports.find(port=>port.direction==='output'&&port.key==='output'),unit=port?.unit==='1'?'':port?.unit||'';
+   const text=slot.module.presentationKind==='guided'?'Stage '+fmt(result.output):result.valid?globalThis.AtlasReadableValues.format(result.output,{settled:resting})+(unit?' '+unit:''):'Outside the model';
+   globalThis.AtlasReadableValues.writeText(main.querySelector('[data-work-value="'+slot.id+'"]'),text);
+  }
+  comparison();
+ }
+}
+
 function applyWorkspaceConfiguration(slots,connection){
- work=slots.map(slot=>({slug:slot.module_id,parameters:{...slot.parameters}}));workbench();
- for(const slot of slots){const controller=Array.from(activeStudios).find(studio=>studio.slot===slot.id);const result=controller?.restoreViewState({view:slot.view,camera:slot.camera,baseline:slot.baseline,inspector:slot.inspector});if(!result?.valid)throw new Error(result?.errors?.map(error=>error.message).join(' ')||'A saved view could not be restored.');}
+ const viewing=workspaceSession?.getActiveId()||'work-0';work=slots.map(slot=>({slug:slot.module_id,parameters:{...slot.parameters}}));workbench();
+ for(const slot of slots){const controller=workspaceSession.controller(slot.id);const result=controller?.restoreViewState({view:slot.view,camera:slot.camera,baseline:slot.baseline,inspector:slot.inspector});if(!result?.valid)throw new Error(result?.errors?.map(error=>error.message).join(' ')||'A saved view could not be restored.');}
+ const selected=workspaceSession.activate(viewing);if(!selected.valid)throw new Error(selected.errors?.[0]?.message||'The selected module could not reopen.');
  const restored=workspaceLinker.restoreConnection(connection);if(!restored.restored)throw new Error(restored.error?.reason||'The saved connection could not be restored.');
  // Each slot restores quietly; refresh shared viewing references only after
- // both comparison pins and the connection are present.
+ // both module pins and the connection are present.
  activeStudios.forEach(studio=>studio.redraw?.());comparison();return{ok:true};
 }
 function restoreSavedWorkspace(record){
  selectedWorkspaceId=record.id;const result=workspaceRuntime.restore(record);
- if(result.ok)message('Workspace restored. Both playgrounds are paused.');
+ if(result.ok)message('Workspace restored in the shared playground. Both modules are paused.');
  else if(result.recovery){
   clearStudios();main.innerHTML='<section class="panel"><h1>The workspace could not reopen.</h1><p>Your previous configuration is available for recovery.</p><button class="button" id="recover-previous-workspace">Download previous workspace</button><p id="workspace-restore-error" role="alert"></p></section>';
   document.getElementById('workspace-restore-error').textContent=result.error;
@@ -76777,16 +77672,32 @@ function restoreSavedWorkspace(record){
  return result;
 }
 function workbench(){
- clearStudios();
- main.innerHTML='<div class="page-head"><div><p class="eyebrow">A place to look closer</p><h1>Put two ideas side by side.</h1><p>Choose two ideas, explore each one, or connect a declared quantity to an input in the other panel.</p></div></div><div class="work-panels">'+work.map((w,i)=>'<div class="work-panel"><div class="work-top"><label for="choose-'+i+'">EXPERIMENT '+(i?'B':'A')+'</label><select class="work-select" id="choose-'+i+'">'+Modules.list().map(module=>'<option value="'+module.id+'" '+(w.slug===module.id?'selected':'')+'>'+esc(module.title)+'</option>').join('')+'</select></div><div class="work-link-badge" data-link-badge="work-'+i+'" hidden></div>'+lab(workContext(w.slug),w.parameters,'work-'+i)+'</div>').join('')+'</div><section class="workspace-actions" aria-label="Save and connect experiments">'+WorkspaceLibrary.markup()+WorkspacePanel.markup()+'</section><div class="comparison"><h2>Compare the structure</h2><div id="comparison-content"></div></div>';
- work.forEach((w,i)=>{wireLab(main.querySelector('[data-slot="work-'+i+'"]'),workContext(w.slug),w.parameters,()=>workspaceChanged(i));document.getElementById('choose-'+i).onchange=ev=>replaceWorkPanel(i,ev.target.value);});
- workspaceLinker=WorkspacePanel.mount(main,{getSlots:workspaceSlots,onChange:comparison});
+ clearStudios();workspaceReadPacer=globalThis.AtlasReadableValues.createPacer();workspaceOverlayEnabled=true;
+ const choices=Modules.list();
+ main.innerHTML='<div class="page-head"><div><p class="eyebrow">A place to connect ideas</p><h1>One shared playground.</h1><p>Choose a module to inspect. Its inputs, views and pins stay with it when you switch. Connect a quantity to make one idea change another.</p></div></div><section class="work-shared" aria-label="Shared mathematical playground"><div class="work-modules" role="group" aria-label="Modules in this playground">'+work.map((w,i)=>'<section class="work-module" data-work-module="work-'+i+'"><div class="work-top"><label for="choose-'+i+'">MODULE '+(i?'B':'A')+'</label><select class="work-select" id="choose-'+i+'">'+choices.map(module=>'<option value="'+module.id+'" '+(w.slug===module.id?'selected':'')+'>'+esc(module.title)+'</option>').join('')+'</select></div><div class="work-module-bottom"><button class="button secondary small" type="button" data-work-active="work-'+i+'" aria-controls="workspace-playground" aria-pressed="false">Inspect '+(i?'B':'A')+'</button><output data-work-value="work-'+i+'" aria-label="Module '+(i?'B':'A')+' current result"></output></div><div class="work-link-badge" data-link-badge="work-'+i+'" hidden></div></section>').join('')+'</div><div class="work-shared-heading"><p data-work-current></p><label><input type="checkbox" data-work-overlay checked> Show matching graphs together</label></div><p class="fine work-overlay-status" data-work-overlay-status></p><div id="workspace-playground"></div></section><section class="workspace-actions" aria-label="Save and connect modules">'+WorkspaceLibrary.markup()+WorkspacePanel.markup()+'</section><details class="comparison"><summary>Compare the structure</summary><div id="comparison-content"></div></details>';
+ workspaceSession=WorkspaceSession.create({modules:Modules,slots:work.map((item,index)=>({id:'work-'+index,module_id:item.slug,parameters:item.parameters})),mount:slot=>{
+  const host=main.querySelector('#workspace-playground'),card=workContext(slot.module.id);workspaceLastPaint=null;host.innerHTML=lab(card,slot.parameters,slot.id);
+  const studio=wireLab(host.querySelector('.lab'),card,slot.parameters,()=>workspaceChanged(Number(slot.id.slice(-1))),{workspace:true,onPaint:frame=>paintWorkspace(frame)}),destroy=studio.destroy.bind(studio);
+  studio.destroy=()=>{activeStudios.delete(studio);destroy();};return studio;
+ },onChange:()=>{syncWork();paintWorkspace();}});
+ const initial=workspaceSession.activate('work-0');if(!initial.valid)throw new Error(initial.errors?.[0]?.message||'The shared playground could not open.');
+ main.querySelectorAll('[data-work-active]').forEach(button=>button.onclick=()=>{
+  const result=workspaceSession.activate(button.dataset.workActive);if(!result.valid)message(result.errors?.[0]?.message||'This module could not open.');
+  syncWork();workspaceLinker?.refresh();paintWorkspace();
+ });
+ work.forEach((_,i)=>document.getElementById('choose-'+i).onchange=event=>replaceWorkPanel(i,event.target.value));
+ main.querySelector('[data-work-overlay]').onchange=event=>{workspaceOverlayEnabled=event.target.checked;paintWorkspace();};
+ workspaceLinker=WorkspacePanel.mount(main,{getSlots:workspaceSlots,onChange:()=>paintWorkspace()});
  workspaceRuntime=WorkspaceRuntime.create({modules:Modules,getSlots:workspaceSlots,getConnection:()=>workspaceLinker.getState().connection,replace:applyWorkspaceConfiguration});
- workspaceLibrary=WorkspaceLibrary.mount(main,{store:savedWorkspaces,capture:()=>workspaceRuntime.capture(),onRestore:restoreSavedWorkspace,download,onMessage:message,selectedId:selectedWorkspaceId});comparison();
+ workspaceLibrary=WorkspaceLibrary.mount(main,{store:savedWorkspaces,capture:()=>workspaceRuntime.capture(),onRestore:restoreSavedWorkspace,download,onMessage:message,selectedId:selectedWorkspaceId});paintWorkspace();
 }
-function replaceWorkPanel(index,slug){const slot='work-'+index,old=main.querySelector('[data-slot="'+slot+'"]');if(!old)return;for(const studio of activeStudios)if(studio.slot===slot){studio.destroy();activeStudios.delete(studio);}work[index]={slug,parameters:Modules.get(slug).defaults()};const wrapper=document.createElement('div');wrapper.innerHTML=lab(workContext(slug),work[index].parameters,slot);const next=wrapper.firstElementChild;old.replaceWith(next);wireLab(next,workContext(slug),work[index].parameters,()=>workspaceChanged(index));workspaceLinker?.refresh();comparison();}
-function comparison(){const el=document.getElementById('comparison-content');if(!el)return;const [a,b]=work,ca=workContext(a.slug),cb=workContext(b.slug),ra=Modules.get(a.slug).evaluate(a.parameters),rb=Modules.get(b.slug).evaluate(b.parameters);let text='';if(a.slug==='function-composition'&&b.slug===a.slug){const same=['a','b','c','m','n','x'].every(k=>a.parameters[k]===b.parameters[k]);text='<p class="lab-summary">'+(same?'Same input and function parameters. '+(a.parameters.order!==b.parameters.order?'Different operation orders. ':'Same operation order. '):'Input or function parameters also differ. ')+'Output A − output B = '+(ra.valid&&rb.valid?fmt(ra.output-rb.output):'unavailable')+'. '+(same&&a.parameters.order!==b.parameters.order&&ra.valid&&rb.valid&&ra.output!==rb.output?'This input is a counterexample to equality of these two composites.':'Matching sampled outputs alone do not establish equality of functions.')+'</p>';}
-el.innerHTML=text+'<div class="table-wrap"><table><thead><tr><th>Structure</th><th>Experiment A</th><th>Experiment B</th></tr></thead><tbody>'+[['Expressive job',ca.expressive_job.join(', '),cb.expressive_job.join(', ')],['Setting',ca.definition.setting,cb.definition.setting],['Input/output types',Object.entries(ca.definition.signature).map(([k,v])=>k+': '+v).join('; '),Object.entries(cb.definition.signature).map(([k,v])=>k+': '+v).join('; ')],['Conditions',ca.definition.conditions.join(' '),cb.definition.conditions.join(' ')],['Current output',fmt(ra.output),fmt(rb.output)],['Model limit',ca.interactive.limits[0],cb.interactive.limits[0]],['History',ca.history.reader_text,cb.history.reader_text]].map(row=>'<tr><th>'+esc(row[0])+'</th><td>'+e(row[1])+'</td><td>'+e(row[2])+'</td></tr>').join('')+'</tbody></table></div><p class="fine">Juxtaposition can suggest a question. It does not certify equivalence, a shared cause or a historical relationship.</p>';}
+function replaceWorkPanel(index,slug){
+ const changed=workspaceSession?.replaceModule('work-'+index,slug);if(!changed?.valid){message(changed?.errors?.[0]?.message||'This module could not open.');document.getElementById('choose-'+index).value=work[index].slug;return;}
+ syncWork();workspaceLinker?.refresh();paintWorkspace();
+}
+
+function comparison(shown={}){const el=document.getElementById('comparison-content');if(!el)return;const [a,b]=work.map((item,index)=>({...item,parameters:shown['work-'+index]||item.parameters})),ca=workContext(a.slug),cb=workContext(b.slug),ra=Modules.get(a.slug).evaluate(a.parameters),rb=Modules.get(b.slug).evaluate(b.parameters);let text='';if(a.slug==='function-composition'&&b.slug===a.slug){const same=['a','b','c','m','n','x'].every(k=>a.parameters[k]===b.parameters[k]);text='<p class="lab-summary">'+(same?'Same input and function parameters. '+(a.parameters.order!==b.parameters.order?'Different operation orders. ':'Same operation order. '):'Input or function parameters also differ. ')+'Output A − output B = '+(ra.valid&&rb.valid?fmt(ra.output-rb.output):'unavailable')+'. '+(same&&a.parameters.order!==b.parameters.order&&ra.valid&&rb.valid&&ra.output!==rb.output?'This input is a counterexample to equality of these two composites.':'Matching sampled outputs alone do not establish equality of functions.')+'</p>';}
+P.renderInto(el,text+'<div class="table-wrap"><table><thead><tr><th>Structure</th><th>Experiment A</th><th>Experiment B</th></tr></thead><tbody>'+[['Expressive job',ca.expressive_job.join(', '),cb.expressive_job.join(', ')],['Setting',ca.definition.setting,cb.definition.setting],['Input/output types',Object.entries(ca.definition.signature).map(([k,v])=>k+': '+v).join('; '),Object.entries(cb.definition.signature).map(([k,v])=>k+': '+v).join('; ')],['Conditions',ca.definition.conditions.join(' '),cb.definition.conditions.join(' ')],['Current output',fmt(ra.output),fmt(rb.output)],['Model limit',ca.interactive.limits[0],cb.interactive.limits[0]],['History',ca.history.reader_text,cb.history.reader_text]].map(row=>'<tr><th>'+esc(row[0])+'</th><td>'+e(row[1])+'</td><td>'+e(row[2])+'</td></tr>').join('')+'</tbody></table></div><p class="fine">Juxtaposition can suggest a question. It does not certify equivalence, a shared cause or a historical relationship.</p>');}
 function openCapture(c,p){activeStudios.forEach(studio=>studio.pause?.());const r=M.evaluate(c.slug,p);if(!M.validateParams(c.slug,p).valid){message('Enter finite, supported parameters before capturing.');return;}capture={card:c,parameters:{...p}};document.getElementById('capture-context').textContent=c.title+' · '+c.revision+' · current model state will be preserved, including undefined outputs.';document.getElementById('note-text').value='';document.getElementById('capture-error').textContent='';document.getElementById('connection-target').innerHTML='<option value="">No specific card</option>'+cards.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+'</option>').join('');['mapping','preserved','counterexample','unresolved'].forEach(k=>document.getElementById('connection-'+k).value='');document.querySelector('.connection-fields').open=false;document.getElementById('capture-dialog').showModal();document.getElementById('note-text').focus();}
 function notebookPage(){const notes=notebook.list(),status=notebook.status();main.innerHTML='<div class="page-head"><div><p class="eyebrow">Your observations, in your own words</p><h1>The field notebook.</h1><p>Keep experiments and possible connections with the conditions that produced them. Personal notes remain separate from the mathematical cards.</p></div></div>'+(status.warning?'<div class="error">'+esc(status.warning)+'</div>':'')+'<div class="notes-toolbar"><button class="button" id="backup">Export JSON backup</button><button class="button secondary" id="restore">Import backup</button><button class="button secondary" id="markdown">Export Markdown</button>'+(status.recoveryAvailable?'<button class="button secondary" id="recover-notebook">Download original stored data</button>':'')+'<label class="sr-only" for="import-file">Choose a notebook JSON backup</label><input class="sr-only" type="file" id="import-file" accept=".json,application/json"></div><p class="fine">Browser storage can be cleared. Export a backup after important work. Import merges by stable entry ID; it never changes the curated corpus.</p><div id="notebook-error" role="alert"></div>'+(notes.length?notes.map(n=>noteHtml(n)).join(''):'<div class="empty"><div class="symbol" aria-hidden="true">∴</div><h2>A place for what you notice.</h2><p>Open a card, vary a condition, then choose “Keep experiment”.<br>Your first observation can be a question.</p><a class="button secondary" href="#explore">Explore an idea →</a></div>');
 document.getElementById('recover-notebook')?.addEventListener('click',()=>download('expression-atlas-recovery.json',notebook.exportRecovery(),'application/json'));document.getElementById('backup').onclick=()=>download('expression-atlas-notebook.json',notebook.exportBackup());document.getElementById('restore').onclick=()=>document.getElementById('import-file').click();document.getElementById('import-file').onchange=async ev=>{const file=ev.target.files[0];if(!file)return;if(file.size>8*1024*1024){document.getElementById('notebook-error').textContent='Backup exceeds the 8 MB import limit.';return;}let raw;try{raw=await file.text();}catch(_){document.getElementById('notebook-error').textContent='The backup could not be read. Choose an accessible JSON file.';return;}const result=notebook.importBackup(raw);if(result.ok){notebookPage();updateCount();message('Backup imported.');}else document.getElementById('notebook-error').textContent=result.error||result.errors?.join('; ')||'The backup did not pass validation. No entries were changed.';};document.getElementById('markdown').onclick=()=>download('expression-atlas-notebook.md','# Expression Atlas — personal notebook\n\n'+notes.map(n=>'## '+(n.text||'Experiment')+'\n\n'+JSON.stringify(n,null,2)).join('\n\n'),'text/markdown');main.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{deleteUndo=notebook.exportBackup();const result=notebook.remove(b.dataset.delete);if(result.ok){notebookPage();updateCount();message('Entry removed. Use Undo deletion below to recover it.');const toolbar=main.querySelector('.notes-toolbar'),undo=document.createElement('button');undo.className='button secondary';undo.textContent='Undo deletion';undo.onclick=()=>{const r=notebook.importBackup(deleteUndo);if(r.ok){deleteUndo=null;notebookPage();updateCount();}};toolbar.append(undo);}});main.querySelectorAll('[data-reopen]').forEach(b=>b.onclick=()=>reopen(b.dataset.reopen));}

@@ -52,8 +52,8 @@
   function interpolate(low, high, t) {
     return t === 0 ? low : t === 1 ? high : low * (1 - t) + high * t;
   }
-  function frame(id, title, description, body, caption, legend, compact, interactive = false) {
-    return `<figure class="visualization-frame relationship-graph${compact ? ' relationship-graph-compact' : ''}"><svg class="visual-scene" viewBox="0 0 760 420" role="${interactive ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(description)}</desc><rect width="760" height="420" rx="20" fill="${C.navy}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
+  function frame(id, title, description, body, caption, legend, compact, interactive = false, axes = null) {
+    return `<figure class="visualization-frame relationship-graph${compact ? ' relationship-graph-compact' : ''}"><svg class="visual-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 420" role="${interactive ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(description)}</desc><rect width="760" height="420" rx="20" fill="${C.navy}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
   }
   function unavailable(spec, id, compact) {
     const title = typeof spec?.title === 'string' ? spec.title : 'Relationship graph';
@@ -105,7 +105,7 @@
     body += text(R.x + R.width / 2, 381, compact ? shortLabel(xLabel, 42) : xLabel, {color:C.cyan,size:compact ? 28 : 18,anchor:'middle',fullLabel:compact ? xLabel : undefined});
     const series = Array.isArray(spec.series) ? spec.series : [];
     const legendItems = [];
-    body += `<g clip-path="url(#${id}-clip)">`;
+    body += `<g data-plot-area="true" clip-path="url(#${id}-clip)">`;
     series.forEach((item, index) => {
       if (!item || typeof item !== 'object') return;
       const stroke = color(item.color, index), label = item.label || item.id || `Relationship ${index + 1}`;
@@ -148,7 +148,15 @@
     body += text(380, 406, hint, {anchor:'middle',size:compact ? 24 : 15});
     const notes = Array.isArray(spec.notes) ? spec.notes.filter(note => typeof note === 'string' && note.trim()) : [];
     const caption = [description, ...notes].join(' ');
-    return frame(id, title, description, body, caption, legendItems.join(''), compact, draggableUsed);
+    // A shared graph may reuse these projected marks only when every declared
+    // axis and plot bound agrees. No coordinates or units are inferred from text.
+    const axes = {
+      version: 1,
+      x: {key:typeof spec.x.key === 'string' ? spec.x.key : '',min:spec.x.min,max:spec.x.max,unit:typeof spec.x.unit === 'string' ? spec.x.unit : '',label:typeof spec.x.label === 'string' && spec.x.label ? spec.x.label : typeof spec.x.key === 'string' && spec.x.key ? spec.x.key : 'Input',scale:'linear'},
+      y: {min:spec.y.min,max:spec.y.max,unit:typeof spec.y.unit === 'string' ? spec.y.unit : '',label:typeof spec.y.label === 'string' && spec.y.label ? spec.y.label : 'Result',scale:logY ? 'log1p' : 'linear'},
+      plot: {...R}
+    };
+    return frame(id, title, description, body, caption, legendItems.join(''), compact, draggableUsed, axes);
   }
   return Object.freeze({ render });
 });

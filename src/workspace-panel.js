@@ -7,7 +7,7 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(Links,Readable){
   'use strict';
   const unitName=unit=>({'1':'unitless',m2:'m²','m/s2':'m/s²',deg:'°'})[unit]||unit;
-  function markup(){return '<section class="workspace-linker" aria-labelledby="workspace-link-title"><div class="workspace-link-heading"><div><p class="eyebrow">LET ONE IDEA FEED ANOTHER</p><h2 id="workspace-link-title">Connect a quantity.</h2></div><span class="workspace-link-mode">One direction · two independent modules</span></div><p class="workspace-link-intro">Choose a quantity to drive an input in the other panel. The kind of quantity and its unit must match.</p><div class="workspace-link-fields"><label>Direction<select data-link-direction aria-label="Connection direction"><option value="forward">A → B</option><option value="reverse">B → A</option></select></label><label><span data-source-label>From A</span><select data-link-source aria-label="Source quantity"></select></label><label><span data-target-label>Into B</span><select data-link-target aria-label="Receiving input"></select></label><div class="workspace-link-actions"><button class="button" type="button" data-connect>Connect</button><button class="button secondary" type="button" data-disconnect hidden>Disconnect</button></div></div><div class="workspace-link-reading" aria-live="off"><span data-source-reading></span><span aria-hidden="true">→</span><span data-target-reading></span></div><p class="workspace-link-status" role="status" aria-live="polite" data-link-status></p><details class="workspace-link-meaning"><summary>What these quantities mean</summary><p data-source-meaning></p><p data-target-meaning></p><p>Values are checked against the receiving model. No unit conversion or clamping is applied. Editing the receiving value disconnects the link. Links last for this visit to the workbench.</p></details></section>';}
+  function markup(){return '<section class="workspace-linker" aria-labelledby="workspace-link-title"><div class="workspace-link-heading"><div><p class="eyebrow">LET ONE IDEA FEED ANOTHER</p><h2 id="workspace-link-title">Connect a quantity.</h2></div><span class="workspace-link-mode">One direction · two independent modules</span></div><p class="workspace-link-intro">Choose a quantity to drive an input in the other module. The kind of quantity and its unit must match.</p><div class="workspace-link-fields"><label>Direction<select data-link-direction aria-label="Connection direction"><option value="forward">A → B</option><option value="reverse">B → A</option></select></label><label><span data-source-label>From A</span><select data-link-source aria-label="Source quantity"></select></label><label><span data-target-label>Into B</span><select data-link-target aria-label="Receiving input"></select></label><div class="workspace-link-actions"><button class="button" type="button" data-connect>Connect</button><button class="button secondary" type="button" data-disconnect hidden>Disconnect</button></div></div><div class="workspace-link-reading" aria-live="off"><span data-source-reading></span><span aria-hidden="true">→</span><span data-target-reading></span></div><p class="workspace-link-status" role="status" aria-live="polite" data-link-status></p><details class="workspace-link-meaning"><summary>What these quantities mean</summary><p data-source-meaning></p><p data-target-meaning></p><p>Values are checked against the receiving model. No unit conversion or clamping is applied. Editing the receiving value disconnects the link. Links last for this visit to the workbench.</p></details></section>';}
   function mount(host,options){
     const element=host.matches?.('.workspace-linker')?host:host.querySelector('.workspace-linker');
     if(!element)throw new TypeError('The workspace connection panel is missing.');
@@ -16,7 +16,7 @@
     const pacer=Readable.createPacer();
     const session=Links.createSession({getSlots:options.getSlots,apply:(id,parameters)=>{
       const slot=options.getSlots().find(item=>item.id===id);
-      return slot?.controller?.applyParameters(parameters)||{valid:false,errors:[{message:'The receiving playground is unavailable.'}]};
+      return slot?.controller?.applyParameters(parameters)||{valid:false,errors:[{message:'The receiving module is unavailable.'}]};
     }});
     function endpoints(){const slots=options.getSlots();return direction.value==='reverse'?[slots[1],slots[0]]:[slots[0],slots[1]];}
     function selected(){
@@ -48,18 +48,18 @@
       element.dataset.linkState=state.phase;
       connect.hidden=state.phase!=='idle';disconnect.hidden=state.phase==='idle';connect.disabled=!candidate.valid;
       let status;
-      if(state.phase==='linked')status='Connected. '+(target?.label||'The receiving panel')+' follows '+(source?.label||'the source panel')+'. Edit the receiving value to disconnect.';
+      if(state.phase==='linked')status='Connected. '+(target?.label||'The receiving module')+' follows '+(source?.label||'the source module')+'. Edit the receiving value to disconnect.';
       else if(state.phase==='blocked')status='Link paused: '+state.reason+' Last receiving value kept. It will resume when the value is valid.';
       else if(!candidate.valid)status=candidate.reason;
       else if(state.code&&state.code!=='idle'&&state.reason)status=state.reason;
-      else status=candidate.valid?'Ready to connect. Both panels stay independent until you choose Connect.':candidate.reason;
+      else status=candidate.valid?'Ready to connect. Both modules stay independent until you choose Connect.':candidate.reason;
       Readable.writeText(find('[data-link-status]'),status);
       Readable.writeText(find('[data-source-meaning]'),sourcePort?'From '+source.label+': '+(sourcePort.description||sourcePort.label+' · '+unitName(sourcePort.unit)):'This module declares no source quantities.');
       Readable.writeText(find('[data-target-meaning]'),targetPort?'Into '+target.label+': '+(targetPort.description||targetPort.label+' · '+unitName(targetPort.unit)):'This module declares no receiving inputs.');
       for(const slot of options.getSlots())if(slot.indicator){
         slot.indicator.hidden=state.phase==='idle';slot.indicator.dataset.linkPhase=state.phase;
         const receiving=slot.id===state.connection?.targetSlotId;
-        Readable.writeText(slot.indicator,state.phase==='blocked'?'Link paused · last receiving value kept':receiving?'Following '+(source?.label||'source')+' · '+(sourcePort?.label||'quantity')+' → '+(targetPort?.label||'input'):'Sending to '+(target?.label||'receiving panel')+' · '+(sourcePort?.label||'quantity'));
+        Readable.writeText(slot.indicator,state.phase==='blocked'?'Link paused · last receiving value kept':receiving?'Following '+(source?.label||'source')+' · '+(sourcePort?.label||'quantity')+' → '+(targetPort?.label||'input'):'Sending to '+(target?.label||'receiving module')+' · '+(sourcePort?.label||'quantity'));
       }
       const stateKey=state.phase+'|'+state.code,settled=source?.motion==='paused'&&target?.motion==='paused';
       if(pacer.take({force:force||stateKey!==lastState,settled})){
@@ -109,7 +109,7 @@
     const changeSource=()=>{session.disconnect('Source quantity changed. Choose Connect to start the new link.');populate(true);paint(true);};
     const changeTarget=()=>{session.disconnect('Receiving input changed. Choose Connect to start the new link.');paint(true);};
     const start=()=>{session.connect(descriptor());paint(true);options.onChange?.();};
-    const stop=()=>{session.disconnect('Disconnected. Both panels are independent.');paint(true);options.onChange?.();};
+    const stop=()=>{session.disconnect('Disconnected. Both modules are independent.');paint(true);options.onChange?.();};
     const events=[[direction,'change',changeDirection],[sourceSelect,'change',changeSource],[targetSelect,'change',changeTarget],[connect,'click',start],[disconnect,'click',stop]];
     for(const[node,event,handler]of events)node.addEventListener(event,handler);
     refresh();

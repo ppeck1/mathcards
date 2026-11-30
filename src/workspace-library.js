@@ -58,7 +58,7 @@
       try{
         const result=await options.onRestore(workspace);if(disposed)return;
         if(result?.ok!==true)report(result?.error||'The workspace could not be restored.',true);
-        else report('Workspace restored. Both panels are paused.');
+        else report('Workspace restored. Both modules are paused.');
       }catch(error){if(!disposed)report(error.message||'The workspace could not be restored.',true);}
       finally{if(!disposed){restoring=false;refresh();}}
     }
