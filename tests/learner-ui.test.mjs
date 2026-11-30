@@ -27,8 +27,16 @@ test('connections link readable card titles and keep review metadata out of the 
 
 test('initial Workbench choices differ and Notebook import has an accessible label',()=>{
  const declaration=source.match(/let work=(\[[^;]+);/)[1],context={M:{defaults:slug=>({module:slug})}};vm.runInContext('globalThis.choices='+declaration,vm.createContext(context));assert.deepEqual(Array.from(context.choices,c=>c.slug),['function-composition','linear-model']);
- const nodes=new Map(),main={innerHTML:'',querySelectorAll:()=>[]},notebookContext={main,notebook:{list:()=>[],status:()=>({})},esc,document:{getElementById(id){if(!nodes.has(id))nodes.set(id,{addEventListener(){}});return nodes.get(id);}}};
- vm.runInContext(actual('notebookPage','noteHtml'),vm.createContext(notebookContext));notebookContext.notebookPage();assert.match(main.innerHTML,/<label[^>]*for="import-file"[^>]*>Choose a notebook JSON backup<\/label>/);assert.match(main.innerHTML,/<input[^>]*type="file"[^>]*id="import-file"/);
+ const View=require('../src/notebook-view.js'),nodes=new Map();
+ const doc={activeElement:null,body:{},createElement:()=>({})};
+ const node=()=>({textContent:'',hidden:false,dataset:{},addEventListener(){},removeEventListener(){}});
+ const element={ownerDocument:doc,querySelector(selector){if(!nodes.has(selector))nodes.set(selector,node());return nodes.get(selector);}};
+ const main={innerHTML:'',querySelector:()=>element};
+ const book={list:()=>[],status:()=>({}),compatibility:()=>({replayable:true})};
+ const view=View.mount(main,{notebook:book,cards:[],download(){}});
+ assert.match(main.innerHTML,/<label[^>]*for="import-file"[^>]*>Choose a notebook JSON backup<\/label>/);
+ assert.match(main.innerHTML,/<input[^>]*type="file"[^>]*tabindex="-1"[^>]*id="import-file"/);
+ view.destroy();
  const workbench=actual('workbench','replaceWorkPanel');
  assert.ok(workbench.indexOf('class="work-shared"')>=0);
  assert.ok(workbench.indexOf('class="work-shared"')<workbench.indexOf('WorkspaceLibrary.markup()'));

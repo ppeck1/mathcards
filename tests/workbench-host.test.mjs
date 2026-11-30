@@ -182,6 +182,7 @@ test('route cleanup captures both module views before destroying the shared host
     },
     headerSearch: { close() {} },
     subjectController: null,
+    notebookController: null,
     indexController: null,
     searchController: null,
     atlasController: null,

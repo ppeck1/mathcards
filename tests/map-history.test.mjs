@@ -13,7 +13,7 @@ const atlas=Explorer.create({cards,sources});
 // explorer controller. Only the browser DOM/history and unrelated pages are faked.
 function appNavigationSource(){
   const atlasStart=source.indexOf('function atlasPage('),atlasEnd=source.indexOf('\nfunction missing(',atlasStart);
-  const routeStart=source.indexOf('function route('),routeEnd=source.indexOf("\ndocument.getElementById('cancel-capture')",routeStart);
+  const routeStart=source.indexOf('function restoreRouteFocus('),routeEnd=source.indexOf("\ndocument.getElementById('cancel-capture')",routeStart);
   const eventsStart=source.indexOf("window.addEventListener('hashchange',route);"),eventsEnd=source.lastIndexOf('\n})();');
   assert.ok(atlasStart>=0&&atlasEnd>atlasStart&&routeStart>=0&&routeEnd>routeStart&&eventsStart>=0&&eventsEnd>eventsStart,'Application navigation entry points remain identifiable');
   return source.slice(atlasStart,atlasEnd)+'\n'+source.slice(routeStart,routeEnd)+'\n'+source.slice(eventsStart,eventsEnd);
@@ -57,7 +57,7 @@ function browserFixture(t,initialHash='#atlas'){
     forward(){return travel(cursor+1);}
   };
   const context={
-    main,location,history,atlasController:null,
+    main,location,history,atlasController:null,capture:null,
     document:{title:'',querySelectorAll:()=>[],getElementById:()=>new Element()},
     window:{scrollTo(){},addEventListener(name,listener){if(!events.has(name))events.set(name,new Set());events.get(name).add(listener);}},
     updateCount(){},

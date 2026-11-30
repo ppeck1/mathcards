@@ -34,6 +34,12 @@ graph sliders support arrows, Home/End and Page Up/Down. See the
 keyboard, contrast, state and offline checks. Physical-device and screen-reader
 speech review remain open.
 
+Atlas, Index and Notebook now support bounded keyboard browsing with stable
+focus, shorter result/shortcut Tab paths and safe private-note controls. The
+same mathematical data and shared playground remain in place. Scope and remaining
+manual review are tracked in the [reference navigation matrix](docs/REFERENCE_KEYBOARD_MATRIX.md)
+and [validation record](docs/REFERENCE_KEYBOARD_VALIDATION.md).
+
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
 shape or graph. This local branch prepares unreleased 0.34.0 with **367 draft cards**:

@@ -874,6 +874,10 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 .demo-kicker, .demo-kicker span, .demo-footer, .demo-footer a { font-size: 11px; }
 .demo-kicker span:first-child, .demo-footer { color: #b9c9c2; }
 
+/* A route may replace the focused content; its heading is the fallback target. */
+#main h1[tabindex="-1"]:focus { outline: 3px solid #477d5b; outline-offset: 4px; border-radius: 2px; }
+@media (forced-colors: active) { #main h1[tabindex="-1"]:focus { outline-color: Highlight; } }
+
 .explore-browser {
   margin-top: 38px;
 }
@@ -2146,6 +2150,29 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 @media(max-width:850px) { .workspace-restore-row { grid-template-columns: minmax(0,1fr); } .workspace-library-actions { align-items: start; } }
 @media(max-width:600px) { .workspace-library { padding: 18px 16px; } .workspace-save-row { grid-template-columns: minmax(0,1fr); gap: 12px; } .workspace-save-row>.button { justify-self: start; } .workspace-library-actions .button { min-width: 120px; } }
 
+/* Notebook feedback and programmatic focus; storage is independent of this view. */
+[data-notebook-view] [hidden] {
+  display: none;
+}
+[data-notebook-view] [tabindex='-1']:focus {
+  outline: 3px solid #477d5b;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.notebook-feedback:empty {
+  margin: 0;
+}
+.note-compatibility {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #52644d;
+}
+@media (forced-colors: active) {
+  [data-notebook-view] [tabindex='-1']:focus {
+    outline-color: Highlight;
+  }
+}
+
 /* Dedicated illustrations retain their own aspect ratio at every card width. */
 .cards .card-tile { display: flex; flex-direction: column; }
 .cards .tile-art { height: auto; min-height: 0; aspect-ratio: 360 / 262; padding-top: 30px; background: #101e2b; overflow: hidden; border-right: 0; border-bottom: 1px solid #294352; }
@@ -2186,6 +2213,8 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 @media(max-width:900px){.atlas-layout{grid-template-columns:220px minmax(0,1fr);gap:18px}.atlas-focus>header{padding:22px}.atlas-focus h2{font-size:32px}.atlas-neighborhood figcaption{gap:9px 16px;padding:12px 16px}.atlas-place>div{grid-template-columns:1fr}.atlas-relation{padding:16px}.atlas-intro{display:block}.atlas-intro>a{display:inline-block;margin-top:18px}.atlas-toolbar{align-items:start}.atlas-toolbar label{display:block}.atlas-toolbar select{display:block;margin-top:7px;min-width:230px}}
 @media(max-width:680px){.atlas-intro{padding-top:5px}.atlas-intro h1{letter-spacing:-1.2px;font-size:45px}.atlas-intro p:not(.eyebrow){font-size:15px}.atlas-scope{font-size:11px}.atlas-field-filters{gap:7px;padding:16px 0}.atlas-field-filters button{padding:8px 10px;font-size:10px;gap:5px}.atlas-field-filters button>span{font-size:15px;width:16px}.atlas-field-filters button small{font-size:9px}.atlas-toolbar{display:block;margin:18px 0}.atlas-toolbar label{font-size:11px}.atlas-toolbar select{width:100%;font-size:13px;min-width:0}.atlas-toolbar p{font-size:10px}.atlas-layout{display:flex;flex-direction:column;gap:23px}.atlas-index{order:2;width:100%;padding:17px 12px}.atlas-focus{order:1;width:100%}.atlas-concept-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}.atlas-concept-list button{grid-template-columns:24px minmax(0,1fr);padding:10px 5px;gap:5px}.atlas-concept-list button>span:last-child{display:none}.atlas-concept-list strong{font-size:11px}.atlas-concept-list small{font-size:8px}.atlas-index-symbol{font-size:20px}.atlas-index h2{font-size:22px}.atlas-focus>header{padding:22px 18px}.atlas-focus h2{font-size:31px}.atlas-focus>header>p{font-size:13px}.atlas-focus-tags{gap:5px}.atlas-field-tag{font-size:8px}.atlas-neighborhood svg{min-height:215px}.atlas-neighborhood figcaption{font-size:9px;gap:6px 15px}.atlas-neighborhood figcaption>span:last-child{flex-basis:100%}.atlas-place{padding:23px 1px 18px}.atlas-place>p{font-size:13px}.atlas-place h3,.atlas-relations>h3{font-size:25px}.atlas-relation{padding:16px}.atlas-relation-direction{font-size:11px!important}.atlas-relation-heading{gap:7px}.atlas-relation>p{font-size:12px}.atlas-relation-actions{gap:11px}.atlas-relation-actions button,.atlas-relation-actions a{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.concept-atlas *{scroll-behavior:auto}}
+
+.atlas-shortcut-help{font-size:12px;line-height:1.6;color:#526747;margin:0 6px 14px}
 
 .atlas-landscape{margin:0;border:1px solid #bccbbb;border-radius:14px;overflow:hidden;background:#f4f1e7}
 .atlas-landscape-svg{display:block;width:100%;height:auto;aspect-ratio:3/2;font-family:system-ui,sans-serif;touch-action:pan-y;user-select:none}
@@ -2315,6 +2344,7 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 .world-connections .atlas-intro{padding-top:5px}
 .world-connections .atlas-intro h1{font-size:40px}
 .atlas-explorer button:focus-visible,.atlas-explorer summary:focus-visible,.atlas-explorer select:focus-visible,.atlas-explorer input:focus-visible,.atlas-explorer a:focus-visible{outline:3px solid #a47d38;outline-offset:3px}
+.world-area-panel h2:focus{outline:3px solid #476e5d;outline-offset:4px;border-radius:2px}
 @media(min-width:761px){.world-map-surface{position:sticky;top:12px}}
 @media(max-width:1000px){.world-layout{grid-template-columns:minmax(0,1fr) 250px;gap:14px}.world-area-panel{padding:17px 14px}}
 @media(max-width:760px){.atlas-explorer{margin-top:0}.world-head{margin-bottom:8px}.world-head h1{font-size:29px}.world-mode-switch{gap:5px;margin-bottom:9px}.world-mode-switch>button{font-size:11px;min-height:44px;padding:7px 10px}.world-mode-switch>a{font-size:10px}.world-layout{grid-template-columns:1fr;gap:12px}.world-map-canvas .atlas-landscape-svg{height:60svh;min-height:220px;max-height:620px}.world-area-panel{padding:16px}.world-area-panel h2{font-size:26px}.world-topic-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.world-topic-choice{margin:0}.world-region-index{grid-template-columns:1fr 1fr;gap:0 13px}.world-locator{bottom:69px;width:68px;height:47px}.world-camera-tools{right:7px;top:7px}.world-navigation{width:100%;grid-template-columns:1fr}.world-search-results{width:calc(100vw - 40px);max-width:calc(100vw - 40px);left:0;right:auto}.world-find>summary{padding:12px 10px;font-size:11px}}
@@ -2339,6 +2369,8 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
   .world-overview-key .world-territory-count{font:600 12px/1.4 ui-monospace,Consolas,monospace;color:#526747;font-variant-numeric:tabular-nums}
   .world-map[data-world-overview=true] .world-map-status{font-size:11px}
 }
+
+.world-map-keyboard-help{font-size:12px;line-height:1.6;color:#526747;margin:10px 2px 0}
 
 .math-index { color: #29483e; margin-top: -15px; }
 .index-heading { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 12px; }
@@ -2373,13 +2405,14 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 .index-symbol-grid button:hover { background: #dceac9; border-color: #9dbb81; }
 .index-symbol-grid button[aria-pressed=true] { background: #2d5545; border-color: #2d5545; color: #fffef6; }
 .index-symbol-grid button[aria-pressed=true] small { color: #d7e7c5; }
-.index-symbol-catalog > summary:focus-visible,.index-detail:focus-visible { outline: 3px solid #b67f47; outline-offset: 3px; }
+.index-symbol-catalog > summary:focus-visible,.index-detail:focus-visible { outline: 3px solid #477d5b; outline-offset: 3px; }
 @media(max-width:680px) { .index-symbol-catalog > summary { display: grid; grid-template-columns: 12px minmax(0,1fr); gap: 2px 9px; padding: 12px; } .index-symbol-catalog > summary::before { grid-row: 1/3; } .index-symbol-total { grid-column: 2; } .index-symbol-preview { display: none; } .index-symbol-groups { padding: 0 12px 14px; max-height: 52vh; } .index-symbol-help { margin-inline: 12px; } .index-symbol-grid { gap: 7px; } .index-symbol-grid button { padding: 8px 11px; } }
 .index-letters { display: flex; gap: 4px; flex-wrap: wrap; margin: 15px 0; }
 .index-letters[hidden] { display: none; }
 .index-letters button { font: inherit; font-size: 11px; border: 1px solid #d5dfcc; border-radius: 5px; color: #4d6349; background: #fffef8; padding: 7px 9px; cursor: pointer; }
 .index-letters button[aria-pressed=true] { background: #dfebcc; color: #335a36; border-color: #abc18e; }
 .index-result-status { font-size: 11px; color: #4d6349; margin: 17px 0; }
+.index-keyboard-help { font-size: 12px; color: #4d6349; line-height: 1.7; margin: 12px 0; }
 .index-layout { display: grid; grid-template-columns: minmax(240px,320px) minmax(0,1fr); align-items: start; gap: 24px; }
 .index-entry-list { padding: 12px; border: 1px solid #d9e2d1; border-radius: 13px; background: #eef2e7; max-height: 73vh; overflow-y: auto; scrollbar-width: thin; }
 .index-entry { display: grid; grid-template-columns: 45px minmax(0,1fr) 20px; gap: 10px; align-items: center; width: 100%; font: inherit; text-align: left; color: #3d604c; border: 1px solid transparent; padding: 11px 8px; border-radius: 8px; background: transparent; cursor: pointer; }
@@ -2420,10 +2453,10 @@ main:has(>.page-head-compact)>.breadcrumb{margin-bottom:14px}
 .index-empty { border: 1px solid #d6e1ca; padding: 30px; border-radius: 12px; background: #fffef8; }
 .index-empty h2 { font: 29px Georgia,serif; margin: 0 0 14px; }
 .index-empty p, .index-list-empty { color: #4d6349; font-size: 13px; line-height: 1.8; }
-.math-index button:focus-visible, .math-index select:focus-visible, .math-index input:focus-visible, .math-index a:focus-visible { outline: 3px solid #b67f47; outline-offset: 3px; }
+.math-index button:focus-visible, .math-index select:focus-visible, .math-index input:focus-visible, .math-index a:focus-visible { outline: 3px solid #477d5b; outline-offset: 3px; }
 @media (min-width:1000px) { .index-entry-list { position: sticky; top: 20px; } }
 @media (max-width:900px) { .index-layout { grid-template-columns: 245px minmax(0,1fr); gap: 18px; } .index-definition { padding: 25px 22px; } .index-browse > span { flex-basis: 100%; margin: 6px 0 0; } }
-@media (max-width:680px) { .index-heading { display: block; } .index-heading h1 { font-size: 41px; } .index-heading > a { display: inline-block; margin: 0; } .index-search-controls { grid-template-columns: 1fr; gap: 13px; } .index-layout { display: flex; flex-direction: column; } .index-entry-list { order: 2; width: 100%; max-height: 380px; } .index-detail { order: 1; width: 100%; min-width: 0; } .index-definition { padding: 24px 20px; } .index-definition-text { font-size: 15px; } .index-definition-symbols { padding: 13px 16px; } .index-definition-symbols span { font-size: 27px; } .index-browse > button { min-height: 42px; } }
+@media (max-width:680px) { .index-heading { display: block; } .index-heading h1 { font-size: 41px; } .index-heading > a { display: inline-block; margin: 0; } .index-search-controls { grid-template-columns: 1fr; gap: 13px; } .index-layout { display: flex; flex-direction: column; } .index-entry-list { order: 1; width: 100%; max-height: 380px; } .index-detail { order: 2; width: 100%; min-width: 0; } .index-definition { padding: 24px 20px; } .index-definition-text { font-size: 15px; } .index-definition-symbols { padding: 13px 16px; } .index-definition-symbols span { font-size: 27px; } .index-browse > button { min-height: 42px; } }
 
 .index-example{max-width:100%;overflow-x:auto}
 
@@ -31343,6 +31376,393 @@ globalThis.AtlasCatalog = JSON.parse("{\"build_version\":\"0.34.0\",\"cards\":[{
     };
   }
   return Object.freeze({ createNotebook, schemaVersion: VERSION, storageKey: KEY, statuses: STATUSES.slice() });
+});
+
+/* Notebook presentation and focus lifecycle. Saved records and replay checks
+   remain owned by notebook.js and the application host. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.AtlasNotebookView = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const MAX_BYTES = 8 * 1024 * 1024;
+  const escape = value =>
+    String(value ?? '').replace(
+      /[&<>"']/g,
+      character =>
+        ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[character]
+    );
+  const emptyMarkup =
+    '<div class="empty"><div class="symbol" aria-hidden="true">∴</div><h2>A place for what you notice.</h2><p>Open a card, vary a condition, then choose “Keep experiment”.<br>Your first observation can be a question.</p><a class="button secondary" href="#explore">Explore an idea →</a></div>';
+
+  function noteMarkup(note, { cards, notebook }) {
+    const snapshot = note.snapshot,
+      card = cards.find(item => item.id === snapshot?.card_id);
+    const title = card?.title || 'Saved experiment',
+      compatibility = notebook.compatibility(note);
+    const heading = 'notebook-note-' + encodeURIComponent(note.id),
+      reason = heading + '-compatibility';
+    const observation =
+      note.text || note.observation || 'Experiment saved without a written observation.';
+    const context = title + (observation ? ' · ' + observation.slice(0, 80) : '');
+    return (
+      '<article class="note" data-notebook-note="' +
+      escape(note.id) +
+      '" aria-labelledby="' +
+      escape(heading) +
+      '">' +
+      '<span class="badge">' +
+      escape(note.status.replace(/_/g, ' ').toUpperCase()) +
+      '</span>' +
+      '<h2 id="' +
+      escape(heading) +
+      '" tabindex="-1" data-notebook-note-heading>' +
+      escape(title) +
+      '</h2>' +
+      '<p class="note-text">' +
+      escape(observation) +
+      '</p>' +
+      '<p class="note-meta">' +
+      escape(note.created_at || note.created) +
+      ' · ' +
+      escape(snapshot?.content_revision) +
+      ' · model ' +
+      escape(snapshot?.model_version) +
+      '</p>' +
+      (!compatibility.replayable
+        ? '<p class="note-compatibility" id="' +
+          escape(reason) +
+          '">' +
+          escape(compatibility.reason) +
+          '</p>'
+        : '') +
+      (note.connection
+        ? '<details><summary class="fine">Possible connection</summary><p class="note-text">' +
+          [
+            note.connection.role_mapping,
+            note.connection.preserved_features,
+            note.connection.counterexample_attempt,
+            note.connection.unresolved_conditions
+          ]
+            .map(escape)
+            .join('<br>') +
+          '</p></details>'
+        : '') +
+      '<details><summary class="fine">Preserved experiment state</summary><pre class="formal-tex">' +
+      escape(JSON.stringify(snapshot, null, 2)) +
+      '</pre></details>' +
+      '<div class="actions" style="margin-top:15px"><button class="button secondary small" data-reopen="' +
+      escape(note.id) +
+      '"' +
+      (compatibility.replayable
+        ? ' aria-label="' + escape('Reopen experiment: ' + context) + '">Reopen experiment'
+        : ' disabled aria-describedby="' + escape(reason) + '">Saved revision unavailable') +
+      '</button><button class="button danger small" data-delete="' +
+      escape(note.id) +
+      '" aria-label="' +
+      escape('Delete entry: ' + context) +
+      '">Delete entry</button></div></article>'
+    );
+  }
+
+  function markup() {
+    return (
+      '<section data-notebook-view aria-labelledby="notebook-title"><div class="page-head"><div><p class="eyebrow">Your observations, in your own words</p><h1 id="notebook-title" tabindex="-1">The field notebook.</h1><p>Keep experiments and possible connections with the conditions that produced them. Personal notes remain separate from the mathematical cards.</p></div></div>' +
+      '<p class="notebook-warning error" data-notebook-warning hidden></p>' +
+      '<div class="notes-toolbar" role="group" aria-label="Notebook backups"><button class="button" id="backup">Export JSON backup</button><button class="button secondary" id="restore">Import backup</button><button class="button secondary" id="markdown">Export Markdown</button><button class="button secondary" id="recover-notebook" hidden>Download original stored data</button><button class="button secondary" id="undo-notebook-delete" hidden>Undo deletion</button>' +
+      '<label class="sr-only" for="import-file">Choose a notebook JSON backup</label><input class="sr-only" type="file" tabindex="-1" id="import-file" accept=".json,application/json"></div>' +
+      '<p class="fine">Browser storage can be cleared. Export a backup after important work. Import merges by stable entry ID; it never changes the curated corpus.</p>' +
+      '<p class="fine notebook-feedback" id="notebook-status" role="status" aria-live="polite" aria-atomic="true"></p><p class="notebook-feedback" id="notebook-error" role="alert" aria-atomic="true"></p>' +
+      '<div data-notebook-notes></div></section>'
+    );
+  }
+
+  function mount(host, options) {
+    const { notebook, cards, download } = options;
+    if (!notebook || !Array.isArray(cards) || typeof download !== 'function')
+      throw new TypeError('Notebook presentation needs records, cards and a download callback.');
+    host.innerHTML = markup();
+    const element = host.querySelector('[data-notebook-view]'),
+      find = selector => element.querySelector(selector);
+    const doc = element.ownerDocument,
+      list = find('[data-notebook-notes]'),
+      picker = find('#import-file'),
+      importButton = find('#restore'),
+      undo = find('#undo-notebook-delete');
+    const rendered = new Map();
+    let disposed = false,
+      undoBackup = null,
+      deletedId = null,
+      generation = 0,
+      importFocusPending = false,
+      showingEmpty = false;
+    const focus = target => {
+      if (!disposed && target && !target.hidden && !target.disabled)
+        target.focus({ preventScroll: false });
+    };
+    const noteHeading = id => rendered.get(id)?.node.querySelector('[data-notebook-note-heading]');
+    const firstHeading = () =>
+      rendered.values().next().value?.node.querySelector('[data-notebook-note-heading]') ||
+      find('#notebook-title');
+    function report(text, error = false) {
+      if (disposed) return;
+      find('#notebook-status').textContent = error ? '' : text;
+      find('#notebook-error').textContent = error ? text : '';
+      find('#notebook-error').className = 'notebook-feedback' + (error ? ' error' : '');
+      options.onMessage?.(text);
+    }
+    function refresh() {
+      if (disposed) return;
+      const notes = notebook.list(),
+        ids = new Set(notes.map(note => note.id)),
+        status = notebook.status();
+      // Unchanged notes keep their actual nodes, disclosure state and focus.
+      // The notebook admits immutable IDs; importing a conflicting note fails
+      // in notebook.js before presentation changes.
+      for (const [id, entry] of rendered)
+        if (!ids.has(id)) {
+          entry.node.remove();
+          rendered.delete(id);
+        }
+      if (!notes.length) {
+        if (!showingEmpty) list.innerHTML = emptyMarkup;
+        showingEmpty = true;
+        rendered.clear();
+      } else {
+        if (showingEmpty) list.replaceChildren();
+        showingEmpty = false;
+        for (const note of notes) {
+          const html = noteMarkup(note, { cards, notebook }),
+            previous = rendered.get(note.id);
+          if (previous?.html === html) continue;
+          const wrapper = doc.createElement('div');
+          wrapper.innerHTML = html;
+          const node = wrapper.firstElementChild;
+          if (previous) previous.node.replaceWith(node);
+          else list.append(node);
+          rendered.set(note.id, { html, node });
+        }
+      }
+      const warning = find('[data-notebook-warning]');
+      warning.hidden = !status.warning;
+      warning.textContent = status.warning || '';
+      find('#recover-notebook').hidden = !status.recoveryAvailable;
+      undo.hidden = !undoBackup;
+    }
+    function clearUndo() {
+      undoBackup = null;
+      deletedId = null;
+      undo.hidden = true;
+    }
+    function removeNote(button) {
+      const ownsFocus = doc.activeElement === button;
+      try {
+        const backup = notebook.exportBackup(),
+          result = notebook.remove(button.dataset.delete);
+        if (!result.ok) {
+          report(result.error || 'The entry could not be deleted.', true);
+          return;
+        }
+        undoBackup = backup;
+        deletedId = button.dataset.delete;
+        refresh();
+        options.onChange?.();
+        report(
+          result.warning ||
+            'Entry removed. Undo deletion is available until another import or you leave the notebook.'
+        );
+        if (ownsFocus) focus(undo);
+      } catch (error) {
+        report(error.message || 'The entry could not be deleted.', true);
+      }
+    }
+    function undoDeletion() {
+      if (disposed || !undoBackup) return;
+      const ownsFocus = doc.activeElement === undo;
+      try {
+        // Merge restores the deleted immutable record without replacing notes
+        // added since the deletion. The storage layer rejects ID conflicts.
+        const result = notebook.importBackup(undoBackup);
+        if (!result.ok) {
+          report(result.error || 'Deletion could not be undone.', true);
+          return;
+        }
+        const id = deletedId;
+        clearUndo();
+        refresh();
+        options.onChange?.();
+        report(result.warning || 'Deletion undone.');
+        if (ownsFocus) focus(noteHeading(id) || firstHeading());
+      } catch (error) {
+        report(error.message || 'Deletion could not be undone.', true);
+      }
+    }
+    function returnImportFocus(wanted, target) {
+      const active = doc.activeElement;
+      if (
+        wanted &&
+        !disposed &&
+        (active === importButton || active === picker || active === doc.body)
+      )
+        focus(target);
+    }
+    const openImport = () => {
+      if (disposed) return;
+      generation++;
+      importFocusPending = doc.activeElement === importButton;
+      try {
+        picker.click();
+      } catch (error) {
+        report(error.message || 'The file picker could not open.', true);
+        importFocusPending = false;
+      }
+    };
+    const cancelImport = () => {
+      if (disposed) return;
+      generation++;
+      const wanted = importFocusPending || doc.activeElement === picker;
+      importFocusPending = false;
+      picker.value = '';
+      returnImportFocus(wanted, importButton);
+    };
+    async function importSelected() {
+      if (disposed) return;
+      const file = picker.files?.[0],
+        wanted = importFocusPending || doc.activeElement === picker,
+        ticket = ++generation;
+      importFocusPending = false;
+      if (!file) {
+        returnImportFocus(wanted, importButton);
+        return;
+      }
+      if (file.size > MAX_BYTES) {
+        report('Backup exceeds the 8 MB import limit.', true);
+        picker.value = '';
+        returnImportFocus(wanted, importButton);
+        return;
+      }
+      let imported = false,
+        importedId = null;
+      try {
+        const raw = await file.text();
+        if (disposed || ticket !== generation) return;
+        let backup;
+        try {
+          backup = JSON.parse(raw);
+        } catch (_) {
+          report('Choose a valid notebook JSON backup. No entries were changed.', true);
+          return;
+        }
+        const previousIds = new Set(notebook.list().map(note => note.id));
+        const result = notebook.importBackup(backup);
+        if (disposed) return;
+        if (!result.ok) {
+          report(
+            result.error ||
+              result.errors?.join('; ') ||
+              'The backup did not pass validation. No entries were changed.',
+            true
+          );
+          return;
+        }
+        clearUndo();
+        refresh();
+        importedId = notebook.list().find(note => !previousIds.has(note.id))?.id;
+        options.onChange?.();
+        report(result.warning || 'Backup imported.');
+        imported = true;
+      } catch (_) {
+        if (!disposed && ticket === generation)
+          report('The backup could not be read. Choose an accessible JSON file.', true);
+      } finally {
+        if (!disposed && ticket === generation) {
+          picker.value = '';
+          returnImportFocus(
+            wanted,
+            imported ? noteHeading(importedId) || firstHeading() : importButton
+          );
+        }
+      }
+    }
+    function exportFile(kind) {
+      if (disposed) return;
+      try {
+        if (kind === 'json')
+          download('expression-atlas-notebook.json', notebook.exportBackup(), 'application/json');
+        else if (kind === 'recovery') {
+          const raw = notebook.exportRecovery();
+          if (raw === null) return;
+          download('expression-atlas-recovery.json', raw, 'application/json');
+        } else
+          download(
+            'expression-atlas-notebook.md',
+            '# Expression Atlas — personal notebook\n\n' +
+              notebook
+                .list()
+                .map(
+                  note =>
+                    '## ' + (note.text || 'Experiment') + '\n\n' + JSON.stringify(note, null, 2)
+                )
+                .join('\n\n'),
+            'text/markdown'
+          );
+        report(
+          kind === 'recovery'
+            ? 'Original stored notebook data downloaded.'
+            : kind === 'json'
+              ? 'JSON backup exported.'
+              : 'Markdown exported.'
+        );
+      } catch (error) {
+        report(error.message || 'The notebook could not be exported.', true);
+      }
+    }
+    const activateNote = event => {
+      if (disposed) return;
+      const button = event.target.closest?.('[data-delete],[data-reopen]');
+      if (!button || !list.contains(button) || button.disabled) return;
+      if (Object.hasOwn(button.dataset, 'delete')) removeNote(button);
+      else {
+        const compatibility = notebook.compatibility(button.dataset.reopen);
+        if (!compatibility.replayable)
+          report(
+            compatibility.reason || 'This saved experiment cannot reopen in the installed release.',
+            true
+          );
+        else options.onReopen?.(button.dataset.reopen);
+      }
+    };
+    const events = [
+      [list, 'click', activateNote],
+      [undo, 'click', undoDeletion],
+      [importButton, 'click', openImport],
+      [picker, 'change', importSelected],
+      [picker, 'cancel', cancelImport],
+      [find('#backup'), 'click', () => exportFile('json')],
+      [find('#markdown'), 'click', () => exportFile('markdown')],
+      [find('#recover-notebook'), 'click', () => exportFile('recovery')]
+    ];
+    for (const [node, event, handler] of events) node.addEventListener(event, handler);
+    refresh();
+    return Object.freeze({
+      refresh,
+      destroy() {
+        if (disposed) return;
+        disposed = true;
+        generation++;
+        rendered.clear();
+        for (const [node, event, handler] of events) node.removeEventListener(event, handler);
+      }
+    });
+  }
+  return Object.freeze({ markup, noteMarkup, mount });
 });
 
 (function (root, factory) {
@@ -74503,18 +74923,29 @@ return freeze(data);
       const normalized=normalize(state),{selected,visible,field}=normalized,id='concept-atlas-'+String(state.id||'main').replace(/[^A-Za-z0-9_-]/g,'-');
       const relations=selected?neighbors(selected.slug):[];
       const preparation=relations.filter(edge=>edge.kind==='prerequisite'),connections=relations.filter(edge=>edge.kind==='connection');
-      return '<section class="concept-atlas" aria-labelledby="'+id+'-title"><header class="atlas-intro"><div><p class="eyebrow">FOLLOW THE RELATIONSHIPS</p><h1 id="'+id+'-title">A map to think with.</h1><p>Find an idea’s mathematical neighborhood. Follow the rules it uses, the questions it answers, and the connections worth exploring next.</p></div><a class="text-link" href="#explore/section/cards">Browse the cards →</a></header><p class="atlas-scope">This introductory map covers the '+nodes.length+' cards in this edition. Field placements overlap and are editorial teaching groupings. All available cards remain draft; conditions and evidence belong to each relationship.</p><div class="atlas-field-filters" role="group" aria-label="Filter atlas by mathematical field"><button type="button" data-atlas-field="all" aria-pressed="'+(field==='all')+'"><span aria-hidden="true">✳</span> All fields <small>'+nodes.length+'</small></button>'+availableFields.filter(item=>item.count).map(item=>'<button type="button" data-atlas-field="'+item.id+'" aria-pressed="'+(field===item.id)+'" title="'+esc(item.question)+'"><span aria-hidden="true">'+esc(item.symbol)+'</span> '+esc(item.title)+' <small>'+item.count+'</small></button>').join('')+'</div><div class="atlas-toolbar"><label for="'+id+'-choose">Choose a concept<select id="'+id+'-choose" aria-label="Choose a concept" data-atlas-choice>'+visible.map(current=>'<option value="'+esc(current.slug)+'" '+(selected?.slug===current.slug?'selected':'')+'>'+esc(current.title)+'</option>').join('')+'</select></label><p role="status" aria-live="polite" data-atlas-status>'+visible.length+' of '+nodes.length+' concepts'+(field==='all'?' across all fields':'; '+esc(fieldTitle(field)))+'.'+(selected?' Showing '+esc(selected.title)+'.':'')+'</p></div><div class="atlas-layout"><aside class="atlas-index" aria-labelledby="'+id+'-index"><h2 id="'+id+'-index">Choose your next question.</h2>'+(field!=='all'?'<p>'+esc(fieldById.get(field)?.question)+'</p>':'<p>An idea can belong to several fields at once.</p>')+'<div class="atlas-concept-list">'+visible.map(current=>'<button type="button" data-atlas-select="'+esc(current.slug)+'" aria-pressed="'+(selected?.slug===current.slug)+'"><span class="atlas-index-symbol" aria-hidden="true">'+esc(fieldById.get(current.fields[0])?.symbol||'↔')+'</span><span><strong>'+esc(current.title)+'</strong><small>'+esc(current.fields.map(fieldTitle).join(' · '))+'</small></span><span aria-hidden="true">↗</span></button>').join('')+'</div></aside>'+(selected?'<section class="atlas-focus" aria-labelledby="'+id+'-focus"><header><div class="atlas-focus-tags">'+fieldBadges(selected)+'<span class="badge">DRAFT CARD</span></div><h2 id="'+id+'-focus">'+esc(selected.title)+'</h2><p>'+esc(selected.purpose)+'</p><a class="button" href="'+esc(selected.href)+'">Play this idea <span aria-hidden="true">↗</span></a></header>'+graph(selected,relations,id)+'<div class="atlas-place"><h3>Where this idea sits</h3><p>'+esc(selected.meaning)+'</p><div>'+selected.fields.map(key=>'<p><strong>'+esc(fieldTitle(key))+'.</strong> '+esc(fieldById.get(key)?.description||'')+'</p>').join('')+'</div><p class="fine">'+esc(selected.mathematicsReview)+'. Field placement is a guide for exploration.</p></div><div class="atlas-relations"><h3>The connections, in words</h3><p class="fine">Arrows name the source and destination. Preparation is study guidance; mathematical relationships keep their own conditions and evidence.</p>'+(connections.length?'<h4>Relationships to inspect <span>'+connections.length+'</span></h4><ul>'+connections.map(edge=>relationship(edge,selected)).join('')+'</ul>':'<p>This card has no explicit mathematical relationship records yet. Its preparation links and field placement still offer a route in.</p>')+(preparation.length?'<details class="atlas-preparation"><summary>Preparation & further study <span>'+preparation.length+'</span></summary><ul>'+preparation.map(edge=>relationship(edge,selected)).join('')+'</ul></details>':'')+'</div></section>':'<p>No concepts match this field.</p>')+'</div></section>';
+      return '<section class="concept-atlas" aria-labelledby="'+id+'-title"><header class="atlas-intro"><div><p class="eyebrow">FOLLOW THE RELATIONSHIPS</p><h1 id="'+id+'-title">A map to think with.</h1><p>Find an idea’s mathematical neighborhood. Follow the rules it uses, the questions it answers, and the connections worth exploring next.</p></div><a class="text-link" href="#explore/section/cards">Browse the cards →</a></header><p class="atlas-scope">This introductory map covers the '+nodes.length+' cards in this edition. Field placements overlap and are editorial teaching groupings. All available cards remain draft; conditions and evidence belong to each relationship.</p><div class="atlas-field-filters" role="group" aria-label="Filter atlas by mathematical field"><button type="button" data-atlas-field="all" aria-pressed="'+(field==='all')+'"><span aria-hidden="true">✳</span> All fields <small>'+nodes.length+'</small></button>'+availableFields.filter(item=>item.count).map(item=>'<button type="button" data-atlas-field="'+item.id+'" aria-pressed="'+(field===item.id)+'" title="'+esc(item.question)+'"><span aria-hidden="true">'+esc(item.symbol)+'</span> '+esc(item.title)+' <small>'+item.count+'</small></button>').join('')+'</div><div class="atlas-toolbar"><label for="'+id+'-choose">Choose a concept<select id="'+id+'-choose" aria-label="Choose a concept" data-atlas-choice>'+visible.map(current=>'<option value="'+esc(current.slug)+'" '+(selected?.slug===current.slug?'selected':'')+'>'+esc(current.title)+'</option>').join('')+'</select></label><p role="status" aria-live="polite" data-atlas-status>'+visible.length+' of '+nodes.length+' concepts'+(field==='all'?' across all fields':'; '+esc(fieldTitle(field)))+'.'+(selected?' Showing '+esc(selected.title)+'.':'')+'</p></div><div class="atlas-layout"><aside class="atlas-index" aria-labelledby="'+id+'-index"><h2 id="'+id+'-index">Choose your next question.</h2>'+(field!=='all'?'<p>'+esc(fieldById.get(field)?.question)+'</p>':'<p>An idea can belong to several fields at once.</p>')+'<p id="'+id+'-shortcut-help" class="atlas-shortcut-help">Use arrow keys to move among concept shortcuts, Home or End to jump, and Enter or Space to select.</p><div class="atlas-concept-list" role="group" aria-label="Concept shortcuts" aria-describedby="'+id+'-shortcut-help">'+visible.map(current=>'<button type="button" tabindex="'+(selected?.slug===current.slug?'0':'-1')+'" data-atlas-select="'+esc(current.slug)+'" aria-pressed="'+(selected?.slug===current.slug)+'"><span class="atlas-index-symbol" aria-hidden="true">'+esc(fieldById.get(current.fields[0])?.symbol||'↔')+'</span><span><strong>'+esc(current.title)+'</strong><small>'+esc(current.fields.map(fieldTitle).join(' · '))+'</small></span><span aria-hidden="true">↗</span></button>').join('')+'</div></aside>'+(selected?'<section class="atlas-focus" aria-labelledby="'+id+'-focus"><header><div class="atlas-focus-tags">'+fieldBadges(selected)+'<span class="badge">DRAFT CARD</span></div><h2 id="'+id+'-focus">'+esc(selected.title)+'</h2><p>'+esc(selected.purpose)+'</p><a class="button" href="'+esc(selected.href)+'">Play this idea <span aria-hidden="true">↗</span></a></header>'+graph(selected,relations,id)+'<div class="atlas-place"><h3>Where this idea sits</h3><p>'+esc(selected.meaning)+'</p><div>'+selected.fields.map(key=>'<p><strong>'+esc(fieldTitle(key))+'.</strong> '+esc(fieldById.get(key)?.description||'')+'</p>').join('')+'</div><p class="fine">'+esc(selected.mathematicsReview)+'. Field placement is a guide for exploration.</p></div><div class="atlas-relations"><h3>The connections, in words</h3><p class="fine">Arrows name the source and destination. Preparation is study guidance; mathematical relationships keep their own conditions and evidence.</p>'+(connections.length?'<h4>Relationships to inspect <span>'+connections.length+'</span></h4><ul>'+connections.map(edge=>relationship(edge,selected)).join('')+'</ul>':'<p>This card has no explicit mathematical relationship records yet. Its preparation links and field placement still offer a route in.</p>')+(preparation.length?'<details class="atlas-preparation"><summary>Preparation & further study <span>'+preparation.length+'</span></summary><ul>'+preparation.map(edge=>relationship(edge,selected)).join('')+'</ul></details>':'')+'</div></section>':'<p>No concepts match this field.</p>')+'</div></section>';
     }
     function mount(host,options={}){
       if(!host||typeof host.addEventListener!=='function'||typeof host.querySelector!=='function')throw new TypeError('Atlas mount needs a host element.');
       let state=normalize(options),destroyed=false;
-      const id='mount-'+(++nextMount);
-      function paint(){if(!destroyed)host.innerHTML=markup({...state,id});}
-      function select(slug,{focus=false,notify=true}={}){
+      const id='mount-'+(++nextMount),narrow=typeof matchMedia==='function'?matchMedia('(max-width:680px)'):null;
+      function placeIndex(){
+        if(destroyed)return;
+        const layout=host.querySelector('.atlas-layout'),index=host.querySelector('.atlas-index');
+        if(!layout||!index||typeof layout.append!=='function')return;
+        if(narrow?.matches?layout.lastElementChild===index:layout.firstElementChild===index)return;
+        // Keep DOM reading order aligned with the existing mobile layout. The
+        // full shortcut list must not precede the lesson by thousands of pixels.
+        const active=host.ownerDocument?.activeElement,returnFocus=active&&index.contains(active);
+        if(narrow?.matches)layout.append(index);else layout.prepend(index);
+        if(returnFocus&&active.isConnected)active.focus({preventScroll:true});
+      }
+      function paint(){if(!destroyed){host.innerHTML=markup({...state,id});placeIndex();}}
+      function select(slug,{focus=false,focusSelector=null,notify=true}={}){
         if(destroyed||!node(slug))return false;
         const chosen=node(slug),nextField=state.field==='all'||chosen.fields.includes(state.field)?state.field:'all';
         state=normalize({selectedSlug:slug,field:nextField});paint();
-        if(focus)host.querySelector('[data-atlas-choice]')?.focus();
+        if(focus)host.querySelector(focusSelector||'[data-atlas-choice]')?.focus();
         if(notify&&typeof options.onSelect==='function')options.onSelect(slug);
         return true;
       }
@@ -74527,17 +74958,28 @@ return freeze(data);
         return true;
       }
       function action(event){
+        if(event.type==='keydown'){
+          if(event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
+          const list=event.target?.closest?.('.atlas-concept-list');
+          if(list&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(event.key)){
+            const buttons=Array.from(list.querySelectorAll('button[data-atlas-select]')),current=buttons.indexOf(event.target);
+            if(current>=0){
+              const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(current+(['ArrowDown','ArrowRight'].includes(event.key)?1:-1)+buttons.length)%buttons.length;
+              event.preventDefault();buttons.forEach((button,index)=>button.setAttribute('tabindex',index===next?'0':'-1'));buttons[next].focus();return;
+            }
+          }
+        }
         const target=event.target?.closest?.('[data-atlas-select],[data-atlas-field]');
         if(!target||!host.contains(target))return;
         if(event.type==='keydown'&&!['Enter',' '].includes(event.key))return;
         if(event.type==='keydown'&&String(target.tagName).toLowerCase()!=='g')return;
         event.preventDefault();
         if(target.hasAttribute('data-atlas-field'))filter(target.getAttribute('data-atlas-field'),{focus:true});
-        else select(target.getAttribute('data-atlas-select'),{focus:event.type==='keydown'||event.detail===0});
+        else{const slug=target.getAttribute('data-atlas-select'),shortcut=String(target.tagName).toLowerCase()==='button'&&target.closest('.atlas-concept-list');select(slug,{focus:event.type==='keydown'||event.detail===0,focusSelector:shortcut?'.atlas-concept-list [data-atlas-select="'+slug+'"]':null});}
       }
       function change(event){if(event.target?.matches?.('[data-atlas-choice]'))select(event.target.value,{focus:true});}
-      host.addEventListener('click',action);host.addEventListener('keydown',action);host.addEventListener('change',change);paint();
-      return Object.freeze({select,filter,getState:()=>({selectedSlug:state.selectedSlug,field:state.field}),destroy(){if(destroyed)return;destroyed=true;host.removeEventListener('click',action);host.removeEventListener('keydown',action);host.removeEventListener('change',change);}});
+      host.addEventListener('click',action);host.addEventListener('keydown',action);host.addEventListener('change',change);narrow?.addEventListener('change',placeIndex);paint();
+      return Object.freeze({select,filter,getState:()=>({selectedSlug:state.selectedSlug,field:state.field}),destroy(){if(destroyed)return;destroyed=true;narrow?.removeEventListener('change',placeIndex);host.removeEventListener('click',action);host.removeEventListener('keydown',action);host.removeEventListener('change',change);}});
     }
     return Object.freeze({nodes:freeze(nodes),edges:freeze(edges),fields:freeze(availableFields),node,neighbors,markup,mount});
   }
@@ -75236,19 +75678,19 @@ return freeze(data);
     }
     function panelMarkup(value){
       const state=normalize(value),region=areas.getRegion(state.regionId),topic=areas.getTopic(state.topicId);
-      if(!region)return'<h2>Choose a territory.</h2><p>Tap a name on the landscape, search, or use Find a place.</p><details class="world-place-list"><summary>All eight territories <span>'+areas.availableCount+' lessons</span></summary><div class="world-region-index">'+areas.regions.map(item=>'<button type="button" data-world-region="'+esc(item.id)+'"><strong>'+esc(item.title)+'</strong><span>'+scopeCounts(item)+' <span aria-hidden="true">↗</span></span></button>').join('')+'</div></details>';
+      if(!region)return'<h2 tabindex="-1">Choose a territory.</h2><p>Tap a name on the landscape, search, or use Find a place.</p><details class="world-place-list"><summary>All eight territories <span>'+areas.availableCount+' lessons</span></summary><div class="world-region-index">'+areas.regions.map(item=>'<button type="button" data-world-region="'+esc(item.id)+'"><strong>'+esc(item.title)+'</strong><span>'+scopeCounts(item)+' <span aria-hidden="true">↗</span></span></button>').join('')+'</div></details>';
       const scope=topic||region;
       const cards=scope.availableCards;
-      return'<div class="world-panel-trail"><button type="button" data-world-home>Whole map</button>'+ (topic?' <span aria-hidden="true">/</span> <button type="button" data-world-region="'+esc(region.id)+'">'+esc(region.shortTitle)+'</button>':'')+'</div><p class="eyebrow">'+esc(topic?region.title:'Explore a territory')+'</p><h2>'+esc(scope.title)+'</h2><p>'+esc(scope.description)+'</p>'+
+      return'<div class="world-panel-trail"><button type="button" data-world-home>Whole map</button>'+ (topic?' <span aria-hidden="true">/</span> <button type="button" data-world-region="'+esc(region.id)+'">'+esc(region.shortTitle)+'</button>':'')+'</div><p class="eyebrow">'+esc(topic?region.title:'Explore a territory')+'</p><h2 tabindex="-1">'+esc(scope.title)+'</h2><p>'+esc(scope.description)+'</p>'+
         (!topic?'<h3>Choose an area</h3><div class="world-topic-choices">'+region.topics.map(item=>topicButton(item)).join('')+'</div>':'<div class="world-topic-siblings">'+region.topics.map(item=>'<button type="button" data-world-topic="'+esc(item.id)+'" aria-pressed="'+(topic.id===item.id)+'">'+esc(item.shortTitle)+'</button>').join('')+'</div>')+
-        '<details class="world-lessons"'+(topic?' open':'')+'><summary>Available lessons <span>'+cards.length+'</span></summary>'+(cards.length?'<ul class="world-card-list">'+cards.map(card=>'<li><a href="'+esc(card.href)+'">'+esc(card.title)+' <span aria-hidden="true">↗</span></a><button type="button" data-world-trace="'+esc(card.slug)+'">See connections</button></li>').join('')+'</ul>':'<p class="world-coming">'+(scope.introducedCount?'Start with an introduction below.':'No lesson is listed for this area yet.')+'</p>')+'</details>'+
+        '<details class="world-lessons"'+(topic?' open':'')+'><summary>Available lessons <span>'+cards.length+'</span></summary>'+(cards.length?'<ul class="world-card-list">'+cards.map(card=>'<li><a href="'+esc(card.href)+'">'+esc(card.title)+' <span aria-hidden="true">↗</span></a><button type="button" data-world-trace="'+esc(card.slug)+'" aria-label="See connections for '+esc(card.title)+'">See connections</button></li>').join('')+'</ul>':'<p class="world-coming">'+(scope.introducedCount?'Start with an introduction below.':'No lesson is listed for this area yet.')+'</p>')+'</details>'+
         (scope.introducedConcepts.length?'<details class="world-introduced"><summary>Introductions by concept <span>'+scope.introducedConcepts.length+'</span></summary><p>Follow an existing lesson into the part of the concept it teaches.</p><ul class="world-concept-paths">'+scope.introducedConcepts.map(conceptPath).join('')+'</ul></details>':'')+
         (scope.plannedConcepts.length?'<details class="world-planned"><summary>Planned concepts <span>'+scope.plannedConcepts.length+'</span></summary><p>These topics still need a dedicated introduction. Related lessons offer a starting point.</p><ul class="world-concept-paths">'+scope.plannedConcepts.map(conceptPath).join('')+'</ul></details>':'');
     }
     function markup(options={}){
       const state=options.path?stateFromPath(options.path):normalize(options.state),id='world-'+String(options.id||'atlas').replace(/[^A-Za-z0-9_-]/g,'-');
       const native='<label for="'+id+'-region">Territory<select id="'+id+'-region" data-world-region-select aria-label="Choose a map territory"><option value="">Overview</option>'+areas.regions.map(region=>'<option value="'+esc(region.id)+'"'+(state.regionId===region.id?' selected':'')+'>'+esc(region.title)+'</option>').join('')+'</select></label><label for="'+id+'-topic">Area<select id="'+id+'-topic" data-world-topic-select aria-label="Choose a map area"'+(!state.regionId?' disabled':'')+'>'+topicOptions(state)+'</select></label>';
-      return'<section class="atlas-explorer" aria-label="Mathematics atlas"><div class="world-head"'+(state.mode==='connections'?' hidden':'')+'><h1>A map of mathematics.</h1></div><div class="world-mode-switch" role="group" aria-label="Atlas view"><button type="button" data-world-mode="map" aria-pressed="'+(state.mode==='map')+'">Map</button><button type="button" data-world-mode="connections" aria-pressed="'+(state.mode==='connections')+'">Concept connections</button><a href="#explore/section/cards">Browse cards ↗</a></div><div class="world-map" data-world-overview="'+(!state.regionId)+'"'+(state.mode==='connections'?' hidden':'')+'><div class="world-toolbar"><div class="world-search"><label class="world-sr-only" for="'+id+'-search">Find a mathematical place</label><input type="search" id="'+id+'-search" data-world-search maxlength="160" autocomplete="off" placeholder="Find a field or idea…" aria-controls="'+id+'-results"><div class="world-search-results" id="'+id+'-results" data-world-results hidden></div></div><details class="world-find"><summary>Find a place</summary><div class="world-navigation">'+native+'</div></details></div><div class="world-layout"><div class="world-map-surface"><div class="world-map-frame"><div class="world-map-canvas" data-world-canvas tabindex="0" aria-label="Mathematics map. Arrow keys move, plus or minus zoom, zero resets. On touch screens enable Move map to drag; turn it off to scroll the page.">'+Landscape.render({regions:areas.regions,selectedRegion:state.regionId,selectedTopic:state.topicId,viewBox:selectedBounds(state),id})+'</div><nav class="world-overview-key" aria-label="All eight territories">'+areas.regions.map(region=>'<button type="button" data-world-region="'+esc(region.id)+'"><span aria-hidden="true" style="background:'+Landscape.regionColor(region.id)+'"></span><span class="world-territory-name">'+esc(region.title)+'</span><span class="world-territory-count">'+region.availableCount+' <span class="world-sr-only">playable lessons</span></span></button>').join('')+'</nav><p class="world-count-note">Lessons can appear in several territories; counts overlap.</p><div class="world-camera-bar"><div class="world-camera-tools" role="group" aria-label="Map camera"><button type="button" data-world-zoom="in" aria-label="Zoom in on map">＋</button><button type="button" data-world-zoom="out" aria-label="Zoom out on map">−</button><button type="button" data-world-fit aria-label="Fit selected area" title="Fit selected area">⊙</button><button type="button" data-world-home aria-label="Whole map overview" title="Whole map overview">↶</button></div><button type="button" class="world-touch-toggle" data-world-interact aria-pressed="false">Move map</button><div class="world-locator" data-world-locator aria-label="Map locator">'+Landscape.locator(selectedBounds(state))+'</div></div></div><p class="world-map-status" data-world-status role="status" aria-live="polite">'+esc(state.topicId?areas.getTopic(state.topicId).title:state.regionId?areas.getRegion(state.regionId).title:'Overview. Select a territory; drag or use Find a place to explore.')+'</p></div><aside class="world-area-panel" data-world-panel aria-label="Selected map area">'+panelMarkup(state)+'</aside></div></div><div class="world-connections" data-world-connections'+(state.mode==='map'?' hidden':'')+'></div></section>';
+      return'<section class="atlas-explorer" aria-label="Mathematics atlas"><div class="world-head"'+(state.mode==='connections'?' hidden':'')+'><h1>A map of mathematics.</h1></div><div class="world-mode-switch" role="group" aria-label="Atlas view"><button type="button" data-world-mode="map" aria-pressed="'+(state.mode==='map')+'">Map</button><button type="button" data-world-mode="connections" aria-pressed="'+(state.mode==='connections')+'">Concept connections</button><a href="#explore/section/cards">Browse cards ↗</a></div><div class="world-map" data-world-overview="'+(!state.regionId)+'"'+(state.mode==='connections'?' hidden':'')+'><div class="world-toolbar"><div class="world-search"><label class="world-sr-only" for="'+id+'-search">Find a mathematical place</label><input type="search" id="'+id+'-search" data-world-search maxlength="160" autocomplete="off" placeholder="Find a field or idea…" aria-controls="'+id+'-results" aria-describedby="'+id+'-search-help"><p class="world-sr-only" id="'+id+'-search-help">Type a field or idea. Use Tab or arrow keys to choose a result; Escape closes results.</p><p class="world-search-status world-sr-only" data-world-search-status role="status" aria-live="polite" aria-atomic="true"></p><div class="world-search-results" id="'+id+'-results" data-world-results hidden></div></div><details class="world-find"><summary>Find a place</summary><div class="world-navigation">'+native+'</div></details></div><div class="world-layout"><div class="world-map-surface"><div class="world-map-frame"><div class="world-map-canvas" data-world-canvas tabindex="0" aria-label="Mathematics map" aria-describedby="'+id+'-map-help">'+Landscape.render({regions:areas.regions,selectedRegion:state.regionId,selectedTopic:state.topicId,viewBox:selectedBounds(state),id})+'</div><nav class="world-overview-key" aria-label="All eight territories">'+areas.regions.map(region=>'<button type="button" data-world-region="'+esc(region.id)+'"><span aria-hidden="true" style="background:'+Landscape.regionColor(region.id)+'"></span><span class="world-territory-name">'+esc(region.title)+'</span><span class="world-territory-count">'+region.availableCount+' <span class="world-sr-only">playable lessons</span></span></button>').join('')+'</nav><p class="world-count-note">Lessons can appear in several territories; counts overlap.</p><div class="world-camera-bar"><div class="world-camera-tools" role="group" aria-label="Map camera"><button type="button" data-world-zoom="in" aria-label="Zoom in on map">＋</button><button type="button" data-world-zoom="out" aria-label="Zoom out on map">−</button><button type="button" data-world-fit aria-label="Fit selected area" title="Fit selected area">⊙</button><button type="button" data-world-home aria-label="Whole map overview" title="Whole map overview">↶</button></div><button type="button" class="world-touch-toggle" data-world-interact aria-pressed="false">Move map</button><div class="world-locator" data-world-locator aria-label="Map locator">'+Landscape.locator(selectedBounds(state))+'</div></div></div><p class="world-map-keyboard-help" id="'+id+'-map-help">Map keys: arrows move · +/− zoom · 0 shows the whole map. On touch screens, turn on Move map to drag; turn it off to scroll the page.</p><p class="world-map-status" data-world-status role="status" aria-live="polite">'+esc(state.topicId?areas.getTopic(state.topicId).title:state.regionId?areas.getRegion(state.regionId).title:'Overview. Select a territory; drag or use Find a place to explore.')+'</p></div><aside class="world-area-panel" data-world-panel aria-label="Selected map area">'+panelMarkup(state)+'</aside></div></div><div class="world-connections" data-world-connections'+(state.mode==='map'?' hidden':'')+'></div></section>';
     }
     function topicOptions(state){
       const region=areas.getRegion(state.regionId);
@@ -75271,6 +75713,11 @@ return freeze(data);
       const follower=Motion.createFollower({initial:selectedBounds(state),durationMs:85,maxSettleMs:380,reducedMotion:()=>!!media?.matches,onFrame:applyCamera});
       function notify(){if(typeof options.onNavigate==='function')options.onNavigate(pathForState(state));}
       function closeResults(){results.hidden=true;}
+      function focusSelection(key){
+        const scope=key.scope==='panel'?panel:canvas;
+        const target=key.attribute?scope.querySelector('['+key.attribute+'="'+key.value+'"]'):null;
+        (target||panel.querySelector('h2'))?.focus({preventScroll:key.scope==='canvas'});
+      }
       function paint({animate=true,focusKey=null}={}){
         if(destroyed)return;
         const isMap=state.mode==='map';
@@ -75286,7 +75733,7 @@ return freeze(data);
           topicSelect.innerHTML=topicOptions(state);topicSelect.disabled=!state.regionId;topicSelect.value=state.topicId||'';
           status.textContent=state.topicId?areas.getTopic(state.topicId).title+' selected. Open a lesson on the map or in the list.':state.regionId?areas.getRegion(state.regionId).title+' selected. Choose an area.':'Overview. Select a territory; drag or use Find a place to explore.';
           follower.setTarget(targetBounds(),{immediate:!animate});
-          if(focusKey)canvas.querySelector('['+focusKey.attribute+'="'+focusKey.value+'"]')?.focus({preventScroll:true});
+          if(focusKey)focusSelection(focusKey);
         }else{
           follower.settle();neighborhood?.destroy();
           neighborhood=connections.mount(connectionHost,{selectedSlug:state.selectedSlug,onSelect:slug=>{state.selectedSlug=slug;notify();}});
@@ -75316,20 +75763,22 @@ return freeze(data);
         const target=event.target?.closest?.('[data-atlas-region],[data-atlas-topic],[data-world-region],[data-world-topic],[data-world-trace],[data-world-mode],[data-world-zoom],[data-world-home],[data-world-fit],[data-world-interact]');
         if(!target||!host.contains(target))return;
         if(event.type==='keydown'){
+          if(event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
           if(!['Enter',' '].includes(event.key)||String(target.tagName).toLowerCase()!=='g')return;
         }
         event.preventDefault();
         const keyboard=event.type==='keydown'||event.detail===0;
+        const focusKey=(attribute,value)=>!keyboard?null:canvas.contains(target)?{scope:'canvas',attribute,value}:panel.contains(target)?{scope:'panel',attribute:attribute.replace('data-atlas-','data-world-'),value}:{scope:'panel'};
         if(target.hasAttribute('data-atlas-topic')||target.hasAttribute('data-world-topic')){
-          const id=target.getAttribute('data-atlas-topic')||target.getAttribute('data-world-topic');chooseTopic(id,{focusKey:keyboard?{attribute:'data-atlas-topic',value:id}:null});
+          const id=target.getAttribute('data-atlas-topic')||target.getAttribute('data-world-topic');chooseTopic(id,{focusKey:focusKey('data-atlas-topic',id)});
         }else if(target.hasAttribute('data-atlas-region')||target.hasAttribute('data-world-region')){
-          const id=target.getAttribute('data-atlas-region')||target.getAttribute('data-world-region');chooseRegion(id,{focusKey:keyboard?{attribute:'data-atlas-region',value:id}:null});
-        }else if(target.hasAttribute('data-world-trace'))showConnections(target.getAttribute('data-world-trace'));
+          const id=target.getAttribute('data-atlas-region')||target.getAttribute('data-world-region');chooseRegion(id,{focusKey:focusKey('data-atlas-region',id)});
+        }else if(target.hasAttribute('data-world-trace')){showConnections(target.getAttribute('data-world-trace'));if(keyboard)connectionHost.querySelector('[data-atlas-choice]')?.focus();}
         else if(target.hasAttribute('data-world-mode')){
           if(target.getAttribute('data-world-mode')==='connections')showConnections(state.selectedSlug);
           else{state.mode='map';paint();notify();}
         }else if(target.hasAttribute('data-world-zoom'))zoom(target.getAttribute('data-world-zoom')==='in'?1.4:1/1.4);
-        else if(target.hasAttribute('data-world-home'))chooseRegion(null);
+        else if(target.hasAttribute('data-world-home'))chooseRegion(null,{focusKey:keyboard&&panel.contains(target)?{scope:'panel'}:null});
         else if(target.hasAttribute('data-world-fit'))follower.setTarget(targetBounds());
         else if(target.hasAttribute('data-world-interact')){
           touchPan=!touchPan;canvas.dataset.touchPan=String(touchPan);target.setAttribute('aria-pressed',String(touchPan));target.textContent=touchPan?'Done moving':'Move map';
@@ -75341,15 +75790,31 @@ return freeze(data);
       function searchInput(event){
         if(event.target!==search)return;
         const matches=areas.search(search.value).slice(0,8);
-        if(!search.value.trim()){results.hidden=true;results.replaceChildren();return;}
+        if(!search.value.trim()){results.hidden=true;results.replaceChildren();host.querySelector('[data-world-search-status]').textContent='';return;}
+        host.querySelector('[data-world-search-status]').textContent=matches.length+' matching areas.';
         results.innerHTML='<p>'+matches.length+' matching areas</p>'+(matches.length?'<ul>'+matches.map(topic=>'<li><button type="button" data-world-topic="'+esc(topic.id)+'"><strong>'+esc(topic.title)+'</strong><span>'+esc(areas.getRegion(topic.regionId).title)+' · '+scopeCounts(topic)+'</span></button></li>').join('')+'</ul>':'<p>Try a field, an idea, or an application.</p>');results.hidden=false;
       }
       function keys(event){
-        if(event.target===search&&event.key==='Escape'){closeResults();return;}
+        if(event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
+        if(event.target===search||results.contains(event.target)){
+          if(event.key==='Escape'&&!results.hidden){event.preventDefault();if(event.target!==search)search.focus();closeResults();return;}
+          const buttons=Array.from(results.querySelectorAll('button'));
+          if(!results.hidden&&buttons.length){
+            const current=buttons.indexOf(event.target);
+            if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+              event.preventDefault();const next=current<0?(event.key==='ArrowDown'?0:buttons.length-1):clamp(current+(event.key==='ArrowDown'?1:-1),0,buttons.length-1);buttons[next].focus();return;
+            }
+            if(event.target===search&&event.key==='Enter'){event.preventDefault();chooseTopic(buttons[0].getAttribute('data-world-topic'),{focusKey:{scope:'panel'}});return;}
+          }
+        }
         if(!canvas.contains(event.target)||['Enter',' '].includes(event.key))return;
         const movements={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]};
         if(movements[event.key]){event.preventDefault();move(...movements[event.key]);}
-        else if(['+','=','-','0'].includes(event.key)){event.preventDefault();if(event.key==='0')chooseRegion(null);else zoom(event.key==='-'?1/1.4:1.4);}
+        else if(['+','=','-','0'].includes(event.key)){event.preventDefault();if(event.key==='0'){chooseRegion(null);canvas.focus({preventScroll:true});}else zoom(event.key==='-'?1/1.4:1.4);}
+      }
+      function focusIn(event){
+        if(event.target===search)searchInput(event);
+        else if(!results.contains(event.target))closeResults();
       }
       function pointerDown(event){
         if(event.button!==0||event.isPrimary===false||event.pointerType==='touch'&&!touchPan)return;
@@ -75379,10 +75844,10 @@ return freeze(data);
       }
       const observer=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;observer?.observe(canvas);
       if(!observer&&typeof window!=='undefined')window.addEventListener('resize',resize);
-      host.addEventListener('click',action);host.addEventListener('keydown',action);host.addEventListener('keydown',keys);host.addEventListener('change',change);host.addEventListener('input',searchInput);host.addEventListener('focusin',searchInput);
+      host.addEventListener('click',action);host.addEventListener('keydown',action);host.addEventListener('keydown',keys);host.addEventListener('change',change);host.addEventListener('input',searchInput);host.addEventListener('focusin',focusIn);
       canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerEnd);canvas.addEventListener('pointercancel',pointerEnd);canvas.addEventListener('pointerleave',pointerLeave);
       media?.addEventListener('change',reduced);paint({animate:false});
-      return Object.freeze({selectRegion:chooseRegion,selectTopic:chooseTopic,showConnections,zoom,getState:()=>({...state,camera:follower.current()}),destroy(){if(destroyed)return;destroyed=true;observer?.disconnect();if(!observer&&typeof window!=='undefined')window.removeEventListener('resize',resize);neighborhood?.destroy();follower.destroy();if(gesture&&canvas.hasPointerCapture?.(gesture.id))canvas.releasePointerCapture(gesture.id);gesture=null;host.removeEventListener('click',action);host.removeEventListener('keydown',action);host.removeEventListener('keydown',keys);host.removeEventListener('change',change);host.removeEventListener('input',searchInput);host.removeEventListener('focusin',searchInput);canvas.removeEventListener('pointerdown',pointerDown);canvas.removeEventListener('pointermove',pointerMove);canvas.removeEventListener('pointerup',pointerEnd);canvas.removeEventListener('pointercancel',pointerEnd);canvas.removeEventListener('pointerleave',pointerLeave);media?.removeEventListener('change',reduced);}});
+      return Object.freeze({selectRegion:chooseRegion,selectTopic:chooseTopic,showConnections,zoom,getState:()=>({...state,camera:follower.current()}),destroy(){if(destroyed)return;destroyed=true;observer?.disconnect();if(!observer&&typeof window!=='undefined')window.removeEventListener('resize',resize);neighborhood?.destroy();follower.destroy();if(gesture&&canvas.hasPointerCapture?.(gesture.id))canvas.releasePointerCapture(gesture.id);gesture=null;host.removeEventListener('click',action);host.removeEventListener('keydown',action);host.removeEventListener('keydown',keys);host.removeEventListener('change',change);host.removeEventListener('input',searchInput);host.removeEventListener('focusin',focusIn);canvas.removeEventListener('pointerdown',pointerDown);canvas.removeEventListener('pointermove',pointerMove);canvas.removeEventListener('pointerup',pointerEnd);canvas.removeEventListener('pointercancel',pointerEnd);canvas.removeEventListener('pointerleave',pointerLeave);media?.removeEventListener('change',reduced);}});
     }
     return Object.freeze({areas,connections,stateFromPath,pathForState,pathForCard,markup,panelMarkup,mount});
   }
@@ -76791,6 +77256,7 @@ return freeze(data);
       );
     }
     function listMarkup(matches, selected, query = '') {
+      const focusId = matches.some(entry => entry.id === selected) ? selected : matches[0]?.id;
       return matches.length
         ? matches
             .map(
@@ -76799,6 +77265,8 @@ return freeze(data);
                 (entry.id === selected ? ' is-selected' : '') +
                 '" data-index-entry="' +
                 esc(entry.id) +
+                '" tabindex="' +
+                (entry.id === focusId ? '0' : '-1') +
                 '" aria-pressed="' +
                 (entry.id === selected) +
                 '"><span class="index-entry-symbol" aria-hidden="true">' +
@@ -76816,6 +77284,11 @@ return freeze(data);
     }
     function symbolMarkup(query, id) {
       const catalog = symbolCatalog();
+      const focusSymbols = new Set(
+        catalog.groups.map(
+          group => (group.forms.find(form => form.symbol === query) || group.forms[0])?.symbol
+        )
+      );
       return (
         '<details class="index-symbol-catalog" data-index-symbols><summary><span class="index-symbol-title">All symbols &amp; notation</span><span class="index-symbol-total">' +
         catalog.forms.length +
@@ -76826,7 +77299,7 @@ return freeze(data);
           .slice(0, 6)
           .map(form => esc(form.symbol))
           .join(' ') +
-        '</span></summary><p class="index-symbol-help">Every symbol and notation form in this index, including alternate forms and units. Choose one to open its definition. A small number marks symbols with several meanings.</p><div class="index-symbol-groups">' +
+        '</span></summary><p class="index-symbol-help">Every symbol and notation form in this index, including alternate forms and units. Choose one to open its definition. A small number marks symbols with several meanings. Within each group, use ←/→ and Home/End to browse. Escape closes this list.</p><div class="index-symbol-groups">' +
         catalog.groups
           .map(
             group =>
@@ -76842,12 +77315,18 @@ return freeze(data);
               esc(group.title) +
               ' <span>' +
               group.forms.length +
-              '</span></h2><div class="index-symbol-grid">' +
+              '</span></h2><div class="index-symbol-grid" role="toolbar" aria-labelledby="' +
+              id +
+              '-symbols-' +
+              group.id +
+              '">' +
               group.forms
                 .map(
                   form =>
                     '<button type="button" data-index-symbol="' +
                     esc(form.symbol) +
+                    '" tabindex="' +
+                    (focusSymbols.has(form.symbol) ? '0' : '-1') +
                     '" aria-pressed="' +
                     (query === form.symbol) +
                     '" aria-label="Look up ' +
@@ -76922,7 +77401,7 @@ return freeze(data);
         entries.length +
         ' entries · a growing reference for this collection</span></div>' +
         symbolMarkup(state.query, id) +
-        '<div class="index-letters" data-index-letters' +
+        '<div class="index-letters" role="toolbar" aria-label="Browse definitions by first letter" data-index-letters' +
         (state.mode !== 'az' ? ' hidden' : '') +
         '>' +
         ['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
@@ -76930,6 +77409,8 @@ return freeze(data);
             letter =>
               '<button type="button" data-index-letter="' +
               letter +
+              '" tabindex="' +
+              (state.letter === letter ? '0' : '-1') +
               '" aria-pressed="' +
               (state.letter === letter) +
               '">' +
@@ -76937,11 +77418,21 @@ return freeze(data);
               '</button>'
           )
           .join('') +
-        '</div><p class="index-result-status" data-index-status role="status" aria-live="polite">' +
+        '</div><p class="index-keyboard-help" id="' +
+        id +
+        '-keys">In the definition list, use ↑/↓ or Home/End to browse. Tab continues to the definition’s links. Letter and symbol groups use ←/→.</p><p class="index-result-status" data-index-status role="status" aria-live="polite" aria-atomic="true">' +
         matches.length +
-        ' matching entries</p><div class="index-layout"><nav class="index-entry-list" data-index-list aria-label="Definition entries">' +
+        ' matching entries</p><div class="index-layout"><nav class="index-entry-list" data-index-list aria-label="Definition entries" aria-describedby="' +
+        id +
+        '-keys">' +
         listMarkup(matches, state.entryId, state.query) +
-        '</nav><div class="index-detail" data-index-detail tabindex="-1">' +
+        '</nav><div class="index-detail" data-index-detail tabindex="-1" role="region" aria-label="' +
+        esc(
+          get(state.entryId)?.title
+            ? get(state.entryId).title + ' definition'
+            : 'No matching definition'
+        ) +
+        '">' +
         detail(get(state.entryId), state.query) +
         '</div></div></section>'
       );
@@ -76966,6 +77457,12 @@ return freeze(data);
           state.entryId = matches[0]?.id || null;
         list.innerHTML = listMarkup(matches, state.entryId, state.query);
         content.innerHTML = detail(get(state.entryId), state.query);
+        content.setAttribute(
+          'aria-label',
+          get(state.entryId)?.title
+            ? get(state.entryId).title + ' definition'
+            : 'No matching definition'
+        );
         status.textContent =
           matches.length + ' matching entries' + (state.query ? ' for “' + state.query + '”' : '');
         query.value = state.query;
@@ -76979,14 +77476,13 @@ return freeze(data);
               String(button.getAttribute('data-index-mode') === state.mode)
             )
           );
-        host
-          .querySelectorAll('[data-index-letter]')
-          .forEach(button =>
-            button.setAttribute(
-              'aria-pressed',
-              String(button.getAttribute('data-index-letter') === state.letter)
-            )
+        host.querySelectorAll('[data-index-letter]').forEach(button => {
+          button.setAttribute(
+            'aria-pressed',
+            String(button.getAttribute('data-index-letter') === state.letter)
           );
+          button.tabIndex = button.getAttribute('data-index-letter') === state.letter ? 0 : -1;
+        });
         host
           .querySelectorAll('[data-index-symbol]')
           .forEach(button =>
@@ -76995,6 +77491,16 @@ return freeze(data);
               String(button.getAttribute('data-index-symbol') === state.query)
             )
           );
+        host.querySelectorAll('.index-symbol-grid').forEach(group => {
+          const buttons = Array.from(group.querySelectorAll?.('[data-index-symbol]') || []),
+            chosen = buttons.find(
+              button => button.getAttribute('data-index-symbol') === state.query
+            );
+          if (chosen)
+            buttons.forEach(button => {
+              button.tabIndex = button === chosen ? 0 : -1;
+            });
+        });
         options.onNavigate?.({
           ...state,
           entryId: reason === 'search' ? null : state.entryId,
@@ -77005,6 +77511,7 @@ return freeze(data);
         if (destroyed || !get(id)) return false;
         state.entryId = id;
         content.innerHTML = detail(get(id), state.query);
+        content.setAttribute('aria-label', get(id).title + ' definition');
         list.innerHTML = listMarkup(search(state.query, state), id, state.query);
         options.onNavigate?.({ ...state, reason: 'entry' });
         return true;
@@ -77030,8 +77537,9 @@ return freeze(data);
         event.preventDefault();
         if (target.hasAttribute('data-index-entry')) {
           const id = target.getAttribute('data-index-entry');
+          const focused = event.detail === 0 || host.ownerDocument?.activeElement === target;
           select(id);
-          if (event.detail === 0) list.querySelector('[data-index-entry="' + id + '"]')?.focus();
+          if (focused) list.querySelector('[data-index-entry="' + id + '"]')?.focus();
         } else if (target.hasAttribute('data-index-mode')) {
           state.mode = target.getAttribute('data-index-mode');
           state.letter = '';
@@ -77067,11 +77575,64 @@ return freeze(data);
         }
       }
       const keydown = event => {
+        if (
+          event.defaultPrevented ||
+          event.isComposing ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey
+        )
+          return;
         if (event.target === query && event.key === 'Escape') {
+          event.preventDefault();
           state.query = '';
           state.letter = '';
           state.entryId = null;
           paint('search');
+          return;
+        }
+        if (event.target === query && event.key === 'Enter' && state.entryId) {
+          event.preventDefault();
+          list.querySelector('[data-index-entry="' + state.entryId + '"]')?.focus();
+          return;
+        }
+        if (event.key === 'Escape' && symbols?.open && symbols.contains?.(event.target)) {
+          event.preventDefault();
+          symbols.open = false;
+          symbols.querySelector('summary')?.focus();
+          return;
+        }
+        const target = event.target?.closest?.(
+          '[data-index-entry],[data-index-symbol],[data-index-letter]'
+        );
+        if (!target || !host.contains(target)) return;
+        if (target.hasAttribute('data-index-entry')) {
+          const movement = { ArrowDown: 1, ArrowUp: -1, Home: -Infinity, End: Infinity }[event.key];
+          if (movement === undefined) return;
+          const matches = search(state.query, state),
+            current = matches.findIndex(
+              entry => entry.id === target.getAttribute('data-index-entry')
+            );
+          if (current < 0) return;
+          event.preventDefault();
+          const next = matches[Math.max(0, Math.min(matches.length - 1, current + movement))];
+          if (next.id !== state.entryId) select(next.id);
+          list.querySelector('[data-index-entry="' + next.id + '"]')?.focus();
+        } else {
+          const movement = { ArrowRight: 1, ArrowLeft: -1, Home: -Infinity, End: Infinity }[
+            event.key
+          ];
+          if (movement === undefined) return;
+          const group = target.hasAttribute('data-index-symbol')
+            ? target.closest('.index-symbol-grid')
+            : letters;
+          const buttons = Array.from(group?.querySelectorAll('button') || []),
+            current = buttons.indexOf(target);
+          if (current < 0) return;
+          event.preventDefault();
+          const next = buttons[Math.max(0, Math.min(buttons.length - 1, current + movement))];
+          for (const button of buttons) button.tabIndex = button === next ? 0 : -1;
+          next.focus();
         }
       };
       host.addEventListener('input', input);
@@ -78831,7 +79392,7 @@ globalThis.AtlasFormulaData = {"formatVersion":1,"compiler":{"name":"Temml","ver
 'use strict';
 const C=globalThis.AtlasCatalog, M=globalThis.AtlasModels, N=globalThis.AtlasNotebook, V=globalThis.AtlasVisuals, P=globalThis.AtlasPlayground, D=globalThis.AtlasModelRegistry, LS=globalThis.AtlasStoryLibrary, L=globalThis.AtlasLifeStory, Modules=globalThis.AtlasModules, WorkspacePanel=globalThis.AtlasWorkspacePanel, WorkspaceStore=globalThis.AtlasWorkspaceStore, WorkspaceRuntime=globalThis.AtlasWorkspaceRuntime, WorkspaceSession=globalThis.AtlasWorkspaceSession, WorkspaceOverlay=globalThis.AtlasWorkspaceOverlay, WorkspaceLibrary=globalThis.AtlasWorkspaceLibrary, Previews=globalThis.AtlasCardPreviews, ConceptAtlas=globalThis.AtlasConceptAtlas, AtlasExplorer=globalThis.AtlasExplorer, MathIndex=globalThis.AtlasMathIndex, Search=globalThis.AtlasSearch;
 const main=document.getElementById('main');
-if(!globalThis.AtlasStructures||!globalThis.AtlasStructureStories||!globalThis.AtlasReasoning||!globalThis.AtlasReasoningStories||!globalThis.AtlasBookFoundations||!globalThis.AtlasBookFoundationStories||!globalThis.AtlasDataIteration||!globalThis.AtlasDataIterationStories||!globalThis.AtlasMathDisplay||!C||!M||!N||!V||!P||!D||!LS||!L||!Modules||!WorkspacePanel||!WorkspaceStore||!WorkspaceRuntime||!WorkspaceSession||!WorkspaceOverlay||!WorkspaceLibrary||!Previews||!ConceptAtlas||!AtlasExplorer||!MathIndex||!Search||!globalThis.AtlasExploreCollection||!globalThis.AtlasExploreBrowser||!globalThis.AtlasExploreNavigation||!globalThis.AtlasExploreCard||!globalThis.AtlasLessonNavigation||!globalThis.AtlasGaps||!globalThis.AtlasGapStories||!globalThis.AtlasLocalChange||!globalThis.AtlasLocalChangeStories||!globalThis.AtlasMathNotation||!globalThis.AtlasCalculusFields||!globalThis.AtlasCalculusFieldStories||!globalThis.AtlasLinearWorkflows||!globalThis.AtlasLinearWorkflowStories||!globalThis.AtlasLinearAlgebra||!globalThis.AtlasLinearAlgebraStories||!globalThis.AtlasModelData||!globalThis.AtlasSemanticLinks||!globalThis.AtlasSymbolBindings||!globalThis.AtlasMotion||!globalThis.AtlasReadableValues||!globalThis.AtlasStoryLinks||!globalThis.AtlasStoryJourney||!globalThis.AtlasCalculationFlow||!globalThis.AtlasDiscovery||!globalThis.AtlasDiscoveryStories||!globalThis.AtlasFrontier||!globalThis.AtlasFrontierStories||!globalThis.AtlasFoundations||!globalThis.AtlasFoundationStories||!globalThis.AtlasSceneInspector||!globalThis.AtlasFractalLens||!globalThis.AtlasChaosTrace||!globalThis.AtlasSpatial||!globalThis.AtlasExperiments||!globalThis.AtlasSceneInput){main.textContent='The application files could not load. Open dist/index.html from the complete ZIP.';return;}
+if(!globalThis.AtlasStructures||!globalThis.AtlasStructureStories||!globalThis.AtlasReasoning||!globalThis.AtlasReasoningStories||!globalThis.AtlasBookFoundations||!globalThis.AtlasBookFoundationStories||!globalThis.AtlasDataIteration||!globalThis.AtlasDataIterationStories||!globalThis.AtlasMathDisplay||!C||!M||!N||!V||!P||!D||!LS||!L||!Modules||!WorkspacePanel||!WorkspaceStore||!WorkspaceRuntime||!WorkspaceSession||!WorkspaceOverlay||!WorkspaceLibrary||!Previews||!ConceptAtlas||!AtlasExplorer||!MathIndex||!Search||!globalThis.AtlasExploreCollection||!globalThis.AtlasExploreBrowser||!globalThis.AtlasExploreNavigation||!globalThis.AtlasExploreCard||!globalThis.AtlasLessonNavigation||!globalThis.AtlasNotebookView||!globalThis.AtlasGaps||!globalThis.AtlasGapStories||!globalThis.AtlasLocalChange||!globalThis.AtlasLocalChangeStories||!globalThis.AtlasMathNotation||!globalThis.AtlasCalculusFields||!globalThis.AtlasCalculusFieldStories||!globalThis.AtlasLinearWorkflows||!globalThis.AtlasLinearWorkflowStories||!globalThis.AtlasLinearAlgebra||!globalThis.AtlasLinearAlgebraStories||!globalThis.AtlasModelData||!globalThis.AtlasSemanticLinks||!globalThis.AtlasSymbolBindings||!globalThis.AtlasMotion||!globalThis.AtlasReadableValues||!globalThis.AtlasStoryLinks||!globalThis.AtlasStoryJourney||!globalThis.AtlasCalculationFlow||!globalThis.AtlasDiscovery||!globalThis.AtlasDiscoveryStories||!globalThis.AtlasFrontier||!globalThis.AtlasFrontierStories||!globalThis.AtlasFoundations||!globalThis.AtlasFoundationStories||!globalThis.AtlasSceneInspector||!globalThis.AtlasFractalLens||!globalThis.AtlasChaosTrace||!globalThis.AtlasSpatial||!globalThis.AtlasExperiments||!globalThis.AtlasSceneInput){main.textContent='The application files could not load. Open dist/index.html from the complete ZIP.';return;}
 const cards=globalThis.AtlasLearningOrder.order(C.cards);
 const bySlug=slug=>cards.find(c=>c.slug===slug);
 const atlasData=AtlasExplorer.create({cards:C.cards,sources:C.sources,coverage:C.coverage});
@@ -78850,9 +79411,9 @@ const savedWorkspaces=WorkspaceStore.createStore({storage,modules:Modules});
 const activeStudios=new Set();
 let exploreController=null,lastRoutedHash=null,lessonHandoff=null;
 let workspaceSession=null,workspaceReadPacer=null,workspaceLastPaint=null,workspaceOverlayEnabled=true,workspacePeerRevision=0,workspaceLinkRefreshing=false;
-let workspaceLinker=null,workspaceLibrary=null,workspaceRuntime=null,selectedWorkspaceId=null,atlasController=null,indexController=null,searchController=null,subjectController=null;
-function clearStudios(){syncWork();headerSearch.close();subjectController?.destroy();subjectController=null;indexController?.destroy();indexController=null;searchController?.destroy();searchController=null;atlasController?.destroy();atlasController=null;workspaceLibrary?.destroy();workspaceLibrary=null;workspaceRuntime=null;workspaceLinker?.destroy();workspaceLinker=null;workspaceSession?.destroy();workspaceSession=null;workspaceLastPaint=null;activeStudios.forEach(studio=>studio.destroy());activeStudios.clear();exploreController=null;lessonHandoff=null;}
-let observe=false, capture=null, deleteUndo=null;
+let workspaceLinker=null,workspaceLibrary=null,workspaceRuntime=null,selectedWorkspaceId=null,atlasController=null,indexController=null,searchController=null,subjectController=null,notebookController=null;
+function clearStudios(){syncWork();headerSearch.close();subjectController?.destroy();subjectController=null;indexController?.destroy();indexController=null;searchController?.destroy();searchController=null;atlasController?.destroy();atlasController=null;notebookController?.destroy();notebookController=null;workspaceLibrary?.destroy();workspaceLibrary=null;workspaceRuntime=null;workspaceLinker?.destroy();workspaceLinker=null;workspaceSession?.destroy();workspaceSession=null;workspaceLastPaint=null;activeStudios.forEach(studio=>studio.destroy());activeStudios.clear();exploreController=null;lessonHandoff=null;}
+let observe=false, capture=null;
 const states={};let workspaceActiveSlot='work-0';let work=[{slug:'function-composition',parameters:M.defaults('function-composition')},{slug:'linear-model',parameters:M.defaults('linear-model')}];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const readable=s=>String(s??'').replace(/\\circ/g,'∘').replace(/\\log_b/g,'logᵦ').replace(/\\ln/g,'ln').replace(/\\ne/g,'≠').replace(/\\approx/g,'≈').replace(/\\to/g,'→').replace(/\\infty/g,'∞').replace(/\\in/g,'∈').replace(/\\quad/g,' ').replace(/\\,/g,' ').replace(/\\iff/g,'⇔').replace(/\\times/g,'×').replace(/\\Delta/g,'Δ').replace(/\\operatorname\{([^}]+)\}/g,'$1');
@@ -79131,9 +79692,7 @@ function replaceWorkPanel(index,slug){
 function comparison(shown={}){const el=document.getElementById('comparison-content');if(!el)return;const [a,b]=work.map((item,index)=>({...item,parameters:shown['work-'+index]||item.parameters})),ca=workContext(a.slug),cb=workContext(b.slug),ra=Modules.get(a.slug).evaluate(a.parameters),rb=Modules.get(b.slug).evaluate(b.parameters);let text='';if(a.slug==='function-composition'&&b.slug===a.slug){const same=['a','b','c','m','n','x'].every(k=>a.parameters[k]===b.parameters[k]);text='<p class="lab-summary">'+(same?'Same input and function parameters. '+(a.parameters.order!==b.parameters.order?'Different operation orders. ':'Same operation order. '):'Input or function parameters also differ. ')+'Output A − output B = '+(ra.valid&&rb.valid?fmt(ra.output-rb.output):'unavailable')+'. '+(same&&a.parameters.order!==b.parameters.order&&ra.valid&&rb.valid&&ra.output!==rb.output?'This input is a counterexample to equality of these two composites.':'Matching sampled outputs alone do not establish equality of functions.')+'</p>';}
 P.renderInto(el,text+'<div class="table-wrap"><table><thead><tr><th>Structure</th><th>Experiment A</th><th>Experiment B</th></tr></thead><tbody>'+[['Expressive job',ca.expressive_job.join(', '),cb.expressive_job.join(', ')],['Setting',ca.definition.setting,cb.definition.setting],['Input/output types',Object.entries(ca.definition.signature).map(([k,v])=>k+': '+v).join('; '),Object.entries(cb.definition.signature).map(([k,v])=>k+': '+v).join('; ')],['Conditions',ca.definition.conditions.join(' '),cb.definition.conditions.join(' ')],['Current output',fmt(ra.output),fmt(rb.output)],['Model limit',ca.interactive.limits[0],cb.interactive.limits[0]],['History',ca.history.reader_text,cb.history.reader_text]].map(row=>'<tr><th>'+esc(row[0])+'</th><td>'+e(row[1])+'</td><td>'+e(row[2])+'</td></tr>').join('')+'</tbody></table></div><p class="fine">Juxtaposition can suggest a question. It does not certify equivalence, a shared cause or a historical relationship.</p>');}
 function openCapture(c,p){activeStudios.forEach(studio=>studio.pause?.());const r=M.evaluate(c.slug,p);if(!M.validateParams(c.slug,p).valid){message('Enter finite, supported parameters before capturing.');return;}capture={card:c,parameters:{...p}};document.getElementById('capture-context').textContent=c.title+' · '+c.revision+' · current model state will be preserved, including undefined outputs.';document.getElementById('note-text').value='';document.getElementById('capture-error').textContent='';document.getElementById('connection-target').innerHTML='<option value="">No specific card</option>'+cards.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+'</option>').join('');['mapping','preserved','counterexample','unresolved'].forEach(k=>document.getElementById('connection-'+k).value='');document.querySelector('.connection-fields').open=false;document.getElementById('capture-dialog').showModal();document.getElementById('note-text').focus();}
-function notebookPage(){const notes=notebook.list(),status=notebook.status();main.innerHTML='<div class="page-head"><div><p class="eyebrow">Your observations, in your own words</p><h1>The field notebook.</h1><p>Keep experiments and possible connections with the conditions that produced them. Personal notes remain separate from the mathematical cards.</p></div></div>'+(status.warning?'<div class="error">'+esc(status.warning)+'</div>':'')+'<div class="notes-toolbar"><button class="button" id="backup">Export JSON backup</button><button class="button secondary" id="restore">Import backup</button><button class="button secondary" id="markdown">Export Markdown</button>'+(status.recoveryAvailable?'<button class="button secondary" id="recover-notebook">Download original stored data</button>':'')+'<label class="sr-only" for="import-file">Choose a notebook JSON backup</label><input class="sr-only" type="file" id="import-file" accept=".json,application/json"></div><p class="fine">Browser storage can be cleared. Export a backup after important work. Import merges by stable entry ID; it never changes the curated corpus.</p><div id="notebook-error" role="alert"></div>'+(notes.length?notes.map(n=>noteHtml(n)).join(''):'<div class="empty"><div class="symbol" aria-hidden="true">∴</div><h2>A place for what you notice.</h2><p>Open a card, vary a condition, then choose “Keep experiment”.<br>Your first observation can be a question.</p><a class="button secondary" href="#explore">Explore an idea →</a></div>');
-document.getElementById('recover-notebook')?.addEventListener('click',()=>download('expression-atlas-recovery.json',notebook.exportRecovery(),'application/json'));document.getElementById('backup').onclick=()=>download('expression-atlas-notebook.json',notebook.exportBackup());document.getElementById('restore').onclick=()=>document.getElementById('import-file').click();document.getElementById('import-file').onchange=async ev=>{const file=ev.target.files[0];if(!file)return;if(file.size>8*1024*1024){document.getElementById('notebook-error').textContent='Backup exceeds the 8 MB import limit.';return;}let raw;try{raw=await file.text();}catch(_){document.getElementById('notebook-error').textContent='The backup could not be read. Choose an accessible JSON file.';return;}const result=notebook.importBackup(raw);if(result.ok){notebookPage();updateCount();message('Backup imported.');}else document.getElementById('notebook-error').textContent=result.error||result.errors?.join('; ')||'The backup did not pass validation. No entries were changed.';};document.getElementById('markdown').onclick=()=>download('expression-atlas-notebook.md','# Expression Atlas — personal notebook\n\n'+notes.map(n=>'## '+(n.text||'Experiment')+'\n\n'+JSON.stringify(n,null,2)).join('\n\n'),'text/markdown');main.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{deleteUndo=notebook.exportBackup();const result=notebook.remove(b.dataset.delete);if(result.ok){notebookPage();updateCount();message('Entry removed. Use Undo deletion below to recover it.');const toolbar=main.querySelector('.notes-toolbar'),undo=document.createElement('button');undo.className='button secondary';undo.textContent='Undo deletion';undo.onclick=()=>{const r=notebook.importBackup(deleteUndo);if(r.ok){deleteUndo=null;notebookPage();updateCount();}};toolbar.append(undo);}});main.querySelectorAll('[data-reopen]').forEach(b=>b.onclick=()=>reopen(b.dataset.reopen));}
-function noteHtml(n){const snap=n.snapshot,c=cards.find(c=>c.id===snap?.card_id),compatibility=notebook.compatibility(n);return '<article class="note"><span class="badge">'+esc(n.status.replace(/_/g,' ').toUpperCase())+'</span><h2>'+esc(c?.title||'Saved experiment')+'</h2><p class="note-text">'+esc(n.text||n.observation||'Experiment saved without a written observation.')+'</p><p class="note-meta">'+esc(n.created_at||n.created)+' · '+esc(snap?.content_revision)+' · model '+esc(snap?.model_version)+'</p>'+(!compatibility.replayable?'<p class="note-compatibility">'+esc(compatibility.reason)+'</p>':'')+(n.connection?'<details><summary class="fine">Possible connection</summary><p class="note-text">'+esc(n.connection.role_mapping)+'<br>'+esc(n.connection.preserved_features)+'<br>'+esc(n.connection.counterexample_attempt)+'<br>'+esc(n.connection.unresolved_conditions)+'</p></details>':'')+'<details><summary class="fine">Preserved experiment state</summary><pre class="formal-tex">'+esc(JSON.stringify(snap,null,2))+'</pre></details><div class="actions" style="margin-top:15px"><button class="button secondary small" data-reopen="'+esc(n.id)+'" '+(!compatibility.replayable?'disabled':'')+'>'+(!compatibility.replayable?'Saved revision unavailable':'Reopen experiment')+'</button><button class="button danger small" data-delete="'+esc(n.id)+'">Delete entry</button></div></article>';}
+function notebookPage(){notebookController=globalThis.AtlasNotebookView.mount(main,{notebook,cards,download,onReopen:reopen,onChange:updateCount,onMessage:text=>message(text,{announce:false})});}
 function reopen(id){const note=notebook.get(id),snapshot=note?.snapshot,compatibility=notebook.compatibility(note);if(!snapshot||!compatibility.replayable){message(compatibility.reason||'This experiment cannot replay in the installed release.');return;}const card=cards.find(item=>item.id===snapshot.card_id);states[card.slug]={...snapshot.parameters};location.hash='card/'+card.slug+'/section/lab';}
 function indexPage(path=[]){clearStudios();let query='',entryId;try{if(path[0]==='search')query=decodeURIComponent(path.slice(1).join('/'));else{entryId=path[0]?decodeURIComponent(path[0]):undefined;if(path[1]==='search')query=decodeURIComponent(path.slice(2).join('/'));}}catch(_){}if(!path.length)entryId='addition';indexController=mathIndex.mount(main,{query,entryId,onNavigate:state=>history.replaceState(null,'','#index/'+(state.entryId?encodeURIComponent(state.entryId)+(state.query?'/search/'+encodeURIComponent(state.query):''):'search/'+encodeURIComponent(state.query||'')))});}
 function searchPage(path=[]){clearStudios();let query='';try{query=decodeURIComponent(path.join('/'));}catch(_){}searchController=searchData.mount(main,{query,onNavigate:value=>history.replaceState(null,'','#search/'+encodeURIComponent(value))});main.querySelector('[data-search-input]')?.focus({preventScroll:true});}
@@ -79142,7 +79701,14 @@ function atlasPage(path){clearStudios();atlasController=atlasData.mount(main,{pa
 function subjectsPage(path=[]){clearStudios();if(!subjectInventory){missing();return;}let selected='';try{selected=decodeURIComponent(path.join('/'));}catch(_){}subjectController=subjectInventory.mount(main,{selected,onChange:state=>history.replaceState(null,'','#subjects'+(state.selected?'/'+encodeURIComponent(state.selected):''))});}
 function onExplorePopState(){if(location.hash===lastRoutedHash&&/^#explore(?:\/|$)/.test(location.hash))route();}
 function missing(){main.innerHTML='<div class="empty"><h1>This idea is not available yet.</h1><p>Browse the available ideas, including functions, limits, accumulation, chaos and fractals.</p><a href="#explore" class="button">Back to available ideas</a></div>';}
-function route(){clearStudios();lastRoutedHash=location.hash;const parts=location.hash.slice(1).split('/');const page=parts[0]||'explore';main.replaceChildren();document.querySelectorAll('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===(page==='card'?'explore':page)?'page':'false'));updateCount();if(page==='explore'){explore(parts.slice(1));}else if(page==='subjects')subjectsPage(parts.slice(1));else if(page==='atlas')atlasPage(parts.slice(1));else if(page==='index')indexPage(parts.slice(1));else if(page==='search')searchPage(parts.slice(1));else if(page==='card'){const raw=parts[2]?parts.slice(3).join('/'):null,leaf=raw===null?null:globalThis.AtlasLessonNavigation.decodeLeaf(raw);cardPage(parts[1],leaf);if(raw!==null&&leaf===null)window.scrollTo(0,0);}else if(page==='workbench')workbench();else if(page==='notebook')notebookPage();else missing();if(page==='index'||page==='search'||!parts[2])window.scrollTo(0,0);if(page==='explore')restoreExplorePosition(parts);document.title=(page==='card'?(bySlug(parts[1])?.title||'Unavailable idea'):page.charAt(0).toUpperCase()+page.slice(1))+' · Expression Atlas';}
+function restoreRouteFocus(previous){
+ // Explicit lesson/Explore handoffs own their focus. Supply a fallback only
+ // when navigation removed the focused content and left the document body.
+ if(!previous||previous.isConnected!==false)return;
+ const current=document.activeElement;if(current&&current!==document.body&&current.isConnected!==false)return;
+ const target=Array.from(main.querySelectorAll('h1')).find(heading=>heading.getClientRects().length&&!heading.closest('[hidden],[inert]'))||main;target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+}
+function route(){const dialog=document.getElementById('capture-dialog');if(dialog?.open)dialog.close();capture=null;const previous=document.activeElement;clearStudios();lastRoutedHash=location.hash;const parts=location.hash.slice(1).split('/');const page=parts[0]||'explore';main.replaceChildren();document.querySelectorAll('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===(page==='card'?'explore':page)?'page':'false'));updateCount();if(page==='explore'){explore(parts.slice(1));}else if(page==='subjects')subjectsPage(parts.slice(1));else if(page==='atlas')atlasPage(parts.slice(1));else if(page==='index')indexPage(parts.slice(1));else if(page==='search')searchPage(parts.slice(1));else if(page==='card'){const raw=parts[2]?parts.slice(3).join('/'):null,leaf=raw===null?null:globalThis.AtlasLessonNavigation.decodeLeaf(raw);cardPage(parts[1],leaf);if(raw!==null&&leaf===null)window.scrollTo(0,0);}else if(page==='workbench')workbench();else if(page==='notebook')notebookPage();else missing();if(page==='index'||page==='search'||!parts[2])window.scrollTo(0,0);if(page==='explore')restoreExplorePosition(parts);document.title=(page==='card'?(bySlug(parts[1])?.title||'Unavailable idea'):page.charAt(0).toUpperCase()+page.slice(1))+' · Expression Atlas';restoreRouteFocus(previous);}
 document.getElementById('cancel-capture').onclick=()=>document.getElementById('capture-dialog').close();document.getElementById('capture-form').onsubmit=ev=>{ev.preventDefault();if(!capture)return;const target=document.getElementById('connection-target').value;const values=['mapping','preserved','counterexample','unresolved'].map(k=>document.getElementById('connection-'+k).value);const connection=target||values.some(Boolean)?{target_card_id:target||null,role_mapping:values[0],preserved_features:values[1],counterexample_attempt:values[2],unresolved_conditions:values[3]}:undefined;const result=notebook.add({...capture,...(connection?{connection}:{}),text:document.getElementById('note-text').value.trim()||'Experiment snapshot without a written observation.',status:document.getElementById('note-status').value});if(result.ok){document.getElementById('capture-dialog').close();updateCount();message(result.warning||'Experiment saved. Export a notebook backup to keep a durable copy.');}else document.getElementById('capture-error').textContent=result.error||'The note could not be saved.';};
 document.querySelector('.skip').onclick=ev=>{ev.preventDefault();main.focus();main.scrollIntoView();};window.addEventListener('hashchange',route);window.addEventListener('popstate',onExplorePopState);route();
 })();

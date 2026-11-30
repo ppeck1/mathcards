@@ -1,0 +1,22 @@
+/* Notebook feedback and programmatic focus; storage is independent of this view. */
+[data-notebook-view] [hidden] {
+  display: none;
+}
+[data-notebook-view] [tabindex='-1']:focus {
+  outline: 3px solid #477d5b;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.notebook-feedback:empty {
+  margin: 0;
+}
+.note-compatibility {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #52644d;
+}
+@media (forced-colors: active) {
+  [data-notebook-view] [tabindex='-1']:focus {
+    outline-color: Highlight;
+  }
+}

@@ -445,3 +445,7 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 .hero-footnote, .hero-copy > p.hero-support, .section-label .eyebrow { font-size: 11px; color: #4d6349; }
 .demo-kicker, .demo-kicker span, .demo-footer, .demo-footer a { font-size: 11px; }
 .demo-kicker span:first-child, .demo-footer { color: #b9c9c2; }
+
+/* A route may replace the focused content; its heading is the fallback target. */
+#main h1[tabindex="-1"]:focus { outline: 3px solid #477d5b; outline-offset: 4px; border-radius: 2px; }
+@media (forced-colors: active) { #main h1[tabindex="-1"]:focus { outline-color: Highlight; } }

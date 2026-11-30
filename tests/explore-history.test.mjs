@@ -384,7 +384,8 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     'exploreReturnMarkup',
     'returnToExplore',
     'restoreExplorePosition',
-    'onExplorePopState'
+    'onExplorePopState',
+    'restoreRouteFocus'
   ];
   vm.runInContext(
     helpers.map(actual).join('\n') +

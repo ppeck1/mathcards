@@ -82,6 +82,7 @@
 .world-connections .atlas-intro{padding-top:5px}
 .world-connections .atlas-intro h1{font-size:40px}
 .atlas-explorer button:focus-visible,.atlas-explorer summary:focus-visible,.atlas-explorer select:focus-visible,.atlas-explorer input:focus-visible,.atlas-explorer a:focus-visible{outline:3px solid #a47d38;outline-offset:3px}
+.world-area-panel h2:focus{outline:3px solid #476e5d;outline-offset:4px;border-radius:2px}
 @media(min-width:761px){.world-map-surface{position:sticky;top:12px}}
 @media(max-width:1000px){.world-layout{grid-template-columns:minmax(0,1fr) 250px;gap:14px}.world-area-panel{padding:17px 14px}}
 @media(max-width:760px){.atlas-explorer{margin-top:0}.world-head{margin-bottom:8px}.world-head h1{font-size:29px}.world-mode-switch{gap:5px;margin-bottom:9px}.world-mode-switch>button{font-size:11px;min-height:44px;padding:7px 10px}.world-mode-switch>a{font-size:10px}.world-layout{grid-template-columns:1fr;gap:12px}.world-map-canvas .atlas-landscape-svg{height:60svh;min-height:220px;max-height:620px}.world-area-panel{padding:16px}.world-area-panel h2{font-size:26px}.world-topic-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.world-topic-choice{margin:0}.world-region-index{grid-template-columns:1fr 1fr;gap:0 13px}.world-locator{bottom:69px;width:68px;height:47px}.world-camera-tools{right:7px;top:7px}.world-navigation{width:100%;grid-template-columns:1fr}.world-search-results{width:calc(100vw - 40px);max-width:calc(100vw - 40px);left:0;right:auto}.world-find>summary{padding:12px 10px;font-size:11px}}
@@ -106,3 +107,5 @@
   .world-overview-key .world-territory-count{font:600 12px/1.4 ui-monospace,Consolas,monospace;color:#526747;font-variant-numeric:tabular-nums}
   .world-map[data-world-overview=true] .world-map-status{font-size:11px}
 }
+
+.world-map-keyboard-help{font-size:12px;line-height:1.6;color:#526747;margin:10px 2px 0}

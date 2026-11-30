@@ -956,6 +956,7 @@
       );
     }
     function listMarkup(matches, selected, query = '') {
+      const focusId = matches.some(entry => entry.id === selected) ? selected : matches[0]?.id;
       return matches.length
         ? matches
             .map(
@@ -964,6 +965,8 @@
                 (entry.id === selected ? ' is-selected' : '') +
                 '" data-index-entry="' +
                 esc(entry.id) +
+                '" tabindex="' +
+                (entry.id === focusId ? '0' : '-1') +
                 '" aria-pressed="' +
                 (entry.id === selected) +
                 '"><span class="index-entry-symbol" aria-hidden="true">' +
@@ -981,6 +984,11 @@
     }
     function symbolMarkup(query, id) {
       const catalog = symbolCatalog();
+      const focusSymbols = new Set(
+        catalog.groups.map(
+          group => (group.forms.find(form => form.symbol === query) || group.forms[0])?.symbol
+        )
+      );
       return (
         '<details class="index-symbol-catalog" data-index-symbols><summary><span class="index-symbol-title">All symbols &amp; notation</span><span class="index-symbol-total">' +
         catalog.forms.length +
@@ -991,7 +999,7 @@
           .slice(0, 6)
           .map(form => esc(form.symbol))
           .join(' ') +
-        '</span></summary><p class="index-symbol-help">Every symbol and notation form in this index, including alternate forms and units. Choose one to open its definition. A small number marks symbols with several meanings.</p><div class="index-symbol-groups">' +
+        '</span></summary><p class="index-symbol-help">Every symbol and notation form in this index, including alternate forms and units. Choose one to open its definition. A small number marks symbols with several meanings. Within each group, use ←/→ and Home/End to browse. Escape closes this list.</p><div class="index-symbol-groups">' +
         catalog.groups
           .map(
             group =>
@@ -1007,12 +1015,18 @@
               esc(group.title) +
               ' <span>' +
               group.forms.length +
-              '</span></h2><div class="index-symbol-grid">' +
+              '</span></h2><div class="index-symbol-grid" role="toolbar" aria-labelledby="' +
+              id +
+              '-symbols-' +
+              group.id +
+              '">' +
               group.forms
                 .map(
                   form =>
                     '<button type="button" data-index-symbol="' +
                     esc(form.symbol) +
+                    '" tabindex="' +
+                    (focusSymbols.has(form.symbol) ? '0' : '-1') +
                     '" aria-pressed="' +
                     (query === form.symbol) +
                     '" aria-label="Look up ' +
@@ -1087,7 +1101,7 @@
         entries.length +
         ' entries · a growing reference for this collection</span></div>' +
         symbolMarkup(state.query, id) +
-        '<div class="index-letters" data-index-letters' +
+        '<div class="index-letters" role="toolbar" aria-label="Browse definitions by first letter" data-index-letters' +
         (state.mode !== 'az' ? ' hidden' : '') +
         '>' +
         ['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
@@ -1095,6 +1109,8 @@
             letter =>
               '<button type="button" data-index-letter="' +
               letter +
+              '" tabindex="' +
+              (state.letter === letter ? '0' : '-1') +
               '" aria-pressed="' +
               (state.letter === letter) +
               '">' +
@@ -1102,11 +1118,21 @@
               '</button>'
           )
           .join('') +
-        '</div><p class="index-result-status" data-index-status role="status" aria-live="polite">' +
+        '</div><p class="index-keyboard-help" id="' +
+        id +
+        '-keys">In the definition list, use ↑/↓ or Home/End to browse. Tab continues to the definition’s links. Letter and symbol groups use ←/→.</p><p class="index-result-status" data-index-status role="status" aria-live="polite" aria-atomic="true">' +
         matches.length +
-        ' matching entries</p><div class="index-layout"><nav class="index-entry-list" data-index-list aria-label="Definition entries">' +
+        ' matching entries</p><div class="index-layout"><nav class="index-entry-list" data-index-list aria-label="Definition entries" aria-describedby="' +
+        id +
+        '-keys">' +
         listMarkup(matches, state.entryId, state.query) +
-        '</nav><div class="index-detail" data-index-detail tabindex="-1">' +
+        '</nav><div class="index-detail" data-index-detail tabindex="-1" role="region" aria-label="' +
+        esc(
+          get(state.entryId)?.title
+            ? get(state.entryId).title + ' definition'
+            : 'No matching definition'
+        ) +
+        '">' +
         detail(get(state.entryId), state.query) +
         '</div></div></section>'
       );
@@ -1131,6 +1157,12 @@
           state.entryId = matches[0]?.id || null;
         list.innerHTML = listMarkup(matches, state.entryId, state.query);
         content.innerHTML = detail(get(state.entryId), state.query);
+        content.setAttribute(
+          'aria-label',
+          get(state.entryId)?.title
+            ? get(state.entryId).title + ' definition'
+            : 'No matching definition'
+        );
         status.textContent =
           matches.length + ' matching entries' + (state.query ? ' for “' + state.query + '”' : '');
         query.value = state.query;
@@ -1144,14 +1176,13 @@
               String(button.getAttribute('data-index-mode') === state.mode)
             )
           );
-        host
-          .querySelectorAll('[data-index-letter]')
-          .forEach(button =>
-            button.setAttribute(
-              'aria-pressed',
-              String(button.getAttribute('data-index-letter') === state.letter)
-            )
+        host.querySelectorAll('[data-index-letter]').forEach(button => {
+          button.setAttribute(
+            'aria-pressed',
+            String(button.getAttribute('data-index-letter') === state.letter)
           );
+          button.tabIndex = button.getAttribute('data-index-letter') === state.letter ? 0 : -1;
+        });
         host
           .querySelectorAll('[data-index-symbol]')
           .forEach(button =>
@@ -1160,6 +1191,16 @@
               String(button.getAttribute('data-index-symbol') === state.query)
             )
           );
+        host.querySelectorAll('.index-symbol-grid').forEach(group => {
+          const buttons = Array.from(group.querySelectorAll?.('[data-index-symbol]') || []),
+            chosen = buttons.find(
+              button => button.getAttribute('data-index-symbol') === state.query
+            );
+          if (chosen)
+            buttons.forEach(button => {
+              button.tabIndex = button === chosen ? 0 : -1;
+            });
+        });
         options.onNavigate?.({
           ...state,
           entryId: reason === 'search' ? null : state.entryId,
@@ -1170,6 +1211,7 @@
         if (destroyed || !get(id)) return false;
         state.entryId = id;
         content.innerHTML = detail(get(id), state.query);
+        content.setAttribute('aria-label', get(id).title + ' definition');
         list.innerHTML = listMarkup(search(state.query, state), id, state.query);
         options.onNavigate?.({ ...state, reason: 'entry' });
         return true;
@@ -1195,8 +1237,9 @@
         event.preventDefault();
         if (target.hasAttribute('data-index-entry')) {
           const id = target.getAttribute('data-index-entry');
+          const focused = event.detail === 0 || host.ownerDocument?.activeElement === target;
           select(id);
-          if (event.detail === 0) list.querySelector('[data-index-entry="' + id + '"]')?.focus();
+          if (focused) list.querySelector('[data-index-entry="' + id + '"]')?.focus();
         } else if (target.hasAttribute('data-index-mode')) {
           state.mode = target.getAttribute('data-index-mode');
           state.letter = '';
@@ -1232,11 +1275,64 @@
         }
       }
       const keydown = event => {
+        if (
+          event.defaultPrevented ||
+          event.isComposing ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey
+        )
+          return;
         if (event.target === query && event.key === 'Escape') {
+          event.preventDefault();
           state.query = '';
           state.letter = '';
           state.entryId = null;
           paint('search');
+          return;
+        }
+        if (event.target === query && event.key === 'Enter' && state.entryId) {
+          event.preventDefault();
+          list.querySelector('[data-index-entry="' + state.entryId + '"]')?.focus();
+          return;
+        }
+        if (event.key === 'Escape' && symbols?.open && symbols.contains?.(event.target)) {
+          event.preventDefault();
+          symbols.open = false;
+          symbols.querySelector('summary')?.focus();
+          return;
+        }
+        const target = event.target?.closest?.(
+          '[data-index-entry],[data-index-symbol],[data-index-letter]'
+        );
+        if (!target || !host.contains(target)) return;
+        if (target.hasAttribute('data-index-entry')) {
+          const movement = { ArrowDown: 1, ArrowUp: -1, Home: -Infinity, End: Infinity }[event.key];
+          if (movement === undefined) return;
+          const matches = search(state.query, state),
+            current = matches.findIndex(
+              entry => entry.id === target.getAttribute('data-index-entry')
+            );
+          if (current < 0) return;
+          event.preventDefault();
+          const next = matches[Math.max(0, Math.min(matches.length - 1, current + movement))];
+          if (next.id !== state.entryId) select(next.id);
+          list.querySelector('[data-index-entry="' + next.id + '"]')?.focus();
+        } else {
+          const movement = { ArrowRight: 1, ArrowLeft: -1, Home: -Infinity, End: Infinity }[
+            event.key
+          ];
+          if (movement === undefined) return;
+          const group = target.hasAttribute('data-index-symbol')
+            ? target.closest('.index-symbol-grid')
+            : letters;
+          const buttons = Array.from(group?.querySelectorAll('button') || []),
+            current = buttons.indexOf(target);
+          if (current < 0) return;
+          event.preventDefault();
+          const next = buttons[Math.max(0, Math.min(buttons.length - 1, current + movement))];
+          for (const button of buttons) button.tabIndex = button === next ? 0 : -1;
+          next.focus();
         }
       };
       host.addEventListener('input', input);
