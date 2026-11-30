@@ -199,7 +199,9 @@
       const checked=instance.setParameters(displayed),r=checked.valid?instance.evaluate():module.evaluate(displayed),renderer=module.views.find(item=>item.id===view);
       const resting=settled&&!playing&&!interacting, showText=textPacer.take({settled:resting});
       const inspection=usesInspector()?inspector.viewOptions():{};
-      updateScene(stage,(checked.valid?instance.render(view,{id:root.dataset.slot,baseline:pinned,reference:reference(),compact:compactMedia.matches,camera,...inspection}):renderer.render(displayed,{id:root.dataset.slot,view,baseline:pinned,reference:reference(),compact:compactMedia.matches,camera,...inspection})),{preserveText:!showText,formatText:text=>Readable.formatText(text,{settled:resting})});
+      const graphPeers=view==='graph'&&typeof options.graphPeers==='function'?options.graphPeers({slug,slot:root.dataset.slot,parameters:{...displayed},result:r,baseline:pinned,view}):undefined;
+      const graphReference=reference(),renderContext={id:root.dataset.slot,baseline:pinned,reference:graphReference,compact:compactMedia.matches,camera,...inspection,graphPeers};
+      updateScene(stage,(checked.valid?instance.render(view,renderContext):renderer.render(displayed,{...renderContext,view})),{preserveText:!showText,formatText:text=>Readable.formatText(text,{settled:resting})});
       Motion.paintGradients(stage,displayed,motionPhase,reducedMedia.matches);
       if(semanticKeys.length)globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);
       stage.dataset.following=String(!settled);
@@ -212,7 +214,7 @@
       paintData(resting);
       if(pendingAnnounce&&settled&&performance.now()-lastAnnounced>300){surface.querySelector('.lab-status').textContent=readoutExpression?readoutExpression+'.':'Current output '+format(r.output)+'.';lastAnnounced=performance.now();pendingAnnounce=false;}
       // A workspace can add an inert comparison layer after its host paints.
-      options.onPaint?.({stage,slug,slot:root.dataset.slot,parameters:{...displayed},result:r,view,camera,baseline:pinned,compact:compactMedia.matches,settled:resting,showText});
+      options.onPaint?.({stage,slug,slot:root.dataset.slot,parameters:{...displayed},result:r,view,camera,baseline:pinned,compact:compactMedia.matches,settled:resting,showText,graphPeers,graphReference});
     }
     function draw(announce=false,notify=true,immediate=false) {
       if(disposed)return;

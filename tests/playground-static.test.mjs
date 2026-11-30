@@ -540,3 +540,18 @@ test('invalid edits cannot create a comparison snapshot that blocks workspace sw
     assert.match(h.surface.querySelector('.lab-status').textContent,/supported inputs/);
   } finally {host?.destroy();h.restore();}
 });
+
+
+test('one shared host supplies the same complete graph context to its renderer and paint observer',()=>{
+  const contexts=[],paints=[],peer=Object.freeze({q:4});
+  const h=harness(true,{defaultView:'graph',views:[{id:'graph',label:'Graph',render:(parameters,context)=>{contexts.push(context);return '<svg><title>Graph '+parameters.q+'</title></svg>';}}]});
+  let host;
+  try {
+    host=Playground.mount(h.root,{slug:'static-test',parameters:h.parameters,graphPeers:frame=>[Object.freeze({...frame.parameters}),peer],onPaint:frame=>paints.push(frame)});
+    assert.deepEqual(contexts.at(-1).graphPeers,[{q:2},{q:4}]);
+    assert.equal(paints.at(-1).graphPeers,contexts.at(-1).graphPeers);
+    assert.deepEqual(paints.at(-1).graphReference,contexts.at(-1).reference);
+    host.applyParameters({q:3},{immediate:true});
+    assert.deepEqual(contexts.at(-1).graphPeers,[{q:3},{q:4}]);assert.equal(peer.q,4);
+  } finally {host?.destroy();h.restore();}
+});

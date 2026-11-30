@@ -44,6 +44,22 @@
   function validAxis(axis) {
     return axis && finite(axis.min) && finite(axis.max) && axis.max > axis.min;
   }
+  // A native graph may declare its own projection without changing its drawing.
+  // Empty x keys describe read-only coordinates, never an invented input handle.
+  function axesDescriptor(spec, rectangle = R) {
+    if (!validAxis(spec?.x) || !validAxis(spec?.y) ||
+      !rectangle || !['x','y','width','height'].every(key => finite(rectangle[key])) ||
+      rectangle.width <= 0 || rectangle.height <= 0 ||
+      (spec.x.scale != null && spec.x.scale !== 'linear') ||
+      (spec.y.scale != null && !['linear','log1p'].includes(spec.y.scale)) ||
+      (spec.y.scale === 'log1p' && spec.y.min < 0)) return null;
+    return {
+      version: 1,
+      x: {key:typeof spec.x.key === 'string' ? spec.x.key : '',min:spec.x.min,max:spec.x.max,unit:typeof spec.x.unit === 'string' ? spec.x.unit : '',label:typeof spec.x.label === 'string' && spec.x.label ? spec.x.label : typeof spec.x.key === 'string' && spec.x.key ? spec.x.key : 'Input',scale:'linear'},
+      y: {min:spec.y.min,max:spec.y.max,unit:typeof spec.y.unit === 'string' ? spec.y.unit : '',label:typeof spec.y.label === 'string' && spec.y.label ? spec.y.label : 'Result',scale:spec.y.scale === 'log1p' ? 'log1p' : 'linear'},
+      plot: {x:rectangle.x,y:rectangle.y,width:rectangle.width,height:rectangle.height}
+    };
+  }
   // Dividing the endpoints first also supports finite bounds whose subtraction overflows.
   function fraction(value, low, high) {
     const span = high - low, difference = value - low;
@@ -150,13 +166,8 @@
     const caption = [description, ...notes].join(' ');
     // A shared graph may reuse these projected marks only when every declared
     // axis and plot bound agrees. No coordinates or units are inferred from text.
-    const axes = {
-      version: 1,
-      x: {key:typeof spec.x.key === 'string' ? spec.x.key : '',min:spec.x.min,max:spec.x.max,unit:typeof spec.x.unit === 'string' ? spec.x.unit : '',label:typeof spec.x.label === 'string' && spec.x.label ? spec.x.label : typeof spec.x.key === 'string' && spec.x.key ? spec.x.key : 'Input',scale:'linear'},
-      y: {min:spec.y.min,max:spec.y.max,unit:typeof spec.y.unit === 'string' ? spec.y.unit : '',label:typeof spec.y.label === 'string' && spec.y.label ? spec.y.label : 'Result',scale:logY ? 'log1p' : 'linear'},
-      plot: {...R}
-    };
+    const axes = axesDescriptor(spec);
     return frame(id, title, description, body, caption, legendItems.join(''), compact, draggableUsed, axes);
   }
-  return Object.freeze({ render });
+  return Object.freeze({ render, axesDescriptor });
 });

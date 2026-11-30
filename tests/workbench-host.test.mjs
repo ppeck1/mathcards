@@ -86,3 +86,71 @@ test('held, reverse and invalid intermediate values retain the actual receiving 
     assert.equal(h.display({ parameters: { x: 2 }, result }), h.peer);
   assert.equal(h.display(null), h.peer);
 });
+
+test('a first mounted graph keeps its complete context before activation commits', () => {
+  const stage = {},
+    otherStage = {},
+    slots = ['work-0', 'work-1'].map(id => ({
+      id,
+      label: id === 'work-0' ? 'A' : 'B',
+      module: { id: 'sample', views: [{ id: 'graph' }], ports: [] },
+      parameters: { x: 2 },
+      controller: {
+        getViewState: () => ({ view: 'graph', camera: 0.65, baseline: null, inspector: null })
+      },
+      motion: 'paused'
+    }));
+  let activeId = null,
+    lastOverlay;
+  const context = vm.createContext({
+    workspaceSession: { getActiveId: () => activeId },
+    workspaceSlots: () => slots,
+    workspaceLastPaint: null,
+    workspaceOverlayEnabled: true,
+    workspacePeerRevision: 0,
+    workspaceReadPacer: { take: () => false },
+    workspacePeerDisplay: (_a, b) => b,
+    main: {
+      querySelector: selector => (selector.includes('.visual-stage') ? stage : null),
+      querySelectorAll: () => []
+    },
+    WorkspaceOverlay: {
+      paint: (_stage, options) => {
+        lastOverlay = options;
+        return { available: true };
+      }
+    },
+    AtlasReadableValues: { writeText() {} },
+    matchMedia: () => ({ matches: false })
+  });
+  vm.runInContext(
+    source.slice(
+      source.indexOf('function paintWorkspace('),
+      source.indexOf('function applyWorkspaceConfiguration(')
+    ),
+    context
+  );
+  const peers = [{ x: 2 }, { x: 3 }],
+    frame = {
+      stage,
+      slot: 'work-0',
+      slug: 'sample',
+      parameters: { x: 2 },
+      graphPeers: peers,
+      graphReference: { x: 4 },
+      settled: true,
+      compact: false
+    };
+  context.paintWorkspace(frame);
+  assert.equal(context.workspaceLastPaint, frame);
+  activeId = 'work-0';
+  context.paintWorkspace();
+  assert.equal(lastOverlay.active.graphPeers, peers);
+  assert.equal(lastOverlay.active.graphReference, frame.graphReference);
+  context.paintWorkspace({ ...frame, stage: otherStage, graphPeers: [] });
+  assert.equal(
+    context.workspaceLastPaint,
+    frame,
+    'An old detached renderer cannot overwrite the actual mounted scene context.'
+  );
+});

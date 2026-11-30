@@ -260,3 +260,18 @@ test('failed restoration leaves current controls and connection intact, and null
   view.panel.destroy();
   assert.equal(view.panel.restoreConnection(null).error.code,'destroyed');
 });
+
+
+test('changing a link choice notifies the shared scene after disconnecting without another write',()=>{
+  for(const selector of ['data-link-direction','data-link-source','data-link-target']){
+    const view=fixture();
+    try{
+      view.connect();const applied=view.applies;
+      view.nodes[selector].trigger('change');
+      assert.equal(view.panel.getState().phase,'idle',selector);
+      assert.equal(view.changes,2,selector);
+      assert.equal(view.applies,applied,selector);
+      assert.equal(view.slots[1].parameters.width,4,selector);
+    }finally{view.panel.destroy();}
+  }
+});

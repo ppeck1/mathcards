@@ -356,10 +356,11 @@ test('only peer curves, sample dots and current markers enter the active clippin
   assert.equal(group.querySelectorAll('[data-role="peer-current-point"]').length, 1);
   assert.equal(
     group.querySelectorAll(
-      'rect, text, title, script, [tabindex], [data-drag-param], [onclick], [id], [style], [href]'
+      'rect, text, script, [tabindex], [data-drag-param], [onclick], [id], [style], [href]'
     ).length,
     0
   );
+  assert.equal(group.querySelector('title').textContent, 'B · Travel distance');
   assert.equal(h.stage.querySelector('[data-series="active"]'), h.activePath);
   assert.equal(h.stage.querySelector('[data-drag-param="time"]'), h.handle);
   assert.equal(h.stage.querySelector('[data-active-text]'), h.text);
@@ -442,4 +443,56 @@ test('a graph can explicitly declare its saved inspector irrelevant to this view
   h.peer.viewState.inspector = { kind: 'custom', zoom: 2 };
   h.module.views[0].inspector = false;
   assert.equal(Overlay.paint(h.stage, h).available, true);
+});
+
+test('peer render contexts retain the complete shared envelope and invalidate the bounded cache', () => {
+  const h = harness();
+  h.active.graphPeers = [{ value: 10 }, { value: 12 }, { value: 8 }];
+  h.active.graphReference = { value: 20 };
+  const before = clone(h.active.graphPeers);
+  assert.equal(Overlay.paint(h.stage, h).available, true);
+  assert.deepEqual(h.lastOptions.graphPeers, before);
+  assert.deepEqual(h.lastOptions.reference, { value: 20 });
+  const count = h.renders;
+  Overlay.paint(h.stage, h);
+  assert.equal(h.renders, count);
+  h.active.graphPeers.push({ value: 24 });
+  Overlay.paint(h.stage, h);
+  assert.equal(h.renders, count + 1);
+  assert.deepEqual(h.active.graphPeers, [...before, { value: 24 }]);
+  const original = h.module.views[0].render;
+  h.module.views[0].render = (p, context) => {
+    const value = original(p, context);
+    context.graphPeers[0].value = 99;
+    context.reference.value = 99;
+    return value;
+  };
+  h.active.graphReference = { value: 30 };
+  Overlay.paint(h.stage, h);
+  assert.equal(h.active.graphPeers[0].value, 10);
+  assert.equal(h.active.graphReference.value, 30);
+});
+
+test('only an explicit view capability may ignore non-mathematical inspector UI state', () => {
+  const h = harness();
+  h.peer.viewState.inspector = { kind: 'ui-only', expanded: true };
+  assert.equal(Overlay.paint(h.stage, h).available, false);
+  h.module.views[0].overlayInspectorIndependent = true;
+  assert.equal(Overlay.paint(h.stage, h).available, true);
+  assert.deepEqual(h.peer.viewState.inspector, { kind: 'ui-only', expanded: true });
+});
+
+test('multi-quantity peer graphs retain distinct dash roles with a compact labelled legend', () => {
+  const h = harness();
+  const result = Overlay.paint(h.stage, h);
+  assert.equal(result.series.length, 2);
+  assert.notEqual(result.series[0].dash, result.series[1].dash);
+  assert.equal(result.series[0].label, 'Travel distance');
+  const legend = h.stage.querySelector('[data-workspace-overlay-legend]');
+  assert.ok(legend);
+  assert.equal(legend.children.length, 2);
+  assert.equal(legend.children[0].children[1].textContent, 'B · Travel distance');
+  assert.equal(h.area.querySelectorAll('[data-drag-param]').length, 1);
+  Overlay.clear(h.stage);
+  assert.equal(h.stage.querySelector('[data-workspace-overlay-legend]'), null);
 });

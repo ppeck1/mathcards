@@ -102,6 +102,29 @@
     }
     return points;
   }
+  // One last envelope per supported topic. Sampling replaces the horizontal
+  // parameter, so moving its marker alone never needs another envelope scan.
+  const sharedEnvelopes = new Map();
+  function sharedEnvelope(id, candidates, axis, topic) {
+    const unique = new Map();
+    for (const parameters of candidates) {
+      const result = Models.evaluate(id, parameters);
+      if (!result.valid) continue;
+      const key = JSON.stringify(Object.entries(result.parameters).filter(([key]) => key !== axis.key).sort(([a],[b]) => a.localeCompare(b)));
+      if (!unique.has(key)) unique.set(key, result);
+    }
+    const key = JSON.stringify([...unique.keys()].sort()), prior = sharedEnvelopes.get(id);
+    if (prior?.key === key) return prior;
+    const values = [];
+    for (const result of unique.values()) {
+      const points = id === 'chaos-theory' ? chaosPoints(result) : regularPoints(id, result.parameters, axis, topic);
+      values.push(...points.map(point => point.y).filter(Number.isFinite));
+      if (topic.secondary) values.push(...regularPoints(id, result.parameters, axis, topic, topic.secondary.key).map(point => point.y).filter(Number.isFinite));
+    }
+    const envelope = {key,low:Math.min(0,...values),high:Math.max(0,...values)};
+    sharedEnvelopes.set(id,envelope);
+    return envelope;
+  }
   function describe(id, parameters, options = {}) {
     const result = checked(id, parameters), topic = TOPICS[id], meta = Providers.specs(id);
     if (!result.valid) return { valid: false, title: meta.title + ' · relationship graph', description: result.errors.map(error => error.message).join(' '), errors: result.errors };
@@ -129,7 +152,9 @@
         current.push({ label: prefix + secondary.label, x: values[axis.key], y: entry.result[secondary.key], color, quantity: axis.key + ' ' + secondary.quantity, draggable: false });
       }
     }
-    const low = Math.min(0, ...boundValues), high = Math.max(0, ...boundValues), span = high - low || 1;
+    const shared = Array.isArray(options.graphPeers) && options.graphPeers.length
+      ? sharedEnvelope(id, [p,...(pin?[pin.parameters]:[]),...options.graphPeers], axis, topic) : null;
+    const low = shared?.low ?? Math.min(0, ...boundValues), high = shared?.high ?? Math.max(0, ...boundValues), span = high - low || 1;
     const y = { label: topic.secondary ? (id === 'vector-rotation' ? 'Projection length (m)' : 'Product components') : meta.primaryLabel + (meta.unit ? ' (' + meta.unit + ')' : ''), min: low < 0 ? low - span * .06 : 0, max: high + span * .08 };
     if (id === 'bayes-theorem') { y.min = 0; y.max = 1; }
     return {

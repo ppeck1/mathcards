@@ -52,8 +52,8 @@
   function handle(key, value, min, max, x0, x1, body, label, options) {
     return `<g ${handleAttributes(key, value, min, max, x0, x1, label, options)}>${body}</g>`;
   }
-  function pointGrip(sx, sy, color) {
-    return circle(sx, sy, 20, 'transparent', 'class="scene-handle-hit" pointer-events="all"') + circle(sx, sy, 14, color, 'class="scene-handle-ring" fill-opacity=".1" stroke="' + color + '" stroke-opacity=".65" stroke-width="1.2"') + circle(sx, sy, 5, color, `stroke="${C.bg}" stroke-width="2"`);
+  function pointGrip(sx, sy, color, marker = '') {
+    return circle(sx, sy, 20, 'transparent', 'class="scene-handle-hit" pointer-events="all"') + circle(sx, sy, 14, color, 'class="scene-handle-ring" fill-opacity=".1" stroke="' + color + '" stroke-opacity=".65" stroke-width="1.2"') + circle(sx, sy, 5, color, `stroke="${C.bg}" stroke-width="2" ${marker}`);
   }
   function formula(p) {
     const term = (coefficient, suffix, first) => coefficient === 0 ? '' : (first ? coefficient < 0 ? '−' : '' : coefficient < 0 ? ' − ' : ' + ') + (Math.abs(coefficient) === 1 && suffix ? '' : formatNumber(Math.abs(coefficient))) + suffix;
@@ -61,8 +61,8 @@
     const aff = [[p.m, 'x'], [p.n, '']].filter(([value]) => value !== 0);
     return { f: poly.map(([value, suffix], index) => term(value, suffix, !index)).join('') || '0', g: aff.map(([value, suffix], index) => term(value, suffix, !index)).join('') || '0' };
   }
-  function frame(id, title, body, caption, legend = '') {
-    return `<figure class="visualization-frame"><svg class="visual-scene" viewBox="0 0 760 400" role="${body.includes('data-drag-param=') ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(caption)}</desc><defs><linearGradient id="${id}-fill" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.mint}" stop-opacity=".08"/><stop offset="1" stop-color="${C.mint}" stop-opacity=".47"/></linearGradient><linearGradient id="${id}-cyan" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.cyan}" stop-opacity=".08"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".4"/></linearGradient><pattern id="${id}-negative" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="${C.white}" stroke-opacity=".18" stroke-width="2"/></pattern></defs><rect width="760" height="400" rx="20" fill="${C.bg}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
+  function frame(id, title, body, caption, legend = '', axes = null) {
+    return `<figure class="visualization-frame"><svg class="visual-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 400" role="${body.includes('data-drag-param=') ? 'group' : 'img'}" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(caption)}</desc><defs><linearGradient id="${id}-fill" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.mint}" stop-opacity=".08"/><stop offset="1" stop-color="${C.mint}" stop-opacity=".47"/></linearGradient><linearGradient id="${id}-cyan" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.cyan}" stop-opacity=".08"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".4"/></linearGradient><pattern id="${id}-negative" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="${C.white}" stroke-opacity=".18" stroke-width="2"/></pattern></defs><rect width="760" height="400" rx="20" fill="${C.bg}"/><g font-family="Inter, system-ui, sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption>${legend ? `<div class="visual-legend">${legend}</div>` : ''}</figure>`;
   }
   function legend(items) {
     return items.map(([label, color]) => `<span><i style="background:${color}" aria-hidden="true"></i>${esc(label)}</span>`).join('');
@@ -174,44 +174,75 @@
     return path;
   }
   const curve = (path, color, extra = '') => `<path d="${path}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
-  function point(plot, x, y, color, label, offset = 14, drag = null, quantity = '') {
+  function axesFor(plot, key, xLabel, yLabel) {
+    // Resolve the inert descriptor helper at render time: the standalone visual
+    // provider does not own Plot's startup or require a DOM.
+    const Plot = typeof module === 'object' && module.exports ? require('./plot-view.js') : globalThis.AtlasPlotView;
+    const { domain, rect } = plot;
+    return Plot?.axesDescriptor?.({
+      x: { key, min: domain.xmin, max: domain.xmax, label: xLabel, unit: '1' },
+      y: { min: domain.ymin, max: domain.ymax, label: yLabel, unit: '1' }
+    }, { x: rect.x, y: rect.y, width: rect.w, height: rect.h }) || null;
+  }
+  function graphPeerResults(slug, result, baseline, snapshots) {
+    if (!Array.isArray(snapshots)) return null;
+    const found = new Map();
+    for (const candidate of [...snapshots, result.parameters, baseline?.parameters]) {
+      if (!candidate) continue;
+      try {
+        const checked = Models.validateParams(slug, candidate);
+        if (!checked.valid) continue;
+        const current = Models.evaluate(slug, checked.parameters);
+        // A zero secant step still has a well-defined underlying function plot.
+        if (current.status !== 'valid' && !(slug === 'derivative' && current.status === 'undefined_step')) continue;
+        found.set(JSON.stringify(current.parameters), current);
+      } catch (_) { /* An unsupported peer cannot redefine a valid graph. */ }
+    }
+    return [...found.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, current]) => current);
+  }
+  function point(plot, x, y, color, label, offset = 14, drag = null, quantity = '', plotRole = '') {
     if (!finite(x) || !finite(y)) return '';
     const sx = plot.px(x), sy = plot.py(y), r = plot.rect;
     if (!finite(sx) || !finite(sy) || sx < r.x || sx > r.x + r.w || sy < r.y || sy > r.y + r.h) return '';
-    let body = (drag ? pointGrip(sx, sy, color) : circle(sx, sy, 10, color, 'fill-opacity=".12"') + circle(sx, sy, 4, color, `stroke="${C.bg}" stroke-width="2"`)) + (label ? text(Math.min(r.x + r.w - 10, Math.max(r.x + 10, sx + offset)), Math.min(r.y + r.h - 12, Math.max(r.y + 15, sy - 13)), label, { fill: color, size: 10, anchor: offset < 0 ? 'end' : 'start' }) : '');
+    const marker = plotRole ? `data-role="${plotRole}"${plotRole === 'baseline-point' ? ' data-series="pinned-point"' : ''} data-x="${x}" data-y="${y}" data-label="${esc(label || 'Curve point')}"${quantity ? ` data-quantity="${esc(quantity)}"` : ''}` : '';
+    let body = (drag ? pointGrip(sx, sy, color, marker) : circle(sx, sy, 10, color, 'fill-opacity=".12"') + circle(sx, sy, 4, color, `stroke="${C.bg}" stroke-width="2" ${marker}`)) + (label ? text(Math.min(r.x + r.w - 10, Math.max(r.x + 10, sx + offset)), Math.min(r.y + r.h - 12, Math.max(r.y + 15, sy - 13)), label, { fill: color, size: 10, anchor: offset < 0 ? 'end' : 'start' }) : '');
     const marked = quantity ? `<g data-quantity="${esc(quantity)}">${body}</g>` : body;
     return drag ? handle(drag.key, drag.value, drag.min, drag.max, drag.x0, drag.x1, marked, drag.label, { step: drag.step }) : marked;
   }
 
-  function derivative(result, id, baseline, reference, graph) {
+  function derivative(result, id, baseline, reference, graph, graphPeers) {
     const p = result.parameters, name = p.preset === 'cubic' ? 'x³' : p.preset === 'linear' ? '3x + 1' : '|x|';
-    const bounds = p.preset === 'cubic' ? [-75, 75] : p.preset === 'linear' ? [-13, 15] : [-0.4, 4.6];
+    const presetBounds = preset => preset === 'cubic' ? [-75, 75] : preset === 'linear' ? [-13, 15] : [-0.4, 4.6];
+    const peers = graph ? graphPeerResults('derivative', result, baseline, graphPeers) : null;
+    const ranges = peers ? peers.map(peer => presetBounds(peer.parameters.preset)) : [presetBounds(p.preset)];
+    const bounds = [Math.min(...ranges.map(range => range[0])), Math.max(...ranges.map(range => range[1]))];
     const plot = plotKit(id, { xmin: -4.2, xmax: 4.2, ymin: bounds[0], ymax: bounds[1] }, { x: 64, y: 99, w: graph ? 658 : 430, h: 230 });
     let body = tag(30, 32, 'THE SLOPE LAB');
     body += text(30, 61, `f(x) = ${name}`, { fill: C.white, size: 22, weight: 650 });
     body += text(730, 35, 'DRAG THE POINTS. WATCH THE GAP.', { size: 10, anchor: 'end' });
     body += plot.grid;
-    body += `<g ${plot.clip}>${curve(samplePath(x => Models.curveValue('derivative', p, x), plot), C.mint, 'class="visual-curve" data-quantity="function:f"')}`;
-    if (result.analytic !== null) body += curve(samplePath(x => result.fa + result.analytic * (x - p.a), plot, 2), C.cyan, 'data-quantity="analytic" stroke-dasharray="6 5" stroke-opacity=".8"');
+    body += `<g ${plot.clip}${graph ? ' data-plot-area="true"' : ''}>${curve(samplePath(x => Models.curveValue('derivative', p, x), plot), C.mint, `class="visual-curve" data-quantity="function:f"${graph ? ' data-series="function" data-label="Function f(x)"' : ''}`)}`;
+    if (result.analytic !== null) body += curve(samplePath(x => result.fa + result.analytic * (x - p.a), plot, 2), C.cyan, `data-quantity="analytic" stroke-dasharray="6 5" stroke-opacity=".8"${graph ? ' data-series="analytic-tangent" data-label="Analytic tangent"' : ''}`);
     if (p.preset === 'absolute' && p.a === 0) {
-      body += curve(samplePath(x => x <= 0 ? -x : null, plot), C.cyan, 'stroke-dasharray="5 5"');
-      body += curve(samplePath(x => x >= 0 ? x : null, plot), C.cyan, 'stroke-dasharray="5 5"');
+      body += curve(samplePath(x => x <= 0 ? -x : null, plot), C.cyan, `stroke-dasharray="5 5"${graph ? ' data-series="left-slope" data-label="Left limiting slope"' : ''}`);
+      body += curve(samplePath(x => x >= 0 ? x : null, plot), C.cyan, `stroke-dasharray="5 5"${graph ? ' data-series="right-slope" data-label="Right limiting slope"' : ''}`);
     }
     if (p.h !== 0) {
-      body += curve(samplePath(x => result.fa + result.output * (x - p.a), plot, 2), C.orange, 'data-quantity="output" stroke-opacity=".7"');
+      body += curve(samplePath(x => result.fa + result.output * (x - p.a), plot, 2), C.orange, `data-quantity="output" stroke-opacity=".7"${graph ? ' data-series="secant" data-label="Finite secant"' : ''}`);
       const ax = plot.px(p.a), ay = plot.py(result.fa), bx = plot.px(p.a + p.h), by = plot.py(result.fah);
       body += `<path data-quantity="h rise output" d="M${n(ax)} ${n(ay)} H${n(bx)} V${n(by)} Z" fill="${C.orange}" fill-opacity=".12" stroke="${C.orange}" stroke-width="1.5"/>`;
     }
     if (baseline && baseline.parameters && baseline.fa !== undefined) {
       const bp = baseline.parameters;
-      body += circle(plot.px(bp.a), plot.py(baseline.fa), 7, 'none', `stroke="${C.orange}" stroke-width="1.5" stroke-dasharray="2 2"`);
-      if (baseline.output !== null) body += curve(samplePath(x => baseline.fa + baseline.output * (x - bp.a), plot, 2), C.orange, 'stroke-dasharray="3 6" stroke-opacity=".35"');
+      const marker = graph && finite(bp.a) && finite(baseline.fa) ? ` data-series="pinned-point" data-role="baseline-point" data-x="${bp.a}" data-y="${baseline.fa}" data-label="Pinned function point"` : '';
+      body += circle(plot.px(bp.a), plot.py(baseline.fa), 7, 'none', `stroke="${C.orange}" stroke-width="1.5" stroke-dasharray="2 2"${marker}`);
+      if (baseline.output !== null) body += curve(samplePath(x => baseline.fa + baseline.output * (x - bp.a), plot, 2), C.orange, `stroke-dasharray="3 6" stroke-opacity=".35"${graph ? ' data-series="pinned-secant" data-label="Pinned secant"' : ''}`);
     }
     body += '</g>';
     body += point(plot, p.a, result.fa, C.cyan, 'a', 14, {
       key: 'a', value: p.a, min: -3, max: 3, x0: plot.px(-3), x1: plot.px(3), step: .05,
       label: 'Point a. Drag horizontally or use arrow keys.'
-    }, 'a fa');
+    }, 'a fa', graph ? 'current-point' : '');
     // A separate grip above the second point keeps h reachable when the
     // secant collapses or the two points are only a fraction of a pixel apart.
     if (p.h !== 0) body += point(plot, p.a + p.h, result.fah, C.orange, '', p.h >= 0 ? 14 : -14, null, 'a h fah');
@@ -243,7 +274,7 @@
     body += text(30, 382, `SECANT  ${formatNumber(result.output)}     /     TANGENT  ${analytic}`, { fill: C.white, size: 12 });
     const caption = (p.h === 0 ? 'At h = 0 the secant quotient divides by zero. The analytic tangent is evaluated separately.' : `Run h = ${formatNumber(p.h)}; rise Δf = ${formatNumber(result.output * p.h)}. Secant slope = ${formatNumber(result.output)}; analytic derivative = ${analytic}.${result.analytic === null ? ' The two sides of the absolute-value corner disagree.' : ' Bring h toward zero to see the secant approach the tangent.'}`) + ' Drag the cyan point to move a; drag the orange grip to change h. Both handles also accept arrow keys.';
     return frame(id, 'Derivative as an actual rise over run on a curve', body, caption,
-      legend([['Function', C.mint], ['Point a / analytic tangent', C.cyan], ['Point a + h / secant', C.orange]]));
+      legend([['Function', C.mint], ['Point a / analytic tangent', C.cyan], ['Point a + h / secant', C.orange]]), graph ? axesFor(plot, 'a', 'Function input x', 'Function value f(x)') : null);
   }
 
   function logGeometry(result, id, baseline, reference) {
@@ -297,10 +328,11 @@
       legend([['Exponent', C.cyan], ['Argument magnitude', C.mint], ...(baseline && baseline.status === 'valid' ? [['Pinned comparison', C.orange]] : [])]));
   }
 
-  function graph(result, slug, id, baseline, reference) {
+  function graph(result, slug, id, baseline, reference, graphPeers) {
     const p = result.parameters;
     let domain, fn = x => Models.curveValue(slug, p, x);
-    const peers = [baseline, reference].filter(r => r && r.status === 'valid');
+    const shared = graphPeerResults(slug, result, baseline, graphPeers);
+    const peers = shared || [baseline, reference].filter(r => r && r.status === 'valid');
     if (slug === 'function-composition') {
       const values = [];
       for (let i = 0; i <= 80; i++) {
@@ -309,7 +341,7 @@
         peers.forEach(r => values.push(Models.curveValue(slug, r.parameters, x)));
       }
       const low = Math.min(0, ...values.filter(finite)), high = Math.max(0, ...values.filter(finite)), pad = Math.max(1, (high - low) * .12);
-      domain = { xmin: -10, xmax: 10, ymin: low - pad, ymax: high + pad, yLabel: `${result.second}(${result.first}(x))` };
+      domain = { xmin: -10, xmax: 10, ymin: low - pad, ymax: high + pad, yLabel: shared ? 'Composition value' : `${result.second}(${result.first}(x))` };
     } else {
       const maximum = Math.max(64, p.argument, ...peers.map(r => r.parameters.argument));
       const xmin = 0, xmax = maximum <= Number.MAX_VALUE / 1.15 ? maximum * 1.15 : maximum;
@@ -322,7 +354,7 @@
       const low = Math.min(0, result.output, ...peers.map(r => r.output), ...values.filter(finite));
       const high = Math.max(0, result.output, ...peers.map(r => r.output), ...values.filter(finite));
       const pad = Math.max(1, (high - low) * .12);
-      domain = { xmin, xmax, ymin: low - pad, ymax: high + pad, xLabel: 'argument x', yLabel: `log${formatNumber(p.base)}(x)` };
+      domain = { xmin, xmax, ymin: low - pad, ymax: high + pad, xLabel: 'argument x', yLabel: shared ? 'Logarithm value' : `log${formatNumber(p.base)}(x)` };
     }
     const plot = plotKit(id, domain);
     let body = tag(30, 33, slug === 'function-composition' ? 'THE COMPOSED CURVE' : 'THE LOGARITHM CURVE');
@@ -338,23 +370,23 @@
         if (finite(sy)) path += (path ? ' L' : 'M') + n(plot.px(sx)) + ' ' + n(plot.py(sy));
       }
     }
-    body += `<g ${plot.clip}>${curve(path, C.mint, `class="visual-curve" data-quantity="${slug === 'function-composition' ? 'function:f function:g' : 'base function:logarithm'}"`)}`;
-    if (baseline && baseline.status === 'valid') body += curve(samplePath(x => Models.curveValue(slug, baseline.parameters, x), plot, 360), C.orange, 'stroke-dasharray="5 5" stroke-opacity=".65"');
+    body += `<g ${plot.clip} data-plot-area="true">${curve(path, C.mint, `class="visual-curve" data-series="function" data-label="${slug === 'function-composition' ? 'Composed function' : 'Logarithm function'}" data-quantity="${slug === 'function-composition' ? 'function:f function:g' : 'base function:logarithm'}"`)}`;
+    if (baseline && baseline.status === 'valid') body += curve(samplePath(x => Models.curveValue(slug, baseline.parameters, x), plot, 360), C.orange, `data-series="pinned-function" data-label="${slug === 'function-composition' ? 'Pinned composed function' : 'Pinned logarithm function'}" stroke-dasharray="5 5" stroke-opacity=".65"`);
     const x = slug === 'function-composition' ? p.x : p.argument, y = result.output;
     body += line(plot.px(x), plot.py(y), plot.px(x), plot.py(0), C.cyan, `data-quantity="${slug === 'function-composition' ? 'x' : 'argument'}" stroke-dasharray="4 5" stroke-opacity=".6"`);
     body += line(plot.px(0), plot.py(y), plot.px(x), plot.py(y), C.cyan, 'data-quantity="output" stroke-dasharray="4 5" stroke-opacity=".6"') + '</g>';
     const drag = slug === 'function-composition'
       ? { key: 'x', value: p.x, min: -10, max: 10, x0: plot.px(-10), x1: plot.px(10), step: .1, label: 'Input x on the composed curve. Drag horizontally or use arrow keys.' }
       : { key: 'argument', value: p.argument, min: Math.min(.125, p.argument), max: domain.xmax, x0: plot.px(Math.min(.125, p.argument)), x1: plot.px(domain.xmax), step: .125, label: 'Logarithm argument on the curve. Drag horizontally or use arrow keys.' };
-    body += point(plot, x, y, C.mint, `(${formatNumber(x)}, ${formatNumber(y)})`, x > (domain.xmin + domain.xmax) / 2 ? -14 : 14, drag, `${slug === 'function-composition' ? 'x' : 'argument'} output`);
+    body += point(plot, x, y, C.mint, `(${formatNumber(x)}, ${formatNumber(y)})`, x > (domain.xmin + domain.xmax) / 2 ? -14 : 14, drag, `${slug === 'function-composition' ? 'x' : 'argument'} output`, 'current-point');
     if (baseline && baseline.status === 'valid') {
       const bx = slug === 'function-composition' ? baseline.parameters.x : baseline.parameters.argument;
-      body += point(plot, bx, baseline.output, C.orange, 'pinned', -14);
+      body += point(plot, bx, baseline.output, C.orange, 'pinned', -14, null, '', 'baseline-point');
     }
     body += text(30, 383, `x ∈ [${formatNumber(domain.xmin)}, ${formatNumber(domain.xmax)}]     y ∈ [${formatNumber(domain.ymin)}, ${formatNumber(domain.ymax)}]`, { size: 11 });
     return frame(id, slug === 'function-composition' ? 'The selected function composition on coordinate axes' : 'A real logarithm on coordinate axes', body,
       `Drag the highlighted point horizontally, or focus it and use arrow keys. The point is (${formatNumber(x)}, ${formatNumber(y)}). Axes use the labeled linear scales; the visible range fits the current and comparison functions.`,
-      legend([['Current function', C.mint], ['Coordinate projection', C.cyan], ...(baseline && baseline.status === 'valid' ? [['Pinned comparison', C.orange]] : [])]));
+      legend([['Current function', C.mint], ['Coordinate projection', C.cyan], ...(baseline && baseline.status === 'valid' ? [['Pinned comparison', C.orange]] : [])]), axesFor(plot, slug === 'function-composition' ? 'x' : 'argument', slug === 'function-composition' ? 'Input x' : 'Argument x', slug === 'function-composition' ? 'Composition value' : 'Logarithm value'));
   }
 
   function compactScene(markup, slug) {
@@ -379,14 +411,14 @@
   }
 
   function renderLegacy(slug, params, options = {}) {
-    const { id = 'stage', view = 'geometry', baseline = null, reference = null, compact = false } = options;
+    const { id = 'stage', view = 'geometry', baseline = null, reference = null, compact = false, graphPeers } = options;
     const safeId = uid(id), result = Models.evaluate(slug, params);
     const pin = baseline ? Models.evaluate(slug, baseline) : null;
     const ref = reference ? Models.evaluate(slug, reference) : null;
     let markup;
     if (result.status === 'invalid_parameters' || (slug !== 'derivative' && result.status !== 'valid')) markup = invalid(safeId, result);
-    else if (slug === 'derivative') markup = derivative(result, safeId, pin, ref, view === 'graph');
-    else if (view === 'graph') markup = graph(result, slug, safeId, pin, ref);
+    else if (slug === 'derivative') markup = derivative(result, safeId, pin, ref, view === 'graph', graphPeers);
+    else if (view === 'graph') markup = graph(result, slug, safeId, pin, ref, graphPeers);
     else if (slug === 'function-composition') markup = composition(result, safeId, pin, ref);
     else markup = logGeometry(result, safeId, pin, ref);
     return compact ? compactScene(markup, slug) : markup;

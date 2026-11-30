@@ -105,9 +105,9 @@
       identity=slots.map(slot=>slot.id+':'+slot.module.id+':'+slot.module.version).join('|');
       paint(true);return result;
     }
-    const changeDirection=()=>{session.disconnect('Direction changed. Choose Connect to start the new link.');populate();paint(true);};
-    const changeSource=()=>{session.disconnect('Source quantity changed. Choose Connect to start the new link.');populate(true);paint(true);};
-    const changeTarget=()=>{session.disconnect('Receiving input changed. Choose Connect to start the new link.');paint(true);};
+    const changeDirection=()=>{session.disconnect('Direction changed. Choose Connect to start the new link.');populate();paint(true);options.onChange?.();};
+    const changeSource=()=>{session.disconnect('Source quantity changed. Choose Connect to start the new link.');populate(true);paint(true);options.onChange?.();};
+    const changeTarget=()=>{session.disconnect('Receiving input changed. Choose Connect to start the new link.');paint(true);options.onChange?.();};
     const start=()=>{session.connect(descriptor());paint(true);options.onChange?.();};
     const stop=()=>{session.disconnect('Disconnected. Both modules are independent.');paint(true);options.onChange?.();};
     const events=[[direction,'change',changeDirection],[sourceSelect,'change',changeSource],[targetSelect,'change',changeTarget],[connect,'click',start],[disconnect,'click',stop]];

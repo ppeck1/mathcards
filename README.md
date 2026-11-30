@@ -10,6 +10,13 @@ losing its settings, connect declared quantities, and overlay supported matching
 graphs in the same canvas. See the [shared Workbench matrix](docs/WORKBENCH_SHARED_MATRIX.md)
 and [validation](docs/WORKBENCH_SHARED_VALIDATION.md).
 
+The current overlay expansion brings native shared axes to composition,
+logarithms, derivatives, recipes, linear models and image resizing, and removes
+read-only-coordinate and UI-only-inspector restrictions where their meanings are
+explicit. See the [overlay expansion matrix](docs/OVERLAY_EXPANSION_MATRIX.md)
+and [validation record](docs/OVERLAY_EXPANSION_VALIDATION.md) for current coverage
+and bounded qualification.
+
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
 shape or graph. This local branch prepares unreleased 0.34.0 with **367 draft cards**:

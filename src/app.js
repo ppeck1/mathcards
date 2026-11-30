@@ -21,7 +21,7 @@ const notebook=N.createNotebook({storage,models:M,catalog:C});
 const savedWorkspaces=WorkspaceStore.createStore({storage,modules:Modules});
 const activeStudios=new Set();
 let exploreController=null,lastRoutedHash=null,lessonHandoff=null;
-let workspaceSession=null,workspaceReadPacer=null,workspaceLastPaint=null,workspaceOverlayEnabled=true;
+let workspaceSession=null,workspaceReadPacer=null,workspaceLastPaint=null,workspaceOverlayEnabled=true,workspacePeerRevision=0,workspaceLinkRefreshing=false;
 let workspaceLinker=null,workspaceLibrary=null,workspaceRuntime=null,selectedWorkspaceId=null,atlasController=null,indexController=null,searchController=null,subjectController=null;
 function clearStudios(){headerSearch.close();subjectController?.destroy();subjectController=null;indexController?.destroy();indexController=null;searchController?.destroy();searchController=null;atlasController?.destroy();atlasController=null;workspaceLibrary?.destroy();workspaceLibrary=null;workspaceRuntime=null;workspaceLinker?.destroy();workspaceLinker=null;workspaceSession?.destroy();workspaceSession=null;workspaceLastPaint=null;activeStudios.forEach(studio=>studio.destroy());activeStudios.clear();exploreController=null;lessonHandoff=null;}
 let observe=false, capture=null, deleteUndo=null;
@@ -177,7 +177,7 @@ function workContext(slug){
 }
 function workspaceSlots(){return workspaceSession?workspaceSession.getSlots().map((slot,index)=>({...slot,label:index?'B':'A',motion:workspaceSession.getActiveId()===slot.id?main.querySelector('[data-slot="'+slot.id+'"]')?.dataset.motion||'paused':'paused',indicator:main.querySelector('[data-link-badge="'+slot.id+'"]')})):[];}
 function syncWork(){if(workspaceSession)work=workspaceSession.getSlots().map(slot=>({slug:slot.module.id,parameters:slot.parameters}));}
-function workspaceChanged(index){syncWork();workspaceLinker?.refresh('work-'+index);paintWorkspace();}
+function workspaceChanged(index){syncWork();refreshWorkspaceLinks('work-'+index);}
 function workspacePeerDisplay(active,peer,painted){
  const state=workspaceLinker?.getState(),connection=state?.connection;
  if(!painted||state?.phase!=='linked'||connection?.sourceSlotId!==active.id||connection?.targetSlotId!==peer.id)return peer;
@@ -188,20 +188,47 @@ function workspacePeerDisplay(active,peer,painted){
  const candidate={...peer.parameters,[target.key]:value},checked=peer.module.validateParams(candidate);
  return checked.valid&&checked.parameters?.[target.key]===value?{...peer,parameters:checked.parameters}:peer;
 }
+function workspaceGraphPeers(frame){
+ if(!workspaceSession)return undefined;
+ const slots=workspaceSlots(),selected=slots.find(slot=>slot.id===frame.slot&&slot.module.id===frame.slug);
+ if(!selected)return undefined;
+ const snapshots=[{...frame.parameters}];
+ for(const slot of slots.filter(slot=>slot.module.id===frame.slug)){
+  snapshots.push({...slot.parameters});
+  const baseline=slot.controller.getBaseline();if(baseline)snapshots.push({...baseline});
+  if(slot.id!==selected.id){const shown=workspacePeerDisplay(selected,slot,frame);snapshots.push({...shown.parameters});}
+ }
+ if(frame.baseline)snapshots.push({...frame.baseline});
+ return snapshots;
+}
+function refreshWorkspaceScene(){
+ if(!workspaceSession)return;
+ if(workspaceLastPaint?.peerRevision!==workspacePeerRevision)workspaceSession.getActiveController()?.redraw();
+ paintWorkspace();
+}
+function refreshWorkspaceLinks(changedSlot){
+ const before=workspaceLinker?.getState().phase;
+ workspaceLinkRefreshing=true;
+ try{workspaceLinker?.refresh(changedSlot);}finally{workspaceLinkRefreshing=false;}
+ if(before!==workspaceLinker?.getState().phase)workspacePeerRevision++;
+ refreshWorkspaceScene();
+}
 function paintWorkspace(frame){
  if(!workspaceSession)return;
+ const stage=main.querySelector('#workspace-playground .visual-stage');
+ // Mounting paints before the session commits its selected slot. Retain that
+ // frame only for the actual mounted stage; activation can then share its axes.
+ if(frame){if(frame.stage!==stage)return;frame.peerRevision=workspacePeerRevision;workspaceLastPaint=frame;}
  const slots=workspaceSlots(),activeId=workspaceSession.getActiveId(),active=slots.find(slot=>slot.id===activeId),peer=slots.find(slot=>slot.id!==activeId);
  if(!active||!peer||frame&&frame.slot!==activeId)return;
- if(frame)workspaceLastPaint=frame;
- const painted=workspaceLastPaint?.slot===activeId&&workspaceLastPaint.slug===active.module.id?workspaceLastPaint:null;
+ const painted=workspaceLastPaint?.slot===activeId&&workspaceLastPaint.slug===active.module.id&&workspaceLastPaint.stage===stage?workspaceLastPaint:null;
  const visiblePeer=workspacePeerDisplay(active,peer,painted);
- const stage=main.querySelector('#workspace-playground .visual-stage');
  let overlay={available:false,reason:'Select Graph to see matching curves together.'};
  if(stage){
   const state=active.controller.getViewState(),peerState=peer.controller.getViewState();
   // A graph comparison requests the peer graph without changing its saved view.
   const peerGraph=peer.module.views.some(view=>view.id==='graph')?{...peerState,view:'graph'}:peerState;
-  overlay=WorkspaceOverlay.paint(stage,{active:{...active,viewState:state},peer:{...visiblePeer,viewState:peerGraph},enabled:workspaceOverlayEnabled,compact:painted?.compact??matchMedia('(max-width:600px)').matches});
+  overlay=WorkspaceOverlay.paint(stage,{active:{...active,parameters:painted?.parameters||active.parameters,viewState:state,graphPeers:painted?.graphPeers,graphReference:painted?.graphReference},peer:{...visiblePeer,viewState:peerGraph},enabled:workspaceOverlayEnabled,compact:painted?.compact??matchMedia('(max-width:600px)').matches});
  }
  const toggle=main.querySelector('[data-work-overlay]'),status=main.querySelector('[data-work-overlay-status]');
  if(toggle){toggle.disabled=!overlay.available;toggle.checked=workspaceOverlayEnabled&&overlay.available;}
@@ -216,7 +243,7 @@ function paintWorkspace(frame){
    const text=slot.module.presentationKind==='guided'?'Stage '+fmt(result.output):result.valid?globalThis.AtlasReadableValues.format(result.output,{settled:resting})+(unit?' '+unit:''):'Outside the model';
    globalThis.AtlasReadableValues.writeText(main.querySelector('[data-work-value="'+slot.id+'"]'),text);
   }
-  comparison();
+  comparison({[activeId]:painted?.parameters||active.parameters,[peer.id]:visiblePeer.parameters});
  }
 }
 
@@ -240,28 +267,28 @@ function restoreSavedWorkspace(record){
  return result;
 }
 function workbench(){
- clearStudios();workspaceReadPacer=globalThis.AtlasReadableValues.createPacer();workspaceOverlayEnabled=true;
+ clearStudios();workspaceReadPacer=globalThis.AtlasReadableValues.createPacer();workspaceOverlayEnabled=true;workspacePeerRevision=0;workspaceLinkRefreshing=false;
  const choices=Modules.list();
  main.innerHTML='<div class="page-head"><div><p class="eyebrow">A place to connect ideas</p><h1>One shared playground.</h1><p>Choose a module to inspect. Its inputs, views and pins stay with it when you switch. Connect a quantity to make one idea change another.</p></div></div><section class="work-shared" aria-label="Shared mathematical playground"><div class="work-modules" role="group" aria-label="Modules in this playground">'+work.map((w,i)=>'<section class="work-module" data-work-module="work-'+i+'"><div class="work-top"><label for="choose-'+i+'">MODULE '+(i?'B':'A')+'</label><select class="work-select" id="choose-'+i+'">'+choices.map(module=>'<option value="'+module.id+'" '+(w.slug===module.id?'selected':'')+'>'+esc(module.title)+'</option>').join('')+'</select></div><div class="work-module-bottom"><button class="button secondary small" type="button" data-work-active="work-'+i+'" aria-controls="workspace-playground" aria-pressed="false">Inspect '+(i?'B':'A')+'</button><output data-work-value="work-'+i+'" aria-label="Module '+(i?'B':'A')+' current result"></output></div><div class="work-link-badge" data-link-badge="work-'+i+'" hidden></div></section>').join('')+'</div><div class="work-shared-heading"><p data-work-current></p><label><input type="checkbox" data-work-overlay checked> Show matching graphs together</label></div><p class="fine work-overlay-status" data-work-overlay-status></p><div id="workspace-playground"></div></section><section class="workspace-actions" aria-label="Save and connect modules">'+WorkspaceLibrary.markup()+WorkspacePanel.markup()+'</section><details class="comparison"><summary>Compare the structure</summary><div id="comparison-content"></div></details>';
  workspaceSession=WorkspaceSession.create({modules:Modules,slots:work.map((item,index)=>({id:'work-'+index,module_id:item.slug,parameters:item.parameters})),mount:slot=>{
   const host=main.querySelector('#workspace-playground'),card=workContext(slot.module.id);workspaceLastPaint=null;host.innerHTML=lab(card,slot.parameters,slot.id);
-  const studio=wireLab(host.querySelector('.lab'),card,slot.parameters,()=>workspaceChanged(Number(slot.id.slice(-1))),{workspace:true,onPaint:frame=>paintWorkspace(frame)}),destroy=studio.destroy.bind(studio);
+  const studio=wireLab(host.querySelector('.lab'),card,slot.parameters,()=>workspaceChanged(Number(slot.id.slice(-1))),{workspace:true,graphPeers:workspaceGraphPeers,onPaint:frame=>paintWorkspace(frame)}),destroy=studio.destroy.bind(studio);
   studio.destroy=()=>{activeStudios.delete(studio);destroy();};return studio;
- },onChange:()=>{syncWork();paintWorkspace();}});
+ },onChange:(id,reason)=>{syncWork();if(id!==workspaceSession.getActiveId()&&['parameters','replace','view'].includes(reason))workspacePeerRevision++;if(workspaceLinkRefreshing)paintWorkspace();else refreshWorkspaceScene();}});
  const initial=workspaceSession.activate('work-0');if(!initial.valid)throw new Error(initial.errors?.[0]?.message||'The shared playground could not open.');
  main.querySelectorAll('[data-work-active]').forEach(button=>button.onclick=()=>{
   const result=workspaceSession.activate(button.dataset.workActive);if(!result.valid)message(result.errors?.[0]?.message||'This module could not open.');
-  syncWork();workspaceLinker?.refresh();paintWorkspace();
+  syncWork();refreshWorkspaceLinks();
  });
  work.forEach((_,i)=>document.getElementById('choose-'+i).onchange=event=>replaceWorkPanel(i,event.target.value));
  main.querySelector('[data-work-overlay]').onchange=event=>{workspaceOverlayEnabled=event.target.checked;paintWorkspace();};
- workspaceLinker=WorkspacePanel.mount(main,{getSlots:workspaceSlots,onChange:()=>paintWorkspace()});
+ workspaceLinker=WorkspacePanel.mount(main,{getSlots:workspaceSlots,onChange:()=>{workspacePeerRevision++;refreshWorkspaceScene();}});
  workspaceRuntime=WorkspaceRuntime.create({modules:Modules,getSlots:workspaceSlots,getConnection:()=>workspaceLinker.getState().connection,replace:applyWorkspaceConfiguration});
  workspaceLibrary=WorkspaceLibrary.mount(main,{store:savedWorkspaces,capture:()=>workspaceRuntime.capture(),onRestore:restoreSavedWorkspace,download,onMessage:message,selectedId:selectedWorkspaceId});paintWorkspace();
 }
 function replaceWorkPanel(index,slug){
  const changed=workspaceSession?.replaceModule('work-'+index,slug);if(!changed?.valid){message(changed?.errors?.[0]?.message||'This module could not open.');document.getElementById('choose-'+index).value=work[index].slug;return;}
- syncWork();workspaceLinker?.refresh();paintWorkspace();
+ syncWork();refreshWorkspaceLinks();
 }
 
 function comparison(shown={}){const el=document.getElementById('comparison-content');if(!el)return;const [a,b]=work.map((item,index)=>({...item,parameters:shown['work-'+index]||item.parameters})),ca=workContext(a.slug),cb=workContext(b.slug),ra=Modules.get(a.slug).evaluate(a.parameters),rb=Modules.get(b.slug).evaluate(b.parameters);let text='';if(a.slug==='function-composition'&&b.slug===a.slug){const same=['a','b','c','m','n','x'].every(k=>a.parameters[k]===b.parameters[k]);text='<p class="lab-summary">'+(same?'Same input and function parameters. '+(a.parameters.order!==b.parameters.order?'Different operation orders. ':'Same operation order. '):'Input or function parameters also differ. ')+'Output A − output B = '+(ra.valid&&rb.valid?fmt(ra.output-rb.output):'unavailable')+'. '+(same&&a.parameters.order!==b.parameters.order&&ra.valid&&rb.valid&&ra.output!==rb.output?'This input is a counterexample to equality of these two composites.':'Matching sampled outputs alone do not establish equality of functions.')+'</p>';}

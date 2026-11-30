@@ -257,6 +257,23 @@ or mismatched scenes use the same canvas one at a time. The overlay owns no
 animation clock; it follows the single host's paint callback. Linked peer display
 values follow the painted source without mutating the saved target.
 
+Native graph renderers can now use `Plot.axesDescriptor(spec, rectangle)` to
+describe their own coordinates without replacing their layout. Six adapters in
+`visuals.js` and `everyday.js` expose only graph curves, series and actual marker
+points to the shared overlay. The host supplies identical complete `graphPeers`
+contexts to both renders, including current states and pins; the adapters derive
+one symmetric viewing envelope without changing those states. A native input
+rail is not a plotted observation and stays outside the copied series.
+
+Read-only coordinates may have an empty input key when their axes have explicit
+labels, units, scale and bounds. No input handle is inferred. A view can separately
+declare that an inspector only changes UI presentation; chaos uses this for its
+trace disclosure while preserving that saved setting. Peer series retain distinct
+dash patterns and labels rather than losing tangent, secant or pinned-reference
+roles. See the [overlay expansion matrix](OVERLAY_EXPANSION_MATRIX.md) and
+[validation record](OVERLAY_EXPANSION_VALIDATION.md) for current scope and bounded
+qualification.
+
 The Workbench wraps optional guided experiments in a closed disclosure. At
 narrow widths it moves the same control nodes next to the scene and restores
 them to the desktop control column on resize, retaining listeners and focus.

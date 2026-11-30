@@ -1,4 +1,4 @@
-/* One optional peer curve on explicitly matching graph axes. No clocks or shared model state. */
+/* Peer graph marks on explicitly matching axes. No clocks or shared model state. */
 (function (root, factory) {
   'use strict';
   const api = factory();
@@ -23,7 +23,6 @@
     if (
       !sameKeys(x, ['key', 'min', 'max', 'unit', 'label', 'scale']) ||
       !strings(x, ['key', 'unit', 'label', 'scale']) ||
-      !x.key.trim() ||
       !x.label.trim() ||
       !finite(x, ['min', 'max']) ||
       x.max <= x.min ||
@@ -92,6 +91,8 @@
   function clear(stage) {
     const existing = stage?.querySelectorAll?.('[data-workspace-overlay]') || [];
     for (const node of existing) node.remove();
+    for (const node of stage?.querySelectorAll?.('[data-workspace-overlay-legend]') || [])
+      node.remove();
     return existing.length;
   }
   const geometryAttributes = new Set([
@@ -118,7 +119,7 @@
     'data-value'
   ]);
   const graphics = new Set(['g', 'path', 'circle', 'ellipse', 'line', 'polyline', 'polygon']);
-  function copiedMark(source, document, peer) {
+  function copiedMark(source, document, peer, dash = '11 5') {
     const name = String(source.localName || source.nodeName).toLowerCase();
     if (!graphics.has(name)) return null;
     const next = document.createElementNS(namespace, name);
@@ -149,12 +150,12 @@
         );
     }
     for (const child of Array.from(source.children || [])) {
-      const copy = copiedMark(child, document, peer);
+      const copy = copiedMark(child, document, peer, dash);
       if (copy) next.appendChild(copy);
     }
     next.setAttribute('stroke', color);
     if (name === 'path' || name === 'line' || name === 'polyline' || name === 'polygon') {
-      next.setAttribute('stroke-dasharray', '11 5');
+      next.setAttribute('stroke-dasharray', dash);
       next.setAttribute(
         'fill',
         source.getAttribute('fill') === 'none' || !source.hasAttribute('fill') ? 'none' : color
@@ -162,18 +163,81 @@
     } else if (name === 'circle' || name === 'ellipse') {
       next.setAttribute(
         'fill',
-        source.getAttribute('data-role') === 'current-point' ? 'none' : color
+        source.getAttribute('data-role') === 'current-point' ||
+          source.getAttribute('fill') === 'none'
+          ? 'none'
+          : color
       );
       if (source.getAttribute('data-role') === 'current-point')
         next.setAttribute('stroke-width', '2.5');
     }
+    if (source.hasAttribute('data-label')) {
+      const title = document.createElementNS(namespace, 'title');
+      title.textContent =
+        (peer.label || peer.id || 'Other module') + ' · ' + source.getAttribute('data-label');
+      next.appendChild(title);
+    }
+    if ((name === 'circle' || name === 'ellipse') && source.hasAttribute('stroke-dasharray'))
+      next.setAttribute('stroke-dasharray', source.getAttribute('stroke-dasharray'));
     return next;
   }
-  function peerTemplate(stage, peer, compact) {
+  const patterns = ['11 5', '3 4', '11 4 2 4', '1 4', '8 3 1 3', '16 4 2 4'];
+  const seriesPattern = index => patterns[index] || '11 4 ' + '2 4 '.repeat(index - 4);
+  function legend(stage, series, peer) {
+    if (series.length < 2) return;
+    const document = stage.ownerDocument,
+      box = document.createElement('div');
+    box.setAttribute('data-workspace-overlay-legend', String(peer.id || 'peer'));
+    box.setAttribute('class', 'workspace-overlay-legend');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Other module graph quantities');
+    for (const item of series) {
+      const row = document.createElement('span'),
+        icon = document.createElementNS(namespace, 'svg');
+      icon.setAttribute('viewBox', '0 0 38 12');
+      icon.setAttribute('width', '38');
+      icon.setAttribute('height', '12');
+      icon.setAttribute('aria-hidden', 'true');
+      if (item.points) {
+        for (const x of [7, 19, 31]) {
+          const dot = document.createElementNS(namespace, 'circle');
+          dot.setAttribute('cx', String(x));
+          dot.setAttribute('cy', '6');
+          dot.setAttribute('r', '2.5');
+          dot.setAttribute('fill', color);
+          icon.appendChild(dot);
+        }
+      } else {
+        const line = document.createElementNS(namespace, 'line');
+        for (const [name, value] of Object.entries({
+          x1: '0',
+          x2: '38',
+          y1: '6',
+          y2: '6',
+          stroke: color,
+          'stroke-width': '2.5',
+          'stroke-dasharray': item.dash
+        }))
+          line.setAttribute(name, value);
+        icon.appendChild(line);
+      }
+      const label = document.createElement('span');
+      label.textContent = (peer.label || peer.id || 'Other module') + ' · ' + item.label;
+      row.appendChild(icon);
+      row.appendChild(label);
+      box.appendChild(row);
+    }
+    stage.appendChild(box);
+  }
+  function peerTemplate(stage, peer, compact, active) {
     const graph = peer.module?.views?.find(item => item.id === 'graph');
     if (!graph || typeof graph.render !== 'function')
       return { reason: 'The other module has no graph view.' };
-    if (peer.viewState?.inspector != null && graph.inspector !== false)
+    if (
+      peer.viewState?.inspector != null &&
+      graph.inspector !== false &&
+      graph.overlayInspectorIndependent !== true
+    )
       return { reason: 'This graph uses inspector settings that need its selected view.' };
     let key;
     try {
@@ -182,6 +246,9 @@
         peer.module.version,
         peer.parameters,
         peer.viewState,
+        active?.graphPeers,
+        active?.graphReference,
+        active?.parameters,
         compact
       ]);
     } catch (_) {
@@ -203,6 +270,8 @@
           slot: peer.id,
           view: 'graph',
           compact,
+          graphPeers: active?.graphPeers?.map(parameters => ({ ...parameters })),
+          reference: active?.graphReference ? { ...active.graphReference } : undefined,
           camera: state.camera ?? 0.65,
           baseline: state.baseline == null ? null : { ...state.baseline }
         });
@@ -236,7 +305,7 @@
         area = svg?.querySelector('[data-plot-area="true"]');
       if (!declared || !area || !stage.ownerDocument)
         return unavailable('This graph is available on its own in the shared canvas.');
-      const template = peerTemplate(stage, peer, Boolean(compact));
+      const template = peerTemplate(stage, peer, Boolean(compact), active);
       if (template.reason) return unavailable(template.reason);
       const checked = compatible({
         active: { module_id: moduleId(active), view: view(active), axes: declared },
@@ -266,14 +335,29 @@
       group.setAttribute('pointer-events', 'none');
       group.setAttribute('role', 'img');
       group.setAttribute('aria-label', labels.peerLabel + ' graph overlay on matching axes');
+      const series = [];
+      let seriesIndex = 0;
       for (const node of outer) {
-        const copy = copiedMark(node, stage.ownerDocument, peer);
+        const isSeries = node.hasAttribute('data-series'),
+          dash = isSeries ? seriesPattern(seriesIndex++) : '11 5';
+        const copy = copiedMark(node, stage.ownerDocument, peer, dash);
         if (copy) group.appendChild(copy);
+        if (isSeries)
+          series.push({
+            label: node.getAttribute('data-label') || 'Comparison curve ' + seriesIndex,
+            dash,
+            points:
+              ['circle', 'ellipse'].includes(
+                String(node.localName || node.nodeName).toLowerCase()
+              ) ||
+              (!node.querySelector('path') && !!node.querySelector('circle'))
+          });
       }
       if (!group.children.length)
         return unavailable('The other graph has no supported comparison marks.');
       area.appendChild(group);
-      return state;
+      legend(stage, series, peer);
+      return { ...state, series };
     } catch (_) {
       return unavailable('The graphs could not be compared on shared axes.');
     }

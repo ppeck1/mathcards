@@ -67,3 +67,7 @@
 @media(max-width:500px) {
  #workspace-playground .lab-surface > .lab-controls { grid-template-columns: minmax(0,1fr); }
 }
+
+.workspace-overlay-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; padding: 10px 12px; border: 1px solid #d4dfd4; border-radius: 8px; background: #f3f6ee; color: #334b48; font-size: 12px; line-height: 1.6; }
+.workspace-overlay-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.workspace-overlay-legend svg { flex: 0 0 38px; width: 38px; height: 12px; }

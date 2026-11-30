@@ -1,5 +1,12 @@
 # 0.34.0 — Eight-book expansion and consolidation (unreleased review branch)
 
+- Expand the shared graph overlay adapters to composition, logarithms,
+  derivatives, recipes, linear models and image resizing. Share one symmetric
+  viewing envelope across both states and pins; accept labeled read-only
+  coordinates; keep the chaos trace disclosure independent; distinguish peer
+  series roles. Preserve the single host and module settings. Final coverage,
+  browser, startup and offline qualification are tracked in the
+  [overlay expansion matrix](docs/OVERLAY_EXPANSION_MATRIX.md).
 - Rebuild the Workbench around one mounted playground and independent module
   states. Switching retains inputs, views, cameras, pins and inspectors; typed
   connections and existing backups keep their format. Supported Plot graphs

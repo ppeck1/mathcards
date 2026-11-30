@@ -99,8 +99,8 @@
     return text(90, 350, `${rule.label.toUpperCase()} · ${fmt(p[axis])} ${rule.unit}`, C.white, 11) +
       `<g class="scene-handle" data-story-part="input" role="slider" tabindex="0" data-quantity="${axis}" data-drag-param="${axis}" data-drag-min="${rule.min}" data-drag-max="${rule.max}" data-drag-x0="90" data-drag-x1="680" data-drag-step="${rule.step}" aria-label="${esc(rule.label)}" aria-orientation="horizontal" aria-valuemin="${rule.min}" aria-valuemax="${rule.max}" aria-valuenow="${p[axis]}" aria-valuetext="${esc(fmt(p[axis]) + ' ' + rule.unit)}" style="cursor:ew-resize;touch-action:none"><rect x="70" y="356" width="630" height="40" fill="transparent"/>${line(90, 376, 680, 376, C.grid, 'stroke-width="3" stroke-linecap="round"')}${line(90, 376, position, 376, C.cyan, 'stroke-width="3" stroke-linecap="round"')}<circle cx="${num(position)}" cy="376" r="14" fill="${C.cyan}" fill-opacity=".16" stroke="${C.cyan}"/><circle cx="${num(position)}" cy="376" r="5" fill="${C.cyan}"/></g>`;
   }
-  function frame(id, title, body, caption, compact) {
-    return `<figure class="visualization-frame everyday-frame"${compact ? ' data-compact="true"' : ''}><svg class="visual-scene everyday-scene" viewBox="0 0 760 410" role="group" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(caption)}</desc><defs><linearGradient id="${id}-mint" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.cyan}" stop-opacity=".25"/><stop offset="1" stop-color="${C.mint}" stop-opacity=".8"/></linearGradient><linearGradient id="${id}-water" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3a83a3" stop-opacity=".5"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".85"/></linearGradient><linearGradient id="${id}-sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${C.violet}" stop-opacity=".8"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".45"/></linearGradient></defs><rect width="760" height="410" rx="20" fill="${C.bg}"/><g font-family="Inter,system-ui,sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption></figure>`;
+  function frame(id, title, body, caption, compact, axes = null) {
+    return `<figure class="visualization-frame everyday-frame"${compact ? ' data-compact="true"' : ''}><svg class="visual-scene everyday-scene"${axes ? ` data-plot-axes="${esc(JSON.stringify(axes))}"` : ''} viewBox="0 0 760 410" role="group" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(caption)}</desc><defs><linearGradient id="${id}-mint" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.cyan}" stop-opacity=".25"/><stop offset="1" stop-color="${C.mint}" stop-opacity=".8"/></linearGradient><linearGradient id="${id}-water" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3a83a3" stop-opacity=".5"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".85"/></linearGradient><linearGradient id="${id}-sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${C.violet}" stop-opacity=".8"/><stop offset="1" stop-color="${C.cyan}" stop-opacity=".45"/></linearGradient></defs><rect width="760" height="410" rx="20" fill="${C.bg}"/><g font-family="Inter,system-ui,sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(caption)}</figcaption></figure>`;
   }
   function recipe(result, id, pin, reference, linked) {
     const p = result.parameters;
@@ -158,13 +158,32 @@
     body += text(linked?35:230, linked?340:318, `3:2 aspect ratio · viewing width ${fmt(maximum)} px`, C.muted, 11);
     return { body, caption: `A ${fmt(p.initial)} px wide photograph is scaled by ${fmt(p.factor)} each pass. After ${fmt(p.time)} passes its width is ${fmt(result.output)} px. Width is the quantity being measured; image area is not a second encoding. Fractional passes interpolate the repeated scaling continuously.` };
   }
-  function graph(slug, result, id, pin) {
+  function graphParameters(slug, peers) {
+    if (!Array.isArray(peers)) return [];
+    const keys = definition(slug).controls.map(control => control.key), results = [];
+    for (const peer of peers) {
+      if (!peer || typeof peer !== 'object' || Array.isArray(peer)) continue;
+      const fields = Object.getOwnPropertyDescriptors(peer);
+      if (Reflect.ownKeys(fields).length !== keys.length || keys.some(key => !Object.hasOwn(fields, key) || !Object.hasOwn(fields[key], 'value') || !fields[key].enumerable)) continue;
+      const parameters = Object.fromEntries(keys.map(key => [key, fields[key].value]));
+      const checked = evaluate(slug, parameters);
+      if (checked.valid) results.push(checked.parameters);
+    }
+    return results;
+  }
+  function graph(slug, result, id, pin, peers) {
     const meta = definition(slug), p = result.parameters, xMax = meta.maximum;
     const samples = Array.from({ length: 81 }, (_, i) => ({ x: i * xMax / 80, y: curveValue(slug, p, i * xMax / 80) }));
     const pinSamples = pin ? samples.map(({ x }) => ({ x, y: curveValue(slug, pin.parameters, x) })) : [];
-    const yMax = Math.max(1, ...samples.map(sample => sample.y), ...pinSamples.map(sample => sample.y));
+    const peerValues = graphParameters(slug, peers).flatMap(parameters => samples.map(({ x }) => curveValue(slug, parameters, x)));
+    const yMax = Math.max(1, ...samples.map(sample => sample.y), ...pinSamples.map(sample => sample.y), ...peerValues);
     const px = x => 90 + x / xMax * 590, py = y => 290 - y / yMax * 195;
     const path = points => points.filter(point => point.y !== null).map(({ x, y }, i) => `${i ? 'L' : 'M'}${num(px(x))} ${num(py(y))}`).join('');
+    const xLabel = meta.axis === 'servings' ? 'Target servings' : slug === 'linear-model' ? 'Elapsed time' : 'Resize passes';
+    const yLabel = slug === 'ratio-scale' ? 'Ingredient mass' : slug === 'linear-model' ? 'Water volume' : 'Photograph width';
+    const Plot = typeof module === 'object' && module.exports ? require('./plot-view.js') : globalThis.AtlasPlotView;
+    const axes = Plot?.axesDescriptor?.({ x: { key: meta.axis, min: 0, max: xMax, label: xLabel, unit: slug === 'ratio-scale' ? 'servings' : slug === 'linear-model' ? 'min' : 'passes' }, y: { min: 0, max: yMax, label: yLabel, unit: meta.unit } }, { x: 90, y: 95, width: 590, height: 195 }) || null;
+    const curveQuantities = slug === 'ratio-scale' ? 'amount baseServings output' : slug === 'linear-model' ? 'initial rate output' : 'initial factor output';
     let body = text(35, 33, 'THE WHOLE RELATIONSHIP', C.mint, 12) + text(725, 33, 'ZERO-BASED AXES', C.muted, 10, 'end');
     for (let tick = 0; tick <= 4; tick++) {
       const y = py(yMax * tick / 4), x = px(xMax * tick / 4);
@@ -172,12 +191,14 @@
       body += line(x, 95, x, 290, C.grid, 'stroke-opacity=".55"') + text(x, 310, fmt(xMax * tick / 4), C.muted, 11, 'middle');
     }
     body += line(90, 290, 680, 290, C.muted) + line(90, 95, 90, 290, C.muted);
-    body += `<path data-role="model-curve" d="${path(samples)}" fill="none" stroke="${C.mint}" stroke-width="3" stroke-linecap="round"/>`;
-    if (pin) body += `<path data-role="baseline-curve" d="${path(pinSamples)}" fill="none" stroke="${C.orange}" stroke-width="2" stroke-dasharray="5 4"/>`;
+    body += `<defs><clipPath id="${id}-graph-clip"><rect x="90" y="95" width="590" height="195"/></clipPath></defs><g data-plot-area="true" clip-path="url(#${id}-graph-clip)">`;
+    body += `<path data-role="model-curve" data-series="output" data-label="${esc(yLabel)}" data-quantity="${curveQuantities}" d="${path(samples)}" fill="none" stroke="${C.mint}" stroke-width="3" stroke-linecap="round"/>`;
+    if (pin) body += `<path data-role="baseline-curve" data-series="pinned-output" data-label="${esc('Pinned ' + yLabel)}" data-quantity="output" d="${path(pinSamples)}" fill="none" stroke="${C.orange}" stroke-width="2" stroke-dasharray="5 4"/>`;
+    body += '</g>';
     const cx = px(p[meta.axis]), cy = py(result.output);
     body += line(cx, cy, cx, 290, C.cyan, 'stroke-dasharray="4 4"') + `<circle data-role="current-point" data-quantity="${meta.axis} output" data-x="${p[meta.axis]}" data-y="${result.output}" cx="${num(cx)}" cy="${num(cy)}" r="7" fill="${C.cyan}" stroke="${C.bg}" stroke-width="2"/>`;
     body += text(90, 78, `${meta.unit} · ${fmt(result.output)} now`, C.white, 14) + text(680, 329, meta.axis === 'servings' ? 'target servings' : slug === 'linear-model' ? 'time (min)' : 'resize passes', C.muted, 11, 'end');
-    return { body, caption: `${meta.title}: ${meta.expression}. The horizontal axis shows ${meta.axis === 'servings' ? 'target servings' : slug === 'linear-model' ? 'elapsed minutes' : 'resize passes'}; the vertical axis shows ${meta.unit}. The current output is ${fmt(result.output)} ${meta.unit}.` };
+    return { body, axes, caption: `${meta.title}: ${meta.expression}. The horizontal axis shows ${meta.axis === 'servings' ? 'target servings' : slug === 'linear-model' ? 'elapsed minutes' : 'resize passes'}; the vertical axis shows ${meta.unit}. The current output is ${fmt(result.output)} ${meta.unit}.` };
   }
   function render(slug, input, options = {}) {
     const id = 'everyday-' + String(options.id || 'stage').replace(/[^A-Za-z0-9_-]/g, '-');
@@ -189,8 +210,8 @@
     const validResult = parameters => { const r = parameters ? evaluate(slug, parameters) : null; return r?.valid ? r : null; };
     const pin = validResult(options.baseline), reference = validResult(options.reference);
     const linked=!!options.storyFocus;
-    const scene = options.view === 'graph' ? graph(slug, result, id, pin) : slug === 'ratio-scale' ? recipe(result, id, pin, reference,linked) : slug === 'linear-model' ? tank(result, id, pin, reference,linked) : photograph(result, id, pin, reference,linked);
-    return frame(id, definition(slug).title, scene.body + rail(slug, result.parameters), scene.caption, options.compact);
+    const scene = options.view === 'graph' ? graph(slug, result, id, pin, options.graphPeers) : slug === 'ratio-scale' ? recipe(result, id, pin, reference,linked) : slug === 'linear-model' ? tank(result, id, pin, reference,linked) : photograph(result, id, pin, reference,linked);
+    return frame(id, definition(slug).title, scene.body + rail(slug, result.parameters), scene.caption, options.compact, scene.axes);
   }
 
   return Object.freeze({ has, defaults, controls, specs, validateParams, evaluate, curveValue, render });
