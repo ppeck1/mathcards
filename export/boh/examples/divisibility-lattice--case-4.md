@@ -1,0 +1,1334 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:divisibility-lattice:case-4", "id": "math:example:divisibility-lattice:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:divisibility-lattice", "example_id": "math:example:divisibility-lattice:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "694460504398c45fcfad8249d7e772370d907f85b5c054867a8bf54298c5528b"}, "purpose": "How does another factor of 2 in the first tray change the largest bundle that fits both trays?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "694460504398c45fcfad8249d7e772370d907f85b5c054867a8bf54298c5528b", "status": "draft", "title": "Equal full-batch trays", "topics": ["mathematics", "order-theory", "number-theory", "algebra", "divisor lattice", "packing sizes"], "type": "reference", "updated": "2026-11-30T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Equal full-batch trays
+
+Parent card: math:concept:divisibility-lattice; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:divisibility-lattice; revision 0.1.0-draft. Setting: A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple. Expression: $a=2^r3^s,\quad b=2^u3^v,\quad a\wedge b=\gcd(a,b)=2^{\min(r,u)}3^{\min(s,v)},\quad a\vee b=\operatorname{lcm}(a,b)=2^{\max(r,u)}3^{\max(s,v)}$. Conditions required for a defined value (a case may test their violation): The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied. Scope: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+
+Case unit math:example:divisibility-lattice:case-4. Setting: A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple. Inputs: {"aThrees": 2, "aTwos": 3, "bThrees": 2, "bTwos": 3}. Result: {"exact": "72"}. Limits: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+
+## Complete worked case
+
+- id: math:example:divisibility-lattice:case-4
+- title: Equal full-batch trays
+- role: applied_model
+- question: How does another factor of 2 in the first tray change the largest bundle that fits both trays?
+- setting: A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple.
+- assumptions:
+  - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- inputs:
+  - aTwos: 3
+  - aThrees: 2
+  - bTwos: 3
+  - bThrees: 2
+- steps:
+  - Item:
+    - index: 1
+    - expression: a = 2^3 × 3^2 = 72; b = 2^3 × 3^2 = 72
+    - reason: Turn the declared prime exponents into positive tray-size divisors.
+  - Item:
+    - index: 2
+    - expression: gcd(a,b) = 2^min(3,3) × 3^min(2,2) = 72
+    - reason: Apply the named map or operation to those same values.
+  - Item:
+    - index: 3
+    - expression: lcm(a,b) = 2^max(3,3) × 3^max(2,2) = 72
+    - reason: Compare the result in the diagram with the second route or the joined batch.
+- result:
+  - exact: 72
+- interpretation: Both tray sizes equal 72, so meet and join coincide. Separate colored rings retain all four roles.
+- independent check:
+  - method: Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.
+  - expected: 72
+- limits: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- preset:
+  - aTwos: 3
+  - aThrees: 2
+  - bTwos: 3
+  - bThrees: 2
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent human review pending
+  - external source refs:
+    []
+- conditions to check:
+  - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+
+## Written exploration recipe
+
+- component id: component:divisibility-lattice
+- renderer id: divisibility-lattice-visual-model
+- renderer version: 1
+- model id: divisibility-lattice-visual-model
+- model revision: 1
+- expression id: ast:divisibility-lattice:expression
+- interaction status: implemented
+- description: A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple.
+- controls:
+  - Item:
+    - id: aTwos
+    - type: number
+    - default: 2
+    - min: 0
+    - max: 3
+    - step: 1
+  - Item:
+    - id: aThrees
+    - type: number
+    - default: 1
+    - min: 0
+    - max: 2
+    - step: 1
+  - Item:
+    - id: bTwos
+    - type: number
+    - default: 1
+    - min: 0
+    - max: 3
+    - step: 1
+  - Item:
+    - id: bThrees
+    - type: number
+    - default: 2
+    - min: 0
+    - max: 2
+    - step: 1
+- expected cases:
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 9
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 9
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 9
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 9
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 9
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 18
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 18
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 18
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 9
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 18
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 36
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 36
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 24
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 24
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 9
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 18
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 36
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 24
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 72
+  - Item:
+    - input:
+      - aTwos: -1
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 4
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 3
+      - bTwos: 1
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1.5
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: -1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: null
+      - bThrees: 2
+    - status: invalid_parameters
+- compute: In the divisibility lattice, the meet is the greatest common divisor and the join is the least common multiple. Taking the smaller prime exponent gives the meet; taking the larger gives the join.
+- numeric tolerance: 1e-12
+- invariants:
+  - Every legal state is a pair of positive divisors of 72.
+  - The meet divides both inputs; both inputs divide the join.
+  - Projection commutes with both operations on every one of the 144 pairs.
+  - Graph samples are discrete exact states; no noninteger exponent is evaluated.
+- limits:
+  - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- fallback: Read the selected divisor values, the worked steps, the discrete graph or the exact model-data table. Every exponent control moves only through whole legal values.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+- mode: quantitative
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:order-structures:divisibility-lattice. [Mathcards original Divisibility: a lattice of packing sizes](). Locator: content/cards/divisibility-lattice.json. Verification: unverified-offline. Rights: Original prose, workshop examples and code-native diagrams; no source exercise or illustration reproduced.
+
+- Source ID: source:order-structures:pixley-gcd-lcm. [A. F. Pixley, Topics in Discrete Mathematics, §2.2 Theorem 2.2.1](https://math.hmc.edu/pixley/wp-content/uploads/sites/16/2019/10/Topics_in_Discrete_Math.pdf). Locator: §2.2, Theorem 2.2.1, printed pp59–60. Verification: checked-online 2026-11-30 for divisor-order gcd/lcm and exponent min/max only. Rights: Linked for mathematical background; original exercises and diagrams are not reproduced.

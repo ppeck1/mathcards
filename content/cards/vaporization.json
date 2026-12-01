@@ -1,0 +1,623 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:vaporization",
+  "slug": "vaporization",
+  "type": "concept",
+  "title": "Vaporization",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "vaporization"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How does a phase-change energy shape the vapor-pressure curve?",
+  "meaning": "Liquid-vapor coexistence relates pressure and temperature through the phase enthalpy and volume differences. With ideal vapor, negligible liquid volume and approximately constant vaporization enthalpy, the integrated Clausius–Clapeyron approximation makes log saturation pressure linear in reciprocal absolute temperature.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:equilibrium-constants"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional liquid has one reference saturation pressure and an assigned enthalpy-to-gas-constant ratio. The reader predicts pressure ratios at nearby temperatures.",
+    "formal_latex": "\\ln\\frac{p_2}{p_1}\\approx-\\frac{\\Delta H_{\\mathrm{vap}}}{R}\\left(\\frac1{T_2}-\\frac1{T_1}\\right)",
+    "signature": {
+      "p_1,p_2": "equilibrium saturation pressures at the two temperatures",
+      "T_1,T_2": "absolute temperatures",
+      "\\Delta H_{\\mathrm{vap}}": "assigned molar vaporization enthalpy",
+      "R": "molar gas constant"
+    },
+    "conditions": [
+      "Liquid-vapor equilibrium in a temperature range away from critical behavior.",
+      "Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume.",
+      "Vaporization enthalpy is treated as constant over the compared interval."
+    ],
+    "domain_notes": "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:vaporization"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Vaporization",
+    "expression_latex": "\\ln\\frac{p_2}{p_1}\\approx-\\frac{\\Delta H_{\\mathrm{vap}}}{R}\\left(\\frac1{T_2}-\\frac1{T_1}\\right)",
+    "formation_rule": "Liquid-vapor coexistence relates pressure and temperature through the phase enthalpy and volume differences. With ideal vapor, negligible liquid volume and approximately constant vaporization enthalpy, the integrated Clausius–Clapeyron approximation makes log saturation pressure linear in reciprocal absolute temperature.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "p_1,p_2",
+        "role": "equilibrium saturation pressures at the two temperatures",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "T_1,T_2",
+        "role": "absolute temperatures",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\Delta H_{\\mathrm{vap}}",
+        "role": "assigned molar vaporization enthalpy",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "R",
+        "role": "molar gas constant",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:vaporization:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\ln\\frac{p_2}{p_1}\\approx-\\frac{\\Delta H_{\\mathrm{vap}}}{R}\\left(\\frac1{T_2}-\\frac1{T_1}\\right)",
+          "scope_ref": "scope:vaporization"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:vaporization",
+          "kind": "guidedConcept",
+          "domain_condition": "Liquid-vapor equilibrium in a temperature range away from critical behavior. Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume. Vaporization enthalpy is treated as constant over the compared interval."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "A known reference pair fixes the integration constant.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Liquid-vapor equilibrium in a temperature range away from critical behavior. Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume. Vaporization enthalpy is treated as constant over the compared interval.",
+      "derivation": "(T_1,p_1)"
+    },
+    {
+      "claim": "The model determines a logarithmic pressure ratio.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Liquid-vapor equilibrium in a temperature range away from critical behavior. Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume. Vaporization enthalpy is treated as constant over the compared interval.",
+      "derivation": "\\ln(p_2/p_1)\\approx-(\\Delta H_{\\mathrm{vap}}/R)(1/T_2-1/T_1)"
+    },
+    {
+      "claim": "Exponentiation maps the log change back to a positive pressure.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Liquid-vapor equilibrium in a temperature range away from critical behavior. Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume. Vaporization enthalpy is treated as constant over the compared interval.",
+      "derivation": "p_2/p_1=\\exp[\\ln(p_2/p_1)]"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:vaporization:case-1",
+      "title": "Vapor-pressure comparison at 280 K",
+      "role": "original_guided_example",
+      "question": "Vapor-pressure comparison at 280 K",
+      "setting": "A fictional liquid has one reference saturation pressure and an assigned enthalpy-to-gas-constant ratio. The reader predicts pressure ratios at nearby temperatures.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical coexistence model: T₁=300 K, p₁=1 pressure unit, assigned ΔHvap/R=5000 K, T₂=280 K."
+      ],
+      "inputs": {
+        "description": "Hypothetical coexistence model: T₁=300 K, p₁=1 pressure unit, assigned ΔHvap/R=5000 K, T₂=280 K."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln(p_2/p_1)=-5000(1/280-1/300)\\approx-1.19048",
+          "reason": "Integrate the constant-enthalpy ideal-vapor approximation using reciprocal absolute temperature."
+        },
+        {
+          "index": 2,
+          "expression": "p_2/p_1=\\exp(-1.19048)\\approx0.304076",
+          "reason": "Exponentiate the dimensionless logarithmic pressure ratio."
+        }
+      ],
+      "result": {
+        "conclusion": "Predicted saturation-pressure ratio ≈0.304076."
+      },
+      "interpretation": "Cooling lowers saturation pressure in this assigned positive-vaporization-enthalpy model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Predicted saturation-pressure ratio ≈0.304076."
+      },
+      "limits": "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Liquid-vapor equilibrium in a temperature range away from critical behavior.",
+        "Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume.",
+        "Vaporization enthalpy is treated as constant over the compared interval."
+      ]
+    },
+    {
+      "id": "math:example:vaporization:case-2",
+      "title": "Vapor-pressure comparison at 290 K",
+      "role": "original_guided_example",
+      "question": "Vapor-pressure comparison at 290 K",
+      "setting": "A fictional liquid has one reference saturation pressure and an assigned enthalpy-to-gas-constant ratio. The reader predicts pressure ratios at nearby temperatures.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical coexistence model: T₁=300 K, p₁=1 pressure unit, assigned ΔHvap/R=5000 K, T₂=290 K."
+      ],
+      "inputs": {
+        "description": "Hypothetical coexistence model: T₁=300 K, p₁=1 pressure unit, assigned ΔHvap/R=5000 K, T₂=290 K."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln(p_2/p_1)=-5000(1/290-1/300)\\approx-0.574713",
+          "reason": "Integrate the constant-enthalpy ideal-vapor approximation using reciprocal absolute temperature."
+        },
+        {
+          "index": 2,
+          "expression": "p_2/p_1=\\exp(-0.574713)\\approx0.562867",
+          "reason": "Exponentiate the dimensionless logarithmic pressure ratio."
+        }
+      ],
+      "result": {
+        "conclusion": "Predicted saturation-pressure ratio ≈0.562867."
+      },
+      "interpretation": "Cooling lowers saturation pressure in this assigned positive-vaporization-enthalpy model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Predicted saturation-pressure ratio ≈0.562867."
+      },
+      "limits": "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Liquid-vapor equilibrium in a temperature range away from critical behavior.",
+        "Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume.",
+        "Vaporization enthalpy is treated as constant over the compared interval."
+      ]
+    },
+    {
+      "id": "math:example:vaporization:case-3",
+      "title": "Vapor-pressure comparison at 300 K",
+      "role": "original_guided_example",
+      "question": "Vapor-pressure comparison at 300 K",
+      "setting": "A fictional liquid has one reference saturation pressure and an assigned enthalpy-to-gas-constant ratio. The reader predicts pressure ratios at nearby temperatures.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical coexistence model: T₁=300 K, p₁=1 pressure unit, assigned ΔHvap/R=5000 K, T₂=300 K."
+      ],
+      "inputs": {
+        "description": "Hypothetical coexistence model: T₁=300 K, p₁=1 pressure unit, assigned ΔHvap/R=5000 K, T₂=300 K."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln(p_2/p_1)=-5000(1/300-1/300)\\approx-0",
+          "reason": "Integrate the constant-enthalpy ideal-vapor approximation using reciprocal absolute temperature."
+        },
+        {
+          "index": 2,
+          "expression": "p_2/p_1=\\exp(-0)\\approx1",
+          "reason": "Exponentiate the dimensionless logarithmic pressure ratio."
+        }
+      ],
+      "result": {
+        "conclusion": "Predicted saturation-pressure ratio ≈1."
+      },
+      "interpretation": "At the reference temperature the pressure ratio is one.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Predicted saturation-pressure ratio ≈1."
+      },
+      "limits": "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Liquid-vapor equilibrium in a temperature range away from critical behavior.",
+        "Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume.",
+        "Vaporization enthalpy is treated as constant over the compared interval."
+      ]
+    },
+    {
+      "id": "math:example:vaporization:case-4",
+      "title": "Recover a model temperature from a pressure ratio",
+      "role": "original_guided_example",
+      "question": "Recover a model temperature from a pressure ratio",
+      "setting": "A fictional liquid has one reference saturation pressure and an assigned enthalpy-to-gas-constant ratio. The reader predicts pressure ratios at nearby temperatures.",
+      "assumptions": [
+        "Use exactly the stated case givens: Reference T₁=300 K; assigned ΔHvap/R=5000 K; supplied p₂/p₁=e^(5/6)."
+      ],
+      "inputs": {
+        "description": "Reference T₁=300 K; assigned ΔHvap/R=5000 K; supplied p₂/p₁=e^(5/6)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1/T_2=1/300-(5/6)/5000",
+          "reason": "Invert the integrated logarithmic pressure relation."
+        },
+        {
+          "index": 2,
+          "expression": "1/T_2=19/6000\\ \\Rightarrow\\ T_2=6000/19\\approx315.789",
+          "reason": "Solve for a positive absolute temperature."
+        }
+      ],
+      "result": {
+        "conclusion": "Model temperature approximately 315.789 K."
+      },
+      "interpretation": "The inverse result uses the same constant-enthalpy approximation as the forward pressure prediction.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Model temperature approximately 315.789 K."
+      },
+      "limits": "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Liquid-vapor equilibrium in a temperature range away from critical behavior.",
+        "Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume.",
+        "Vaporization enthalpy is treated as constant over the compared interval."
+      ]
+    },
+    {
+      "id": "math:example:vaporization:case-5",
+      "title": "Identify an inadmissible inverse result",
+      "role": "original_guided_example",
+      "question": "Identify an inadmissible inverse result",
+      "setting": "A fictional liquid has one reference saturation pressure and an assigned enthalpy-to-gas-constant ratio. The reader predicts pressure ratios at nearby temperatures.",
+      "assumptions": [
+        "Use exactly the stated case givens: Apply the assigned constant ΔHvap/R=5000 K model from T₁=300 K to the enormous proposed ratio p₂/p₁=e²⁰."
+      ],
+      "inputs": {
+        "description": "Apply the assigned constant ΔHvap/R=5000 K model from T₁=300 K to the enormous proposed ratio p₂/p₁=e²⁰."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1/T_2=1/300-20/5000=-1/1500",
+          "reason": "The formal inversion produces a negative reciprocal temperature."
+        },
+        {
+          "index": 2,
+          "expression": "T_2=-1500\\ \\mathrm K",
+          "reason": "The algebraic output violates the positive-temperature domain of this vaporization model."
+        }
+      ],
+      "result": {
+        "conclusion": "No admissible positive-temperature solution in this approximation."
+      },
+      "interpretation": "A numerical extrapolation far beyond the model range cannot be interpreted as a real negative-temperature liquid-vapor state.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "No admissible positive-temperature solution in this approximation."
+      },
+      "limits": "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Liquid-vapor equilibrium in a temperature range away from critical behavior.",
+        "Vapor is approximated as ideal; liquid molar volume is neglected against vapor molar volume.",
+        "Vaporization enthalpy is treated as constant over the compared interval."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-vaporization-saturation-pressure",
+      "title": "Saturation pressure",
+      "definition": "The equilibrium vapor pressure associated with liquid-vapor coexistence at a specified temperature.",
+      "example": "The hypothetical reference saturation pressure is one pressure unit at 300 K.",
+      "symbols": []
+    },
+    {
+      "id": "local-vaporization-vaporization-enthalpy",
+      "title": "Vaporization enthalpy",
+      "definition": "The molar enthalpy change from liquid to vapor under the specified phase-change conditions.",
+      "example": "The model supplies ΔHvap/R=5000 K.",
+      "symbols": []
+    },
+    {
+      "id": "local-vaporization-reciprocal-temperature",
+      "title": "Reciprocal temperature",
+      "definition": "One divided by absolute temperature, a variable appearing naturally in many thermal exponential relations.",
+      "example": "The integrated pressure law uses 1/T₂−1/T₁.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:equilibrium-constants",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:vaporization",
+    "renderer_id": "vaporization-visual-model",
+    "renderer_version": "1",
+    "model_id": "vaporization-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:vaporization:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Vapor-pressure comparison at 280 K",
+          "case-2": "Vapor-pressure comparison at 290 K",
+          "case-3": "Vapor-pressure comparison at 300 K",
+          "case-4": "Recover a model temperature from a pressure ratio",
+          "case-5": "Identify an inadmissible inverse result"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does a phase-change energy shape the vapor-pressure curve?",
+      "answer": "Liquid-vapor coexistence relates pressure and temperature through the phase enthalpy and volume differences. With ideal vapor, negligible liquid volume and approximately constant vaporization enthalpy, the integrated Clausius–Clapeyron approximation makes log saturation pressure linear in reciprocal absolute temperature."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Vapor-pressure comparison at 280 K",
+      "mapping": "Cooling lowers saturation pressure in this assigned positive-vaporization-enthalpy model.",
+      "limitations": "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:vaporization:case-1"
+    },
+    {
+      "context": "Vapor-pressure comparison at 290 K",
+      "mapping": "Cooling lowers saturation pressure in this assigned positive-vaporization-enthalpy model.",
+      "limitations": "This approximation supplies no evaporation rate, boiling-time prediction or validated property data for a named substance.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:vaporization:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:vaporization"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

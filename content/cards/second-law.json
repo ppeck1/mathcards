@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:second-law",
+  "slug": "second-law",
+  "type": "concept",
+  "title": "Second law",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "second law"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which energy-balanced heat transfers satisfy total entropy accounting?",
+  "meaning": "The second law constrains processes in addition to energy conservation. For an isolated combined system, total thermodynamic entropy change is nonnegative; transferring heat between fixed-temperature reservoirs gives a simple physical-unit example of that condition.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:heat-and-work",
+      "math:concept:state-functions"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A hypothetical pair of thermal reservoirs exchanges a stated heat amount. Their separate entropy changes are followed into a combined entropy balance, with no machinery or transfer-rate model.",
+    "formal_latex": "\\Delta S_{\\mathrm{total}}=Q\\left(\\frac1{T_c}-\\frac1{T_h}\\right)\\geq0\\quad(T_h>T_c,\\ Q\\geq0)",
+    "signature": {
+      "\\Delta S_{\\mathrm{total}}": "combined thermodynamic entropy change in J/K",
+      "Q": "positive heat amount transferred from hot reservoir to cold reservoir",
+      "T_h": "positive fixed hot-reservoir absolute temperature",
+      "T_c": "positive fixed cold-reservoir absolute temperature"
+    },
+    "conditions": [
+      "The combined reservoirs form the isolated system for this heat-only transfer illustration.",
+      "Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted.",
+      "Thermodynamic entropy has physical units and is distinct from Shannon information in bits."
+    ],
+    "domain_notes": "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:second-law"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Second law",
+    "expression_latex": "\\Delta S_{\\mathrm{total}}=Q\\left(\\frac1{T_c}-\\frac1{T_h}\\right)\\geq0\\quad(T_h>T_c,\\ Q\\geq0)",
+    "formation_rule": "The second law constrains processes in addition to energy conservation. For an isolated combined system, total thermodynamic entropy change is nonnegative; transferring heat between fixed-temperature reservoirs gives a simple physical-unit example of that condition.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\Delta S_{\\mathrm{total}}",
+        "role": "combined thermodynamic entropy change in J/K",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "Q",
+        "role": "positive heat amount transferred from hot reservoir to cold reservoir",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "T_h",
+        "role": "positive fixed hot-reservoir absolute temperature",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "T_c",
+        "role": "positive fixed cold-reservoir absolute temperature",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:second-law:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\Delta S_{\\mathrm{total}}=Q\\left(\\frac1{T_c}-\\frac1{T_h}\\right)\\geq0\\quad(T_h>T_c,\\ Q\\geq0)",
+          "scope_ref": "scope:second-law"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:second-law",
+          "kind": "guidedConcept",
+          "domain_condition": "The combined reservoirs form the isolated system for this heat-only transfer illustration. Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted. Thermodynamic entropy has physical units and is distinct from Shannon information in bits."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Losing heat reduces its entropy by Q divided by its temperature.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The combined reservoirs form the isolated system for this heat-only transfer illustration. Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted. Thermodynamic entropy has physical units and is distinct from Shannon information in bits.",
+      "derivation": "\\Delta S_h=-Q/T_h"
+    },
+    {
+      "claim": "Receiving the same heat increases its entropy.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The combined reservoirs form the isolated system for this heat-only transfer illustration. Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted. Thermodynamic entropy has physical units and is distinct from Shannon information in bits.",
+      "derivation": "\\Delta S_c=Q/T_c"
+    },
+    {
+      "claim": "The isolated pair must have nonnegative total entropy change.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The combined reservoirs form the isolated system for this heat-only transfer illustration. Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted. Thermodynamic entropy has physical units and is distinct from Shannon information in bits.",
+      "derivation": "\\Delta S_{\\mathrm{total}}=\\Delta S_h+\\Delta S_c\\geq0"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:second-law:case-1",
+      "title": "Heat descends a temperature gradient",
+      "role": "original_guided_example",
+      "question": "Heat descends a temperature gradient",
+      "setting": "A hypothetical pair of thermal reservoirs exchanges a stated heat amount. Their separate entropy changes are followed into a combined entropy balance, with no machinery or transfer-rate model.",
+      "assumptions": [
+        "Use exactly the stated case givens: Q=100 J moves from Th=400 K to Tc=200 K."
+      ],
+      "inputs": {
+        "description": "Q=100 J moves from Th=400 K to Tc=200 K."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta S_h=-100/400=-0.25,\\quad\\Delta S_c=100/200=0.5",
+          "reason": "Compute the two reservoir entropy changes in J/K."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta S_{\\mathrm{total}}=-0.25+0.5=0.25\\ \\mathrm{J/K}",
+          "reason": "Add both sides instead of inspecting only one reservoir."
+        }
+      ],
+      "result": {
+        "conclusion": "Total entropy rises by 0.25 J/K."
+      },
+      "interpretation": "The hot reservoir can lose entropy while the isolated pair gains it.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Total entropy rises by 0.25 J/K."
+      },
+      "limits": "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The combined reservoirs form the isolated system for this heat-only transfer illustration.",
+        "Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted.",
+        "Thermodynamic entropy has physical units and is distinct from Shannon information in bits."
+      ]
+    },
+    {
+      "id": "math:example:second-law:case-2",
+      "title": "A smaller heat transfer",
+      "role": "original_guided_example",
+      "question": "A smaller heat transfer",
+      "setting": "A hypothetical pair of thermal reservoirs exchanges a stated heat amount. Their separate entropy changes are followed into a combined entropy balance, with no machinery or transfer-rate model.",
+      "assumptions": [
+        "Use exactly the stated case givens: Q=80 J moves from 400 K to 200 K."
+      ],
+      "inputs": {
+        "description": "Q=80 J moves from 400 K to 200 K."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta S_h=-80/400=-0.2,\\quad\\Delta S_c=80/200=0.4",
+          "reason": "Keep the common heat amount and separate temperatures."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta S_{\\mathrm{total}}=0.2\\ \\mathrm{J/K}",
+          "reason": "Sum the signed changes."
+        }
+      ],
+      "result": {
+        "conclusion": "Total entropy rise 0.2 J/K."
+      },
+      "interpretation": "In this fixed-reservoir model the total entropy change scales with the transferred heat amount.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Total entropy rise 0.2 J/K."
+      },
+      "limits": "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The combined reservoirs form the isolated system for this heat-only transfer illustration.",
+        "Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted.",
+        "Thermodynamic entropy has physical units and is distinct from Shannon information in bits."
+      ]
+    },
+    {
+      "id": "math:example:second-law:case-3",
+      "title": "No transfer in the ledger",
+      "role": "original_guided_example",
+      "question": "No transfer in the ledger",
+      "setting": "A hypothetical pair of thermal reservoirs exchanges a stated heat amount. Their separate entropy changes are followed into a combined entropy balance, with no machinery or transfer-rate model.",
+      "assumptions": [
+        "Use exactly the stated case givens: The reservoirs remain at 400 K and 200 K but the considered heat amount is Q=0."
+      ],
+      "inputs": {
+        "description": "The reservoirs remain at 400 K and 200 K but the considered heat amount is Q=0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta S_h=0,\\quad\\Delta S_c=0",
+          "reason": "No heat entry changes either ideal reservoir state in this ledger."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta S_{\\mathrm{total}}=0",
+          "reason": "The combined entropy change is zero."
+        }
+      ],
+      "result": {
+        "conclusion": "Zero entropy change for this no-transfer case."
+      },
+      "interpretation": "A temperature difference does not specify a transferred amount or a time evolution without a transport model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Zero entropy change for this no-transfer case."
+      },
+      "limits": "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The combined reservoirs form the isolated system for this heat-only transfer illustration.",
+        "Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted.",
+        "Thermodynamic entropy has physical units and is distinct from Shannon information in bits."
+      ]
+    },
+    {
+      "id": "math:example:second-law:case-4",
+      "title": "Recover a cold temperature",
+      "role": "original_guided_example",
+      "question": "Recover a cold temperature",
+      "setting": "A hypothetical pair of thermal reservoirs exchanges a stated heat amount. Their separate entropy changes are followed into a combined entropy balance, with no machinery or transfer-rate model.",
+      "assumptions": [
+        "Use exactly the stated case givens: Heat Q=100 J leaves a 400 K reservoir; supplied total entropy gain is 0.25 J/K."
+      ],
+      "inputs": {
+        "description": "Heat Q=100 J leaves a 400 K reservoir; supplied total entropy gain is 0.25 J/K."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1/T_c=0.25/100+1/400=0.005",
+          "reason": "Invert the two-reservoir entropy relation."
+        },
+        {
+          "index": 2,
+          "expression": "T_c=200\\ \\mathrm K",
+          "reason": "Recover a positive cold temperature below the hot one."
+        }
+      ],
+      "result": {
+        "conclusion": "Tc=200 K in the assigned reservoir model."
+      },
+      "interpretation": "This inverse result relies on the completeness of the heat-only isolated accounting.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Tc=200 K in the assigned reservoir model."
+      },
+      "limits": "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The combined reservoirs form the isolated system for this heat-only transfer illustration.",
+        "Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted.",
+        "Thermodynamic entropy has physical units and is distinct from Shannon information in bits."
+      ]
+    },
+    {
+      "id": "math:example:second-law:case-5",
+      "title": "The reverse transfer without another channel",
+      "role": "original_guided_example",
+      "question": "The reverse transfer without another channel",
+      "setting": "A hypothetical pair of thermal reservoirs exchanges a stated heat amount. Their separate entropy changes are followed into a combined entropy balance, with no machinery or transfer-rate model.",
+      "assumptions": [
+        "Use exactly the stated case givens: Propose moving 100 J from 200 K to 400 K in an isolated two-reservoir heat-only process."
+      ],
+      "inputs": {
+        "description": "Propose moving 100 J from 200 K to 400 K in an isolated two-reservoir heat-only process."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta S_{\\mathrm{cold}}=-100/200=-0.5,\\quad\\Delta S_{\\mathrm{hot}}=100/400=0.25",
+          "reason": "Use the actual proposed direction."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta S_{\\mathrm{total}}=-0.25\\ \\mathrm{J/K}<0",
+          "reason": "The combined change violates the stated second-law condition."
+        }
+      ],
+      "result": {
+        "conclusion": "The proposed isolated heat-only direction is inadmissible."
+      },
+      "interpretation": "A work-driven heat pump needs a different complete energy and entropy accounting; it is not described by this forbidden heat-only proposal.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The proposed isolated heat-only direction is inadmissible."
+      },
+      "limits": "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The combined reservoirs form the isolated system for this heat-only transfer illustration.",
+        "Reservoir temperatures are positive and fixed; no work or other entropy-transfer channel is omitted.",
+        "Thermodynamic entropy has physical units and is distinct from Shannon information in bits."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-prep-second-law-thermodynamic-entropy",
+      "title": "Thermodynamic entropy",
+      "definition": "A physical state quantity whose reversible change is heat divided by absolute temperature along an appropriate reversible path.",
+      "example": "For a fixed-temperature reservoir receiving Q, its entropy change is Q/T.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-second-law-isolated-total",
+      "title": "Isolated combined system",
+      "definition": "A chosen total with no net energy or matter transfer across its outer boundary.",
+      "example": "The hot and cold reservoirs together exchange heat internally.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-second-law-entropy-generation",
+      "title": "Entropy generation",
+      "definition": "Nonnegative thermodynamic entropy produced by irreversibility in a complete isolated accounting.",
+      "example": "A positive hot-to-cold heat transfer increases the pair’s total entropy.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:heat-and-work",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:state-functions",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:second-law",
+    "renderer_id": "second-law-visual-model",
+    "renderer_version": "1",
+    "model_id": "second-law-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:second-law:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Heat descends a temperature gradient",
+          "case-2": "A smaller heat transfer",
+          "case-3": "No transfer in the ledger",
+          "case-4": "Recover a cold temperature",
+          "case-5": "The reverse transfer without another channel"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which energy-balanced heat transfers satisfy total entropy accounting?",
+      "answer": "The second law constrains processes in addition to energy conservation. For an isolated combined system, total thermodynamic entropy change is nonnegative; transferring heat between fixed-temperature reservoirs gives a simple physical-unit example of that condition."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Heat descends a temperature gradient",
+      "mapping": "The hot reservoir can lose entropy while the isolated pair gains it.",
+      "limitations": "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:second-law:case-1"
+    },
+    {
+      "context": "A smaller heat transfer",
+      "mapping": "In this fixed-reservoir model the total entropy change scales with the transferred heat amount.",
+      "limitations": "The reservoir arithmetic is not a transient heat-transfer simulation. An entropy sign alone does not provide a rate or validate a real apparatus.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:second-law:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:second-law"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

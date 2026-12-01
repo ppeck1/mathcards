@@ -1,0 +1,853 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:measurement-error",
+  "slug": "measurement-error",
+  "type": "concept",
+  "title": "Measurement error: signed difference and separation",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-13T00:00:00Z",
+  "review": {
+    "mathematics": "Original derivations with independent rational fixtures; independent human review pending.",
+    "history": "No sources browsed and no historical priority claims made.",
+    "interaction": "Quantitative physical model; browser and device review pending."
+  },
+  "source_policy": "Original offline authoring. Finite numerical checks are not external source verification or proof of general theories.",
+  "aliases": [
+    "measurement error"
+  ],
+  "branches": [
+    "measurement",
+    "mathematical-modeling"
+  ],
+  "expressive_job": [
+    "evaluate",
+    "visualize",
+    "compare"
+  ],
+  "purpose": "A workshop calibration exercise stipulates a reference rail length and compares a second reported reading on one fixed metre ruler. Follow the directed error from the cyan reference marker to the gold reading, then read its nonnegative magnitude and its centimetre representation.",
+  "meaning": "A signed measurement error is a reported reading minus a reference value for the same quantity. Here the reference is stipulated exactly in a constructed calibration exercise. The sign distinguishes over-reading from under-reading; absolute error is the nonnegative separation. Signed relative error divides by a nonzero reference. None of these values is a measurement uncertainty or a confidence interval, and real experiments generally do not provide an exactly known true value.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:integer",
+      "math:concept:absolute-value",
+      "math:concept:dimensional-analysis"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A workshop calibration exercise stipulates a reference rail length and compares a second reported reading on one fixed metre ruler. Follow the directed error from the cyan reference marker to the gold reading, then read its nonnegative magnitude and its centimetre representation.",
+    "formal_latex": "e=y-r,\\qquad |e|=|y-r|,\\qquad e_c=100e,\\qquad e_r=\\frac{e}{r}\\quad(r\\ne0)",
+    "signature": {
+      "r": "Stipulated reference length in metres",
+      "y": "Reported length reading in metres",
+      "e": "Signed calibration error in metres",
+      "|e|": "Magnitude of calibration discrepancy in metres",
+      "e_c": "Same signed discrepancy in centimetres",
+      "e_r": "Signed relative discrepancy for a nonzero reference"
+    },
+    "conditions": [
+      "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+      "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+      "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+      "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+    ],
+    "domain_notes": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit.",
+    "proof_status": "Original bounded derivation; independent human and external source review pending.",
+    "source_refs": [
+      "source:measurement-models:measurement-error"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Measurement error: signed difference and separation",
+    "expression_latex": "e=y-r,\\qquad |e|=|y-r|,\\qquad e_c=100e,\\qquad e_r=\\frac{e}{r}\\quad(r\\ne0)",
+    "formation_rule": "A signed measurement error is a reported reading minus a reference value for the same quantity. Here the reference is stipulated exactly in a constructed calibration exercise. The sign distinguishes over-reading from under-reading; absolute error is the nonnegative separation. Signed relative error divides by a nonzero reference. None of these values is a measurement uncertainty or a confidence interval, and real experiments generally do not provide an exactly known true value.",
+    "precedence": "Retain declared units, grouping, reference roles and interval conditions.",
+    "symbols": [
+      {
+        "token": "r",
+        "role": "Stipulated reference length in metres",
+        "type": "Declared input or actual computed quantity"
+      },
+      {
+        "token": "y",
+        "role": "Reported length reading in metres",
+        "type": "Declared input or actual computed quantity"
+      },
+      {
+        "token": "e",
+        "role": "Signed calibration error in metres",
+        "type": "Declared input or actual computed quantity"
+      },
+      {
+        "token": "|e|",
+        "role": "Magnitude of calibration discrepancy in metres",
+        "type": "Declared input or actual computed quantity"
+      },
+      {
+        "token": "e_c",
+        "role": "Same signed discrepancy in centimetres",
+        "type": "Declared input or actual computed quantity"
+      },
+      {
+        "token": "e_r",
+        "role": "Signed relative discrepancy for a nonzero reference",
+        "type": "Declared input or actual computed quantity"
+      }
+    ],
+    "ast": {
+      "id": "ast:measurement-error:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:reference",
+          "kind": "variable",
+          "type": "Declared physical input in m",
+          "symbol": "r",
+          "scope_ref": "scope:measurement-error"
+        },
+        {
+          "id": "n:reading",
+          "kind": "variable",
+          "type": "Declared physical input in m",
+          "symbol": "y",
+          "scope_ref": "scope:measurement-error"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Bounded physical relation",
+          "ref": "e=y-r,\\qquad |e|=|y-r|,\\qquad e_c=100e,\\qquad e_r=\\frac{e}{r}\\quad(r\\ne0)"
+        },
+        {
+          "id": "n:partial-0",
+          "kind": "apply",
+          "type": "Physical quantity under the stated model",
+          "function": "n:rule",
+          "argument": "n:reference"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Physical quantity under the stated model",
+          "function": "n:partial-0",
+          "argument": "n:reading"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:measurement-error",
+          "kind": "modelExpression",
+          "free_variables": [
+            "r",
+            "y"
+          ],
+          "external_parameters": [
+            "Fixed units and explicitly stated physical setting"
+          ],
+          "domain_condition": "The reference and reported reading are lengths on the same fixed 0–5 m ruler. The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable. Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative. Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Mix input units or infer a probability from deterministic bounds",
+        "status": "model mismatch",
+        "reason": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit."
+      }
+    ],
+    "ast_coverage": "Typed unary-curried application outline; the formal relation and explicit conditions specify this bounded model.",
+    "output_symbol_bindings": {
+      "r": "reference",
+      "y": "reading",
+      "e": "output",
+      "|e|": "absoluteError",
+      "e_c": "errorCm",
+      "e_r": "relativeError"
+    }
+  },
+  "properties": [
+    {
+      "claim": "Error changes sign under exchange of reading and reference.",
+      "conditions": "The reference and reported reading are lengths on the same fixed 0–5 m ruler. The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable. Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative. Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity.",
+      "derivation": "y-r=-(r-y)",
+      "status": "original bounded derivation; independent review pending",
+      "example_ref": "math:example:measurement-error:case-1"
+    },
+    {
+      "claim": "A signed discrepancy and a distance have different roles.",
+      "conditions": "The reference and reported reading are lengths on the same fixed 0–5 m ruler. The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable. Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative. Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity.",
+      "derivation": "|y-r|\\ge0,\\qquad y-r<0\\text{ when }y<r",
+      "status": "original bounded derivation; independent review pending",
+      "example_ref": "math:example:measurement-error:case-2"
+    },
+    {
+      "claim": "Signed relative error requires a nonzero denominator.",
+      "conditions": "The reference and reported reading are lengths on the same fixed 0–5 m ruler. The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable. Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative. Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity.",
+      "derivation": "e_r=\\frac{y-r}{r}\\quad(r\\ne0)",
+      "status": "original bounded derivation; independent review pending",
+      "example_ref": "math:example:measurement-error:case-3"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify mathematical source material and exact-edition book mapping before adding attribution."
+    ],
+    "reader_text": "No historical priority or source-page assertions are made in this offline draft."
+  },
+  "connections": [
+    {
+      "target": "math:concept:dimensional-analysis",
+      "type": "uses",
+      "conditions": "Retain each card’s declared quantities and assumptions; related concepts are not equated.",
+      "reason": "Metres and centimetres represent the same physical length difference.",
+      "target_status": "available",
+      "evidence_status": "editorial connection; independent source review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:euclidean-distance",
+      "type": "supports",
+      "conditions": "Retain each card’s declared quantities and assumptions; related concepts are not equated.",
+      "reason": "The magnitude of a difference on the ruler is a distance; its sign retains additional reference direction.",
+      "target_status": "available",
+      "evidence_status": "editorial connection; independent source review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:uncertainty-propagation",
+      "type": "supports",
+      "conditions": "Retain each card’s declared quantities and assumptions; related concepts are not equated.",
+      "reason": "A signed discrepancy against a stipulated reference and a possible-value bound answer different questions and are not equivalent.",
+      "target_status": "available",
+      "evidence_status": "editorial connection; independent source review pending",
+      "source_refs": []
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:measurement-error:case-1",
+      "title": "A reading above the calibration mark",
+      "role": "original_worked_derivation",
+      "question": "A reading above the calibration mark",
+      "setting": "A workshop calibration exercise stipulates a reference rail length and compares a second reported reading on one fixed metre ruler. Follow the directed error from the cyan reference marker to the gold reading, then read its nonnegative magnitude and its centimetre representation.",
+      "assumptions": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ],
+      "inputs": {
+        "reference": 2,
+        "reading": 2.2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e = 2.2 − 2 = 0.2 m",
+          "reason": "Subtract the reference from the reading."
+        },
+        {
+          "index": 2,
+          "expression": "|e| = 0.2 m; e_c = 20 cm; e_r = 0.2 / 2 = 0.1",
+          "reason": "Keep magnitude, converted reading and relative value distinct."
+        }
+      ],
+      "result": {
+        "approximate": "0.2"
+      },
+      "interpretation": "The positive error means an over-reading of 20 cm, or 10 percent of the stipulated reference.",
+      "independent_check": {
+        "method": "Independent exact rational reference, tools/measurement_models_reference.py; not source or physical validation.",
+        "expected": "0.2"
+      },
+      "limits": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit.",
+      "preset": {
+        "reference": 2,
+        "reading": 2.2
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ]
+    },
+    {
+      "id": "math:example:measurement-error:case-2",
+      "title": "A shorter reported rail",
+      "role": "original_worked_derivation",
+      "question": "A shorter reported rail",
+      "setting": "A workshop calibration exercise stipulates a reference rail length and compares a second reported reading on one fixed metre ruler. Follow the directed error from the cyan reference marker to the gold reading, then read its nonnegative magnitude and its centimetre representation.",
+      "assumptions": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ],
+      "inputs": {
+        "reference": 2,
+        "reading": 1.85
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e = 1.85 − 2 = −0.15 m",
+          "reason": "The reading lies left of the reference on the common ruler."
+        },
+        {
+          "index": 2,
+          "expression": "|e| = 0.15 m; e_r = −0.15 / 2 = −0.075",
+          "reason": "Taking a magnitude removes the direction; the signed relative value keeps it."
+        }
+      ],
+      "result": {
+        "approximate": "-0.15"
+      },
+      "interpretation": "The error is negative, while the physical separation is positive 15 cm.",
+      "independent_check": {
+        "method": "Independent exact rational reference, tools/measurement_models_reference.py; not source or physical validation.",
+        "expected": "-0.15"
+      },
+      "limits": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit.",
+      "preset": {
+        "reference": 2,
+        "reading": 1.85
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ]
+    },
+    {
+      "id": "math:example:measurement-error:case-3",
+      "title": "Agreement at the same marker",
+      "role": "original_worked_derivation",
+      "question": "Agreement at the same marker",
+      "setting": "A workshop calibration exercise stipulates a reference rail length and compares a second reported reading on one fixed metre ruler. Follow the directed error from the cyan reference marker to the gold reading, then read its nonnegative magnitude and its centimetre representation.",
+      "assumptions": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ],
+      "inputs": {
+        "reference": 2.4,
+        "reading": 2.4
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e = 2.4 − 2.4 = 0 m",
+          "reason": "The two values coincide."
+        },
+        {
+          "index": 2,
+          "expression": "|e| = 0 m; e_r = 0 / 2.4 = 0",
+          "reason": "All discrepancy measures vanish for this stipulated comparison."
+        }
+      ],
+      "result": {
+        "approximate": "0.0"
+      },
+      "interpretation": "Agreement here does not establish the precision of a real measuring instrument.",
+      "independent_check": {
+        "method": "Independent exact rational reference, tools/measurement_models_reference.py; not source or physical validation.",
+        "expected": "0.0"
+      },
+      "limits": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit.",
+      "preset": {
+        "reference": 2.4,
+        "reading": 2.4
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ]
+    },
+    {
+      "id": "math:example:measurement-error:case-4",
+      "title": "A zero reference is not a relative denominator",
+      "role": "original_worked_derivation",
+      "question": "A zero reference is not a relative denominator",
+      "setting": "A workshop calibration exercise stipulates a reference rail length and compares a second reported reading on one fixed metre ruler. Follow the directed error from the cyan reference marker to the gold reading, then read its nonnegative magnitude and its centimetre representation.",
+      "assumptions": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ],
+      "inputs": {
+        "reference": 0,
+        "reading": 0.4
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e = 0.4 − 0 = 0.4 m; |e| = 0.4 m",
+          "reason": "The signed and absolute discrepancies still exist."
+        },
+        {
+          "index": 2,
+          "expression": "e_r is undefined because r = 0",
+          "reason": "Do not divide by zero or display an infinite percentage."
+        }
+      ],
+      "result": {
+        "approximate": "0.4"
+      },
+      "interpretation": "The primary physical error is 40 cm; its relative secondary reading is unavailable.",
+      "independent_check": {
+        "method": "Independent exact rational reference, tools/measurement_models_reference.py; not source or physical validation.",
+        "expected": "0.4"
+      },
+      "limits": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit.",
+      "preset": {
+        "reference": 0,
+        "reading": 0.4
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ]
+    },
+    {
+      "id": "math:example:measurement-error:case-5",
+      "title": "The maximum under-reading in the display",
+      "role": "original_worked_derivation",
+      "question": "The maximum under-reading in the display",
+      "setting": "A workshop calibration exercise stipulates a reference rail length and compares a second reported reading on one fixed metre ruler. Follow the directed error from the cyan reference marker to the gold reading, then read its nonnegative magnitude and its centimetre representation.",
+      "assumptions": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ],
+      "inputs": {
+        "reference": 5,
+        "reading": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "e = 0 − 5 = −5 m",
+          "reason": "This uses opposite endpoints of the fixed ruler."
+        },
+        {
+          "index": 2,
+          "expression": "|e| = 5 m; e_r = −5 / 5 = −1",
+          "reason": "The magnitude reaches five metres and the signed relative error is minus one."
+        }
+      ],
+      "result": {
+        "approximate": "-5.0"
+      },
+      "interpretation": "A zero reported length can differ from a stipulated five-metre reference by the full displayed distance.",
+      "independent_check": {
+        "method": "Independent exact rational reference, tools/measurement_models_reference.py; not source or physical validation.",
+        "expected": "-5.0"
+      },
+      "limits": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit.",
+      "preset": {
+        "reference": 5,
+        "reading": 0
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+        "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+        "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+        "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+      ]
+    }
+  ],
+  "interactive": {
+    "component_id": "component:measurement-error",
+    "renderer_id": "measurement-error-visual-model",
+    "renderer_version": "1",
+    "model_id": "measurement-error-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:measurement-error:expression",
+    "interaction_status": "implemented",
+    "description": "A signed measurement error is a reported reading minus a reference value for the same quantity. Here the reference is stipulated exactly in a constructed calibration exercise. The sign distinguishes over-reading from under-reading; absolute error is the nonnegative separation. Signed relative error divides by a nonzero reference. None of these values is a measurement uncertainty or a confidence interval, and real experiments generally do not provide an exactly known true value.",
+    "controls": [
+      {
+        "id": "reference",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 5,
+        "step": 0.01
+      },
+      {
+        "id": "reading",
+        "type": "number",
+        "default": 2.2,
+        "min": 0,
+        "max": 5,
+        "step": 0.01
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "reference": 0,
+          "reading": 0
+        },
+        "status": "valid",
+        "output": 0.0
+      },
+      {
+        "input": {
+          "reference": 0,
+          "reading": 0.25
+        },
+        "status": "valid",
+        "output": 0.25
+      },
+      {
+        "input": {
+          "reference": 0,
+          "reading": 2.2
+        },
+        "status": "valid",
+        "output": 2.2
+      },
+      {
+        "input": {
+          "reference": 0,
+          "reading": 5
+        },
+        "status": "valid",
+        "output": 5.0
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": 0
+        },
+        "status": "valid",
+        "output": -2.0
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": 0.25
+        },
+        "status": "valid",
+        "output": -1.75
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": 2.2
+        },
+        "status": "valid",
+        "output": 0.2
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": 5
+        },
+        "status": "valid",
+        "output": 3.0
+      },
+      {
+        "input": {
+          "reference": 5,
+          "reading": 0
+        },
+        "status": "valid",
+        "output": -5.0
+      },
+      {
+        "input": {
+          "reference": 5,
+          "reading": 0.25
+        },
+        "status": "valid",
+        "output": -4.75
+      },
+      {
+        "input": {
+          "reference": 5,
+          "reading": 2.2
+        },
+        "status": "valid",
+        "output": -2.8
+      },
+      {
+        "input": {
+          "reference": 5,
+          "reading": 5
+        },
+        "status": "valid",
+        "output": 0.0
+      },
+      {
+        "input": {
+          "reference": 1e-320,
+          "reading": 5
+        },
+        "status": "valid",
+        "output": 5.0
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": 2.2
+        },
+        "status": "valid",
+        "output": 0.2
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": 1.85
+        },
+        "status": "valid",
+        "output": -0.15
+      },
+      {
+        "input": {
+          "reference": 2.4,
+          "reading": 2.4
+        },
+        "status": "valid",
+        "output": 0.0
+      },
+      {
+        "input": {
+          "reference": 0,
+          "reading": 0.4
+        },
+        "status": "valid",
+        "output": 0.4
+      },
+      {
+        "input": {
+          "reference": 5,
+          "reading": 0
+        },
+        "status": "valid",
+        "output": -5.0
+      },
+      {
+        "input": {
+          "reference": -1,
+          "reading": 2.2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": 6,
+          "reading": 2.2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": true,
+          "reading": 2.2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": null,
+          "reading": 2.2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": "2",
+          "reading": 2.2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": -1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": 6
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": true
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": 2,
+          "reading": "2"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "reference": "not-a-length",
+          "reading": 2.2
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "compute": "e=y-r,\\qquad |e|=|y-r|,\\qquad e_c=100e,\\qquad e_r=\\frac{e}{r}\\quad(r\\ne0)",
+    "numeric_tolerance": 2e-11,
+    "invariants": [
+      "The reference and reported reading are lengths on the same fixed 0–5 m ruler.",
+      "The reference is stipulated exactly for the exercise; no claim is made that a real unknown true length is directly observable.",
+      "Signed error is reported reading minus reference. Absolute error is its magnitude and cannot be negative.",
+      "Signed relative error is undefined at reference zero. The primary signed error still exists there. An unrepresentable relative secondary reading is unavailable, never Infinity."
+    ],
+    "limits": [
+      "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit."
+    ],
+    "fallback": "Pause to read the quantities. Worked steps, the graph, model-data table and searchable definitions provide text and numeric alternatives.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ],
+    "mode": "quantitative"
+  },
+  "prompts": [
+    {
+      "answer": "The signed discrepancy in metres: reported reading minus stipulated reference.",
+      "prompt": "What does the primary number measure?"
+    },
+    {
+      "answer": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit.",
+      "prompt": "What does this demonstration leave open?"
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Actual physical lengths or areas on fixed scales, with related quantities connected to the story."
+    },
+    {
+      "kind": "graph",
+      "description": "The primary output against the declared input axis with fixed physical units and optional pinned comparison."
+    },
+    {
+      "kind": "substitution",
+      "description": "A signed measurement error is a reported reading minus a reference value for the same quantity. Here the reference is stipulated exactly in a constructed calibration exercise. The sign distinguishes over-reading from under-reading; absolute error is the nonnegative separation. Signed relative error divides by a nonzero reference. None of these values is a measurement uncertainty or a confidence interval, and real experiments generally do not provide an exactly known true value."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A reading above the calibration mark",
+      "mapping": "The positive error means an over-reading of 20 cm, or 10 percent of the stipulated reference.",
+      "limitations": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:measurement-error:case-1"
+    },
+    {
+      "context": "A shorter reported rail",
+      "mapping": "The error is negative, while the physical separation is positive 15 cm.",
+      "limitations": "This is a comparison against a stipulated reference, not an inference of true value, an uncertainty budget, a probability distribution, a confidence interval or a bias estimate from repeated observations. The centimetre representation is the same physical error under another unit.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:measurement-error:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:measurement-models:measurement-error"
+  ],
+  "review_gaps": [
+    "Independent human mathematical and teaching review.",
+    "External primary-source and exact-edition verification.",
+    "Browser, phone and assistive-technology qualification."
+  ],
+  "change_log": [
+    "0.34.0 measurement family: original bounded physical scenario, connected calculation, exact reference cases and scoped glossary."
+  ],
+  "glossary": [
+    {
+      "id": "measurement-models-measurement-error-reference",
+      "title": "Stipulated reference length",
+      "definition": "A length assigned exactly for a constructed comparison, so a signed error can be computed. This is an exercise premise, not a claim that real measurements reveal an exactly known true value.",
+      "example": "The exercise stipulates a 2 m reference and then compares a 2.2 m reading.",
+      "symbols": []
+    },
+    {
+      "id": "measurement-models-measurement-error-signed-error",
+      "title": "Signed calibration discrepancy",
+      "definition": "The reported length minus the stipulated reference length. Positive and negative values distinguish the direction of the discrepancy.",
+      "example": "A 1.85 m reading against a 2 m reference gives −0.15 m.",
+      "symbols": []
+    },
+    {
+      "id": "measurement-models-measurement-error-magnitude",
+      "title": "Calibration discrepancy magnitude",
+      "definition": "The absolute value of a signed error: a nonnegative separation between reading and reference on the same physical scale.",
+      "example": "A signed error of −0.15 m has magnitude 0.15 m.",
+      "symbols": []
+    },
+    {
+      "id": "measurement-models-measurement-error-relative",
+      "title": "Signed relative calibration discrepancy",
+      "definition": "The signed error divided by a nonzero reference. Its sign retains direction, and it is dimensionless. It is undefined for a zero reference.",
+      "example": "Against a 2 m reference, an error of 0.2 m has signed relative value 0.1.",
+      "symbols": []
+    }
+  ]
+}

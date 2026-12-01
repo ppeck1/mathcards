@@ -1,0 +1,827 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:heat-conduction",
+  "slug": "heat-conduction",
+  "type": "concept",
+  "title": "Heat conduction through a wall",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-28T00:00:00Z",
+  "review": {
+    "mathematics": "Original bounded derivation with independent rational fixtures; independent human review pending.",
+    "history": "No historical priority assertions or exact-edition book verification.",
+    "interaction": "Dedicated quantitative model with connected story and distinct Geometry/Graph; browser and device review pending."
+  },
+  "source_policy": "Original bounded teaching scenarios and diagrams. Formula-level primary references support the stated physical relationships; their inspection does not verify independent lesson review or exact B07 book-page coverage.",
+  "aliases": [
+    "heat conduction through a wall"
+  ],
+  "branches": [
+    "thermodynamics",
+    "measurement"
+  ],
+  "expressive_job": [
+    "evaluate",
+    "visualize",
+    "compare"
+  ],
+  "purpose": "How does a larger face-temperature difference change the heat passing through each second?",
+  "meaning": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model.",
+  "prerequisites": {
+    "required": [
+      "math:concept:dimensional-analysis"
+    ],
+    "helpful": [
+      "math:concept:heat-balance",
+      "math:concept:heat-and-work",
+      "math:concept:steady-states"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer.",
+    "formal_latex": "\\dot{Q}=\\frac{kA\\Delta T}{L},\\qquad T_h=T_c+\\Delta T,\\qquad T_c=293\\,\\mathrm{K}",
+    "signature": {
+      "ΔT": "Maintained face-temperature difference",
+      "k": "Thermal conductivity",
+      "A": "Wall face area",
+      "L": "Wall thickness",
+      "Q̇": "Total steady heat rate",
+      "T_h": "Hot face absolute temperature",
+      "T_c": "Cold face absolute temperature"
+    },
+    "conditions": [
+      "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+    ],
+    "domain_notes": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+    "proof_status": "Original bounded derivation checked with independent rational references; independent subject and teaching review remains pending.",
+    "source_refs": [
+      "source:thermal-dynamics:heat-conduction"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Heat conduction through a wall",
+    "expression_latex": "\\dot{Q}=\\frac{kA\\Delta T}{L},\\qquad T_h=T_c+\\Delta T,\\qquad T_c=293\\,\\mathrm{K}",
+    "formation_rule": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model.",
+    "precedence": "Preserve physical units and distinguish rates, energies, ratios and absolute temperatures.",
+    "symbols": [
+      {
+        "token": "ΔT",
+        "role": "Maintained face-temperature difference",
+        "type": "Declared input or actual computed physical quantity"
+      },
+      {
+        "token": "k",
+        "role": "Thermal conductivity",
+        "type": "Declared input or actual computed physical quantity"
+      },
+      {
+        "token": "A",
+        "role": "Wall face area",
+        "type": "Declared input or actual computed physical quantity"
+      },
+      {
+        "token": "L",
+        "role": "Wall thickness",
+        "type": "Declared input or actual computed physical quantity"
+      },
+      {
+        "token": "Q̇",
+        "role": "Total steady heat rate",
+        "type": "Declared input or actual computed physical quantity"
+      },
+      {
+        "token": "T_h",
+        "role": "Hot face absolute temperature",
+        "type": "Declared input or actual computed physical quantity"
+      },
+      {
+        "token": "T_c",
+        "role": "Cold face absolute temperature",
+        "type": "Declared input or actual computed physical quantity"
+      }
+    ],
+    "ast": {
+      "id": "ast:heat-conduction:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:deltaT",
+          "kind": "variable",
+          "type": "Declared physical input in K",
+          "symbol": "ΔT",
+          "scope_ref": "scope:heat-conduction"
+        },
+        {
+          "id": "n:conductivity",
+          "kind": "variable",
+          "type": "Declared physical input in W/(m·K)",
+          "symbol": "k",
+          "scope_ref": "scope:heat-conduction"
+        },
+        {
+          "id": "n:area",
+          "kind": "variable",
+          "type": "Declared physical input in m²",
+          "symbol": "A",
+          "scope_ref": "scope:heat-conduction"
+        },
+        {
+          "id": "n:thickness",
+          "kind": "variable",
+          "type": "Declared physical input in m",
+          "symbol": "L",
+          "scope_ref": "scope:heat-conduction"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried bounded physical rule",
+          "ref": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model."
+        },
+        {
+          "id": "n:bound-deltaT",
+          "kind": "apply",
+          "type": "Physical primary result in W",
+          "function": "n:rule",
+          "argument": "n:deltaT"
+        },
+        {
+          "id": "n:bound-conductivity",
+          "kind": "apply",
+          "type": "Physical primary result in W",
+          "function": "n:bound-deltaT",
+          "argument": "n:conductivity"
+        },
+        {
+          "id": "n:bound-area",
+          "kind": "apply",
+          "type": "Physical primary result in W",
+          "function": "n:bound-conductivity",
+          "argument": "n:area"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Physical primary result in W",
+          "function": "n:bound-area",
+          "argument": "n:thickness"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:heat-conduction",
+          "kind": "modelExpression",
+          "free_variables": [
+            "ΔT",
+            "k",
+            "A",
+            "L"
+          ],
+          "domain_condition": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "An undeclared input or out-of-range physical value",
+        "status": "unsupported parameter",
+        "reason": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      }
+    ],
+    "ast_coverage": "Typed application outline for the declared finite family, not a general physical equation interpreter.",
+    "output_symbol_bindings": {
+      "ΔT": "deltaT",
+      "k": "conductivity",
+      "A": "area",
+      "L": "thickness",
+      "Q̇": "output",
+      "T_h": "hotTemperature",
+      "T_c": "coldTemperature"
+    }
+  },
+  "properties": [
+    {
+      "claim": "Thickness changes the rate inversely.",
+      "conditions": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "derivation": "At fixed conductivity, face area and temperature difference, doubling thickness doubles thermal resistance and halves the steady heat rate.",
+      "status": "author-derived for stated conditions; independent mathematical review pending",
+      "example_ref": "math:example:heat-conduction:case-1"
+    },
+    {
+      "claim": "Heat rate differs from surface heat flux.",
+      "conditions": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "derivation": "Surface heat flux is total heat rate divided by wall face area. Doubling the area doubles total rate while leaving surface heat flux and the temperature gradient unchanged.",
+      "status": "author-derived for stated conditions; independent mathematical review pending",
+      "example_ref": "math:example:heat-conduction:case-1"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify exact-edition book-page attribution before extending source claims."
+    ],
+    "reader_text": "This lesson makes no historical priority claim. Its scenario, computations and diagrams are original constructions."
+  },
+  "connections": [
+    {
+      "target": "math:concept:heat-balance",
+      "type": "supports",
+      "conditions": "Apply each connected lesson under its own stated conditions.",
+      "reason": "Heat conduction through a wall provides a quantitative bridge to heat balance.",
+      "target_status": "available",
+      "evidence_status": "editorial bounded connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:heat-and-work",
+      "type": "supports",
+      "conditions": "Apply each connected lesson under its own stated conditions.",
+      "reason": "Heat conduction through a wall provides a quantitative bridge to heat and work.",
+      "target_status": "available",
+      "evidence_status": "editorial bounded connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:steady-states",
+      "type": "supports",
+      "conditions": "Apply each connected lesson under its own stated conditions.",
+      "reason": "Heat conduction through a wall provides a quantitative bridge to steady states.",
+      "target_status": "available",
+      "evidence_status": "editorial bounded connection",
+      "source_refs": []
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:heat-conduction:case-1",
+      "title": "A thermostat-held panel",
+      "role": "applied_model",
+      "question": "How does a larger face-temperature difference change the heat passing through each second?",
+      "setting": "Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer.",
+      "assumptions": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ],
+      "inputs": {
+        "deltaT": 20,
+        "conductivity": 2,
+        "area": 0.5,
+        "thickness": 0.2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "ΔT = 20; k = 2; A = 0.5; L = 0.2",
+          "reason": "Declare physical inputs and retain their units."
+        },
+        {
+          "index": 2,
+          "expression": "R_th ≈ 0.2 K/W; Q̇ ≈ 100 W",
+          "reason": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model."
+        }
+      ],
+      "result": {
+        "approximate": "100 W"
+      },
+      "interpretation": "100 W is one hundred joules transferred each second, not the heat stored in the wall.",
+      "independent_check": {
+        "method": "Derive total thermal resistance with exact rational arithmetic, then divide the maintained temperature difference by that resistance. Independently divide the total heat rate by face area to check surface heat flux.",
+        "expected": "100"
+      },
+      "limits": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "preset": {
+        "deltaT": 20,
+        "conductivity": 2,
+        "area": 0.5,
+        "thickness": 0.2
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ]
+    },
+    {
+      "id": "math:example:heat-conduction:case-2",
+      "title": "Equal face temperatures",
+      "role": "applied_model",
+      "question": "How does a larger face-temperature difference change the heat passing through each second?",
+      "setting": "Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer.",
+      "assumptions": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ],
+      "inputs": {
+        "deltaT": 0,
+        "conductivity": 2,
+        "area": 0.5,
+        "thickness": 0.2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "ΔT = 0; k = 2; A = 0.5; L = 0.2",
+          "reason": "Declare physical inputs and retain their units."
+        },
+        {
+          "index": 2,
+          "expression": "R_th ≈ 0.2 K/W; Q̇ ≈ 0 W",
+          "reason": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model."
+        }
+      ],
+      "result": {
+        "approximate": "0 W"
+      },
+      "interpretation": "No temperature gradient means zero steady heat rate.",
+      "independent_check": {
+        "method": "Derive total thermal resistance with exact rational arithmetic, then divide the maintained temperature difference by that resistance. Independently divide the total heat rate by face area to check surface heat flux.",
+        "expected": "0"
+      },
+      "limits": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "preset": {
+        "deltaT": 0,
+        "conductivity": 2,
+        "area": 0.5,
+        "thickness": 0.2
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ]
+    },
+    {
+      "id": "math:example:heat-conduction:case-3",
+      "title": "Double the thickness",
+      "role": "applied_model",
+      "question": "How does a larger face-temperature difference change the heat passing through each second?",
+      "setting": "Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer.",
+      "assumptions": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ],
+      "inputs": {
+        "deltaT": 20,
+        "conductivity": 2,
+        "area": 0.5,
+        "thickness": 0.4
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "ΔT = 20; k = 2; A = 0.5; L = 0.4",
+          "reason": "Declare physical inputs and retain their units."
+        },
+        {
+          "index": 2,
+          "expression": "R_th ≈ 0.4 K/W; Q̇ ≈ 50 W",
+          "reason": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model."
+        }
+      ],
+      "result": {
+        "approximate": "50 W"
+      },
+      "interpretation": "The same face area and temperature difference now transfer 50 W, half the original rate.",
+      "independent_check": {
+        "method": "Derive total thermal resistance with exact rational arithmetic, then divide the maintained temperature difference by that resistance. Independently divide the total heat rate by face area to check surface heat flux.",
+        "expected": "50"
+      },
+      "limits": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "preset": {
+        "deltaT": 20,
+        "conductivity": 2,
+        "area": 0.5,
+        "thickness": 0.4
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ]
+    },
+    {
+      "id": "math:example:heat-conduction:case-4",
+      "title": "Double the face area",
+      "role": "applied_model",
+      "question": "How does a larger face-temperature difference change the heat passing through each second?",
+      "setting": "Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer.",
+      "assumptions": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ],
+      "inputs": {
+        "deltaT": 20,
+        "conductivity": 2,
+        "area": 1,
+        "thickness": 0.2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "ΔT = 20; k = 2; A = 1; L = 0.2",
+          "reason": "Declare physical inputs and retain their units."
+        },
+        {
+          "index": 2,
+          "expression": "R_th ≈ 0.1 K/W; Q̇ ≈ 200 W",
+          "reason": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model."
+        }
+      ],
+      "result": {
+        "approximate": "200 W"
+      },
+      "interpretation": "The heat rate doubles to 200 W while heat flux and temperature gradient stay unchanged.",
+      "independent_check": {
+        "method": "Derive total thermal resistance with exact rational arithmetic, then divide the maintained temperature difference by that resistance. Independently divide the total heat rate by face area to check surface heat flux.",
+        "expected": "200"
+      },
+      "limits": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "preset": {
+        "deltaT": 20,
+        "conductivity": 2,
+        "area": 1,
+        "thickness": 0.2
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ]
+    },
+    {
+      "id": "math:example:heat-conduction:case-5",
+      "title": "The largest supported heat rate",
+      "role": "applied_model",
+      "question": "How does a larger face-temperature difference change the heat passing through each second?",
+      "setting": "Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer.",
+      "assumptions": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ],
+      "inputs": {
+        "deltaT": 40,
+        "conductivity": 2,
+        "area": 1,
+        "thickness": 0.1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "ΔT = 40; k = 2; A = 1; L = 0.1",
+          "reason": "Declare physical inputs and retain their units."
+        },
+        {
+          "index": 2,
+          "expression": "R_th ≈ 0.05 K/W; Q̇ ≈ 800 W",
+          "reason": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model."
+        }
+      ],
+      "result": {
+        "approximate": "800 W"
+      },
+      "interpretation": "The declared boundary state transfers 800 W; the fixed heat-rate cue reaches its full scale.",
+      "independent_check": {
+        "method": "Derive total thermal resistance with exact rational arithmetic, then divide the maintained temperature difference by that resistance. Independently divide the total heat rate by face area to check surface heat flux.",
+        "expected": "800"
+      },
+      "limits": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "preset": {
+        "deltaT": 40,
+        "conductivity": 2,
+        "area": 1,
+        "thickness": 0.1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+      ]
+    }
+  ],
+  "interactive": {
+    "component_id": "component:heat-conduction",
+    "renderer_id": "heat-conduction-visual-model",
+    "renderer_version": "1",
+    "model_id": "heat-conduction-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:heat-conduction:expression",
+    "interaction_status": "implemented",
+    "description": "Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer.",
+    "controls": [
+      {
+        "id": "deltaT",
+        "type": "number",
+        "default": 20,
+        "min": 0,
+        "max": 40,
+        "step": 0.2
+      },
+      {
+        "id": "conductivity",
+        "type": "number",
+        "default": 2,
+        "min": 0.1,
+        "max": 2,
+        "step": 0.01
+      },
+      {
+        "id": "area",
+        "type": "number",
+        "default": 0.5,
+        "min": 0.1,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "thickness",
+        "type": "number",
+        "default": 0.2,
+        "min": 0.1,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "deltaT": 20,
+          "conductivity": 2,
+          "area": 0.5,
+          "thickness": 0.2
+        },
+        "status": "valid",
+        "output": 100.0
+      },
+      {
+        "input": {
+          "deltaT": 0,
+          "conductivity": 2,
+          "area": 0.5,
+          "thickness": 0.2
+        },
+        "status": "valid",
+        "output": 0.0
+      },
+      {
+        "input": {
+          "deltaT": 20,
+          "conductivity": 2,
+          "area": 0.5,
+          "thickness": 0.4
+        },
+        "status": "valid",
+        "output": 50.0
+      },
+      {
+        "input": {
+          "deltaT": 20,
+          "conductivity": 2,
+          "area": 1,
+          "thickness": 0.2
+        },
+        "status": "valid",
+        "output": 200.0
+      },
+      {
+        "input": {
+          "deltaT": 40,
+          "conductivity": 2,
+          "area": 1,
+          "thickness": 0.1
+        },
+        "status": "valid",
+        "output": 800.0
+      },
+      {
+        "input": {
+          "deltaT": 1,
+          "conductivity": 0.1,
+          "area": 0.1,
+          "thickness": 1
+        },
+        "status": "valid",
+        "output": 0.010000000000000002
+      },
+      {
+        "input": {
+          "deltaT": 40,
+          "conductivity": 0.1,
+          "area": 1,
+          "thickness": 1
+        },
+        "status": "valid",
+        "output": 4.0
+      },
+      {
+        "input": {
+          "deltaT": 10,
+          "conductivity": 1,
+          "area": 1,
+          "thickness": 0.5
+        },
+        "status": "valid",
+        "output": 20.0
+      },
+      {
+        "input": {
+          "deltaT": 1e-06,
+          "conductivity": 2,
+          "area": 0.5,
+          "thickness": 0.2
+        },
+        "status": "valid",
+        "output": 4.9999999999999996e-06
+      },
+      {
+        "input": {
+          "deltaT": 1e-20,
+          "conductivity": 2,
+          "area": 0.5,
+          "thickness": 0.2
+        },
+        "status": "precision_failure"
+      },
+      {
+        "input": {
+          "deltaT": 5e-324,
+          "conductivity": 2,
+          "area": 0.5,
+          "thickness": 0.2
+        },
+        "status": "precision_failure"
+      },
+      {
+        "input": {
+          "deltaT": 20,
+          "conductivity": 0,
+          "area": 0.5,
+          "thickness": 0.2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "deltaT": 20,
+          "conductivity": 2,
+          "area": 0.5,
+          "thickness": 0
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "deltaT": -1,
+          "conductivity": 2,
+          "area": 0.5,
+          "thickness": 0.2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "deltaT": 20,
+          "conductivity": 2,
+          "area": true,
+          "thickness": 0.2
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "compute": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model.",
+    "numeric_tolerance": 1e-10,
+    "invariants": [
+      "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "Stories, formulas, views, pins and data alternatives use the same evaluated state."
+    ],
+    "limits": [
+      "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure."
+    ],
+    "fallback": "Pause to read the quantities. Worked steps, the graph, model-data table and searchable definitions provide text and numeric alternatives.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ],
+    "mode": "quantitative"
+  },
+  "prompts": [
+    {
+      "prompt": "How does a larger face-temperature difference change the heat passing through each second?",
+      "answer": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model."
+    },
+    {
+      "prompt": "What does the output unit measure?",
+      "answer": "Watts measure heat transferred per second."
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Two thermostats maintain the faces of a square wall panel. The cold face stays at 293 K. Raise the hot face, enlarge the square face, or make the wall thicker. Follow the temperature drop into the steady rate of heat transfer."
+    },
+    {
+      "kind": "graph",
+      "description": "The primary output varies with Face temperature difference while other physical inputs stay fixed."
+    },
+    {
+      "kind": "substitution",
+      "description": "Steady heat conduction through a uniform wall is proportional to conductivity, face area and maintained face-temperature difference, and inversely proportional to thickness. Total heat rate is measured in watts; surface heat flux is the rate per square metre. A linear temperature profile follows from the stated steady, homogeneous, one-dimensional model."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A thermostat-held panel",
+      "mapping": "100 W is one hundred joules transferred each second, not the heat stored in the wall.",
+      "limitations": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:heat-conduction:case-1"
+    },
+    {
+      "context": "Equal face temperatures",
+      "mapping": "No temperature gradient means zero steady heat rate.",
+      "limitations": "This is a homogeneous plane wall in steady one-dimensional conduction, with constant conductivity and no internal heat generation. Conductivity is 0.1–2 W/(m·K), square face area is 0.1–1 m², thickness is 0.1–1 m, and maintained temperature difference is 0–40 K above a cold face at 293 K. No transient warming or contact resistance is modeled. An unresolvable positive face-temperature difference or heat contribution produces an explicit numerical precision failure.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:heat-conduction:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:thermal-dynamics:heat-conduction"
+  ],
+  "review_gaps": [
+    "Independent human mathematical and teaching review.",
+    "Exact B07 edition and original-page attribution.",
+    "Browser, real-device and assistive-technology review."
+  ],
+  "change_log": [
+    "Added a dedicated bounded thermal experiment, connected story, fixed physical scales and scoped reference readers."
+  ],
+  "glossary": [
+    {
+      "id": "thermal-dynamics-heat-conduction-conduction",
+      "title": "Steady wall conduction",
+      "definition": "Heat transfer through a homogeneous wall while maintained boundary temperatures and the internal temperature profile remain constant in time. Energy passes through the wall without requiring its temperature to keep rising.",
+      "example": "A maintained difference of 20 K drives a steady heat rate.",
+      "symbols": []
+    },
+    {
+      "id": "thermal-dynamics-heat-conduction-rate",
+      "title": "Total heat-transfer rate",
+      "definition": "Energy transferred per unit time through the entire wall face. A watt is one joule per second. This total differs from heat flux, which is measured per unit area.",
+      "example": "Q̇ = 100 W means 100 J transferred each second.",
+      "symbols": []
+    },
+    {
+      "id": "thermal-dynamics-heat-conduction-flux",
+      "title": "Surface heat flux",
+      "definition": "Heat-transfer rate divided by the area normal to the heat-flow direction. Changing face area alone can change total heat rate while leaving heat flux unchanged.",
+      "example": "100 W / 0.5 m² = 200 W/m²",
+      "symbols": []
+    },
+    {
+      "id": "thermal-dynamics-heat-conduction-resistance",
+      "title": "Thermal resistance of a wall",
+      "definition": "For this wall, thermal resistance is thickness divided by conductivity times face area, including when the face temperatures are equal. When the heat rate is positive, it also equals the maintained temperature difference divided by total heat rate. Its unit is kelvin per watt.",
+      "example": "R_th = L/(kA)",
+      "symbols": []
+    },
+    {
+      "id": "thermal-dynamics-heat-conduction-gradient",
+      "title": "Wall temperature gradient",
+      "definition": "The signed temperature change per distance across the wall. With position increasing from hot face to cold face, the gradient is nonpositive: negative for a positive temperature difference and zero for equal face temperatures. Its magnitude is the face-temperature difference divided by thickness.",
+      "example": "A 20 K drop across 0.2 m has gradient −100 K/m.",
+      "symbols": []
+    },
+    {
+      "id": "thermal-dynamics-heat-conduction-units",
+      "title": "Heat-rate and wall units",
+      "definition": "A watt is a joule per second. Heat flux has watts per square metre; conductivity has watts per metre per kelvin, and wall resistance has kelvin per watt.",
+      "example": "Q̇ = 100 W; heat flux = 200 W/m²",
+      "symbols": [
+        "W",
+        "W/m²",
+        "W/(m·K)",
+        "K/W",
+        "K/m",
+        "m²"
+      ]
+    }
+  ]
+}

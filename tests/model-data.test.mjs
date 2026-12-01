@@ -7,6 +7,26 @@ const require=createRequire(import.meta.url);
 const Data=require('../src/model-data.js');
 const Modules=require('../src/playground-modules.js');
 
+function finiteNumericCells(data,html,label){
+  const body=/<tbody>([\s\S]*?)<\/tbody>/.exec(html)?.[1];
+  assert.ok(body,label+' has a table body');
+  const rows=[...body.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)];
+  assert.equal(rows.length,data.rows.length,label+' displays every sample row');
+  for(const [index,row]of rows.entries()){
+    const cells=[...row[1].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(match=>match[2].replace(/<[^>]*>/g,'').trim());
+    assert.equal(cells.length,data.columns.length+1,label+' numeric columns plus state');
+    for(const [columnIndex,column]of data.columns.entries()){
+      const value=data.axis&&columnIndex===0?data.rows[index].input:data.rows[index].values[column.key];
+      if(value==null)assert.equal(cells[columnIndex],'Undefined',label+' missing quantity stays explicit');
+      else{
+        assert.ok(Number.isFinite(value),label+' source numeric cell is finite');
+        assert.ok(cells[columnIndex].length>0,label+' numeric cell is not empty');
+        assert.ok(Number.isFinite(Number(cells[columnIndex].replace(/−/g,'-'))),label+' rendered numeric cell is finite');
+      }
+    }
+  }
+}
+
 test('data alternatives load offline without a document or model dependency',()=>{
   const context=vm.createContext({});
   vm.runInContext(fs.readFileSync(new URL('../src/model-data.js',import.meta.url),'utf8'),context);
@@ -32,7 +52,19 @@ test('every module supplies an exact current row and finite evaluations with oth
     const html=Data.markup(data);
     assert.match(html,/<caption>/);assert.match(html,/scope="col"/);assert.match(html,/scope="row"/);
     assert.match(html,/class="model-data-current"/);
-    assert.doesNotMatch(html,/NaN|Infinity/);
+    finiteNumericCells(data,html,module.id);
+  }
+});
+
+test('numeric table validation permits mathematical titles and still rejects nonfinite cells',()=>{
+  const module={title:'Infinity notation',defaults:()=>({q:2}),validateParams:p=>({valid:true,parameters:{...p}}),evaluate:p=>({valid:true,status:'valid',output:p.q*p.q}),controls:[],sweeps:[],ports:[]};
+  const data=Data.sample(module,{q:2}),html=Data.markup(data);
+  assert.match(html,/<caption>Infinity notation/);
+  finiteNumericCells(data,html,'literal mathematical title');
+  for(const value of ['NaN','Infinity','-Infinity','1e309'])assert.throws(()=>finiteNumericCells(data,html.replace('<th scope="row">4</th>','<th scope="row">'+value+'</th>'),value),/rendered numeric cell is finite/);
+  for(const value of [NaN,Infinity,-Infinity]){
+    const invalid={...data,rows:[{...data.rows[0],values:{output:value}}]};
+    assert.throws(()=>finiteNumericCells(invalid,Data.markup(invalid),'invalid source'),/source numeric cell is finite/);
   }
 });
 

@@ -1,0 +1,621 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:algebraic-symbolism",
+  "slug": "algebraic-symbolism",
+  "type": "concept",
+  "title": "Algebraic symbolism",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "algebraic symbolism"
+  ],
+  "branches": [
+    "algebra"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which symbolic rewrites preserve the same values and solutions?",
+  "meaning": "Algebraic writing expresses operations on named quantities. Expansion and factorization can describe the same expression in different forms, while division or squaring may require domain restrictions or change a solution set.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:variables",
+      "math:concept:grouping-symbols"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A craft supplier writes a price rule once for any order size. Rewriting the rule can expose the setup cost, but every rewrite must retain its allowed inputs.",
+    "formal_latex": "3(x+2)=3x+6",
+    "signature": {
+      "x": "real input in these examples",
+      "\\ne": "is not equal to"
+    },
+    "conditions": [
+      "All quantities are real unless stated otherwise.",
+      "Every denominator must remain nonzero.",
+      "A one-direction implication is not automatically a reversible equation transformation."
+    ],
+    "domain_notes": "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:algebraic-symbolism"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Algebraic symbolism",
+    "expression_latex": "3(x+2)=3x+6",
+    "formation_rule": "Algebraic writing expresses operations on named quantities. Expansion and factorization can describe the same expression in different forms, while division or squaring may require domain restrictions or change a solution set.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "x",
+        "role": "real input in these examples",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\ne",
+        "role": "is not equal to",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:algebraic-symbolism:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "3(x+2)=3x+6",
+          "scope_ref": "scope:algebraic-symbolism"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:algebraic-symbolism",
+          "kind": "guidedConcept",
+          "domain_condition": "All quantities are real unless stated otherwise. Every denominator must remain nonzero. A one-direction implication is not automatically a reversible equation transformation."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Three equal batches each contain x items plus two extras.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All quantities are real unless stated otherwise. Every denominator must remain nonzero. A one-direction implication is not automatically a reversible equation transformation.",
+      "derivation": "3(x+2)"
+    },
+    {
+      "claim": "Distribution counts the variable items and extras separately.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All quantities are real unless stated otherwise. Every denominator must remain nonzero. A one-direction implication is not automatically a reversible equation transformation.",
+      "derivation": "3(x+2)=3x+3\\cdot2"
+    },
+    {
+      "claim": "At x = 4 both forms give eighteen.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All quantities are real unless stated otherwise. Every denominator must remain nonzero. A one-direction implication is not automatically a reversible equation transformation.",
+      "derivation": "3(4+2)=3\\cdot4+6=18"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:algebraic-symbolism:case-1",
+      "title": "Distribute a price",
+      "role": "original_guided_example",
+      "question": "Distribute a price",
+      "setting": "A craft supplier writes a price rule once for any order size. Rewriting the rule can expose the setup cost, but every rewrite must retain its allowed inputs.",
+      "assumptions": [
+        "Use exactly the stated case givens: Three bundles each cost x + 2."
+      ],
+      "inputs": {
+        "description": "Three bundles each cost x + 2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "3(x+2)=3x+3\\cdot2",
+          "reason": "Use the distributive law."
+        },
+        {
+          "index": 2,
+          "expression": "3(x+2)=3x+6",
+          "reason": "The two expressions agree for every real x."
+        }
+      ],
+      "result": {
+        "conclusion": "3(x+2)=3x+6"
+      },
+      "interpretation": "The two expressions agree for every real x.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "3(x+2)=3x+6"
+      },
+      "limits": "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All quantities are real unless stated otherwise.",
+        "Every denominator must remain nonzero.",
+        "A one-direction implication is not automatically a reversible equation transformation."
+      ]
+    },
+    {
+      "id": "math:example:algebraic-symbolism:case-2",
+      "title": "Expose two factors",
+      "role": "original_guided_example",
+      "question": "Expose two factors",
+      "setting": "A craft supplier writes a price rule once for any order size. Rewriting the rule can expose the setup cost, but every rewrite must retain its allowed inputs.",
+      "assumptions": [
+        "Use exactly the stated case givens: Rewrite x squared minus nine."
+      ],
+      "inputs": {
+        "description": "Rewrite x squared minus nine."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x^2-9=x^2-3^2",
+          "reason": "Apply the difference-of-squares identity."
+        },
+        {
+          "index": 2,
+          "expression": "x^2-9=(x-3)(x+3)",
+          "reason": "The factorization exposes the zero-producing factors."
+        }
+      ],
+      "result": {
+        "conclusion": "x^2-9=(x-3)(x+3)"
+      },
+      "interpretation": "The factorization exposes the zero-producing factors.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x^2-9=(x-3)(x+3)"
+      },
+      "limits": "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All quantities are real unless stated otherwise.",
+        "Every denominator must remain nonzero.",
+        "A one-direction implication is not automatically a reversible equation transformation."
+      ]
+    },
+    {
+      "id": "math:example:algebraic-symbolism:case-3",
+      "title": "Isolate one name",
+      "role": "original_guided_example",
+      "question": "Isolate one name",
+      "setting": "A craft supplier writes a price rule once for any order size. Rewriting the rule can expose the setup cost, but every rewrite must retain its allowed inputs.",
+      "assumptions": [
+        "Use exactly the stated case givens: a + b = c over the reals."
+      ],
+      "inputs": {
+        "description": "a + b = c over the reals."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a+b-b=c-b",
+          "reason": "Use the additive inverse of b."
+        },
+        {
+          "index": 2,
+          "expression": "a=c-b",
+          "reason": "The relation is equivalent after subtracting the same quantity."
+        }
+      ],
+      "result": {
+        "conclusion": "a=c-b"
+      },
+      "interpretation": "The relation is equivalent after subtracting the same quantity.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "a=c-b"
+      },
+      "limits": "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All quantities are real unless stated otherwise.",
+        "Every denominator must remain nonzero.",
+        "A one-direction implication is not automatically a reversible equation transformation."
+      ]
+    },
+    {
+      "id": "math:example:algebraic-symbolism:case-4",
+      "title": "Retain an excluded input",
+      "role": "original_guided_example",
+      "question": "Retain an excluded input",
+      "setting": "A craft supplier writes a price rule once for any order size. Rewriting the rule can expose the setup cost, but every rewrite must retain its allowed inputs.",
+      "assumptions": [
+        "Use exactly the stated case givens: Simplify (x squared - 1)/(x - 1)."
+      ],
+      "inputs": {
+        "description": "Simplify (x squared - 1)/(x - 1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\frac{x^2-1}{x-1}=\\frac{(x-1)(x+1)}{x-1}",
+          "reason": "Cancel only a nonzero factor."
+        },
+        {
+          "index": 2,
+          "expression": "\\frac{x^2-1}{x-1}=x+1\\quad(x\\ne1)",
+          "reason": "The simplified formula does not restore the undefined original input one."
+        }
+      ],
+      "result": {
+        "conclusion": "\\frac{x^2-1}{x-1}=x+1\\quad(x\\ne1)"
+      },
+      "interpretation": "The simplified formula does not restore the undefined original input one.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\frac{x^2-1}{x-1}=x+1\\quad(x\\ne1)"
+      },
+      "limits": "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All quantities are real unless stated otherwise.",
+        "Every denominator must remain nonzero.",
+        "A one-direction implication is not automatically a reversible equation transformation."
+      ]
+    },
+    {
+      "id": "math:example:algebraic-symbolism:case-5",
+      "title": "A nonreversible step",
+      "role": "original_guided_example",
+      "question": "A nonreversible step",
+      "setting": "A craft supplier writes a price rule once for any order size. Rewriting the rule can expose the setup cost, but every rewrite must retain its allowed inputs.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare x = -2 with the equation after squaring."
+      ],
+      "inputs": {
+        "description": "Compare x = -2 with the equation after squaring."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=-2\\implies x^2=4",
+          "reason": "Compare the allowed solution sets."
+        },
+        {
+          "index": 2,
+          "expression": "\\{x:x^2=4\\}=\\{-2,2\\}",
+          "reason": "Squaring has discarded the sign restriction."
+        }
+      ],
+      "result": {
+        "conclusion": "\\{x:x^2=4\\}=\\{-2,2\\}"
+      },
+      "interpretation": "Squaring has discarded the sign restriction.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\{x:x^2=4\\}=\\{-2,2\\}"
+      },
+      "limits": "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All quantities are real unless stated otherwise.",
+        "Every denominator must remain nonzero.",
+        "A one-direction implication is not automatically a reversible equation transformation."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-algebraic-symbolism-expansion",
+      "title": "Expansion",
+      "definition": "Rewriting products into sums using algebraic laws.",
+      "example": "3(x + 2) expands to 3x + 6.",
+      "symbols": []
+    },
+    {
+      "id": "local-algebraic-symbolism-factorization",
+      "title": "Factorization",
+      "definition": "Rewriting an expression as a product.",
+      "example": "x squared minus 9 factors as (x - 3)(x + 3).",
+      "symbols": []
+    },
+    {
+      "id": "local-algebraic-symbolism-excluded-input",
+      "title": "Excluded input",
+      "definition": "A value where the original expression is undefined or outside its domain.",
+      "example": "x = 1 is excluded by the denominator x - 1.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:variables",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:grouping-symbols",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:algebraic-symbolism",
+    "renderer_id": "algebraic-symbolism-visual-model",
+    "renderer_version": "1",
+    "model_id": "algebraic-symbolism-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:algebraic-symbolism:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Distribute a price",
+          "case-2": "Expose two factors",
+          "case-3": "Isolate one name",
+          "case-4": "Retain an excluded input",
+          "case-5": "A nonreversible step"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which symbolic rewrites preserve the same values and solutions?",
+      "answer": "Algebraic writing expresses operations on named quantities. Expansion and factorization can describe the same expression in different forms, while division or squaring may require domain restrictions or change a solution set."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Distribute a price",
+      "mapping": "The two expressions agree for every real x.",
+      "limitations": "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:algebraic-symbolism:case-1"
+    },
+    {
+      "context": "Expose two factors",
+      "mapping": "The factorization exposes the zero-producing factors.",
+      "limitations": "These real-number rewrites do not authorize canceling zero or ignoring domains in a symbolic computation.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:algebraic-symbolism:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:algebraic-symbolism"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

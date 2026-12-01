@@ -1,0 +1,611 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:reaction-heat",
+  "slug": "reaction-heat",
+  "type": "concept",
+  "title": "Reaction heat",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "reaction heat"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Why can a heat change be assembled from intermediate steps?",
+  "meaning": "Enthalpy is a state function. For a specified balanced transformation at a common temperature and pressure, its change depends on initial and final states; adding hypothetical intermediate state changes gives the same total. Constant-pressure heat equals the enthalpy change only under the stated work conditions.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [],
+    "depth": []
+  },
+  "definition": {
+    "setting": "Three hypothetical forms of the same chemical composition occupy a state ledger. The reader compares a direct conversion with a route through the intermediate form.",
+    "formal_latex": "\\Delta H_m=H_{m,\\mathrm{final}}-H_{m,\\mathrm{initial}},\\qquad q_p=n\\Delta H_m",
+    "signature": {
+      "\\Delta H_m": "molar enthalpy change",
+      "H_m": "molar enthalpy",
+      "q_p": "heat transferred into the system at constant pressure",
+      "n": "converted amount in moles"
+    },
+    "conditions": [
+      "All listed states share the same specified temperature, pressure and chemical composition.",
+      "Only pressure-volume work is present for qₚ=ΔH.",
+      "Numbers are hypothetical state values, not material data."
+    ],
+    "domain_notes": "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:reaction-heat"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Reaction heat",
+    "expression_latex": "\\Delta H_m=H_{m,\\mathrm{final}}-H_{m,\\mathrm{initial}},\\qquad q_p=n\\Delta H_m",
+    "formation_rule": "Enthalpy is a state function. For a specified balanced transformation at a common temperature and pressure, its change depends on initial and final states; adding hypothetical intermediate state changes gives the same total. Constant-pressure heat equals the enthalpy change only under the stated work conditions.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\Delta H_m",
+        "role": "molar enthalpy change",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "H_m",
+        "role": "molar enthalpy",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "q_p",
+        "role": "heat transferred into the system at constant pressure",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "converted amount in moles",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:reaction-heat:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\Delta H_m=H_{m,\\mathrm{final}}-H_{m,\\mathrm{initial}},\\qquad q_p=n\\Delta H_m",
+          "scope_ref": "scope:reaction-heat"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:reaction-heat",
+          "kind": "guidedConcept",
+          "domain_condition": "All listed states share the same specified temperature, pressure and chemical composition. Only pressure-volume work is present for qₚ=ΔH. Numbers are hypothetical state values, not material data."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Initial and final enthalpies use one common reference.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All listed states share the same specified temperature, pressure and chemical composition. Only pressure-volume work is present for qₚ=ΔH. Numbers are hypothetical state values, not material data.",
+      "derivation": "H_{m,\\mathrm{initial}},\\ H_{m,\\mathrm{final}}"
+    },
+    {
+      "claim": "Intermediate state contributions cancel when paths are added.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All listed states share the same specified temperature, pressure and chemical composition. Only pressure-volume work is present for qₚ=ΔH. Numbers are hypothetical state values, not material data.",
+      "derivation": "(H_B-H_A)+(H_C-H_B)=H_C-H_A"
+    },
+    {
+      "claim": "Multiply the molar state change by the amount converted.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All listed states share the same specified temperature, pressure and chemical composition. Only pressure-volume work is present for qₚ=ΔH. Numbers are hypothetical state values, not material data.",
+      "derivation": "q_p=n\\Delta H_m"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:reaction-heat:case-1",
+      "title": "A to B",
+      "role": "original_guided_example",
+      "question": "A to B",
+      "setting": "Three hypothetical forms of the same chemical composition occupy a state ledger. The reader compares a direct conversion with a route through the intermediate form.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical same-composition forms A, B, C have molar enthalpies 0, −20, −50 kJ/mol at the same declared temperature and pressure; this path starts at 0 and ends at -20 kJ/mol, amount 1 mol."
+      ],
+      "inputs": {
+        "description": "Hypothetical same-composition forms A, B, C have molar enthalpies 0, −20, −50 kJ/mol at the same declared temperature and pressure; this path starts at 0 and ends at -20 kJ/mol, amount 1 mol."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta H_m=-20-(0)=-20",
+          "reason": "Subtract initial molar enthalpy from final molar enthalpy."
+        },
+        {
+          "index": 2,
+          "expression": "q_p=1(-20)=-20",
+          "reason": "At constant pressure with only pressure-volume work, scale the enthalpy change by the molar amount."
+        }
+      ],
+      "result": {
+        "conclusion": "Heat into the system -20 kJ."
+      },
+      "interpretation": "Negative heat means this idealized conversion releases heat to the surroundings.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Heat into the system -20 kJ."
+      },
+      "limits": "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed states share the same specified temperature, pressure and chemical composition.",
+        "Only pressure-volume work is present for qₚ=ΔH.",
+        "Numbers are hypothetical state values, not material data."
+      ]
+    },
+    {
+      "id": "math:example:reaction-heat:case-2",
+      "title": "B to C",
+      "role": "original_guided_example",
+      "question": "B to C",
+      "setting": "Three hypothetical forms of the same chemical composition occupy a state ledger. The reader compares a direct conversion with a route through the intermediate form.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical same-composition forms A, B, C have molar enthalpies 0, −20, −50 kJ/mol at the same declared temperature and pressure; this path starts at -20 and ends at -50 kJ/mol, amount 1 mol."
+      ],
+      "inputs": {
+        "description": "Hypothetical same-composition forms A, B, C have molar enthalpies 0, −20, −50 kJ/mol at the same declared temperature and pressure; this path starts at -20 and ends at -50 kJ/mol, amount 1 mol."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta H_m=-50-(-20)=-30",
+          "reason": "Subtract initial molar enthalpy from final molar enthalpy."
+        },
+        {
+          "index": 2,
+          "expression": "q_p=1(-30)=-30",
+          "reason": "At constant pressure with only pressure-volume work, scale the enthalpy change by the molar amount."
+        }
+      ],
+      "result": {
+        "conclusion": "Heat into the system -30 kJ."
+      },
+      "interpretation": "Negative heat means this idealized conversion releases heat to the surroundings.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Heat into the system -30 kJ."
+      },
+      "limits": "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed states share the same specified temperature, pressure and chemical composition.",
+        "Only pressure-volume work is present for qₚ=ΔH.",
+        "Numbers are hypothetical state values, not material data."
+      ]
+    },
+    {
+      "id": "math:example:reaction-heat:case-3",
+      "title": "A to C directly",
+      "role": "original_guided_example",
+      "question": "A to C directly",
+      "setting": "Three hypothetical forms of the same chemical composition occupy a state ledger. The reader compares a direct conversion with a route through the intermediate form.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical same-composition forms A, B, C have molar enthalpies 0, −20, −50 kJ/mol at the same declared temperature and pressure; this path starts at 0 and ends at -50 kJ/mol, amount 1 mol."
+      ],
+      "inputs": {
+        "description": "Hypothetical same-composition forms A, B, C have molar enthalpies 0, −20, −50 kJ/mol at the same declared temperature and pressure; this path starts at 0 and ends at -50 kJ/mol, amount 1 mol."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta H_m=-50-(0)=-50",
+          "reason": "Subtract initial molar enthalpy from final molar enthalpy."
+        },
+        {
+          "index": 2,
+          "expression": "q_p=1(-50)=-50",
+          "reason": "At constant pressure with only pressure-volume work, scale the enthalpy change by the molar amount."
+        }
+      ],
+      "result": {
+        "conclusion": "Heat into the system -50 kJ."
+      },
+      "interpretation": "Negative heat means this idealized conversion releases heat to the surroundings.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Heat into the system -50 kJ."
+      },
+      "limits": "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed states share the same specified temperature, pressure and chemical composition.",
+        "Only pressure-volume work is present for qₚ=ΔH.",
+        "Numbers are hypothetical state values, not material data."
+      ]
+    },
+    {
+      "id": "math:example:reaction-heat:case-4",
+      "title": "Add a two-step path",
+      "role": "original_guided_example",
+      "question": "Add a two-step path",
+      "setting": "Three hypothetical forms of the same chemical composition occupy a state ledger. The reader compares a direct conversion with a route through the intermediate form.",
+      "assumptions": [
+        "Use exactly the stated case givens: Same-composition hypothetical forms have Hₘ,A=0, Hₘ,B=−20 and Hₘ,C=−50 kJ/mol at common T and p."
+      ],
+      "inputs": {
+        "description": "Same-composition hypothetical forms have Hₘ,A=0, Hₘ,B=−20 and Hₘ,C=−50 kJ/mol at common T and p."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta H_{A\\to B}=-20,\\quad\\Delta H_{B\\to C}=-50-(-20)=-30",
+          "reason": "Subtract adjacent state values."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta H_{A\\to C}=-20+(-30)=-50",
+          "reason": "Add the steps; the intermediate B reference cancels."
+        }
+      ],
+      "result": {
+        "conclusion": "Direct and two-step molar changes both equal −50 kJ/mol."
+      },
+      "interpretation": "State-function addition compares the same endpoints; it does not assert identical rates or intermediate mechanisms.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Direct and two-step molar changes both equal −50 kJ/mol."
+      },
+      "limits": "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed states share the same specified temperature, pressure and chemical composition.",
+        "Only pressure-volume work is present for qₚ=ΔH.",
+        "Numbers are hypothetical state values, not material data."
+      ]
+    },
+    {
+      "id": "math:example:reaction-heat:case-5",
+      "title": "Infer a conversion amount",
+      "role": "original_guided_example",
+      "question": "Infer a conversion amount",
+      "setting": "Three hypothetical forms of the same chemical composition occupy a state ledger. The reader compares a direct conversion with a route through the intermediate form.",
+      "assumptions": [
+        "Use exactly the stated case givens: A hypothetical A→C conversion has ΔHₘ=−50 kJ/mol; its constant-pressure heat ledger records qₚ=−125 kJ with only pressure-volume work."
+      ],
+      "inputs": {
+        "description": "A hypothetical A→C conversion has ΔHₘ=−50 kJ/mol; its constant-pressure heat ledger records qₚ=−125 kJ with only pressure-volume work."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "n=q_p/\\Delta H_m",
+          "reason": "Invert the heat-to-amount relation using consistent signs."
+        },
+        {
+          "index": 2,
+          "expression": "n=(-125)/(-50)=2.5",
+          "reason": "The two negative energy changes produce a positive mole amount."
+        }
+      ],
+      "result": {
+        "conclusion": "Converted amount 2.5 mol in the stated ledger."
+      },
+      "interpretation": "Heat can identify an amount only if the assigned state change and work convention actually apply.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Converted amount 2.5 mol in the stated ledger."
+      },
+      "limits": "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed states share the same specified temperature, pressure and chemical composition.",
+        "Only pressure-volume work is present for qₚ=ΔH.",
+        "Numbers are hypothetical state values, not material data."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-reaction-heat-molar-enthalpy",
+      "title": "Molar enthalpy",
+      "definition": "Enthalpy per mole at a specified thermodynamic state.",
+      "example": "A hypothetical form has Hₘ=−20 kJ/mol relative to a common reference.",
+      "symbols": []
+    },
+    {
+      "id": "local-reaction-heat-hess-addition",
+      "title": "Hess addition",
+      "definition": "Addition of enthalpy changes for steps whose intermediate states cancel.",
+      "example": "A→B at −20 and B→C at −30 kJ/mol sum to −50 kJ/mol.",
+      "symbols": []
+    },
+    {
+      "id": "local-reaction-heat-heat-sign",
+      "title": "Heat sign convention",
+      "definition": "Heat is positive when transferred into the chosen system.",
+      "example": "A value −50 kJ means 50 kJ leaves the system.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [],
+  "interactive": {
+    "component_id": "component:reaction-heat",
+    "renderer_id": "reaction-heat-visual-model",
+    "renderer_version": "1",
+    "model_id": "reaction-heat-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:reaction-heat:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A to B",
+          "case-2": "B to C",
+          "case-3": "A to C directly",
+          "case-4": "Add a two-step path",
+          "case-5": "Infer a conversion amount"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Why can a heat change be assembled from intermediate steps?",
+      "answer": "Enthalpy is a state function. For a specified balanced transformation at a common temperature and pressure, its change depends on initial and final states; adding hypothetical intermediate state changes gives the same total. Constant-pressure heat equals the enthalpy change only under the stated work conditions."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A to B",
+      "mapping": "Negative heat means this idealized conversion releases heat to the surroundings.",
+      "limitations": "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:reaction-heat:case-1"
+    },
+    {
+      "context": "B to C",
+      "mapping": "Negative heat means this idealized conversion releases heat to the surroundings.",
+      "limitations": "No reaction rate, ignition condition or experimental procedure follows from an enthalpy ledger. Actual reaction equations, phases and state conditions must be specified.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:reaction-heat:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:reaction-heat"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

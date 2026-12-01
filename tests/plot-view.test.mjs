@@ -144,30 +144,33 @@ test('rendering does not mutate authored graph data', () => {
   assert.match(html, /aria-labelledby="atlas-plot-compact-title atlas-plot-compact-description"/);
 });
 
-test('compact graphs reduce tick density and enlarge labels without changing mathematical projection', () => {
+test('compact graphs use readable portrait axes while preserving mathematical coordinates', () => {
   const spec = specification();
   spec.title = 'A long relationship graph title explaining how changing the input affects the result';
   const regular = Plot.render(spec, {id:'regular'}), compact = Plot.render(spec, {id:'compact',compact:true});
   const textTags = html => [...html.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)].map(([,properties,content]) => ({...attributes('<text ' + properties + '>'),content}));
   const regularLabels = textTags(regular), compactLabels = textTags(compact);
-  const xTicks = values => values.filter(label => label.y === '348');
-  const yTicks = values => values.filter(label => label.x === '70');
+  const xTicks = values => values.filter(label => label.y === '348' || label.y === '697');
+  const yTicks = values => values.filter(label => label.x === '70' || label.x === '133');
   assert.equal(xTicks(regularLabels).length, 5);
   [...xTicks(regularLabels), ...yTicks(regularLabels)].forEach(label => assert.ok(Number(label['font-size']) >= 16));
   assert.ok(Number(regularLabels.find(label => label.content === 'Time (minutes)')['font-size']) >= 18);
   assert.ok(Number(regularLabels.find(label => label.y === '34')['font-size']) >= 22);
   assert.equal(xTicks(compactLabels).length, 3);
+  assert.ok(xTicks(compactLabels).every(label => Number(label.y) === 697), 'Large compact labels clear the lower-left vertical tick.');
   assert.equal(yTicks(compactLabels).length, 3);
-  [...xTicks(compactLabels), ...yTicks(compactLabels)].forEach(label => assert.ok(Number(label['font-size']) >= 26));
+  [...xTicks(compactLabels), ...yTicks(compactLabels)].forEach(label => assert.ok(Number(label['font-size']) >= 36));
   assert.ok(Number(compactLabels.find(label => label.content === 'Time (minutes)')['font-size']) >= 28);
   assert.ok(Number(compactLabels.find(label => label.content === 'Distance')['font-size']) >= 28);
   assert.ok(Number(compactLabels.find(label => label.y === '34')['font-size']) >= 30);
   assert.match(compact, /<title[^>]*>A long relationship graph title explaining how changing the input affects the result<\/title>/);
   assert.ok(compactLabels.find(label => label.y === '34').content.endsWith('…'));
   const path = html => first(html, tag => tag.startsWith('<path ') && tag.includes('data-series="distance"')).d;
-  assert.equal(path(compact), path(regular));
+  assert.equal(path(regular), 'M82 326 L400 205 L718 84');
+  assert.equal(path(compact), 'M145 655 L415 395 L685 135');
   const marker = html => first(html, tag => tag.includes('data-role="current-point"'));
-  assert.deepEqual([marker(compact).cx,marker(compact).cy], [marker(regular).cx,marker(regular).cy]);
+  assert.deepEqual([marker(compact).cx,marker(compact).cy], ['415','395']);
+  assert.deepEqual([marker(compact)['data-x'],marker(compact)['data-y']], [marker(regular)['data-x'],marker(regular)['data-y']]);
 });
 
 test('compact axes shorten tiny tick labels while retaining exact samples and full accessible axis names', () => {
@@ -177,11 +180,46 @@ test('compact axes shorten tiny tick labels while retaining exact samples and fu
   spec.y.min = 0; spec.y.max = .000004;
   spec.current[0].y = .000001234567;
   const html = Plot.render(spec, {compact:true});
-  assert.match(html, /font-size="26"[^>]*>2e-6<\/text>/);
-  assert.match(html, /font-size="26"[^>]*>4e-6<\/text>/);
+  assert.match(html, /font-size="36"[^>]*>2e-6<\/text>/);
+  assert.match(html, /font-size="36"[^>]*>4e-6<\/text>/);
   assert.doesNotMatch(html, />0\.00000/);
   assert.match(html, /aria-label="Elapsed time since the first sample in the experiment \(minutes\)"/);
   assert.match(html, /aria-label="Separation between the two nearby starting populations"/);
   assert.equal(first(html, tag => tag.includes('data-role="current-point"'))['data-y'], '.000001234567'.replace(/^\./, '0.'));
   finiteDrawing(html);
+});
+
+
+test('endpoint conventions remain distinct inert marks, including peer-copy metadata',()=>{
+ const spec=specification();spec.markers=[{id:'hole',x:2,y:4,label:'Excluded input',open:true,quantity:'limit'},{id:'defined',x:2,y:6,label:'Defined value',open:false,quantity:'function'},{x:NaN,y:1}];
+ const html=Plot.render(spec);const hole=first(html,t=>t.includes('data-role="open-point"'));const defined=first(html,t=>t.includes('data-role="defined-point"'));
+ assert.equal(hole.fill,'#111e2b');assert.equal(defined.fill,'#77d8e8');
+ assert.equal(hole['data-series'],'hole');assert.equal(defined['data-series'],'defined');
+ assert.equal(hole['data-x'],'2');assert.equal(hole['data-y'],'4');
+ assert.equal(hole['pointer-events'],'none');assert.equal(defined['pointer-events'],'none');
+ assert.equal((html.match(/data-role="(?:open|defined)-point"/g)||[]).length,2);
+});
+
+test('compact endpoint touch targets are large, unclipped and map to the same input units',()=>{
+ for(const x of [0,5,10]){
+  const spec=specification();spec.current[0].x=x;spec.current[0].y=2*x;
+  const html=Plot.render(spec,{compact:true});const hit=first(html,t=>t.includes('data-handle-hit-size'));const handle=first(html,t=>t.includes('class="scene-handle"'));
+  assert.equal(hit.width,'136');assert.equal(hit.height,'136');
+  assert.ok(Number(hit.x)>=0&&Number(hit.x)+136<=760);assert.ok(Number(hit.y)>=0&&Number(hit.y)+136<=800);
+  assert.ok(Number(hit.width)/760*250>=44,'A250px stage keeps at least44 CSSpx of touch width.');
+  assert.equal(SceneInput.pointerValue({min:0,max:10,x0:145,x1:685},x,0,145+x/10*540),x);
+  assert.equal(handle['aria-valuenow'],String(x));
+  assert.ok(html.indexOf('class="scene-handle"')>html.indexOf('</g><g data-quantity='),'Input hit layer is above clipped geometry.');
+ }
+});
+
+
+test('explicit case ticks name only actual discrete states, never midpoint half-cases',()=>{
+ const spec=specification();spec.x={key:'',min:0,max:3,label:'Assignment',ticks:[{value:0,label:'FF'},{value:1,label:'FT'},{value:2,label:'TF'},{value:3,label:'TT'}]};spec.y={min:0,max:1,label:'Truth',ticks:[{value:0,label:'False'},{value:1,label:'True'}]};
+ const html=Plot.render(spec,{compact:true});
+ const ticks=tags(html).filter(t=>t.includes('data-axis-tick')).map(attributes);
+ assert.deepEqual(ticks.filter(t=>t['data-axis-tick']==='x').map(t=>Number(t['data-axis-value'])),[0,1,2,3]);
+ assert.deepEqual(ticks.filter(t=>t['data-axis-tick']==='y').map(t=>Number(t['data-axis-value'])),[0,1]);
+ assert.match(html,/>FF<\/text>/);assert.match(html,/>True<\/text>/);
+ assert.doesNotMatch(html,/>1\.5<\/text>|>0\.5<\/text>/);
 });

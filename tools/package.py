@@ -11,7 +11,7 @@ p.add_argument('output',nargs='?',default=str(ROOT/('math_cards_v'+application_v
 args=p.parse_args()
 build()
 output=Path(args.output).resolve()
-excluded={'.git','node_modules','__pycache__','.venv','.pytest_cache','.openai','.codex','.codex-remote-attachments','.agents','.aws'}
+excluded={'.git','.local','node_modules','__pycache__','.venv','.pytest_cache','.openai','.codex','.codex-remote-attachments','.agents','.aws'}
 files=[f for f in ROOT.rglob('*') if f.is_file() and not any(x in excluded for x in f.relative_to(ROOT).parts) and f.relative_to(ROOT).parts[:2]!=('docs','publishing') and not any(part.startswith('qa-') for part in f.relative_to(ROOT).parts) and f.name!='.env' and not f.name.startswith('.env.') and f.suffix not in {'.pyc','.zip'} and f!=output and f!=ROOT/'START_HERE.html']
 with ZipFile(output,'w',compression=ZIP_DEFLATED,compresslevel=9) as archive:
     for f in sorted(files):

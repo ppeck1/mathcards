@@ -1,0 +1,568 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:phase-space:case-1", "id": "math:example:phase-space:case-1", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:phase-space", "example_id": "math:example:phase-space:case-1", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "7cb5e870bc7aec3f9ecb68a160a905dba07549c85d51f8797f6b1f29c57bbe5f"}, "purpose": "An ideal harmonic cart slides along one straight rail. Change amplitude, angular frequency and elapsed time. Compare the green state (x,v) with the gold state (x,−v), then compare their positions after the same 0.25 seconds. The rail shows physical position, while the phase plane combines position and velocity.", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "7cb5e870bc7aec3f9ecb68a160a905dba07549c85d51f8797f6b1f29c57bbe5f", "status": "draft", "title": "Start at a turning point", "topics": ["mathematics", "dynamics", "modeling", "phase space"], "type": "reference", "updated": "2026-11-11T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Start at a turning point
+
+Parent card: math:concept:phase-space; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:phase-space; revision 0.1.0-draft. Setting: An ideal harmonic cart slides along one straight rail. Change amplitude, angular frequency and elapsed time. Compare the green state (x,v) with the gold state (x,−v), then compare their positions after the same 0.25 seconds. The rail shows physical position, while the phase plane combines position and velocity. Expression: $\dot x=v,\quad\dot v=-\omega^2x,\quad x(t)=A\cos(\omega t),\quad v(t)=-A\omega\sin(\omega t)$. Conditions required for a defined value (a case may test their violation): The model is exact undamped harmonic motion with x(0)=A and v(0)=0. No driving or numerical integration is used. Amplitude A is 0.25–2 m, angular frequency ω is 0.5–2 rad/s and time t is 0–8 s. State coordinates are position in metres and velocity in metres per second; the two plotted axes have distinct fixed scales. For the opposite-velocity comparison, hold x and ω fixed and advance both states by the same Δt=0.25 s. They coincide at turning points where v=0. Scope: This is one explicitly defined second-order model represented by two first-order state coordinates. The phase ellipse is not a two-dimensional physical orbit. Damping, forcing, other dimensions, general state-space reconstruction and empirical cart data are not modeled.
+
+Case unit math:example:phase-space:case-1. Setting: An ideal harmonic cart slides along one straight rail. Change amplitude, angular frequency and elapsed time. Compare the green state (x,v) with the gold state (x,−v), then compare their positions after the same 0.25 seconds. The rail shows physical position, while the phase plane combines position and velocity. Inputs: {"amplitude": 1, "frequency": 1, "time": 0}. Result: {"approximate": "1"}. Limits: This is one explicitly defined second-order model represented by two first-order state coordinates. The phase ellipse is not a two-dimensional physical orbit. Damping, forcing, other dimensions, general state-space reconstruction and empirical cart data are not modeled.
+
+## Complete worked case
+
+- id: math:example:phase-space:case-1
+- title: Start at a turning point
+- role: original_worked_derivation
+- question: Start at a turning point
+- setting: An ideal harmonic cart slides along one straight rail. Change amplitude, angular frequency and elapsed time. Compare the green state (x,v) with the gold state (x,−v), then compare their positions after the same 0.25 seconds. The rail shows physical position, while the phase plane combines position and velocity.
+- assumptions:
+  - The model is exact undamped harmonic motion with x(0)=A and v(0)=0. No driving or numerical integration is used.
+  - Amplitude A is 0.25–2 m, angular frequency ω is 0.5–2 rad/s and time t is 0–8 s.
+  - State coordinates are position in metres and velocity in metres per second; the two plotted axes have distinct fixed scales.
+  - For the opposite-velocity comparison, hold x and ω fixed and advance both states by the same Δt=0.25 s. They coincide at turning points where v=0.
+- inputs:
+  - time: 0
+  - amplitude: 1
+  - frequency: 1
+- steps:
+  - Item:
+    - index: 1
+    - expression: A = 1 m; ω = 1 rad/s; t ≈ 0 s; ωt ≈ 0 rad
+    - reason: Start from x(0)=A and v(0)=0, then use the stated time and angular frequency.
+  - Item:
+    - index: 2
+    - expression: x ≈ 1 cos(0) ≈ 1 m; v ≈ −1 sin(0) ≈ 0 m/s
+    - reason: The displayed decimals are rounded. Positive velocity moves toward increasing rail position; negative velocity moves toward decreasing position.
+  - Item:
+    - index: 3
+    - expression: After 0.25 s: green x ≈ 0.968912 m; opposite-velocity x ≈ 0.968912 m
+    - reason: Hold the current position and ω fixed, reverse only v for the comparison, and evolve both states by the same interval.
+- result:
+  - approximate: 1
+- interpretation: At this turning point velocity is zero, so the two comparison states coincide.
+- independent check:
+  - method: Independent 75-digit Decimal Taylor evaluation of sine and cosine for the harmonic state and its 0.25-second comparison; tools/essential_space_reference.py.
+  - expected: 1.0
+- limits: This is one explicitly defined second-order model represented by two first-order state coordinates. The phase ellipse is not a two-dimensional physical orbit. Damping, forcing, other dimensions, general state-space reconstruction and empirical cart data are not modeled.
+- preset:
+  - time: 0
+  - amplitude: 1
+  - frequency: 1
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent review pending
+  - external source refs:
+    []
+- conditions to check:
+  - The model is exact undamped harmonic motion with x(0)=A and v(0)=0. No driving or numerical integration is used.
+  - Amplitude A is 0.25–2 m, angular frequency ω is 0.5–2 rad/s and time t is 0–8 s.
+  - State coordinates are position in metres and velocity in metres per second; the two plotted axes have distinct fixed scales.
+  - For the opposite-velocity comparison, hold x and ω fixed and advance both states by the same Δt=0.25 s. They coincide at turning points where v=0.
+
+## Written exploration recipe
+
+- component id: component:phase-space
+- renderer id: phase-space-visual-model
+- renderer version: 1
+- model id: phase-space-visual-model
+- model revision: 1
+- expression id: ast:phase-space:expression
+- interaction status: implemented
+- description: A phase space is a space of complete system states for a declared dynamical model. A harmonic cart needs position x and velocity v; position alone does not determine its future. The phase plane (x,v) has axes with different physical units. For the stated initial state (A,0), x=A cos(ωt) and v=−Aω sin(ωt). The ellipse is a diagram of states, not the physical orbit of a cart moving on a line.
+- controls:
+  - Item:
+    - id: time
+    - type: number
+    - default: 1
+    - min: 0
+    - max: 8
+    - step: 0.02
+  - Item:
+    - id: amplitude
+    - type: number
+    - default: 1
+    - min: 0.25
+    - max: 2
+    - step: 0.02
+  - Item:
+    - id: frequency
+    - type: number
+    - default: 1
+    - min: 0.5
+    - max: 2
+    - step: 0.02
+- expected cases:
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 0.25
+      - frequency: 0.5
+    - status: valid
+    - output: 0.25
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 0.25
+      - frequency: 0.5
+    - status: valid
+    - output: 0.1767766952966369
+  - Item:
+    - input:
+      - time: 3.141592653589793
+      - amplitude: 0.25
+      - frequency: 0.5
+    - status: valid
+    - output: 2.980783042290994e-17
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 0.25
+      - frequency: 0.5
+    - status: valid
+    - output: -0.1767766952966369
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 0.25
+      - frequency: 0.5
+    - status: valid
+    - output: -0.16341090521590299
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 0.25
+      - frequency: 1
+    - status: valid
+    - output: 0.25
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 0.25
+      - frequency: 1
+    - status: valid
+    - output: 4.807830422909938e-18
+  - Item:
+    - input:
+      - time: 3.141592653589793
+      - amplitude: 0.25
+      - frequency: 1
+    - status: valid
+    - output: -0.25
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 0.25
+      - frequency: 1
+    - status: valid
+    - output: 3.5576508731270184e-17
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 0.25
+      - frequency: 1
+    - status: valid
+    - output: -0.036375008452153385
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 0.25
+      - frequency: 2
+    - status: valid
+    - output: 0.25
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 0.25
+      - frequency: 2
+    - status: valid
+    - output: -0.25
+  - Item:
+    - input:
+      - time: 3.141592653589793
+      - amplitude: 0.25
+      - frequency: 2
+    - status: valid
+    - output: 0.25
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 0.25
+      - frequency: 2
+    - status: valid
+    - output: -0.25
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 0.25
+      - frequency: 2
+    - status: valid
+    - output: -0.23941487008084616
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: 0.5
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 1
+      - frequency: 0.5
+    - status: valid
+    - output: 0.7071067811865476
+  - Item:
+    - input:
+      - time: 3.141592653589793
+      - amplitude: 1
+      - frequency: 0.5
+    - status: valid
+    - output: 1.1923132169163976e-16
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 1
+      - frequency: 0.5
+    - status: valid
+    - output: -0.7071067811865476
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 1
+      - frequency: 0.5
+    - status: valid
+    - output: -0.6536436208636119
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 1
+      - frequency: 1
+    - status: valid
+    - output: 1.9231321691639753e-17
+  - Item:
+    - input:
+      - time: 3.141592653589793
+      - amplitude: 1
+      - frequency: 1
+    - status: valid
+    - output: -1
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 1
+      - frequency: 1
+    - status: valid
+    - output: 1.4230603492508073e-16
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 1
+      - frequency: 1
+    - status: valid
+    - output: -0.14550003380861354
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 1
+      - frequency: 2
+    - status: valid
+    - output: -1
+  - Item:
+    - input:
+      - time: 3.141592653589793
+      - amplitude: 1
+      - frequency: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 1
+      - frequency: 2
+    - status: valid
+    - output: -1
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 1
+      - frequency: 2
+    - status: valid
+    - output: -0.9576594803233847
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 2
+      - frequency: 0.5
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 2
+      - frequency: 0.5
+    - status: valid
+    - output: 1.4142135623730951
+  - Item:
+    - input:
+      - time: 3.141592653589793
+      - amplitude: 2
+      - frequency: 0.5
+    - status: valid
+    - output: 2.384626433832795e-16
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 2
+      - frequency: 0.5
+    - status: valid
+    - output: -1.4142135623730951
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 2
+      - frequency: 0.5
+    - status: valid
+    - output: -1.3072872417272239
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 2
+      - frequency: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 2
+      - frequency: 1
+    - status: valid
+    - output: 3.8462643383279506e-17
+  - Item:
+    - input:
+      - time: 3.141592653589793
+      - amplitude: 2
+      - frequency: 1
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 2
+      - frequency: 1
+    - status: valid
+    - output: 2.8461206985016147e-16
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 2
+      - frequency: 1
+    - status: valid
+    - output: -0.2910000676172271
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 2
+      - frequency: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 2
+      - frequency: 2
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - time: 3.141592653589793
+      - amplitude: 2
+      - frequency: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 2
+      - frequency: 2
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 2
+      - frequency: 2
+    - status: valid
+    - output: -1.9153189606467693
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - time: 1.5707963267948966
+      - amplitude: 1
+      - frequency: 1
+    - status: valid
+    - output: 1.9231321691639753e-17
+  - Item:
+    - input:
+      - time: 4.71238898038469
+      - amplitude: 1
+      - frequency: 1
+    - status: valid
+    - output: 1.4230603492508073e-16
+  - Item:
+    - input:
+      - time: 0.7853981633974483
+      - amplitude: 2
+      - frequency: 2
+    - status: valid
+    - output: 3.8462643383279506e-17
+  - Item:
+    - input:
+      - time: 8
+      - amplitude: 0.25
+      - frequency: 0.5
+    - status: valid
+    - output: -0.16341090521590299
+  - Item:
+    - input:
+      - time: -0.01
+      - amplitude: 1
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 8.01
+      - amplitude: 1
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: true
+      - amplitude: 1
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 2
+      - amplitude: 1
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: null
+      - amplitude: 1
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 0.24
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 2.01
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: true
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 2
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: null
+      - frequency: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: 0.49
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: 2.01
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 0
+      - amplitude: 1
+      - frequency: 0.25
+    - status: invalid_parameters
+- compute: \dot x=v,\quad\dot v=-\omega^2x,\quad x(t)=A\cos(\omega t),\quad v(t)=-A\omega\sin(\omega t)
+- numeric tolerance: 2e-11
+- invariants:
+  - The model is exact undamped harmonic motion with x(0)=A and v(0)=0. No driving or numerical integration is used.
+  - Amplitude A is 0.25–2 m, angular frequency ω is 0.5–2 rad/s and time t is 0–8 s.
+  - State coordinates are position in metres and velocity in metres per second; the two plotted axes have distinct fixed scales.
+  - For the opposite-velocity comparison, hold x and ω fixed and advance both states by the same Δt=0.25 s. They coincide at turning points where v=0.
+  - The host owns time and interpolation; the provider is deterministic and clock-free.
+  - Current and pinned quantities use the same fixed axes.
+- limits:
+  - This is one explicitly defined second-order model represented by two first-order state coordinates. The phase ellipse is not a two-dimensional physical orbit. Damping, forcing, other dimensions, general state-space reconstruction and empirical cart data are not modeled.
+- fallback: Read the five worked examples and exact stated model without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:essential-space:phase-space. [Original offline construction: Phase space: position and velocity](). Locator: src/essential-space.js; tools/essential_space_reference.py. Verification: Original offline author derivation with an independent arithmetic implementation. No external source or exact-edition page was consulted; independent mathematical and teaching review remains open.. Rights: Original scenarios, worked examples and code-native graphics; no external exercise, illustration or dataset reproduced.

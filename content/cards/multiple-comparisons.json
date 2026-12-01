@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:multiple-comparisons",
+  "slug": "multiple-comparisons",
+  "type": "concept",
+  "title": "Multiple comparisons",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "multiple comparisons"
+  ],
+  "branches": [
+    "experimental-design"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What changes when one study asks many questions?",
+  "meaning": "Testing many hypotheses creates more opportunities for at least one false rejection. Bonferroni allocates a shared error allowance across a declared family of tests; its guarantee follows from a probability bound rather than an independence assumption.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:hypothesis-test",
+      "math:concept:probability"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional materials comparison prespecifies several outcomes before examining any results and assigns an overall false-rejection allowance.",
+    "formal_latex": "P\\!\\left(\\bigcup_{i=1}^{m}E_i\\right)\\leq\\sum_{i=1}^{m}P(E_i)\\leq\\alpha,\\qquad \\alpha_i=\\alpha/m",
+    "signature": {
+      "E_i": "false rejection event for test i",
+      "m": "number of tests in the declared family",
+      "\\alpha": "familywise error allowance",
+      "\\alpha_i": "allowance assigned to test i",
+      "P": "probability assigned to the event inside parentheses"
+    },
+    "conditions": [
+      "The family and decision rule are declared before the comparisons are selected.",
+      "Each constituent test controls its own null rejection probability at its assigned allowance."
+    ],
+    "domain_notes": "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:multiple-comparisons"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Multiple comparisons",
+    "expression_latex": "P\\!\\left(\\bigcup_{i=1}^{m}E_i\\right)\\leq\\sum_{i=1}^{m}P(E_i)\\leq\\alpha,\\qquad \\alpha_i=\\alpha/m",
+    "formation_rule": "Testing many hypotheses creates more opportunities for at least one false rejection. Bonferroni allocates a shared error allowance across a declared family of tests; its guarantee follows from a probability bound rather than an independence assumption.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "E_i",
+        "role": "false rejection event for test i",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "m",
+        "role": "number of tests in the declared family",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\alpha",
+        "role": "familywise error allowance",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\alpha_i",
+        "role": "allowance assigned to test i",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "P",
+        "role": "probability assigned to the event inside parentheses",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:multiple-comparisons:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "P\\!\\left(\\bigcup_{i=1}^{m}E_i\\right)\\leq\\sum_{i=1}^{m}P(E_i)\\leq\\alpha,\\qquad \\alpha_i=\\alpha/m",
+          "scope_ref": "scope:multiple-comparisons"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:multiple-comparisons",
+          "kind": "guidedConcept",
+          "domain_condition": "The family and decision rule are declared before the comparisons are selected. Each constituent test controls its own null rejection probability at its assigned allowance."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Count the questions covered by one error guarantee.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The family and decision rule are declared before the comparisons are selected. Each constituent test controls its own null rejection probability at its assigned allowance.",
+      "derivation": "i=1,\\ldots,m"
+    },
+    {
+      "claim": "An equal split assigns a smaller threshold to each comparison.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The family and decision rule are declared before the comparisons are selected. Each constituent test controls its own null rejection probability at its assigned allowance.",
+      "derivation": "\\alpha_i=\\alpha/m"
+    },
+    {
+      "claim": "The union bound controls the chance of one or more false rejections.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The family and decision rule are declared before the comparisons are selected. Each constituent test controls its own null rejection probability at its assigned allowance.",
+      "derivation": "P(\\bigcup_i E_i)\\leq\\sum_i\\alpha_i=\\alpha"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:multiple-comparisons:case-1",
+      "title": "Family of 1 comparisons",
+      "role": "original_guided_example",
+      "question": "Family of 1 comparisons",
+      "setting": "A fictional materials comparison prespecifies several outcomes before examining any results and assigns an overall false-rejection allowance.",
+      "assumptions": [
+        "Use exactly the stated case givens: Familywise target α=0.05; 1 prespecified valid hypothesis tests."
+      ],
+      "inputs": {
+        "description": "Familywise target α=0.05; 1 prespecified valid hypothesis tests."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\alpha_i=0.05/1=0.05",
+          "reason": "Allocate an equal Bonferroni allowance to each test."
+        },
+        {
+          "index": 2,
+          "expression": "P(\\text{one or more false rejections})\\leq 1(0.05)=0.05",
+          "reason": "Apply the union bound; independence between tests is not required."
+        }
+      ],
+      "result": {
+        "conclusion": "Per-test threshold 0.05."
+      },
+      "interpretation": "A valid p value at or below this threshold qualifies under the stated rule. The familywise bound is not a probability that an individual hypothesis is true.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Per-test threshold 0.05."
+      },
+      "limits": "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The family and decision rule are declared before the comparisons are selected.",
+        "Each constituent test controls its own null rejection probability at its assigned allowance."
+      ]
+    },
+    {
+      "id": "math:example:multiple-comparisons:case-2",
+      "title": "Family of 2 comparisons",
+      "role": "original_guided_example",
+      "question": "Family of 2 comparisons",
+      "setting": "A fictional materials comparison prespecifies several outcomes before examining any results and assigns an overall false-rejection allowance.",
+      "assumptions": [
+        "Use exactly the stated case givens: Familywise target α=0.05; 2 prespecified valid hypothesis tests."
+      ],
+      "inputs": {
+        "description": "Familywise target α=0.05; 2 prespecified valid hypothesis tests."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\alpha_i=0.05/2=0.025",
+          "reason": "Allocate an equal Bonferroni allowance to each test."
+        },
+        {
+          "index": 2,
+          "expression": "P(\\text{one or more false rejections})\\leq 2(0.025)=0.05",
+          "reason": "Apply the union bound; independence between tests is not required."
+        }
+      ],
+      "result": {
+        "conclusion": "Per-test threshold 0.025."
+      },
+      "interpretation": "A valid p value at or below this threshold qualifies under the stated rule. The familywise bound is not a probability that an individual hypothesis is true.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Per-test threshold 0.025."
+      },
+      "limits": "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The family and decision rule are declared before the comparisons are selected.",
+        "Each constituent test controls its own null rejection probability at its assigned allowance."
+      ]
+    },
+    {
+      "id": "math:example:multiple-comparisons:case-3",
+      "title": "Family of 5 comparisons",
+      "role": "original_guided_example",
+      "question": "Family of 5 comparisons",
+      "setting": "A fictional materials comparison prespecifies several outcomes before examining any results and assigns an overall false-rejection allowance.",
+      "assumptions": [
+        "Use exactly the stated case givens: Familywise target α=0.05; 5 prespecified valid hypothesis tests."
+      ],
+      "inputs": {
+        "description": "Familywise target α=0.05; 5 prespecified valid hypothesis tests."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\alpha_i=0.05/5=0.01",
+          "reason": "Allocate an equal Bonferroni allowance to each test."
+        },
+        {
+          "index": 2,
+          "expression": "P(\\text{one or more false rejections})\\leq 5(0.01)=0.05",
+          "reason": "Apply the union bound; independence between tests is not required."
+        }
+      ],
+      "result": {
+        "conclusion": "Per-test threshold 0.01."
+      },
+      "interpretation": "A valid p value at or below this threshold qualifies under the stated rule. The familywise bound is not a probability that an individual hypothesis is true.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Per-test threshold 0.01."
+      },
+      "limits": "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The family and decision rule are declared before the comparisons are selected.",
+        "Each constituent test controls its own null rejection probability at its assigned allowance."
+      ]
+    },
+    {
+      "id": "math:example:multiple-comparisons:case-4",
+      "title": "An unequal error allocation",
+      "role": "original_guided_example",
+      "question": "An unequal error allocation",
+      "setting": "A fictional materials comparison prespecifies several outcomes before examining any results and assigns an overall false-rejection allowance.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two prespecified valid tests share family allowance 0.05; the first receives 0.01 and the second 0.04."
+      ],
+      "inputs": {
+        "description": "Two prespecified valid tests share family allowance 0.05; the first receives 0.01 and the second 0.04."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\alpha_1+\\alpha_2=0.01+0.04=0.05",
+          "reason": "Check the total allocation instead of forcing an equal split."
+        },
+        {
+          "index": 2,
+          "expression": "P(E_1\\cup E_2)\\leq0.01+0.04=0.05",
+          "reason": "The union bound applies to unequal allocations as well."
+        }
+      ],
+      "result": {
+        "conclusion": "Familywise false-rejection bound 0.05."
+      },
+      "interpretation": "Tests may be dependent. Each must still meet its own assigned null-error guarantee.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Familywise false-rejection bound 0.05."
+      },
+      "limits": "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The family and decision rule are declared before the comparisons are selected.",
+        "Each constituent test controls its own null rejection probability at its assigned allowance."
+      ]
+    },
+    {
+      "id": "math:example:multiple-comparisons:case-5",
+      "title": "Choose the family size from a threshold",
+      "role": "original_guided_example",
+      "question": "Choose the family size from a threshold",
+      "setting": "A fictional materials comparison prespecifies several outcomes before examining any results and assigns an overall false-rejection allowance.",
+      "assumptions": [
+        "Use exactly the stated case givens: Equal allocation, total allowance 0.05, and a requirement that each allowance be at least 0.01."
+      ],
+      "inputs": {
+        "description": "Equal allocation, total allowance 0.05, and a requirement that each allowance be at least 0.01."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0.05/m\\geq0.01",
+          "reason": "Express the desired minimum per-test allowance."
+        },
+        {
+          "index": 2,
+          "expression": "m\\leq0.05/0.01=5",
+          "reason": "Solve for the largest permitted integer family size."
+        }
+      ],
+      "result": {
+        "conclusion": "At most five tests under this stated allocation requirement."
+      },
+      "interpretation": "This inverse calculation does not authorize dropping observed comparisons after looking at results; the inferential family remains prespecified.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "At most five tests under this stated allocation requirement."
+      },
+      "limits": "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The family and decision rule are declared before the comparisons are selected.",
+        "Each constituent test controls its own null rejection probability at its assigned allowance."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-multiple-comparisons-familywise-error",
+      "title": "Familywise error",
+      "definition": "The probability of at least one false rejection within a specified hypothesis family.",
+      "example": "Five comparisons can share a total allowance of 0.05.",
+      "symbols": []
+    },
+    {
+      "id": "local-multiple-comparisons-bonferroni-allocation",
+      "title": "Bonferroni allocation",
+      "definition": "A division of a total error allowance among valid individual tests.",
+      "example": "For ten tests, an equal division of 0.05 gives 0.005 each.",
+      "symbols": []
+    },
+    {
+      "id": "local-multiple-comparisons-prespecified-family",
+      "title": "Prespecified family",
+      "definition": "A set of inferential questions defined before results guide selection.",
+      "example": "All six planned pairwise comparisons form one declared family.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:hypothesis-test",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:probability",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:multiple-comparisons",
+    "renderer_id": "multiple-comparisons-visual-model",
+    "renderer_version": "1",
+    "model_id": "multiple-comparisons-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:multiple-comparisons:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Family of 1 comparisons",
+          "case-2": "Family of 2 comparisons",
+          "case-3": "Family of 5 comparisons",
+          "case-4": "An unequal error allocation",
+          "case-5": "Choose the family size from a threshold"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What changes when one study asks many questions?",
+      "answer": "Testing many hypotheses creates more opportunities for at least one false rejection. Bonferroni allocates a shared error allowance across a declared family of tests; its guarantee follows from a probability bound rather than an independence assumption."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Family of 1 comparisons",
+      "mapping": "A valid p value at or below this threshold qualifies under the stated rule. The familywise bound is not a probability that an individual hypothesis is true.",
+      "limitations": "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:multiple-comparisons:case-1"
+    },
+    {
+      "context": "Family of 2 comparisons",
+      "mapping": "A valid p value at or below this threshold qualifies under the stated rule. The familywise bound is not a probability that an individual hypothesis is true.",
+      "limitations": "This conservative bound does not calculate power, establish practical importance, or validate tests whose own assumptions fail.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:multiple-comparisons:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:multiple-comparisons"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

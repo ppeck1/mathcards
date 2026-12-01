@@ -1,3 +1,355 @@
+# 0.34.0 — Eight-book expansion and consolidation (2026-12-01)
+
+- Keep incomplete lesson and Workbench edits recoverable across page visits,
+  while saving only validated module records. Retain per-card views, cameras,
+  pins and companion-story controls; settle paused inspector animations and
+  release detached native handlers. Wrap long phone readouts without splitting
+  numeric readings. Scope and remaining review are tracked in the local
+  [lesson-state matrix](docs/LESSON_STATE_MATRIX.md).
+- Complete the remaining 18 quantitative Graph adapters through two small
+  numeric/structured families. Preserve discrete case meanings, open/closed
+  endpoints, equal-scale inverse reflection, information quantities and game
+  histories. Add portrait graph labels and clearer point hit layers while
+  retaining each module's settings, pins and portable schema. Final browser,
+  startup and offline qualification are tracked in the local
+  [adapter completion matrix](docs/GRAPH_ADAPTER_COMPLETION_MATRIX.md).
+- Expand the shared graph overlay adapters to composition, logarithms,
+  derivatives, recipes, linear models and image resizing. Share one symmetric
+  viewing envelope across both states and pins; accept labeled read-only
+  coordinates; keep the chaos trace disclosure independent; distinguish peer
+  series roles. Preserve the single host and module settings. Final coverage,
+  browser, startup and offline qualification are tracked in the
+  [overlay expansion matrix](docs/OVERLAY_EXPANSION_MATRIX.md).
+- Rebuild the Workbench around one mounted playground and independent module
+  states. Switching retains inputs, views, cameras, pins and inspectors; typed
+  connections and existing backups keep their format. Supported Plot graphs
+  share exact axes with a distinct peer overlay. Mobile inputs stay near the
+  scene, before optional readings and guided experiments. See the
+  [shared Workbench matrix](docs/WORKBENCH_SHARED_MATRIX.md).
+- Add four quantitative cards in two modular families: a divisor lattice of 72,
+  its power-of-two lattice projection, Boltzmann populations and ideal mixing
+  entropy. Connect twenty original examples to their stories, calculations,
+  Geometry/Graph views and searchable terms. Preserve whole prime exponents,
+  operation-preserving map boundaries, group versus per-state probabilities,
+  and separate entropy/free-energy quantities. Keep existing guided cards and
+  attributed book evidence intact.
+- The current local library reaches 367 draft cards: 175 quantitative lessons
+  and 192 guided introductions, with 1,839 examples, 3,981 numerical fixtures
+  and 2,880 navigation fixtures (6,861 total), 2,206 written exports and 741
+  declared views. The [atlas depth matrix](docs/ATLAS_DEPTH_MATRIX.md) and
+  [validation record](docs/ATLAS_DEPTH_VALIDATION.md) own this checkpoint;
+  earlier measured results remain attached to their historical artifacts.
+  Version 0.34.0 is released after the local review checkpoints;
+  [the release record](docs/RELEASE_0_34_0.md) owns current publication scope.
+
+- Initialize installed playgrounds on first use, validating each before exposure
+  and preserving complete declaration-order listing for the Workbench. Cache
+  successful model routing and verified immutable registration metadata;
+  defer complete reference/card search text until its first use while preserving
+  all content and eager validation. Separate overlapping compact desktop controls,
+  show thermal results in the shared paced band, expose compact current readings
+  as accessible text, and fall back to explicit canonical source IDs for older
+  stories. Keep startup attempts and bounded browser results in the local release
+  review matrix; no deployment.
+
+- Add four quantitative experiments in thermal and neural dynamics: steady wall
+  conduction, heat-engine efficiency, passive voltage relaxation and synaptic
+  decay. Reuse the shared story/playground hosts, readable values and separate
+  Geometry/Graph views; add twenty worked examples, independent numerical
+  references, physical previews and scoped terms/units. Preserve the supplied
+  book evidence and frozen guides through explicit quantitative extensions.
+  General textbook equation references are checked; independent lesson, device
+  and exact-edition review remain open. Keep the expanded branch local.
+
+- Replace the whole-atlas empty-search dead end with one effective clear action;
+  retain query-preserving broadening for narrower searches. Share lesson target
+  resolution and reveal/focus across direct links, current-section revisits and
+  story handoffs. Reveal Definitions, guard malformed card leaves and preserve
+  existing playground values when reopening a section. Keep actual browser and
+  device review open in the recovery matrix. Retain the failed fixed startup
+  attempt and keep its unchanged budget open; all changes remain local.
+
+- Read the full prepared catalog and reference through eager JSON.parse
+  projections, preserving their data and validation while reducing large-object
+  script parsing. Skip no-op primitive recursion during reference deep freezing.
+  Retain the failed startup observations and fixed paired experiments.
+
+- Separate the unchanged startup-budget case from parallel functional tests.
+  Run both fixed stages once, preserve the 1,500 ms limit and fail on either
+  result. Retain the earlier contended timing failure as evidence.
+
+- Give Explore lesson links distinct accessible names and label each card by
+  its heading. Add Jump to results, section-and-topic search context, coalesced
+  polite announcements, consistent focus treatment and 44 px tile actions.
+- Extract pure card and lesson-navigation renderers, mark the current route or
+  story-to-playground section, and remove the always-current first outline item.
+  Track checks in the Explore keyboard and accessibility matrix; physical-phone,
+  screen-reader and complete keyboard review remain open. No cards, mathematical
+  models or index meanings are added; nothing is pushed or deployed.
+
+- Keep the path from an Explore collection to a lesson and back. Add deliberate
+  section/topic history stops, replace the current entry for search and page
+  changes, and retain expanded page counts in browse routes. Restore a chosen
+  visible card when returning and initialize scoped search labels correctly.
+- Add pure, bounded per-entry navigation context and contextual lesson return
+  links. Preserve native modified-click behavior, reject malformed context and
+  track qualification in the Explore continuity matrix. No cards, mathematical
+  models or index meanings are added; nothing is pushed or deployed.
+
+- Segment Explore into eight visual atlas sections and 24 existing topics,
+  with six starter cards, twelve-card list pages, All ideas and global or
+  scoped search. Preserve learner ordering and access to every existing card;
+  show future unassigned cards through a fallback collection.
+- Separate pure collection projection from the browse controller, reuse the
+  atlas and prepared search data, and keep searches from restarting the live
+  hero. Add direct browse/query routes, native selection controls and readable
+  counts. Track current verification in the Explore sections matrix. No cards,
+  mathematical models or index meanings are added; nothing is pushed or deployed.
+
+- Expand the local spatial-story presentation from eight to ten existing
+  lessons. Connect scalar triple product to the actual sheared solid, signed
+  height and nonnegative volume; connect vector projection to its parallel
+  component and orthogonal residual. Preserve collapsed cases and explicitly
+  undefined zero-guide directions instead of retaining stale geometry.
+- Add a pure vector-story adapter using the shared uniform fitting, camera,
+  host, clock and readable-value pacer. Keep all four volume controls and six
+  projection controls available. Rebuild index links, update the matrix and
+  record new qualification separately from the historical `19c8d02b` geometry
+  checkpoint. No cards, mathematical models, reference meanings or declared
+  views are added; all work remains local.
+
+- Expand the local spatial-story presentation from six to eight existing
+  lessons. Connect cross-product edge angle, parallelogram area and a separate
+  normal direction; connect a spherical tank's radius, great circle, surface
+  area and volume. Keep area-vector units distinct from edge length and suppress
+  normal direction at zero area. A flat great-circle area does not measure volume.
+- Add a pure geometry-story adapter behind the existing stage facade. Reuse
+  drawing tools, one host, clock and numerical pacer; apply uniform three-axis
+  fitting and center translation without changing raw mathematical coordinates.
+  Rebuild index links, update the matrix and prepare a fresh local review
+  instance. Record its actual opening and qualification separately; preserve
+  `d2da2b50` results as historical evidence. Nothing is pushed or deployed.
+
+- Expand the local spatial-story presentation from three to six existing
+  lessons. Show a fixed-y partial-derivative section with its local signed rise,
+  four actual discrete gradient-descent updates on a cost bowl, and the exact
+  continuous gradient-flow response from `(2,1)` with velocity and cost-rate
+  comparisons. Keep all three flow inputs available in the story.
+- Share pure drawing, layout and projection tools between the hill adapter and
+  a separate cost-story adapter. Preserve one host, clock and numerical pacer;
+  keep the view control separate from model inputs. Declare normalized cost
+  coordinates, the fixed 0–8 cost scale and the 0.45 height-display factor.
+- Preserve the `da32094d` three-story results as a historical checkpoint. Add a
+  current expansion matrix and qualification record, with current tests,
+  startup and device review tracked separately. The catalog remains at 359
+  cards, 1,799 examples and 725 declared views; nothing is pushed or deployed.
+
+- Give three existing calculus stories an opt-in spatial stage: gradient,
+  directional derivative and tangent plane. Use an original height-colored
+  mesh, measured sections, analytic vectors and local plane/error comparisons
+  to connect the active chapter with its calculation.
+- Use the available story width, keep controls beside the scene and the
+  calculation below them, and show only the active chapter's prose. Separate
+  the view control from mathematical parameters and reuse the shared clock.
+  Preserve the standard playground views and fall back outside the authored
+  hill settings; add no cards, mathematical models or rendering engine.
+- Record MathBox/Grafar design inspiration and verified MIT license sources
+  without copying demo code or assets. Add source-generated spatial proofs
+  and a review matrix; keep browser, phone and teaching review open and all
+  work local.
+
+- Add two local game-theory modules beside Duel Lab: mixed strategies in a
+  stipulated two-direction training shootout and repeated choices in a shared
+  garden-work dilemma. Connect probabilities, action history, score formulas
+  and distinct Geometry/Graph views through the existing host and clock.
+- Separate a mixed profile's expected score, its worst-case guarantee and the
+  declared game's equilibrium value. Choose repeated actions simultaneously
+  from previous actual history, expose one explicit mistake and sum discounted
+  score contributions without treating the observed window as an end game.
+- Add ten original worked examples, scoped terms and symbols, index links and
+  a current review matrix. The catalog reaches 359 cards and 1,799 examples;
+  the 192 guided introductions remain unchanged. Keep all work local and the
+  live site unchanged.
+
+- Add a local Duel Lab beside the existing game-theory introduction: an original
+  sponge arena, Throw/Step decisions, exact backward induction, readable action
+  comparisons, a decision-table Graph view and a reproducible recorded trial.
+  The catalog reaches 357 cards and 1,789 worked examples; all 192 guided cards
+  remain unchanged.
+- Reuse the shared model host, number pacing, pins and animation clock. Register
+  the duel tool independently of its model and views; validate narrowed replay
+  bounds and conceal outcomes before the recorded throw. Open the lab first
+  with a current-setup story and formulas available underneath.
+- Add linked terms and notation to the prepared index. Attribute the checked
+  Yale rule inspiration while recording that the supplied video was not
+  retrieved. Keep independent and device review open and the live site unchanged.
+
+- Add six local quantitative measurement lessons: Euclidean distance, metric
+  neighborhoods, polar coordinates, dimensional analysis, calibration error and
+  exact bounded area propagation. Two families share the existing host, controls,
+  pacing, story links and Geometry/Graph slots. Add 30 worked cases and 175
+  numerical fixtures; the catalog reaches 356 cards and 1,784 examples.
+- Preserve the 192 guided introductions and supplied book-source evidence.
+  Keep unit conversion, dimensions, signed error, interval bounds and probability
+  distinct; compare open-ball membership exactly for declared decimal inputs.
+  Update the prepared reference and matrix, keep the live site unchanged, and
+  open only the completed local preview at the user's request.
+
+- Finish the ten remaining dedicated regional lessons in three pure families:
+  constants, natural numbers, integers, polynomials, vector spaces, paths and
+  cycles, phase space, complex logarithms, continuity, and local/global optima.
+  Add 50 connected worked cases, fixed-scale Geometry/Graph views, previews and
+  independent numerical references. The local catalog reaches 350 draft cards.
+- Reuse the shared host, readable values, story/calculation links and quantity
+  ports. Keep discrete counts exact, logarithm cuts unconnected, continuity
+  window inequalities strict where required, and real state-space axes distinct.
+- Prepare quantitative worked TeX through the same build-only native MathML
+  cache as guided cards. Separate compact corner tick labels without moving
+  mathematical marks. Keep source and device qualification open and work local.
+- At the route-navigation checkpoint, reconcile 51 legacy atlas labels through one explicit route provider:
+  41 point to bounded introductions and 10 retain planned status with related
+  starting points. Keep real card counts, original coverage evidence and
+  lesson-count topography separate from these introductory paths. Add missing
+  reference definitions without inventing mathematical symbol bindings.
+- Complete the local eight-book editorial crosswalk: add 192 guided
+  introductions for 134 planned and 58 preparation-only subjects. All 295
+  supplied subjects now link to bounded draft introductions. The local catalog
+  contained 340 cards, 1,704 examples and 687 views during local review.
+- Use one modular guide provider with five selectable worked cases, three
+  connected reasoning stages, native mathematical notation, a worked-path
+  scene and a distinct relationship map. Preserve the 148 quantitative models;
+  guide navigation is explicitly separate from mathematical input controls.
+- Add scoped searchable definitions and notation, compile their MathML and
+  index at build time, and retain honest offline source and review status.
+  Record 2,879 numerical fixtures separately from 2,880 guide-navigation
+  fixtures. Keep independent review, device qualification, deeper quantitative
+  experiments and 51 legacy atlas placeholders visible in the local matrix.
+- Protect notebook saves from detected stale-tab writes; preserve externally
+  saved bytes and keep pending edits exportable with a useful warning. Keep
+  existing backup schemas and model revisions.
+- Validate every lesson's notebook backup and every declared workspace view;
+  add strict default-state scene reference/ID/slot checks to CI, with explicit
+  browser and phone review rows in the release matrix.
+- Add 87 bounded lessons in inference, modeling, information, number
+  foundations, spatial reasoning, dynamics, order, physical and neural models.
+- Add affine inverse calibration, signed geometric series, exact small-graph
+  coloring, two-set inclusion–exclusion, descriptive complete blocks and a
+  known-sigma normal-mean interval through three more explicit local families.
+- Preserve actual story/calculation/shape targets, text-only operators and an
+  unmarked unknown mean; reuse the common summation reader and scope new units.
+- Add unknown-spread Student intervals, all 70 balanced randomization
+  assignments and a three-group one-way ANOVA through one shared local family.
+  Keep ties exact, learner numbering ordinary and assignment dots separated.
+- Add signed-area sample covariance, a normal-population variance interval and
+  known-spread two-group power planning. Preserve per-group counts, independent
+  tail calculations, unknown variance and numerical precision boundaries.
+- Give ANOVA a declared fixed logarithmic vertical scale with original F ticks,
+  readings and pins; preserve linear defaults and horizontal drag behavior.
+- Add a five-pair covariance matrix, paired Wilcoxon signed ranks and a
+  three-versus-three Mann–Whitney comparison through one explicit comparison
+  family. At that comparison checkpoint, the continuation registry has 42 lessons
+  in 12 families.
+- Keep the covariance ellipse descriptive, with equal physical axes, explicit
+  rank-one lines, ambiguous circular direction and numerical precision limits.
+  It is not a confidence or prediction region.
+- Enumerate all retained-sign assignments under the symmetric fair-sign paired
+  null and all 20 balanced labels under the exchangeable equal-distribution
+  null. Omit zero paired differences, average tied ranks and include tail ties;
+  show rank-reference probabilities as dots without smoothing their jumps.
+  Keep small-sample limits and median/causal interpretation boundaries explicit.
+- Record the comparison checkpoint at 126 draft lessons, 634 original examples,
+  2,215 fixtures, 760 written exports and 259 views.
+- Add least common multiples and proper-divisor classifications in a number
+  family, plus regular polygon floors and full spherical tanks in a geometry
+  family. Connect the original workshop signals, tile-strip exhibit, pavilion
+  triangles and tank measurements to their formulas and actual scene quantities.
+- Keep whole periods and tile/side counts discrete, the divisor sum for one
+  empty, and physical radii continuous. Distinguish circumradius, straight
+  polygon edges, spherical surface area, disk area and enclosed volume.
+- At the number/geometry checkpoint, reach 130 draft lessons, 654 original examples, 2,471 fixtures, 784 written
+  exports, 267 views and 130 MathML definitions. Forty-six continuation lessons
+  use fourteen explicit metadata families through the unchanged shared host.
+- Advance perfect numbers, regular polygons and sphere measurement to bounded
+  introductions in the eight-book crosswalk; use LCM as a divisibility bridge.
+  Keep all source-evidence states, schemas, model revisions and review gaps.
+- Add twelve connected lessons in three local families: irrational square-root
+  ratios, golden rectangles, circles/pi, floor/ceiling, triangle measurement,
+  similarity, perpendicular bisectors, ellipses, Platonic solids, tilings,
+  perspective and simple-cubic/face-centered-cubic sphere packing.
+- Separate exact proofs and definitions from finite approximations; retain
+  actual geometric scales, whole counts, open/closed step endpoints and
+  dimensionless versus physical quantities. Preserve the shared host and clocks.
+- At the 142-card insight checkpoint, reach 142 draft lessons, 714 original
+  examples, 2,747 fixtures, 856 written exports, 291 views and 142 MathML definitions. Fifty-eight continuation lessons
+  use seventeen explicit metadata families. Add the new scoped definitions and
+  actual-use links to the prepared searchable reference.
+- At that checkpoint, generate a complete progress matrix across all 18 areas:
+  96 bounded introductions, 55 preparation-only subjects and 144 planned subjects,
+  preserving supplied source evidence and independent review states.
+- Add six atlas-gap lessons through neural, information and physics bridge
+  families: signed excitation/inhibition, a five-site receptive-field filter,
+  binary-channel capacity, Hamming parity correction, photon energy and
+  relativistic time dilation. Reuse the host, controls, clocks and saved state.
+- Follow signals into signed products, parity checks into the erroneous bit,
+  wavelength into frequency and energy, and the same events into proper and
+  frame-dependent clock intervals. Keep nonlinear neural activation, biological
+  validation, unsupported error patterns and broader quantum/relativity claims
+  outside these bounded models.
+- Reach 148 draft lessons, 744 original examples, 2,879 fixtures, 892 written
+  exports, 303 views and 148 MathML definitions. Twenty explicit metadata
+  families supply 64 continuation modules. The prepared reference has 1,357
+  entries, 962 selectable forms and 1,004 meanings, with actual-use card links.
+- Extend the eight-book crosswalk to 103 introductions, 58 precursors and
+  134 planned subjects. Add the first two direct neural and three direct
+  mathematical-physics introductions, plus two information introductions.
+  Preserve stable IDs and book evidence states; that checkpoint kept live
+  0.33.0 unchanged.
+- Validate editorial reference authoring before projection. Reject duplicate
+  definition IDs, unknown/self/duplicate related-definition links and missing
+  source keys in a build-only helper, without adding runtime code or a host.
+- Connect original stories, three-stage calculations, Geometry/Graph, matching
+  thumbnails, meaningful quantity ports, worked examples and independent references.
+- Preserve and expose all 295 supplied concept IDs across 18 subjects and eight
+  books, including provisional evidence and the full searchable subject matrix.
+- Reconcile the earlier book roadmap without conflating preparation with a
+  completed introduction or counting overlapping inventories as distinct topics.
+- Migrate the original three model families behind the common provider API,
+  preserving revision 1, exact displays, invalid states and saved workspaces.
+- Add contextual readers for the new notation, units and reused glyphs; retain
+  separate lattice, logical, physical and information meanings.
+- Add pinned development-only formatting, source checks and current architecture
+  documentation. Keep generated/vendor files outside formatting.
+- Retain draft status and explicit human/device qualification gates. The live
+  site stayed on 0.33.0 during that review checkpoint.
+- Make generated writes recoverable through sibling staging, atomic replacement
+  and bounded Windows sharing-error retries. Preserve deterministic LF bytes.
+- Record background startup and payload measurements without claiming browser
+  or phone qualification. Compile all 148 formulas to native MathML.
+- Remove duplicate reference-authoring scripts from the runtime, deduplicate
+  private search-row text, stop story lookup at its first match and reuse fully
+  verified immutable registration metadata. Preserve all public reference data,
+  independent parameters, eager validation and the unchanged 1500 ms gate.
+- Retain every fixed startup attempt, including failures, with optional
+  per-script CPU and separate built-prefix diagnostics.
+- Add 18 continuation lessons in remainders, divisibility, fractions, bases,
+  counting, spatial vectors, coordinate frames, motion, hysteresis, gradient
+  flow and explicit circle/sphere charts. Keep singular chart coordinates
+  distinct from valid points, and discrete counts distinct from continuous flow.
+- Extend the shared provider contract with optional interpolation guards and
+  generated, validated bindings/ports for independent lesson families.
+- Add nine atlas-gap lessons: complex numbers/conjugation/modulus, real
+  quadratic roots, a two-variable linear program, linear/binary search,
+  minimum spanning trees, normal and exponential laws, and a paired sign test.
+- Preserve exact discriminant signs, tied optima and integer tree costs;
+  distinguish search prefixes from completed costs and density from probability.
+- Use compact algebra layouts, valid standalone SVG and remembered-family
+  comparisons; retain meaningful input/output marks for pinned probabilities.
+- Preserve empty lists and objects explicitly in written exports, including
+  scopes with no external parameters.
+- At the earlier atlas-gap checkpoint, reach 111 draft cards, 559 worked examples, 1,256 numeric fixtures,
+  670 written exports and 229 representations. Preserve bounded draft status
+  in both overlapping book roadmaps.
+
 # 0.33.0 — Presentation and review repairs
 
 - Give every card illustration a separate caption band and readable labels;

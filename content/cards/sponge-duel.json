@@ -1,0 +1,1634 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:sponge-duel",
+  "slug": "sponge-duel",
+  "type": "concept",
+  "title": "Sponge duel: throw now or step closer?",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-13T00:00:00Z",
+  "review": {
+    "mathematics": "Original exact finite-game derivation with an independent rational minimax oracle; independent human review pending.",
+    "history": "No historical priority claims. Primary course references support the rule inspiration, not an origin claim.",
+    "interaction": "Quantitative decision and replay model; browser and device review pending."
+  },
+  "source_policy": "Primary Yale course material supports the brief rule inspiration. The sponge setting, finite board, probability curves, worked cases, seeded replay and code-native visuals are original. The user-supplied video was not fetched or watched; no identity or content claim is made about it.",
+  "aliases": [
+    "sponge duel",
+    "finite duel",
+    "step or throw",
+    "duel backward induction"
+  ],
+  "branches": [
+    "game-theory",
+    "probability",
+    "algorithms"
+  ],
+  "expressive_job": [
+    "evaluate",
+    "visualize",
+    "compare"
+  ],
+  "purpose": "When is getting closer worth giving the next decision away?",
+  "meaning": "A finite sequential game can be solved by backward induction: begin at the last possible decision and compare complete continuations at each earlier state. In this original sponge model, the current mover’s throw value is the immediate hit probability, while the step value is one minus the other player’s optimal value at the next smaller gap. The maximum gives the current mover’s optimal winning probability. The main readout always converts that value to Player A’s perspective. A seeded trial can have a different winner without changing the optimal-continuation probability retained at its last decision. Exact action-value ties make both choices optimal; the suggested policy chooses Throw as a convention.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:game-theory",
+      "math:concept:probability",
+      "math:concept:conditional-probability",
+      "math:concept:recurrence"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A.",
+    "formal_latex": "\\begin{gathered}p_A(d)=\\frac{r_A}{r_A+d},\\quad p_B(d)=\\frac{r_B}{r_B+d},\\quad T_i(d)=p_i(d),\\\\ V_i(0)=1,\\quad S_i(d)=1-V_j(d-1),\\quad V_i(d)=\\max\\{T_i(d),S_i(d)\\}\\quad(d\\ge1),\\\\ P_A=\\begin{cases}V_i(d)&i=A\\\\1-V_i(d)&i=B\\end{cases},\\quad P_B=1-P_A.\\end{gathered}",
+    "signature": {
+      "r_A": "A half-hit distance in board steps",
+      "r_B": "B half-hit distance in board steps",
+      "d": "Current or retained last decision gap",
+      "p_A(d)": "A immediate hit probability at the decision",
+      "p_B(d)": "B immediate hit probability at the decision",
+      "p_i": "Immediate hit-probability function of the indexed mover",
+      "T_i(d)": "Current mover’s immediate throw value",
+      "S_i(d)": "Current mover’s step value, undefined at contact",
+      "V_i(d)": "Current mover’s optimal winning probability",
+      "V_j": "Opponent value function used at the next smaller gap",
+      "i": "Current mover label, A or B",
+      "j": "The other player label",
+      "P_A": "A optimal-continuation winning probability",
+      "P_B": "B optimal-continuation winning probability"
+    },
+    "conditions": [
+      "The cited alternating-duel rules give each player one throw and a choice between acting now or approaching. This adaptation uses harmless sponges and a finite lane. After the first miss, the other player can approach to certain contact success; the sandbox resolves that continuation without a second random draw.",
+      "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+      "The finite decision state has a whole-number gap from 0 to 12. At contact the mover’s value is one. For a positive gap both Throw and Step are evaluated against optimal continuation.",
+      "An action-value tie is detected exactly and both actions remain optimal. The deterministic suggested policy selects Throw at a tie.",
+      "The replay seed is an identifier. The replay cursor counts revealed actions; it cannot run past the recorded first throw. Saved future outcomes are concealed before that throw is revealed.",
+      "The two optimal winning probabilities sum to one. Immediate hit probabilities p_A and p_B describe different potential throws and need not sum to one."
+    ],
+    "domain_notes": "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.",
+    "proof_status": "Original finite backward-induction derivation; independent numerical checks do not constitute an external proof review.",
+    "source_refs": [
+      "source:duel:yale-handout",
+      "source:duel:original-model"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Finite sponge duel solved by backward induction",
+    "expression_latex": "\\begin{gathered}p_A(d)=\\frac{r_A}{r_A+d},\\quad p_B(d)=\\frac{r_B}{r_B+d},\\quad T_i(d)=p_i(d),\\\\ V_i(0)=1,\\quad S_i(d)=1-V_j(d-1),\\quad V_i(d)=\\max\\{T_i(d),S_i(d)\\}\\quad(d\\ge1),\\\\ P_A=\\begin{cases}V_i(d)&i=A\\\\1-V_i(d)&i=B\\end{cases},\\quad P_B=1-P_A.\\end{gathered}",
+    "formation_rule": "A finite sequential game can be solved by backward induction: begin at the last possible decision and compare complete continuations at each earlier state. In this original sponge model, the current mover’s throw value is the immediate hit probability, while the step value is one minus the other player’s optimal value at the next smaller gap. The maximum gives the current mover’s optimal winning probability. The main readout always converts that value to Player A’s perspective. A seeded trial can have a different winner without changing the optimal-continuation probability retained at its last decision. Exact action-value ties make both choices optimal; the suggested policy chooses Throw as a convention.",
+    "precedence": "Read indexed functions at their declared gaps; compute the smaller-gap opponent value before taking a complement and a maximum.",
+    "symbols": [
+      {
+        "token": "r_A",
+        "role": "A half-hit distance in board steps",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "r_B",
+        "role": "B half-hit distance in board steps",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "d",
+        "role": "Current or retained last decision gap",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "p_A(d)",
+        "role": "A immediate hit probability at the decision",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "p_B(d)",
+        "role": "B immediate hit probability at the decision",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "p_i",
+        "role": "Immediate hit-probability function of the indexed mover",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "T_i(d)",
+        "role": "Current mover’s immediate throw value",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "S_i(d)",
+        "role": "Current mover’s step value, undefined at contact",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "V_i(d)",
+        "role": "Current mover’s optimal winning probability",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "V_j",
+        "role": "Opponent value function used at the next smaller gap",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "i",
+        "role": "Current mover label, A or B",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "j",
+        "role": "The other player label",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "P_A",
+        "role": "A optimal-continuation winning probability",
+        "type": "Declared finite-game quantity or player index"
+      },
+      {
+        "token": "P_B",
+        "role": "B optimal-continuation winning probability",
+        "type": "Declared finite-game quantity or player index"
+      }
+    ],
+    "ast": {
+      "id": "ast:sponge-duel:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:rA",
+          "kind": "variable",
+          "type": "Declared replay or game input",
+          "symbol": "r_A",
+          "scope_ref": "scope:sponge-duel"
+        },
+        {
+          "id": "n:rB",
+          "kind": "variable",
+          "type": "Declared replay or game input",
+          "symbol": "r_B",
+          "scope_ref": "scope:sponge-duel"
+        },
+        {
+          "id": "n:start",
+          "kind": "variable",
+          "type": "Declared replay or game input",
+          "symbol": "opening gap",
+          "scope_ref": "scope:sponge-duel"
+        },
+        {
+          "id": "n:first",
+          "kind": "variable",
+          "type": "Declared replay or game input",
+          "symbol": "first player",
+          "scope_ref": "scope:sponge-duel"
+        },
+        {
+          "id": "n:seed",
+          "kind": "variable",
+          "type": "Declared replay or game input",
+          "symbol": "trial identifier",
+          "scope_ref": "scope:sponge-duel"
+        },
+        {
+          "id": "n:cursor",
+          "kind": "variable",
+          "type": "Declared replay or game input",
+          "symbol": "revealed actions",
+          "scope_ref": "scope:sponge-duel"
+        },
+        {
+          "id": "n:shot",
+          "kind": "variable",
+          "type": "Declared replay or game input",
+          "symbol": "recorded throw",
+          "scope_ref": "scope:sponge-duel"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried finite decision and replay model",
+          "ref": "\\begin{gathered}p_A(d)=\\frac{r_A}{r_A+d},\\quad p_B(d)=\\frac{r_B}{r_B+d},\\quad T_i(d)=p_i(d),\\\\ V_i(0)=1,\\quad S_i(d)=1-V_j(d-1),\\quad V_i(d)=\\max\\{T_i(d),S_i(d)\\}\\quad(d\\ge1),\\\\ P_A=\\begin{cases}V_i(d)&i=A\\\\1-V_i(d)&i=B\\end{cases},\\quad P_B=1-P_A.\\end{gathered}"
+        },
+        {
+          "id": "n:partial-0",
+          "kind": "apply",
+          "type": "Partially specified game/replay model",
+          "function": "n:rule",
+          "argument": "n:rA"
+        },
+        {
+          "id": "n:partial-1",
+          "kind": "apply",
+          "type": "Partially specified game/replay model",
+          "function": "n:partial-0",
+          "argument": "n:rB"
+        },
+        {
+          "id": "n:partial-2",
+          "kind": "apply",
+          "type": "Partially specified game/replay model",
+          "function": "n:partial-1",
+          "argument": "n:start"
+        },
+        {
+          "id": "n:partial-3",
+          "kind": "apply",
+          "type": "Partially specified game/replay model",
+          "function": "n:partial-2",
+          "argument": "n:first"
+        },
+        {
+          "id": "n:partial-4",
+          "kind": "apply",
+          "type": "Partially specified game/replay model",
+          "function": "n:partial-3",
+          "argument": "n:seed"
+        },
+        {
+          "id": "n:partial-5",
+          "kind": "apply",
+          "type": "Partially specified game/replay model",
+          "function": "n:partial-4",
+          "argument": "n:cursor"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Primary A-perspective optimal probability",
+          "function": "n:partial-5",
+          "argument": "n:shot"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:sponge-duel",
+          "kind": "modelExpression",
+          "free_variables": [
+            "r_A",
+            "r_B",
+            "opening gap",
+            "first player",
+            "trial identifier",
+            "revealed actions",
+            "recorded throw"
+          ],
+          "external_parameters": [
+            "Original probability curves, finite horizon and declared cleanup convention"
+          ],
+          "domain_condition": "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Use a hit probability as an optimal value without comparing the opponent’s continuation",
+        "status": "meaning mismatch",
+        "reason": "After a step, use the opponent’s best continuation rather than assuming that player must immediately throw."
+      }
+    ],
+    "ast_coverage": "Curried typed application outline for all seven declared inputs; exact finite dynamic programming and seeded replay have distinct roles.",
+    "output_symbol_bindings": {
+      "r_A": "rA",
+      "r_B": "rB",
+      "d": "gap",
+      "p_A(d)": "pA",
+      "p_B(d)": "pB",
+      "T_i(d)": "throwValue",
+      "S_i(d)": "stepValue",
+      "V_i(d)": "moveValue",
+      "P_A": "output",
+      "P_B": "bWin"
+    }
+  },
+  "properties": [
+    {
+      "claim": "The displayed action values are the exact finite best-play values of the declared model.",
+      "conditions": "Positive original half-hit distances, whole gaps and the stated certain-contact cleanup rule.",
+      "derivation": "At gap zero the current mover can succeed with certainty. Assume both players’ smaller-gap decisions are solved. A throw wins with its hit probability; a miss has value zero to the thrower. A step transfers the turn and leaves the current mover the complement of the other player’s solved value. Maximizing these two values therefore solves the current gap. Induction over gaps 0–12 solves both players’ decision tables.",
+      "status": "original finite induction argument; independent human review pending",
+      "example_ref": "math:example:sponge-duel:case-1"
+    },
+    {
+      "claim": "An actual trial outcome does not replace the retained optimal-continuation probability.",
+      "conditions": "A recorded first throw at a known gap and a specified trial identifier.",
+      "derivation": "The seed determines only the trial draw. The best-play dynamic program depends on the accuracy parameters and decision state, not that draw. Thus two different seeded winners can share the same retained probability.",
+      "status": "original model separation of probability and trial realization",
+      "example_ref": "math:example:sponge-duel:case-5"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Independently review historical development before adding priority assertions.",
+      "The separately supplied video remains an unverified pointer; no claim is made that it is the Yale course lecture."
+    ],
+    "reader_text": "This draft adapts a primary course-rule setting into an originally authored finite sponge game. It makes no origin claim and uses no copied video or transcript."
+  },
+  "connections": [
+    {
+      "target": "math:concept:game-theory",
+      "type": "supports",
+      "conditions": "The companion is a bounded example; the earlier broad concept guide retains its scope.",
+      "reason": "Compare strategic choices with the other player’s optimal continuation.",
+      "target_status": "available",
+      "evidence_status": "original editorial mathematical connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:probability",
+      "type": "supports",
+      "conditions": "The companion is a bounded example; the earlier broad concept guide retains its scope.",
+      "reason": "Separate model probabilities from realized outcomes.",
+      "target_status": "available",
+      "evidence_status": "original editorial mathematical connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:conditional-probability",
+      "type": "supports",
+      "conditions": "The companion is a bounded example; the earlier broad concept guide retains its scope.",
+      "reason": "Condition action values on whose turn it is and the remaining gap.",
+      "target_status": "available",
+      "evidence_status": "original editorial mathematical connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:recurrence",
+      "type": "supports",
+      "conditions": "The companion is a bounded example; the earlier broad concept guide retains its scope.",
+      "reason": "Compute a finite value table from smaller-gap values.",
+      "target_status": "available",
+      "evidence_status": "original editorial mathematical connection",
+      "source_refs": []
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:sponge-duel:case-1",
+      "title": "Waiting has a larger value than throwing",
+      "role": "applied_model",
+      "question": "When is getting closer worth giving the next decision away?",
+      "setting": "Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A.",
+      "assumptions": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "Both decision tables use exact rational backward induction. The primary probability always names Player A."
+      ],
+      "inputs": {
+        "A half-hit distance, board steps": 6,
+        "B half-hit distance, board steps": 4,
+        "Opening gap, board steps": 12,
+        "First player": "Player A",
+        "Trial identifier": 7,
+        "Revealed actions": 0,
+        "Recorded throw": "None"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "T_A(12)=\\frac6{6+12}=\\frac13",
+          "reason": "Evaluate A’s immediate throw on the original range curve."
+        },
+        {
+          "index": 2,
+          "expression": "S_A(12)=1-V_B(11)=1-\\frac49=\\frac59",
+          "reason": "Use B’s optimal continuation at the smaller gap."
+        },
+        {
+          "index": 3,
+          "expression": "V_A(12)=\\max\\{\\tfrac13,\\tfrac59\\}=\\frac59",
+          "reason": "The step is strictly better at this decision."
+        }
+      ],
+      "result": {
+        "exact": "5/9",
+        "approximate": "0.5555555555555556"
+      },
+      "interpretation": "A’s immediate accuracy is one third, but optimal continuation gives five ninths. Better aim after approaching must be compared with the change of turn.",
+      "independent_check": {
+        "method": "Independent global-A Fraction max/min recursion, checked separately from the mover-perspective runtime and deterministic trial hash.",
+        "expected": "A optimal probability 5/9; action step."
+      },
+      "limits": "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.",
+      "preset": {
+        "rA": 6,
+        "rB": 4,
+        "start": 12,
+        "first": "a",
+        "seed": 7,
+        "cursor": 0,
+        "shot": "none"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived with independent numerical oracle; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "An action-value tie is detected exactly and both actions remain optimal. The deterministic suggested policy selects Throw at a tie.",
+        "Read the theoretical probability separately from any recorded trial outcome."
+      ]
+    },
+    {
+      "id": "math:example:sponge-duel:case-2",
+      "title": "Closer, throwing now is better",
+      "role": "applied_model",
+      "question": "When is getting closer worth giving the next decision away?",
+      "setting": "Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A.",
+      "assumptions": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "Both decision tables use exact rational backward induction. The primary probability always names Player A."
+      ],
+      "inputs": {
+        "A half-hit distance, board steps": 8,
+        "B half-hit distance, board steps": 2,
+        "Opening gap, board steps": 4,
+        "First player": "Player A",
+        "Trial identifier": 7,
+        "Revealed actions": 0,
+        "Recorded throw": "None"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "T_A(4)=\\frac8{8+4}=\\frac23",
+          "reason": "At the closer decision A’s immediate hit chance has risen."
+        },
+        {
+          "index": 2,
+          "expression": "S_A(4)=1-V_B(3)=\\frac35",
+          "reason": "Compare the opponent’s best response after a step."
+        },
+        {
+          "index": 3,
+          "expression": "\\frac23>\\frac35,\\quad P_A=\\frac23",
+          "reason": "Throw is the strictly better action here."
+        }
+      ],
+      "result": {
+        "exact": "2/3",
+        "approximate": "0.6666666666666666"
+      },
+      "interpretation": "At the same accuracy settings, starting one gap farther away favors a step. At gap four, handing over the next decision costs too much.",
+      "independent_check": {
+        "method": "Independent global-A Fraction max/min recursion, checked separately from the mover-perspective runtime and deterministic trial hash.",
+        "expected": "A optimal probability 2/3; action throw."
+      },
+      "limits": "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.",
+      "preset": {
+        "rA": 8,
+        "rB": 2,
+        "start": 4,
+        "first": "a",
+        "seed": 7,
+        "cursor": 0,
+        "shot": "none"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived with independent numerical oracle; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "An action-value tie is detected exactly and both actions remain optimal. The deterministic suggested policy selects Throw at a tie.",
+        "Read the theoretical probability separately from any recorded trial outcome."
+      ]
+    },
+    {
+      "id": "math:example:sponge-duel:case-3",
+      "title": "Both actions can be exactly optimal",
+      "role": "applied_model",
+      "question": "When is getting closer worth giving the next decision away?",
+      "setting": "Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A.",
+      "assumptions": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "Both decision tables use exact rational backward induction. The primary probability always names Player A."
+      ],
+      "inputs": {
+        "A half-hit distance, board steps": 1.5,
+        "B half-hit distance, board steps": 4,
+        "Opening gap, board steps": 3,
+        "First player": "Player A",
+        "Trial identifier": 7,
+        "Revealed actions": 0,
+        "Recorded throw": "None"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "T_A(3)=\\frac{1.5}{1.5+3}=\\frac13",
+          "reason": "A fractional half-hit distance is allowed; it is not a fractional board move."
+        },
+        {
+          "index": 2,
+          "expression": "S_A(3)=1-\\frac23=\\frac13",
+          "reason": "The opponent continuation gives the same value."
+        },
+        {
+          "index": 3,
+          "expression": "V_A(3)=\\frac13",
+          "reason": "Both actions are optimal. The suggested policy chooses Throw only to settle its displayed convention."
+        }
+      ],
+      "result": {
+        "exact": "1/3",
+        "approximate": "0.3333333333333333"
+      },
+      "interpretation": "This is exact indifference, not a near-tie caused by rounded decimals. Choosing Step would preserve the same optimal value.",
+      "independent_check": {
+        "method": "Independent global-A Fraction max/min recursion, checked separately from the mover-perspective runtime and deterministic trial hash.",
+        "expected": "A optimal probability 1/3; action throw."
+      },
+      "limits": "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.",
+      "preset": {
+        "rA": 1.5,
+        "rB": 4,
+        "start": 3,
+        "first": "a",
+        "seed": 7,
+        "cursor": 0,
+        "shot": "none"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived with independent numerical oracle; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "An action-value tie is detected exactly and both actions remain optimal. The deterministic suggested policy selects Throw at a tie.",
+        "Read the theoretical probability separately from any recorded trial outcome."
+      ]
+    },
+    {
+      "id": "math:example:sponge-duel:case-4",
+      "title": "B’s certain contact value means zero for A",
+      "role": "applied_model",
+      "question": "When is getting closer worth giving the next decision away?",
+      "setting": "Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A.",
+      "assumptions": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "Both decision tables use exact rational backward induction. The primary probability always names Player A."
+      ],
+      "inputs": {
+        "A half-hit distance, board steps": 6,
+        "B half-hit distance, board steps": 4,
+        "Opening gap, board steps": 0,
+        "First player": "Player B",
+        "Trial identifier": 7,
+        "Revealed actions": 0,
+        "Recorded throw": "None"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "V_B(0)=T_B(0)=1",
+          "reason": "At contact the mover has a certain successful throw and no step action."
+        },
+        {
+          "index": 2,
+          "expression": "P_A=1-V_B(0)=0,\\quad P_B=1",
+          "reason": "Convert B’s decision value to the fixed A-perspective primary readout."
+        }
+      ],
+      "result": {
+        "exact": "0",
+        "approximate": "0.0"
+      },
+      "interpretation": "The primary value is zero even before a throw is recorded. A zero probability is not the same kind of fact as a recorded winner.",
+      "independent_check": {
+        "method": "Independent global-A Fraction max/min recursion, checked separately from the mover-perspective runtime and deterministic trial hash.",
+        "expected": "A optimal probability 0; action throw."
+      },
+      "limits": "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.",
+      "preset": {
+        "rA": 6,
+        "rB": 4,
+        "start": 0,
+        "first": "b",
+        "seed": 7,
+        "cursor": 0,
+        "shot": "none"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived with independent numerical oracle; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "An action-value tie is detected exactly and both actions remain optimal. The deterministic suggested policy selects Throw at a tie.",
+        "Read the theoretical probability separately from any recorded trial outcome."
+      ]
+    },
+    {
+      "id": "math:example:sponge-duel:case-5",
+      "title": "The recorded winner differs from the retained value",
+      "role": "applied_model",
+      "question": "When is getting closer worth giving the next decision away?",
+      "setting": "Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A.",
+      "assumptions": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "Both decision tables use exact rational backward induction. The primary probability always names Player A."
+      ],
+      "inputs": {
+        "A half-hit distance, board steps": 6,
+        "B half-hit distance, board steps": 4,
+        "Opening gap, board steps": 12,
+        "First player": "Player A",
+        "Trial identifier": 2,
+        "Revealed actions": 1,
+        "Recorded throw": "At gap 12"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "T_A(12)=\\frac13<\\frac59=S_A(12)",
+          "reason": "A manual early throw selects the worse action; the comparison still describes optimal continuation."
+        },
+        {
+          "index": 2,
+          "expression": "0.7041337329>\\frac13",
+          "reason": "Trial identifier two gives a seeded value above the immediate hit chance, so that throw misses."
+        },
+        {
+          "index": 3,
+          "expression": "P_A=\\frac59,\\quad P_B=\\frac49",
+          "reason": "The other player wins this trial, but the readout retains the last decision’s best-play probabilities."
+        }
+      ],
+      "result": {
+        "exact": "5/9",
+        "approximate": "0.5555555555555556"
+      },
+      "interpretation": "The matched trial with identifier one hits because its draw is about 0.214336, below one third. Its retained probability is also five ninths. The draw and winner change; the optimal-continuation calculation does not.",
+      "independent_check": {
+        "method": "Independent global-A Fraction max/min recursion, checked separately from the mover-perspective runtime and deterministic trial hash.",
+        "expected": "A optimal probability 5/9; action step."
+      },
+      "limits": "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.",
+      "preset": {
+        "rA": 6,
+        "rB": 4,
+        "start": 12,
+        "first": "a",
+        "seed": 2,
+        "cursor": 1,
+        "shot": "d12"
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived with independent numerical oracle; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The original accuracy functions are r/(r+d), with positive half-hit distances in the same board-step unit as the whole-number gap. These are constructed curves, not fitted throwing measurements.",
+        "An action-value tie is detected exactly and both actions remain optimal. The deterministic suggested policy selects Throw at a tie.",
+        "Read the theoretical probability separately from any recorded trial outcome."
+      ]
+    }
+  ],
+  "interactive": {
+    "component_id": "component:sponge-duel",
+    "renderer_id": "sponge-duel-visual-model",
+    "renderer_version": "1",
+    "model_id": "sponge-duel-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:sponge-duel:expression",
+    "interaction_status": "implemented",
+    "description": "A finite sequential game can be solved by backward induction: begin at the last possible decision and compare complete continuations at each earlier state. In this original sponge model, the current mover’s throw value is the immediate hit probability, while the step value is one minus the other player’s optimal value at the next smaller gap. The maximum gives the current mover’s optimal winning probability. The main readout always converts that value to Player A’s perspective. A seeded trial can have a different winner without changing the optimal-continuation probability retained at its last decision. Exact action-value ties make both choices optimal; the suggested policy chooses Throw as a convention.",
+    "controls": [
+      {
+        "id": "rA",
+        "type": "number",
+        "default": 6,
+        "min": 1,
+        "max": 12,
+        "step": 0.25
+      },
+      {
+        "id": "rB",
+        "type": "number",
+        "default": 4,
+        "min": 1,
+        "max": 12,
+        "step": 0.25
+      },
+      {
+        "id": "start",
+        "type": "number",
+        "default": 12,
+        "min": 0,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "id": "first",
+        "type": "enum",
+        "default": "a",
+        "values": [
+          "a",
+          "b"
+        ],
+        "value_labels": {
+          "a": "A takes the first turn",
+          "b": "B takes the first turn"
+        }
+      },
+      {
+        "id": "seed",
+        "type": "number",
+        "default": 7,
+        "min": 1,
+        "max": 65535,
+        "step": 1
+      },
+      {
+        "id": "cursor",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 13,
+        "step": 1
+      },
+      {
+        "id": "shot",
+        "type": "enum",
+        "default": "none",
+        "values": [
+          "none",
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "d11",
+          "d12"
+        ],
+        "value_labels": {
+          "none": "No throw recorded",
+          "d0": "Throw at separation 0",
+          "d1": "Throw at separation 1",
+          "d2": "Throw at separation 2",
+          "d3": "Throw at separation 3",
+          "d4": "Throw at separation 4",
+          "d5": "Throw at separation 5",
+          "d6": "Throw at separation 6",
+          "d7": "Throw at separation 7",
+          "d8": "Throw at separation 8",
+          "d9": "Throw at separation 9",
+          "d10": "Throw at separation 10",
+          "d11": "Throw at separation 11",
+          "d12": "Throw at separation 12"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.5555555555555556
+      },
+      {
+        "input": {
+          "rA": 8,
+          "rB": 2,
+          "start": 5,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.6666666666666666
+      },
+      {
+        "input": {
+          "rA": 8,
+          "rB": 2,
+          "start": 4,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.6666666666666666
+      },
+      {
+        "input": {
+          "rA": 1.5,
+          "rB": 4,
+          "start": 3,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.3333333333333333
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 0,
+          "first": "b",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.0
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 1,
+          "cursor": 1,
+          "shot": "d12"
+        },
+        "status": "valid",
+        "output": 0.5555555555555556
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 2,
+          "cursor": 1,
+          "shot": "d12"
+        },
+        "status": "valid",
+        "output": 0.5555555555555556
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 4,
+          "shot": "d5"
+        },
+        "status": "valid",
+        "output": 0.5555555555555556
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "d5"
+        },
+        "status": "valid",
+        "output": 0.5555555555555556
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 8,
+          "shot": "d5"
+        },
+        "status": "valid",
+        "output": 0.5555555555555556
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 13,
+          "shot": "d0"
+        },
+        "status": "valid",
+        "output": 1.0
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "b",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.5454545454545454
+      },
+      {
+        "input": {
+          "rA": 12,
+          "rB": 12,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.5
+      },
+      {
+        "input": {
+          "rA": 1,
+          "rB": 1,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.5
+      },
+      {
+        "input": {
+          "rA": 1.1,
+          "rB": 2.2,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.3548387096774194
+      },
+      {
+        "input": {
+          "rA": 1.2345678901234567,
+          "rB": 9.876543210987654,
+          "start": 6,
+          "first": "b",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "valid",
+        "output": 0.2882562277349261
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 65535,
+          "cursor": 1,
+          "shot": "d12"
+        },
+        "status": "valid",
+        "output": 0.5555555555555556
+      },
+      {
+        "input": {
+          "rA": 0,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 13,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": "6",
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": false,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": null,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": -1,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 13,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 1.5,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "c",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 0,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 65536,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 1.5,
+          "cursor": 0,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": -1,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 14,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0.5,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "d13"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "d00"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "D1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 4,
+          "first": "a",
+          "seed": 7,
+          "cursor": 0,
+          "shot": "d5"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 13,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 12,
+          "first": "a",
+          "seed": 7,
+          "cursor": 9,
+          "shot": "d5"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 0,
+          "first": "a",
+          "seed": 7,
+          "cursor": 1,
+          "shot": "none"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "rA": 6,
+          "rB": 4,
+          "start": 0,
+          "first": "a",
+          "seed": 7,
+          "cursor": 1,
+          "shot": "d0"
+        },
+        "status": "valid",
+        "output": 1.0
+      }
+    ],
+    "compute": "\\begin{gathered}p_A(d)=\\frac{r_A}{r_A+d},\\quad p_B(d)=\\frac{r_B}{r_B+d},\\quad T_i(d)=p_i(d),\\\\ V_i(0)=1,\\quad S_i(d)=1-V_j(d-1),\\quad V_i(d)=\\max\\{T_i(d),S_i(d)\\}\\quad(d\\ge1),\\\\ P_A=\\begin{cases}V_i(d)&i=A\\\\1-V_i(d)&i=B\\end{cases},\\quad P_B=1-P_A.\\end{gathered}",
+    "numeric_tolerance": 1e-12,
+    "invariants": [
+      "The primary output equals aWin, and aWin plus bWin equals one.",
+      "At contact, the current mover value is one and the step value is undefined.",
+      "Exact action ties make both actions optimal while the suggested policy chooses Throw.",
+      "Before the recorded first throw is revealed, its draw, hit and winner remain absent.",
+      "A miss resolves the guaranteed contact continuation without a second random sample."
+    ],
+    "limits": [
+      "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included."
+    ],
+    "fallback": "Pause and inspect the two decision tables, fixed-scale action-value graph, five worked cases and searchable definitions. Manual actions and replay are separate from the theoretical readout.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When is getting closer worth giving the next decision away?",
+      "answer": "A finite sequential game can be solved by backward induction: begin at the last possible decision and compare complete continuations at each earlier state. In this original sponge model, the current mover’s throw value is the immediate hit probability, while the step value is one minus the other player’s optimal value at the next smaller gap. The maximum gives the current mover’s optimal winning probability. The main readout always converts that value to Player A’s perspective. A seeded trial can have a different winner without changing the optimal-continuation probability retained at its last decision. Exact action-value ties make both choices optimal; the suggested policy chooses Throw as a convention."
+    },
+    {
+      "prompt": "Does the best action simply use the sum of the two immediate hit probabilities?",
+      "answer": "Only a comparison that additionally assumes the opponent will throw next can use that restricted next-throw premise. This finite model instead evaluates the opponent’s full optimal continuation at the smaller gap."
+    },
+    {
+      "prompt": "Why does the probability remain after a recorded miss?",
+      "answer": "It is the last decision’s counterfactual best-play value. The trial panel separately records the chosen action and outcome."
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Original lane scene, current player and immediate probability marks, plus a separately labeled trial result."
+    },
+    {
+      "kind": "graph",
+      "description": "Fixed zero-to-one action values for both players at each discrete gap; no interpolation invents fractional gap decisions."
+    },
+    {
+      "kind": "substitution",
+      "description": "Backward-induction formulas follow both original range curves into current throw, step and optimal values."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Waiting has a larger value than throwing",
+      "mapping": "A’s immediate accuracy is one third, but optimal continuation gives five ninths. Better aim after approaching must be compared with the change of turn.",
+      "limitations": "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:sponge-duel:case-1"
+    },
+    {
+      "context": "Closer, throwing now is better",
+      "mapping": "At the same accuracy settings, starting one gap farther away favors a step. At gap four, handing over the next decision costs too much.",
+      "limitations": "This bounded model uses whole gaps 0–12 and positive original half-hit distances 1–12 board steps. Fractional half-hit distances are allowed. Exact rational arithmetic interprets the supplied finite parameters by their decimal Number.toString readings. The primary probability is a counterfactual optimal-continuation value, including after a recorded throw. A reproducible pseudorandom trial illustrates an outcome but does not estimate that probability. At contact Step is unavailable; a first miss is reduced to the other player’s certain eventual contact win. No second random throw, dodging, strategic learning or empirical accuracy claim is included.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:sponge-duel:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:duel:yale-handout",
+    "source:duel:yale-lecture",
+    "source:duel:yale-exam",
+    "source:duel:original-model"
+  ],
+  "review_gaps": [
+    "Independent mathematical and teaching review remains pending.",
+    "Browser, mobile touch, keyboard and reduced-motion review remains pending.",
+    "The supplied video was not fetched or watched; no video-content claim is made.",
+    "This finite companion does not replace the broader game-theory introduction."
+  ],
+  "change_log": [
+    "Original quantitative sponge-duel companion, five distinct worked cases, exact rational decisions and separate reproducible trial replay."
+  ],
+  "glossary": [
+    {
+      "id": "duel-model",
+      "title": "Finite sponge-duel model",
+      "definition": "An original two-player sequential decision model: at a whole-number gap, the player compares an immediate throw with a step that transfers the next decision. Its exact best-play winning probability is a decision value, separate from the outcome of one seeded trial.",
+      "example": "At the default decision, A can have best-play chance 5/9 even when a recorded trial happens to be lost.",
+      "symbols": []
+    },
+    {
+      "id": "duel-range-a",
+      "title": "A half-hit distance",
+      "definition": "A’s positive range parameter in the original curve p_A(d)=r_A/(r_A+d), in board steps. At gap d=r_A the curve is one half; at contact it is one. Larger values improve A’s immediate hit chance at every positive gap.",
+      "example": "With r_A=6 and d=12, p_A(d)=1/3.",
+      "symbols": [
+        "r_A",
+        "r_{A}"
+      ]
+    },
+    {
+      "id": "duel-range-b",
+      "title": "B half-hit distance",
+      "definition": "The corresponding board-step range scale in B’s curve. It describes B’s immediate throw accuracy, not the eventual best-play winning chance.",
+      "example": "With r_B=4 and d=12, p_B(d)=1/4.",
+      "symbols": [
+        "r_B",
+        "r_{B}"
+      ]
+    },
+    {
+      "id": "duel-indexed-range",
+      "title": "Half-hit distance of the indexed player",
+      "definition": "The range parameter of the player named by index i: r_A for A or r_B for B. The index is a player label; it is not a new numerical input or an imaginary unit.",
+      "example": "At the default decision i=A, so r_i=r_A=6.",
+      "symbols": [
+        "r_i",
+        "r_{i}",
+        "rᵢ"
+      ]
+    },
+    {
+      "id": "duel-gap",
+      "title": "Decision separation",
+      "definition": "The nonnegative whole-number gap in board steps at the current decision, or retained last decision after a first throw. Stepping reduces it by one; throwing does not reduce it.",
+      "example": "Moving from gap 12 to gap 11 changes both the separation and the next player.",
+      "symbols": [
+        "d"
+      ]
+    },
+    {
+      "id": "duel-player-a",
+      "title": "Player A",
+      "definition": "A fixed name for one of the two participants. The primary probability always refers to A, even when the other player makes the current decision. It is a label, not an area or a numerical variable.",
+      "example": "If B moves first at contact, A’s best-play winning probability is zero.",
+      "symbols": [
+        "A"
+      ]
+    },
+    {
+      "id": "duel-player-b",
+      "title": "Player B",
+      "definition": "The fixed name of the other participant. B’s optimal winning probability is the complement of A’s probability at the same decision. This label is not a numerical parameter.",
+      "example": "When A’s best-play chance is 5/9, B’s chance is 4/9.",
+      "symbols": [
+        "B"
+      ]
+    },
+    {
+      "id": "duel-player-i",
+      "title": "Current decision player",
+      "definition": "A symbolic label for the player making the current decision, either A or B. Values from this player’s perspective must be converted when the main readout always names A.",
+      "example": "When i=B and V_i(0)=1, A’s best-play chance is zero.",
+      "symbols": [
+        "i"
+      ]
+    },
+    {
+      "id": "duel-player-j",
+      "title": "Other decision player",
+      "definition": "The other player, different from i. After i steps, j receives the next decision at the smaller gap.",
+      "example": "If i=A, then j=B; the complement of B’s next value is A’s step value.",
+      "symbols": [
+        "j"
+      ]
+    },
+    {
+      "id": "duel-chance-a",
+      "title": "A immediate hit probability",
+      "definition": "The original curve giving the chance that A’s first throw hits at gap d. It differs from A’s chance when both players continue optimally.",
+      "example": "At the default gap 12, A’s immediate hit chance is 1/3 while A’s best-play chance is 5/9.",
+      "symbols": [
+        "p_A(d)",
+        "p_A",
+        "p_{A}"
+      ]
+    },
+    {
+      "id": "duel-chance-b",
+      "title": "B immediate hit probability",
+      "definition": "The corresponding first-throw hit probability for B at the same gap. The two hit probabilities need not sum to one: they describe different potential throws.",
+      "example": "At gap 12, the default curves give p_A=1/3 and p_B=1/4.",
+      "symbols": [
+        "p_B(d)",
+        "p_B",
+        "p_{B}"
+      ]
+    },
+    {
+      "id": "duel-chance-i",
+      "title": "Indexed immediate hit probability",
+      "definition": "The hit-probability function for the player named by i. The current throw value equals this probability because a miss gives the other player the eventual certain contact win.",
+      "example": "At contact p_i(0)=1 for either player.",
+      "symbols": [
+        "p_i",
+        "p_i(d)",
+        "p_{i}",
+        "pᵢ"
+      ]
+    },
+    {
+      "id": "duel-throw-value",
+      "title": "Value of throwing now",
+      "definition": "The current mover’s winning probability after choosing Throw now. Under the declared cleanup rule it equals the immediate hit probability. It is a probability before the seeded result, not an outcome flag.",
+      "example": "For the default A decision at gap 12, T_i=1/3.",
+      "symbols": [
+        "T_i(d)",
+        "T_i",
+        "T_{i}",
+        "Tᵢ",
+        "T_A",
+        "T_B"
+      ]
+    },
+    {
+      "id": "duel-step-value",
+      "title": "Value of stepping now",
+      "definition": "The current mover’s winning probability after a step, assuming optimal continuation. The other player moves next at gap d−1, so this is one minus that opponent’s best-play value. It is undefined at contact, where stepping is unavailable.",
+      "example": "At the default decision S_i=5/9 exceeds T_i=1/3.",
+      "symbols": [
+        "S_i(d)",
+        "S_i",
+        "S_{i}",
+        "Sᵢ",
+        "S_A",
+        "S_B"
+      ]
+    },
+    {
+      "id": "duel-mover-value",
+      "title": "Optimal value for the current mover",
+      "definition": "The larger available action value for the current mover, computed by backward induction. Its contact boundary value is one. A’s primary probability equals this only when A is the mover; when B moves, A receives its complement.",
+      "example": "When B is the mover at contact, V_i=1 but P_A=0.",
+      "symbols": [
+        "V_i(d)",
+        "V_i",
+        "V_{i}",
+        "Vᵢ",
+        "V_A",
+        "V_B"
+      ]
+    },
+    {
+      "id": "duel-other-value",
+      "title": "Opponent value after a step",
+      "definition": "The other player’s best-play value at the next smaller gap in the step recurrence. It is an indexed function value, not a second independent probability slider.",
+      "example": "If the opponent’s next value is 4/9, the current player’s step value is 1−4/9=5/9.",
+      "symbols": [
+        "V_j",
+        "V_{j}",
+        "Vⱼ"
+      ]
+    },
+    {
+      "id": "duel-a-value",
+      "title": "A optimal-continuation probability",
+      "definition": "The primary probability that A wins under optimal continuation from the current or retained last decision. It remains that counterfactual probability after a trial is revealed; it does not become one or zero according to the recorded winner.",
+      "example": "Two default early-throw trials can end with different winners while both retain P_A=5/9.",
+      "symbols": [
+        "P_A",
+        "P_{A}"
+      ]
+    },
+    {
+      "id": "duel-b-value",
+      "title": "B optimal-continuation probability",
+      "definition": "B’s complementary best-play winning probability from the same decision. The finite model has no tied outcome, so these two optimal-continuation probabilities sum to one.",
+      "example": "If P_A=5/9, then P_B=4/9.",
+      "symbols": [
+        "P_B",
+        "P_{B}"
+      ]
+    },
+    {
+      "id": "duel-backward-induction",
+      "title": "Backward induction in the finite duel",
+      "definition": "Start with the solved contact decisions and compute decisions at successively larger gaps. Each step value uses an already solved smaller-gap opponent value. Comparing complete continuations avoids assuming the opponent must throw next.",
+      "example": "The default step value uses the opponent’s optimal gap 11 decision, rather than simply the opponent’s immediate hit chance.",
+      "symbols": []
+    },
+    {
+      "id": "duel-indifference",
+      "title": "Exact action indifference",
+      "definition": "Throw and Step are both optimal when their exact rational values are equal. The suggested action selects Throw to make the automated policy deterministic; that convention does not make Step inferior.",
+      "example": "With r_A=1.5, r_B=4 and A moving at gap 3, both action values equal 1/3.",
+      "symbols": []
+    },
+    {
+      "id": "duel-counterfactual",
+      "title": "Counterfactual decision value",
+      "definition": "A probability evaluated under a stated continuation that may differ from the action actually taken. The duel readout assumes optimal play from the last decision even if the recorded player chose a worse throw.",
+      "example": "A manual early throw can miss while the retained optimal-continuation probability remains5/9.",
+      "symbols": []
+    },
+    {
+      "id": "duel-seed",
+      "title": "Replay trial identifier",
+      "definition": "An integer selecting a reproducible pseudorandom trial draw. It is not a count of trials, an accuracy parameter, or evidence that the observed outcome equals its theoretical probability.",
+      "example": "The recorded default early throw hits with trial identifier 1 and misses with identifier 2, while both best-play readouts stay5/9.",
+      "symbols": []
+    },
+    {
+      "id": "duel-trial-draw",
+      "title": "Seeded trial draw",
+      "definition": "The reproducible scalar compared with the immediate throw probability to resolve one recorded throw. A trial draw is a sampled value, not a tied match or a winning-probability estimate.",
+      "example": "The recorded value about 0.704134 exceeds 1/3, so that first throw misses.",
+      "symbols": []
+    },
+    {
+      "id": "duel-first-miss",
+      "title": "Certain continuation after a first miss",
+      "definition": "Once one sponge is spent on a miss, only the other player can throw. The model resolves that player’s safe approach to contact as a certain win rather than adding a second random trial. This reduction is why the first throw’s value equals its hit chance.",
+      "example": "A missed early throw gives the other player the recorded win; it does not trigger a second pseudorandom draw.",
+      "symbols": []
+    },
+    {
+      "id": "duel-board-step",
+      "title": "Board step as the duel distance unit",
+      "definition": "The declared length unit of the fictional lane. Gaps count whole board steps, while half-hit distances can be fractional in this same unit. It is not an SI metre or a count of trials.",
+      "example": "A half-hit distance of 1.5 board steps is compatible with an integer current gap of 3 board steps.",
+      "symbols": [
+        "boardSteps",
+        "board steps",
+        "steps"
+      ]
+    },
+    {
+      "id": "duel-turn-unit",
+      "title": "Revealed turns in the duel",
+      "definition": "The count unit for revealed actions in a replay. A step consumes a turn and reduces the gap; a throw consumes a turn without moving the players. It is not a distance or a trial count.",
+      "example": "One step followed by a throw gives two revealed turns but only one board step of approach.",
+      "symbols": [
+        "turns"
+      ]
+    }
+  ]
+}

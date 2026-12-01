@@ -47,7 +47,9 @@ test('compact story exposes one primary input per variable and one playback acti
   assert.equal(tags(html,'input').filter(tag=>tag.includes('type="range"')).length,1);
   assert.equal(tags(html,'input').filter(tag=>tag.includes('data-story-param="lastValue"')).length,1);
   assert.equal(tags(html,'button').filter(tag=>tag.includes('data-play>')).length,1);
-  assert.doesNotMatch(html,/data-timeline|data-replay|data-progress|life-readout|data-result|data-input/);
+  assert.doesNotMatch(html,/data-timeline|data-replay|data-progress|life-readout|data-input/);
+  assert.equal(tags(html,'span').filter(tag=>tag.includes('data-result')).length,1,'One text alternative exposes the scene result');
+  assert.match(html,/<p class="sr-only life-current-reading">Current result: <span data-result>/,'The text alternative adds no visible output band');
   assert.match(html,/<details class="life-work">/,'Calculation detail is optional rather than a second control strip');
   const pair={...story,variables:[...story.variables,{key:'second',label:'Second input',unit:'kg',min:0,max:2}],parameters:{...story.parameters,second:1}};
   assert.equal(tags(Player.markup(pair,pair.parameters),'input').filter(tag=>tag.includes('type="range"')).length,2,'The compact policy is per variable rather than per slug');

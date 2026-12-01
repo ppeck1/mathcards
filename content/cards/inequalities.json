@@ -1,0 +1,617 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:inequalities",
+  "slug": "inequalities",
+  "type": "concept",
+  "title": "Inequalities",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "inequalities"
+  ],
+  "branches": [
+    "mathematical-language"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Why does multiplying an inequality by a negative number reverse its direction?",
+  "meaning": "An inequality compares positions in an ordered number system. Translation preserves real-number order. Multiplication by a positive number preserves it, while multiplication by a negative number reverses it.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:equality"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A thermostat must stay below a maximum reading. Converting an equivalent scaled reading requires tracking whether the scale runs forward or backward.",
+    "formal_latex": "a<b,\\ c<0\\implies ca>cb",
+    "signature": {
+      "<": "strictly less than",
+      "\\le": "less than or equal to",
+      ">": "strictly greater than"
+    },
+    "conditions": [
+      "These order rules apply to real numbers.",
+      "Strict and non-strict bounds have different endpoint membership.",
+      "An unknown multiplier needs a sign case split."
+    ],
+    "domain_notes": "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:inequalities"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Inequalities",
+    "expression_latex": "a<b,\\ c<0\\implies ca>cb",
+    "formation_rule": "An inequality compares positions in an ordered number system. Translation preserves real-number order. Multiplication by a positive number preserves it, while multiplication by a negative number reverses it.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "<",
+        "role": "strictly less than",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\le",
+        "role": "less than or equal to",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": ">",
+        "role": "strictly greater than",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:inequalities:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "a<b,\\ c<0\\implies ca>cb",
+          "scope_ref": "scope:inequalities"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:inequalities",
+          "kind": "guidedConcept",
+          "domain_condition": "These order rules apply to real numbers. Strict and non-strict bounds have different endpoint membership. An unknown multiplier needs a sign case split."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Two is to the left of five on the real line.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "These order rules apply to real numbers. Strict and non-strict bounds have different endpoint membership. An unknown multiplier needs a sign case split.",
+      "derivation": "2<5"
+    },
+    {
+      "claim": "Multiplication by minus one reflects positions through zero.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "These order rules apply to real numbers. Strict and non-strict bounds have different endpoint membership. An unknown multiplier needs a sign case split.",
+      "derivation": "-2>-5"
+    },
+    {
+      "claim": "A negative coefficient requires reversing the comparison when divided away.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "These order rules apply to real numbers. Strict and non-strict bounds have different endpoint membership. An unknown multiplier needs a sign case split.",
+      "derivation": "-2x<6\\iff x>-3"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:inequalities:case-1",
+      "title": "Move the boundary",
+      "role": "original_guided_example",
+      "question": "Move the boundary",
+      "setting": "A thermostat must stay below a maximum reading. Converting an equivalent scaled reading requires tracking whether the scale runs forward or backward.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x + 4 < 9."
+      ],
+      "inputs": {
+        "description": "Solve x + 4 < 9."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x+4-4<9-4",
+          "reason": "Translate both sides by minus four."
+        },
+        {
+          "index": 2,
+          "expression": "x<5",
+          "reason": "Subtracting the same quantity preserves order."
+        }
+      ],
+      "result": {
+        "conclusion": "x<5"
+      },
+      "interpretation": "Subtracting the same quantity preserves order.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x<5"
+      },
+      "limits": "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "These order rules apply to real numbers.",
+        "Strict and non-strict bounds have different endpoint membership.",
+        "An unknown multiplier needs a sign case split."
+      ]
+    },
+    {
+      "id": "math:example:inequalities:case-2",
+      "title": "A positive scale",
+      "role": "original_guided_example",
+      "question": "A positive scale",
+      "setting": "A thermostat must stay below a maximum reading. Converting an equivalent scaled reading requires tracking whether the scale runs forward or backward.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve 3x <= 12."
+      ],
+      "inputs": {
+        "description": "Solve 3x <= 12."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "3x/3\\le12/3",
+          "reason": "Divide by a positive number."
+        },
+        {
+          "index": 2,
+          "expression": "x\\le4",
+          "reason": "The endpoint is included."
+        }
+      ],
+      "result": {
+        "conclusion": "x\\le4"
+      },
+      "interpretation": "The endpoint is included.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x\\le4"
+      },
+      "limits": "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "These order rules apply to real numbers.",
+        "Strict and non-strict bounds have different endpoint membership.",
+        "An unknown multiplier needs a sign case split."
+      ]
+    },
+    {
+      "id": "math:example:inequalities:case-3",
+      "title": "A reversed scale",
+      "role": "original_guided_example",
+      "question": "A reversed scale",
+      "setting": "A thermostat must stay below a maximum reading. Converting an equivalent scaled reading requires tracking whether the scale runs forward or backward.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve -2x < 6."
+      ],
+      "inputs": {
+        "description": "Solve -2x < 6."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "-2x/(-2)>6/(-2)",
+          "reason": "Divide and reverse the order."
+        },
+        {
+          "index": 2,
+          "expression": "x>-3",
+          "reason": "The sign reversal is required by negative scaling."
+        }
+      ],
+      "result": {
+        "conclusion": "x>-3"
+      },
+      "interpretation": "The sign reversal is required by negative scaling.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x>-3"
+      },
+      "limits": "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "These order rules apply to real numbers.",
+        "Strict and non-strict bounds have different endpoint membership.",
+        "An unknown multiplier needs a sign case split."
+      ]
+    },
+    {
+      "id": "math:example:inequalities:case-4",
+      "title": "A bounded distance",
+      "role": "original_guided_example",
+      "question": "A bounded distance",
+      "setting": "A thermostat must stay below a maximum reading. Converting an equivalent scaled reading requires tracking whether the scale runs forward or backward.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve |x - 2| < 3."
+      ],
+      "inputs": {
+        "description": "Solve |x - 2| < 3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "-3<x-2<3",
+          "reason": "Translate the two strict bounds by two."
+        },
+        {
+          "index": 2,
+          "expression": "-1<x<5",
+          "reason": "The open interval expresses distance less than three."
+        }
+      ],
+      "result": {
+        "conclusion": "-1<x<5"
+      },
+      "interpretation": "The open interval expresses distance less than three.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "-1<x<5"
+      },
+      "limits": "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "These order rules apply to real numbers.",
+        "Strict and non-strict bounds have different endpoint membership.",
+        "An unknown multiplier needs a sign case split."
+      ]
+    },
+    {
+      "id": "math:example:inequalities:case-5",
+      "title": "An unknown multiplier",
+      "role": "original_guided_example",
+      "question": "An unknown multiplier",
+      "setting": "A thermostat must stay below a maximum reading. Converting an equivalent scaled reading requires tracking whether the scale runs forward or backward.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare ax and ay knowing x < y."
+      ],
+      "inputs": {
+        "description": "Compare ax and ay knowing x < y."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a>0\\implies ax<ay,\\quad a<0\\implies ax>ay",
+          "reason": "Split the multiplier into its three sign cases."
+        },
+        {
+          "index": 2,
+          "expression": "a=0\\implies ax=ay",
+          "reason": "No single strict inequality is valid without the sign of a."
+        }
+      ],
+      "result": {
+        "conclusion": "a=0\\implies ax=ay"
+      },
+      "interpretation": "No single strict inequality is valid without the sign of a.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "a=0\\implies ax=ay"
+      },
+      "limits": "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "These order rules apply to real numbers.",
+        "Strict and non-strict bounds have different endpoint membership.",
+        "An unknown multiplier needs a sign case split."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-inequalities-strict-inequality",
+      "title": "Strict inequality",
+      "definition": "An order comparison excluding equality.",
+      "example": "x < 5 excludes x = 5.",
+      "symbols": []
+    },
+    {
+      "id": "local-inequalities-non-strict-inequality",
+      "title": "Non-strict inequality",
+      "definition": "An order comparison permitting equality.",
+      "example": "x ≤ 4 includes x = 4.",
+      "symbols": []
+    },
+    {
+      "id": "local-inequalities-interval-endpoint",
+      "title": "Interval endpoint",
+      "definition": "A boundary value that may be included or excluded from an interval.",
+      "example": "The endpoints -1 and 5 are excluded by -1 < x < 5.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:equality",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:inequalities",
+    "renderer_id": "inequalities-visual-model",
+    "renderer_version": "1",
+    "model_id": "inequalities-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:inequalities:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Move the boundary",
+          "case-2": "A positive scale",
+          "case-3": "A reversed scale",
+          "case-4": "A bounded distance",
+          "case-5": "An unknown multiplier"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Why does multiplying an inequality by a negative number reverse its direction?",
+      "answer": "An inequality compares positions in an ordered number system. Translation preserves real-number order. Multiplication by a positive number preserves it, while multiplication by a negative number reverses it."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Move the boundary",
+      "mapping": "Subtracting the same quantity preserves order.",
+      "limitations": "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:inequalities:case-1"
+    },
+    {
+      "context": "A positive scale",
+      "mapping": "The endpoint is included.",
+      "limitations": "A two-dimensional complex number has no order satisfying all ordinary ordered-field rules, so these inequalities are specifically real.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:inequalities:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:inequalities"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

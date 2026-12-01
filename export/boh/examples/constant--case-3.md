@@ -1,0 +1,207 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:constant:case-3", "id": "math:example:constant:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:constant", "example_id": "math:example:constant:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b6d39efa1b9bd2b67ff7986251bd86de207bc9d4b37130c591aad3ad43b79741"}, "purpose": "Why does a longer workshop visit leave this entry fee unchanged?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b6d39efa1b9bd2b67ff7986251bd86de207bc9d4b37130c591aad3ad43b79741", "status": "draft", "title": "A different fee schedule", "topics": ["mathematics", "mathematical-language", "algebra", "constant"], "type": "reference", "updated": "2026-11-11T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# A different fee schedule
+
+Parent card: math:concept:constant; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:constant; revision 0.1.0-draft. Setting: A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule. Expression: $f_c(x)=c,\quad y=f_c(x),\quad x\in[0,12],\ c\in[0,12]$. Conditions required for a defined value (a case may test their violation): The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits. Scope: The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.
+
+Case unit math:example:constant:case-3. Setting: A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule. Inputs: {"c": 9, "x": 2}. Result: {"exact": "9 credits"}. Limits: The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.
+
+## Complete worked case
+
+- id: math:example:constant:case-3
+- title: A different fee schedule
+- role: original_applied_model
+- question: A different fee schedule
+- setting: A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule.
+- assumptions:
+  - The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.
+- inputs:
+  - x: 2
+  - c: 9
+- steps:
+  - Item:
+    - index: 1
+    - expression: c=9
+    - reason: Select a different constant-rule parameter.
+  - Item:
+    - index: 2
+    - expression: f_9(2)=9
+    - reason: Evaluate the newly selected rule.
+- result:
+  - exact: 9 credits
+- interpretation: The changed fee comes from a changed rule, rather than a longer visit.
+- independent check:
+  - method: Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.
+  - expected: Independent numeric result: 9
+- limits: The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.
+- preset:
+  - x: 2
+  - c: 9
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent teaching and source review pending
+  - external source refs:
+    []
+- conditions to check:
+  - The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.
+
+## Written exploration recipe
+
+- component id: component:constant
+- renderer id: constant-visual-model
+- renderer version: 1
+- model id: constant-visual-model
+- model revision: 1
+- expression id: ast:constant:expression
+- interaction status: implemented
+- description: A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule.
+- controls:
+  - Item:
+    - id: x
+    - type: number
+    - default: 4
+    - min: 0
+    - max: 12
+    - step: 0.25
+  - Item:
+    - id: c
+    - type: number
+    - default: 6
+    - min: 0
+    - max: 12
+    - step: 0.25
+- expected cases:
+  - Item:
+    - input:
+      - x: 4
+      - c: 6
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - x: 2
+      - c: 6
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - x: 9
+      - c: 6
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - x: 2
+      - c: 9
+    - status: valid
+    - output: 9
+  - Item:
+    - input:
+      - x: 12
+      - c: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - x: 0
+      - c: 12
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - x: 0
+      - c: 6
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - x: 12
+      - c: 6
+    - status: valid
+    - output: 6
+  - Item:
+    - input:
+      - x: -1
+      - c: 6
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 13
+      - c: 6
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: true
+      - c: 6
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 2
+      - c: 6
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: null
+      - c: 6
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 4
+      - c: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - x: 4
+      - c: 12
+    - status: valid
+    - output: 12
+  - Item:
+    - input:
+      - x: 4
+      - c: -1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 4
+      - c: 13
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 4
+      - c: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 4
+      - c: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - x: 4
+      - c: null
+    - status: invalid_parameters
+- invariants:
+  - The plotted axes remain fixed for every valid input and pinned value.
+  - Computed output agrees with the declared exact rule up to stated floating precision.
+- limits:
+  - The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.
+- fallback: Read the values, calculation, fixed-scale descriptions and five worked examples without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:essential-number:constant. [Original offline lesson: Constant values and a fixed fee](). Locator: content/cards/constant.json; src/essential-number.js; tools/essential_number_reference.py. Verification: unverified-offline; original author derivations and independent numeric fixtures, not independent source verification. Rights: Original fictional scenarios, calculations and code-native diagrams. No external source material reproduced.

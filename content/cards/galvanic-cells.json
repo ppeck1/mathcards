@@ -1,0 +1,635 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:galvanic-cells",
+  "slug": "galvanic-cells",
+  "type": "concept",
+  "title": "Galvanic cells",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "galvanic cells"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How do two relative electrode potentials become one reaction free energy?",
+  "meaning": "A reversible cell potential is the difference between the reduction potentials associated with the two proposed electrode roles. A positive potential corresponds to negative Gibbs-energy change for that complete reaction as written; reversing the reaction reverses both signs.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:electrode-potentials"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "Two fictional half-reaction ledgers share one reference. The reader proposes one reduction and one oxidation, then checks whether that orientation is galvanically favorable.",
+    "formal_latex": "E_{\\mathrm{cell}}=E_{\\mathrm{c,red}}-E_{\\mathrm{a,red}},\\qquad \\Delta_rG=-nFE_{\\mathrm{cell}}",
+    "signature": {
+      "E_{\\mathrm{cell}}": "reversible potential for the proposed complete reaction",
+      "E_{\\mathrm{c,red}}": "reduction potential at the proposed cathodic role",
+      "E_{\\mathrm{a,red}}": "reduction potential for the reaction reversed at the proposed anodic role",
+      "n": "balanced electrons transferred per reaction",
+      "F": "Faraday constant",
+      "\\Delta_rG": "Gibbs-energy change per mole of complete reaction"
+    },
+    "conditions": [
+      "Both half-reaction potentials use the same reference and compatible state conditions.",
+      "The complete reaction is balanced with n electrons transferred.",
+      "Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell."
+    ],
+    "domain_notes": "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:galvanic-cells"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Galvanic cells",
+    "expression_latex": "E_{\\mathrm{cell}}=E_{\\mathrm{c,red}}-E_{\\mathrm{a,red}},\\qquad \\Delta_rG=-nFE_{\\mathrm{cell}}",
+    "formation_rule": "A reversible cell potential is the difference between the reduction potentials associated with the two proposed electrode roles. A positive potential corresponds to negative Gibbs-energy change for that complete reaction as written; reversing the reaction reverses both signs.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "E_{\\mathrm{cell}}",
+        "role": "reversible potential for the proposed complete reaction",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "E_{\\mathrm{c,red}}",
+        "role": "reduction potential at the proposed cathodic role",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "E_{\\mathrm{a,red}}",
+        "role": "reduction potential for the reaction reversed at the proposed anodic role",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "balanced electrons transferred per reaction",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "F",
+        "role": "Faraday constant",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\Delta_rG",
+        "role": "Gibbs-energy change per mole of complete reaction",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:galvanic-cells:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "E_{\\mathrm{cell}}=E_{\\mathrm{c,red}}-E_{\\mathrm{a,red}},\\qquad \\Delta_rG=-nFE_{\\mathrm{cell}}",
+          "scope_ref": "scope:galvanic-cells"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:galvanic-cells",
+          "kind": "guidedConcept",
+          "domain_condition": "Both half-reaction potentials use the same reference and compatible state conditions. The complete reaction is balanced with n electrons transferred. Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "One half-reaction is reduced and the other is reversed.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Both half-reaction potentials use the same reference and compatible state conditions. The complete reaction is balanced with n electrons transferred. Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell.",
+      "derivation": "E_{\\mathrm{c,red}},\\ E_{\\mathrm{a,red}}"
+    },
+    {
+      "claim": "A shared reference cancels in the potential difference.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Both half-reaction potentials use the same reference and compatible state conditions. The complete reaction is balanced with n electrons transferred. Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell.",
+      "derivation": "E_{\\mathrm{cell}}=E_{\\mathrm{c,red}}-E_{\\mathrm{a,red}}"
+    },
+    {
+      "claim": "Positive reversible cell potential means negative reaction free energy.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Both half-reaction potentials use the same reference and compatible state conditions. The complete reaction is balanced with n electrons transferred. Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell.",
+      "derivation": "\\Delta_rG=-nFE_{\\mathrm{cell}}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:galvanic-cells:case-1",
+      "title": "Proposed reduction potentials 0.5 and 0.1 V",
+      "role": "original_guided_example",
+      "question": "Proposed reduction potentials 0.5 and 0.1 V",
+      "setting": "Two fictional half-reaction ledgers share one reference. The reader proposes one reduction and one oxidation, then checks whether that orientation is galvanically favorable.",
+      "assumptions": [
+        "Use exactly the stated case givens: Both assigned values use the same reduction-potential reference: proposed cathodic reduction Ec=0.5 V, opposing reduction Ea=0.1 V; n=1, rounded F=96.5 kC/mol."
+      ],
+      "inputs": {
+        "description": "Both assigned values use the same reduction-potential reference: proposed cathodic reduction Ec=0.5 V, opposing reduction Ea=0.1 V; n=1, rounded F=96.5 kC/mol."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "E_{\\mathrm{cell}}=0.5-(0.1)=0.4",
+          "reason": "Subtract the opposing reduction potential; the opposing reaction runs in reverse in the proposed cell orientation."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta_rG=-(1)(96.5)(0.4)=-38.6",
+          "reason": "Convert volts times kilocoulombs per mole into kJ/mol of reaction as written."
+        }
+      ],
+      "result": {
+        "conclusion": "Proposed Ecell=0.4 V; ΔrG=-38.6 kJ/mol."
+      },
+      "interpretation": "This orientation is thermodynamically galvanic in the reversible model.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Proposed Ecell=0.4 V; ΔrG=-38.6 kJ/mol."
+      },
+      "limits": "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both half-reaction potentials use the same reference and compatible state conditions.",
+        "The complete reaction is balanced with n electrons transferred.",
+        "Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell."
+      ]
+    },
+    {
+      "id": "math:example:galvanic-cells:case-2",
+      "title": "Proposed reduction potentials 0.2 and 0.4 V",
+      "role": "original_guided_example",
+      "question": "Proposed reduction potentials 0.2 and 0.4 V",
+      "setting": "Two fictional half-reaction ledgers share one reference. The reader proposes one reduction and one oxidation, then checks whether that orientation is galvanically favorable.",
+      "assumptions": [
+        "Use exactly the stated case givens: Both assigned values use the same reduction-potential reference: proposed cathodic reduction Ec=0.2 V, opposing reduction Ea=0.4 V; n=1, rounded F=96.5 kC/mol."
+      ],
+      "inputs": {
+        "description": "Both assigned values use the same reduction-potential reference: proposed cathodic reduction Ec=0.2 V, opposing reduction Ea=0.4 V; n=1, rounded F=96.5 kC/mol."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "E_{\\mathrm{cell}}=0.2-(0.4)=-0.2",
+          "reason": "Subtract the opposing reduction potential; the opposing reaction runs in reverse in the proposed cell orientation."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta_rG=-(1)(96.5)(-0.2)=19.3",
+          "reason": "Convert volts times kilocoulombs per mole into kJ/mol of reaction as written."
+        }
+      ],
+      "result": {
+        "conclusion": "Proposed Ecell=-0.2 V; ΔrG=19.3 kJ/mol."
+      },
+      "interpretation": "This proposed orientation is not galvanically favorable; the reverse orientation would have positive voltage.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Proposed Ecell=-0.2 V; ΔrG=19.3 kJ/mol."
+      },
+      "limits": "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both half-reaction potentials use the same reference and compatible state conditions.",
+        "The complete reaction is balanced with n electrons transferred.",
+        "Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell."
+      ]
+    },
+    {
+      "id": "math:example:galvanic-cells:case-3",
+      "title": "Proposed reduction potentials 0.3 and 0.3 V",
+      "role": "original_guided_example",
+      "question": "Proposed reduction potentials 0.3 and 0.3 V",
+      "setting": "Two fictional half-reaction ledgers share one reference. The reader proposes one reduction and one oxidation, then checks whether that orientation is galvanically favorable.",
+      "assumptions": [
+        "Use exactly the stated case givens: Both assigned values use the same reduction-potential reference: proposed cathodic reduction Ec=0.3 V, opposing reduction Ea=0.3 V; n=1, rounded F=96.5 kC/mol."
+      ],
+      "inputs": {
+        "description": "Both assigned values use the same reduction-potential reference: proposed cathodic reduction Ec=0.3 V, opposing reduction Ea=0.3 V; n=1, rounded F=96.5 kC/mol."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "E_{\\mathrm{cell}}=0.3-(0.3)=0",
+          "reason": "Subtract the opposing reduction potential; the opposing reaction runs in reverse in the proposed cell orientation."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta_rG=-(1)(96.5)(0)=-0",
+          "reason": "Convert volts times kilocoulombs per mole into kJ/mol of reaction as written."
+        }
+      ],
+      "result": {
+        "conclusion": "Proposed Ecell=0 V; ΔrG=-0 kJ/mol."
+      },
+      "interpretation": "This idealized proposed orientation has zero reaction driving force.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Proposed Ecell=0 V; ΔrG=-0 kJ/mol."
+      },
+      "limits": "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both half-reaction potentials use the same reference and compatible state conditions.",
+        "The complete reaction is balanced with n electrons transferred.",
+        "Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell."
+      ]
+    },
+    {
+      "id": "math:example:galvanic-cells:case-4",
+      "title": "Reverse the proposed reaction",
+      "role": "original_guided_example",
+      "question": "Reverse the proposed reaction",
+      "setting": "Two fictional half-reaction ledgers share one reference. The reader proposes one reduction and one oxidation, then checks whether that orientation is galvanically favorable.",
+      "assumptions": [
+        "Use exactly the stated case givens: One-electron complete reaction has assigned reversible E=0.4 V, with rounded F=96.5 kC/mol."
+      ],
+      "inputs": {
+        "description": "One-electron complete reaction has assigned reversible E=0.4 V, with rounded F=96.5 kC/mol."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "E_{\\mathrm{reverse}}=-0.4",
+          "reason": "Reversing the complete reaction reverses the reversible voltage."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta_rG_{\\mathrm{reverse}}=-(1)(96.5)(-0.4)=38.6",
+          "reason": "Apply the same positive electron-count convention to the reversed reaction."
+        }
+      ],
+      "result": {
+        "conclusion": "Reversed proposed reaction has ΔrG=+38.6 kJ/mol."
+      },
+      "interpretation": "The reverse orientation is not galvanically favorable at this supplied state; this sign is not a prediction under electrical forcing.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Reversed proposed reaction has ΔrG=+38.6 kJ/mol."
+      },
+      "limits": "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both half-reaction potentials use the same reference and compatible state conditions.",
+        "The complete reaction is balanced with n electrons transferred.",
+        "Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell."
+      ]
+    },
+    {
+      "id": "math:example:galvanic-cells:case-5",
+      "title": "Change the electrode reference",
+      "role": "original_guided_example",
+      "question": "Change the electrode reference",
+      "setting": "Two fictional half-reaction ledgers share one reference. The reader proposes one reduction and one oxidation, then checks whether that orientation is galvanically favorable.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compatible reduction values 0.5 and 0.1 V are both shifted upward by 0.2 V after a consistent reference change."
+      ],
+      "inputs": {
+        "description": "Compatible reduction values 0.5 and 0.1 V are both shifted upward by 0.2 V after a consistent reference change."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "E_{\\mathrm{old}}=0.5-0.1=0.4",
+          "reason": "Compute the original difference."
+        },
+        {
+          "index": 2,
+          "expression": "E_{\\mathrm{new}}=0.7-0.3=0.4",
+          "reason": "The common reference shift cancels."
+        }
+      ],
+      "result": {
+        "conclusion": "The cell voltage stays 0.4 V."
+      },
+      "interpretation": "Single-electrode numerical values depend on reference; a compatible cell difference does not.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The cell voltage stays 0.4 V."
+      },
+      "limits": "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Both half-reaction potentials use the same reference and compatible state conditions.",
+        "The complete reaction is balanced with n electrons transferred.",
+        "Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-galvanic-cells-cell-orientation",
+      "title": "Proposed cell orientation",
+      "definition": "A specified choice of which half-reaction is reduced and which is oxidized.",
+      "example": "Reversing a proposed complete reaction changes the voltage sign.",
+      "symbols": []
+    },
+    {
+      "id": "local-galvanic-cells-galvanic-driving-force",
+      "title": "Galvanic driving force",
+      "definition": "A positive reversible potential for the complete reaction in its spontaneous orientation.",
+      "example": "A 0.4 V proposed reaction has negative ΔrG.",
+      "symbols": []
+    },
+    {
+      "id": "local-galvanic-cells-reference-cancellation",
+      "title": "Electrode-reference cancellation",
+      "definition": "Removal of a common electrode reference when compatible reduction potentials are subtracted.",
+      "example": "Two values versus the same reference yield a reference-independent cell difference.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:electrode-potentials",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:galvanic-cells",
+    "renderer_id": "galvanic-cells-visual-model",
+    "renderer_version": "1",
+    "model_id": "galvanic-cells-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:galvanic-cells:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Proposed reduction potentials 0.5 and 0.1 V",
+          "case-2": "Proposed reduction potentials 0.2 and 0.4 V",
+          "case-3": "Proposed reduction potentials 0.3 and 0.3 V",
+          "case-4": "Reverse the proposed reaction",
+          "case-5": "Change the electrode reference"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How do two relative electrode potentials become one reaction free energy?",
+      "answer": "A reversible cell potential is the difference between the reduction potentials associated with the two proposed electrode roles. A positive potential corresponds to negative Gibbs-energy change for that complete reaction as written; reversing the reaction reverses both signs."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Proposed reduction potentials 0.5 and 0.1 V",
+      "mapping": "This orientation is thermodynamically galvanic in the reversible model.",
+      "limitations": "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:galvanic-cells:case-1"
+    },
+    {
+      "context": "Proposed reduction potentials 0.2 and 0.4 V",
+      "mapping": "This proposed orientation is not galvanically favorable; the reverse orientation would have positive voltage.",
+      "limitations": "Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:galvanic-cells:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:galvanic-cells"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

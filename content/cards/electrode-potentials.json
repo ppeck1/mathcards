@@ -1,0 +1,661 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:electrode-potentials",
+  "slug": "electrode-potentials",
+  "type": "concept",
+  "title": "Electrode potentials",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "electrode potentials"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How does the reaction quotient shift a reduction potential?",
+  "meaning": "An electrode potential is a relative electrical potential associated with a specified half-reaction and reference convention. The Nernst relation connects a reversible reduction potential to the dimensionless reaction quotient when the electron-transfer count and thermodynamic state are defined.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:activity",
+      "math:concept:equilibrium-constants"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional half-cell ledger varies the activity ratio of Ox and Red while its one-electron reduction convention and temperature remain fixed.",
+    "formal_latex": "E=E^\\circ-\\frac{RT}{nF}\\ln Q",
+    "signature": {
+      "E": "reversible reduction potential versus a declared reference",
+      "E^\\circ": "standard-state reduction potential versus the same reference",
+      "R": "molar gas constant",
+      "T": "absolute temperature",
+      "n": "electrons transferred per reaction as written",
+      "F": "Faraday constant",
+      "Q": "dimensionless reduction-reaction quotient"
+    },
+    "conditions": [
+      "The half-reaction is written as a reduction; n is positive.",
+      "Activities and reference conventions are consistent; Q is positive.",
+      "A reversible equilibrium electrode model is assumed, without kinetic overpotential."
+    ],
+    "domain_notes": "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:electrode-potentials"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Electrode potentials",
+    "expression_latex": "E=E^\\circ-\\frac{RT}{nF}\\ln Q",
+    "formation_rule": "An electrode potential is a relative electrical potential associated with a specified half-reaction and reference convention. The Nernst relation connects a reversible reduction potential to the dimensionless reaction quotient when the electron-transfer count and thermodynamic state are defined.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "E",
+        "role": "reversible reduction potential versus a declared reference",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "E^\\circ",
+        "role": "standard-state reduction potential versus the same reference",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "R",
+        "role": "molar gas constant",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "T",
+        "role": "absolute temperature",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "electrons transferred per reaction as written",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "F",
+        "role": "Faraday constant",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "Q",
+        "role": "dimensionless reduction-reaction quotient",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:electrode-potentials:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "E=E^\\circ-\\frac{RT}{nF}\\ln Q",
+          "scope_ref": "scope:electrode-potentials"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:electrode-potentials",
+          "kind": "guidedConcept",
+          "domain_condition": "The half-reaction is written as a reduction; n is positive. Activities and reference conventions are consistent; Q is positive. A reversible equilibrium electrode model is assumed, without kinetic overpotential."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "The written half-reaction determines n and Q.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The half-reaction is written as a reduction; n is positive. Activities and reference conventions are consistent; Q is positive. A reversible equilibrium electrode model is assumed, without kinetic overpotential.",
+      "derivation": "\\mathrm{Ox}+e^-\\rightleftharpoons\\mathrm{Red},\\quad Q=a_{\\mathrm{Red}}/a_{\\mathrm{Ox}}"
+    },
+    {
+      "claim": "The quotient changes the potential relative to its standard value.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The half-reaction is written as a reduction; n is positive. Activities and reference conventions are consistent; Q is positive. A reversible equilibrium electrode model is assumed, without kinetic overpotential.",
+      "derivation": "\\frac{RT}{nF}\\ln Q"
+    },
+    {
+      "claim": "The sign belongs to the reduction reaction as written.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The half-reaction is written as a reduction; n is positive. Activities and reference conventions are consistent; Q is positive. A reversible equilibrium electrode model is assumed, without kinetic overpotential.",
+      "derivation": "E=E^\\circ-\\frac{RT}{nF}\\ln Q"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:electrode-potentials:case-1",
+      "title": "Reduction quotient e^-2",
+      "role": "original_guided_example",
+      "question": "Reduction quotient e^-2",
+      "setting": "A fictional half-cell ledger varies the activity ratio of Ox and Red while its one-electron reduction convention and temperature remain fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical one-electron reduction Ox+e⁻⇌Red; Q=aRed/aOx=e^-2≈0.135335, E°=0.5 V relative to a declared reference, assigned RT/F=0.025 V."
+      ],
+      "inputs": {
+        "description": "Hypothetical one-electron reduction Ox+e⁻⇌Red; Q=aRed/aOx=e^-2≈0.135335, E°=0.5 V relative to a declared reference, assigned RT/F=0.025 V."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln Q=-2",
+          "reason": "Use the activity quotient for the reduction reaction as written."
+        },
+        {
+          "index": 2,
+          "expression": "E=0.5-0.025(-2)=0.55",
+          "reason": "Subtract the Nernst correction for n=1 transferred electron."
+        }
+      ],
+      "result": {
+        "conclusion": "Reduction potential 0.55 V versus the declared reference."
+      },
+      "interpretation": "Raising the reduced-to-oxidized activity ratio lowers this reduction potential under the assigned isothermal model. No absolute single-electrode potential is measured here.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Reduction potential 0.55 V versus the declared reference."
+      },
+      "limits": "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The half-reaction is written as a reduction; n is positive.",
+        "Activities and reference conventions are consistent; Q is positive.",
+        "A reversible equilibrium electrode model is assumed, without kinetic overpotential."
+      ]
+    },
+    {
+      "id": "math:example:electrode-potentials:case-2",
+      "title": "Reduction quotient e^-1",
+      "role": "original_guided_example",
+      "question": "Reduction quotient e^-1",
+      "setting": "A fictional half-cell ledger varies the activity ratio of Ox and Red while its one-electron reduction convention and temperature remain fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical one-electron reduction Ox+e⁻⇌Red; Q=aRed/aOx=e^-1≈0.367879, E°=0.5 V relative to a declared reference, assigned RT/F=0.025 V."
+      ],
+      "inputs": {
+        "description": "Hypothetical one-electron reduction Ox+e⁻⇌Red; Q=aRed/aOx=e^-1≈0.367879, E°=0.5 V relative to a declared reference, assigned RT/F=0.025 V."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln Q=-1",
+          "reason": "Use the activity quotient for the reduction reaction as written."
+        },
+        {
+          "index": 2,
+          "expression": "E=0.5-0.025(-1)=0.525",
+          "reason": "Subtract the Nernst correction for n=1 transferred electron."
+        }
+      ],
+      "result": {
+        "conclusion": "Reduction potential 0.525 V versus the declared reference."
+      },
+      "interpretation": "Raising the reduced-to-oxidized activity ratio lowers this reduction potential under the assigned isothermal model. No absolute single-electrode potential is measured here.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Reduction potential 0.525 V versus the declared reference."
+      },
+      "limits": "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The half-reaction is written as a reduction; n is positive.",
+        "Activities and reference conventions are consistent; Q is positive.",
+        "A reversible equilibrium electrode model is assumed, without kinetic overpotential."
+      ]
+    },
+    {
+      "id": "math:example:electrode-potentials:case-3",
+      "title": "Reduction quotient e^0",
+      "role": "original_guided_example",
+      "question": "Reduction quotient e^0",
+      "setting": "A fictional half-cell ledger varies the activity ratio of Ox and Red while its one-electron reduction convention and temperature remain fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical one-electron reduction Ox+e⁻⇌Red; Q=aRed/aOx=e^0≈1, E°=0.5 V relative to a declared reference, assigned RT/F=0.025 V."
+      ],
+      "inputs": {
+        "description": "Hypothetical one-electron reduction Ox+e⁻⇌Red; Q=aRed/aOx=e^0≈1, E°=0.5 V relative to a declared reference, assigned RT/F=0.025 V."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln Q=0",
+          "reason": "Use the activity quotient for the reduction reaction as written."
+        },
+        {
+          "index": 2,
+          "expression": "E=0.5-0.025(0)=0.5",
+          "reason": "Subtract the Nernst correction for n=1 transferred electron."
+        }
+      ],
+      "result": {
+        "conclusion": "Reduction potential 0.5 V versus the declared reference."
+      },
+      "interpretation": "Raising the reduced-to-oxidized activity ratio lowers this reduction potential under the assigned isothermal model. No absolute single-electrode potential is measured here.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Reduction potential 0.5 V versus the declared reference."
+      },
+      "limits": "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The half-reaction is written as a reduction; n is positive.",
+        "Activities and reference conventions are consistent; Q is positive.",
+        "A reversible equilibrium electrode model is assumed, without kinetic overpotential."
+      ]
+    },
+    {
+      "id": "math:example:electrode-potentials:case-4",
+      "title": "Infer the reaction quotient",
+      "role": "original_guided_example",
+      "question": "Infer the reaction quotient",
+      "setting": "A fictional half-cell ledger varies the activity ratio of Ox and Red while its one-electron reduction convention and temperature remain fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: One-electron reduction has E°=0.5 V, E=0.45 V and assigned RT/F=0.025 V at the same reference."
+      ],
+      "inputs": {
+        "description": "One-electron reduction has E°=0.5 V, E=0.45 V and assigned RT/F=0.025 V at the same reference."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\ln Q=(0.5-0.45)/0.025=2",
+          "reason": "Invert the Nernst correction."
+        },
+        {
+          "index": 2,
+          "expression": "Q=e^2\\approx7.38906",
+          "reason": "Recover the dimensionless reaction quotient."
+        }
+      ],
+      "result": {
+        "conclusion": "Required quotient approximately 7.38906."
+      },
+      "interpretation": "An electrode potential and reference thermodynamic information can constrain an activity quotient, rather than individual component activities separately.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Required quotient approximately 7.38906."
+      },
+      "limits": "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The half-reaction is written as a reduction; n is positive.",
+        "Activities and reference conventions are consistent; Q is positive.",
+        "A reversible equilibrium electrode model is assumed, without kinetic overpotential."
+      ]
+    },
+    {
+      "id": "math:example:electrode-potentials:case-5",
+      "title": "Rewrite the half-reaction twice as large",
+      "role": "original_guided_example",
+      "question": "Rewrite the half-reaction twice as large",
+      "setting": "A fictional half-cell ledger varies the activity ratio of Ox and Red while its one-electron reduction convention and temperature remain fixed.",
+      "assumptions": [
+        "Use exactly the stated case givens: Original Ox+e⁻⇌Red has Q=e², n=1, E°=0.5 V; rewrite as 2Ox+2e⁻⇌2Red, using RT/F=0.025 V."
+      ],
+      "inputs": {
+        "description": "Original Ox+e⁻⇌Red has Q=e², n=1, E°=0.5 V; rewrite as 2Ox+2e⁻⇌2Red, using RT/F=0.025 V."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Q_{\\mathrm{new}}=Q^2=e^4,\\quad n_{\\mathrm{new}}=2",
+          "reason": "Stoichiometric scaling changes both quotient exponents and electron count."
+        },
+        {
+          "index": 2,
+          "expression": "E=0.5-(0.025/2)\\ln(e^4)=0.45",
+          "reason": "The changes cancel in the potential correction."
+        }
+      ],
+      "result": {
+        "conclusion": "Reversible reduction potential remains 0.45 V."
+      },
+      "interpretation": "Potential is intensive. Scaling the written reaction does not double the electrode voltage.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Reversible reduction potential remains 0.45 V."
+      },
+      "limits": "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The half-reaction is written as a reduction; n is positive.",
+        "Activities and reference conventions are consistent; Q is positive.",
+        "A reversible equilibrium electrode model is assumed, without kinetic overpotential."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-electrode-potentials-reduction-potential",
+      "title": "Reduction potential",
+      "definition": "An electrode-potential convention for a specified reduction half-reaction relative to a reference.",
+      "example": "The toy Ox+e⁻⇌Red reduction has E°=0.5 V versus its declared reference.",
+      "symbols": []
+    },
+    {
+      "id": "local-electrode-potentials-reaction-electron-count",
+      "title": "Reaction electron count",
+      "definition": "The number of transferred electrons in the half-reaction as written.",
+      "example": "Ox+e⁻⇌Red has n=1.",
+      "symbols": []
+    },
+    {
+      "id": "local-electrode-potentials-overpotential",
+      "title": "Overpotential",
+      "definition": "A departure from reversible electrode potential associated with driving a finite electrochemical process.",
+      "example": "The equilibrium toy calculation omits kinetic overpotential.",
+      "symbols": []
+    },
+    {
+      "id": "local-electrode-potentials-reversible-reaction-mark",
+      "title": "Reversible reaction mark",
+      "definition": "The paired opposing arrows mark a reaction that can be considered in both directions. They do not by themselves assert that a particular state is already at equilibrium or that the rates are known.",
+      "example": "Ox + e⁻ ⇌ Red is the reduction convention for the displayed Nernst quotient.",
+      "symbols": [
+        "\\rightleftharpoons",
+        "⇌"
+      ]
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:activity",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:equilibrium-constants",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:electrode-potentials",
+    "renderer_id": "electrode-potentials-visual-model",
+    "renderer_version": "1",
+    "model_id": "electrode-potentials-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:electrode-potentials:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Reduction quotient e^-2",
+          "case-2": "Reduction quotient e^-1",
+          "case-3": "Reduction quotient e^0",
+          "case-4": "Infer the reaction quotient",
+          "case-5": "Rewrite the half-reaction twice as large"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does the reaction quotient shift a reduction potential?",
+      "answer": "An electrode potential is a relative electrical potential associated with a specified half-reaction and reference convention. The Nernst relation connects a reversible reduction potential to the dimensionless reaction quotient when the electron-transfer count and thermodynamic state are defined."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Reduction quotient e^-2",
+      "mapping": "Raising the reduced-to-oxidized activity ratio lowers this reduction potential under the assigned isothermal model. No absolute single-electrode potential is measured here.",
+      "limitations": "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:electrode-potentials:case-1"
+    },
+    {
+      "context": "Reduction quotient e^-1",
+      "mapping": "Raising the reduced-to-oxidized activity ratio lowers this reduction potential under the assigned isothermal model. No absolute single-electrode potential is measured here.",
+      "limitations": "These assigned reversible potentials are not construction instructions, operating voltages under load or real-material measurements.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:electrode-potentials:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:electrode-potentials"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

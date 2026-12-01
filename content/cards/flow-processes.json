@@ -1,0 +1,617 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:flow-processes",
+  "slug": "flow-processes",
+  "type": "concept",
+  "title": "Flow processes",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "flow processes"
+  ],
+  "branches": [
+    "physics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Why does energy carried by a flowing stream use enthalpy?",
+  "meaning": "A steady-flow energy balance accounts for energy transported by mass as well as heat and shaft work. Flow work combines with internal energy into enthalpy; neglecting kinetic and potential changes gives a compact per-unit-mass one-inlet/one-outlet relation.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:thermodynamic-cycles"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional steady stream ledger records its inlet specific enthalpy and signed heat and shaft-work transfers. The reader follows those transfers to the outlet value.",
+    "formal_latex": "h_{\\mathrm{out}}-h_{\\mathrm{in}}=q-w_s",
+    "signature": {
+      "h_{\\mathrm{in}},h_{\\mathrm{out}}": "inlet and outlet specific enthalpy",
+      "q": "heat into the control volume per unit flowing mass",
+      "w_s": "shaft work out of the control volume per unit flowing mass"
+    },
+    "conditions": [
+      "Steady operation, one inlet and one outlet with equal mass flow.",
+      "Negligible kinetic and gravitational potential energy changes.",
+      "No additional electrical or chemical energy-transfer terms are present in this reduced model."
+    ],
+    "domain_notes": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:flow-processes"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Flow processes",
+    "expression_latex": "h_{\\mathrm{out}}-h_{\\mathrm{in}}=q-w_s",
+    "formation_rule": "A steady-flow energy balance accounts for energy transported by mass as well as heat and shaft work. Flow work combines with internal energy into enthalpy; neglecting kinetic and potential changes gives a compact per-unit-mass one-inlet/one-outlet relation.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "h_{\\mathrm{in}},h_{\\mathrm{out}}",
+        "role": "inlet and outlet specific enthalpy",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "q",
+        "role": "heat into the control volume per unit flowing mass",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "w_s",
+        "role": "shaft work out of the control volume per unit flowing mass",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:flow-processes:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "h_{\\mathrm{out}}-h_{\\mathrm{in}}=q-w_s",
+          "scope_ref": "scope:flow-processes"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:flow-processes",
+          "kind": "guidedConcept",
+          "domain_condition": "Steady operation, one inlet and one outlet with equal mass flow. Negligible kinetic and gravitational potential energy changes. No additional electrical or chemical energy-transfer terms are present in this reduced model."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Use specific enthalpy for the inlet and outlet stream.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Steady operation, one inlet and one outlet with equal mass flow. Negligible kinetic and gravitational potential energy changes. No additional electrical or chemical energy-transfer terms are present in this reduced model.",
+      "derivation": "h_{\\mathrm{in}},\\ h_{\\mathrm{out}}"
+    },
+    {
+      "claim": "Heat in raises and shaft work out lowers the stream enthalpy.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Steady operation, one inlet and one outlet with equal mass flow. Negligible kinetic and gravitational potential energy changes. No additional electrical or chemical energy-transfer terms are present in this reduced model.",
+      "derivation": "\\Delta h=q-w_s"
+    },
+    {
+      "claim": "Add the net specific energy transfer.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Steady operation, one inlet and one outlet with equal mass flow. Negligible kinetic and gravitational potential energy changes. No additional electrical or chemical energy-transfer terms are present in this reduced model.",
+      "derivation": "h_{\\mathrm{out}}=h_{\\mathrm{in}}+q-w_s"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:flow-processes:case-1",
+      "title": "Heat 20, outward shaft work 30 kJ/kg",
+      "role": "original_guided_example",
+      "question": "Heat 20, outward shaft work 30 kJ/kg",
+      "setting": "A fictional steady stream ledger records its inlet specific enthalpy and signed heat and shaft-work transfers. The reader follows those transfers to the outlet value.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical steady one-inlet/one-outlet stream: hin=100 kJ/kg, q=20 kJ/kg positive into stream, ws=30 kJ/kg positive outward; neglect kinetic and potential energy changes."
+      ],
+      "inputs": {
+        "description": "Hypothetical steady one-inlet/one-outlet stream: hin=100 kJ/kg, q=20 kJ/kg positive into stream, ws=30 kJ/kg positive outward; neglect kinetic and potential energy changes."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta h=q-w_s=20-(30)=-10",
+          "reason": "Apply the stated positive-heat-in, positive-work-out convention per unit mass."
+        },
+        {
+          "index": 2,
+          "expression": "h_{\\mathrm{out}}=100+(-10)=90",
+          "reason": "Add the specific enthalpy change to inlet specific enthalpy."
+        }
+      ],
+      "result": {
+        "conclusion": "Outlet specific enthalpy 90 kJ/kg."
+      },
+      "interpretation": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Outlet specific enthalpy 90 kJ/kg."
+      },
+      "limits": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Steady operation, one inlet and one outlet with equal mass flow.",
+        "Negligible kinetic and gravitational potential energy changes.",
+        "No additional electrical or chemical energy-transfer terms are present in this reduced model."
+      ]
+    },
+    {
+      "id": "math:example:flow-processes:case-2",
+      "title": "Heat 0, outward shaft work 25 kJ/kg",
+      "role": "original_guided_example",
+      "question": "Heat 0, outward shaft work 25 kJ/kg",
+      "setting": "A fictional steady stream ledger records its inlet specific enthalpy and signed heat and shaft-work transfers. The reader follows those transfers to the outlet value.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical steady one-inlet/one-outlet stream: hin=100 kJ/kg, q=0 kJ/kg positive into stream, ws=25 kJ/kg positive outward; neglect kinetic and potential energy changes."
+      ],
+      "inputs": {
+        "description": "Hypothetical steady one-inlet/one-outlet stream: hin=100 kJ/kg, q=0 kJ/kg positive into stream, ws=25 kJ/kg positive outward; neglect kinetic and potential energy changes."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta h=q-w_s=0-(25)=-25",
+          "reason": "Apply the stated positive-heat-in, positive-work-out convention per unit mass."
+        },
+        {
+          "index": 2,
+          "expression": "h_{\\mathrm{out}}=100+(-25)=75",
+          "reason": "Add the specific enthalpy change to inlet specific enthalpy."
+        }
+      ],
+      "result": {
+        "conclusion": "Outlet specific enthalpy 75 kJ/kg."
+      },
+      "interpretation": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Outlet specific enthalpy 75 kJ/kg."
+      },
+      "limits": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Steady operation, one inlet and one outlet with equal mass flow.",
+        "Negligible kinetic and gravitational potential energy changes.",
+        "No additional electrical or chemical energy-transfer terms are present in this reduced model."
+      ]
+    },
+    {
+      "id": "math:example:flow-processes:case-3",
+      "title": "Heat 10, outward shaft work 0 kJ/kg",
+      "role": "original_guided_example",
+      "question": "Heat 10, outward shaft work 0 kJ/kg",
+      "setting": "A fictional steady stream ledger records its inlet specific enthalpy and signed heat and shaft-work transfers. The reader follows those transfers to the outlet value.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical steady one-inlet/one-outlet stream: hin=100 kJ/kg, q=10 kJ/kg positive into stream, ws=0 kJ/kg positive outward; neglect kinetic and potential energy changes."
+      ],
+      "inputs": {
+        "description": "Hypothetical steady one-inlet/one-outlet stream: hin=100 kJ/kg, q=10 kJ/kg positive into stream, ws=0 kJ/kg positive outward; neglect kinetic and potential energy changes."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta h=q-w_s=10-(0)=10",
+          "reason": "Apply the stated positive-heat-in, positive-work-out convention per unit mass."
+        },
+        {
+          "index": 2,
+          "expression": "h_{\\mathrm{out}}=100+(10)=110",
+          "reason": "Add the specific enthalpy change to inlet specific enthalpy."
+        }
+      ],
+      "result": {
+        "conclusion": "Outlet specific enthalpy 110 kJ/kg."
+      },
+      "interpretation": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Outlet specific enthalpy 110 kJ/kg."
+      },
+      "limits": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Steady operation, one inlet and one outlet with equal mass flow.",
+        "Negligible kinetic and gravitational potential energy changes.",
+        "No additional electrical or chemical energy-transfer terms are present in this reduced model."
+      ]
+    },
+    {
+      "id": "math:example:flow-processes:case-4",
+      "title": "Recover required heat transfer",
+      "role": "original_guided_example",
+      "question": "Recover required heat transfer",
+      "setting": "A fictional steady stream ledger records its inlet specific enthalpy and signed heat and shaft-work transfers. The reader follows those transfers to the outlet value.",
+      "assumptions": [
+        "Use exactly the stated case givens: Reduced steady-flow model has hin=100, hout=115 and outward shaft work ws=5 kJ/kg, with negligible kinetic and potential changes."
+      ],
+      "inputs": {
+        "description": "Reduced steady-flow model has hin=100, hout=115 and outward shaft work ws=5 kJ/kg, with negligible kinetic and potential changes."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "q=(h_{\\mathrm{out}}-h_{\\mathrm{in}})+w_s",
+          "reason": "Invert the specific-energy balance."
+        },
+        {
+          "index": 2,
+          "expression": "q=(115-100)+5=20",
+          "reason": "Add enthalpy rise and delivered work."
+        }
+      ],
+      "result": {
+        "conclusion": "Heat input 20 kJ/kg under the declared sign convention."
+      },
+      "interpretation": "The calculation gives a specific transfer, not a rate; a mass-flow rate would be needed to determine thermal power.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Heat input 20 kJ/kg under the declared sign convention."
+      },
+      "limits": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Steady operation, one inlet and one outlet with equal mass flow.",
+        "Negligible kinetic and gravitational potential energy changes.",
+        "No additional electrical or chemical energy-transfer terms are present in this reduced model."
+      ]
+    },
+    {
+      "id": "math:example:flow-processes:case-5",
+      "title": "Restore a missing kinetic-energy term",
+      "role": "original_guided_example",
+      "question": "Restore a missing kinetic-energy term",
+      "setting": "A fictional steady stream ledger records its inlet specific enthalpy and signed heat and shaft-work transfers. The reader follows those transfers to the outlet value.",
+      "assumptions": [
+        "Use exactly the stated case givens: Steady adiabatic stream with zero shaft work: speed rises from 0 to 100 m/s; potential-energy change is negligible."
+      ],
+      "inputs": {
+        "description": "Steady adiabatic stream with zero shaft work: speed rises from 0 to 100 m/s; potential-energy change is negligible."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta(v^2/2)=(100^2-0)/2=5000\\ \\mathrm{J/kg}=5\\ \\mathrm{kJ/kg}",
+          "reason": "Convert the kinetic-energy increase to the enthalpy units."
+        },
+        {
+          "index": 2,
+          "expression": "h_{\\mathrm{out}}-h_{\\mathrm{in}}=-5\\ \\mathrm{kJ/kg}",
+          "reason": "The full steady-flow energy balance requires enthalpy to supply the kinetic increase."
+        }
+      ],
+      "result": {
+        "conclusion": "Outlet enthalpy falls by 5 kJ/kg in this idealized balance."
+      },
+      "interpretation": "Ignoring kinetic energy would incorrectly predict no enthalpy change; the reduced card formula applies only when that term is negligible.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Outlet enthalpy falls by 5 kJ/kg in this idealized balance."
+      },
+      "limits": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Steady operation, one inlet and one outlet with equal mass flow.",
+        "Negligible kinetic and gravitational potential energy changes.",
+        "No additional electrical or chemical energy-transfer terms are present in this reduced model."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-flow-processes-specific-enthalpy",
+      "title": "Specific enthalpy",
+      "definition": "Enthalpy per unit mass, including the pressure-volume contribution associated with flow work.",
+      "example": "The inlet ledger assigns h=100 kJ/kg.",
+      "symbols": []
+    },
+    {
+      "id": "local-flow-processes-control-volume",
+      "title": "Control volume",
+      "definition": "A chosen spatial region across whose boundary mass and energy can pass.",
+      "example": "One steady inlet and one outlet cross the toy region.",
+      "symbols": []
+    },
+    {
+      "id": "local-flow-processes-shaft-work",
+      "title": "Shaft work",
+      "definition": "Mechanical work transfer separated from the pressure-volume flow-work contribution in a flow balance.",
+      "example": "Positive outward shaft work reduces the available stream enthalpy in the stated reduced balance.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:thermodynamic-cycles",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:flow-processes",
+    "renderer_id": "flow-processes-visual-model",
+    "renderer_version": "1",
+    "model_id": "flow-processes-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:flow-processes:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Heat 20, outward shaft work 30 kJ/kg",
+          "case-2": "Heat 0, outward shaft work 25 kJ/kg",
+          "case-3": "Heat 10, outward shaft work 0 kJ/kg",
+          "case-4": "Recover required heat transfer",
+          "case-5": "Restore a missing kinetic-energy term"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Why does energy carried by a flowing stream use enthalpy?",
+      "answer": "A steady-flow energy balance accounts for energy transported by mass as well as heat and shaft work. Flow work combines with internal energy into enthalpy; neglecting kinetic and potential changes gives a compact per-unit-mass one-inlet/one-outlet relation."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Heat 20, outward shaft work 30 kJ/kg",
+      "mapping": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "limitations": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:flow-processes:case-1"
+    },
+    {
+      "context": "Heat 0, outward shaft work 25 kJ/kg",
+      "mapping": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "limitations": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:flow-processes:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:flow-processes"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

@@ -1,0 +1,189 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:fluid-properties:case-2", "id": "math:example:fluid-properties:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:fluid-properties", "example_id": "math:example:fluid-properties:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "cb9fc70554b69bf124c300e1dcc54dca5eaed42e7b6647de3d1cd72d24c27ee9"}, "purpose": "How does one local fluid property connect pressure to volume change?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "cb9fc70554b69bf124c300e1dcc54dca5eaed42e7b6647de3d1cd72d24c27ee9", "status": "draft", "title": "Pressure increase 10 MPa", "topics": ["mathematics", "thermodynamics", "fluid properties"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Pressure increase 10 MPa
+
+Parent card: math:concept:fluid-properties; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:fluid-properties; revision 0.1.0-draft. Setting: A fictional one-liter fluid state has a supplied local compressibility. The reader converts a pressure increment into a dimensionless compression and then a volume shift. Expression: $\kappa_T=-\frac1V\left(\frac{\partial V}{\partial p}\right)_T,\qquad V\approx V_0\cdot(1-\kappa_T\Delta p)$. Conditions required for a defined value (a case may test their violation): Fixed temperature, one phase and a sufficiently small pressure change. Compressibility is treated as locally constant in the first-order approximation. The assigned positive coefficient is hypothetical property information. Scope: The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.
+
+Case unit math:example:fluid-properties:case-2. Setting: A fictional one-liter fluid state has a supplied local compressibility. The reader converts a pressure increment into a dimensionless compression and then a volume shift. Inputs: {"description": "Hypothetical small-compression isothermal model V≈V₀·(1−κₜΔp), V₀=1 L, κₜ=0.0005 MPa⁻¹, Δp=10 MPa."}. Result: {"conclusion": "Approximate volume 0.995 L."}. Limits: The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.
+
+## Complete worked case
+
+- id: math:example:fluid-properties:case-2
+- title: Pressure increase 10 MPa
+- role: original_guided_example
+- question: Pressure increase 10 MPa
+- setting: A fictional one-liter fluid state has a supplied local compressibility. The reader converts a pressure increment into a dimensionless compression and then a volume shift.
+- assumptions:
+  - Use exactly the stated case givens: Hypothetical small-compression isothermal model V≈V₀·(1−κₜΔp), V₀=1 L, κₜ=0.0005 MPa⁻¹, Δp=10 MPa.
+- inputs:
+  - description: Hypothetical small-compression isothermal model V≈V₀·(1−κₜΔp), V₀=1 L, κₜ=0.0005 MPa⁻¹, Δp=10 MPa.
+- steps:
+  - Item:
+    - index: 1
+    - expression: \kappa_T\Delta p=0.0005(10)=0.005
+    - reason: Form the small dimensionless fractional compression.
+  - Item:
+    - index: 2
+    - expression: V\approx1(1-0.005)=0.995
+    - reason: Apply the first-order volume change using the reference volume in liters.
+- result:
+  - conclusion: Approximate volume 0.995 L.
+- interpretation: Positive compressibility produces decreasing volume as pressure rises. The approximation is declared only while the fractional change remains small.
+- independent check:
+  - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+  - expected: Approximate volume 0.995 L.
+- limits: The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.
+- preset: null
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: offline author-derived; independent verification pending
+  - external source refs:
+    []
+- conditions to check:
+  - Fixed temperature, one phase and a sufficiently small pressure change.
+  - Compressibility is treated as locally constant in the first-order approximation.
+  - The assigned positive coefficient is hypothetical property information.
+
+## Written exploration recipe
+
+- component id: component:fluid-properties
+- renderer id: fluid-properties-visual-model
+- renderer version: 1
+- model id: fluid-properties-visual-model
+- model revision: 1
+- expression id: ast:fluid-properties:expression
+- interaction status: implemented
+- mode: guided
+- description: Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.
+- controls:
+  - Item:
+    - id: stage
+    - type: number
+    - default: 1
+    - min: 1
+    - max: 3
+    - step: 1
+  - Item:
+    - id: example
+    - type: enum
+    - default: case-1
+    - values:
+      - case-1
+      - case-2
+      - case-3
+      - case-4
+      - case-5
+    - value labels:
+      - case-1: Pressure increase 0 MPa
+      - case-2: Pressure increase 10 MPa
+      - case-3: Pressure increase 20 MPa
+      - case-4: Infer a small pressure increment
+      - case-5: A large extrapolation breaks the volume model
+- expected cases:
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 3
+      - example: case-1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-3
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-4
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-5
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 0
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 4
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1.5
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: true
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: null
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: true
+    - status: invalid_parameters
+- invariants:
+  - The three stages change emphasis without changing the mathematical claim.
+  - Output is lesson progress, not a mathematical result.
+- limits:
+  - The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.
+  - Navigation fixtures do not independently verify the mathematics of worked examples.
+- fallback: Read the story, formulas, five worked examples and labeled relationship list without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:local-completion:fluid-properties. [Original offline authoring: Fluid properties](). Locator: content/planning/local-physical-completion.json · fluid-properties. Verification: offline author-derived; source verification pending. Rights: Original scenarios, worked derivations and code-native diagrams. No external illustration or exercise reproduced.

@@ -1,0 +1,327 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:path-cycle:case-3", "id": "math:example:path-cycle:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:path-cycle", "example_id": "math:example:path-cycle:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "8f0401383556aa9fd42b0a71d5071ec39f24e601d9de29e58c4840f622ef2061"}, "purpose": "A courier follows links among five stations A,B,C,D,E. The only undirected edges are AB,BC,CD,DA and DE. Choose a full four-edge itinerary and reveal its integer prefix. Repeated traversals use separate numbered lanes; drawn edge lengths carry no distance or cost meaning.", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "8f0401383556aa9fd42b0a71d5071ec39f24e601d9de29e58c4840f622ef2061", "status": "draft", "title": "Repeated use of one link", "topics": ["mathematics", "discrete-computation", "modeling", "path cycle"], "type": "reference", "updated": "2026-11-11T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Repeated use of one link
+
+Parent card: math:concept:path-cycle; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:path-cycle; revision 0.1.0-draft. Setting: A courier follows links among five stations A,B,C,D,E. The only undirected edges are AB,BC,CD,DA and DE. Choose a full four-edge itinerary and reveal its integer prefix. Repeated traversals use separate numbered lanes; drawn edge lengths carry no distance or cost meaning. Expression: $W=(v_0,\ldots,v_n),\quad\{v_{i-1},v_i\}\in E,\qquad K=|\{v_0,\ldots,v_n\}|$. Conditions required for a defined value (a case may test their violation): The graph is finite, simple, undirected and unweighted; its only edges are AB,BC,CD,DA,DE. The entire selected itinerary must be a valid walk before a prefix is traced. The invalid A–C itinerary is explicitly unavailable. The prefix n is an integer from0 to4 and counts traversed edges, including repeated use. The starting vertex is visited even when n=0. A simple path uses no repeated vertex; a simple undirected cycle has at least three edges and repeats only its starting vertex. Scope: Only the stated five-vertex graph and listed itineraries are implemented. Geometry is layout, not a distance metric. Dots at integer prefixes do not describe fractional walks. Directed graphs, multigraph cycles, shortest-path costs and route enumeration require separate models.
+
+Case unit math:example:path-cycle:case-3. Setting: A courier follows links among five stations A,B,C,D,E. The only undirected edges are AB,BC,CD,DA and DE. Choose a full four-edge itinerary and reveal its integer prefix. Repeated traversals use separate numbered lanes; drawn edge lengths carry no distance or cost meaning. Inputs: {"prefix": 4, "walk": "repeating"}. Result: {"approximate": "3"}. Limits: Only the stated five-vertex graph and listed itineraries are implemented. Geometry is layout, not a distance metric. Dots at integer prefixes do not describe fractional walks. Directed graphs, multigraph cycles, shortest-path costs and route enumeration require separate models.
+
+## Complete worked case
+
+- id: math:example:path-cycle:case-3
+- title: Repeated use of one link
+- role: original_worked_derivation
+- question: Repeated use of one link
+- setting: A courier follows links among five stations A,B,C,D,E. The only undirected edges are AB,BC,CD,DA and DE. Choose a full four-edge itinerary and reveal its integer prefix. Repeated traversals use separate numbered lanes; drawn edge lengths carry no distance or cost meaning.
+- assumptions:
+  - The graph is finite, simple, undirected and unweighted; its only edges are AB,BC,CD,DA,DE.
+  - The entire selected itinerary must be a valid walk before a prefix is traced. The invalid A–C itinerary is explicitly unavailable.
+  - The prefix n is an integer from0 to4 and counts traversed edges, including repeated use. The starting vertex is visited even when n=0.
+  - A simple path uses no repeated vertex; a simple undirected cycle has at least three edges and repeats only its starting vertex.
+- inputs:
+  - prefix: 4
+  - walk: repeating
+- steps:
+  - Item:
+    - index: 1
+    - expression: n = 4; W = (A,B,A,B,C)
+    - reason: Each consecutive vertex pair must be an edge of the fixed undirected graph.
+  - Item:
+    - index: 2
+    - expression: Distinct stations = {A,B,C}; distinct edges = 2
+    - reason: A,B,A,B,C uses AB three times and BC once.
+  - Item:
+    - index: 3
+    - expression: K = 3 vertices; repeated traversals = 2
+    - reason: There are three distinct vertices, two distinct edges and two repeated traversals.
+- result:
+  - approximate: 3
+- interpretation: There are three distinct vertices, two distinct edges and two repeated traversals.
+- independent check:
+  - method: Independent adjacency-set validation of the selected vertex sequence, followed by prefix enumeration of distinct vertices and undirected edges; tools/essential_space_reference.py.
+  - expected: 3
+- limits: Only the stated five-vertex graph and listed itineraries are implemented. Geometry is layout, not a distance metric. Dots at integer prefixes do not describe fractional walks. Directed graphs, multigraph cycles, shortest-path costs and route enumeration require separate models.
+- preset:
+  - prefix: 4
+  - walk: repeating
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent review pending
+  - external source refs:
+    []
+- conditions to check:
+  - The graph is finite, simple, undirected and unweighted; its only edges are AB,BC,CD,DA,DE.
+  - The entire selected itinerary must be a valid walk before a prefix is traced. The invalid A–C itinerary is explicitly unavailable.
+  - The prefix n is an integer from0 to4 and counts traversed edges, including repeated use. The starting vertex is visited even when n=0.
+  - A simple path uses no repeated vertex; a simple undirected cycle has at least three edges and repeats only its starting vertex.
+
+## Written exploration recipe
+
+- component id: component:path-cycle
+- renderer id: path-cycle-visual-model
+- renderer version: 1
+- model id: path-cycle-visual-model
+- model revision: 1
+- expression id: ast:path-cycle:expression
+- interaction status: implemented
+- description: A walk in a graph is a vertex sequence whose consecutive vertices are joined by edges. A simple path has no repeated vertex. A closed walk returns to its first vertex; in a simple undirected graph a simple cycle has at least three edges and repeats no vertex except its start at the end. Reusing an edge or backtracking can make a closed walk fail to be a simple cycle. The model traces actual edge prefixes and counts distinct visited vertices.
+- controls:
+  - Item:
+    - id: prefix
+    - type: number
+    - default: 4
+    - min: 0
+    - max: 4
+    - step: 1
+  - Item:
+    - id: walk
+    - type: enum
+    - default: path
+    - values:
+      - path
+      - cycle
+      - repeating
+      - closed
+      - invalid
+    - value labels:
+      - path: Simple path ABCDE
+      - cycle: Simple cycle ABCDA
+      - repeating: Repeated edge ABABC
+      - closed: Closed walk ABCBA
+      - invalid: Invalid itinerary ACBDE
+- expected cases:
+  - Item:
+    - input:
+      - prefix: 0
+      - walk: path
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - prefix: 1
+      - walk: path
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - prefix: 2
+      - walk: path
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - prefix: 3
+      - walk: path
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: path
+    - status: valid
+    - output: 5
+  - Item:
+    - input:
+      - prefix: 0
+      - walk: cycle
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - prefix: 1
+      - walk: cycle
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - prefix: 2
+      - walk: cycle
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - prefix: 3
+      - walk: cycle
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: cycle
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - prefix: 0
+      - walk: repeating
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - prefix: 1
+      - walk: repeating
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - prefix: 2
+      - walk: repeating
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - prefix: 3
+      - walk: repeating
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: repeating
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - prefix: 0
+      - walk: closed
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - prefix: 1
+      - walk: closed
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - prefix: 2
+      - walk: closed
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - prefix: 3
+      - walk: closed
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: closed
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: path
+    - status: valid
+    - output: 5
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: cycle
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: repeating
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: closed
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - prefix: 0
+      - walk: path
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - prefix: -0.01
+      - walk: path
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: 4.01
+      - walk: path
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: true
+      - walk: path
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: 2
+      - walk: path
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: null
+      - walk: path
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: unknown
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: 2.5
+      - walk: path
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: 4
+      - walk: invalid
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - prefix: 2.25
+      - walk: path
+    - status: invalid_parameters
+- compute: W=(v_0,\ldots,v_n),\quad\{v_{i-1},v_i\}\in E,\qquad K=|\{v_0,\ldots,v_n\}|
+- numeric tolerance: 2e-11
+- invariants:
+  - The graph is finite, simple, undirected and unweighted; its only edges are AB,BC,CD,DA,DE.
+  - The entire selected itinerary must be a valid walk before a prefix is traced. The invalid A–C itinerary is explicitly unavailable.
+  - The prefix n is an integer from0 to4 and counts traversed edges, including repeated use. The starting vertex is visited even when n=0.
+  - A simple path uses no repeated vertex; a simple undirected cycle has at least three edges and repeats only its starting vertex.
+  - The host owns time and interpolation; the provider is deterministic and clock-free.
+  - Current and pinned quantities use the same fixed axes.
+- limits:
+  - Only the stated five-vertex graph and listed itineraries are implemented. Geometry is layout, not a distance metric. Dots at integer prefixes do not describe fractional walks. Directed graphs, multigraph cycles, shortest-path costs and route enumeration require separate models.
+- fallback: Read the five worked examples and exact stated model without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:essential-space:path-cycle. [Original offline construction: Walks, simple paths and cycles](). Locator: src/essential-space.js; tools/essential_space_reference.py. Verification: Original offline author derivation with an independent arithmetic implementation. No external source or exact-edition page was consulted; independent mathematical and teaching review remains open.. Rights: Original scenarios, worked examples and code-native graphics; no external exercise, illustration or dataset reproduced.

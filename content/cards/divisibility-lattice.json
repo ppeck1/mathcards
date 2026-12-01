@@ -1,0 +1,2352 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:divisibility-lattice",
+  "slug": "divisibility-lattice",
+  "type": "concept",
+  "title": "Divisibility: a lattice of packing sizes",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-30T00:00:00Z",
+  "review": {
+    "mathematics": "Exact exhaustive 144-pair checks against an independently enumerated Python divisor oracle; independent human review pending.",
+    "history": "No priority claim or exact-edition Grätzer page verification.",
+    "interaction": "Dedicated discrete model and connected Geometry/Graph story; browser and physical-device review pending."
+  },
+  "source_policy": "Original workshop narratives, computations and diagrams. Inspected primary sources support the underlying definitions only; independent lesson review and exact Grätzer book pages remain unverified.",
+  "aliases": [
+    "divisor lattice",
+    "packing sizes"
+  ],
+  "branches": [
+    "order-theory",
+    "number-theory",
+    "algebra"
+  ],
+  "expressive_job": [
+    "compare",
+    "relate",
+    "transform"
+  ],
+  "purpose": "How does another factor of 2 in the first tray change the largest bundle that fits both trays?",
+  "meaning": "In the divisibility lattice, the meet is the greatest common divisor and the join is the least common multiple. Taking the smaller prime exponent gives the meet; taking the larger gives the join.",
+  "prerequisites": {
+    "required": [
+      "math:concept:prime-factorization",
+      "math:concept:greatest-common-divisor"
+    ],
+    "helpful": [
+      "math:concept:meet-join",
+      "math:concept:partial-order"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple.",
+    "formal_latex": "a=2^r3^s,\\quad b=2^u3^v,\\quad a\\wedge b=\\gcd(a,b)=2^{\\min(r,u)}3^{\\min(s,v)},\\quad a\\vee b=\\operatorname{lcm}(a,b)=2^{\\max(r,u)}3^{\\max(s,v)}",
+    "signature": {
+      "r": "Power of 2 in a",
+      "s": "Power of 3 in a",
+      "u": "Power of 2 in b",
+      "v": "Power of 3 in b",
+      "a": "First tray size",
+      "b": "Second tray size",
+      "∧": "Meet under divisibility",
+      "∨": "Join under divisibility",
+      "gcd": "Greatest common divisor",
+      "lcm": "Least common multiple",
+      "min": "Smaller prime exponent",
+      "max": "Larger prime exponent"
+    },
+    "conditions": [
+      "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+    ],
+    "domain_notes": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+    "proof_status": "Author-derived finite specialization checked exhaustively with independent exact references; independent subject review remains pending.",
+    "source_refs": [
+      "source:order-structures:divisibility-lattice",
+      "source:order-structures:pixley-gcd-lcm"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Divisibility: a lattice of packing sizes",
+    "expression_latex": "a=2^r3^s,\\quad b=2^u3^v,\\quad a\\wedge b=\\gcd(a,b)=2^{\\min(r,u)}3^{\\min(s,v)},\\quad a\\vee b=\\operatorname{lcm}(a,b)=2^{\\max(r,u)}3^{\\max(s,v)}",
+    "formation_rule": "In the divisibility lattice, the meet is the greatest common divisor and the join is the least common multiple. Taking the smaller prime exponent gives the meet; taking the larger gives the join.",
+    "precedence": "Form each prime power first, multiply to get tray sizes, then apply the named lattice operation. Function parentheses specify the two routes.",
+    "symbols": [
+      {
+        "token": "r",
+        "role": "Power of 2 in a",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "s",
+        "role": "Power of 3 in a",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "u",
+        "role": "Power of 2 in b",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "v",
+        "role": "Power of 3 in b",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "a",
+        "role": "First tray size",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "b",
+        "role": "Second tray size",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "∧",
+        "role": "Meet under divisibility",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "∨",
+        "role": "Join under divisibility",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "gcd",
+        "role": "Greatest common divisor",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "lcm",
+        "role": "Least common multiple",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "min",
+        "role": "Smaller prime exponent",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      },
+      {
+        "token": "max",
+        "role": "Larger prime exponent",
+        "type": "Declared whole exponent, divisor value or named lattice operation"
+      }
+    ],
+    "ast": {
+      "id": "ast:divisibility-lattice:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:aTwos",
+          "kind": "variable",
+          "type": "Whole prime exponent",
+          "symbol": "r",
+          "scope_ref": "scope:divisibility-lattice"
+        },
+        {
+          "id": "n:aThrees",
+          "kind": "variable",
+          "type": "Whole prime exponent",
+          "symbol": "s",
+          "scope_ref": "scope:divisibility-lattice"
+        },
+        {
+          "id": "n:bTwos",
+          "kind": "variable",
+          "type": "Whole prime exponent",
+          "symbol": "u",
+          "scope_ref": "scope:divisibility-lattice"
+        },
+        {
+          "id": "n:bThrees",
+          "kind": "variable",
+          "type": "Whole prime exponent",
+          "symbol": "v",
+          "scope_ref": "scope:divisibility-lattice"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried finite-lattice rule",
+          "ref": "In the divisibility lattice, the meet is the greatest common divisor and the join is the least common multiple. Taking the smaller prime exponent gives the meet; taking the larger gives the join."
+        },
+        {
+          "id": "n:bound-aTwos",
+          "kind": "apply",
+          "type": "Positive divisor result",
+          "function": "n:rule",
+          "argument": "n:aTwos"
+        },
+        {
+          "id": "n:bound-aThrees",
+          "kind": "apply",
+          "type": "Positive divisor result",
+          "function": "n:bound-aTwos",
+          "argument": "n:aThrees"
+        },
+        {
+          "id": "n:bound-bTwos",
+          "kind": "apply",
+          "type": "Positive divisor result",
+          "function": "n:bound-aThrees",
+          "argument": "n:bTwos"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Positive divisor result",
+          "function": "n:bound-bTwos",
+          "argument": "n:bThrees"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:divisibility-lattice",
+          "kind": "modelExpression",
+          "free_variables": [
+            "r",
+            "s",
+            "u",
+            "v"
+          ],
+          "domain_condition": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "A fractional or out-of-range prime exponent",
+        "status": "unsupported parameter",
+        "reason": "The finite carrier is defined by whole prime exponents within its declared bounds."
+      }
+    ],
+    "ast_coverage": "Typed application outline for four bounded exponent inputs, not a general lattice expression interpreter.",
+    "output_symbol_bindings": {
+      "r": "aTwos",
+      "s": "aThrees",
+      "u": "bTwos",
+      "v": "bThrees",
+      "a": "a",
+      "b": "b",
+      "∧": "meet",
+      "∨": "join",
+      "gcd": "meet",
+      "lcm": "join",
+      "min": "meetTwos",
+      "max": "joinTwos"
+    }
+  },
+  "properties": [
+    {
+      "claim": "Meet and join stay inside the carrier.",
+      "conditions": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "derivation": "Both coordinatewise minima and maxima stay within the stated exponent bounds, so their products divide 72.",
+      "status": "author-derived for the finite carrier; independent mathematical review pending",
+      "example_ref": "math:example:divisibility-lattice:case-1"
+    },
+    {
+      "claim": "Divisibility differs from ordinary numerical comparison.",
+      "conditions": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "derivation": "For 8 and 9, the numerical minimum is 8 but the greatest common divisor is 1. Neither number divides the other.",
+      "status": "author-derived for the finite carrier; independent mathematical review pending",
+      "example_ref": "math:example:divisibility-lattice:case-5"
+    },
+    {
+      "claim": "The lattice is distributive.",
+      "conditions": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "derivation": "Minimum and maximum distribute coordinatewise along each prime-exponent chain. The two exponent coordinates therefore satisfy both distributive lattice identities.",
+      "status": "author-derived for the finite carrier; independent mathematical review pending",
+      "example_ref": "math:example:divisibility-lattice:case-1"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify original pages in the requested Grätzer edition before attaching book-page claims."
+    ],
+    "reader_text": "The workshop scenario and this finite diagram are original constructions. Background definitions are linked separately."
+  },
+  "connections": [
+    {
+      "target": "math:concept:greatest-common-divisor",
+      "type": "supports",
+      "conditions": "Each connected card keeps its own carrier and stated operations.",
+      "reason": "Divisibility: a lattice of packing sizes gives a finite quantitative bridge to greatest common divisor.",
+      "target_status": "available",
+      "evidence_status": "editorial bounded connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:least-common-multiple",
+      "type": "supports",
+      "conditions": "Each connected card keeps its own carrier and stated operations.",
+      "reason": "Divisibility: a lattice of packing sizes gives a finite quantitative bridge to least common multiple.",
+      "target_status": "available",
+      "evidence_status": "editorial bounded connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:prime-factorization",
+      "type": "supports",
+      "conditions": "Each connected card keeps its own carrier and stated operations.",
+      "reason": "Divisibility: a lattice of packing sizes gives a finite quantitative bridge to prime factorization.",
+      "target_status": "available",
+      "evidence_status": "editorial bounded connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:meet-join",
+      "type": "supports",
+      "conditions": "Each connected card keeps its own carrier and stated operations.",
+      "reason": "Divisibility: a lattice of packing sizes gives a finite quantitative bridge to meet join.",
+      "target_status": "available",
+      "evidence_status": "editorial bounded connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:partial-order",
+      "type": "supports",
+      "conditions": "Each connected card keeps its own carrier and stated operations.",
+      "reason": "Divisibility: a lattice of packing sizes gives a finite quantitative bridge to partial order.",
+      "target_status": "available",
+      "evidence_status": "editorial bounded connection",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:lattice-projection",
+      "type": "supports",
+      "conditions": "Each connected card keeps its own carrier and stated operations.",
+      "reason": "Divisibility: a lattice of packing sizes gives a finite quantitative bridge to lattice projection.",
+      "target_status": "available",
+      "evidence_status": "editorial bounded connection",
+      "source_refs": []
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:divisibility-lattice:case-1",
+      "title": "Shared six-part bundles",
+      "role": "applied_model",
+      "question": "How does another factor of 2 in the first tray change the largest bundle that fits both trays?",
+      "setting": "A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple.",
+      "assumptions": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ],
+      "inputs": {
+        "aTwos": 2,
+        "aThrees": 1,
+        "bTwos": 1,
+        "bThrees": 2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a = 2^2 × 3^1 = 12; b = 2^1 × 3^2 = 18",
+          "reason": "Turn the declared prime exponents into positive tray-size divisors."
+        },
+        {
+          "index": 2,
+          "expression": "gcd(a,b) = 2^min(2,1) × 3^min(1,2) = 6",
+          "reason": "Apply the named map or operation to those same values."
+        },
+        {
+          "index": 3,
+          "expression": "lcm(a,b) = 2^max(2,1) × 3^max(1,2) = 36",
+          "reason": "Compare the result in the diagram with the second route or the joined batch."
+        }
+      ],
+      "result": {
+        "exact": "6"
+      },
+      "interpretation": "Trays of 12 and 18 take bundles of 6. A batch of 36 is the first positive size that can be filled by either tray size.",
+      "independent_check": {
+        "method": "Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.",
+        "expected": "6"
+      },
+      "limits": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "preset": {
+        "aTwos": 2,
+        "aThrees": 1,
+        "bTwos": 1,
+        "bThrees": 2
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ]
+    },
+    {
+      "id": "math:example:divisibility-lattice:case-2",
+      "title": "Shared four-part bundles",
+      "role": "applied_model",
+      "question": "How does another factor of 2 in the first tray change the largest bundle that fits both trays?",
+      "setting": "A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple.",
+      "assumptions": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ],
+      "inputs": {
+        "aTwos": 3,
+        "aThrees": 0,
+        "bTwos": 2,
+        "bThrees": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a = 2^3 × 3^0 = 8; b = 2^2 × 3^1 = 12",
+          "reason": "Turn the declared prime exponents into positive tray-size divisors."
+        },
+        {
+          "index": 2,
+          "expression": "gcd(a,b) = 2^min(3,2) × 3^min(0,1) = 4",
+          "reason": "Apply the named map or operation to those same values."
+        },
+        {
+          "index": 3,
+          "expression": "lcm(a,b) = 2^max(3,2) × 3^max(0,1) = 24",
+          "reason": "Compare the result in the diagram with the second route or the joined batch."
+        }
+      ],
+      "result": {
+        "exact": "4"
+      },
+      "interpretation": "Trays of 8 and 12 share a largest bundle of 4; their first common batch is 24. Neither tray size divides the other.",
+      "independent_check": {
+        "method": "Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.",
+        "expected": "4"
+      },
+      "limits": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "preset": {
+        "aTwos": 3,
+        "aThrees": 0,
+        "bTwos": 2,
+        "bThrees": 1
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ]
+    },
+    {
+      "id": "math:example:divisibility-lattice:case-3",
+      "title": "Single-part bundles",
+      "role": "applied_model",
+      "question": "How does another factor of 2 in the first tray change the largest bundle that fits both trays?",
+      "setting": "A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple.",
+      "assumptions": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ],
+      "inputs": {
+        "aTwos": 0,
+        "aThrees": 0,
+        "bTwos": 3,
+        "bThrees": 2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a = 2^0 × 3^0 = 1; b = 2^3 × 3^2 = 72",
+          "reason": "Turn the declared prime exponents into positive tray-size divisors."
+        },
+        {
+          "index": 2,
+          "expression": "gcd(a,b) = 2^min(0,3) × 3^min(0,2) = 1",
+          "reason": "Apply the named map or operation to those same values."
+        },
+        {
+          "index": 3,
+          "expression": "lcm(a,b) = 2^max(0,3) × 3^max(0,2) = 72",
+          "reason": "Compare the result in the diagram with the second route or the joined batch."
+        }
+      ],
+      "result": {
+        "exact": "1"
+      },
+      "interpretation": "A one-part tray forces the common bundle to contain one part. The common batch is 72.",
+      "independent_check": {
+        "method": "Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.",
+        "expected": "1"
+      },
+      "limits": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "preset": {
+        "aTwos": 0,
+        "aThrees": 0,
+        "bTwos": 3,
+        "bThrees": 2
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ]
+    },
+    {
+      "id": "math:example:divisibility-lattice:case-4",
+      "title": "Equal full-batch trays",
+      "role": "applied_model",
+      "question": "How does another factor of 2 in the first tray change the largest bundle that fits both trays?",
+      "setting": "A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple.",
+      "assumptions": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ],
+      "inputs": {
+        "aTwos": 3,
+        "aThrees": 2,
+        "bTwos": 3,
+        "bThrees": 2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a = 2^3 × 3^2 = 72; b = 2^3 × 3^2 = 72",
+          "reason": "Turn the declared prime exponents into positive tray-size divisors."
+        },
+        {
+          "index": 2,
+          "expression": "gcd(a,b) = 2^min(3,3) × 3^min(2,2) = 72",
+          "reason": "Apply the named map or operation to those same values."
+        },
+        {
+          "index": 3,
+          "expression": "lcm(a,b) = 2^max(3,3) × 3^max(2,2) = 72",
+          "reason": "Compare the result in the diagram with the second route or the joined batch."
+        }
+      ],
+      "result": {
+        "exact": "72"
+      },
+      "interpretation": "Both tray sizes equal 72, so meet and join coincide. Separate colored rings retain all four roles.",
+      "independent_check": {
+        "method": "Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.",
+        "expected": "72"
+      },
+      "limits": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "preset": {
+        "aTwos": 3,
+        "aThrees": 2,
+        "bTwos": 3,
+        "bThrees": 2
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ]
+    },
+    {
+      "id": "math:example:divisibility-lattice:case-5",
+      "title": "Numerical minimum is different",
+      "role": "applied_model",
+      "question": "How does another factor of 2 in the first tray change the largest bundle that fits both trays?",
+      "setting": "A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple.",
+      "assumptions": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ],
+      "inputs": {
+        "aTwos": 0,
+        "aThrees": 2,
+        "bTwos": 3,
+        "bThrees": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a = 2^0 × 3^2 = 9; b = 2^3 × 3^0 = 8",
+          "reason": "Turn the declared prime exponents into positive tray-size divisors."
+        },
+        {
+          "index": 2,
+          "expression": "gcd(a,b) = 2^min(0,3) × 3^min(2,0) = 1",
+          "reason": "Apply the named map or operation to those same values."
+        },
+        {
+          "index": 3,
+          "expression": "lcm(a,b) = 2^max(0,3) × 3^max(2,0) = 72",
+          "reason": "Compare the result in the diagram with the second route or the joined batch."
+        }
+      ],
+      "result": {
+        "exact": "1"
+      },
+      "interpretation": "The smaller tray has 8 parts, but 8 does not divide 9. Their greatest common divisor is 1, not their numerical minimum.",
+      "independent_check": {
+        "method": "Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.",
+        "expected": "1"
+      },
+      "limits": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "preset": {
+        "aTwos": 0,
+        "aThrees": 2,
+        "bTwos": 3,
+        "bThrees": 0
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent human review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+      ]
+    }
+  ],
+  "interactive": {
+    "component_id": "component:divisibility-lattice",
+    "renderer_id": "divisibility-lattice-visual-model",
+    "renderer_version": "1",
+    "model_id": "divisibility-lattice-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:divisibility-lattice:expression",
+    "interaction_status": "implemented",
+    "description": "A workshop has 72 identical parts. One tray holds a parts; another holds b parts. A shared bundle must fit a whole number of times inside either tray. Change a prime exponent, then follow the two tray sizes to their greatest common divisor and least common multiple.",
+    "controls": [
+      {
+        "id": "aTwos",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "aThrees",
+        "type": "number",
+        "default": 1,
+        "min": 0,
+        "max": 2,
+        "step": 1
+      },
+      {
+        "id": "bTwos",
+        "type": "number",
+        "default": 1,
+        "min": 0,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "bThrees",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 2,
+        "step": 1
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 9
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 9
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 9
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 0,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 9
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 9
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 18
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 18
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 1,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 18
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 9
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 18
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 36
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 36
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 8
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 8
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 0,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 8
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 8
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 24
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 1,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 24
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 0,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 9
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 18
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 4
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 2,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 36
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 0
+        },
+        "status": "valid",
+        "output": 8
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 1
+        },
+        "status": "valid",
+        "output": 24
+      },
+      {
+        "input": {
+          "aTwos": 3,
+          "aThrees": 2,
+          "bTwos": 3,
+          "bThrees": 2
+        },
+        "status": "valid",
+        "output": 72
+      },
+      {
+        "input": {
+          "aTwos": -1,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "aTwos": 4,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 3,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 1.5,
+          "bThrees": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": -1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": true
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "aTwos": "2",
+          "aThrees": 1,
+          "bTwos": 1,
+          "bThrees": 2
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "aTwos": 2,
+          "aThrees": 1,
+          "bTwos": null,
+          "bThrees": 2
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "compute": "In the divisibility lattice, the meet is the greatest common divisor and the join is the least common multiple. Taking the smaller prime exponent gives the meet; taking the larger gives the join.",
+    "numeric_tolerance": 1e-12,
+    "invariants": [
+      "Every legal state is a pair of positive divisors of 72.",
+      "The meet divides both inputs; both inputs divide the join.",
+      "Projection commutes with both operations on every one of the 144 pairs.",
+      "Graph samples are discrete exact states; no noninteger exponent is evaluated."
+    ],
+    "limits": [
+      "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied."
+    ],
+    "fallback": "Read the selected divisor values, the worked steps, the discrete graph or the exact model-data table. Every exponent control moves only through whole legal values.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ],
+    "mode": "quantitative"
+  },
+  "prompts": [
+    {
+      "prompt": "How does another factor of 2 in the first tray change the largest bundle that fits both trays?",
+      "answer": "In the divisibility lattice, the meet is the greatest common divisor and the join is the least common multiple. Taking the smaller prime exponent gives the meet; taking the larger gives the join."
+    },
+    {
+      "prompt": "Does a higher node always mean a larger plotted distance?",
+      "answer": "No. Hasse height counts prime factors with multiplicity. Horizontal placement is an order-diagram convention, not a measurement of divisor size."
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "The full 12-node Hasse diagram shows actual divisors, prime-factor covering edges and distinct selected meet/join rings."
+    },
+    {
+      "kind": "graph",
+      "description": "Four exact dots show the primary integer result against the whole power of 2 in the first tray, with the remaining exponents fixed."
+    },
+    {
+      "kind": "substitution",
+      "description": "In the divisibility lattice, the meet is the greatest common divisor and the join is the least common multiple. Taking the smaller prime exponent gives the meet; taking the larger gives the join."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Shared six-part bundles",
+      "mapping": "Trays of 12 and 18 take bundles of 6. A batch of 36 is the first positive size that can be filled by either tray size.",
+      "limitations": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:divisibility-lattice:case-1"
+    },
+    {
+      "context": "Shared four-part bundles",
+      "mapping": "Trays of 8 and 12 share a largest bundle of 4; their first common batch is 24. Neither tray size divides the other.",
+      "limitations": "The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:divisibility-lattice:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:order-structures:divisibility-lattice",
+    "source:order-structures:pixley-gcd-lcm"
+  ],
+  "review_gaps": [
+    "Independent mathematical and teaching review.",
+    "Browser, physical-device and assistive-technology qualification.",
+    "Original-page confirmation in the requested Grätzer edition."
+  ],
+  "change_log": [
+    "Added an original finite order experiment with a shared diagram renderer, exact discrete controls and independent exhaustive references."
+  ],
+  "glossary": [
+    {
+      "id": "order-structures-divisibility-lattice-concept",
+      "title": "Divisibility: a lattice of packing sizes",
+      "definition": "In the divisibility lattice, the meet is the greatest common divisor and the join is the least common multiple. Taking the smaller prime exponent gives the meet; taking the larger gives the join.",
+      "example": "a ∧ b = gcd(a,b); a ∨ b = lcm(a,b)",
+      "symbols": []
+    },
+    {
+      "id": "order-structures-divisibility-lattice-exponent-r",
+      "title": "Power of 2 in a",
+      "definition": "Power of 2 in a is a whole prime exponent. It ranges from zero to 3. Increasing it by one multiplies its tray size by the named prime; it is not an array position.",
+      "example": "r = 2",
+      "symbols": [
+        "r"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-exponent-s",
+      "title": "Power of 3 in a",
+      "definition": "Power of 3 in a is a whole prime exponent. It ranges from zero to 2. Increasing it by one multiplies its tray size by the named prime; it is not an array position.",
+      "example": "s = 1",
+      "symbols": [
+        "s"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-exponent-u",
+      "title": "Power of 2 in b",
+      "definition": "Power of 2 in b is a whole prime exponent. It ranges from zero to 3. Increasing it by one multiplies its tray size by the named prime; it is not an array position.",
+      "example": "u = 1",
+      "symbols": [
+        "u"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-exponent-v",
+      "title": "Power of 3 in b",
+      "definition": "Power of 3 in b is a whole prime exponent. It ranges from zero to 2. Increasing it by one multiplies its tray size by the named prime; it is not an array position.",
+      "example": "v = 2",
+      "symbols": [
+        "v"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-size-a",
+      "title": "First tray size",
+      "definition": "In this card a is a positive divisor of 72 represented by the first two prime exponents. Tray sizes are counts used in a mathematical divisibility order.",
+      "example": "a = 12",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-size-b",
+      "title": "Second tray size",
+      "definition": "In this card b is a positive divisor of 72 represented by the second two prime exponents. Tray sizes are counts used in a mathematical divisibility order.",
+      "example": "b = 18",
+      "symbols": [
+        "b"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-meet",
+      "title": "Meet in the divisor lattice",
+      "definition": "The greatest common divisor is the largest positive bundle size dividing both tray sizes. Greatest refers to divisibility order; it is also the largest numerical common divisor here.",
+      "example": "gcd(12,18) = 6",
+      "symbols": [
+        "∧",
+        "gcd"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-join",
+      "title": "Join in the divisor lattice",
+      "definition": "The least common multiple is the smallest positive batch divisible by both tray sizes. It remains a divisor of 72.",
+      "example": "lcm(12,18) = 36",
+      "symbols": [
+        "∨",
+        "lcm"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-minimum",
+      "title": "Smaller prime exponent",
+      "definition": "Minimum selects the smaller of two prime exponents. Applied separately to twos and threes, it gives the greatest common divisor.",
+      "example": "min(2,1) = 1",
+      "symbols": [
+        "min"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-maximum",
+      "title": "Larger prime exponent",
+      "definition": "Maximum selects the larger of two prime exponents. Applied separately to twos and threes, it gives the least common multiple.",
+      "example": "max(2,1) = 2",
+      "symbols": [
+        "max"
+      ]
+    },
+    {
+      "id": "order-structures-divisibility-lattice-hasse",
+      "title": "Hasse diagram of divisors",
+      "definition": "A Hasse diagram draws only covering pairs in the order. In this finite carrier an upward edge multiplies by 2 or 3; height counts prime factors with multiplicity, not divisor magnitude.",
+      "example": "The upward edge from 6 to 12 multiplies by 2.",
+      "symbols": []
+    }
+  ]
+}

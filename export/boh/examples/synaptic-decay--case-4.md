@@ -1,0 +1,392 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:synaptic-decay:case-4", "id": "math:example:synaptic-decay:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:synaptic-decay", "example_id": "math:example:synaptic-decay:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f8990a64ac94e6912f93b401ddf39c13a87c8df2b2348ee6877331721c7cc3c7"}, "purpose": "Why can a fading synaptic conductance carry current in either direction?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f8990a64ac94e6912f93b401ddf39c13a87c8df2b2348ee6877331721c7cc3c7", "status": "draft", "title": "At reversal with conductance remaining", "topics": ["mathematics", "computational-neuroscience", "differential-equations", "synaptic decay"], "type": "reference", "updated": "2026-11-28T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# At reversal with conductance remaining
+
+Parent card: math:concept:synaptic-decay; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:synaptic-decay; revision 0.1.0-draft. Setting: A teaching laboratory holds a membrane voltage fixed while a stipulated synaptic conductance decays after its peak. The remaining conductance determines the current magnitude; the signed reversal-minus-held voltage sets its direction. Expression: $q=\exp(-t/\tau),\qquad g(t)=g_0q,\qquad \Delta E=E_{\mathrm{rev}}-V_{\mathrm{held}},\qquad I(t)=g(t)\Delta E,\qquad 1\,\mathrm{nS}\cdot\mathrm{mV}=1\,\mathrm{pA}$. Conditions required for a defined value (a case may test their violation): This fixed-voltage-clamp model starts at a stipulated conductance peak and uses a single exponential decay, without a rising phase, plasticity, voltage feedback or firing prediction. Time is 0–30 ms, τ is 1–12 ms, g₀ is 0–10 nS and ΔE=Erev−Vheld is −40 to 80 mV. Current is inward-positive, I=gΔE, and 1 nS·mV=1 pA. A negative current is outward; zero conductance or zero driving difference gives exactly zero current. For a nonzero peak conductance, a positive elapsed-time ratio that underflows returns precision_failure; nonzero derived conductance/current below the normal floating range also returns precision_failure. The scenario is an original constructed teaching model, not a measured synapse. Scope: This fixed-voltage-clamp model starts at a stipulated conductance peak and uses a single exponential decay, without a rising phase, plasticity, voltage feedback or firing prediction. Time is 0–30 ms, τ is 1–12 ms, g₀ is 0–10 nS and ΔE=Erev−Vheld is −40 to 80 mV. Current is inward-positive, I=gΔE, and 1 nS·mV=1 pA. A negative current is outward; zero conductance or zero driving difference gives exactly zero current. For a nonzero peak conductance, a positive elapsed-time ratio that underflows returns precision_failure; nonzero derived conductance/current below the normal floating range also returns precision_failure. The scenario is an original constructed teaching model, not a measured synapse.
+
+Case unit math:example:synaptic-decay:case-4. Setting: A teaching laboratory holds a membrane voltage fixed while a stipulated synaptic conductance decays after its peak. The remaining conductance determines the current magnitude; the signed reversal-minus-held voltage sets its direction. Inputs: {"drivingDifference": 0, "initialConductance": 10, "tau": 12, "time": 30}. Result: {"exact": "0 pA"}. Limits: Use the declared model setting.
+
+## Complete worked case
+
+- id: math:example:synaptic-decay:case-4
+- title: At reversal with conductance remaining
+- role: original_worked_derivation
+- question: At reversal with conductance remaining
+- setting: A teaching laboratory holds a membrane voltage fixed while a stipulated synaptic conductance decays after its peak. The remaining conductance determines the current magnitude; the signed reversal-minus-held voltage sets its direction.
+- assumptions:
+  - Voltage is held fixed; the reversal-minus-held difference remains 0 mV and the decay time constant remains 12 ms.
+- inputs:
+  - time: 30
+  - tau: 12
+  - initialConductance: 10
+  - drivingDifference: 0
+- steps:
+  - Item:
+    - index: 1
+    - expression: g(30)=10\exp(-2.5)\,\mathrm{nS}>0
+    - reason: The allowed trace retains a nonzero conductance.
+  - Item:
+    - index: 2
+    - expression: I(30)=g(30)\times0=0\,\mathrm{pA}
+    - reason: Reversal cancels the driving difference rather than the conductance.
+- result:
+  - exact: 0 pA
+- interpretation: The conductance bar is visible while the current mark sits exactly at zero.
+- independent check:
+  - method: Independent 400-digit Decimal exponential and arithmetic in the Python reference, evaluated from the represented inputs.
+  - expected: Reference primary output: 0.0 pA
+- limits: Use the declared model setting.
+- preset:
+  - time: 30
+  - tau: 12
+  - initialConductance: 10
+  - drivingDifference: 0
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: Author-derived with a separate high-precision calculation; independent human teaching review pending.
+  - external source refs:
+    - source:neural-dynamics:synaptic-reference
+- conditions to check:
+  - Time after the stipulated peak 30 ms is within 0–30 ms and the positive time constant 12 ms is within 1–12 ms.
+  - Peak conductance 10 nS is within 0–10 nS and the inward-positive driving difference 0 mV is within −40 to 80 mV.
+
+## Written exploration recipe
+
+- component id: component:synaptic-decay
+- renderer id: synaptic-decay-visual-model
+- renderer version: 1
+- model id: synaptic-decay-visual-model
+- model revision: 1
+- expression id: ast:synaptic-decay:expression
+- interaction status: implemented
+- description: A teaching laboratory holds a membrane voltage fixed while a stipulated synaptic conductance decays after its peak. The remaining conductance determines the current magnitude; the signed reversal-minus-held voltage sets its direction.
+- controls:
+  - Item:
+    - id: time
+    - type: number
+    - default: 3
+    - min: 0
+    - max: 30
+    - step: 0.1
+  - Item:
+    - id: tau
+    - type: number
+    - default: 3
+    - min: 1
+    - max: 12
+    - step: 0.1
+  - Item:
+    - id: initialConductance
+    - type: number
+    - default: 5
+    - min: 0
+    - max: 10
+    - step: 0.1
+  - Item:
+    - id: drivingDifference
+    - type: number
+    - default: 60
+    - min: -40
+    - max: 80
+    - step: 1
+- expected cases:
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: valid
+    - output: 110.36383235143269
+  - Item:
+    - input:
+      - time: 0
+      - tau: 12
+      - initialConductance: 10
+      - drivingDifference: 80
+    - status: valid
+    - output: 800.0
+  - Item:
+    - input:
+      - time: 2
+      - tau: 2
+      - initialConductance: 4
+      - drivingDifference: -40
+    - status: valid
+    - output: -58.86071058743077
+  - Item:
+    - input:
+      - time: 30
+      - tau: 12
+      - initialConductance: 10
+      - drivingDifference: 0
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - time: 30
+      - tau: 1
+      - initialConductance: 0
+      - drivingDifference: -40
+    - status: valid
+    - output: -0.0
+  - Item:
+    - input:
+      - time: 0
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: valid
+    - output: 300.0
+  - Item:
+    - input:
+      - time: 30
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: valid
+    - output: 0.013619978928745455
+  - Item:
+    - input:
+      - time: -1
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 31
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: true
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 2
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: null
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 1
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: valid
+    - output: 14.936120510359183
+  - Item:
+    - input:
+      - time: 3
+      - tau: 12
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: valid
+    - output: 233.64023492142147
+  - Item:
+    - input:
+      - time: 3
+      - tau: 0
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 13
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: true
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 2
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: null
+      - initialConductance: 5
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 0
+      - drivingDifference: 60
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 10
+      - drivingDifference: 60
+    - status: valid
+    - output: 220.72766470286538
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: -1
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 11
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: true
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 2
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: null
+      - drivingDifference: 60
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: -40
+    - status: valid
+    - output: -73.57588823428847
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 80
+    - status: valid
+    - output: 147.15177646857694
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: -41
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 81
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 3
+      - tau: 3
+      - initialConductance: 5
+      - drivingDifference: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - time: 30
+      - tau: 1
+      - initialConductance: 1e-300
+      - drivingDifference: 60
+    - status: precision_failure
+  - Item:
+    - input:
+      - time: 1
+      - tau: 1
+      - initialConductance: 1
+      - drivingDifference: 5e-324
+    - status: precision_failure
+  - Item:
+    - input:
+      - time: 5e-324
+      - tau: 12
+      - initialConductance: 1
+      - drivingDifference: 60
+    - status: precision_failure
+  - Item:
+    - input:
+      - time: 30
+      - tau: 1
+      - initialConductance: 0
+      - drivingDifference: 5e-324
+    - status: valid
+    - output: 0.0
+- invariants:
+  - The current and pinned scenes retain the same fixed physical axes.
+  - The time-zero value equals the stipulated initial value.
+  - The primary output agrees with the high-precision reference within the declared floating presentation.
+- limits:
+  - This fixed-voltage-clamp model starts at a stipulated conductance peak and uses a single exponential decay, without a rising phase, plasticity, voltage feedback or firing prediction. Time is 0–30 ms, τ is 1–12 ms, g₀ is 0–10 nS and ΔE=Erev−Vheld is −40 to 80 mV. Current is inward-positive, I=gΔE, and 1 nS·mV=1 pA. A negative current is outward; zero conductance or zero driving difference gives exactly zero current. For a nonzero peak conductance, a positive elapsed-time ratio that underflows returns precision_failure; nonzero derived conductance/current below the normal floating range also returns precision_failure. The scenario is an original constructed teaching model, not a measured synapse.
+- fallback: Read the physical quantities, formulas and five worked examples without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:neural-dynamics:synaptic-reference. [Neuronal Dynamics, §3.1: synaptic input](https://neuronaldynamics.epfl.ch/online/Ch3.S1.html). Locator: https://neuronaldynamics.epfl.ch/online/Ch3.S1.html. Verification: checked-online 2026-11-28 for the stated equations and sign convention only; not independent lesson review. Rights: Linked primary textbook reference; no source exercise, illustration or passage reproduced.
+
+- Source ID: source:neural-dynamics:synaptic-decay. [Original lesson: Synaptic decay: conductance and signed current](). Locator: content/cards/synaptic-decay.json. Verification: unverified-offline. Rights: Original constructed laboratory scenarios, calculations and code-native diagrams. No textbook exercise, figure or chapter text reproduced.

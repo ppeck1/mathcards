@@ -1,0 +1,688 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:cardinality",
+  "slug": "cardinality",
+  "type": "concept",
+  "title": "Cardinality",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "cardinality"
+  ],
+  "branches": [
+    "logic"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "When do two collections have the same size even if their members look different?",
+  "meaning": "Two sets have the same cardinality when a bijection matches every member of one to exactly one member of the other. For finite sets this agrees with ordinary counting. Infinite sets require the matching definition: a proper subset can have the same cardinality as its parent.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:set",
+      "math:concept:function"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A workshop assigns one locker to every participant. Check both that nobody shares a locker and that every locker is used before calling the two collections equally large.",
+    "formal_latex": "|A|=|B|\\iff\\text{there exists a bijection }f:A\\to B",
+    "signature": {
+      "|A|": "cardinality of set A, not absolute value of a real number",
+      "|B|": "cardinality of set B",
+      "A": "first set in a matching problem",
+      "B": "second set",
+      "f": "proposed matching function",
+      "\\mathbb N": "nonnegative integers in this card",
+      "E": "set of nonnegative even integers",
+      "n": "nonnegative integer index",
+      "\\mathcal P(A)": "set of all subsets of A",
+      "A\\times B": "Cartesian product of A and B, consisting of ordered pairs",
+      "f^{-1}": "inverse of the specifically bijective matching"
+    },
+    "conditions": [
+      "Sets have distinct elements and ignore repeated listing.",
+      "A bijection is both one-to-one and onto.",
+      "The convention here is N={0,1,2,...}.",
+      "Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset."
+    ],
+    "domain_notes": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:cardinality"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Cardinality",
+    "expression_latex": "|A|=|B|\\iff\\text{there exists a bijection }f:A\\to B",
+    "formation_rule": "Two sets have the same cardinality when a bijection matches every member of one to exactly one member of the other. For finite sets this agrees with ordinary counting. Infinite sets require the matching definition: a proper subset can have the same cardinality as its parent.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "|A|",
+        "role": "cardinality of set A, not absolute value of a real number",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "|B|",
+        "role": "cardinality of set B",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A",
+        "role": "first set in a matching problem",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "B",
+        "role": "second set",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "f",
+        "role": "proposed matching function",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathbb N",
+        "role": "nonnegative integers in this card",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "E",
+        "role": "set of nonnegative even integers",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "nonnegative integer index",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathcal P(A)",
+        "role": "set of all subsets of A",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A\\times B",
+        "role": "Cartesian product of A and B, consisting of ordered pairs",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "f^{-1}",
+        "role": "inverse of the specifically bijective matching",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:cardinality:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "|A|=|B|\\iff\\text{there exists a bijection }f:A\\to B",
+          "scope_ref": "scope:cardinality"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:cardinality",
+          "kind": "guidedConcept",
+          "domain_condition": "Sets have distinct elements and ignore repeated listing. A bijection is both one-to-one and onto. The convention here is N={0,1,2,...}. Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+  },
+  "properties": [
+    {
+      "claim": "Three participants are assigned three different lockers.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Sets have distinct elements and ignore repeated listing. A bijection is both one-to-one and onto. The convention here is N={0,1,2,...}. Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset.",
+      "derivation": "f(a)=1,\\quad f(b)=2,\\quad f(c)=3"
+    },
+    {
+      "claim": "Every participant has one image and every locker is used once.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Sets have distinct elements and ignore repeated listing. A bijection is both one-to-one and onto. The convention here is N={0,1,2,...}. Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset.",
+      "derivation": "f:\\{a,b,c\\}\\to\\{1,2,3\\}\\text{ is bijective}"
+    },
+    {
+      "claim": "The same three pairings count either side.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Sets have distinct elements and ignore repeated listing. A bijection is both one-to-one and onto. The convention here is N={0,1,2,...}. Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset.",
+      "derivation": "|\\{a,b,c\\}|=|\\{1,2,3\\}|=3"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:cardinality:case-1",
+      "title": "Three different labels",
+      "role": "original_guided_example",
+      "question": "Three different labels",
+      "setting": "A workshop assigns one locker to every participant. Check both that nobody shares a locker and that every locker is used before calling the two collections equally large.",
+      "assumptions": [
+        "Use exactly the stated case givens: Match {a,b,c} to {1,2,3} by a->1,b->2,c->3."
+      ],
+      "inputs": {
+        "description": "Match {a,b,c} to {1,2,3} by a->1,b->2,c->3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f(a)=1,\\quad f(b)=2,\\quad f(c)=3",
+          "reason": "Check injectivity and surjectivity."
+        },
+        {
+          "index": 2,
+          "expression": "|\\{a,b,c\\}|=3=|\\{1,2,3\\}|",
+          "reason": "All elements participate in exactly one pair."
+        }
+      ],
+      "result": {
+        "conclusion": "|\\{a,b,c\\}|=3=|\\{1,2,3\\}|"
+      },
+      "interpretation": "All elements participate in exactly one pair.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|\\{a,b,c\\}|=3=|\\{1,2,3\\}|"
+      },
+      "limits": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Sets have distinct elements and ignore repeated listing.",
+        "A bijection is both one-to-one and onto.",
+        "The convention here is N={0,1,2,...}.",
+        "Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset."
+      ]
+    },
+    {
+      "id": "math:example:cardinality:case-2",
+      "title": "A finite mismatch",
+      "role": "original_guided_example",
+      "question": "A finite mismatch",
+      "setting": "A workshop assigns one locker to every participant. Check both that nobody shares a locker and that every locker is used before calling the two collections equally large.",
+      "assumptions": [
+        "Use exactly the stated case givens: Match a set with three members into a set with two members."
+      ],
+      "inputs": {
+        "description": "Match a set with three members into a set with two members."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "3>2",
+          "reason": "Use the finite pigeonhole count."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{no bijection exists}",
+          "reason": "An injective assignment would require three distinct images, but only two are available."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{no bijection exists}"
+      },
+      "interpretation": "An injective assignment would require three distinct images, but only two are available.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{no bijection exists}"
+      },
+      "limits": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Sets have distinct elements and ignore repeated listing.",
+        "A bijection is both one-to-one and onto.",
+        "The convention here is N={0,1,2,...}.",
+        "Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset."
+      ]
+    },
+    {
+      "id": "math:example:cardinality:case-3",
+      "title": "Same infinite cardinality",
+      "role": "original_guided_example",
+      "question": "Same infinite cardinality",
+      "setting": "A workshop assigns one locker to every participant. Check both that nobody shares a locker and that every locker is used before calling the two collections equally large.",
+      "assumptions": [
+        "Use exactly the stated case givens: Let E={0,2,4,...}; define f(n)=2n on N."
+      ],
+      "inputs": {
+        "description": "Let E={0,2,4,...}; define f(n)=2n on N."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f(n)=2n,\\quad f^{-1}(2n)=n",
+          "reason": "Check the inverse on the stated codomain."
+        },
+        {
+          "index": 2,
+          "expression": "|E|=|\\mathbb N|",
+          "reason": "Every even integer has exactly one nonnegative integer preimage, even though E is a proper subset."
+        }
+      ],
+      "result": {
+        "conclusion": "|E|=|\\mathbb N|"
+      },
+      "interpretation": "Every even integer has exactly one nonnegative integer preimage, even though E is a proper subset.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|E|=|\\mathbb N|"
+      },
+      "limits": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Sets have distinct elements and ignore repeated listing.",
+        "A bijection is both one-to-one and onto.",
+        "The convention here is N={0,1,2,...}.",
+        "Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset."
+      ]
+    },
+    {
+      "id": "math:example:cardinality:case-4",
+      "title": "Independent choices multiply",
+      "role": "original_guided_example",
+      "question": "Independent choices multiply",
+      "setting": "A workshop assigns one locker to every participant. Check both that nobody shares a locker and that every locker is used before calling the two collections equally large.",
+      "assumptions": [
+        "Use exactly the stated case givens: A={red,blue}, B={small,medium,large}."
+      ],
+      "inputs": {
+        "description": "A={red,blue}, B={small,medium,large}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "|A\\times B|=2\\cdot3",
+          "reason": "Count all ordered pairs."
+        },
+        {
+          "index": 2,
+          "expression": "|A\\times B|=6",
+          "reason": "Each first-coordinate choice has three second-coordinate partners."
+        }
+      ],
+      "result": {
+        "conclusion": "|A\\times B|=6"
+      },
+      "interpretation": "Each first-coordinate choice has three second-coordinate partners.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|A\\times B|=6"
+      },
+      "limits": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Sets have distinct elements and ignore repeated listing.",
+        "A bijection is both one-to-one and onto.",
+        "The convention here is N={0,1,2,...}.",
+        "Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset."
+      ]
+    },
+    {
+      "id": "math:example:cardinality:case-5",
+      "title": "Selections become elements",
+      "role": "original_guided_example",
+      "question": "Selections become elements",
+      "setting": "A workshop assigns one locker to every participant. Check both that nobody shares a locker and that every locker is used before calling the two collections equally large.",
+      "assumptions": [
+        "Use exactly the stated case givens: A has three distinct elements."
+      ],
+      "inputs": {
+        "description": "A has three distinct elements."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "|\\mathcal P(A)|=2\\cdot2\\cdot2",
+          "reason": "Count the binary membership choices."
+        },
+        {
+          "index": 2,
+          "expression": "|\\mathcal P(A)|=8",
+          "reason": "Each original member is included or excluded independently."
+        }
+      ],
+      "result": {
+        "conclusion": "|\\mathcal P(A)|=8"
+      },
+      "interpretation": "Each original member is included or excluded independently.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|\\mathcal P(A)|=8"
+      },
+      "limits": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Sets have distinct elements and ignore repeated listing.",
+        "A bijection is both one-to-one and onto.",
+        "The convention here is N={0,1,2,...}.",
+        "Finite counting rules must not be used to rule out bijections between an infinite set and a proper subset."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-preparation-cardinality-equinumerous-sets",
+      "title": "Equinumerous sets",
+      "definition": "Sets admitting a bijection between them.",
+      "example": "Three participant labels and three locker numbers are equinumerous.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-cardinality-bijection",
+      "title": "Bijection",
+      "definition": "A function that is both injective and surjective.",
+      "example": "n maps to 2n bijectively from nonnegative integers to nonnegative even integers.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-cardinality-finite-cardinality",
+      "title": "Finite cardinality",
+      "definition": "The number of distinct elements in a finite set.",
+      "example": "The three-element set has cardinality three.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-cardinality-pigeonhole-principle",
+      "title": "Pigeonhole principle",
+      "definition": "The finite fact that a function from more objects to fewer boxes cannot be injective.",
+      "example": "Three participants cannot occupy two lockers without a shared locker.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:set",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:function",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:cardinality",
+    "renderer_id": "cardinality-visual-model",
+    "renderer_version": "1",
+    "model_id": "cardinality-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:cardinality:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Three different labels",
+          "case-2": "A finite mismatch",
+          "case-3": "Same infinite cardinality",
+          "case-4": "Independent choices multiply",
+          "case-5": "Selections become elements"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When do two collections have the same size even if their members look different?",
+      "answer": "Two sets have the same cardinality when a bijection matches every member of one to exactly one member of the other. For finite sets this agrees with ordinary counting. Infinite sets require the matching definition: a proper subset can have the same cardinality as its parent."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Three different labels",
+      "mapping": "All elements participate in exactly one pair.",
+      "limitations": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:cardinality:case-1"
+    },
+    {
+      "context": "A finite mismatch",
+      "mapping": "An injective assignment would require three distinct images, but only two are available.",
+      "limitations": "The examples do not identify all infinite cardinals or justify arithmetic on infinity as an ordinary real number.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:cardinality:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:cardinality"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

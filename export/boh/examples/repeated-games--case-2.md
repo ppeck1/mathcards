@@ -1,0 +1,364 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:repeated-games:case-2", "id": "math:example:repeated-games:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:repeated-games", "example_id": "math:example:repeated-games:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e5f5b4ac49e039c6063c29d640d8cb609baff74f2b5d68eec4f69bdba5bab3ad"}, "purpose": "Can one missed contribution keep echoing?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e5f5b4ac49e039c6063c29d640d8cb609baff74f2b5d68eec4f69bdba5bab3ad", "status": "draft", "title": "Mutual contribution accumulates shared reward", "topics": ["mathematics", "game-theory", "dynamics", "sequences", "repeated game", "repeated games", "tit for tat", "opponent trigger", "discounted game"], "type": "reference", "updated": "2026-11-13T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Mutual contribution accumulates shared reward
+
+Parent card: math:concept:repeated-games; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:repeated-games; revision 0.1.0-draft. Setting: Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both3 for contributing, both1 for skipping, and5 to a lone skipper while the contributor gets0. Select response rules and optionally flip A’s action once. Observe how later choices respond, then discount later scores. Expression: $\begin{gathered}G_A(N)=\sum_{t=1}^{N}\delta^{t-1}u_A(t),\qquad G_B(N)=\sum_{t=1}^{N}\delta^{t-1}u_B(t),\\u_{A,N}=u_A(N),\quad u_{B,N}=u_B(N),\qquad 0\le\delta\le0.95.\end{gathered}$. Conditions required for a defined value (a case may test their violation): The original stage table is CC=(3,3), CD=(0,5), DC=(5,0), DD=(1,1). These are stipulated payoff points for Contribute C and Skip D, not measured garden outcomes. Both current intended actions use the same completed actual history. Tit for tat starts with C and then copies the opponent’s previous actual action. Always-contribute and always-skip ignore history. The declared grim opponent-trigger variant cooperates until the opponent has actually used D once, then intends D forever. Its own isolated forced flip alone does not trigger that player. The one-time selector m flips only A’s intended action in that round;0 disables it. The flip is deterministic and the other player can react only in a later round. N is the observed prefix 1–24. Discount δ lies from 0 to 0.95; the first weight is 1 even at δ=0. Scores are finite unnormalized cumulative sums. Choosing a larger prefix appends behavior without changing earlier decisions. Scope: This is an observed window of four prescribed strategies, not a strategically announced finite horizon or an infinite-horizon equilibrium calculation. A high score or sustained contribution in this trace does not establish a Nash or subgame-perfect equilibrium. The two players’ payoffs are not zero-sum. The explicit action flip is not a sampled error rate or a learning mechanism.
+
+Case unit math:example:repeated-games:case-2. Setting: Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both3 for contributing, both1 for skipping, and5 to a lone skipper while the contributor gets0. Select response rules and optionally flip A’s action once. Observe how later choices respond, then discount later scores. Inputs: {"N": 8, "\\delta": 0.9, "\\sigma_A": "Always contribute", "\\sigma_B": "Always contribute", "m": 0}. Result: {"approximate": 17.0859837}. Limits: This is an observed window of four prescribed strategies, not a strategically announced finite horizon or an infinite-horizon equilibrium calculation. A high score or sustained contribution in this trace does not establish a Nash or subgame-perfect equilibrium. The two players’ payoffs are not zero-sum. The explicit action flip is not a sampled error rate or a learning mechanism.
+
+## Complete worked case
+
+- id: math:example:repeated-games:case-2
+- title: Mutual contribution accumulates shared reward
+- role: applied_model
+- question: Can one missed contribution keep echoing?
+- setting: Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both3 for contributing, both1 for skipping, and5 to a lone skipper while the contributor gets0. Select response rules and optionally flip A’s action once. Observe how later choices respond, then discount later scores.
+- assumptions:
+  - The original stage table is CC=(3,3), CD=(0,5), DC=(5,0), DD=(1,1). These are stipulated payoff points for Contribute C and Skip D, not measured garden outcomes.
+  - Both current intended actions use the same completed actual history. Tit for tat starts with C and then copies the opponent’s previous actual action. Always-contribute and always-skip ignore history.
+- inputs:
+  - \sigma A: Always contribute
+  - \sigma B: Always contribute
+  - N: 8
+  - \delta: 0.9
+  - m: 0
+- steps:
+  - Item:
+    - index: 1
+    - expression: u_A(t)\in\{0,1,3,5\}
+    - reason: Use both current actions, chosen from the same completed history, to read the declared table.
+  - Item:
+    - index: 2
+    - expression: G_A(N)=\sum_{t=1}^{N}\delta^{t-1}u_A(t)
+    - reason: Weight and add exactly the observed stage payoffs.
+  - Item:
+    - index: 3
+    - expression: G_A(8)\approx17.0859837
+    - reason: Read the finite discounted score; it is not an equilibrium value.
+- result:
+  - approximate: 17.0859837
+- interpretation: With no lapse and two always-contribute rules, each round adds the same three-point stage reward with a successively smaller future weight.
+- independent check:
+  - method: Independent Python simultaneous-history prefix simulation and weighted sum.
+  - expected: A payoff 17.0859837 points.
+- limits: This is an observed window of four prescribed strategies, not a strategically announced finite horizon or an infinite-horizon equilibrium calculation. A high score or sustained contribution in this trace does not establish a Nash or subgame-perfect equilibrium. The two players’ payoffs are not zero-sum. The explicit action flip is not a sampled error rate or a learning mechanism.
+- preset:
+  - strategyA: cooperate
+  - strategyB: cooperate
+  - rounds: 8
+  - discount: 0.9
+  - mistakeAt: 0
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: Author-derived with independent numerical oracle; independent human review pending.
+  - external source refs:
+    []
+- conditions to check:
+  - The original stage table is CC=(3,3), CD=(0,5), DC=(5,0), DD=(1,1). These are stipulated payoff points for Contribute C and Skip D, not measured garden outcomes.
+  - Both current intended actions use the same completed actual history. Tit for tat starts with C and then copies the opponent’s previous actual action. Always-contribute and always-skip ignore history.
+
+## Written exploration recipe
+
+- component id: component:repeated-games
+- renderer id: repeated-games-visual-model
+- renderer version: 1
+- model id: repeated-games-visual-model
+- model revision: 1
+- expression id: ast:repeated-games:expression
+- interaction status: implemented
+- description: A repeated-game strategy can use earlier observed actions to choose its next action. This original garden-work simulation compares four prescribed rules under simultaneous decisions, one optional explicit A action flip, and a finite observed prefix. Each stage payoff receives a discount weight before being added to the displayed total. The trace illustrates conditional responses; it is not a repeated-equilibrium solver and the observation count is not an announced terminal horizon.
+- compute: \begin{gathered}G_A(N)=\sum_{t=1}^{N}\delta^{t-1}u_A(t),\qquad G_B(N)=\sum_{t=1}^{N}\delta^{t-1}u_B(t),\\u_{A,N}=u_A(N),\quad u_{B,N}=u_B(N),\qquad 0\le\delta\le0.95.\end{gathered}
+- numeric tolerance: 1e-12
+- invariants:
+  - Both current decisions use the same completed actual history.
+  - A larger observation count preserves the earlier action prefix.
+  - The displayed score is the sum of observed weighted stage payoffs.
+- limits:
+  - This is an observed window of four prescribed strategies, not a strategically announced finite horizon or an infinite-horizon equilibrium calculation. A high score or sustained contribution in this trace does not establish a Nash or subgame-perfect equilibrium. The two players’ payoffs are not zero-sum. The explicit action flip is not a sampled error rate or a learning mechanism.
+- fallback: Read the fixed payoff table, five worked cases and searchable definitions.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+- mode: quantitative
+- controls:
+  - Item:
+    - id: strategyA
+    - type: enum
+    - default: tit-for-tat
+    - values:
+      - cooperate
+      - defect
+      - tit-for-tat
+      - grim-trigger
+    - value labels:
+      - cooperate: Always contribute
+      - defect: Always skip
+      - tit-for-tat: Tit for tat
+      - grim-trigger: Grim: opponent trigger
+  - Item:
+    - id: strategyB
+    - type: enum
+    - default: tit-for-tat
+    - values:
+      - cooperate
+      - defect
+      - tit-for-tat
+      - grim-trigger
+    - value labels:
+      - cooperate: Always contribute
+      - defect: Always skip
+      - tit-for-tat: Tit for tat
+      - grim-trigger: Grim: opponent trigger
+  - Item:
+    - id: rounds
+    - type: number
+    - default: 8
+    - min: 1
+    - max: 24
+    - step: 1
+  - Item:
+    - id: discount
+    - type: number
+    - default: 0.9
+    - min: 0
+    - max: 0.95
+    - step: 0.01
+  - Item:
+    - id: mistakeAt
+    - type: number
+    - default: 3
+    - min: 0
+    - max: 24
+    - step: 1
+- expected cases:
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 8
+      - discount: 0.9
+      - mistakeAt: 3
+    - status: valid
+    - output: 15.687705
+  - Item:
+    - input:
+      - strategyA: cooperate
+      - strategyB: cooperate
+      - rounds: 8
+      - discount: 0.9
+      - mistakeAt: 0
+    - status: valid
+    - output: 17.0859837
+  - Item:
+    - input:
+      - strategyA: defect
+      - strategyB: cooperate
+      - rounds: 6
+      - discount: 0.8
+      - mistakeAt: 0
+    - status: valid
+    - output: 18.4464
+  - Item:
+    - input:
+      - strategyA: grim-trigger
+      - strategyB: grim-trigger
+      - rounds: 8
+      - discount: 0.9
+      - mistakeAt: 3
+    - status: valid
+    - output: 12.0063279
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 6
+      - discount: 0
+      - mistakeAt: 1
+    - status: valid
+    - output: 5
+  - Item:
+    - input:
+      - strategyA: defect
+      - strategyB: defect
+      - rounds: 24
+      - discount: 0.95
+      - mistakeAt: 0
+    - status: valid
+    - output: 14.160219513224545
+  - Item:
+    - input:
+      - strategyA: cooperate
+      - strategyB: cooperate
+      - rounds: 1
+      - discount: 0.95
+      - mistakeAt: 24
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - strategyA: defect
+      - strategyB: tit-for-tat
+      - rounds: 4
+      - discount: 0.9
+      - mistakeAt: 0
+    - status: valid
+    - output: 7.439
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: defect
+      - rounds: 4
+      - discount: 0.9
+      - mistakeAt: 0
+    - status: valid
+    - output: 2.439
+  - Item:
+    - input:
+      - strategyA: grim-trigger
+      - strategyB: cooperate
+      - rounds: 24
+      - discount: 0.95
+      - mistakeAt: 1
+    - status: valid
+    - output: 44.48065853967364
+  - Item:
+    - input:
+      - strategyA: cooperate
+      - strategyB: grim-trigger
+      - rounds: 6
+      - discount: 0.9
+      - mistakeAt: 1
+    - status: valid
+    - output: 5
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 24
+      - discount: 0.95
+      - mistakeAt: 24
+    - status: valid
+    - output: 43.09537227512369
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 2
+      - discount: 0.95
+      - mistakeAt: 3
+    - status: valid
+    - output: 5.85
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 1
+      - discount: 0
+      - mistakeAt: 1
+    - status: valid
+    - output: 5
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 24
+      - discount: 0
+      - mistakeAt: 0
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - strategyA: grim-trigger
+      - strategyB: grim-trigger
+      - rounds: 24
+      - discount: 0
+      - mistakeAt: 24
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - strategyA: cooperate
+      - strategyB: defect
+      - rounds: 1
+      - discount: 0.5
+      - mistakeAt: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - strategyA: cooperate
+      - strategyB: defect
+      - rounds: 24
+      - discount: 0.95
+      - mistakeAt: 24
+    - status: valid
+    - output: 0.3073568677250239
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 0
+      - discount: 0.9
+      - mistakeAt: 3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 1.5
+      - discount: 0.9
+      - mistakeAt: 3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 8
+      - discount: 1
+      - mistakeAt: 3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: tit-for-tat
+      - rounds: 8
+      - discount: 0.9
+      - mistakeAt: -1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - strategyA: random
+      - strategyB: tit-for-tat
+      - rounds: 8
+      - discount: 0.9
+      - mistakeAt: 3
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - strategyA: tit-for-tat
+      - strategyB: null
+      - rounds: 8
+      - discount: 0.9
+      - mistakeAt: 3
+    - status: invalid_parameters
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:strategy:mit-repeated. [MIT14.15 · Alexander Wolitzky, Lecture19: Repeated games](https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec19.pdf). Locator: PDFpages5–8: history-dependent simultaneous choices, discounting, and the difference between known finite horizons and continuing play.. Verification: Primary teaching source checked in this session; no claim that the original sandbox payoff numbers occur in that source.. Rights: Original explanatory prose; no exercise or diagram reproduced.
+
+- Source ID: source:strategy:axelrod-hamilton. [Axelrod and Hamilton · The Evolution of Cooperation,1981](https://websites.umich.edu/~axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf). Locator: Printedpage1393: cooperate first, then follow the opponent’s previous move; repeated payoff weights.. Verification: Primary article checked in this session for the tit-for-tat rule, not used as empirical validation of the garden model.. Rights: Brief original paraphrase; no article text or figures reproduced.
+
+- Source ID: source:strategy:opponent-trigger. [Powers, Shoham and Vu · A general criterion and an algorithmic framework for learning in multi-agent systems,2006](https://ai.stanford.edu/~shoham/www%20papers/Criteria_Journal_20060407.pdf). Locator: Printedpage9, PDFindex8: an opponent cooperates until the agent defects once, then defects forever. This supports the declared opponent-only variant.. Verification: Primary paper checked in this session for the opponent-trigger response convention.. Rights: Brief factual paraphrase only.
+
+- Source ID: source:strategy:original-repeated. [Original repeated garden-work game](). Locator: content/cards/repeated-games.json; src/strategic-games.js. Original game matrix, worked stories, formulas and code-native visuals.. Verification: Original stipulated model with independent numerical fixtures; independent mathematical and teaching review pending.. Rights: Original work; no copied media or transcript.

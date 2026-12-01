@@ -501,3 +501,57 @@ test('discrete sweeps retain a continuous clock while publishing only legal stat
     host.pause();const timeline=h.surface.querySelector('.timeline input');timeline.value='39';timeline.oninput();assert.equal(host.getParameters().q,7);timeline.value='100';timeline.oninput();assert.equal(host.getParameters().q,13);assert.ok(seen.length>10);
   }finally{host?.destroy();h.restore();Object.defineProperty(globalThis,'performance',descriptor);}
 });
+
+
+test('a containing workspace receives scoped painted values without owning model state', () => {
+  const h = harness(true), paints = [];
+  let host;
+  try {
+    host = Playground.mount(h.root, {slug:'static-test',parameters:h.parameters,onPaint:frame=>paints.push(frame)});
+    assert.ok(paints.length);
+    let frame=paints.at(-1);
+    assert.equal(frame.stage,h.surface.querySelector('.visual-stage'));
+    assert.equal(frame.slot,'static-slot');
+    assert.equal(frame.view,'geometry');
+    assert.equal(frame.result.output,4);
+    frame.parameters.q=99;
+    assert.equal(h.parameters.q,2,'Paint observers receive a parameter copy.');
+    host.applyParameters({q:3},{immediate:true});
+    frame=paints.at(-1);
+    assert.equal(frame.parameters.q,3);
+    assert.equal(frame.result.output,9);
+    assert.equal(frame.settled,true);
+    host.destroy();host=null;
+    const final=paints.length;
+    for(const callback of h.frames)callback(100);
+    assert.equal(paints.length,final,'Disposed hosts cannot repaint the shared workspace.');
+  } finally {host?.destroy();h.restore();}
+});
+
+
+test('invalid edits cannot create a comparison snapshot that blocks workspace switching', () => {
+  const h=harness(true);let host;
+  try {
+    host=Playground.mount(h.root,{slug:'static-test',parameters:h.parameters});
+    h.parameters.q=NaN;host.redraw();
+    h.surface.querySelector('.pin-toggle').onclick();
+    assert.equal(host.getBaseline(),null);
+    assert.equal(host.getViewState().baseline,null);
+    assert.match(h.surface.querySelector('.lab-status').textContent,/supported inputs/);
+  } finally {host?.destroy();h.restore();}
+});
+
+
+test('one shared host supplies the same complete graph context to its renderer and paint observer',()=>{
+  const contexts=[],paints=[],peer=Object.freeze({q:4});
+  const h=harness(true,{defaultView:'graph',views:[{id:'graph',label:'Graph',render:(parameters,context)=>{contexts.push(context);return '<svg><title>Graph '+parameters.q+'</title></svg>';}}]});
+  let host;
+  try {
+    host=Playground.mount(h.root,{slug:'static-test',parameters:h.parameters,graphPeers:frame=>[Object.freeze({...frame.parameters}),peer],onPaint:frame=>paints.push(frame)});
+    assert.deepEqual(contexts.at(-1).graphPeers,[{q:2},{q:4}]);
+    assert.equal(paints.at(-1).graphPeers,contexts.at(-1).graphPeers);
+    assert.deepEqual(paints.at(-1).graphReference,contexts.at(-1).reference);
+    host.applyParameters({q:3},{immediate:true});
+    assert.deepEqual(contexts.at(-1).graphPeers,[{q:3},{q:4}]);assert.equal(peer.q,4);
+  } finally {host?.destroy();h.restore();}
+});

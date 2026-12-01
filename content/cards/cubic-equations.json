@@ -1,0 +1,615 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:cubic-equations",
+  "slug": "cubic-equations",
+  "type": "concept",
+  "title": "Cubic equations",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "cubic equations"
+  ],
+  "branches": [
+    "algebra"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can factoring reveal the roots and repeated roots of a cubic?",
+  "meaning": "A cubic polynomial has degree three. Special cubics can be solved by factoring into linear and quadratic factors. Over the complex numbers its roots number three when multiplicity is counted, but its distinct real roots need not number three.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:algebraic-symbolism",
+      "math:concept:roots"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A calibration discrepancy is modeled by x cubed minus x. Finding every zero identifies all settings where the discrepancy vanishes, rather than only the first setting spotted on a graph.",
+    "formal_latex": "x^3-x=x(x-1)(x+1)",
+    "signature": {
+      "x": "real variable unless a complex root is explicitly named"
+    },
+    "conditions": [
+      "The leading cubic coefficient is nonzero.",
+      "The worked solutions list real roots unless stated otherwise.",
+      "Repeated roots count multiple times only when multiplicity is requested."
+    ],
+    "domain_notes": "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:cubic-equations"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Cubic equations",
+    "expression_latex": "x^3-x=x(x-1)(x+1)",
+    "formation_rule": "A cubic polynomial has degree three. Special cubics can be solved by factoring into linear and quadratic factors. Over the complex numbers its roots number three when multiplicity is counted, but its distinct real roots need not number three.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "x",
+        "role": "real variable unless a complex root is explicitly named",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:cubic-equations:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "x^3-x=x(x-1)(x+1)",
+          "scope_ref": "scope:cubic-equations"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:cubic-equations",
+          "kind": "guidedConcept",
+          "domain_condition": "The leading cubic coefficient is nonzero. The worked solutions list real roots unless stated otherwise. Repeated roots count multiple times only when multiplicity is requested."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "The largest nonzero exponent is three.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The leading cubic coefficient is nonzero. The worked solutions list real roots unless stated otherwise. Repeated roots count multiple times only when multiplicity is requested.",
+      "derivation": "p(x)=x^3-x"
+    },
+    {
+      "claim": "First extract x, then factor the difference of squares.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The leading cubic coefficient is nonzero. The worked solutions list real roots unless stated otherwise. Repeated roots count multiple times only when multiplicity is requested.",
+      "derivation": "p(x)=x(x^2-1)=x(x-1)(x+1)"
+    },
+    {
+      "claim": "Each zero factor provides a root.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The leading cubic coefficient is nonzero. The worked solutions list real roots unless stated otherwise. Repeated roots count multiple times only when multiplicity is requested.",
+      "derivation": "p(x)=0\\iff x\\in\\{-1,0,1\\}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:cubic-equations:case-1",
+      "title": "Three distinct real zeros",
+      "role": "original_guided_example",
+      "question": "Three distinct real zeros",
+      "setting": "A calibration discrepancy is modeled by x cubed minus x. Finding every zero identifies all settings where the discrepancy vanishes, rather than only the first setting spotted on a graph.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x cubed minus x = 0."
+      ],
+      "inputs": {
+        "description": "Solve x cubed minus x = 0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x^3-x=x(x-1)(x+1)",
+          "reason": "Factor and apply the zero-product property."
+        },
+        {
+          "index": 2,
+          "expression": "x\\in\\{-1,0,1\\}",
+          "reason": "The cubic has three distinct real roots."
+        }
+      ],
+      "result": {
+        "conclusion": "x\\in\\{-1,0,1\\}"
+      },
+      "interpretation": "The cubic has three distinct real roots.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x\\in\\{-1,0,1\\}"
+      },
+      "limits": "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The leading cubic coefficient is nonzero.",
+        "The worked solutions list real roots unless stated otherwise.",
+        "Repeated roots count multiple times only when multiplicity is requested."
+      ]
+    },
+    {
+      "id": "math:example:cubic-equations:case-2",
+      "title": "A difference of cubes",
+      "role": "original_guided_example",
+      "question": "A difference of cubes",
+      "setting": "A calibration discrepancy is modeled by x cubed minus x. Finding every zero identifies all settings where the discrepancy vanishes, rather than only the first setting spotted on a graph.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x cubed minus 8 = 0 over the reals."
+      ],
+      "inputs": {
+        "description": "Solve x cubed minus 8 = 0 over the reals."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x^3-8=(x-2)(x^2+2x+4),\\quad x^2+2x+4=(x+1)^2+3",
+          "reason": "Factor the cube difference and complete the square."
+        },
+        {
+          "index": 2,
+          "expression": "x=2",
+          "reason": "The quadratic factor is positive for real x."
+        }
+      ],
+      "result": {
+        "conclusion": "x=2"
+      },
+      "interpretation": "The quadratic factor is positive for real x.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x=2"
+      },
+      "limits": "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The leading cubic coefficient is nonzero.",
+        "The worked solutions list real roots unless stated otherwise.",
+        "Repeated roots count multiple times only when multiplicity is requested."
+      ]
+    },
+    {
+      "id": "math:example:cubic-equations:case-3",
+      "title": "A triple root",
+      "role": "original_guided_example",
+      "question": "A triple root",
+      "setting": "A calibration discrepancy is modeled by x cubed minus x. Finding every zero identifies all settings where the discrepancy vanishes, rather than only the first setting spotted on a graph.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x cubed - 3x squared + 3x - 1 = 0."
+      ],
+      "inputs": {
+        "description": "Solve x cubed - 3x squared + 3x - 1 = 0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x^3-3x^2+3x-1=(x-1)^3",
+          "reason": "Recognize the binomial cube."
+        },
+        {
+          "index": 2,
+          "expression": "x=1\\quad\\text{with multiplicity }3",
+          "reason": "Three factors can correspond to one distinct value."
+        }
+      ],
+      "result": {
+        "conclusion": "x=1\\quad\\text{with multiplicity }3"
+      },
+      "interpretation": "Three factors can correspond to one distinct value.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x=1\\quad\\text{with multiplicity }3"
+      },
+      "limits": "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The leading cubic coefficient is nonzero.",
+        "The worked solutions list real roots unless stated otherwise.",
+        "Repeated roots count multiple times only when multiplicity is requested."
+      ]
+    },
+    {
+      "id": "math:example:cubic-equations:case-4",
+      "title": "Only one real root",
+      "role": "original_guided_example",
+      "question": "Only one real root",
+      "setting": "A calibration discrepancy is modeled by x cubed minus x. Finding every zero identifies all settings where the discrepancy vanishes, rather than only the first setting spotted on a graph.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x cubed plus x = 0 over the reals."
+      ],
+      "inputs": {
+        "description": "Solve x cubed plus x = 0 over the reals."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x^3+x=x(x^2+1),\\quad x^2+1>0",
+          "reason": "Use positivity of the quadratic factor."
+        },
+        {
+          "index": 2,
+          "expression": "x=0",
+          "reason": "The other two complex roots are outside this real solution set."
+        }
+      ],
+      "result": {
+        "conclusion": "x=0"
+      },
+      "interpretation": "The other two complex roots are outside this real solution set.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x=0"
+      },
+      "limits": "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The leading cubic coefficient is nonzero.",
+        "The worked solutions list real roots unless stated otherwise.",
+        "Repeated roots count multiple times only when multiplicity is requested."
+      ]
+    },
+    {
+      "id": "math:example:cubic-equations:case-5",
+      "title": "One double and one simple root",
+      "role": "original_guided_example",
+      "question": "One double and one simple root",
+      "setting": "A calibration discrepancy is modeled by x cubed minus x. Finding every zero identifies all settings where the discrepancy vanishes, rather than only the first setting spotted on a graph.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x cubed - 3x + 2 = 0."
+      ],
+      "inputs": {
+        "description": "Solve x cubed - 3x + 2 = 0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x^3-3x+2=(x-1)^2(x+2)",
+          "reason": "Expand the proposed factorization to check it."
+        },
+        {
+          "index": 2,
+          "expression": "x=1\\text{ twice},\\quad x=-2\\text{ once}",
+          "reason": "The factor exponents record the multiplicities."
+        }
+      ],
+      "result": {
+        "conclusion": "x=1\\text{ twice},\\quad x=-2\\text{ once}"
+      },
+      "interpretation": "The factor exponents record the multiplicities.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x=1\\text{ twice},\\quad x=-2\\text{ once}"
+      },
+      "limits": "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The leading cubic coefficient is nonzero.",
+        "The worked solutions list real roots unless stated otherwise.",
+        "Repeated roots count multiple times only when multiplicity is requested."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-cubic-equations-cubic-polynomial",
+      "title": "Cubic polynomial",
+      "definition": "A polynomial whose highest nonzero degree is three.",
+      "example": "x cubed minus x is cubic.",
+      "symbols": []
+    },
+    {
+      "id": "local-cubic-equations-simple-root",
+      "title": "Simple root",
+      "definition": "A root whose linear factor occurs once.",
+      "example": "Minus two is a simple root of (x - 1) squared times (x + 2).",
+      "symbols": []
+    },
+    {
+      "id": "local-cubic-equations-zero-product-property",
+      "title": "Zero-product property",
+      "definition": "Over the reals or a field, a product is zero only if at least one factor is zero.",
+      "example": "x(x - 1) = 0 gives x = 0 or x = 1.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:algebraic-symbolism",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:roots",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:cubic-equations",
+    "renderer_id": "cubic-equations-visual-model",
+    "renderer_version": "1",
+    "model_id": "cubic-equations-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:cubic-equations:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Three distinct real zeros",
+          "case-2": "A difference of cubes",
+          "case-3": "A triple root",
+          "case-4": "Only one real root",
+          "case-5": "One double and one simple root"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can factoring reveal the roots and repeated roots of a cubic?",
+      "answer": "A cubic polynomial has degree three. Special cubics can be solved by factoring into linear and quadratic factors. Over the complex numbers its roots number three when multiplicity is counted, but its distinct real roots need not number three."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Three distinct real zeros",
+      "mapping": "The cubic has three distinct real roots.",
+      "limitations": "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:cubic-equations:case-1"
+    },
+    {
+      "context": "A difference of cubes",
+      "mapping": "The quadratic factor is positive for real x.",
+      "limitations": "These factorizable examples do not derive a general cubic formula or guarantee that every cubic has three real roots.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:cubic-equations:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:cubic-equations"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

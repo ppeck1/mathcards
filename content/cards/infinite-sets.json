@@ -1,0 +1,700 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:infinite-sets",
+  "slug": "infinite-sets",
+  "type": "concept",
+  "title": "Infinite sets",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "infinite sets"
+  ],
+  "branches": [
+    "logic"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can an infinite collection match a proper part of itself, yet still have larger collections above it?",
+  "meaning": "Explicit bijections show that the nonnegative integers, their even subset, and all integers are countably infinite. Infinity is not one universal size: Cantor’s diagonal argument shows that no function from a set onto its power set can exist. These are statements about sets and maps rather than real-number limits.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:cardinality",
+      "math:concept:quantifier"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "An endless numbered locker row is reindexed to accommodate different labels. A separate collection of every possible locker selection cannot be exhausted by assigning one selection to each locker.",
+    "formal_latex": "f:\\mathbb N\\to\\mathcal P(\\mathbb N),\\quad D=\\{n\\in\\mathbb N:n\\notin f(n)\\}\\implies D\\notin\\{f(n):n\\in\\mathbb N\\}",
+    "signature": {
+      "\\mathbb N": "nonnegative integers {0,1,2,...}",
+      "\\mathbb Z": "all integers",
+      "\\mathcal P(\\mathbb N)": "set of all subsets of N",
+      "f": "candidate map from N into its power set in the diagonal argument; separately an explicitly defined reindexing in examples",
+      "g": "explicit enumeration of all integers",
+      "D": "diagonal subset of N constructed from a candidate list f",
+      "n": "nonnegative integer index",
+      "k": "positive integer in the enumeration formula",
+      "M": "arbitrary nonnegative integer proposed as a last natural number",
+      "\\aleph_0": "cardinality of a countably infinite set",
+      "m": "hypothesized list index in the diagonal proof; positive target index in the explicitly separate shift example",
+      "f^{-1}": "inverse of an explicitly bijective reindexing in the first two examples",
+      "\\aleph": "aleph cardinal symbol; its zero subscript names countably infinite cardinality"
+    },
+    "conditions": [
+      "The convention N includes zero.",
+      "Every stated bijection has an explicit source and codomain.",
+      "The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image.",
+      "No finite initial segment is the entire set N."
+    ],
+    "domain_notes": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:infinite-sets"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Infinite sets",
+    "expression_latex": "f:\\mathbb N\\to\\mathcal P(\\mathbb N),\\quad D=\\{n\\in\\mathbb N:n\\notin f(n)\\}\\implies D\\notin\\{f(n):n\\in\\mathbb N\\}",
+    "formation_rule": "Explicit bijections show that the nonnegative integers, their even subset, and all integers are countably infinite. Infinity is not one universal size: Cantor’s diagonal argument shows that no function from a set onto its power set can exist. These are statements about sets and maps rather than real-number limits.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\mathbb N",
+        "role": "nonnegative integers {0,1,2,...}",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathbb Z",
+        "role": "all integers",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathcal P(\\mathbb N)",
+        "role": "set of all subsets of N",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "f",
+        "role": "candidate map from N into its power set in the diagonal argument; separately an explicitly defined reindexing in examples",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "g",
+        "role": "explicit enumeration of all integers",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "D",
+        "role": "diagonal subset of N constructed from a candidate list f",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "nonnegative integer index",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "k",
+        "role": "positive integer in the enumeration formula",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "M",
+        "role": "arbitrary nonnegative integer proposed as a last natural number",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\aleph_0",
+        "role": "cardinality of a countably infinite set",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "m",
+        "role": "hypothesized list index in the diagonal proof; positive target index in the explicitly separate shift example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "f^{-1}",
+        "role": "inverse of an explicitly bijective reindexing in the first two examples",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\aleph",
+        "role": "aleph cardinal symbol; its zero subscript names countably infinite cardinality",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:infinite-sets:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "f:\\mathbb N\\to\\mathcal P(\\mathbb N),\\quad D=\\{n\\in\\mathbb N:n\\notin f(n)\\}\\implies D\\notin\\{f(n):n\\in\\mathbb N\\}",
+          "scope_ref": "scope:infinite-sets"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:infinite-sets",
+          "kind": "guidedConcept",
+          "domain_condition": "The convention N includes zero. Every stated bijection has an explicit source and codomain. The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image. No finite initial segment is the entire set N."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+  },
+  "properties": [
+    {
+      "claim": "Doubling maps N bijectively onto its even subset.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The convention N includes zero. Every stated bijection has an explicit source and codomain. The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image. No finite initial segment is the entire set N.",
+      "derivation": "n\\longmapsto2n"
+    },
+    {
+      "claim": "A proposed list f of every subset has one subset that disagrees with each listed entry at its own index.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The convention N includes zero. Every stated bijection has an explicit source and codomain. The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image. No finite initial segment is the entire set N.",
+      "derivation": "D=\\{n:n\\notin f(n)\\}"
+    },
+    {
+      "claim": "If D were f(m), membership of m would contradict itself.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The convention N includes zero. Every stated bijection has an explicit source and codomain. The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image. No finite initial segment is the entire set N.",
+      "derivation": "D=f(m)\\implies(m\\in D\\iff m\\notin D)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:infinite-sets:case-1",
+      "title": "Only even lockers",
+      "role": "original_guided_example",
+      "question": "Only even lockers",
+      "setting": "An endless numbered locker row is reindexed to accommodate different labels. A separate collection of every possible locker selection cannot be exhausted by assigning one selection to each locker.",
+      "assumptions": [
+        "Use exactly the stated case givens: Map n to 2n from N to {0,2,4,...}."
+      ],
+      "inputs": {
+        "description": "Map n to 2n from N to {0,2,4,...}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f(n)=2n,\\quad f^{-1}(2n)=n",
+          "reason": "Verify both directions of the explicit matching."
+        },
+        {
+          "index": 2,
+          "expression": "|\\{0,2,4,\\ldots\\}|=\\aleph_0",
+          "reason": "A proper subset of this infinite set has the same cardinality."
+        }
+      ],
+      "result": {
+        "conclusion": "|\\{0,2,4,\\ldots\\}|=\\aleph_0"
+      },
+      "interpretation": "A proper subset of this infinite set has the same cardinality.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|\\{0,2,4,\\ldots\\}|=\\aleph_0"
+      },
+      "limits": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The convention N includes zero.",
+        "Every stated bijection has an explicit source and codomain.",
+        "The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image.",
+        "No finite initial segment is the entire set N."
+      ]
+    },
+    {
+      "id": "math:example:infinite-sets:case-2",
+      "title": "Leave the first locker free",
+      "role": "original_guided_example",
+      "question": "Leave the first locker free",
+      "setting": "An endless numbered locker row is reindexed to accommodate different labels. A separate collection of every possible locker selection cannot be exhausted by assigning one selection to each locker.",
+      "assumptions": [
+        "Use exactly the stated case givens: Map n to n+1 from N onto {1,2,3,...}."
+      ],
+      "inputs": {
+        "description": "Map n to n+1 from N onto {1,2,3,...}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f(n)=n+1,\\quad f^{-1}(m)=m-1\\quad(m\\ge1)",
+          "reason": "Check the codomain and inverse."
+        },
+        {
+          "index": 2,
+          "expression": "|\\{1,2,3,\\ldots\\}|=\\aleph_0",
+          "reason": "Every positive index is reached once while index zero is omitted."
+        }
+      ],
+      "result": {
+        "conclusion": "|\\{1,2,3,\\ldots\\}|=\\aleph_0"
+      },
+      "interpretation": "Every positive index is reached once while index zero is omitted.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "|\\{1,2,3,\\ldots\\}|=\\aleph_0"
+      },
+      "limits": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The convention N includes zero.",
+        "Every stated bijection has an explicit source and codomain.",
+        "The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image.",
+        "No finite initial segment is the entire set N."
+      ]
+    },
+    {
+      "id": "math:example:infinite-sets:case-3",
+      "title": "Include negative labels",
+      "role": "original_guided_example",
+      "question": "Include negative labels",
+      "setting": "An endless numbered locker row is reindexed to accommodate different labels. A separate collection of every possible locker selection cannot be exhausted by assigning one selection to each locker.",
+      "assumptions": [
+        "Use exactly the stated case givens: Enumerate Z by g(0)=0, g(2k-1)=k, g(2k)=-k for k>=1."
+      ],
+      "inputs": {
+        "description": "Enumerate Z by g(0)=0, g(2k-1)=k, g(2k)=-k for k>=1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0,1,-1,2,-2,3,-3,\\ldots",
+          "reason": "Separate the zero, odd-index, and positive even-index cases."
+        },
+        {
+          "index": 2,
+          "expression": "g:\\mathbb N\\to\\mathbb Z\\text{ is bijective}",
+          "reason": "Every positive, negative, and zero integer occurs exactly once."
+        }
+      ],
+      "result": {
+        "conclusion": "g:\\mathbb N\\to\\mathbb Z\\text{ is bijective}"
+      },
+      "interpretation": "Every positive, negative, and zero integer occurs exactly once.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "g:\\mathbb N\\to\\mathbb Z\\text{ is bijective}"
+      },
+      "limits": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The convention N includes zero.",
+        "Every stated bijection has an explicit source and codomain.",
+        "The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image.",
+        "No finite initial segment is the entire set N."
+      ]
+    },
+    {
+      "id": "math:example:infinite-sets:case-4",
+      "title": "No final natural index",
+      "role": "original_guided_example",
+      "question": "No final natural index",
+      "setting": "An endless numbered locker row is reindexed to accommodate different labels. A separate collection of every possible locker selection cannot be exhausted by assigning one selection to each locker.",
+      "assumptions": [
+        "Use exactly the stated case givens: Suppose M is a proposed largest member of N."
+      ],
+      "inputs": {
+        "description": "Suppose M is a proposed largest member of N."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "M+1\\in\\mathbb N,\\quad M+1>M",
+          "reason": "Construct a larger allowed integer."
+        },
+        {
+          "index": 2,
+          "expression": "\\mathbb N\\text{ has no largest element}",
+          "reason": "This explicit successor argument rules out every proposed final index."
+        }
+      ],
+      "result": {
+        "conclusion": "\\mathbb N\\text{ has no largest element}"
+      },
+      "interpretation": "This explicit successor argument rules out every proposed final index.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\mathbb N\\text{ has no largest element}"
+      },
+      "limits": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The convention N includes zero.",
+        "Every stated bijection has an explicit source and codomain.",
+        "The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image.",
+        "No finite initial segment is the entire set N."
+      ]
+    },
+    {
+      "id": "math:example:infinite-sets:case-5",
+      "title": "Every list of subsets misses one",
+      "role": "original_guided_example",
+      "question": "Every list of subsets misses one",
+      "setting": "An endless numbered locker row is reindexed to accommodate different labels. A separate collection of every possible locker selection cannot be exhausted by assigning one selection to each locker.",
+      "assumptions": [
+        "Use exactly the stated case givens: Take any total f:N->P(N) and construct D={n:n is not in f(n)}."
+      ],
+      "inputs": {
+        "description": "Take any total f:N->P(N) and construct D={n:n is not in f(n)}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "D=f(m)\\implies(m\\in D\\iff m\\notin f(m)\\iff m\\notin D)",
+          "reason": "Test the diagonal subset against its hypothesized list position."
+        },
+        {
+          "index": 2,
+          "expression": "D\\notin\\{f(n):n\\in\\mathbb N\\}",
+          "reason": "The contradiction rules out surjectivity for every candidate list, not only a finite prefix."
+        }
+      ],
+      "result": {
+        "conclusion": "D\\notin\\{f(n):n\\in\\mathbb N\\}"
+      },
+      "interpretation": "The contradiction rules out surjectivity for every candidate list, not only a finite prefix.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "D\\notin\\{f(n):n\\in\\mathbb N\\}"
+      },
+      "limits": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The convention N includes zero.",
+        "Every stated bijection has an explicit source and codomain.",
+        "The diagonal argument assumes a proposed total map into the power set and constructs a subset missing from its image.",
+        "No finite initial segment is the entire set N."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-preparation-infinite-sets-countably-infinite",
+      "title": "Countably infinite",
+      "definition": "In bijection with the nonnegative integers.",
+      "example": "All integers are countably infinite by the explicit alternating enumeration.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-infinite-sets-reindexing",
+      "title": "Reindexing",
+      "definition": "A change of labels specified by a map, with its bijection properties checked when required.",
+      "example": "Doubling reindexes all nonnegative integers as even integers.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-infinite-sets-diagonal-subset",
+      "title": "Diagonal subset",
+      "definition": "The subset constructed to disagree with the nth listed subset about membership of n.",
+      "example": "D contains n precisely when f(n) does not.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-infinite-sets-cantor-power-set-obstruction",
+      "title": "Cantor power-set obstruction",
+      "definition": "The fact that no set can map onto its entire power set, established by a diagonal subset.",
+      "example": "No enumeration by N includes every subset of N.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:cardinality",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:quantifier",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:infinite-sets",
+    "renderer_id": "infinite-sets-visual-model",
+    "renderer_version": "1",
+    "model_id": "infinite-sets-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:infinite-sets:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Only even lockers",
+          "case-2": "Leave the first locker free",
+          "case-3": "Include negative labels",
+          "case-4": "No final natural index",
+          "case-5": "Every list of subsets misses one"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can an infinite collection match a proper part of itself, yet still have larger collections above it?",
+      "answer": "Explicit bijections show that the nonnegative integers, their even subset, and all integers are countably infinite. Infinity is not one universal size: Cantor’s diagonal argument shows that no function from a set onto its power set can exist. These are statements about sets and maps rather than real-number limits."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Only even lockers",
+      "mapping": "A proper subset of this infinite set has the same cardinality.",
+      "limitations": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:infinite-sets:case-1"
+    },
+    {
+      "context": "Leave the first locker free",
+      "mapping": "Every positive index is reached once while index zero is omitted.",
+      "limitations": "The diagonal proof concerns power sets, not the convergence of real sequences. No classification of all infinite cardinalities or unsupported equivalence between distinct foundational definitions is claimed.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:infinite-sets:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:infinite-sets"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

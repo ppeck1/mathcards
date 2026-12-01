@@ -104,6 +104,46 @@ def checks(card, schema, source_ids, known):
     return errors
 
 def compute(model,p):
+    from local_completion_reference import compute as guide_compute
+    guide = guide_compute(model, p)
+    if guide is not NotImplemented:
+        return guide
+    from essential_number_reference import compute as essentialnumber_compute
+    from essential_space_reference import compute as essentialspace_compute
+    from essential_change_reference import compute as essentialchange_compute
+    from measurement_geometry_reference import compute as measurementgeometry_compute
+    from measurement_models_reference import compute as measurementmodels_compute
+    from duel_reference import compute as duel_compute
+    from strategy_reference import compute as strategy_compute
+    from thermal_dynamics_reference import compute as thermal_dynamics_compute
+    from neural_dynamics_reference import compute as neural_dynamics_compute
+    from order_structures_reference import compute as order_structures_compute
+    from statistical_physics_reference import compute as statistical_physics_compute
+    from systems_reference import compute as systems_compute
+    from inference_reference import compute as inference_compute
+    from number_foundation_reference import compute as number_compute
+    from spatial_foundation_reference import compute as spatial_compute
+    from dynamics_extension_reference import compute as dynamics_compute
+    from algebra_extension_reference import compute as algebra_compute
+    from algorithm_extension_reference import compute as algorithm_compute
+    from distribution_extension_reference import compute as distribution_compute
+    from analysis_extension_reference import compute as analysis_compute
+    from discrete_extension_reference import compute as discrete_compute
+    from estimation_extension_reference import compute as estimation_compute
+    from sampling_extension_reference import compute as sampling_compute
+    from design_extension_reference import compute as design_compute
+    from comparison_extension_reference import compute as comparison_compute
+    from number_extension_reference import compute as number_extension_compute
+    from geometry_extension_reference import compute as geometry_extension_compute
+    from number_insight_reference import compute as number_insight_compute
+    from plane_geometry_reference import compute as plane_geometry_compute
+    from spatial_insight_reference import compute as spatial_insight_compute
+    from neural_bridge_reference import compute as neural_bridge_compute
+    from information_bridge_reference import compute as information_bridge_compute
+    from physics_bridge_reference import compute as physics_bridge_compute
+    for oracle in (order_structures_compute, statistical_physics_compute, thermal_dynamics_compute, neural_dynamics_compute, strategy_compute, duel_compute, measurementgeometry_compute, measurementmodels_compute, essentialnumber_compute, essentialspace_compute, essentialchange_compute, systems_compute, inference_compute, number_compute, spatial_compute, dynamics_compute, algebra_compute, algorithm_compute, distribution_compute, analysis_compute, discrete_compute, estimation_compute, sampling_compute, design_compute, comparison_compute, number_extension_compute, geometry_extension_compute, number_insight_compute, plane_geometry_compute, spatial_insight_compute, neural_bridge_compute, information_bridge_compute, physics_bridge_compute):
+        result=oracle(model,p)
+        if result is not None and result is not NotImplemented:return result
     if model=='turing-machine-visual-model':
         if set(p)!={'steps','word'} or type(p['word']) is not str or p['word'] not in {'0101','1011','1111','0000'} or type(p['steps']) not in (int,float) or not math.isfinite(p['steps']) or not 0<=p['steps']<=10 or p['steps']!=int(p['steps']):
             return {'status':'invalid_parameters'}
@@ -611,7 +651,8 @@ def main():
                     for x in v:yield from strings(x)
             for value in strings(card):assert value in raw,(card['id'],value)
     print(json.dumps({'schema':'JSON Schema 2020-12','cards':len(cards),'leaf_examples':len(leaves),
-                      'numeric_cases':cases,'negative_contract_mutations':negative_checks,
+                      'numeric_cases':sum(len(c['interactive']['expected_cases']) for c in cards if c['interactive'].get('mode')!='guided'),
+                      'guided_navigation_cases':sum(len(c['interactive']['expected_cases']) for c in cards if c['interactive'].get('mode')=='guided'), 'total_contract_cases':cases,'negative_contract_mutations':negative_checks,
                       'planned_inventory_entries':len(coverage),'export_documents':ma['document_count'],
                       'deterministic_export':True,'full_string_payload_preserved':True,
                       'limits':'No TeX rendering, UI, theorem/history review or BOH runtime check.'},indent=2))

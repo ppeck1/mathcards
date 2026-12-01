@@ -10,6 +10,7 @@ const cards=fs.readdirSync(new URL('../content/cards/',import.meta.url)).filter(
 const sources=read('../content/sources.json').sources;
 const model=Atlas.create({cards,sources});
 const copy=value=>structuredClone(value);
+const geometryAttributes=html=>[...html.matchAll(/\b(?:x|y|cx|cy|r|x1|x2|y1|y2|d|viewBox|points|transform|width|height)="([^"]*)"/g)].map(match=>match[1]).join(' ');
 const ids=new Set(cards.map(card=>card.id));
 
 test('atlas loads offline without a document, clocks, model evaluation or browser storage',()=>{
@@ -53,7 +54,7 @@ test('field filtering lists exactly the matching concepts and preserves cross-fi
     const options=[...choose.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
     assert.deepEqual(options,expected.map(node=>node.slug));
     assert.match(html,new RegExp('data-atlas-field="'+field.id+'" aria-pressed="true"'));
-    assert.doesNotMatch(html,/NaN|Infinity/);
+    assert.doesNotMatch(geometryAttributes(html),/NaN|Infinity/);
   }
   assert.equal(model.markup({field:'invented'}),model.markup({field:'all'}));
 });
@@ -162,8 +163,9 @@ test('mount filters, selects a neighbor across fields, handles keyboard map acti
   assert.ok(host.focused.includes('[data-atlas-choice]'));
   const filter=actionTarget({'data-atlas-field':'discrete'});
   host.listeners.get('click')({type:'click',target:filter,detail:1,preventDefault(){}});
-  assert.deepEqual(view.getState(),{selectedSlug:'computational-complexity',field:'discrete'});
-  assert.equal(selected.at(-1),'computational-complexity','A field-driven selection updates the shared selection/URL callback');
+  const firstDiscrete=model.nodes.find(node=>node.fields.includes('discrete')).slug;
+  assert.deepEqual(view.getState(),{selectedSlug:firstDiscrete,field:'discrete'});
+  assert.equal(selected.at(-1),firstDiscrete,'A field-driven selection updates the shared selection/URL callback');
   const event={target:{value:'graph-theory',matches:selector=>selector==='[data-atlas-choice]'}};
   host.listeners.get('change')(event);
   assert.equal(view.select('unknown'),false);assert.equal(view.filter('unknown'),false);

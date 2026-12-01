@@ -1,0 +1,2032 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:lattice-projection", "id": "math:concept:lattice-projection", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:lattice-projection", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ae50e537f2c696cf64979f3774e8f2dc8e3385247b4ee3a76c7e40c75be4635c"}, "purpose": "How does the power of 2 in the first tray change its simplified label and the common label?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ae50e537f2c696cf64979f3774e8f2dc8e3385247b4ee3a76c7e40c75be4635c", "status": "draft", "title": "A lattice projection that keeps the twos", "topics": ["mathematics", "order-theory", "number-theory", "algebra", "power-of-two projection", "coordinate lattice map"], "type": "reference", "updated": "2026-11-30T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# A lattice projection that keeps the twos
+
+Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
+
+Definition unit math:concept:lattice-projection; revision 0.1.0-draft. Setting: The workshop adds a simplified label to every tray size. It keeps the power-of-two part and removes the power-of-three part. A 12-part tray and a 4-part tray therefore get the same label. Follow the common bundle before and after labeling; check the batch-size join as well. Expression: $\phi(d)=2^{\nu_2(d)},\quad \phi(2^r3^s)=2^r,\quad \phi(a\wedge b)=\phi(a)\wedge\phi(b),\quad \phi(a\vee b)=\phi(a)\vee\phi(b)$. Conditions required for a defined value (a case may test their violation): The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied. Scope: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+
+## Schema Version
+
+0.1.0
+
+## Id
+
+math:concept:lattice-projection
+
+## Slug
+
+lattice-projection
+
+## Type
+
+concept
+
+## Title
+
+A lattice projection that keeps the twos
+
+## Revision
+
+0.1.0-draft
+
+## Publication Status
+
+draft
+
+## Updated
+
+2026-11-30T00:00:00Z
+
+## Review
+
+- mathematics: Exact exhaustive 144-pair checks against an independently enumerated Python divisor oracle; independent human review pending.
+- history: No priority claim or exact-edition Grätzer page verification.
+- interaction: Dedicated discrete model and connected Geometry/Graph story; browser and physical-device review pending.
+
+## Source Policy
+
+Original workshop narratives, computations and diagrams. Inspected primary sources support the underlying definitions only; independent lesson review and exact Grätzer book pages remain unverified.
+
+## Aliases
+
+- power-of-two projection
+- coordinate lattice map
+
+## Branches
+
+- order-theory
+- number-theory
+- algebra
+
+## Expressive Job
+
+- compare
+- relate
+- transform
+
+## Purpose
+
+How does the power of 2 in the first tray change its simplified label and the common label?
+
+## Meaning
+
+This coordinate projection is a lattice homomorphism: it preserves greatest common divisors and least common multiples. Its fibers group three source values under each power-of-two label, so preserving the lattice operations does not preserve every distinction.
+
+## Prerequisites
+
+- required:
+  - math:concept:prime-factorization
+  - math:concept:divisibility-lattice
+- helpful:
+  - math:concept:meet-join
+  - math:concept:partial-order
+- depth:
+  []
+
+## Definition
+
+- setting: The workshop adds a simplified label to every tray size. It keeps the power-of-two part and removes the power-of-three part. A 12-part tray and a 4-part tray therefore get the same label. Follow the common bundle before and after labeling; check the batch-size join as well.
+- formal latex: \phi(d)=2^{\nu_2(d)},\quad \phi(2^r3^s)=2^r,\quad \phi(a\wedge b)=\phi(a)\wedge\phi(b),\quad \phi(a\vee b)=\phi(a)\vee\phi(b)
+- signature:
+  - r: Power of 2 in a
+  - s: Power of 3 in a
+  - u: Power of 2 in b
+  - v: Power of 3 in b
+  - a: First tray size
+  - b: Second tray size
+  - ∧: Meet under divisibility
+  - ∨: Join under divisibility
+  - gcd: Greatest common divisor
+  - lcm: Least common multiple
+  - min: Smaller prime exponent
+  - max: Larger prime exponent
+  - φ: Power-of-two lattice projection
+  - ν₂: Exponent of prime 2
+  - d: A divisor being projected
+- conditions:
+  - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- domain notes: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- proof status: Author-derived finite specialization checked exhaustively with independent exact references; independent subject review remains pending.
+- source refs:
+  - source:order-structures:lattice-projection
+  - source:order-structures:pixley-gcd-lcm
+  - source:order-structures:mathlib-projection
+
+## Grammar
+
+- pronunciation: A lattice projection that keeps the twos
+- expression latex: \phi(d)=2^{\nu_2(d)},\quad \phi(2^r3^s)=2^r,\quad \phi(a\wedge b)=\phi(a)\wedge\phi(b),\quad \phi(a\vee b)=\phi(a)\vee\phi(b)
+- formation rule: This coordinate projection is a lattice homomorphism: it preserves greatest common divisors and least common multiples. Its fibers group three source values under each power-of-two label, so preserving the lattice operations does not preserve every distinction.
+- precedence: Form each prime power first, multiply to get tray sizes, then apply the named lattice operation. Function parentheses specify the two routes.
+- symbols:
+  - Item:
+    - token: r
+    - role: Power of 2 in a
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: s
+    - role: Power of 3 in a
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: u
+    - role: Power of 2 in b
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: v
+    - role: Power of 3 in b
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: a
+    - role: First tray size
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: b
+    - role: Second tray size
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: ∧
+    - role: Meet under divisibility
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: ∨
+    - role: Join under divisibility
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: gcd
+    - role: Greatest common divisor
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: lcm
+    - role: Least common multiple
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: min
+    - role: Smaller prime exponent
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: max
+    - role: Larger prime exponent
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: φ
+    - role: Power-of-two lattice projection
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: ν₂
+    - role: Exponent of prime 2
+    - type: Declared whole exponent, divisor value or named lattice operation
+  - Item:
+    - token: d
+    - role: A divisor being projected
+    - type: Declared whole exponent, divisor value or named lattice operation
+- ast:
+  - id: ast:lattice-projection:expression
+  - root: n:output
+  - nodes:
+    - Item:
+      - id: n:aTwos
+      - kind: variable
+      - type: Whole prime exponent
+      - symbol: r
+      - scope ref: scope:lattice-projection
+    - Item:
+      - id: n:aThrees
+      - kind: variable
+      - type: Whole prime exponent
+      - symbol: s
+      - scope ref: scope:lattice-projection
+    - Item:
+      - id: n:bTwos
+      - kind: variable
+      - type: Whole prime exponent
+      - symbol: u
+      - scope ref: scope:lattice-projection
+    - Item:
+      - id: n:bThrees
+      - kind: variable
+      - type: Whole prime exponent
+      - symbol: v
+      - scope ref: scope:lattice-projection
+    - Item:
+      - id: n:rule
+      - kind: functionRef
+      - type: Curried finite-lattice rule
+      - ref: This coordinate projection is a lattice homomorphism: it preserves greatest common divisors and least common multiples. Its fibers group three source values under each power-of-two label, so preserving the lattice operations does not preserve every distinction.
+    - Item:
+      - id: n:bound-aTwos
+      - kind: apply
+      - type: Positive divisor result
+      - function: n:rule
+      - argument: n:aTwos
+    - Item:
+      - id: n:bound-aThrees
+      - kind: apply
+      - type: Positive divisor result
+      - function: n:bound-aTwos
+      - argument: n:aThrees
+    - Item:
+      - id: n:bound-bTwos
+      - kind: apply
+      - type: Positive divisor result
+      - function: n:bound-aThrees
+      - argument: n:bTwos
+    - Item:
+      - id: n:output
+      - kind: apply
+      - type: Positive divisor result
+      - function: n:bound-bTwos
+      - argument: n:bThrees
+  - scopes:
+    - Item:
+      - id: scope:lattice-projection
+      - kind: modelExpression
+      - free variables:
+        - r
+        - s
+        - u
+        - v
+      - domain condition: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- parse errors:
+  - Item:
+    - input: A fractional or out-of-range prime exponent
+    - status: unsupported parameter
+    - reason: The finite carrier is defined by whole prime exponents within its declared bounds.
+- ast coverage: Typed application outline for four bounded exponent inputs, not a general lattice expression interpreter.
+- output symbol bindings:
+  - r: aTwos
+  - s: aThrees
+  - u: bTwos
+  - v: bThrees
+  - a: a
+  - b: b
+  - ∧: meet
+  - ∨: join
+  - gcd: meet
+  - lcm: join
+  - min: meetTwos
+  - max: joinTwos
+  - φ: projectedA
+  - ν₂: aTwos
+
+## Properties
+
+- Item:
+  - claim: Both routes preserve the two lattice operations.
+  - conditions: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - derivation: Projecting selects the power-of-two coordinate. That coordinate commutes with the smaller-exponent meet and larger-exponent join.
+  - status: author-derived for the finite carrier; independent mathematical review pending
+  - example ref: math:example:lattice-projection:case-1
+- Item:
+  - claim: Each label has a three-element fiber.
+  - conditions: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - derivation: For a fixed power of 2, the allowed powers of 3 are 0, 1 and 2. The three source values share one image, so the projection is surjective but not injective.
+  - status: author-derived for the finite carrier; independent mathematical review pending
+  - example ref: math:example:lattice-projection:case-2
+- Item:
+  - claim: Endpoint preservation is specific and checkable.
+  - conditions: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - derivation: This map sends source bottom 1 to target bottom 1 and source top 72 to target top 8. The reverse inclusion of the target into the source does not send 8 to ambient top 72.
+  - status: author-derived for the finite carrier; independent mathematical review pending
+  - example ref: math:example:lattice-projection:case-4
+
+## History
+
+- status: source_gap
+- claims:
+  []
+- research tasks:
+  - Verify original pages in the requested Grätzer edition before attaching book-page claims.
+- reader text: The workshop scenario and this finite diagram are original constructions. Background definitions are linked separately.
+
+## Connections
+
+- Item:
+  - target: math:concept:divisibility-lattice
+  - type: supports
+  - conditions: Each connected card keeps its own carrier and stated operations.
+  - reason: A lattice projection that keeps the twos gives a finite quantitative bridge to divisibility lattice.
+  - target status: available
+  - evidence status: editorial bounded connection
+  - source refs:
+    []
+- Item:
+  - target: math:concept:lattice-homomorphisms
+  - type: supports
+  - conditions: Each connected card keeps its own carrier and stated operations.
+  - reason: A lattice projection that keeps the twos gives a finite quantitative bridge to lattice homomorphisms.
+  - target status: available
+  - evidence status: editorial bounded connection
+  - source refs:
+    []
+- Item:
+  - target: math:concept:sublattices
+  - type: supports
+  - conditions: Each connected card keeps its own carrier and stated operations.
+  - reason: A lattice projection that keeps the twos gives a finite quantitative bridge to sublattices.
+  - target status: available
+  - evidence status: editorial bounded connection
+  - source refs:
+    []
+- Item:
+  - target: math:concept:function-composition
+  - type: supports
+  - conditions: Each connected card keeps its own carrier and stated operations.
+  - reason: A lattice projection that keeps the twos gives a finite quantitative bridge to function composition.
+  - target status: available
+  - evidence status: editorial bounded connection
+  - source refs:
+    []
+- Item:
+  - target: math:concept:meet-join
+  - type: supports
+  - conditions: Each connected card keeps its own carrier and stated operations.
+  - reason: A lattice projection that keeps the twos gives a finite quantitative bridge to meet join.
+  - target status: available
+  - evidence status: editorial bounded connection
+  - source refs:
+    []
+
+## Examples
+
+- Item:
+  - id: math:example:lattice-projection:case-1
+  - title: Two routes from trays of 12 and 18
+  - role: applied_model
+  - question: How does the power of 2 in the first tray change its simplified label and the common label?
+  - setting: The workshop adds a simplified label to every tray size. It keeps the power-of-two part and removes the power-of-three part. A 12-part tray and a 4-part tray therefore get the same label. Follow the common bundle before and after labeling; check the batch-size join as well.
+  - assumptions:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - inputs:
+    - aTwos: 2
+    - aThrees: 1
+    - bTwos: 1
+    - bThrees: 2
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a = 2^2 × 3^1 = 12; b = 2^1 × 3^2 = 18
+      - reason: Turn the declared prime exponents into positive tray-size divisors.
+    - Item:
+      - index: 2
+      - expression: φ(a) = 4; φ(b) = 2; gcd(a,b) = 6
+      - reason: Apply the named map or operation to those same values.
+    - Item:
+      - index: 3
+      - expression: φ(6) = gcd(4,2) = 2; φ(36) = lcm(4,2) = 4
+      - reason: Compare the result in the diagram with the second route or the joined batch.
+  - result:
+    - exact: 2
+  - interpretation: The common bundle is 6 and its label is 2. Labels 4 and 2 also have greatest common divisor 2. The join 36 has label 4, agreeing with the join of the labels.
+  - independent check:
+    - method: Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.
+    - expected: 2
+  - limits: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - preset:
+    - aTwos: 2
+    - aThrees: 1
+    - bTwos: 1
+    - bThrees: 2
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent human review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- Item:
+  - id: math:example:lattice-projection:case-2
+  - title: Different trays, one label
+  - role: applied_model
+  - question: How does the power of 2 in the first tray change its simplified label and the common label?
+  - setting: The workshop adds a simplified label to every tray size. It keeps the power-of-two part and removes the power-of-three part. A 12-part tray and a 4-part tray therefore get the same label. Follow the common bundle before and after labeling; check the batch-size join as well.
+  - assumptions:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - inputs:
+    - aTwos: 2
+    - aThrees: 0
+    - bTwos: 2
+    - bThrees: 2
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a = 2^2 × 3^0 = 4; b = 2^2 × 3^2 = 36
+      - reason: Turn the declared prime exponents into positive tray-size divisors.
+    - Item:
+      - index: 2
+      - expression: φ(a) = 4; φ(b) = 4; gcd(a,b) = 4
+      - reason: Apply the named map or operation to those same values.
+    - Item:
+      - index: 3
+      - expression: φ(4) = gcd(4,4) = 4; φ(36) = lcm(4,4) = 4
+      - reason: Compare the result in the diagram with the second route or the joined batch.
+  - result:
+    - exact: 4
+  - interpretation: The distinct tray sizes 4 and 36 both receive label 4. The projection is not injective; its fiber over 4 also contains 12.
+  - independent check:
+    - method: Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.
+    - expected: 4
+  - limits: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - preset:
+    - aTwos: 2
+    - aThrees: 0
+    - bTwos: 2
+    - bThrees: 2
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent human review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- Item:
+  - id: math:example:lattice-projection:case-3
+  - title: Only threes remain in the source
+  - role: applied_model
+  - question: How does the power of 2 in the first tray change its simplified label and the common label?
+  - setting: The workshop adds a simplified label to every tray size. It keeps the power-of-two part and removes the power-of-three part. A 12-part tray and a 4-part tray therefore get the same label. Follow the common bundle before and after labeling; check the batch-size join as well.
+  - assumptions:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - inputs:
+    - aTwos: 0
+    - aThrees: 2
+    - bTwos: 0
+    - bThrees: 1
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a = 2^0 × 3^2 = 9; b = 2^0 × 3^1 = 3
+      - reason: Turn the declared prime exponents into positive tray-size divisors.
+    - Item:
+      - index: 2
+      - expression: φ(a) = 1; φ(b) = 1; gcd(a,b) = 3
+      - reason: Apply the named map or operation to those same values.
+    - Item:
+      - index: 3
+      - expression: φ(3) = gcd(1,1) = 1; φ(9) = lcm(1,1) = 1
+      - reason: Compare the result in the diagram with the second route or the joined batch.
+  - result:
+    - exact: 1
+  - interpretation: The source sizes 9 and 3 differ, but both labels equal 1. Discarding the threes changes the source while keeping the image fixed.
+  - independent check:
+    - method: Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.
+    - expected: 1
+  - limits: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - preset:
+    - aTwos: 0
+    - aThrees: 2
+    - bTwos: 0
+    - bThrees: 1
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent human review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- Item:
+  - id: math:example:lattice-projection:case-4
+  - title: Endpoints change their labels
+  - role: applied_model
+  - question: How does the power of 2 in the first tray change its simplified label and the common label?
+  - setting: The workshop adds a simplified label to every tray size. It keeps the power-of-two part and removes the power-of-three part. A 12-part tray and a 4-part tray therefore get the same label. Follow the common bundle before and after labeling; check the batch-size join as well.
+  - assumptions:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - inputs:
+    - aTwos: 0
+    - aThrees: 0
+    - bTwos: 3
+    - bThrees: 2
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a = 2^0 × 3^0 = 1; b = 2^3 × 3^2 = 72
+      - reason: Turn the declared prime exponents into positive tray-size divisors.
+    - Item:
+      - index: 2
+      - expression: φ(a) = 1; φ(b) = 8; gcd(a,b) = 1
+      - reason: Apply the named map or operation to those same values.
+    - Item:
+      - index: 3
+      - expression: φ(1) = gcd(1,8) = 1; φ(72) = lcm(1,8) = 8
+      - reason: Compare the result in the diagram with the second route or the joined batch.
+  - result:
+    - exact: 1
+  - interpretation: The source bottom 1 maps to target bottom 1; source top 72 maps to target top 8. Endpoint preservation does not mean keeping the same numerical top.
+  - independent check:
+    - method: Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.
+    - expected: 1
+  - limits: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - preset:
+    - aTwos: 0
+    - aThrees: 0
+    - bTwos: 3
+    - bThrees: 2
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent human review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- Item:
+  - id: math:example:lattice-projection:case-5
+  - title: Labels keep an existing power of two
+  - role: applied_model
+  - question: How does the power of 2 in the first tray change its simplified label and the common label?
+  - setting: The workshop adds a simplified label to every tray size. It keeps the power-of-two part and removes the power-of-three part. A 12-part tray and a 4-part tray therefore get the same label. Follow the common bundle before and after labeling; check the batch-size join as well.
+  - assumptions:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - inputs:
+    - aTwos: 3
+    - aThrees: 0
+    - bTwos: 1
+    - bThrees: 2
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a = 2^3 × 3^0 = 8; b = 2^1 × 3^2 = 18
+      - reason: Turn the declared prime exponents into positive tray-size divisors.
+    - Item:
+      - index: 2
+      - expression: φ(a) = 8; φ(b) = 2; gcd(a,b) = 2
+      - reason: Apply the named map or operation to those same values.
+    - Item:
+      - index: 3
+      - expression: φ(2) = gcd(8,2) = 2; φ(72) = lcm(8,2) = 8
+      - reason: Compare the result in the diagram with the second route or the joined batch.
+  - result:
+    - exact: 2
+  - interpretation: The 8-part tray already has label 8; the 18-part tray has label 2. The source meet 2 and join 72 map to 2 and 8, matching both target operations.
+  - independent check:
+    - method: Enumerate every positive divisor of 72; find all common lower and upper bounds independently, then strip odd factors for the projection and compare both routes.
+    - expected: 2
+  - limits: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - preset:
+    - aTwos: 3
+    - aThrees: 0
+    - bTwos: 1
+    - bThrees: 2
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent human review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+
+## Interactive
+
+- component id: component:lattice-projection
+- renderer id: lattice-projection-visual-model
+- renderer version: 1
+- model id: lattice-projection-visual-model
+- model revision: 1
+- expression id: ast:lattice-projection:expression
+- interaction status: implemented
+- description: The workshop adds a simplified label to every tray size. It keeps the power-of-two part and removes the power-of-three part. A 12-part tray and a 4-part tray therefore get the same label. Follow the common bundle before and after labeling; check the batch-size join as well.
+- controls:
+  - Item:
+    - id: aTwos
+    - type: number
+    - default: 2
+    - min: 0
+    - max: 3
+    - step: 1
+  - Item:
+    - id: aThrees
+    - type: number
+    - default: 1
+    - min: 0
+    - max: 2
+    - step: 1
+  - Item:
+    - id: bTwos
+    - type: number
+    - default: 1
+    - min: 0
+    - max: 3
+    - step: 1
+  - Item:
+    - id: bThrees
+    - type: number
+    - default: 2
+    - min: 0
+    - max: 2
+    - step: 1
+- expected cases:
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 0
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 1
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 0
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 1
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 0
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 0
+      - bThrees: 2
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 1
+      - bThrees: 2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 2
+      - bThrees: 2
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 0
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 1
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: 3
+      - aThrees: 2
+      - bTwos: 3
+      - bThrees: 2
+    - status: valid
+    - output: 8
+  - Item:
+    - input:
+      - aTwos: -1
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 4
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 3
+      - bTwos: 1
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1.5
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: -1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: 1
+      - bThrees: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - aTwos: 2
+      - aThrees: 1
+      - bTwos: null
+      - bThrees: 2
+    - status: invalid_parameters
+- compute: This coordinate projection is a lattice homomorphism: it preserves greatest common divisors and least common multiples. Its fibers group three source values under each power-of-two label, so preserving the lattice operations does not preserve every distinction.
+- numeric tolerance: 1e-12
+- invariants:
+  - Every legal state is a pair of positive divisors of 72.
+  - The meet divides both inputs; both inputs divide the join.
+  - Projection commutes with both operations on every one of the 144 pairs.
+  - Graph samples are discrete exact states; no noninteger exponent is evaluated.
+- limits:
+  - The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+- fallback: Read the selected divisor values, the worked steps, the discrete graph or the exact model-data table. Every exponent control moves only through whole legal values.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+- mode: quantitative
+
+## Prompts
+
+- Item:
+  - prompt: How does the power of 2 in the first tray change its simplified label and the common label?
+  - answer: This coordinate projection is a lattice homomorphism: it preserves greatest common divisors and least common multiples. Its fibers group three source values under each power-of-two label, so preserving the lattice operations does not preserve every distinction.
+- Item:
+  - prompt: Does a higher node always mean a larger plotted distance?
+  - answer: No. Hasse height counts prime factors with multiplicity. Horizontal placement is an order-diagram convention, not a measurement of divisor size.
+
+## Representations
+
+- Item:
+  - kind: geometry
+  - description: The full 12-node Hasse diagram shows actual divisors, prime-factor covering edges and distinct selected meet/join rings.
+- Item:
+  - kind: graph
+  - description: Four exact dots show the primary integer result against the whole power of 2 in the first tray, with the remaining exponents fixed.
+- Item:
+  - kind: substitution
+  - description: This coordinate projection is a lattice homomorphism: it preserves greatest common divisors and least common multiples. Its fibers group three source values under each power-of-two label, so preserving the lattice operations does not preserve every distinction.
+
+## Applications
+
+- Item:
+  - context: Two routes from trays of 12 and 18
+  - mapping: The common bundle is 6 and its label is 2. Labels 4 and 2 also have greatest common divisor 2. The join 36 has label 4, agreeing with the join of the labels.
+  - limitations: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - evidence kind: constructed_example
+  - example ref: math:example:lattice-projection:case-1
+- Item:
+  - context: Different trays, one label
+  - mapping: The distinct tray sizes 4 and 36 both receive label 4. The projection is not injective; its fiber over 4 also contains 12.
+  - limitations: The carrier is exactly the 12 positive divisors of 72. Exponents of 2 are whole numbers from 0 to 3; exponents of 3 are whole numbers from 0 to 2. Meet and join use divisibility order. Diagram height counts prime factors with multiplicity, not numerical magnitude. This example is finite; no general solver for arbitrary lattices is supplied.
+  - evidence kind: constructed_example
+  - example ref: math:example:lattice-projection:case-2
+
+## Source Refs
+
+- source:order-structures:lattice-projection
+- source:order-structures:pixley-gcd-lcm
+- source:order-structures:mathlib-projection
+
+## Review Gaps
+
+- Independent mathematical and teaching review.
+- Browser, physical-device and assistive-technology qualification.
+- Original-page confirmation in the requested Grätzer edition.
+
+## Change Log
+
+- Added an original finite order experiment with a shared diagram renderer, exact discrete controls and independent exhaustive references.
+
+## Glossary
+
+- Item:
+  - id: order-structures-lattice-projection-concept
+  - title: A lattice projection that keeps the twos
+  - definition: This coordinate projection is a lattice homomorphism: it preserves greatest common divisors and least common multiples. Its fibers group three source values under each power-of-two label, so preserving the lattice operations does not preserve every distinction.
+  - example: φ(a ∧ b) = φ(a) ∧ φ(b)
+  - symbols:
+    []
+- Item:
+  - id: order-structures-lattice-projection-exponent-r
+  - title: Power of 2 in a
+  - definition: Power of 2 in a is a whole prime exponent. It ranges from zero to 3. Increasing it by one multiplies its tray size by the named prime; it is not an array position.
+  - example: r = 2
+  - symbols:
+    - r
+- Item:
+  - id: order-structures-lattice-projection-exponent-s
+  - title: Power of 3 in a
+  - definition: Power of 3 in a is a whole prime exponent. It ranges from zero to 2. Increasing it by one multiplies its tray size by the named prime; it is not an array position.
+  - example: s = 1
+  - symbols:
+    - s
+- Item:
+  - id: order-structures-lattice-projection-exponent-u
+  - title: Power of 2 in b
+  - definition: Power of 2 in b is a whole prime exponent. It ranges from zero to 3. Increasing it by one multiplies its tray size by the named prime; it is not an array position.
+  - example: u = 1
+  - symbols:
+    - u
+- Item:
+  - id: order-structures-lattice-projection-exponent-v
+  - title: Power of 3 in b
+  - definition: Power of 3 in b is a whole prime exponent. It ranges from zero to 2. Increasing it by one multiplies its tray size by the named prime; it is not an array position.
+  - example: v = 2
+  - symbols:
+    - v
+- Item:
+  - id: order-structures-lattice-projection-size-a
+  - title: First tray size
+  - definition: In this card a is a positive divisor of 72 represented by the first two prime exponents. Tray sizes are counts used in a mathematical divisibility order.
+  - example: a = 12
+  - symbols:
+    - a
+- Item:
+  - id: order-structures-lattice-projection-size-b
+  - title: Second tray size
+  - definition: In this card b is a positive divisor of 72 represented by the second two prime exponents. Tray sizes are counts used in a mathematical divisibility order.
+  - example: b = 18
+  - symbols:
+    - b
+- Item:
+  - id: order-structures-lattice-projection-meet
+  - title: Meet in the divisor lattice
+  - definition: The greatest common divisor is the largest positive bundle size dividing both tray sizes. Greatest refers to divisibility order; it is also the largest numerical common divisor here.
+  - example: gcd(12,18) = 6
+  - symbols:
+    - ∧
+    - gcd
+- Item:
+  - id: order-structures-lattice-projection-join
+  - title: Join in the divisor lattice
+  - definition: The least common multiple is the smallest positive batch divisible by both tray sizes. It remains a divisor of 72.
+  - example: lcm(12,18) = 36
+  - symbols:
+    - ∨
+    - lcm
+- Item:
+  - id: order-structures-lattice-projection-minimum
+  - title: Smaller prime exponent
+  - definition: Minimum selects the smaller of two prime exponents. Applied separately to twos and threes, it gives the greatest common divisor.
+  - example: min(2,1) = 1
+  - symbols:
+    - min
+- Item:
+  - id: order-structures-lattice-projection-maximum
+  - title: Larger prime exponent
+  - definition: Maximum selects the larger of two prime exponents. Applied separately to twos and threes, it gives the least common multiple.
+  - example: max(2,1) = 2
+  - symbols:
+    - max
+- Item:
+  - id: order-structures-lattice-projection-hasse
+  - title: Hasse diagram of divisors
+  - definition: A Hasse diagram draws only covering pairs in the order. In this finite carrier an upward edge multiplies by 2 or 3; height counts prime factors with multiplicity, not divisor magnitude.
+  - example: The upward edge from 6 to 12 multiplies by 2.
+  - symbols:
+    []
+- Item:
+  - id: order-structures-lattice-projection-phi
+  - title: Power-of-two lattice projection
+  - definition: The function φ removes all powers of 3 from a positive divisor of 72 and keeps its power-of-two part. It maps onto the chain 1, 2, 4, 8.
+  - example: φ(12) = 4
+  - symbols:
+    - φ
+- Item:
+  - id: order-structures-lattice-projection-valuation
+  - title: Exponent of 2 in a divisor
+  - definition: The value ν₂(d) is the number of factors of 2 in the prime factorization of the positive divisor d. The subscript 2 names the prime, rather than a position in an array.
+  - example: ν₂(12) = 2
+  - symbols:
+    - ν₂
+- Item:
+  - id: order-structures-lattice-projection-divisor
+  - title: A divisor being projected
+  - definition: The placeholder d ranges over the 12 positive divisors of 72. It names an argument of the projection, rather than a fifth control.
+  - example: φ(d) = 2^ν₂(d)
+  - symbols:
+    - d
+- Item:
+  - id: order-structures-lattice-projection-fiber
+  - title: Fiber of a lattice projection
+  - definition: A fiber is the set of source values with the same image. Here 4, 12 and 36 form the fiber over 4, because all have power-of-two label 4.
+  - example: φ(4) = φ(12) = φ(36) = 4
+  - symbols:
+    []
+- Item:
+  - id: order-structures-lattice-projection-homomorphism
+  - title: Operation-preserving lattice map
+  - definition: A lattice homomorphism preserves binary meet and binary join. This particular map also preserves the source and target endpoints; endpoint preservation is checked separately.
+  - example: φ(a ∧ b) = φ(a) ∧ φ(b)
+  - symbols:
+    []
+
+## Referenced source registry
+
+- Source ID: source:order-structures:lattice-projection. [Mathcards original A lattice projection that keeps the twos](). Locator: content/cards/lattice-projection.json. Verification: unverified-offline. Rights: Original prose, workshop examples and code-native diagrams; no source exercise or illustration reproduced.
+
+- Source ID: source:order-structures:pixley-gcd-lcm. [A. F. Pixley, Topics in Discrete Mathematics, §2.2 Theorem 2.2.1](https://math.hmc.edu/pixley/wp-content/uploads/sites/16/2019/10/Topics_in_Discrete_Math.pdf). Locator: §2.2, Theorem 2.2.1, printed pp59–60. Verification: checked-online 2026-11-30 for divisor-order gcd/lcm and exponent min/max only. Rights: Linked for mathematical background; original exercises and diagrams are not reproduced.
+
+- Source ID: source:order-structures:mathlib-projection. [Mathlib, LatticeHom.fst: natural product-lattice projection](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/Lattice.html#LatticeHom.fst). Locator: LatticeHom.fst. Verification: checked-online 2026-11-30 for the product projection and binary meet/join preservation only. Rights: Linked for mathematical background; original exercises and diagrams are not reproduced.

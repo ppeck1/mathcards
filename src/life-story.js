@@ -51,34 +51,38 @@
   function formulaLiteral(text,nextRole,moving){return moving&&['intermediate','output'].includes(nextRole)?text.replace(/=\s*$/,value=>value.replace('=','≈')):text;}
   function presentation(story){
     const compact=!!story.presentation?.compact;
-    return Object.freeze({compact,sceneReadout:compact,sceneControl:!compact,stepNavigation:!compact,timeline:!compact,replay:!compact});
+    return Object.freeze({compact,sceneReadout:compact&&story.presentation?.sceneReadout!==false,sceneControl:!compact,stepNavigation:!compact,timeline:!compact,replay:!compact});
   }
-  function sceneOptions(story,width){return {view:story.view||'geometry',compact:Number.isFinite(width)&&width>0&&width<480,sceneControl:presentation(story).sceneControl};}
-  function markup(story,params,references=''){
+  function sceneOptions(story,width){return {view:story.presentation?.stage==='spatial'?'spatial':story.view||'geometry',compact:Number.isFinite(width)&&width>0&&width<480,sceneControl:presentation(story).sceneControl,...(story.presentation?.stage==='spatial'?{storyStage:'spatial',stageReference:story.parameters,...(Number.isFinite(width)&&width>0?{storyWidth:width}:{})}:{})};}
+  function markup(story,params,references='',assumptions=story.assumptions||[]){
     const policy=presentation(story),compact=policy.compact;
     const steps='<ol class="life-steps">'+story.steps.map((s,i)=>'<li><button type="button" data-step="'+i+'" aria-label="Show step '+(i+1)+': '+esc(s.title)+'"><span class="life-step-number">0'+(i+1)+'</span><strong>'+esc(s.title)+'</strong><span aria-hidden="true">↗</span></button><p data-body="'+i+'"></p><div class="life-formula" data-formula="'+i+'"></div></li>').join('')+'</ol>';
     const answer='<div class="life-answer" aria-live="off">'+(compact?'':'<span class="life-answer-value"></span>')+'<span class="life-answer-note"></span></div>';
     const worked=compact?'<details class="life-work"><summary>'+esc(story.presentation?.workLabel||'Follow the calculation')+'</summary>'+steps+answer+'</details>':steps+answer;
     const variables=story.variables.map(v=>'<label class="life-variable">'+esc(v.label)+' <span><b data-variable-value="'+esc(v.key)+'"></b> '+esc(v.unit)+'</span><input type="range" data-story-param="'+esc(v.key)+'" min="'+v.min+'" max="'+v.max+'" step="'+(v.discrete?esc(v.step||1):'any')+'" value="'+params[v.key]+'" aria-label="'+esc(v.label)+'"></label>').join('');
-    return '<div class="life-heading"><p class="eyebrow">A REAL-WORLD STORY · TRY IT AS YOU READ</p><h2>'+esc(story.title)+'</h2>'+(compact?'':'<p>'+esc(story.summary)+'</p>')+'</div><div class="life-layout"><div class="life-copy"><p class="life-context">'+esc(story.context)+'</p><h3 class="life-question">'+esc(story.question)+'</h3>'+worked+'<details class="life-assumptions"><summary>What this story assumes</summary><ul>'+story.assumptions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="fine">An illustrative scenario with chosen values.</p><p class="fine">References for the underlying rules:<br>'+references+'</p></details></div><div class="life-view"><div class="life-stage-wrap"><div class="life-stage-header"><span><i class="live-dot"></i> '+esc(story.eyebrow)+'</span><span data-running>READY TO PLAY</span></div><div class="life-scene"></div>'+(policy.sceneReadout?'':'<div class="life-readout"><span data-input></span><strong data-result></strong></div>')+'</div><div class="life-controls">'+variables+'<div class="life-playback"><button class="button" type="button" data-play>'+(compact?'Play change':'Play whole story')+' <span aria-hidden="true">▶</span></button>'+(policy.replay?'<button class="button secondary" type="button" data-replay>Start again ↺</button>':'')+(policy.timeline?'<span data-progress>0%</span>':'')+'</div>'+(policy.timeline?'<label class="life-timeline-label">Story timeline<input type="range" min="0" max="1" step="any" value="0" data-timeline aria-label="Story timeline"></label>':'')+'<p class="life-hint">'+esc(story.presentation?.controlHint||'Drag to follow the highlighted variable. Tap a colored value in the explanation to find its mark in the scene.')+'</p><div class="life-actions"><button class="text-link" type="button" data-explore>Explore these values in the playground ↓</button><button class="text-link" type="button" data-keep>Keep this moment ↗</button></div></div></div></div>';
+    const choices=(story.choices||[]).map(choice=>'<label class="life-choice">'+esc(choice.label)+'<select data-story-choice="'+esc(choice.key)+'">'+choice.options.map(option=>'<option value="'+esc(option.value)+'" '+(params[choice.key]===option.value?'selected':'')+'>'+esc(option.label)+'</option>').join('')+'</select></label>').join('');
+    const stageControls=story.presentation?.stage==='spatial'?'<label class="life-camera">Viewing angle <input type="range" min="0" max="100" step="1" value="65" data-stage-camera aria-label="Viewing angle, changes the view only"><span>Turn the view; mathematical values stay fixed.</span></label>':'';
+    return '<div class="life-heading"><p class="eyebrow">'+esc(story.presentation?.eyebrow||'A REAL-WORLD STORY · TRY IT AS YOU READ')+'</p><h2>'+esc(story.title)+'</h2>'+(compact?'':'<p>'+esc(story.summary)+'</p>')+'</div><div class="life-layout"><div class="life-copy"><p class="life-context">'+esc(story.context)+'</p>'+(story.presentation?.guided?'<div class="guided-case-context"><strong data-case-title></strong><p data-case-given></p></div>':'')+'<h3 class="life-question">'+esc(story.question)+'</h3>'+worked+'<details class="life-assumptions"><summary>'+esc(story.presentation?.guided?'Conditions behind the general rule':'What this story assumes')+'</summary><ul>'+assumptions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="fine">'+esc(story.presentation?.guided?'Some worked cases intentionally change a condition. Check the selected givens and reasoning before applying the general rule.':'An illustrative scenario with chosen values.')+'</p><p class="fine">References for the underlying rules:<br>'+references+'</p></details></div><div class="life-view"><div class="life-stage-wrap"><div class="life-stage-header"><span><i class="live-dot"></i> '+esc(story.eyebrow)+'</span><span data-running>READY TO PLAY</span></div><div class="life-scene"></div>'+(policy.sceneReadout?'<p class="sr-only life-current-reading">'+(story.presentation?.guided?'Current explanation stage: ':'Current result: ')+'<span data-result></span></p>':'<div class="life-readout"><span data-input></span><strong data-result></strong></div>')+'</div><div class="life-controls">'+choices+variables+stageControls+'<div class="life-playback"><button class="button" type="button" data-play>'+(story.presentation?.playLabel||(compact?'Play change':'Play whole story'))+' <span aria-hidden="true">▶</span></button>'+(policy.replay?'<button class="button secondary" type="button" data-replay>Start again ↺</button>':'')+(policy.timeline?'<span data-progress>0%</span>':'')+'</div>'+(policy.timeline?'<label class="life-timeline-label">Story timeline<input type="range" min="0" max="1" step="any" value="0" data-timeline aria-label="Story timeline"></label>':'')+'<p class="life-hint">'+esc(story.presentation?.controlHint||'Drag to follow the highlighted variable. Tap a colored value in the explanation to find its mark in the scene.')+'</p><div class="life-actions"><button class="text-link" type="button" data-explore>Explore these values in the playground ↓</button><button class="text-link" type="button" data-keep>Keep this moment ↗</button></div></div></div></div>';
   }
   function mount(host,options){
     const story=options.story,slug=story.slug,timeline=story.timeline,variable=story.variables.find(v=>v.key===timeline.key),params=parametersAt(story,0);
     const controlBounds=Object.fromEntries(story.variables.map(({key,min,max,step})=>[key,{min,max,step}]));
     const P=globalThis.AtlasPlayground,Motion=globalThis.AtlasMotion,Input=globalThis.AtlasSceneInput,Readable=globalThis.AtlasReadableValues,Links=globalThis.AtlasStoryLinks,Journey=globalThis.AtlasStoryJourney,Flow=globalThis.AtlasCalculationFlow;
-    const link=Links.forSlug(slug),pacer=Readable.createPacer();
+    const link=Links.forSlug(slug),pacer=Readable.createPacer(),installedModule=globalThis.AtlasModules?.get(slug);
     const media=matchMedia('(prefers-reduced-motion: reduce)');
-    const references=(options.sources||[]).filter(source=>story.sourceRefs.includes(source.id)&&/^https:\/\//.test(source.url)).map(source=>'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+' ↗</a>').join('<br>');
-    let destroyed=false,playing=false,clock=null,last=null,progress=0,playProgress=0,phase=0,display={...params};
+    const sourceRefs=Array.isArray(story.sourceRefs)?story.sourceRefs:Array.isArray(options.sourceRefs)?options.sourceRefs:[];
+    const references=(options.sources||[]).filter(source=>sourceRefs.includes(source.id)&&/^https:\/\//.test(source.url)).map(source=>'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+' ↗</a>').join('<br>');
+    let destroyed=false,playing=false,clock=null,last=null,progress=0,playProgress=0,phase=0,display={...params},stageCamera=.65;
     let activeStep=0,focus=story.steps[0].focus||'reference',followProgress=false,displaySettled=true,interacting=false;
     let playKind='whole',stepRun=null,selectedQuantity=null,calculation=null,inspector=null,semanticKeys=[];
     const unit=story.unit??(slug==='derivative'?'m/s':slug==='function-composition'?'m²':slug==='real-logarithm'?'stops':slug==='ratio-scale'?'g':slug==='linear-model'?'L':'px');
-    host.innerHTML=markup(story,params,references);
+    const assumptions=Array.isArray(story.assumptions)?story.assumptions:Array.isArray(options.assumptions)?options.assumptions:[];
+    host.innerHTML=markup(story,params,references,assumptions);
     const scene=host.querySelector('.life-scene'),play=host.querySelector('[data-play]');
-    const policy=presentation(story),compact=policy.compact;host.dataset.presentation=compact?'compact':'full';
+    const policy=presentation(story),compact=policy.compact,spatialStage=story.presentation?.stage==='spatial';if(spatialStage)host.dataset.storyStage='spatial';else delete host.dataset.storyStage;host.dataset.guided=String(!!story.presentation?.guided);host.dataset.presentation=compact?'compact':'full';
     const connection=document.createElement('div');connection.className='life-connection';
-    connection.innerHTML='<div class="life-step-context"><span data-step-context></span><strong data-focus-title></strong></div><p data-focus-description></p><div class="life-link-keys" aria-label="Find a quantity in the scene">'+['reference','input','intermediate','output'].map(role=>'<button type="button" data-link-role="'+role+'" aria-pressed="false">'+esc(role==='input'?variable.symbol+' · '+link.variableLabel:role==='intermediate'?'The transformation':role==='output'?'The result':'The reference')+'</button>').join('')+'</div>';
-    if(compact)host.querySelector('.life-work').insertBefore(connection,host.querySelector('.life-steps'));else scene.before(connection);
+    connection.innerHTML='<div class="life-step-context"><span data-step-context></span><strong data-focus-title></strong></div><p data-focus-description></p><div class="life-link-keys" aria-label="Find a quantity in the scene">'+['reference','input','intermediate','output'].filter(role=>!story.presentation?.guided||role!=='reference').map(role=>'<button type="button" data-link-role="'+role+'" aria-pressed="false">'+esc(role==='input'?variable.symbol+' · '+link.variableLabel:role==='intermediate'?'The transformation':role==='output'?'The result':'The reference')+'</button>').join('')+'</div>';
+    if(compact)host.querySelector('.life-work').insertBefore(connection,host.querySelector('.life-steps'));else if(spatialStage)host.querySelector('.life-view').append(connection);else scene.before(connection);
     const reader=document.createElement('details');reader.className='life-reader';reader.open=matchMedia('(max-width:760px)').matches;
     reader.innerHTML='<summary>Read this step</summary>'+story.steps.map((step,i)=>'<div class="life-reader-step" data-story-index="'+i+'" '+(i?'hidden':'')+'><p class="life-reader-body"></p><div class="life-reader-formula life-formula"></div></div>').join('');
     const legend=connection.querySelector('.life-link-keys'),keyFold=document.createElement('details');keyFold.className='life-key-fold';keyFold.innerHTML='<summary>Scene key</summary>';keyFold.append(legend);
@@ -87,12 +91,14 @@
     const traceHost=document.createElement('div');
     if(compact){reader.hidden=true;connection.append(traceHost,keyFold);}
     else connection.append(traceHost,reader,counter,stepNav,keyFold);
-    calculation=Flow.mount(traceHost,{story,readable:Readable,quantityFor:key=>Links.quantityFor(slug,key),formatLiteral:formulaLiteral,reducedMotion:()=>media.matches,onPhase:stage=>{selectedQuantity=stage;focus=stage.role;paintLinks();}});
+    calculation=Flow.mount(traceHost,{story,readable:Readable,quantityFor:key=>Links.quantityFor(slug,key),formatLiteral:formulaLiteral,reducedMotion:()=>media.matches,onPhase:stage=>{if(story.presentation?.guided){stop(false,false);followProgress=true;activeStep=['input','intermediate','output'].indexOf(stage.role);selectedQuantity=stage;focus=stage.role;update({stage:activeStep+1},true);}else{selectedQuantity=stage;focus=stage.role;paintLinks();}}});
     const status=document.createElement('p');status.className='sr-only life-step-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');host.append(status);
     const readingHint=document.createElement('p');readingHint.className='life-reading-hint';readingHint.textContent='Rounded readings while moving. Pause for a closer look.';if(!compact)host.querySelector('.life-readout').after(readingHint);
-    const tokens=[],formulaText=[];
+    function beginTrace(options){if(story.presentation?.guided)calculation?.cancel();else calculation?.begin(options);}
+    const tokens=[],formulaText=[],guidedFormulas=[];
     function compile(node,template){
       node.replaceChildren();
+      if(story.presentation?.guided&&node.classList.contains('life-formula')){const key=/^\{\{([A-Za-z][A-Za-z0-9_]*)\}\}$/.exec(template)?.[1];if(key){node.innerHTML='';guidedFormulas.push({node,key,value:null});}else node.innerHTML=globalThis.AtlasMathDisplay.formula(template);return;}
       const parts=templateParts(template),isMath=node.classList.contains('life-formula');let prefix=null;
       for(let i=0;i<parts.length;i++){
         const part=parts[i],next=parts[i+1];
@@ -126,17 +132,17 @@
     function coordinate(p){return clamp((p[timeline.key]-timeline.from)/(timeline.to-timeline.from));}
     function frameAt(progress){return parametersAt(story,progress,params);}
     function conclusionAt(p){return story.conclusionTemplate?formatTemplate(story.conclusionTemplate,Scenes.values(slug,p)):story.conclusion;}
-    function atGoal(p){return (story.goalKeys||Object.keys(story.parameters)).every(k=>typeof p[k]==='number'?Math.abs(p[k]-story.parameters[k])<=1e-9:p[k]===story.parameters[k]);}
+    function atGoal(p){if(story.presentation?.guided)return p.stage===3;return (story.goalKeys||Object.keys(story.parameters)).every(k=>typeof p[k]==='number'?Math.abs(p[k]-story.parameters[k])<=1e-9:p[k]===story.parameters[k]);}
     function draw(p,meta={dt:0}){
       if(destroyed)return;display={...p};phase+=(meta.dt||0)/1000;
-      if(followProgress){const index=Journey.stepAt(story,coordinate(p));if(index!==activeStep){activeStep=index;selectedQuantity=null;focus=story.steps[index].focus||Links.focusFor(slug,index).focus;if(playing)calculation?.begin({restart:true});}}
+      if(followProgress){const index=Journey.stepAt(story,coordinate(p));if(index!==activeStep){activeStep=index;selectedQuantity=null;focus=story.steps[index].focus||Links.focusFor(slug,index).focus;if(playing)beginTrace({restart:true});}}
       const settled=!!meta.settled&&!playing&&!interacting,showText=pacer.take({settled,force:meta.forceText}),reading={settled};displaySettled=settled;
-      P.renderInto(scene,Scenes.render(slug,p,{id:'life-'+slug,...sceneOptions(story,scene.clientWidth),storyFocus:focus,controlBounds,...inspector?.viewOptions()}),{preserveText:!showText,formatText:text=>Readable.formatText(text,reading)});Motion.paintGradients(scene,p,phase,media.matches);paintLinks();
+      P.renderInto(scene,Scenes.render(slug,p,{id:'life-'+slug,...sceneOptions(story,scene.clientWidth),storyFocus:focus,controlBounds,...(spatialStage?{camera:stageCamera,stepIndex:activeStep,storyProgress:coordinate(p)}:{}),...inspector?.viewOptions()}),{preserveText:!showText,formatText:text=>Readable.formatText(text,reading)});Motion.paintGradients(scene,p,phase,media.matches);paintLinks();
       if(!showText)return;
       inspector?.update(p,reading);
-      const values=Scenes.values(slug,p);calculation?.update(values,reading);const current=Readable.format(Scenes.primaryValue(slug,p),reading)+' '+unit;
-      if(!policy.sceneReadout)Readable.writeText(host.querySelector('[data-input]'),variable.symbol+(settled?' = ':' ≈ ')+Readable.format(p[variable.key],reading)+' '+variable.unit);
-      if(!policy.sceneReadout)Readable.writeText(host.querySelector('[data-result]'),(settled?'':'≈ ')+current);
+      const values=Scenes.values(slug,p);if(story.presentation?.guided){Readable.writeText(host.querySelector('[data-case-title]'),values.caseTitle);Readable.writeText(host.querySelector('[data-case-given]'),values.caseGiven);for(const part of guidedFormulas){const value=values[part.key];if(typeof value==='string'&&part.value!==value){part.node.innerHTML=globalThis.AtlasMathDisplay.formula(value);part.value=value;}}}calculation?.update(values,reading);const current=Readable.format(Scenes.primaryValue(slug,p),reading)+' '+unit;
+      if(!policy.sceneReadout)Readable.writeText(host.querySelector('[data-input]'),story.presentation?.resultLabel||variable.symbol+(settled?' = ':' ≈ ')+Readable.format(p[variable.key],reading)+' '+variable.unit);
+      Readable.writeText(host.querySelector('[data-result]'),(settled?'':'≈ ')+current);
       formulaText.forEach(part=>{if(part.hasValue)return;const value=Readable.mathLiteral(formulaLiteral(part.text,part.nextRole,!settled));if(part.node.nodeValue!==value)part.node.nodeValue=value;});
       tokens.forEach(token=>{
         const raw=Object.hasOwn(values,token.key)?values[token.key]:undefined,options=token.quantity?.precision?{settled:true,precision:token.quantity.precision}:reading;
@@ -146,16 +152,16 @@
         const label=(token.quantity?.label||link.variableLabel)+' '+value+'. Show its place in the scene.';if(token.button.getAttribute('aria-label')!==label)token.button.setAttribute('aria-label',label);
       });
       if(!compact)Readable.writeText(answer.querySelector('.life-answer-value'),(settled?'Current reading: ':'Moving reading: ')+current);
-      Readable.writeText(answer.querySelector('.life-answer-note'),atGoal(p)?conclusionAt(p):compact?'Set '+variable.label.toLowerCase()+' to '+format(story.parameters[variable.key])+' '+variable.unit+' to check the question.':'Move to the final story marker to check the original question.');answer.classList.toggle('is-solved',atGoal(p));
-      story.variables.forEach(v=>Readable.writeText(host.querySelector('[data-variable-value="'+v.key+'"]'),Readable.format(p[v.key],v.precision?{settled:true,precision:v.precision}:reading)));
-      if(policy.timeline)Readable.writeText(host.querySelector('[data-progress]'),Math.round(coordinate(p)*100)+'%');
+      Readable.writeText(answer.querySelector('.life-answer-note'),story.presentation?.guided?[values.caseReason1,values.caseReason2,values.caseInterpretation][(p.stage||1)-1]:atGoal(p)?conclusionAt(p):compact?'Set '+variable.label.toLowerCase()+' to '+format(story.parameters[variable.key])+' '+variable.unit+' to check the question.':'Move to the final story marker to check the original question.');answer.classList.toggle('is-solved',atGoal(p));
+      story.variables.forEach(v=>{const value=Readable.format(p[v.key],v.precision?{settled:true,precision:v.precision}:reading);Readable.writeText(host.querySelector('[data-variable-value="'+v.key+'"]'),value);host.querySelector('[data-story-param="'+v.key+'"]').setAttribute('aria-valuetext',value+(v.unit?' '+v.unit:''));});
+      if(policy.timeline){const value=Math.round(coordinate(p)*100)+'%';Readable.writeText(host.querySelector('[data-progress]'),value);host.querySelector('[data-timeline]').setAttribute('aria-valuetext',value+' through the story');}
     }
-    const follower=Motion.createFollower({initial:params,onFrame:draw,reducedMotion:()=>media.matches,canInterpolate:(a,b)=>M.validateParams(slug,a).valid&&M.validateParams(slug,b).valid&&story.variables.every(v=>!v.discrete||a[v.key]===b[v.key])});
+    const follower=Motion.createFollower({initial:params,onFrame:draw,reducedMotion:()=>media.matches,canInterpolate:(a,b)=>M.validateParams(slug,a).valid&&M.validateParams(slug,b).valid&&story.variables.every(v=>!v.discrete||a[v.key]===b[v.key])&&(typeof installedModule?.canInterpolate!=='function'||installedModule.canInterpolate(a,b))});
     function sync(){progress=coordinate(params);if(policy.timeline)host.querySelector('[data-timeline]').value=progress;story.variables.forEach(v=>host.querySelector('[data-story-param="'+v.key+'"]').value=params[v.key]);}
     function update(next,immediate=false){Object.assign(params,discreteValues(story,next));sync();if(!playing||playKind!=='whole')playProgress=progress;follower.setTarget(params,{immediate});}
     function announce(text){Readable.writeText(status,text);}
-    function stop(settle=true,cancelTrace=true){if(cancelTrace)calculation?.cancel();playing=false;if(clock!==null)cancelAnimationFrame(clock);clock=null;last=null;Readable.writeText(play,compact?(progress>=1?'Replay change ▶':'Play change ▶'):'Play whole story ▶');play.setAttribute('aria-pressed','false');Readable.writeText(host.querySelector('[data-running]'),'PAUSED · TAKE YOUR TIME');if(settle){interacting=false;follower.settle();}else paintLinks();}
-    function startClock(kind){calculation?.begin({restart:true});playKind=kind;playing=true;last=null;Readable.writeText(play,'Pause ❚❚');play.setAttribute('aria-pressed','true');Readable.writeText(host.querySelector('[data-running]'),kind==='step'?'PLAYING THIS STEP':'PLAYING THE WHOLE STORY');paintLinks();clock=requestAnimationFrame(tick);}
+    function stop(settle=true,cancelTrace=true){if(cancelTrace)calculation?.cancel();playing=false;if(clock!==null)cancelAnimationFrame(clock);clock=null;last=null;Readable.writeText(play,story.presentation?.guided?(progress>=1?'Follow stages again ▶':'Follow stages ▶'):compact?(progress>=1?'Replay change ▶':'Play change ▶'):'Play whole story ▶');play.setAttribute('aria-pressed','false');Readable.writeText(host.querySelector('[data-running]'),'PAUSED · TAKE YOUR TIME');if(settle){interacting=false;follower.settle();}else paintLinks();}
+    function startClock(kind){beginTrace({restart:true});playKind=kind;playing=true;last=null;Readable.writeText(play,'Pause ❚❚');play.setAttribute('aria-pressed','true');Readable.writeText(host.querySelector('[data-running]'),kind==='step'?'PLAYING THIS STEP':'PLAYING THE WHOLE STORY');paintLinks();clock=requestAnimationFrame(tick);}
     function tick(now){
       if(!playing||destroyed)return;
       const elapsed=last===null?0:Math.max(0,now-last);last=now;phase+=elapsed/1000;
@@ -171,6 +177,7 @@
       clock=requestAnimationFrame(tick);
     }
     function start(){
+      if(story.presentation?.guided)calculation?.cancel();
       if(playing){stop();announce('Playback paused.');return;}
       stepRun=null;selectedQuantity=null;followProgress=true;
       if(progress>=1)update(frameAt(0),true);
@@ -178,6 +185,7 @@
       startClock('whole');
     }
     function chooseStep(index){
+      if(story.presentation?.guided){stop();activeStep=Journey.nextIndex(story,index,0);followProgress=true;selectedQuantity=null;focus=story.steps[activeStep].focus;update({stage:activeStep+1},true);return;}
       stop();stepRun=null;selectedQuantity=null;followProgress=false;activeStep=Journey.nextIndex(story,index,0);focus=story.steps[activeStep].focus;
       const path=Journey.itinerary(story,activeStep);paintLinks();update(frameAt(path.fromProgress));
       announce('Step '+(activeStep+1)+' of '+story.steps.length+': '+story.steps[activeStep].title+'. '+(activeStep?'Play this step to follow the change.':'This is the starting reference.'));
@@ -193,40 +201,50 @@
       if(media.matches){update(stepRun.to,true);stepRun.elapsed=stepRun.duration;paintLinks();announce('Step '+(activeStep+1)+' complete. Choose Next when you are ready.');return;}
       startClock('step');
     }
+    function moveStep(button,delta){
+      const held=document.activeElement===button;
+      chooseStep(Journey.nextIndex(story,activeStep,delta));
+      // At an endpoint the pressed navigation button becomes disabled. Keep
+      // the next keyboard action on the persistent, enabled playback control.
+      if(held&&button.disabled)stepNav.querySelector('[data-play-step]').focus({preventScroll:true});
+    }
     play.onclick=start;
     stepNav.querySelector('[data-play-step]').onclick=playStep;
-    stepNav.querySelector('[data-step-back]').onclick=()=>chooseStep(Journey.nextIndex(story,activeStep,-1));
-    stepNav.querySelector('[data-step-next]').onclick=()=>chooseStep(Journey.nextIndex(story,activeStep,1));
+    stepNav.querySelector('[data-step-back]').onclick=event=>moveStep(event.currentTarget,-1);
+    stepNav.querySelector('[data-step-next]').onclick=event=>moveStep(event.currentTarget,1);
     if(policy.replay)host.querySelector('[data-replay]').onclick=()=>chooseStep(0);
-    if(policy.timeline)host.querySelector('[data-timeline]').oninput=ev=>{stop(false,false);calculation?.begin();stepRun=null;selectedQuantity=null;followProgress=true;update(frameAt(Number(ev.target.value)));};
-    function manual(key=variable.key){stop(false,false);if(!interacting)calculation?.begin();stepRun=null;const quantity=Links.quantityFor(slug,key);selectedQuantity=quantity?{...quantity,key}:null;followProgress=false;focus='input';}
+    if(policy.timeline)host.querySelector('[data-timeline]').oninput=ev=>{stop(false,false);beginTrace();stepRun=null;selectedQuantity=null;followProgress=true;update(frameAt(Number(ev.target.value)));};
+    function manual(key=variable.key){stop(false,false);if(story.presentation?.guided){calculation?.cancel();stepRun=null;selectedQuantity=null;followProgress=true;return;}if(!interacting)beginTrace();stepRun=null;const quantity=Links.quantityFor(slug,key);selectedQuantity=quantity?{...quantity,key}:null;followProgress=false;focus='input';}
     function endInteraction(){if(interacting){interacting=false;follower.settle();}}
-    host.querySelectorAll('input[type=range]').forEach(input=>{input.onpointerdown=()=>{interacting=true;calculation?.begin({restart:true});};input.onchange=()=>{interacting=false;follower.settle();};});
+    host.querySelectorAll('input[type=range]').forEach(input=>{if(input.dataset.stageCamera!==undefined)return;input.onpointerdown=()=>{interacting=true;beginTrace({restart:true});};input.onchange=()=>{interacting=false;follower.settle();};});
     host.addEventListener('pointerup',endInteraction);host.addEventListener('pointercancel',endInteraction);
+    host.querySelectorAll('[data-story-choice]').forEach(select=>{select.onchange=()=>{manual(select.dataset.storyChoice);update({[select.dataset.storyChoice]:select.value},true);};});
     host.querySelectorAll('[data-story-param]').forEach(input=>{input.oninput=()=>{manual(input.dataset.storyParam);update({[input.dataset.storyParam]:Number(input.value)});};});
     host.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>chooseStep(Number(button.dataset.step)));
     const selectLink=event=>{
       const token=event.target.closest('[data-link-role]');if(!token||!host.contains(token))return;
       const row=token.closest('[data-body],[data-formula],[data-story-index]'),index=row?Number(row.dataset.body??row.dataset.formula??row.dataset.storyIndex):activeStep,key=token.dataset.tokenKey;
-      if(row&&!reader.contains(token)&&event.type==='click'&&matchMedia('(max-width:760px)').matches)(compact?scene:connection).scrollIntoView({block:'start',behavior:media.matches?'instant':'smooth'});
+      if(row&&!reader.contains(token)&&event.type==='click'&&matchMedia('(max-width:760px)').matches)(compact||spatialStage?scene:connection).scrollIntoView({block:'start',behavior:media.matches?'instant':'smooth'});
       if(token.dataset.linkRole===focus&&index===activeStep&&selectedQuantity?.key===key)return;
       calculation?.cancel();if(playing)stop();if(index!==activeStep)stepRun=null;
       const quantity=key?Links.quantityFor(slug,key):null;selectedQuantity=quantity?{...quantity,key}:null;
+      if(story.presentation?.guided){const chosen=['input','intermediate','output'].indexOf(token.dataset.linkRole);if(chosen>=0){followProgress=true;activeStep=chosen;focus=token.dataset.linkRole;update({stage:chosen+1},true);return;}}
       followProgress=false;activeStep=index;focus=token.dataset.linkRole;draw(display,{settled:displaySettled});
     };
     host.addEventListener('click',selectLink);host.addEventListener('focusin',selectLink);
     host.querySelector('[data-explore]').onclick=()=>{stop();options.onExplore?.({...params});};
     host.querySelector('[data-keep]').onclick=()=>{stop();options.onCapture?.({...params});};
-    const input=Input.bind(scene,{getValue:key=>params[key],onStart:meta=>{interacting=meta.source==='pointer';manual();calculation?.begin({restart:meta.source==='pointer'});},onEnd:endInteraction,onChange:(key,value,meta)=>{const v=story.variables.find(v=>v.key===key);if(v)update({[key]:Math.max(v.min,Math.min(v.max,value))},meta?.source==='keyboard');}});
+    const cameraControl=host.querySelector('[data-stage-camera]');if(cameraControl)cameraControl.oninput=()=>{if(destroyed)return;const value=Number(cameraControl.value);if(Number.isFinite(value)){stageCamera=clamp(value/100);draw(display,{settled:displaySettled});}};
+    const input=Input.bind(scene,{getValue:key=>params[key],onStart:meta=>{interacting=meta.source==='pointer';manual();beginTrace({restart:meta.source==='pointer'});},onEnd:endInteraction,onChange:(key,value,meta)=>{const v=story.variables.find(v=>v.key===key);if(v)update({[key]:Math.max(v.min,Math.min(v.max,value))},meta?.source==='keyboard');}});
     const inspectorHost=document.createElement('div');scene.after(inspectorHost);
-    inspector=globalThis.AtlasSceneInspector.mount(inspectorHost,{slug,readable:Readable,models:M,reducedMotion:()=>media.matches,onViewChange:()=>{if(!globalThis.AtlasFractalLens.paint(scene,inspector.viewOptions().lens))draw(display,{settled:displaySettled});},onParameters:next=>{manual(Object.keys(next)[0]);calculation?.begin({restart:true});update(next);},onReplay:()=>{stop();stepRun=null;selectedQuantity=null;followProgress=true;update(frameAt(0),true);if(media.matches){update(frameAt(1),true);announce('Story complete. '+conclusionAt(params));}else startClock('whole');}});
+    inspector=globalThis.AtlasSceneInspector.mount(inspectorHost,{slug,readable:Readable,models:M,getParameters:()=>({...params}),reducedMotion:()=>media.matches,onViewChange:()=>{if(!globalThis.AtlasFractalLens.paint(scene,inspector.viewOptions().lens))draw(display,{settled:displaySettled});},onParameters:next=>{manual(Object.keys(next)[0]);beginTrace({restart:true});update(next);},onReplay:()=>{stop();stepRun=null;selectedQuantity=null;followProgress=true;update(frameAt(0),true);if(media.matches){update(frameAt(1),true);announce('Story complete. '+conclusionAt(params));}else startClock('whole');}});
     const visibility=()=>{if(document.hidden){stop();inspector?.settle();}},reduced=()=>{stop();inspector?.settle();draw(params,{settled:true});};
     document.addEventListener('visibilitychange',visibility);media.addEventListener?.('change',reduced);
     sync();draw(params,{settled:true});
     let lastSceneWidth=scene.clientWidth;
     const resize=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const width=scene.clientWidth;if(!destroyed&&Math.abs(width-lastSceneWidth)>1){lastSceneWidth=width;draw(display,{settled:displaySettled,forceText:true});}}):null;
     resize?.observe(scene);
-    return {slug,slot:'life-'+slug,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];selectedQuantity=null;return globalThis.AtlasSemanticLinks.paint(scene,semanticKeys);},pause:()=>stop(),getParameters:()=>({...params}),destroy(){stop();destroyed=true;resize?.disconnect();calculation?.destroy();inspector?.destroy();follower.destroy();input.destroy();document.removeEventListener('visibilitychange',visibility);media.removeEventListener?.('change',reduced);host.removeEventListener('click',selectLink);host.removeEventListener('focusin',selectLink);host.removeEventListener('pointerup',endInteraction);host.removeEventListener('pointercancel',endInteraction);host.querySelectorAll('button,input').forEach(el=>{el.onclick=null;el.oninput=null;el.onchange=null;el.onpointerdown=null;});}};
+    return {slug,slot:'life-'+slug,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];selectedQuantity=null;return globalThis.AtlasSemanticLinks.paint(scene,semanticKeys);},pause(){stop();inspector?.settle();},getParameters:()=>({...params}),destroy(){stop();destroyed=true;resize?.disconnect();calculation?.destroy();inspector?.destroy();follower.destroy();input.destroy();document.removeEventListener('visibilitychange',visibility);media.removeEventListener?.('change',reduced);host.removeEventListener('click',selectLink);host.removeEventListener('focusin',selectLink);host.removeEventListener('pointerup',endInteraction);host.removeEventListener('pointercancel',endInteraction);host.querySelectorAll('button,input,select').forEach(el=>{el.onclick=null;el.oninput=null;el.onchange=null;el.onpointerdown=null;});}};
   }
   return Object.freeze({mount,markup,presentation,sceneOptions,parametersAt,formatTemplate,templateParts,tokenRole,formulaLiteral});
 });

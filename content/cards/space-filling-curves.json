@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:space-filling-curves",
+  "slug": "space-filling-curves",
+  "type": "concept",
+  "title": "Space-filling curves",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "space filling curves"
+  ],
+  "branches": [
+    "geometry"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can successively finer paths lead to a curve covering a square?",
+  "meaning": "A space-filling curve is a continuous map from an interval onto a two-dimensional region such as the unit square. Recursive grid paths can illustrate approximations to a Hilbert-type construction. No finite polygonal approximation fills the square, and the limiting map cannot be one-to-one.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:recurrence",
+      "math:concept:limit"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.",
+    "formal_latex": "2^n\\times2^n\\text{ cells},\\quad N_n=4^n,\\quad L_n=(4^n-1)2^{-n}",
+    "signature": {
+      "n": "nonnegative refinement level",
+      "N_n": "number of visited cells",
+      "L_n": "length of the center-to-center finite path"
+    },
+    "conditions": [
+      "The unit square is subdivided into equal square cells.",
+      "The Hilbert ordering visits each cell once with successive centers sharing a cell edge.",
+      "The displayed path length counts center-to-center links only.",
+      "Onto-ness and continuity of the limiting construction require proofs beyond counting cells."
+    ],
+    "domain_notes": "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:space-filling-curves"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Space-filling curves",
+    "expression_latex": "2^n\\times2^n\\text{ cells},\\quad N_n=4^n,\\quad L_n=(4^n-1)2^{-n}",
+    "formation_rule": "A space-filling curve is a continuous map from an interval onto a two-dimensional region such as the unit square. Recursive grid paths can illustrate approximations to a Hilbert-type construction. No finite polygonal approximation fills the square, and the limiting map cannot be one-to-one.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "n",
+        "role": "nonnegative refinement level",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "N_n",
+        "role": "number of visited cells",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "L_n",
+        "role": "length of the center-to-center finite path",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:space-filling-curves:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "2^n\\times2^n\\text{ cells},\\quad N_n=4^n,\\quad L_n=(4^n-1)2^{-n}",
+          "scope_ref": "scope:space-filling-curves"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:space-filling-curves",
+          "kind": "guidedConcept",
+          "domain_condition": "The unit square is subdivided into equal square cells. The Hilbert ordering visits each cell once with successive centers sharing a cell edge. The displayed path length counts center-to-center links only. Onto-ness and continuity of the limiting construction require proofs beyond counting cells."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "At level n there are four to the n cell centers.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The unit square is subdivided into equal square cells. The Hilbert ordering visits each cell once with successive centers sharing a cell edge. The displayed path length counts center-to-center links only. Onto-ness and continuity of the limiting construction require proofs beyond counting cells.",
+      "derivation": "N_n=(2^n)^2=4^n"
+    },
+    {
+      "claim": "One visit path has one fewer link than visited centers.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The unit square is subdivided into equal square cells. The Hilbert ordering visits each cell once with successive centers sharing a cell edge. The displayed path length counts center-to-center links only. Onto-ness and continuity of the limiting construction require proofs beyond counting cells.",
+      "derivation": "\\text{links}=4^n-1"
+    },
+    {
+      "claim": "Each link has length two to the minus n, but its finite union of segments still has zero planar area.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The unit square is subdivided into equal square cells. The Hilbert ordering visits each cell once with successive centers sharing a cell edge. The displayed path length counts center-to-center links only. Onto-ness and continuity of the limiting construction require proofs beyond counting cells.",
+      "derivation": "L_n=(4^n-1)/2^n"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:space-filling-curves:case-1",
+      "title": "A single cell",
+      "role": "original_guided_example",
+      "question": "A single cell",
+      "setting": "A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.",
+      "assumptions": [
+        "Use exactly the stated case givens: Level n = 0 has a 1 by 1 grid."
+      ],
+      "inputs": {
+        "description": "Level n = 0 has a 1 by 1 grid."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "N_0=1,\\quad\\text{links}=0",
+          "reason": "Count the centers and consecutive links."
+        },
+        {
+          "index": 2,
+          "expression": "L_0=0",
+          "reason": "One center gives no travel segment."
+        }
+      ],
+      "result": {
+        "conclusion": "L_0=0"
+      },
+      "interpretation": "One center gives no travel segment.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "L_0=0"
+      },
+      "limits": "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unit square is subdivided into equal square cells.",
+        "The Hilbert ordering visits each cell once with successive centers sharing a cell edge.",
+        "The displayed path length counts center-to-center links only.",
+        "Onto-ness and continuity of the limiting construction require proofs beyond counting cells."
+      ]
+    },
+    {
+      "id": "math:example:space-filling-curves:case-2",
+      "title": "A two-by-two grid",
+      "role": "original_guided_example",
+      "question": "A two-by-two grid",
+      "setting": "A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.",
+      "assumptions": [
+        "Use exactly the stated case givens: Level n = 1 uses cell width 1/2."
+      ],
+      "inputs": {
+        "description": "Level n = 1 uses cell width 1/2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "N_1=4,\\quad\\text{links}=3",
+          "reason": "Multiply three links by the half-unit spacing."
+        },
+        {
+          "index": 2,
+          "expression": "L_1=3/2",
+          "reason": "The finite path visits four cells without filling their interiors."
+        }
+      ],
+      "result": {
+        "conclusion": "L_1=3/2"
+      },
+      "interpretation": "The finite path visits four cells without filling their interiors.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "L_1=3/2"
+      },
+      "limits": "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unit square is subdivided into equal square cells.",
+        "The Hilbert ordering visits each cell once with successive centers sharing a cell edge.",
+        "The displayed path length counts center-to-center links only.",
+        "Onto-ness and continuity of the limiting construction require proofs beyond counting cells."
+      ]
+    },
+    {
+      "id": "math:example:space-filling-curves:case-3",
+      "title": "A four-by-four grid",
+      "role": "original_guided_example",
+      "question": "A four-by-four grid",
+      "setting": "A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.",
+      "assumptions": [
+        "Use exactly the stated case givens: Level n = 2 uses cell width 1/4."
+      ],
+      "inputs": {
+        "description": "Level n = 2 uses cell width 1/4."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "N_2=16,\\quad\\text{links}=15",
+          "reason": "Multiply fifteen links by one quarter."
+        },
+        {
+          "index": 2,
+          "expression": "L_2=15/4",
+          "reason": "Finer visitation adds links while shrinking each spacing."
+        }
+      ],
+      "result": {
+        "conclusion": "L_2=15/4"
+      },
+      "interpretation": "Finer visitation adds links while shrinking each spacing.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "L_2=15/4"
+      },
+      "limits": "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unit square is subdivided into equal square cells.",
+        "The Hilbert ordering visits each cell once with successive centers sharing a cell edge.",
+        "The displayed path length counts center-to-center links only.",
+        "Onto-ness and continuity of the limiting construction require proofs beyond counting cells."
+      ]
+    },
+    {
+      "id": "math:example:space-filling-curves:case-4",
+      "title": "An eight-by-eight grid",
+      "role": "original_guided_example",
+      "question": "An eight-by-eight grid",
+      "setting": "A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.",
+      "assumptions": [
+        "Use exactly the stated case givens: Level n = 3 uses cell width 1/8."
+      ],
+      "inputs": {
+        "description": "Level n = 3 uses cell width 1/8."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "N_3=64,\\quad\\text{links}=63",
+          "reason": "Count cells before measuring travel length."
+        },
+        {
+          "index": 2,
+          "expression": "L_3=63/8",
+          "reason": "A dense-looking finite trace is still only a finite path."
+        }
+      ],
+      "result": {
+        "conclusion": "L_3=63/8"
+      },
+      "interpretation": "A dense-looking finite trace is still only a finite path.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "L_3=63/8"
+      },
+      "limits": "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unit square is subdivided into equal square cells.",
+        "The Hilbert ordering visits each cell once with successive centers sharing a cell edge.",
+        "The displayed path length counts center-to-center links only.",
+        "Onto-ness and continuity of the limiting construction require proofs beyond counting cells."
+      ]
+    },
+    {
+      "id": "math:example:space-filling-curves:case-5",
+      "title": "A sixteen-by-sixteen grid",
+      "role": "original_guided_example",
+      "question": "A sixteen-by-sixteen grid",
+      "setting": "A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.",
+      "assumptions": [
+        "Use exactly the stated case givens: Level n = 4 uses cell width 1/16."
+      ],
+      "inputs": {
+        "description": "Level n = 4 uses cell width 1/16."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "N_4=256,\\quad\\text{links}=255",
+          "reason": "Keep cell visitation distinct from point coverage."
+        },
+        {
+          "index": 2,
+          "expression": "L_4=255/16",
+          "reason": "Grid coverage means every cell is visited, not that the finite path contains every point."
+        }
+      ],
+      "result": {
+        "conclusion": "L_4=255/16"
+      },
+      "interpretation": "Grid coverage means every cell is visited, not that the finite path contains every point.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "L_4=255/16"
+      },
+      "limits": "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The unit square is subdivided into equal square cells.",
+        "The Hilbert ordering visits each cell once with successive centers sharing a cell edge.",
+        "The displayed path length counts center-to-center links only.",
+        "Onto-ness and continuity of the limiting construction require proofs beyond counting cells."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-space-filling-curves-surjection",
+      "title": "Surjection",
+      "definition": "A map whose image includes every point of its target.",
+      "example": "A space-filling map is onto the square.",
+      "symbols": []
+    },
+    {
+      "id": "local-space-filling-curves-refinement-level",
+      "title": "Refinement level",
+      "definition": "The number of recursive subdivisions used in a finite approximation.",
+      "example": "Level two uses sixteen equal cells.",
+      "symbols": []
+    },
+    {
+      "id": "local-space-filling-curves-polygonal-approximation",
+      "title": "Polygonal approximation",
+      "definition": "A finite path made from straight segments that approximates a limiting curve.",
+      "example": "Connecting the sixteen cell centers gives a polygonal approximation.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:recurrence",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:limit",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:space-filling-curves",
+    "renderer_id": "space-filling-curves-visual-model",
+    "renderer_version": "1",
+    "model_id": "space-filling-curves-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:space-filling-curves:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A single cell",
+          "case-2": "A two-by-two grid",
+          "case-3": "A four-by-four grid",
+          "case-4": "An eight-by-eight grid",
+          "case-5": "A sixteen-by-sixteen grid"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can successively finer paths lead to a curve covering a square?",
+      "answer": "A space-filling curve is a continuous map from an interval onto a two-dimensional region such as the unit square. Recursive grid paths can illustrate approximations to a Hilbert-type construction. No finite polygonal approximation fills the square, and the limiting map cannot be one-to-one."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A single cell",
+      "mapping": "One center gives no travel segment.",
+      "limitations": "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:space-filling-curves:case-1"
+    },
+    {
+      "context": "A two-by-two grid",
+      "mapping": "The finite path visits four cells without filling their interiors.",
+      "limitations": "The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:space-filling-curves:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:space-filling-curves"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

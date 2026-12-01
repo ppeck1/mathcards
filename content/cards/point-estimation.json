@@ -1,0 +1,651 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:point-estimation",
+  "slug": "point-estimation",
+  "type": "concept",
+  "title": "Point estimation",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "point estimation"
+  ],
+  "branches": [
+    "statistics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How does a data rule become one estimate of a population target?",
+  "meaning": "A point estimator is a rule applied to random data to estimate a defined parameter. Its realized numerical output is an estimate; properties such as unbiasedness refer to repeated sampling under a specified design, not to equality of every estimate with the target.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:descriptive-statistics",
+      "math:concept:sampling-distribution"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional archive estimates a population mean from a short selected list. It then contrasts a representative sampling model with a deterministic rule that always chooses the smallest listed units.",
+    "formal_latex": "\\hat\\mu=\\bar X=\\frac1n\\sum_{i=1}^nX_i,\\qquad E[\\hat\\mu]=\\mu\\ \\text{under the stated iid model}",
+    "signature": {
+      "\\hat\\mu": "sample-mean estimator of the target mean",
+      "\\bar X": "random mean statistic",
+      "\\bar x": "observed mean value after data collection",
+      "X_i": "random observation in the sampling model",
+      "\\mu": "target population mean",
+      "n": "positive sample size",
+      "E": "expectation under the declared sampling mechanism"
+    },
+    "conditions": [
+      "The target population and parameter are specified before interpreting the estimate.",
+      "The displayed unbiasedness statement uses iid observations with finite mean equal to μ.",
+      "Realized estimates need not equal μ."
+    ],
+    "domain_notes": "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:point-estimation"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Point estimation",
+    "expression_latex": "\\hat\\mu=\\bar X=\\frac1n\\sum_{i=1}^nX_i,\\qquad E[\\hat\\mu]=\\mu\\ \\text{under the stated iid model}",
+    "formation_rule": "A point estimator is a rule applied to random data to estimate a defined parameter. Its realized numerical output is an estimate; properties such as unbiasedness refer to repeated sampling under a specified design, not to equality of every estimate with the target.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\hat\\mu",
+        "role": "sample-mean estimator of the target mean",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar X",
+        "role": "random mean statistic",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar x",
+        "role": "observed mean value after data collection",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "X_i",
+        "role": "random observation in the sampling model",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mu",
+        "role": "target population mean",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "positive sample size",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "E",
+        "role": "expectation under the declared sampling mechanism",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:point-estimation:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\hat\\mu=\\bar X=\\frac1n\\sum_{i=1}^nX_i,\\qquad E[\\hat\\mu]=\\mu\\ \\text{under the stated iid model}",
+          "scope_ref": "scope:point-estimation"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:point-estimation",
+          "kind": "guidedConcept",
+          "domain_condition": "The target population and parameter are specified before interpreting the estimate. The displayed unbiasedness statement uses iid observations with finite mean equal to μ. Realized estimates need not equal μ."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "The population mean is a parameter, not an observed data average.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The target population and parameter are specified before interpreting the estimate. The displayed unbiasedness statement uses iid observations with finite mean equal to μ. Realized estimates need not equal μ.",
+      "derivation": "\\mu"
+    },
+    {
+      "claim": "A sample rule converts the random observations to one number.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The target population and parameter are specified before interpreting the estimate. The displayed unbiasedness statement uses iid observations with finite mean equal to μ. Realized estimates need not equal μ.",
+      "derivation": "\\hat\\mu=\\sum_iX_i/n"
+    },
+    {
+      "claim": "Unbiasedness concerns expectation under the stated selection process.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The target population and parameter are specified before interpreting the estimate. The displayed unbiasedness statement uses iid observations with finite mean equal to μ. Realized estimates need not equal μ.",
+      "derivation": "E[\\hat\\mu]-\\mu=0"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:point-estimation:case-1",
+      "title": "Estimate from 3,5",
+      "role": "original_guided_example",
+      "question": "Estimate from 3,5",
+      "setting": "A fictional archive estimates a population mean from a short selected list. It then contrasts a representative sampling model with a deterministic rule that always chooses the smallest listed units.",
+      "assumptions": [
+        "Use exactly the stated case givens: Observed values [3, 5]; target is the mean of a declared population under a representative iid finite-mean sampling model."
+      ],
+      "inputs": {
+        "description": "Observed values [3, 5]; target is the mean of a declared population under a representative iid finite-mean sampling model."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "T=8,\\quad n=2",
+          "reason": "Compute observed total and count."
+        },
+        {
+          "index": 2,
+          "expression": "\\hat\\mu=\\bar x=8/2=4",
+          "reason": "Apply the sample-mean estimator to this particular dataset."
+        }
+      ],
+      "result": {
+        "conclusion": "Point estimate 4 in outcome units."
+      },
+      "interpretation": "This one estimate is not the population parameter itself and supplies no interval width by itself.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Point estimate 4 in outcome units."
+      },
+      "limits": "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The target population and parameter are specified before interpreting the estimate.",
+        "The displayed unbiasedness statement uses iid observations with finite mean equal to μ.",
+        "Realized estimates need not equal μ."
+      ]
+    },
+    {
+      "id": "math:example:point-estimation:case-2",
+      "title": "Estimate from 2,4,6",
+      "role": "original_guided_example",
+      "question": "Estimate from 2,4,6",
+      "setting": "A fictional archive estimates a population mean from a short selected list. It then contrasts a representative sampling model with a deterministic rule that always chooses the smallest listed units.",
+      "assumptions": [
+        "Use exactly the stated case givens: Observed values [2, 4, 6]; target is the mean of a declared population under a representative iid finite-mean sampling model."
+      ],
+      "inputs": {
+        "description": "Observed values [2, 4, 6]; target is the mean of a declared population under a representative iid finite-mean sampling model."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "T=12,\\quad n=3",
+          "reason": "Compute observed total and count."
+        },
+        {
+          "index": 2,
+          "expression": "\\hat\\mu=\\bar x=12/3=4",
+          "reason": "Apply the sample-mean estimator to this particular dataset."
+        }
+      ],
+      "result": {
+        "conclusion": "Point estimate 4 in outcome units."
+      },
+      "interpretation": "This one estimate is not the population parameter itself and supplies no interval width by itself.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Point estimate 4 in outcome units."
+      },
+      "limits": "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The target population and parameter are specified before interpreting the estimate.",
+        "The displayed unbiasedness statement uses iid observations with finite mean equal to μ.",
+        "Realized estimates need not equal μ."
+      ]
+    },
+    {
+      "id": "math:example:point-estimation:case-3",
+      "title": "Estimate from 6,6,6",
+      "role": "original_guided_example",
+      "question": "Estimate from 6,6,6",
+      "setting": "A fictional archive estimates a population mean from a short selected list. It then contrasts a representative sampling model with a deterministic rule that always chooses the smallest listed units.",
+      "assumptions": [
+        "Use exactly the stated case givens: Observed values [6, 6, 6]; target is the mean of a declared population under a representative iid finite-mean sampling model."
+      ],
+      "inputs": {
+        "description": "Observed values [6, 6, 6]; target is the mean of a declared population under a representative iid finite-mean sampling model."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "T=18,\\quad n=3",
+          "reason": "Compute observed total and count."
+        },
+        {
+          "index": 2,
+          "expression": "\\hat\\mu=\\bar x=18/3=6",
+          "reason": "Apply the sample-mean estimator to this particular dataset."
+        }
+      ],
+      "result": {
+        "conclusion": "Point estimate 6 in outcome units."
+      },
+      "interpretation": "This one estimate is not the population parameter itself and supplies no interval width by itself.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Point estimate 6 in outcome units."
+      },
+      "limits": "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The target population and parameter are specified before interpreting the estimate.",
+        "The displayed unbiasedness statement uses iid observations with finite mean equal to μ.",
+        "Realized estimates need not equal μ."
+      ]
+    },
+    {
+      "id": "math:example:point-estimation:case-4",
+      "title": "Recover a missing recorded value",
+      "role": "original_guided_example",
+      "question": "Recover a missing recorded value",
+      "setting": "A fictional archive estimates a population mean from a short selected list. It then contrasts a representative sampling model with a deterministic rule that always chooses the smallest listed units.",
+      "assumptions": [
+        "Use exactly the stated case givens: Five observed values have mean estimate 6; four recorded values are 4,5,6,7 and the fifth is unknown."
+      ],
+      "inputs": {
+        "description": "Five observed values have mean estimate 6; four recorded values are 4,5,6,7 and the fifth is unknown."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "T=5(6)=30,\\quad T_{\\mathrm{known}}=4+5+6+7=22",
+          "reason": "Recover the full total required by the observed mean."
+        },
+        {
+          "index": 2,
+          "expression": "x_{\\mathrm{missing}}=30-22=8",
+          "reason": "Subtract the known contribution."
+        }
+      ],
+      "result": {
+        "conclusion": "The fifth recorded value must be 8."
+      },
+      "interpretation": "This reverse arithmetic uses a known complete-sample mean; it is not an imputation justified for an actually unknown population observation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The fifth recorded value must be 8."
+      },
+      "limits": "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The target population and parameter are specified before interpreting the estimate.",
+        "The displayed unbiasedness statement uses iid observations with finite mean equal to μ.",
+        "Realized estimates need not equal μ."
+      ]
+    },
+    {
+      "id": "math:example:point-estimation:case-5",
+      "title": "A fixed selection rule is biased for the target",
+      "role": "original_guided_example",
+      "question": "A fixed selection rule is biased for the target",
+      "setting": "A fictional archive estimates a population mean from a short selected list. It then contrasts a representative sampling model with a deterministic rule that always chooses the smallest listed units.",
+      "assumptions": [
+        "Use exactly the stated case givens: Finite target population values are 1,2,9,10. A deterministic rule always selects only the first two."
+      ],
+      "inputs": {
+        "description": "Finite target population values are 1,2,9,10. A deterministic rule always selects only the first two."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\mu=(1+2+9+10)/4=5.5",
+          "reason": "Compute the specified population target."
+        },
+        {
+          "index": 2,
+          "expression": "E[\\hat\\mu]=(1+2)/2=1.5,\\quad E[\\hat\\mu]-\\mu=-4",
+          "reason": "Under this deterministic rule the estimate never varies and misses the target systematically."
+        }
+      ],
+      "result": {
+        "conclusion": "Selection-rule bias −4 outcome units."
+      },
+      "interpretation": "An arithmetic mean does not become representative merely because it is called an estimator.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Selection-rule bias −4 outcome units."
+      },
+      "limits": "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The target population and parameter are specified before interpreting the estimate.",
+        "The displayed unbiasedness statement uses iid observations with finite mean equal to μ.",
+        "Realized estimates need not equal μ."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-prep-point-estimation-estimand",
+      "title": "Estimand",
+      "definition": "The explicitly defined population quantity a study aims to estimate.",
+      "example": "The average over all four target values is μ=5.5.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-point-estimation-estimator-versus-estimate",
+      "title": "Estimator and estimate",
+      "definition": "An estimator is a rule on random data; an estimate is its realized value for observed data.",
+      "example": "The rule is the sample mean; the observed result might be four.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-point-estimation-unbiased-estimator",
+      "title": "Unbiased estimator",
+      "definition": "An estimator whose expectation under a declared sampling mechanism equals the target parameter.",
+      "example": "Representative iid finite-mean sampling makes the sample mean unbiased.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:descriptive-statistics",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:sampling-distribution",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:point-estimation",
+    "renderer_id": "point-estimation-visual-model",
+    "renderer_version": "1",
+    "model_id": "point-estimation-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:point-estimation:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Estimate from 3,5",
+          "case-2": "Estimate from 2,4,6",
+          "case-3": "Estimate from 6,6,6",
+          "case-4": "Recover a missing recorded value",
+          "case-5": "A fixed selection rule is biased for the target"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does a data rule become one estimate of a population target?",
+      "answer": "A point estimator is a rule applied to random data to estimate a defined parameter. Its realized numerical output is an estimate; properties such as unbiasedness refer to repeated sampling under a specified design, not to equality of every estimate with the target."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Estimate from 3,5",
+      "mapping": "This one estimate is not the population parameter itself and supplies no interval width by itself.",
+      "limitations": "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:point-estimation:case-1"
+    },
+    {
+      "context": "Estimate from 2,4,6",
+      "mapping": "This one estimate is not the population parameter itself and supplies no interval width by itself.",
+      "limitations": "No point estimate alone measures its precision or proves representative selection. An unbiased estimator may still be variable or unsuitable for another target.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:point-estimation:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:point-estimation"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

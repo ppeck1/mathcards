@@ -1,0 +1,670 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:trigonometry",
+  "slug": "trigonometry",
+  "type": "concept",
+  "title": "Trigonometry",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "trigonometry"
+  ],
+  "branches": [
+    "geometry"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How does a rotating arm divide its length between horizontal reach and height?",
+  "meaning": "Sine and cosine give the vertical and horizontal coordinates of a unit-circle point at a declared angle. In a right triangle they become opposite-over-hypotenuse and adjacent-over-hypotenuse ratios. Tangent is their ratio where cosine is nonzero.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:pythagorean-theorem",
+      "math:concept:circle-measurement"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A hinged arm of length ten rotates above a flat floor. The same angle determines its height and horizontal reach, so each formula has a visible geometric job.",
+    "formal_latex": "d=L\\cos\\theta,\\quad h=L\\sin\\theta,\\quad\\tan\\theta=\\sin\\theta/\\cos\\theta",
+    "signature": {
+      "L": "positive arm length",
+      "d": "signed horizontal reach",
+      "h": "vertical height in the stated first-quadrant examples",
+      "\\theta": "angle measured counterclockwise from the positive horizontal axis",
+      "\\sin": "unit-circle vertical-coordinate function",
+      "\\cos": "unit-circle horizontal-coordinate function",
+      "\\tan": "sine divided by cosine where cosine is nonzero",
+      "\\pi": "circle constant; pi radians is a half-turn"
+    },
+    "conditions": [
+      "Angles are in radians.",
+      "The floor model is Euclidean.",
+      "Tangent requires cosine not equal to zero.",
+      "Right-triangle ratios refer to the selected acute angle."
+    ],
+    "domain_notes": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:trigonometry"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Trigonometry",
+    "expression_latex": "d=L\\cos\\theta,\\quad h=L\\sin\\theta,\\quad\\tan\\theta=\\sin\\theta/\\cos\\theta",
+    "formation_rule": "Sine and cosine give the vertical and horizontal coordinates of a unit-circle point at a declared angle. In a right triangle they become opposite-over-hypotenuse and adjacent-over-hypotenuse ratios. Tangent is their ratio where cosine is nonzero.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "L",
+        "role": "positive arm length",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "d",
+        "role": "signed horizontal reach",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "h",
+        "role": "vertical height in the stated first-quadrant examples",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\theta",
+        "role": "angle measured counterclockwise from the positive horizontal axis",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\sin",
+        "role": "unit-circle vertical-coordinate function",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\cos",
+        "role": "unit-circle horizontal-coordinate function",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\tan",
+        "role": "sine divided by cosine where cosine is nonzero",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\pi",
+        "role": "circle constant; pi radians is a half-turn",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:trigonometry:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "d=L\\cos\\theta,\\quad h=L\\sin\\theta,\\quad\\tan\\theta=\\sin\\theta/\\cos\\theta",
+          "scope_ref": "scope:trigonometry"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:trigonometry",
+          "kind": "guidedConcept",
+          "domain_condition": "Angles are in radians. The floor model is Euclidean. Tangent requires cosine not equal to zero. Right-triangle ratios refer to the selected acute angle."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+  },
+  "properties": [
+    {
+      "claim": "An angle pi over six turns the arm thirty degrees from horizontal.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Angles are in radians. The floor model is Euclidean. Tangent requires cosine not equal to zero. Right-triangle ratios refer to the selected acute angle.",
+      "derivation": "\\theta=\\pi/6"
+    },
+    {
+      "claim": "The unit-circle ratios scale with arm length.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Angles are in radians. The floor model is Euclidean. Tangent requires cosine not equal to zero. Right-triangle ratios refer to the selected acute angle.",
+      "derivation": "d=10(\\sqrt3/2),\\quad h=10(1/2)"
+    },
+    {
+      "claim": "The two projected components satisfy the right-triangle identity.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Angles are in radians. The floor model is Euclidean. Tangent requires cosine not equal to zero. Right-triangle ratios refer to the selected acute angle.",
+      "derivation": "d^2+h^2=75+25=100=L^2"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:trigonometry:case-1",
+      "title": "Arm along the floor",
+      "role": "original_guided_example",
+      "question": "Arm along the floor",
+      "setting": "A hinged arm of length ten rotates above a flat floor. The same angle determines its height and horizontal reach, so each formula has a visible geometric job.",
+      "assumptions": [
+        "Use exactly the stated case givens: L = 10 and theta = 0."
+      ],
+      "inputs": {
+        "description": "L = 10 and theta = 0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\cos0=1,\\quad\\sin0=0",
+          "reason": "Scale the unit-circle coordinates."
+        },
+        {
+          "index": 2,
+          "expression": "d=10,\\quad h=0",
+          "reason": "All the length is horizontal."
+        }
+      ],
+      "result": {
+        "conclusion": "d=10,\\quad h=0"
+      },
+      "interpretation": "All the length is horizontal.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "d=10,\\quad h=0"
+      },
+      "limits": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "The floor model is Euclidean.",
+        "Tangent requires cosine not equal to zero.",
+        "Right-triangle ratios refer to the selected acute angle."
+      ]
+    },
+    {
+      "id": "math:example:trigonometry:case-2",
+      "title": "A one-sixth-pi angle",
+      "role": "original_guided_example",
+      "question": "A one-sixth-pi angle",
+      "setting": "A hinged arm of length ten rotates above a flat floor. The same angle determines its height and horizontal reach, so each formula has a visible geometric job.",
+      "assumptions": [
+        "Use exactly the stated case givens: L = 10 and theta = pi/6."
+      ],
+      "inputs": {
+        "description": "L = 10 and theta = pi/6."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\cos(\\pi/6)=\\sqrt3/2,\\quad\\sin(\\pi/6)=1/2",
+          "reason": "Apply the exact first-quadrant ratios."
+        },
+        {
+          "index": 2,
+          "expression": "d=5\\sqrt3,\\quad h=5",
+          "reason": "The height is half the arm length."
+        }
+      ],
+      "result": {
+        "conclusion": "d=5\\sqrt3,\\quad h=5"
+      },
+      "interpretation": "The height is half the arm length.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "d=5\\sqrt3,\\quad h=5"
+      },
+      "limits": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "The floor model is Euclidean.",
+        "Tangent requires cosine not equal to zero.",
+        "Right-triangle ratios refer to the selected acute angle."
+      ]
+    },
+    {
+      "id": "math:example:trigonometry:case-3",
+      "title": "Equal projections",
+      "role": "original_guided_example",
+      "question": "Equal projections",
+      "setting": "A hinged arm of length ten rotates above a flat floor. The same angle determines its height and horizontal reach, so each formula has a visible geometric job.",
+      "assumptions": [
+        "Use exactly the stated case givens: L = 10 and theta = pi/4."
+      ],
+      "inputs": {
+        "description": "L = 10 and theta = pi/4."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\sin(\\pi/4)=\\cos(\\pi/4)=\\sqrt2/2",
+          "reason": "Scale both equal unit-circle components."
+        },
+        {
+          "index": 2,
+          "expression": "d=h=5\\sqrt2",
+          "reason": "The equal projections are shorter than the full arm."
+        }
+      ],
+      "result": {
+        "conclusion": "d=h=5\\sqrt2"
+      },
+      "interpretation": "The equal projections are shorter than the full arm.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "d=h=5\\sqrt2"
+      },
+      "limits": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "The floor model is Euclidean.",
+        "Tangent requires cosine not equal to zero.",
+        "Right-triangle ratios refer to the selected acute angle."
+      ]
+    },
+    {
+      "id": "math:example:trigonometry:case-4",
+      "title": "A vertical arm",
+      "role": "original_guided_example",
+      "question": "A vertical arm",
+      "setting": "A hinged arm of length ten rotates above a flat floor. The same angle determines its height and horizontal reach, so each formula has a visible geometric job.",
+      "assumptions": [
+        "Use exactly the stated case givens: L = 10 and theta = pi/2."
+      ],
+      "inputs": {
+        "description": "L = 10 and theta = pi/2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\cos(\\pi/2)=0,\\quad\\sin(\\pi/2)=1",
+          "reason": "Check the zero denominator before forming tangent."
+        },
+        {
+          "index": 2,
+          "expression": "d=0,\\quad h=10,\\quad\\tan(\\pi/2)\\text{ undefined}",
+          "reason": "The projection is defined even though the tangent ratio is not."
+        }
+      ],
+      "result": {
+        "conclusion": "d=0,\\quad h=10,\\quad\\tan(\\pi/2)\\text{ undefined}"
+      },
+      "interpretation": "The projection is defined even though the tangent ratio is not.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "d=0,\\quad h=10,\\quad\\tan(\\pi/2)\\text{ undefined}"
+      },
+      "limits": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "The floor model is Euclidean.",
+        "Tangent requires cosine not equal to zero.",
+        "Right-triangle ratios refer to the selected acute angle."
+      ]
+    },
+    {
+      "id": "math:example:trigonometry:case-5",
+      "title": "A measured right triangle",
+      "role": "original_guided_example",
+      "question": "A measured right triangle",
+      "setting": "A hinged arm of length ten rotates above a flat floor. The same angle determines its height and horizontal reach, so each formula has a visible geometric job.",
+      "assumptions": [
+        "Use exactly the stated case givens: Opposite side 3, adjacent side 4, hypotenuse 5 for acute theta."
+      ],
+      "inputs": {
+        "description": "Opposite side 3, adjacent side 4, hypotenuse 5 for acute theta."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\sin\\theta=3/5,\\quad\\cos\\theta=4/5",
+          "reason": "Divide the two normalized projections."
+        },
+        {
+          "index": 2,
+          "expression": "\\tan\\theta=(3/5)/(4/5)=3/4",
+          "reason": "The same ratios describe an arm of any proportional size."
+        }
+      ],
+      "result": {
+        "conclusion": "\\tan\\theta=(3/5)/(4/5)=3/4"
+      },
+      "interpretation": "The same ratios describe an arm of any proportional size.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\tan\\theta=(3/5)/(4/5)=3/4"
+      },
+      "limits": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Angles are in radians.",
+        "The floor model is Euclidean.",
+        "Tangent requires cosine not equal to zero.",
+        "Right-triangle ratios refer to the selected acute angle."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-preparation-trigonometry-radian",
+      "title": "Radian",
+      "definition": "The angle unit given by arc length divided by circle radius.",
+      "example": "A half-turn is pi radians.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-trigonometry-sine",
+      "title": "Sine",
+      "definition": "The vertical unit-circle coordinate for a specified angle.",
+      "example": "Sine of pi/6 is one half.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-trigonometry-cosine",
+      "title": "Cosine",
+      "definition": "The horizontal unit-circle coordinate for a specified angle.",
+      "example": "Cosine of zero is one.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-trigonometry-tangent",
+      "title": "Tangent",
+      "definition": "The quotient of sine by cosine wherever cosine is nonzero.",
+      "example": "A three-four-five triangle gives tangent three quarters at the selected angle.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:pythagorean-theorem",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:circle-measurement",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:trigonometry",
+    "renderer_id": "trigonometry-visual-model",
+    "renderer_version": "1",
+    "model_id": "trigonometry-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:trigonometry:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Arm along the floor",
+          "case-2": "A one-sixth-pi angle",
+          "case-3": "Equal projections",
+          "case-4": "A vertical arm",
+          "case-5": "A measured right triangle"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does a rotating arm divide its length between horizontal reach and height?",
+      "answer": "Sine and cosine give the vertical and horizontal coordinates of a unit-circle point at a declared angle. In a right triangle they become opposite-over-hypotenuse and adjacent-over-hypotenuse ratios. Tangent is their ratio where cosine is nonzero."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Arm along the floor",
+      "mapping": "All the length is horizontal.",
+      "limitations": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:trigonometry:case-1"
+    },
+    {
+      "context": "A one-sixth-pi angle",
+      "mapping": "The height is half the arm length.",
+      "limitations": "The examples use exact first-quadrant values; inverse functions, periodic identities, and non-Euclidean triangle trigonometry require further treatment.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:trigonometry:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:trigonometry"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

@@ -1,0 +1,639 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:equilibrium-constants",
+  "slug": "equilibrium-constants",
+  "type": "concept",
+  "title": "Equilibrium constants",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "equilibrium constants"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How does a reaction quotient know which direction lowers free energy?",
+  "meaning": "For a reaction written with a fixed stoichiometric convention, the reaction Gibbs-energy change equals a standard-state contribution plus RT times the logarithm of the activity quotient. At equilibrium this change is zero, defining a dimensionless equilibrium constant.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:chemical-potential",
+      "math:concept:activity"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional single-step conversion A⇌B compares its supplied activity ratio with the ratio favored at the stated temperature.",
+    "formal_latex": "\\Delta_rG=\\Delta_rG^\\circ+RT\\ln Q,\\qquad K=\\exp[-\\Delta_rG^\\circ/(RT)]",
+    "signature": {
+      "\\Delta_rG": "reaction Gibbs-energy change per mole of reaction as written",
+      "\\Delta_rG^\\circ": "standard-state reaction Gibbs-energy change",
+      "Q": "dimensionless reaction activity quotient",
+      "K": "dimensionless equilibrium constant",
+      "RT": "molar thermal-energy factor"
+    },
+    "conditions": [
+      "Temperature, pressure and reaction stoichiometric convention remain fixed.",
+      "Activities and their standard states are consistently defined.",
+      "The examples use A⇌B so Q=aB/aA."
+    ],
+    "domain_notes": "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:equilibrium-constants"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Equilibrium constants",
+    "expression_latex": "\\Delta_rG=\\Delta_rG^\\circ+RT\\ln Q,\\qquad K=\\exp[-\\Delta_rG^\\circ/(RT)]",
+    "formation_rule": "For a reaction written with a fixed stoichiometric convention, the reaction Gibbs-energy change equals a standard-state contribution plus RT times the logarithm of the activity quotient. At equilibrium this change is zero, defining a dimensionless equilibrium constant.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\Delta_rG",
+        "role": "reaction Gibbs-energy change per mole of reaction as written",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\Delta_rG^\\circ",
+        "role": "standard-state reaction Gibbs-energy change",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "Q",
+        "role": "dimensionless reaction activity quotient",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "K",
+        "role": "dimensionless equilibrium constant",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "RT",
+        "role": "molar thermal-energy factor",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:equilibrium-constants:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\Delta_rG=\\Delta_rG^\\circ+RT\\ln Q,\\qquad K=\\exp[-\\Delta_rG^\\circ/(RT)]",
+          "scope_ref": "scope:equilibrium-constants"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:equilibrium-constants",
+          "kind": "guidedConcept",
+          "domain_condition": "Temperature, pressure and reaction stoichiometric convention remain fixed. Activities and their standard states are consistently defined. The examples use A⇌B so Q=aB/aA."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "Use activities rather than dimensioned concentrations without normalization.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Temperature, pressure and reaction stoichiometric convention remain fixed. Activities and their standard states are consistently defined. The examples use A⇌B so Q=aB/aA.",
+      "derivation": "Q=a_B/a_A"
+    },
+    {
+      "claim": "The current quotient changes the reaction Gibbs-energy difference.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Temperature, pressure and reaction stoichiometric convention remain fixed. Activities and their standard states are consistently defined. The examples use A⇌B so Q=aB/aA.",
+      "derivation": "\\Delta_rG=\\Delta_rG^\\circ+RT\\ln Q"
+    },
+    {
+      "claim": "Zero reaction free-energy change fixes the equilibrium quotient.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Temperature, pressure and reaction stoichiometric convention remain fixed. Activities and their standard states are consistently defined. The examples use A⇌B so Q=aB/aA.",
+      "derivation": "\\Delta_rG=0\\ \\Rightarrow\\ Q=K"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:equilibrium-constants:case-1",
+      "title": "Standard change -2.5, quotient 1",
+      "role": "original_guided_example",
+      "question": "Standard change -2.5, quotient 1",
+      "setting": "A fictional single-step conversion A⇌B compares its supplied activity ratio with the ratio favored at the stated temperature.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical A⇌B; Q=aB/aA=1; ΔrG°=-2.5 kJ/mol, RT=2.5 kJ/mol at fixed T and p."
+      ],
+      "inputs": {
+        "description": "Hypothetical A⇌B; Q=aB/aA=1; ΔrG°=-2.5 kJ/mol, RT=2.5 kJ/mol at fixed T and p."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "K=\\exp(-(-2.5)/2.5)\\approx2.71828",
+          "reason": "Determine the dimensionless equilibrium activity ratio."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta_rG=-2.5+2.5\\ln(1)\\approx-2.5",
+          "reason": "Evaluate the reaction Gibbs-energy change at the supplied state."
+        }
+      ],
+      "result": {
+        "conclusion": "K≈2.71828; ΔrG≈-2.5 kJ/mol."
+      },
+      "interpretation": "The forward reaction direction lowers Gibbs energy under the stated conditions. This sign does not specify a reaction rate.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "K≈2.71828; ΔrG≈-2.5 kJ/mol."
+      },
+      "limits": "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Temperature, pressure and reaction stoichiometric convention remain fixed.",
+        "Activities and their standard states are consistently defined.",
+        "The examples use A⇌B so Q=aB/aA."
+      ]
+    },
+    {
+      "id": "math:example:equilibrium-constants:case-2",
+      "title": "Standard change 2.5, quotient 1",
+      "role": "original_guided_example",
+      "question": "Standard change 2.5, quotient 1",
+      "setting": "A fictional single-step conversion A⇌B compares its supplied activity ratio with the ratio favored at the stated temperature.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical A⇌B; Q=aB/aA=1; ΔrG°=2.5 kJ/mol, RT=2.5 kJ/mol at fixed T and p."
+      ],
+      "inputs": {
+        "description": "Hypothetical A⇌B; Q=aB/aA=1; ΔrG°=2.5 kJ/mol, RT=2.5 kJ/mol at fixed T and p."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "K=\\exp(-(2.5)/2.5)\\approx0.367879",
+          "reason": "Determine the dimensionless equilibrium activity ratio."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta_rG=2.5+2.5\\ln(1)\\approx2.5",
+          "reason": "Evaluate the reaction Gibbs-energy change at the supplied state."
+        }
+      ],
+      "result": {
+        "conclusion": "K≈0.367879; ΔrG≈2.5 kJ/mol."
+      },
+      "interpretation": "The reverse reaction direction lowers Gibbs energy under the stated conditions. This sign does not specify a reaction rate.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "K≈0.367879; ΔrG≈2.5 kJ/mol."
+      },
+      "limits": "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Temperature, pressure and reaction stoichiometric convention remain fixed.",
+        "Activities and their standard states are consistently defined.",
+        "The examples use A⇌B so Q=aB/aA."
+      ]
+    },
+    {
+      "id": "math:example:equilibrium-constants:case-3",
+      "title": "Standard change 0, quotient 1",
+      "role": "original_guided_example",
+      "question": "Standard change 0, quotient 1",
+      "setting": "A fictional single-step conversion A⇌B compares its supplied activity ratio with the ratio favored at the stated temperature.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical A⇌B; Q=aB/aA=1; ΔrG°=0 kJ/mol, RT=2.5 kJ/mol at fixed T and p."
+      ],
+      "inputs": {
+        "description": "Hypothetical A⇌B; Q=aB/aA=1; ΔrG°=0 kJ/mol, RT=2.5 kJ/mol at fixed T and p."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "K=\\exp(-(0)/2.5)\\approx1",
+          "reason": "Determine the dimensionless equilibrium activity ratio."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta_rG=0+2.5\\ln(1)\\approx0",
+          "reason": "Evaluate the reaction Gibbs-energy change at the supplied state."
+        }
+      ],
+      "result": {
+        "conclusion": "K≈1; ΔrG≈0 kJ/mol."
+      },
+      "interpretation": "The supplied state is at equilibrium for this reaction coordinate. This sign does not specify a reaction rate.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "K≈1; ΔrG≈0 kJ/mol."
+      },
+      "limits": "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Temperature, pressure and reaction stoichiometric convention remain fixed.",
+        "Activities and their standard states are consistently defined.",
+        "The examples use A⇌B so Q=aB/aA."
+      ]
+    },
+    {
+      "id": "math:example:equilibrium-constants:case-4",
+      "title": "Recover the standard free energy",
+      "role": "original_guided_example",
+      "question": "Recover the standard free energy",
+      "setting": "A fictional single-step conversion A⇌B compares its supplied activity ratio with the ratio favored at the stated temperature.",
+      "assumptions": [
+        "Use exactly the stated case givens: For a specified reaction and temperature, supplied dimensionless K=4 and RT=2.5 kJ/mol."
+      ],
+      "inputs": {
+        "description": "For a specified reaction and temperature, supplied dimensionless K=4 and RT=2.5 kJ/mol."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta_rG^\\circ=-RT\\ln K",
+          "reason": "Invert the equilibrium-constant relation."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta_rG^\\circ=-2.5\\ln4\\approx-3.46574",
+          "reason": "Use the dimensionless constant inside the logarithm."
+        }
+      ],
+      "result": {
+        "conclusion": "Standard reaction Gibbs-energy change approximately −3.46574 kJ/mol of reaction."
+      },
+      "interpretation": "A favorable standard-state change does not determine the sign at every actual composition; Q still matters.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Standard reaction Gibbs-energy change approximately −3.46574 kJ/mol of reaction."
+      },
+      "limits": "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Temperature, pressure and reaction stoichiometric convention remain fixed.",
+        "Activities and their standard states are consistently defined.",
+        "The examples use A⇌B so Q=aB/aA."
+      ]
+    },
+    {
+      "id": "math:example:equilibrium-constants:case-5",
+      "title": "Rewrite the same reaction twice as large",
+      "role": "original_guided_example",
+      "question": "Rewrite the same reaction twice as large",
+      "setting": "A fictional single-step conversion A⇌B compares its supplied activity ratio with the ratio favored at the stated temperature.",
+      "assumptions": [
+        "Use exactly the stated case givens: Original A⇌B has K=3; rewrite it as 2A⇌2B at the same temperature."
+      ],
+      "inputs": {
+        "description": "Original A⇌B has K=3; rewrite it as 2A⇌2B at the same temperature."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Q_{\\mathrm{new}}=(a_B/a_A)^2=Q_{\\mathrm{old}}^2",
+          "reason": "Doubling stoichiometric coefficients doubles all quotient exponents."
+        },
+        {
+          "index": 2,
+          "expression": "K_{\\mathrm{new}}=3^2=9",
+          "reason": "Evaluate the rewritten quotient at the same equilibrium state."
+        }
+      ],
+      "result": {
+        "conclusion": "The rewritten reaction has K=9."
+      },
+      "interpretation": "The physical equilibrium state is unchanged; the numerical constant depends on how the reaction is written.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The rewritten reaction has K=9."
+      },
+      "limits": "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Temperature, pressure and reaction stoichiometric convention remain fixed.",
+        "Activities and their standard states are consistently defined.",
+        "The examples use A⇌B so Q=aB/aA."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-equilibrium-constants-reaction-quotient",
+      "title": "Reaction quotient",
+      "definition": "The dimensionless product of activities raised to reaction stoichiometric powers.",
+      "example": "For A⇌B, Q=aB/aA.",
+      "symbols": []
+    },
+    {
+      "id": "local-equilibrium-constants-equilibrium-constant",
+      "title": "Thermodynamic equilibrium constant",
+      "definition": "The value of the reaction activity quotient at equilibrium for a specified temperature and reaction convention.",
+      "example": "If ΔrG°=0, then K=1.",
+      "symbols": []
+    },
+    {
+      "id": "local-equilibrium-constants-reaction-direction",
+      "title": "Free-energy direction",
+      "definition": "The sign-based direction in which the stated reaction lowers Gibbs energy under specified conditions.",
+      "example": "Negative ΔrG favors forward progress thermodynamically without giving its speed.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:chemical-potential",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:activity",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:equilibrium-constants",
+    "renderer_id": "equilibrium-constants-visual-model",
+    "renderer_version": "1",
+    "model_id": "equilibrium-constants-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:equilibrium-constants:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Standard change -2.5, quotient 1",
+          "case-2": "Standard change 2.5, quotient 1",
+          "case-3": "Standard change 0, quotient 1",
+          "case-4": "Recover the standard free energy",
+          "case-5": "Rewrite the same reaction twice as large"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does a reaction quotient know which direction lowers free energy?",
+      "answer": "For a reaction written with a fixed stoichiometric convention, the reaction Gibbs-energy change equals a standard-state contribution plus RT times the logarithm of the activity quotient. At equilibrium this change is zero, defining a dimensionless equilibrium constant."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Standard change -2.5, quotient 1",
+      "mapping": "The forward reaction direction lowers Gibbs energy under the stated conditions. This sign does not specify a reaction rate.",
+      "limitations": "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:equilibrium-constants:case-1"
+    },
+    {
+      "context": "Standard change 2.5, quotient 1",
+      "mapping": "The reverse reaction direction lowers Gibbs energy under the stated conditions. This sign does not specify a reaction rate.",
+      "limitations": "An equilibrium constant is temperature dependent in general. This card neither computes kinetics nor assumes equilibrium is reached instantly.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:equilibrium-constants:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:equilibrium-constants"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

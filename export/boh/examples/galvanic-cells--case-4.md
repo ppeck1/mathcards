@@ -1,0 +1,189 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:galvanic-cells:case-4", "id": "math:example:galvanic-cells:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:galvanic-cells", "example_id": "math:example:galvanic-cells:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "6a19f49f53531593d240969e28b37c08040c64fad26643c4f626aa0eb2b70dae"}, "purpose": "How do two relative electrode potentials become one reaction free energy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "6a19f49f53531593d240969e28b37c08040c64fad26643c4f626aa0eb2b70dae", "status": "draft", "title": "Reverse the proposed reaction", "topics": ["mathematics", "thermodynamics", "galvanic cells"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Reverse the proposed reaction
+
+Parent card: math:concept:galvanic-cells; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:galvanic-cells; revision 0.1.0-draft. Setting: Two fictional half-reaction ledgers share one reference. The reader proposes one reduction and one oxidation, then checks whether that orientation is galvanically favorable. Expression: $E_{\mathrm{cell}}=E_{\mathrm{c,red}}-E_{\mathrm{a,red}},\qquad \Delta_rG=-nFE_{\mathrm{cell}}$. Conditions required for a defined value (a case may test their violation): Both half-reaction potentials use the same reference and compatible state conditions. The complete reaction is balanced with n electrons transferred. Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell. Scope: Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.
+
+Case unit math:example:galvanic-cells:case-4. Setting: Two fictional half-reaction ledgers share one reference. The reader proposes one reduction and one oxidation, then checks whether that orientation is galvanically favorable. Inputs: {"description": "One-electron complete reaction has assigned reversible E=0.4 V, with rounded F=96.5 kC/mol."}. Result: {"conclusion": "Reversed proposed reaction has ΔrG=+38.6 kJ/mol."}. Limits: Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.
+
+## Complete worked case
+
+- id: math:example:galvanic-cells:case-4
+- title: Reverse the proposed reaction
+- role: original_guided_example
+- question: Reverse the proposed reaction
+- setting: Two fictional half-reaction ledgers share one reference. The reader proposes one reduction and one oxidation, then checks whether that orientation is galvanically favorable.
+- assumptions:
+  - Use exactly the stated case givens: One-electron complete reaction has assigned reversible E=0.4 V, with rounded F=96.5 kC/mol.
+- inputs:
+  - description: One-electron complete reaction has assigned reversible E=0.4 V, with rounded F=96.5 kC/mol.
+- steps:
+  - Item:
+    - index: 1
+    - expression: E_{\mathrm{reverse}}=-0.4
+    - reason: Reversing the complete reaction reverses the reversible voltage.
+  - Item:
+    - index: 2
+    - expression: \Delta_rG_{\mathrm{reverse}}=-(1)(96.5)(-0.4)=38.6
+    - reason: Apply the same positive electron-count convention to the reversed reaction.
+- result:
+  - conclusion: Reversed proposed reaction has ΔrG=+38.6 kJ/mol.
+- interpretation: The reverse orientation is not galvanically favorable at this supplied state; this sign is not a prediction under electrical forcing.
+- independent check:
+  - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+  - expected: Reversed proposed reaction has ΔrG=+38.6 kJ/mol.
+- limits: Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.
+- preset: null
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: offline author-derived; independent verification pending
+  - external source refs:
+    []
+- conditions to check:
+  - Both half-reaction potentials use the same reference and compatible state conditions.
+  - The complete reaction is balanced with n electrons transferred.
+  - Negative computed voltage rejects the proposed galvanic orientation; it does not define operating cathode and anode roles for a spontaneous cell.
+
+## Written exploration recipe
+
+- component id: component:galvanic-cells
+- renderer id: galvanic-cells-visual-model
+- renderer version: 1
+- model id: galvanic-cells-visual-model
+- model revision: 1
+- expression id: ast:galvanic-cells:expression
+- interaction status: implemented
+- mode: guided
+- description: Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.
+- controls:
+  - Item:
+    - id: stage
+    - type: number
+    - default: 1
+    - min: 1
+    - max: 3
+    - step: 1
+  - Item:
+    - id: example
+    - type: enum
+    - default: case-1
+    - values:
+      - case-1
+      - case-2
+      - case-3
+      - case-4
+      - case-5
+    - value labels:
+      - case-1: Proposed reduction potentials 0.5 and 0.1 V
+      - case-2: Proposed reduction potentials 0.2 and 0.4 V
+      - case-3: Proposed reduction potentials 0.3 and 0.3 V
+      - case-4: Reverse the proposed reaction
+      - case-5: Change the electrode reference
+- expected cases:
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 3
+      - example: case-1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-3
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-4
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-5
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 0
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 4
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1.5
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: true
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: null
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: true
+    - status: invalid_parameters
+- invariants:
+  - The three stages change emphasis without changing the mathematical claim.
+  - Output is lesson progress, not a mathematical result.
+- limits:
+  - Real cells under load include resistance, transport losses and kinetic overpotentials. These hypothetical values are equilibrium energy bookkeeping, not hardware guidance.
+  - Navigation fixtures do not independently verify the mathematics of worked examples.
+- fallback: Read the story, formulas, five worked examples and labeled relationship list without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:local-completion:galvanic-cells. [Original offline authoring: Galvanic cells](). Locator: content/planning/local-physical-completion.json · galvanic-cells. Verification: offline author-derived; source verification pending. Rights: Original scenarios, worked derivations and code-native diagrams. No external illustration or exercise reproduced.

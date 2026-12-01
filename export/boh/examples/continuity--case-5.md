@@ -1,0 +1,294 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:continuity:case-5", "id": "math:example:continuity:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:continuity", "example_id": "math:example:continuity:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "90c4cb689b5a6873d1cd176b4bb04856381504182877e0484bcc7603472d9833"}, "purpose": "Does this one passing window prove a plotting rule is continuous?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "90c4cb689b5a6873d1cd176b4bb04856381504182877e0484bcc7603472d9833", "status": "draft", "title": "A generous window does not repair a jump", "topics": ["mathematics", "analysis", "calculus", "continuity"], "type": "reference", "updated": "2026-11-11T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# A generous window does not repair a jump
+
+Parent card: math:concept:continuity; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:continuity; revision 0.1.0-draft. Setting: A plotting rule assigns a value c at its zero input. Around that input, choose either a punctured line or a jump. The blue strip is the input neighborhood; the green band is the permitted output neighborhood around c. Move their widths and watch the gold nearby values. Expression: $\begin{gathered}f(0)=c,\quad B=\sup_{0<|x|<\delta}|f(x)-c|.\\ f\text{ continuous at }0\ \Longleftrightarrow\ \forall\varepsilon>0\ \exists\delta>0\ \forall x:\quad 0<|x|<\delta\Rightarrow |f(x)-c|<\varepsilon.\end{gathered}$. Conditions required for a defined value (a case may test their violation): The center value lies from −1 to 1, delta from 1/16 to 3/2, and epsilon from 1/16 to 2. Both radii are strictly positive. For nonzero input the line is f(x)=x; the jump is −1 for negative input and +1 for positive input. Both assign f(0)=c. The punctured test excludes zero and both input boundaries. The sliders choose one current epsilon and delta. The quantified continuity definition ranges over all positive tolerances and some matching positive radius; it is not restricted to the finite slider window. The displayed quantified criterion is for a real function defined on a real neighborhood of zero. For continuity relative to a restricted domain, nearby inputs must also belong to that domain. Scope: At nonzero x the line family is f(x)=x and the jump family is −1 left of zero and +1 right of zero; both assign f(0)=c. The test uses 0<|x|<δ. For the line, B=δ+|c| is not attained, so this window passes when B≤ε. For the jump, B=1+|c| is attained, so it requires B<ε. Continuity at zero holds exactly for the line with c=0. A single passing window is not a proof of the quantified definition.
+
+Case unit math:example:continuity:case-5. Setting: A plotting rule assigns a value c at its zero input. Around that input, choose either a punctured line or a jump. The blue strip is the input neighborhood; the green band is the permitted output neighborhood around c. Move their widths and watch the gold nearby values. Inputs: {"delta": 0.5, "epsilon": 1.125, "family": "jump", "pointValue": 0}. Result: {"approximate": "1.0"}. Limits: At nonzero x the line family is f(x)=x and the jump family is −1 left of zero and +1 right of zero; both assign f(0)=c. The test uses 0<|x|<δ. For the line, B=δ+|c| is not attained, so this window passes when B≤ε. For the jump, B=1+|c| is attained, so it requires B<ε. Continuity at zero holds exactly for the line with c=0. A single passing window is not a proof of the quantified definition.
+
+## Complete worked case
+
+- id: math:example:continuity:case-5
+- title: A generous window does not repair a jump
+- role: applied_model
+- question: Does this one passing window prove a plotting rule is continuous?
+- setting: A plotting rule assigns a value c at its zero input. Around that input, choose either a punctured line or a jump. The blue strip is the input neighborhood; the green band is the permitted output neighborhood around c. Move their widths and watch the gold nearby values.
+- assumptions:
+  - The center value lies from −1 to 1, delta from 1/16 to 3/2, and epsilon from 1/16 to 2. Both radii are strictly positive.
+  - For nonzero input the line is f(x)=x; the jump is −1 for negative input and +1 for positive input. Both assign f(0)=c. The punctured test excludes zero and both input boundaries.
+- inputs:
+  - family: jump
+  - pointValue: 0
+  - delta: 0.5
+  - epsilon: 1.125
+- steps:
+  - Item:
+    - index: 1
+    - expression: B=1<\frac98
+    - reason: The attained distance lies strictly inside this generous tolerance.
+  - Item:
+    - index: 2
+    - expression: \lim_{x\to0^-}f(x)=-1\ne1=\lim_{x\to0^+}f(x)
+    - reason: Distinct one-sided limits rule out continuity independently of the supplied window.
+- result:
+  - approximate: 1.0
+- interpretation: The current window passes, but the jump remains discontinuous for every assigned center value.
+- independent check:
+  - method: Independent Python complex phase, exact rational comparison of binary inputs, or 75-digit Decimal bisection and candidate comparison.
+  - expected: 1.0
+- limits: At nonzero x the line family is f(x)=x and the jump family is −1 left of zero and +1 right of zero; both assign f(0)=c. The test uses 0<|x|<δ. For the line, B=δ+|c| is not attained, so this window passes when B≤ε. For the jump, B=1+|c| is attained, so it requires B<ε. Continuity at zero holds exactly for the line with c=0. A single passing window is not a proof of the quantified definition.
+- preset:
+  - family: jump
+  - pointValue: 0
+  - delta: 0.5
+  - epsilon: 1.125
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent subject review pending
+  - external source refs:
+    []
+- conditions to check:
+  - The center value lies from −1 to 1, delta from 1/16 to 3/2, and epsilon from 1/16 to 2. Both radii are strictly positive.
+  - For nonzero input the line is f(x)=x; the jump is −1 for negative input and +1 for positive input. Both assign f(0)=c. The punctured test excludes zero and both input boundaries.
+
+## Written exploration recipe
+
+- component id: component:continuity
+- renderer id: continuity-visual-model
+- renderer version: 1
+- model id: continuity-visual-model
+- model revision: 1
+- expression id: ast:continuity:expression
+- interaction status: implemented
+- description: A real function is continuous at a point when it is defined there and, for every positive output tolerance, some positive input radius makes all sufficiently nearby function values stay within that tolerance of the point value. The punctured form tests nearby inputs other than the point itself. This lesson separates the full quantified definition from one supplied window. For a line away from zero with assigned value c at zero, the window-distance supremum is delta plus the absolute value of c and is not attained. For a two-sided jump from minus one to plus one, it is one plus the absolute value of c and is attained. Equality with the tolerance therefore passes the open line window but fails the jump window. Only the line with c equal to zero is continuous at zero.
+- controls:
+  - Item:
+    - id: family
+    - type: enum
+    - default: line
+    - values:
+      - line
+      - jump
+    - value labels:
+      - line: Punctured line
+      - jump: Jump at zero
+  - Item:
+    - id: pointValue
+    - type: number
+    - default: 0
+    - min: -1
+    - max: 1
+    - step: 0.125
+  - Item:
+    - id: delta
+    - type: number
+    - default: 0.5
+    - min: 0.0625
+    - max: 1.5
+    - step: 0.0625
+  - Item:
+    - id: epsilon
+    - type: number
+    - default: 0.5
+    - min: 0.0625
+    - max: 2
+    - step: 0.0625
+- expected cases:
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: 0.5
+    - status: valid
+    - output: 0.5
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: 0.5
+    - status: valid
+    - output: 0.5
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0.25
+      - delta: 0.25
+      - epsilon: 0.5
+    - status: valid
+    - output: 0.5
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: 1
+      - epsilon: 0.5
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - family: jump
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: 1
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - family: jump
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: 1.125
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - family: line
+      - pointValue: -0.5
+      - delta: 0.5
+      - epsilon: 1
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - family: jump
+      - pointValue: -0.5
+      - delta: 0.0625
+      - epsilon: 1.5
+    - status: valid
+    - output: 1.5
+  - Item:
+    - input:
+      - family: jump
+      - pointValue: 0.5
+      - delta: 1.5
+      - epsilon: 2
+    - status: valid
+    - output: 1.5
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 1
+      - delta: 1.5
+      - epsilon: 0.0625
+    - status: valid
+    - output: 2.5
+  - Item:
+    - input:
+      - family: jump
+      - pointValue: 0
+      - delta: 0
+      - epsilon: 1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: unknown
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: 0.5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: true
+      - delta: 0.5
+      - epsilon: 0.5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 2
+      - delta: 0.5
+      - epsilon: 0.5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: null
+      - delta: 0.5
+      - epsilon: 0.5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: true
+      - epsilon: 0.5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: 2
+      - epsilon: 0.5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: null
+      - epsilon: 0.5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - family: line
+      - pointValue: 0
+      - delta: 0.5
+      - epsilon: 0.03125
+    - status: invalid_parameters
+- compute: \begin{gathered}f(0)=c,\quad B=\sup_{0<|x|<\delta}|f(x)-c|.\\ f\text{ continuous at }0\ \Longleftrightarrow\ \forall\varepsilon>0\ \exists\delta>0\ \forall x:\quad 0<|x|<\delta\Rightarrow |f(x)-c|<\varepsilon.\end{gathered}
+- numeric tolerance: 5e-12
+- invariants:
+  - Story, formula, readout and measured views evaluate the same shared input state.
+  - All coordinate scales stay fixed across current and pinned cases.
+  - For the line, the triangle inequality bounds |x−c| by |x|+|c|, which is strictly smaller than δ+|c| inside the open input window. Points approaching the endpoint opposite the sign of c approach that supremum. Thus B≤ε is necessary and sufficient. For the jump, the two actual distances are |−1−c| and |1−c|; their maximum is 1+|c| and is attained, so B<ε is necessary and sufficient. The line limit is zero; the jump has distinct one-sided limits.
+- limits:
+  - At nonzero x the line family is f(x)=x and the jump family is −1 left of zero and +1 right of zero; both assign f(0)=c. The test uses 0<|x|<δ. For the line, B=δ+|c| is not attained, so this window passes when B≤ε. For the jump, B=1+|c| is attained, so it requires B<ε. Continuity at zero holds exactly for the line with c=0. A single passing window is not a proof of the quantified definition.
+- fallback: Pause to read stable values. The staged calculation, five worked examples, Graph and data table provide complementary text and numeric routes.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:essential-change:continuity. [Original offline derivation: Continuity at a single point](). Locator: content/cards/continuity.json; tools/essential_change_reference.py. Verification: unverified-offline. Rights: Original scenarios, calculations and code-native quantitative diagrams; no book exercise, illustration or chapter text reproduced.

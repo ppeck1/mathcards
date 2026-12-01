@@ -1,0 +1,682 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:powers-and-subscripts",
+  "slug": "powers-and-subscripts",
+  "type": "concept",
+  "title": "Powers and subscripts",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "powers and subscripts"
+  ],
+  "branches": [
+    "mathematical-language"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which raised numbers multiply a value, and which lowered numbers label it?",
+  "meaning": "An exponent specifies a power of a base; a subscript usually labels an indexed member or a locally defined quantity. Their positions carry different grammar. A negative integer exponent denotes a reciprocal power and requires a nonzero base.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:variables",
+      "math:concept:exponentiation"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.",
+    "formal_latex": "b^3=b\\cdot b\\cdot b,\\qquad a_i=\\text{reading at index }i",
+    "signature": {
+      "b": "real scalar base of a power",
+      "n": "integer exponent",
+      "i": "reading index, not the complex unit in this card",
+      "a_i": "reading selected by index i",
+      "a_2": "second reading in the declared one-based list",
+      "x_0": "initial position reading",
+      "x_1": "next position reading",
+      "\\Delta x": "next position minus initial position",
+      "a_1": "first reading of the specified list",
+      "a_3": "third reading of the specified list"
+    },
+    "conditions": [
+      "The reading list explicitly starts at index one.",
+      "Position labels zero and one denote specified time roles rather than powers.",
+      "A negative power requires b not equal to zero.",
+      "A subscript has only its locally declared meaning."
+    ],
+    "domain_notes": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:powers-and-subscripts"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Powers and subscripts",
+    "expression_latex": "b^3=b\\cdot b\\cdot b,\\qquad a_i=\\text{reading at index }i",
+    "formation_rule": "An exponent specifies a power of a base; a subscript usually labels an indexed member or a locally defined quantity. Their positions carry different grammar. A negative integer exponent denotes a reciprocal power and requires a nonzero base.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "b",
+        "role": "real scalar base of a power",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "integer exponent",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "i",
+        "role": "reading index, not the complex unit in this card",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "a_i",
+        "role": "reading selected by index i",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "a_2",
+        "role": "second reading in the declared one-based list",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x_0",
+        "role": "initial position reading",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x_1",
+        "role": "next position reading",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\Delta x",
+        "role": "next position minus initial position",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "a_1",
+        "role": "first reading of the specified list",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "a_3",
+        "role": "third reading of the specified list",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:powers-and-subscripts:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "b^3=b\\cdot b\\cdot b,\\qquad a_i=\\text{reading at index }i",
+          "scope_ref": "scope:powers-and-subscripts"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:powers-and-subscripts",
+          "kind": "guidedConcept",
+          "domain_condition": "The reading list explicitly starts at index one. Position labels zero and one denote specified time roles rather than powers. A negative power requires b not equal to zero. A subscript has only its locally declared meaning."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+  },
+  "properties": [
+    {
+      "claim": "The list stores three measured values.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The reading list explicitly starts at index one. Position labels zero and one denote specified time roles rather than powers. A negative power requires b not equal to zero. A subscript has only its locally declared meaning.",
+      "derivation": "(a_1,a_2,a_3)=(2,5,9)"
+    },
+    {
+      "claim": "The second entry is five, not the base raised to two.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The reading list explicitly starts at index one. Position labels zero and one denote specified time roles rather than powers. A negative power requires b not equal to zero. A subscript has only its locally declared meaning.",
+      "derivation": "a_2=5"
+    },
+    {
+      "claim": "Squaring happens after selecting the reading.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The reading list explicitly starts at index one. Position labels zero and one denote specified time roles rather than powers. A negative power requires b not equal to zero. A subscript has only its locally declared meaning.",
+      "derivation": "(a_2)^2=5^2=25"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:powers-and-subscripts:case-1",
+      "title": "A positive exponent",
+      "role": "original_guided_example",
+      "question": "A positive exponent",
+      "setting": "A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.",
+      "assumptions": [
+        "Use exactly the stated case givens: Take base b = 2 and exponent 3."
+      ],
+      "inputs": {
+        "description": "Take base b = 2 and exponent 3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "2^3=2\\cdot2\\cdot2",
+          "reason": "Expand the integer power."
+        },
+        {
+          "index": 2,
+          "expression": "2^3=8",
+          "reason": "The exponent counts three equal factors."
+        }
+      ],
+      "result": {
+        "conclusion": "2^3=8"
+      },
+      "interpretation": "The exponent counts three equal factors.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "2^3=8"
+      },
+      "limits": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reading list explicitly starts at index one.",
+        "Position labels zero and one denote specified time roles rather than powers.",
+        "A negative power requires b not equal to zero.",
+        "A subscript has only its locally declared meaning."
+      ]
+    },
+    {
+      "id": "math:example:powers-and-subscripts:case-2",
+      "title": "An index selects",
+      "role": "original_guided_example",
+      "question": "An index selects",
+      "setting": "A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.",
+      "assumptions": [
+        "Use exactly the stated case givens: Use readings (a1,a2,a3) = (2,5,9)."
+      ],
+      "inputs": {
+        "description": "Use readings (a1,a2,a3) = (2,5,9)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a_2=\\text{second entry of }(2,5,9)",
+          "reason": "Use the stated one-based ordering."
+        },
+        {
+          "index": 2,
+          "expression": "a_2=5",
+          "reason": "The lowered index names the chosen entry."
+        }
+      ],
+      "result": {
+        "conclusion": "a_2=5"
+      },
+      "interpretation": "The lowered index names the chosen entry.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "a_2=5"
+      },
+      "limits": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reading list explicitly starts at index one.",
+        "Position labels zero and one denote specified time roles rather than powers.",
+        "A negative power requires b not equal to zero.",
+        "A subscript has only its locally declared meaning."
+      ]
+    },
+    {
+      "id": "math:example:powers-and-subscripts:case-3",
+      "title": "Both marks together",
+      "role": "original_guided_example",
+      "question": "Both marks together",
+      "setting": "A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.",
+      "assumptions": [
+        "Use exactly the stated case givens: Use the same reading list and compute the square of its second entry."
+      ],
+      "inputs": {
+        "description": "Use the same reading list and compute the square of its second entry."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(a_2)^2=5\\cdot5",
+          "reason": "Perform selection before exponentiation."
+        },
+        {
+          "index": 2,
+          "expression": "(a_2)^2=25",
+          "reason": "The subscript selects; the exponent operates on the selected value."
+        }
+      ],
+      "result": {
+        "conclusion": "(a_2)^2=25"
+      },
+      "interpretation": "The subscript selects; the exponent operates on the selected value.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(a_2)^2=25"
+      },
+      "limits": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reading list explicitly starts at index one.",
+        "Position labels zero and one denote specified time roles rather than powers.",
+        "A negative power requires b not equal to zero.",
+        "A subscript has only its locally declared meaning."
+      ]
+    },
+    {
+      "id": "math:example:powers-and-subscripts:case-4",
+      "title": "Role labels",
+      "role": "original_guided_example",
+      "question": "Role labels",
+      "setting": "A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.",
+      "assumptions": [
+        "Use exactly the stated case givens: Positions are x0 = 3 and x1 = 7."
+      ],
+      "inputs": {
+        "description": "Positions are x0 = 3 and x1 = 7."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta x=x_1-x_0=7-3",
+          "reason": "Subtract values with their declared roles."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta x=4",
+          "reason": "The subscripts identify the initial and next readings."
+        }
+      ],
+      "result": {
+        "conclusion": "\\Delta x=4"
+      },
+      "interpretation": "The subscripts identify the initial and next readings.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\Delta x=4"
+      },
+      "limits": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reading list explicitly starts at index one.",
+        "Position labels zero and one denote specified time roles rather than powers.",
+        "A negative power requires b not equal to zero.",
+        "A subscript has only its locally declared meaning."
+      ]
+    },
+    {
+      "id": "math:example:powers-and-subscripts:case-5",
+      "title": "A negative power",
+      "role": "original_guided_example",
+      "question": "A negative power",
+      "setting": "A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.",
+      "assumptions": [
+        "Use exactly the stated case givens: Take nonzero base b = 2 and exponent -2."
+      ],
+      "inputs": {
+        "description": "Take nonzero base b = 2 and exponent -2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "b^{-2}=1/b^2=1/2^2",
+          "reason": "Apply the reciprocal-power definition."
+        },
+        {
+          "index": 2,
+          "expression": "2^{-2}=1/4",
+          "reason": "A negative exponent produces a reciprocal, not a negative sign."
+        }
+      ],
+      "result": {
+        "conclusion": "2^{-2}=1/4"
+      },
+      "interpretation": "A negative exponent produces a reciprocal, not a negative sign.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "2^{-2}=1/4"
+      },
+      "limits": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The reading list explicitly starts at index one.",
+        "Position labels zero and one denote specified time roles rather than powers.",
+        "A negative power requires b not equal to zero.",
+        "A subscript has only its locally declared meaning."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-preparation-powers-and-subscripts-base-of-a-power",
+      "title": "Base of a power",
+      "definition": "The value repeated in a positive integer power.",
+      "example": "Two is the base in two cubed.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-powers-and-subscripts-exponent",
+      "title": "Exponent",
+      "definition": "A raised parameter specifying a power operation.",
+      "example": "Three tells how many factors occur in two cubed.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-powers-and-subscripts-indexed-family",
+      "title": "Indexed family",
+      "definition": "A collection whose members are named by allowed indices.",
+      "example": "a1,a2,a3 name three readings.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-powers-and-subscripts-subscript",
+      "title": "Subscript",
+      "definition": "A lowered label whose role is defined by context.",
+      "example": "The 2 in a2 selects the second reading.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:variables",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:exponentiation",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:powers-and-subscripts",
+    "renderer_id": "powers-and-subscripts-visual-model",
+    "renderer_version": "1",
+    "model_id": "powers-and-subscripts-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:powers-and-subscripts:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A positive exponent",
+          "case-2": "An index selects",
+          "case-3": "Both marks together",
+          "case-4": "Role labels",
+          "case-5": "A negative power"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which raised numbers multiply a value, and which lowered numbers label it?",
+      "answer": "An exponent specifies a power of a base; a subscript usually labels an indexed member or a locally defined quantity. Their positions carry different grammar. A negative integer exponent denotes a reciprocal power and requires a nonzero base."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A positive exponent",
+      "mapping": "The exponent counts three equal factors.",
+      "limitations": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:powers-and-subscripts:case-1"
+    },
+    {
+      "context": "An index selects",
+      "mapping": "The lowered index names the chosen entry.",
+      "limitations": "Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:powers-and-subscripts:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:powers-and-subscripts"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

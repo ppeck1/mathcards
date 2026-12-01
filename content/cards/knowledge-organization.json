@@ -1,0 +1,664 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:knowledge-organization",
+  "slug": "knowledge-organization",
+  "type": "concept",
+  "title": "Knowledge organization",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "knowledge organization"
+  ],
+  "branches": [
+    "information"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can the same item belong to several useful routes through a collection?",
+  "meaning": "Knowledge organization supplies categories, identifiers, and relationships for finding and connecting material. An item may have several tags, so category counts can overlap. A good map distinguishes a strict hierarchy from broader related-to links and preserves identity when labels change.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:set",
+      "math:concept:partial-order"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+    "formal_latex": "R\\subseteq I\\times T,\\qquad \\mathrm{AND}=A\\cap B,\\quad\\mathrm{OR}=A\\cup B",
+    "signature": {
+      "R": "item-to-tag relation",
+      "I": "set of items",
+      "T": "set of tags",
+      "A": "items with first tag",
+      "B": "items with second tag",
+      "|A\\cup B|": "cardinality of the union: the number of distinct item identifiers having either tag",
+      "\\cap": "set intersection; membership in both declared tag sets",
+      "\\cup": "set union; membership in either declared tag set, with each identifier counted once"
+    },
+    "conditions": [
+      "Tags have stated meanings and stable item identifiers.",
+      "Search AND and OR operate on sets, not duplicate-bearing lists.",
+      "Related-to links need not obey the no-cycle rule of a strict hierarchy."
+    ],
+    "domain_notes": "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:knowledge-organization"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Knowledge organization",
+    "expression_latex": "R\\subseteq I\\times T,\\qquad \\mathrm{AND}=A\\cap B,\\quad\\mathrm{OR}=A\\cup B",
+    "formation_rule": "Knowledge organization supplies categories, identifiers, and relationships for finding and connecting material. An item may have several tags, so category counts can overlap. A good map distinguishes a strict hierarchy from broader related-to links and preserves identity when labels change.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "R",
+        "role": "item-to-tag relation",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "I",
+        "role": "set of items",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "T",
+        "role": "set of tags",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "A",
+        "role": "items with first tag",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "B",
+        "role": "items with second tag",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "|A\\cup B|",
+        "role": "cardinality of the union: the number of distinct item identifiers having either tag",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\cap",
+        "role": "set intersection; membership in both declared tag sets",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\cup",
+        "role": "set union; membership in either declared tag set, with each identifier counted once",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:knowledge-organization:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "R\\subseteq I\\times T,\\qquad \\mathrm{AND}=A\\cap B,\\quad\\mathrm{OR}=A\\cup B",
+          "scope_ref": "scope:knowledge-organization"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:knowledge-organization",
+          "kind": "guidedConcept",
+          "domain_condition": "Tags have stated meanings and stable item identifiers. Search AND and OR operate on sets, not duplicate-bearing lists. Related-to links need not obey the no-cycle rule of a strict hierarchy."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "An item can be linked to more than one category.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Tags have stated meanings and stable item identifiers. Search AND and OR operate on sets, not duplicate-bearing lists. Related-to links need not obey the no-cycle rule of a strict hierarchy.",
+      "derivation": "R\\subseteq I\\times T"
+    },
+    {
+      "claim": "Intersection narrows; union broadens.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Tags have stated meanings and stable item identifiers. Search AND and OR operate on sets, not duplicate-bearing lists. Related-to links need not obey the no-cycle rule of a strict hierarchy.",
+      "derivation": "A\\cap B\\subseteq A\\cup B"
+    },
+    {
+      "claim": "Renaming a label should not create a different item.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Tags have stated meanings and stable item identifiers. Search AND and OR operate on sets, not duplicate-bearing lists. Related-to links need not obey the no-cycle rule of a strict hierarchy.",
+      "derivation": "\\mathrm{stable\\ ID}\\longrightarrow\\mathrm{current\\ label}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:knowledge-organization:case-1",
+      "title": "Find a shared lesson",
+      "role": "original_guided_example",
+      "question": "Find a shared lesson",
+      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "assumptions": [
+        "Use exactly the stated case givens: Algebra A={1,2}; geometry B={2,3}."
+      ],
+      "inputs": {
+        "description": "Algebra A={1,2}; geometry B={2,3}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Check membership in both sets",
+          "reason": "Card2 occurs in A and B."
+        },
+        {
+          "index": 2,
+          "expression": "A∩B={2}",
+          "reason": "Intersection keeps only joint membership."
+        }
+      ],
+      "result": {
+        "conclusion": "One shared card."
+      },
+      "interpretation": "A card can connect fields without being duplicated.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "One shared card."
+      },
+      "limits": "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Tags have stated meanings and stable item identifiers.",
+        "Search AND and OR operate on sets, not duplicate-bearing lists.",
+        "Related-to links need not obey the no-cycle rule of a strict hierarchy."
+      ]
+    },
+    {
+      "id": "math:example:knowledge-organization:case-2",
+      "title": "Broaden the search",
+      "role": "original_guided_example",
+      "question": "Broaden the search",
+      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "assumptions": [
+        "Use exactly the stated case givens: Same tags; request algebra OR geometry."
+      ],
+      "inputs": {
+        "description": "Same tags; request algebra OR geometry."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Combine{1,2} and{2,3}",
+          "reason": "Union permits either membership."
+        },
+        {
+          "index": 2,
+          "expression": "A∪B={1,2,3}",
+          "reason": "Keep each identifier only once."
+        }
+      ],
+      "result": {
+        "conclusion": "Three cards."
+      },
+      "interpretation": "Cross-category membership does not double the collection.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Three cards."
+      },
+      "limits": "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Tags have stated meanings and stable item identifiers.",
+        "Search AND and OR operate on sets, not duplicate-bearing lists.",
+        "Related-to links need not obey the no-cycle rule of a strict hierarchy."
+      ]
+    },
+    {
+      "id": "math:example:knowledge-organization:case-3",
+      "title": "Count overlapping categories",
+      "role": "original_guided_example",
+      "question": "Count overlapping categories",
+      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "assumptions": [
+        "Use exactly the stated case givens: A has3 items,B has3; exactly1 is shared."
+      ],
+      "inputs": {
+        "description": "A has3 items,B has3; exactly1 is shared."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "3+3=6 counts the shared item twice",
+          "reason": "Separate category totals overlap."
+        },
+        {
+          "index": 2,
+          "expression": "|A∪B|=3+3−1=5",
+          "reason": "Subtract the repeated membership."
+        }
+      ],
+      "result": {
+        "conclusion": "Five distinct items."
+      },
+      "interpretation": "A visual territory’s count needs a clear overlap policy.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Five distinct items."
+      },
+      "limits": "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Tags have stated meanings and stable item identifiers.",
+        "Search AND and OR operate on sets, not duplicate-bearing lists.",
+        "Related-to links need not obey the no-cycle rule of a strict hierarchy."
+      ]
+    },
+    {
+      "id": "math:example:knowledge-organization:case-4",
+      "title": "Rename a concept",
+      "role": "original_guided_example",
+      "question": "Rename a concept",
+      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "assumptions": [
+        "Use exactly the stated case givens: Stable ID42 changes label from old title to revised title."
+      ],
+      "inputs": {
+        "description": "Stable ID42 changes label from old title to revised title."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "The identifier stays42",
+          "reason": "Links still target the same item."
+        },
+        {
+          "index": 2,
+          "expression": "Only the displayed label changes",
+          "reason": "Identity and wording are separate fields."
+        }
+      ],
+      "result": {
+        "conclusion": "Existing references remain valid."
+      },
+      "interpretation": "Stable identifiers support a modular growing index.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Existing references remain valid."
+      },
+      "limits": "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Tags have stated meanings and stable item identifiers.",
+        "Search AND and OR operate on sets, not duplicate-bearing lists.",
+        "Related-to links need not obey the no-cycle rule of a strict hierarchy."
+      ]
+    },
+    {
+      "id": "math:example:knowledge-organization:case-5",
+      "title": "Hierarchy versus cross-link",
+      "role": "original_guided_example",
+      "question": "Hierarchy versus cross-link",
+      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "assumptions": [
+        "Use exactly the stated case givens: A broader-than B and B broader-than C; related links also connect C to A."
+      ],
+      "inputs": {
+        "description": "A broader-than B and B broader-than C; related links also connect C to A."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A strict broader-than cycle would contradict strict ordering",
+          "reason": "The hierarchy must avoid returning to an ancestor."
+        },
+        {
+          "index": 2,
+          "expression": "A related-to triangle can be useful",
+          "reason": "Association is a different relation from strict containment."
+        }
+      ],
+      "result": {
+        "conclusion": "Use typed relations."
+      },
+      "interpretation": "A map should not turn every useful connection into a parent-child claim.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Use typed relations."
+      },
+      "limits": "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Tags have stated meanings and stable item identifiers.",
+        "Search AND and OR operate on sets, not duplicate-bearing lists.",
+        "Related-to links need not obey the no-cycle rule of a strict hierarchy."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-knowledge-organization-controlled-vocabulary",
+      "title": "Controlled vocabulary",
+      "definition": "A managed set of labels with defined meanings and usage rules.",
+      "example": "Use one declared field tag consistently across cards.",
+      "symbols": []
+    },
+    {
+      "id": "local-knowledge-organization-stable-identifier",
+      "title": "Stable identifier",
+      "definition": "A reference intended to remain attached to the same item through label changes.",
+      "example": "ID42 survives a title edit.",
+      "symbols": []
+    },
+    {
+      "id": "local-knowledge-organization-cross-reference",
+      "title": "Cross-reference",
+      "definition": "A link from one entry to another relevant entry.",
+      "example": "A geometry lesson links to an algebra prerequisite.",
+      "symbols": []
+    },
+    {
+      "id": "local-knowledge-organization-typed-relation",
+      "title": "Typed relation",
+      "definition": "A connection whose kind is explicitly named.",
+      "example": "Prerequisite and related-to are different link types.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:set",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:partial-order",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:knowledge-organization",
+    "renderer_id": "knowledge-organization-visual-model",
+    "renderer_version": "1",
+    "model_id": "knowledge-organization-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:knowledge-organization:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Find a shared lesson",
+          "case-2": "Broaden the search",
+          "case-3": "Count overlapping categories",
+          "case-4": "Rename a concept",
+          "case-5": "Hierarchy versus cross-link"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can the same item belong to several useful routes through a collection?",
+      "answer": "Knowledge organization supplies categories, identifiers, and relationships for finding and connecting material. An item may have several tags, so category counts can overlap. A good map distinguishes a strict hierarchy from broader related-to links and preserves identity when labels change."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Find a shared lesson",
+      "mapping": "A card can connect fields without being duplicated.",
+      "limitations": "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:knowledge-organization:case-1"
+    },
+    {
+      "context": "Broaden the search",
+      "mapping": "Cross-category membership does not double the collection.",
+      "limitations": "A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:knowledge-organization:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:knowledge-organization"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:noise",
+  "slug": "noise",
+  "type": "concept",
+  "title": "Noise",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "noise"
+  ],
+  "branches": [
+    "information"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Can a predictable change carry less uncertainty than an occasional error?",
+  "meaning": "Noise is variation introduced by a measurement or communication process relative to a declared model. A binary symmetric channel flips a bit with a specified probability. Error frequency, randomness, and recoverable information are related but different: an always-inverting channel is reversible if its rule is known.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:probability",
+      "math:concept:expected-value"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+    "formal_latex": "P(Y\\ne X)=\\varepsilon,\\qquad \\mathbb E[K]=n\\varepsilon",
+    "signature": {
+      "X": "transmitted binary variable",
+      "Y": "received binary variable",
+      "\\varepsilon": "declared flip probability",
+      "K": "number of mismatches in n transmissions",
+      "n": "number of transmissions",
+      "P": "probability under the declared channel model",
+      "\\mathbb E[K]": "expected mismatch count, not a promised observed count"
+    },
+    "conditions": [
+      "The bit flip probability is the same for both source values.",
+      "Every transmission has the stated marginal flip probability.",
+      "Independence is additionally assumed only where joint flip probabilities are multiplied."
+    ],
+    "domain_notes": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:noise"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Noise",
+    "expression_latex": "P(Y\\ne X)=\\varepsilon,\\qquad \\mathbb E[K]=n\\varepsilon",
+    "formation_rule": "Noise is variation introduced by a measurement or communication process relative to a declared model. A binary symmetric channel flips a bit with a specified probability. Error frequency, randomness, and recoverable information are related but different: an always-inverting channel is reversible if its rule is known.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "X",
+        "role": "transmitted binary variable",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "Y",
+        "role": "received binary variable",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\varepsilon",
+        "role": "declared flip probability",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "K",
+        "role": "number of mismatches in n transmissions",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "number of transmissions",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "P",
+        "role": "probability under the declared channel model",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathbb E[K]",
+        "role": "expected mismatch count, not a promised observed count",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:noise:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "P(Y\\ne X)=\\varepsilon,\\qquad \\mathbb E[K]=n\\varepsilon",
+          "scope_ref": "scope:noise"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:noise",
+          "kind": "guidedConcept",
+          "domain_condition": "The bit flip probability is the same for both source values. Every transmission has the stated marginal flip probability. Independence is additionally assumed only where joint flip probabilities are multiplied."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored preparation guide. The local eight-book subject inventory supplies topic scope only. No external references, original pages, exact editions, historical records, or biological measurements were checked. Declared mathematical examples support only the stated toy models; independent subject and source review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Compare the received and transmitted bits.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The bit flip probability is the same for both source values. Every transmission has the stated marginal flip probability. Independence is additionally assumed only where joint flip probabilities are multiplied.",
+      "derivation": "Y\\ne X"
+    },
+    {
+      "claim": "The channel model assigns the same mismatch chance to each use.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The bit flip probability is the same for both source values. Every transmission has the stated marginal flip probability. Independence is additionally assumed only where joint flip probabilities are multiplied.",
+      "derivation": "P(Y\\ne X)=\\varepsilon"
+    },
+    {
+      "claim": "Linearity of expectation adds the per-use mismatch probabilities.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The bit flip probability is the same for both source values. Every transmission has the stated marginal flip probability. Independence is additionally assumed only where joint flip probabilities are multiplied.",
+      "derivation": "\\mathbb E[K]=n\\varepsilon"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:noise:case-1",
+      "title": "No flips",
+      "role": "original_guided_example",
+      "question": "No flips",
+      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "assumptions": [
+        "Use exactly the stated case givens: Flip probability0; transmit sixteen bits."
+      ],
+      "inputs": {
+        "description": "Flip probability0; transmit sixteen bits."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "P(mismatch)=0",
+          "reason": "The channel never changes a bit under this model."
+        },
+        {
+          "index": 2,
+          "expression": "E[K]=16×0=0",
+          "reason": "Sum the per-use probabilities."
+        }
+      ],
+      "result": {
+        "conclusion": "Expected mismatch count0."
+      },
+      "interpretation": "The conclusion follows from the declared noiseless rule.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Expected mismatch count0."
+      },
+      "limits": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The bit flip probability is the same for both source values.",
+        "Every transmission has the stated marginal flip probability.",
+        "Independence is additionally assumed only where joint flip probabilities are multiplied."
+      ]
+    },
+    {
+      "id": "math:example:noise:case-2",
+      "title": "Occasional flips",
+      "role": "original_guided_example",
+      "question": "Occasional flips",
+      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "assumptions": [
+        "Use exactly the stated case givens: Flip probability0.25; transmit sixteen bits."
+      ],
+      "inputs": {
+        "description": "Flip probability0.25; transmit sixteen bits."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Each use contributes0.25 expected mismatch",
+          "reason": "An indicator equals one when that use flips."
+        },
+        {
+          "index": 2,
+          "expression": "E[K]=16×0.25=4",
+          "reason": "Add all sixteen expectations."
+        }
+      ],
+      "result": {
+        "conclusion": "Expected mismatch count4."
+      },
+      "interpretation": "A single observed block need not contain exactly four errors.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Expected mismatch count4."
+      },
+      "limits": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The bit flip probability is the same for both source values.",
+        "Every transmission has the stated marginal flip probability.",
+        "Independence is additionally assumed only where joint flip probabilities are multiplied."
+      ]
+    },
+    {
+      "id": "math:example:noise:case-3",
+      "title": "A fair random flip",
+      "role": "original_guided_example",
+      "question": "A fair random flip",
+      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "assumptions": [
+        "Use exactly the stated case givens: Uniform source; independent flip probability0.5."
+      ],
+      "inputs": {
+        "description": "Uniform source; independent flip probability0.5."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Either input yields each output with probability0.5",
+          "reason": "The channel has identical conditional output distributions."
+        },
+        {
+          "index": 2,
+          "expression": "Observing Y leaves source probabilities unchanged",
+          "reason": "The output is independent of this uniform source."
+        }
+      ],
+      "result": {
+        "conclusion": "The received bit provides no source distinction."
+      },
+      "interpretation": "Its visible variation is not evidence of useful transmission.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The received bit provides no source distinction."
+      },
+      "limits": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The bit flip probability is the same for both source values.",
+        "Every transmission has the stated marginal flip probability.",
+        "Independence is additionally assumed only where joint flip probabilities are multiplied."
+      ]
+    },
+    {
+      "id": "math:example:noise:case-4",
+      "title": "Always invert",
+      "role": "original_guided_example",
+      "question": "Always invert",
+      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "assumptions": [
+        "Use exactly the stated case givens: Flip probability1, and the receiver knows the rule."
+      ],
+      "inputs": {
+        "description": "Flip probability1, and the receiver knows the rule."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Y=1−X",
+          "reason": "Every raw received bit differs from the source."
+        },
+        {
+          "index": 2,
+          "expression": "X=1−Y",
+          "reason": "A fixed inverse recovers the original."
+        }
+      ],
+      "result": {
+        "conclusion": "Every raw bit mismatches, yet recovery is exact."
+      },
+      "interpretation": "Mismatch count is not by itself a measure of irrecoverable information.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Every raw bit mismatches, yet recovery is exact."
+      },
+      "limits": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The bit flip probability is the same for both source values.",
+        "Every transmission has the stated marginal flip probability.",
+        "Independence is additionally assumed only where joint flip probabilities are multiplied."
+      ]
+    },
+    {
+      "id": "math:example:noise:case-5",
+      "title": "Independent and shared errors",
+      "role": "original_guided_example",
+      "question": "Independent and shared errors",
+      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two uses each have flip probability0.25."
+      ],
+      "inputs": {
+        "description": "Two uses each have flip probability0.25."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Independent flips: P(both)=0.25²=0.0625",
+          "reason": "Multiplication requires independence."
+        },
+        {
+          "index": 2,
+          "expression": "One shared flip event: P(both)=0.25",
+          "reason": "Perfectly linked errors obey a different joint model."
+        }
+      ],
+      "result": {
+        "conclusion": "Same marginal error rate, different joint behavior."
+      },
+      "interpretation": "A repeated-code analysis must state how errors across positions depend on one another.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Same marginal error rate, different joint behavior."
+      },
+      "limits": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The bit flip probability is the same for both source values.",
+        "Every transmission has the stated marginal flip probability.",
+        "Independence is additionally assumed only where joint flip probabilities are multiplied."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-noise-preparation-binary-symmetric-channel",
+      "title": "Binary symmetric channel",
+      "definition": "A two-symbol channel that flips either input with the same specified probability.",
+      "example": "Both zero and one flip with chance0.25.",
+      "symbols": []
+    },
+    {
+      "id": "local-noise-preparation-mismatch-indicator",
+      "title": "Mismatch indicator",
+      "definition": "A zero-or-one variable recording whether one received value differs from its source.",
+      "example": "A flipped bit contributes one to K.",
+      "symbols": []
+    },
+    {
+      "id": "local-noise-preparation-marginal-error-rate",
+      "title": "Marginal error rate",
+      "definition": "The mismatch probability for one use without specifying the dependence between uses.",
+      "example": "Two uses can each have rate0.25 yet share all their errors.",
+      "symbols": []
+    },
+    {
+      "id": "local-noise-preparation-correlated-errors",
+      "title": "Correlated errors",
+      "definition": "Errors whose joint occurrence is not described by independent per-use events.",
+      "example": "One shared event flips two positions together.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:probability",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:expected-value",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:noise",
+    "renderer_id": "noise-visual-model",
+    "renderer_version": "1",
+    "model_id": "noise-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:noise:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "No flips",
+          "case-2": "Occasional flips",
+          "case-3": "A fair random flip",
+          "case-4": "Always invert",
+          "case-5": "Independent and shared errors"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Can a predictable change carry less uncertainty than an occasional error?",
+      "answer": "Noise is variation introduced by a measurement or communication process relative to a declared model. A binary symmetric channel flips a bit with a specified probability. Error frequency, randomness, and recoverable information are related but different: an always-inverting channel is reversible if its rule is known."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "No flips",
+      "mapping": "The conclusion follows from the declared noiseless rule.",
+      "limitations": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:noise:case-1"
+    },
+    {
+      "context": "Occasional flips",
+      "mapping": "A single observed block need not contain exactly four errors.",
+      "limitations": "The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:noise:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:noise"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

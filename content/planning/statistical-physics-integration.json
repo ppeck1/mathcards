@@ -1,0 +1,193 @@
+{
+  "slugs": [
+    "boltzmann-populations",
+    "ideal-mixing-entropy"
+  ],
+  "bindings": {
+    "boltzmann-populations": {
+      "T": [
+        "temperature"
+      ],
+      "θ": [
+        "gap"
+      ],
+      "g": [
+        "degeneracy"
+      ],
+      "q": [
+        "boltzmannFactor"
+      ],
+      "Z": [
+        "partitionFunction"
+      ],
+      "p₀": [
+        "lowerProbability"
+      ],
+      "pₛ": [
+        "perUpperProbability"
+      ],
+      "pᵤ": [
+        "output"
+      ],
+      "M": [
+        "meanEnergyOverKb"
+      ]
+    },
+    "ideal-mixing-entropy": {
+      "x": [
+        "fraction"
+      ],
+      "n": [
+        "moles"
+      ],
+      "T": [
+        "temperature"
+      ],
+      "n_A": [
+        "amountA"
+      ],
+      "n_B": [
+        "amountB"
+      ],
+      "C": [
+        "compositionFactor"
+      ],
+      "R": [
+        "gasConstant"
+      ],
+      "ΔS": [
+        "output"
+      ],
+      "ΔG": [
+        "freeEnergy"
+      ]
+    }
+  },
+  "ports": {
+    "boltzmann-populations": [
+      {
+        "id": "input:temperature",
+        "direction": "input",
+        "key": "temperature",
+        "label": "Bath temperature T",
+        "type": "absolute-temperature",
+        "unit": "K",
+        "description": "Bath temperature. A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts."
+      },
+      {
+        "id": "input:gap",
+        "direction": "input",
+        "key": "gap",
+        "label": "Energy gap divided by k_B, θ",
+        "type": "energy-over-boltzmann",
+        "unit": "K",
+        "description": "Energy gap divided by the Boltzmann constant. A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts."
+      },
+      {
+        "id": "input:degeneracy",
+        "direction": "input",
+        "key": "degeneracy",
+        "label": "Upper-state degeneracy g",
+        "type": "microstate-count",
+        "unit": "1",
+        "description": "Whole number of equally energetic upper states. A fictional thermal laboratory compares many independent units with one lower state and g equally energetic upper states. A bath sets T; the energy gap divided by the Boltzmann constant is θ. The display shows expected probabilities, not randomly sampled counts."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Upper-group probability",
+        "type": "probability",
+        "unit": "1",
+        "description": "For one unit in a thermal bath, each microstate receives a weight exp(−energy/(k_B T)). This model has one lower state and g equally energetic upper states. The partition function normalizes all state weights. Upper-group probability adds the g upper probabilities, while one upper microstate has only one of those equal shares. The mean energy divided by k_B is an energy coordinate in kelvin units, not a temperature."
+      },
+      {
+        "id": "output:meanEnergyOverKb",
+        "direction": "output",
+        "key": "meanEnergyOverKb",
+        "label": "Mean energy divided by k_B",
+        "type": "energy-over-boltzmann",
+        "unit": "K",
+        "description": "Expected energy rescaled by the Boltzmann constant, in kelvin energy units. This is not an absolute temperature and cannot stand in for the bath temperature."
+      }
+    ],
+    "ideal-mixing-entropy": [
+      {
+        "id": "input:fraction",
+        "direction": "input",
+        "key": "fraction",
+        "label": "Prepared mole fraction of A, x",
+        "type": "mole-fraction",
+        "unit": "1",
+        "description": "Prepared mole fraction of species A. A fictional laboratory prepares different ideal gases A and B, initially separated at the same temperature and pressure. It compares the initial pure gases with their uniform mixture in the common total volume. Moving x selects a different prepared mixture; it does not convert one species into another."
+      },
+      {
+        "id": "input:moles",
+        "direction": "input",
+        "key": "moles",
+        "label": "Total amount n",
+        "type": "amount-of-substance",
+        "unit": "mol",
+        "description": "Total amount of the two gases. A fictional laboratory prepares different ideal gases A and B, initially separated at the same temperature and pressure. It compares the initial pure gases with their uniform mixture in the common total volume. Moving x selects a different prepared mixture; it does not convert one species into another."
+      },
+      {
+        "id": "input:temperature",
+        "direction": "input",
+        "key": "temperature",
+        "label": "Common temperature T",
+        "type": "absolute-temperature",
+        "unit": "K",
+        "description": "Common initial and final temperature. A fictional laboratory prepares different ideal gases A and B, initially separated at the same temperature and pressure. It compares the initial pure gases with their uniform mixture in the common total volume. Moving x selects a different prepared mixture; it does not convert one species into another."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Entropy of mixing ΔS",
+        "type": "thermodynamic-entropy",
+        "unit": "J/K",
+        "description": "Mixing distinct ideal gases initially at the same temperature and pressure increases each present species’ accessible volume. The entropy gain is −nR times the natural-log composition sum. With no ideal-gas enthalpy change, the Gibbs-energy change is minus temperature times that entropy gain. At fixed amounts and composition the entropy does not depend on temperature, while free energy does. Pure-species and empty boundaries have zero changes."
+      },
+      {
+        "id": "output:freeEnergy",
+        "direction": "output",
+        "key": "freeEnergy",
+        "label": "Gibbs-energy change on mixing",
+        "type": "gibbs-energy",
+        "unit": "J",
+        "description": "The nonpositive Gibbs-energy change of the fixed-temperature, fixed-pressure ideal-gas state comparison; it equals minus common temperature times the entropy gain."
+      }
+    ]
+  },
+  "atlasPlacements": {
+    "boltzmann-populations": [
+      "physical-models",
+      "probability"
+    ],
+    "ideal-mixing-entropy": [
+      "physical-models"
+    ]
+  },
+  "learnerAnchors": {
+    "boltzmann-populations": {
+      "after": "statistical-mechanics"
+    },
+    "ideal-mixing-entropy": {
+      "after": "ideal-solutions"
+    }
+  },
+  "bookMappings": {
+    "statistical-mechanics": {
+      "cards": [
+        "boltzmann-populations"
+      ],
+      "scope_note": "Canonical probabilities for independent two-group units with finite integer upper degeneracy; no quantum exclusion or interacting many-body theory."
+    },
+    "ideal-solutions": {
+      "cards": [
+        "ideal-mixing-entropy"
+      ],
+      "scope_note": "A bounded distinct ideal-gas mixing state comparison at common temperature and pressure; nonideal solutions, reactions and phase separation remain outside scope."
+    }
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:topology",
+  "slug": "topology",
+  "type": "concept",
+  "title": "Topology",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "topology"
+  ],
+  "branches": [
+    "geometry"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can a space specify which distinctions count as neighborhoods?",
+  "meaning": "A topology is a collection of subsets called open sets that includes the empty set and the whole space, is closed under arbitrary unions, and under finite intersections. Continuity means that preimages of open sets are open. Finite examples make these rules exact without pretending that every topology comes from a distance.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:set",
+      "math:concept:open-set"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+    "formal_latex": "\\varnothing,X\\in\\mathcal T,\\quad\\bigcup_{i\\in I}U_i\\in\\mathcal T,\\quad U\\cap V\\in\\mathcal T",
+    "signature": {
+      "X": "underlying point set",
+      "\\mathcal T": "specified collection of open subsets of X",
+      "U": "an open subset",
+      "V": "a second open subset",
+      "I": "arbitrary indexing set for a family of open sets",
+      "U_i": "open set with index i",
+      "\\bigcup": "union over the indexed family",
+      "f": "map between the stated topological spaces",
+      "f^{-1}(U)": "preimage of U under f, not necessarily an inverse function",
+      "Y": "target point set in the continuous-map example",
+      "\\mathcal P(X)": "power set of X",
+      "a": "first point label in the finite examples",
+      "b": "second finite point label",
+      "c": "third point label where the underlying set has three points"
+    },
+    "conditions": [
+      "Arbitrary unions and finite intersections must both be checked.",
+      "In a finite example, every possible union reduces to one of finitely many distinct subfamilies.",
+      "Preimage notation does not assume the map is invertible.",
+      "The sensor story is an abstract state model rather than a claim about metric physical neighborhoods."
+    ],
+    "domain_notes": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:topology"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Topology",
+    "expression_latex": "\\varnothing,X\\in\\mathcal T,\\quad\\bigcup_{i\\in I}U_i\\in\\mathcal T,\\quad U\\cap V\\in\\mathcal T",
+    "formation_rule": "A topology is a collection of subsets called open sets that includes the empty set and the whole space, is closed under arbitrary unions, and under finite intersections. Continuity means that preimages of open sets are open. Finite examples make these rules exact without pretending that every topology comes from a distance.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "X",
+        "role": "underlying point set",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathcal T",
+        "role": "specified collection of open subsets of X",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "U",
+        "role": "an open subset",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "V",
+        "role": "a second open subset",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "I",
+        "role": "arbitrary indexing set for a family of open sets",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "U_i",
+        "role": "open set with index i",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bigcup",
+        "role": "union over the indexed family",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "f",
+        "role": "map between the stated topological spaces",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "f^{-1}(U)",
+        "role": "preimage of U under f, not necessarily an inverse function",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "Y",
+        "role": "target point set in the continuous-map example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mathcal P(X)",
+        "role": "power set of X",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "a",
+        "role": "first point label in the finite examples",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "b",
+        "role": "second finite point label",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "c",
+        "role": "third point label where the underlying set has three points",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:topology:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\varnothing,X\\in\\mathcal T,\\quad\\bigcup_{i\\in I}U_i\\in\\mathcal T,\\quad U\\cap V\\in\\mathcal T",
+          "scope_ref": "scope:topology"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:topology",
+          "kind": "guidedConcept",
+          "domain_condition": "Arbitrary unions and finite intersections must both be checked. In a finite example, every possible union reduces to one of finitely many distinct subfamilies. Preimage notation does not assume the map is invertible. The sensor story is an abstract state model rather than a claim about metric physical neighborhoods."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+  },
+  "properties": [
+    {
+      "claim": "For X={a,b,c}, choose the nested open-set collection.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Arbitrary unions and finite intersections must both be checked. In a finite example, every possible union reduces to one of finitely many distinct subfamilies. Preimage notation does not assume the map is invertible. The sensor story is an abstract state model rather than a claim about metric physical neighborhoods.",
+      "derivation": "\\mathcal T=\\{\\varnothing,\\{a\\},\\{a,b\\},X\\}"
+    },
+    {
+      "claim": "Unions and intersections of nested members select an existing larger or smaller member.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Arbitrary unions and finite intersections must both be checked. In a finite example, every possible union reduces to one of finitely many distinct subfamilies. Preimage notation does not assume the map is invertible. The sensor story is an abstract state model rather than a claim about metric physical neighborhoods.",
+      "derivation": "\\{a\\}\\cup\\{a,b\\}=\\{a,b\\},\\quad\\{a\\}\\cap\\{a,b\\}=\\{a\\}"
+    },
+    {
+      "claim": "A map is continuous exactly when every target open set pulls back to a source open set.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Arbitrary unions and finite intersections must both be checked. In a finite example, every possible union reduces to one of finitely many distinct subfamilies. Preimage notation does not assume the map is invertible. The sensor story is an abstract state model rather than a claim about metric physical neighborhoods.",
+      "derivation": "U\\text{ open in target}\\implies f^{-1}(U)\\text{ open in source}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:topology:case-1",
+      "title": "A discrete two-point space",
+      "role": "original_guided_example",
+      "question": "A discrete two-point space",
+      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "assumptions": [
+        "Use exactly the stated case givens: X={a,b}; declare every subset open."
+      ],
+      "inputs": {
+        "description": "X={a,b}; declare every subset open."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\mathcal T=\\{\\varnothing,\\{a\\},\\{b\\},X\\}",
+          "reason": "Use the entire power set."
+        },
+        {
+          "index": 2,
+          "expression": "\\mathcal T=\\mathcal P(X)",
+          "reason": "Every union and intersection is a subset of X and remains open."
+        }
+      ],
+      "result": {
+        "conclusion": "\\mathcal T=\\mathcal P(X)"
+      },
+      "interpretation": "Every union and intersection is a subset of X and remains open.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\mathcal T=\\mathcal P(X)"
+      },
+      "limits": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Arbitrary unions and finite intersections must both be checked.",
+        "In a finite example, every possible union reduces to one of finitely many distinct subfamilies.",
+        "Preimage notation does not assume the map is invertible.",
+        "The sensor story is an abstract state model rather than a claim about metric physical neighborhoods."
+      ]
+    },
+    {
+      "id": "math:example:topology:case-2",
+      "title": "An indiscrete two-point space",
+      "role": "original_guided_example",
+      "question": "An indiscrete two-point space",
+      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "assumptions": [
+        "Use exactly the stated case givens: X={a,b}; declare only empty and X open."
+      ],
+      "inputs": {
+        "description": "X={a,b}; declare only empty and X open."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\varnothing\\cup X=X,\\quad\\varnothing\\cap X=\\varnothing",
+          "reason": "Check the possible distinct unions and intersections."
+        },
+        {
+          "index": 2,
+          "expression": "\\mathcal T=\\{\\varnothing,X\\}\\text{ is a topology}",
+          "reason": "Every family consists only of these two choices."
+        }
+      ],
+      "result": {
+        "conclusion": "\\mathcal T=\\{\\varnothing,X\\}\\text{ is a topology}"
+      },
+      "interpretation": "Every family consists only of these two choices.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\mathcal T=\\{\\varnothing,X\\}\\text{ is a topology}"
+      },
+      "limits": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Arbitrary unions and finite intersections must both be checked.",
+        "In a finite example, every possible union reduces to one of finitely many distinct subfamilies.",
+        "Preimage notation does not assume the map is invertible.",
+        "The sensor story is an abstract state model rather than a claim about metric physical neighborhoods."
+      ]
+    },
+    {
+      "id": "math:example:topology:case-3",
+      "title": "Nested observations",
+      "role": "original_guided_example",
+      "question": "Nested observations",
+      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "assumptions": [
+        "Use exactly the stated case givens: X={a,b,c}; use empty,{a},{a,b},X."
+      ],
+      "inputs": {
+        "description": "X={a,b,c}; use empty,{a},{a,b},X."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\{a\\}\\subset\\{a,b\\}\\subset X",
+          "reason": "Use nesting; also include the empty union and the whole-space empty intersection."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{all unions and finite intersections stay in }\\mathcal T",
+          "reason": "The largest or smallest selected member supplies each nonempty finite-family result."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{all unions and finite intersections stay in }\\mathcal T"
+      },
+      "interpretation": "The largest or smallest selected member supplies each nonempty finite-family result.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{all unions and finite intersections stay in }\\mathcal T"
+      },
+      "limits": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Arbitrary unions and finite intersections must both be checked.",
+        "In a finite example, every possible union reduces to one of finitely many distinct subfamilies.",
+        "Preimage notation does not assume the map is invertible.",
+        "The sensor story is an abstract state model rather than a claim about metric physical neighborhoods."
+      ]
+    },
+    {
+      "id": "math:example:topology:case-4",
+      "title": "A proposed topology fails",
+      "role": "original_guided_example",
+      "question": "A proposed topology fails",
+      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "assumptions": [
+        "Use exactly the stated case givens: X={a,b,c}; candidate collection empty,{a},{b},X."
+      ],
+      "inputs": {
+        "description": "X={a,b,c}; candidate collection empty,{a},{b},X."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\{a\\}\\cup\\{b\\}=\\{a,b\\}",
+          "reason": "Combine the two listed singleton opens."
+        },
+        {
+          "index": 2,
+          "expression": "\\{a,b\\}\\notin\\mathcal T",
+          "reason": "A single missing union disproves the topology rule."
+        }
+      ],
+      "result": {
+        "conclusion": "\\{a,b\\}\\notin\\mathcal T"
+      },
+      "interpretation": "A single missing union disproves the topology rule.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\{a,b\\}\\notin\\mathcal T"
+      },
+      "limits": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Arbitrary unions and finite intersections must both be checked.",
+        "In a finite example, every possible union reduces to one of finitely many distinct subfamilies.",
+        "Preimage notation does not assume the map is invertible.",
+        "The sensor story is an abstract state model rather than a claim about metric physical neighborhoods."
+      ]
+    },
+    {
+      "id": "math:example:topology:case-5",
+      "title": "A continuous coarse map",
+      "role": "original_guided_example",
+      "question": "A continuous coarse map",
+      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "assumptions": [
+        "Use exactly the stated case givens: Source X={a,b} has the discrete topology; target Y={0,1} has only empty and Y open; f(a)=0,f(b)=1."
+      ],
+      "inputs": {
+        "description": "Source X={a,b} has the discrete topology; target Y={0,1} has only empty and Y open; f(a)=0,f(b)=1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f^{-1}(\\varnothing)=\\varnothing,\\quad f^{-1}(Y)=X",
+          "reason": "List every target open set and calculate its preimage."
+        },
+        {
+          "index": 2,
+          "expression": "f\\text{ is continuous}",
+          "reason": "Both target open sets have open preimages."
+        }
+      ],
+      "result": {
+        "conclusion": "f\\text{ is continuous}"
+      },
+      "interpretation": "Both target open sets have open preimages.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "f\\text{ is continuous}"
+      },
+      "limits": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Arbitrary unions and finite intersections must both be checked.",
+        "In a finite example, every possible union reduces to one of finitely many distinct subfamilies.",
+        "Preimage notation does not assume the map is invertible.",
+        "The sensor story is an abstract state model rather than a claim about metric physical neighborhoods."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-preparation-topology-topology",
+      "title": "Topology",
+      "definition": "A collection of open subsets satisfying the empty-set, whole-space, union, and finite-intersection rules.",
+      "example": "The nested four-member collection is a topology on three points.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-topology-preimage",
+      "title": "Preimage",
+      "definition": "The source points whose images belong to a specified target subset.",
+      "example": "The preimage of the whole target is the whole source.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-topology-continuity-by-open-sets",
+      "title": "Continuity by open sets",
+      "definition": "The requirement that the preimage of every target open set is open in the source.",
+      "example": "Every map into an indiscrete target is continuous.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-topology-indiscrete-topology",
+      "title": "Indiscrete topology",
+      "definition": "The topology containing only the empty set and the whole space.",
+      "example": "Its two opens cannot distinguish individual points.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:set",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:open-set",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:topology",
+    "renderer_id": "topology-visual-model",
+    "renderer_version": "1",
+    "model_id": "topology-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:topology:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A discrete two-point space",
+          "case-2": "An indiscrete two-point space",
+          "case-3": "Nested observations",
+          "case-4": "A proposed topology fails",
+          "case-5": "A continuous coarse map"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can a space specify which distinctions count as neighborhoods?",
+      "answer": "A topology is a collection of subsets called open sets that includes the empty set and the whole space, is closed under arbitrary unions, and under finite intersections. Continuity means that preimages of open sets are open. Finite examples make these rules exact without pretending that every topology comes from a distance."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A discrete two-point space",
+      "mapping": "Every union and intersection is a subset of X and remains open.",
+      "limitations": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:topology:case-1"
+    },
+    {
+      "context": "An indiscrete two-point space",
+      "mapping": "Every family consists only of these two choices.",
+      "limitations": "These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:topology:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:topology"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

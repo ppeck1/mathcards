@@ -1,0 +1,640 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:memes",
+  "slug": "memes",
+  "type": "concept",
+  "title": "Memes",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "memes"
+  ],
+  "branches": [
+    "information"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What must be defined before a cultural-copying model can be counted?",
+  "meaning": "A meme is a proposed unit for discussing cultural transmission. Its boundaries and explanatory role are contested: a phrase, practice, and modified imitation may not form one clearly individuated unit. A toy copying recurrence is useful only after the counted variant, population, and copying rule have been declared.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:expected-value",
+      "math:concept:recurrence"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A small group chooses between two invented greeting variants. A model replaces a fraction of choices with draws from a reference pool. Follow the counted variant rather than treating popularity as an unexplained biological law.",
+    "formal_latex": "p'=(1-m)p+mq",
+    "signature": {
+      "p": "current proportion of the defined variant",
+      "q": "variant proportion in the reference pool",
+      "m": "fraction replaced by the model copying process",
+      "p'": "new model proportion"
+    },
+    "conditions": [
+      "The population is represented by proportions, not an explicit stochastic individual process.",
+      "All proportions and m lie between zero and one.",
+      "The copying rule is assumed; it is not a validated theory of real cultural spread."
+    ],
+    "domain_notes": "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:memes"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Memes",
+    "expression_latex": "p'=(1-m)p+mq",
+    "formation_rule": "A meme is a proposed unit for discussing cultural transmission. Its boundaries and explanatory role are contested: a phrase, practice, and modified imitation may not form one clearly individuated unit. A toy copying recurrence is useful only after the counted variant, population, and copying rule have been declared.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "p",
+        "role": "current proportion of the defined variant",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "q",
+        "role": "variant proportion in the reference pool",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "m",
+        "role": "fraction replaced by the model copying process",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "p'",
+        "role": "new model proportion",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:memes:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "p'=(1-m)p+mq",
+          "scope_ref": "scope:memes"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:memes",
+          "kind": "guidedConcept",
+          "domain_condition": "The population is represented by proportions, not an explicit stochastic individual process. All proportions and m lie between zero and one. The copying rule is assumed; it is not a validated theory of real cultural spread."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Specify which observable cases count as the same greeting.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The population is represented by proportions, not an explicit stochastic individual process. All proportions and m lie between zero and one. The copying rule is assumed; it is not a validated theory of real cultural spread.",
+      "derivation": "0\\le p\\le1"
+    },
+    {
+      "claim": "Retained and copied fractions receive different source proportions.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The population is represented by proportions, not an explicit stochastic individual process. All proportions and m lie between zero and one. The copying rule is assumed; it is not a validated theory of real cultural spread.",
+      "derivation": "(1-m)p+mq"
+    },
+    {
+      "claim": "A changed definition changes the counts before any dynamics are modeled.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The population is represented by proportions, not an explicit stochastic individual process. All proportions and m lie between zero and one. The copying rule is assumed; it is not a validated theory of real cultural spread.",
+      "derivation": "\\mathrm{variant\\ boundary}\\longrightarrow\\mathrm{counting\\ rule}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:memes:case-1",
+      "title": "A partial mixture",
+      "role": "original_guided_example",
+      "question": "A partial mixture",
+      "setting": "A small group chooses between two invented greeting variants. A model replaces a fraction of choices with draws from a reference pool. Follow the counted variant rather than treating popularity as an unexplained biological law.",
+      "assumptions": [
+        "Use exactly the stated case givens: p=0.2,q=0.8,m=0.25."
+      ],
+      "inputs": {
+        "description": "p=0.2,q=0.8,m=0.25."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Retained contribution=0.75×0.2=0.15",
+          "reason": "Three quarters retain the current distribution."
+        },
+        {
+          "index": 2,
+          "expression": "Copied contribution=0.25×0.8=0.2",
+          "reason": "One quarter comes from the reference pool."
+        }
+      ],
+      "result": {
+        "conclusion": "New proportion0.35."
+      },
+      "interpretation": "The model update follows the declared mixture weights.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "New proportion0.35."
+      },
+      "limits": "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The population is represented by proportions, not an explicit stochastic individual process.",
+        "All proportions and m lie between zero and one.",
+        "The copying rule is assumed; it is not a validated theory of real cultural spread."
+      ]
+    },
+    {
+      "id": "math:example:memes:case-2",
+      "title": "No copying",
+      "role": "original_guided_example",
+      "question": "No copying",
+      "setting": "A small group chooses between two invented greeting variants. A model replaces a fraction of choices with draws from a reference pool. Follow the counted variant rather than treating popularity as an unexplained biological law.",
+      "assumptions": [
+        "Use exactly the stated case givens: p=0.2,q=0.8,m=0."
+      ],
+      "inputs": {
+        "description": "p=0.2,q=0.8,m=0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "p′=1×0.2+0×0.8",
+          "reason": "The copying pool has zero weight."
+        },
+        {
+          "index": 2,
+          "expression": "p′=0.2",
+          "reason": "Only the original proportion remains."
+        }
+      ],
+      "result": {
+        "conclusion": "No modeled change."
+      },
+      "interpretation": "An available reference pool does not affect this rule without copying.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "No modeled change."
+      },
+      "limits": "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The population is represented by proportions, not an explicit stochastic individual process.",
+        "All proportions and m lie between zero and one.",
+        "The copying rule is assumed; it is not a validated theory of real cultural spread."
+      ]
+    },
+    {
+      "id": "math:example:memes:case-3",
+      "title": "Complete replacement",
+      "role": "original_guided_example",
+      "question": "Complete replacement",
+      "setting": "A small group chooses between two invented greeting variants. A model replaces a fraction of choices with draws from a reference pool. Follow the counted variant rather than treating popularity as an unexplained biological law.",
+      "assumptions": [
+        "Use exactly the stated case givens: p=0.2,q=0.8,m=1."
+      ],
+      "inputs": {
+        "description": "p=0.2,q=0.8,m=1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "p′=0×0.2+1×0.8",
+          "reason": "The current distribution is entirely replaced."
+        },
+        {
+          "index": 2,
+          "expression": "p′=0.8",
+          "reason": "The reference pool supplies every contribution."
+        }
+      ],
+      "result": {
+        "conclusion": "New proportion0.8."
+      },
+      "interpretation": "The model does not claim the old variant became inherently less fit.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "New proportion0.8."
+      },
+      "limits": "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The population is represented by proportions, not an explicit stochastic individual process.",
+        "All proportions and m lie between zero and one.",
+        "The copying rule is assumed; it is not a validated theory of real cultural spread."
+      ]
+    },
+    {
+      "id": "math:example:memes:case-4",
+      "title": "Matching pools",
+      "role": "original_guided_example",
+      "question": "Matching pools",
+      "setting": "A small group chooses between two invented greeting variants. A model replaces a fraction of choices with draws from a reference pool. Follow the counted variant rather than treating popularity as an unexplained biological law.",
+      "assumptions": [
+        "Use exactly the stated case givens: p=q=0.4,m=0.3."
+      ],
+      "inputs": {
+        "description": "p=q=0.4,m=0.3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "p′=0.7×0.4+0.3×0.4",
+          "reason": "Both sources have the same proportion."
+        },
+        {
+          "index": 2,
+          "expression": "p′=(0.7+0.3)×0.4=0.4",
+          "reason": "The mixture leaves it unchanged."
+        }
+      ],
+      "result": {
+        "conclusion": "No aggregate change despite copying."
+      },
+      "interpretation": "A stable proportion need not mean no individual exchanges occurred.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "No aggregate change despite copying."
+      },
+      "limits": "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The population is represented by proportions, not an explicit stochastic individual process.",
+        "All proportions and m lie between zero and one.",
+        "The copying rule is assumed; it is not a validated theory of real cultural spread."
+      ]
+    },
+    {
+      "id": "math:example:memes:case-5",
+      "title": "Redefine the unit",
+      "role": "original_guided_example",
+      "question": "Redefine the unit",
+      "setting": "A small group chooses between two invented greeting variants. A model replaces a fraction of choices with draws from a reference pool. Follow the counted variant rather than treating popularity as an unexplained biological law.",
+      "assumptions": [
+        "Use exactly the stated case givens: Ten observations: four exact phrases and three altered versions."
+      ],
+      "inputs": {
+        "description": "Ten observations: four exact phrases and three altered versions."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Exact-match definition counts4/10=0.4",
+          "reason": "Only literal matches qualify."
+        },
+        {
+          "index": 2,
+          "expression": "Family definition counts7/10=0.7",
+          "reason": "Including modified versions changes the operational unit."
+        }
+      ],
+      "result": {
+        "conclusion": "Two defensible definitions yield different proportions."
+      },
+      "interpretation": "Define the unit before claiming a measured rate of cultural transmission.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Two defensible definitions yield different proportions."
+      },
+      "limits": "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The population is represented by proportions, not an explicit stochastic individual process.",
+        "All proportions and m lie between zero and one.",
+        "The copying rule is assumed; it is not a validated theory of real cultural spread."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-memes-cultural-variant",
+      "title": "Cultural variant",
+      "definition": "A specified form of a practice or expression selected for comparison.",
+      "example": "An exact invented greeting is one operational variant.",
+      "symbols": []
+    },
+    {
+      "id": "local-memes-operational-definition",
+      "title": "Operational definition",
+      "definition": "An explicit rule for deciding what an observation counts as.",
+      "example": "Literal matches and phrase families use different rules.",
+      "symbols": []
+    },
+    {
+      "id": "local-memes-copying-model",
+      "title": "Copying model",
+      "definition": "A declared mechanism describing how variants are reproduced or adopted.",
+      "example": "The mixture replaces a fraction m from a reference pool.",
+      "symbols": []
+    },
+    {
+      "id": "local-memes-aggregate-proportion",
+      "title": "Aggregate proportion",
+      "definition": "A fraction summarizing a group without identifying each member.",
+      "example": "A proportion can stay constant while particular speakers change.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:expected-value",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:recurrence",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:memes",
+    "renderer_id": "memes-visual-model",
+    "renderer_version": "1",
+    "model_id": "memes-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:memes:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A partial mixture",
+          "case-2": "No copying",
+          "case-3": "Complete replacement",
+          "case-4": "Matching pools",
+          "case-5": "Redefine the unit"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What must be defined before a cultural-copying model can be counted?",
+      "answer": "A meme is a proposed unit for discussing cultural transmission. Its boundaries and explanatory role are contested: a phrase, practice, and modified imitation may not form one clearly individuated unit. A toy copying recurrence is useful only after the counted variant, population, and copying rule have been declared."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A partial mixture",
+      "mapping": "The model update follows the declared mixture weights.",
+      "limitations": "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:memes:case-1"
+    },
+    {
+      "context": "No copying",
+      "mapping": "An available reference pool does not affect this rule without copying.",
+      "limitations": "The model supplies no real-world virality forecast, causal estimate, or equivalence with genetic inheritance. The meme concept and its unit boundaries require critical historical and scientific review.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:memes:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:memes"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

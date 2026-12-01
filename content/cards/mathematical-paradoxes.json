@@ -1,0 +1,627 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:mathematical-paradoxes",
+  "slug": "mathematical-paradoxes",
+  "type": "concept",
+  "title": "Mathematical paradoxes",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "mathematical paradoxes"
+  ],
+  "branches": [
+    "logic"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "When does a surprising conclusion expose an assumption rather than a contradiction in mathematics?",
+  "meaning": "A paradox can be an actual contradiction derived from unacceptable assumptions, or an apparent conflict resolved by a precise definition. Separating the premises from the inference shows which kind of problem occurred. Different paradoxes do not all have one mathematical explanation.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:proof",
+      "math:concept:set"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A learner receives five puzzling claims and writes the rule behind each one. A self-membership rule fails, while infinite rearrangement and infinite decimals require their exact definitions.",
+    "formal_latex": "R\\in R\\iff R\\notin R\\quad\\text{under unrestricted self-membership comprehension}",
+    "signature": {
+      "\\in": "set membership",
+      "\\notin": "non-membership",
+      "\\iff": "if and only if"
+    },
+    "conditions": [
+      "The self-membership contradiction assumes an unrestricted set-comprehension rule.",
+      "Statements about infinite sets must not reuse finite counting rules without checking them.",
+      "A finite illustration does not settle every semantic paradox."
+    ],
+    "domain_notes": "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:mathematical-paradoxes"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Mathematical paradoxes",
+    "expression_latex": "R\\in R\\iff R\\notin R\\quad\\text{under unrestricted self-membership comprehension}",
+    "formation_rule": "A paradox can be an actual contradiction derived from unacceptable assumptions, or an apparent conflict resolved by a precise definition. Separating the premises from the inference shows which kind of problem occurred. Different paradoxes do not all have one mathematical explanation.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\in",
+        "role": "set membership",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\notin",
+        "role": "non-membership",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\iff",
+        "role": "if and only if",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:mathematical-paradoxes:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "R\\in R\\iff R\\notin R\\quad\\text{under unrestricted self-membership comprehension}",
+          "scope_ref": "scope:mathematical-paradoxes"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:mathematical-paradoxes",
+          "kind": "guidedConcept",
+          "domain_condition": "The self-membership contradiction assumes an unrestricted set-comprehension rule. Statements about infinite sets must not reuse finite counting rules without checking them. A finite illustration does not settle every semantic paradox."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Suppose R contains precisely the sets that do not contain themselves.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The self-membership contradiction assumes an unrestricted set-comprehension rule. Statements about infinite sets must not reuse finite counting rules without checking them. A finite illustration does not settle every semantic paradox.",
+      "derivation": "R=\\{x:x\\notin x\\}"
+    },
+    {
+      "claim": "Applying the defining rule to R yields incompatible alternatives.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The self-membership contradiction assumes an unrestricted set-comprehension rule. Statements about infinite sets must not reuse finite counting rules without checking them. A finite illustration does not settle every semantic paradox.",
+      "derivation": "R\\in R\\iff R\\notin R"
+    },
+    {
+      "claim": "The unrestricted rule cannot be admitted as a set-existence principle in a consistent classical theory.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The self-membership contradiction assumes an unrestricted set-comprehension rule. Statements about infinite sets must not reuse finite counting rules without checking them. A finite illustration does not settle every semantic paradox.",
+      "derivation": "\\text{unrestricted comprehension is not a valid general set rule}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:mathematical-paradoxes:case-1",
+      "title": "Self-membership",
+      "role": "original_guided_example",
+      "question": "Self-membership",
+      "setting": "A learner receives five puzzling claims and writes the rule behind each one. A self-membership rule fails, while infinite rearrangement and infinite decimals require their exact definitions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assume the unrestricted set R = {x : x is not in x}."
+      ],
+      "inputs": {
+        "description": "Assume the unrestricted set R = {x : x is not in x}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "R\\in R\\implies R\\notin R,\\quad R\\notin R\\implies R\\in R",
+          "reason": "Apply the defining equivalence to R itself."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{the assumed }R\\text{ cannot exist under that rule}",
+          "reason": "The contradiction targets unrestricted comprehension."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{the assumed }R\\text{ cannot exist under that rule}"
+      },
+      "interpretation": "The contradiction targets unrestricted comprehension.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{the assumed }R\\text{ cannot exist under that rule}"
+      },
+      "limits": "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The self-membership contradiction assumes an unrestricted set-comprehension rule.",
+        "Statements about infinite sets must not reuse finite counting rules without checking them.",
+        "A finite illustration does not settle every semantic paradox."
+      ]
+    },
+    {
+      "id": "math:example:mathematical-paradoxes:case-2",
+      "title": "A self-excluding barber",
+      "role": "original_guided_example",
+      "question": "A self-excluding barber",
+      "setting": "A learner receives five puzzling claims and writes the rule behind each one. A self-membership rule fails, while infinite rearrangement and infinite decimals require their exact definitions.",
+      "assumptions": [
+        "Use exactly the stated case givens: A barber shaves exactly those people in the town who do not shave themselves, and is in that town."
+      ],
+      "inputs": {
+        "description": "A barber shaves exactly those people in the town who do not shave themselves, and is in that town."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "B\\text{ shaves }B\\iff B\\text{ does not shave }B",
+          "reason": "Test whether the barber is in the specified shaved group."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{no barber satisfies all these premises}",
+          "reason": "The story describes an impossible specification."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{no barber satisfies all these premises}"
+      },
+      "interpretation": "The story describes an impossible specification.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{no barber satisfies all these premises}"
+      },
+      "limits": "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The self-membership contradiction assumes an unrestricted set-comprehension rule.",
+        "Statements about infinite sets must not reuse finite counting rules without checking them.",
+        "A finite illustration does not settle every semantic paradox."
+      ]
+    },
+    {
+      "id": "math:example:mathematical-paradoxes:case-3",
+      "title": "One more guest",
+      "role": "original_guided_example",
+      "question": "One more guest",
+      "setting": "A learner receives five puzzling claims and writes the rule behind each one. A self-membership rule fails, while infinite rearrangement and infinite decimals require their exact definitions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Occupied hotel rooms are indexed by positive integers; move guest n to n + 1."
+      ],
+      "inputs": {
+        "description": "Occupied hotel rooms are indexed by positive integers; move guest n to n + 1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f(n)=n+1\\text{ is injective and misses room }1",
+          "reason": "Check that different guests still occupy different rooms."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{room }1\\text{ becomes free}",
+          "reason": "An infinite reindexing can create a vacancy without deleting a guest."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{room }1\\text{ becomes free}"
+      },
+      "interpretation": "An infinite reindexing can create a vacancy without deleting a guest.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{room }1\\text{ becomes free}"
+      },
+      "limits": "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The self-membership contradiction assumes an unrestricted set-comprehension rule.",
+        "Statements about infinite sets must not reuse finite counting rules without checking them.",
+        "A finite illustration does not settle every semantic paradox."
+      ]
+    },
+    {
+      "id": "math:example:mathematical-paradoxes:case-4",
+      "title": "An infinite decimal",
+      "role": "original_guided_example",
+      "question": "An infinite decimal",
+      "setting": "A learner receives five puzzling claims and writes the rule behind each one. A self-membership rule fails, while infinite rearrangement and infinite decimals require their exact definitions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Let s_n be n decimal nines."
+      ],
+      "inputs": {
+        "description": "Let s_n be n decimal nines."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "s_n=1-10^{-n}\\to1",
+          "reason": "Distinguish the infinite limit from each finite truncation."
+        },
+        {
+          "index": 2,
+          "expression": "0.999\\ldots=1",
+          "reason": "The apparent discrepancy disappears under the limit definition."
+        }
+      ],
+      "result": {
+        "conclusion": "0.999\\ldots=1"
+      },
+      "interpretation": "The apparent discrepancy disappears under the limit definition.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "0.999\\ldots=1"
+      },
+      "limits": "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The self-membership contradiction assumes an unrestricted set-comprehension rule.",
+        "Statements about infinite sets must not reuse finite counting rules without checking them.",
+        "A finite illustration does not settle every semantic paradox."
+      ]
+    },
+    {
+      "id": "math:example:mathematical-paradoxes:case-5",
+      "title": "A hidden forbidden cancellation",
+      "role": "original_guided_example",
+      "question": "A hidden forbidden cancellation",
+      "setting": "A learner receives five puzzling claims and writes the rule behind each one. A self-membership rule fails, while infinite rearrangement and infinite decimals require their exact definitions.",
+      "assumptions": [
+        "Use exactly the stated case givens: A proposed proof starts with a = b = 1 and divides (a-b)(a+b) = b(a-b) by a-b."
+      ],
+      "inputs": {
+        "description": "A proposed proof starts with a = b = 1 and divides (a-b)(a+b) = b(a-b) by a-b."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a-b=0",
+          "reason": "Check the divisor before canceling."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{division by }a-b\\text{ is undefined}",
+          "reason": "The surprising conclusion 2 = 1 comes from an invalid operation."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{division by }a-b\\text{ is undefined}"
+      },
+      "interpretation": "The surprising conclusion 2 = 1 comes from an invalid operation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{division by }a-b\\text{ is undefined}"
+      },
+      "limits": "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The self-membership contradiction assumes an unrestricted set-comprehension rule.",
+        "Statements about infinite sets must not reuse finite counting rules without checking them.",
+        "A finite illustration does not settle every semantic paradox."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-mathematical-paradoxes-apparent-paradox",
+      "title": "Apparent paradox",
+      "definition": "An apparent conflict resolved when meanings or assumptions are clarified.",
+      "example": "Repeating nines equal one under the limit definition.",
+      "symbols": []
+    },
+    {
+      "id": "local-mathematical-paradoxes-inconsistent-specification",
+      "title": "Inconsistent specification",
+      "definition": "A list of requirements no object can satisfy together.",
+      "example": "The self-excluding barber requirements have no solution.",
+      "symbols": []
+    },
+    {
+      "id": "local-mathematical-paradoxes-unrestricted-comprehension",
+      "title": "Unrestricted comprehension",
+      "definition": "The proposed rule that any property defines a set of all objects satisfying it.",
+      "example": "The self-membership construction shows why this unrestricted rule fails.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:proof",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:set",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:mathematical-paradoxes",
+    "renderer_id": "mathematical-paradoxes-visual-model",
+    "renderer_version": "1",
+    "model_id": "mathematical-paradoxes-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:mathematical-paradoxes:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Self-membership",
+          "case-2": "A self-excluding barber",
+          "case-3": "One more guest",
+          "case-4": "An infinite decimal",
+          "case-5": "A hidden forbidden cancellation"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When does a surprising conclusion expose an assumption rather than a contradiction in mathematics?",
+      "answer": "A paradox can be an actual contradiction derived from unacceptable assumptions, or an apparent conflict resolved by a precise definition. Separating the premises from the inference shows which kind of problem occurred. Different paradoxes do not all have one mathematical explanation."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Self-membership",
+      "mapping": "The contradiction targets unrestricted comprehension.",
+      "limitations": "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:mathematical-paradoxes:case-1"
+    },
+    {
+      "context": "A self-excluding barber",
+      "mapping": "The story describes an impossible specification.",
+      "limitations": "These examples do not prove that every paradox has been resolved or that a particular foundational system is consistent.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:mathematical-paradoxes:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:mathematical-paradoxes"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

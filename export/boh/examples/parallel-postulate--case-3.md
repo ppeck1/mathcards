@@ -1,0 +1,189 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:parallel-postulate:case-3", "id": "math:example:parallel-postulate:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:parallel-postulate", "example_id": "math:example:parallel-postulate:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "52e8fcb5f45087b0f9528398750365eef8143dcc6ac86cd8e8b5a2e906390d48"}, "purpose": "How does a plane’s geometry determine the line that stays parallel?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "52e8fcb5f45087b0f9528398750365eef8143dcc6ac86cd8e8b5a2e906390d48", "status": "draft", "title": "A negative tilt", "topics": ["mathematics", "geometry", "parallel postulate"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# A negative tilt
+
+Parent card: math:concept:parallel-postulate; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:parallel-postulate; revision 0.1.0-draft. Setting: On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road. Expression: $\ell:y=0,\quad P=(0,1),\quad m:y=1$. Conditions required for a defined value (a case may test their violation): The model is the Euclidean coordinate plane. Parallel lines are distinct coplanar straight lines with no intersection. A line segment that misses another segment need not extend to a parallel line. Scope: The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.
+
+Case unit math:example:parallel-postulate:case-3. Setting: On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road. Inputs: {"description": "Candidate y = -2x + 1 through (0,1)."}. Result: {"conclusion": "(x,y)=(1/2,0)"}. Limits: The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.
+
+## Complete worked case
+
+- id: math:example:parallel-postulate:case-3
+- title: A negative tilt
+- role: original_guided_example
+- question: A negative tilt
+- setting: On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road.
+- assumptions:
+  - Use exactly the stated case givens: Candidate y = -2x + 1 through (0,1).
+- inputs:
+  - description: Candidate y = -2x + 1 through (0,1).
+- steps:
+  - Item:
+    - index: 1
+    - expression: 0=-2x+1
+    - reason: Solve for the zero height.
+  - Item:
+    - index: 2
+    - expression: (x,y)=(1/2,0)
+    - reason: A negative slope also produces an intersection.
+- result:
+  - conclusion: (x,y)=(1/2,0)
+- interpretation: A negative slope also produces an intersection.
+- independent check:
+  - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
+  - expected: (x,y)=(1/2,0)
+- limits: The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.
+- preset: null
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: offline author-derived; independent verification pending
+  - external source refs:
+    []
+- conditions to check:
+  - The model is the Euclidean coordinate plane.
+  - Parallel lines are distinct coplanar straight lines with no intersection.
+  - A line segment that misses another segment need not extend to a parallel line.
+
+## Written exploration recipe
+
+- component id: component:parallel-postulate
+- renderer id: parallel-postulate-visual-model
+- renderer version: 1
+- model id: parallel-postulate-visual-model
+- model revision: 1
+- expression id: ast:parallel-postulate:expression
+- interaction status: implemented
+- mode: guided
+- description: Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.
+- controls:
+  - Item:
+    - id: stage
+    - type: number
+    - default: 1
+    - min: 1
+    - max: 3
+    - step: 1
+  - Item:
+    - id: example
+    - type: enum
+    - default: case-1
+    - values:
+      - case-1
+      - case-2
+      - case-3
+      - case-4
+      - case-5
+    - value labels:
+      - case-1: The horizontal candidate
+      - case-2: A positive tilt
+      - case-3: A negative tilt
+      - case-4: A vertical candidate
+      - case-5: A translated problem
+- expected cases:
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-1
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-1
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 3
+      - example: case-1
+    - status: valid
+    - output: 3
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-2
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-3
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-4
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 2
+      - example: case-5
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - stage: 0
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 4
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1.5
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: true
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: null
+      - example: case-1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: case-0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - stage: 1
+      - example: true
+    - status: invalid_parameters
+- invariants:
+  - The three stages change emphasis without changing the mathematical claim.
+  - Output is lesson progress, not a mathematical result.
+- limits:
+  - The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.
+  - Navigation fixtures do not independently verify the mathematics of worked examples.
+- fallback: Read the story, formulas, five worked examples and labeled relationship list without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:local-completion:parallel-postulate. [Original offline authoring: Parallel postulate](). Locator: content/planning/local-math-completion.json · parallel-postulate. Verification: Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked.. Rights: Original scenarios, worked derivations and code-native diagrams. No external illustration or exercise reproduced.

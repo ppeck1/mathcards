@@ -1,0 +1,617 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:sublattices",
+  "slug": "sublattices",
+  "type": "concept",
+  "title": "Sublattices",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "sublattices"
+  ],
+  "branches": [
+    "order-theory"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "When does a selection of lattice elements retain both original operations?",
+  "meaning": "A nonempty subset is a sublattice when the meet and join of any two of its elements, computed in the ambient lattice, remain in the subset. A subset can be ordered and still fail this closure. If zero and one are part of the algebraic signature, a bounded subalgebra must retain those constants as well.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:meet-join"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.",
+    "formal_latex": "A,B\\in S\\implies A\\cap B\\in S\\text{ and }A\\cup B\\in S",
+    "signature": {
+      "S": "nonempty candidate sublattice",
+      "\\cap": "meet in the power-set example",
+      "\\cup": "join in the power-set example"
+    },
+    "conditions": [
+      "Operations are inherited from the ambient lattice.",
+      "The ordinary unbounded sublattice definition requires nonemptiness and binary closure.",
+      "A bounded subalgebra additionally contains the ambient zero and one."
+    ],
+    "domain_notes": "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:sublattices"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Sublattices",
+    "expression_latex": "A,B\\in S\\implies A\\cap B\\in S\\text{ and }A\\cup B\\in S",
+    "formation_rule": "A nonempty subset is a sublattice when the meet and join of any two of its elements, computed in the ambient lattice, remain in the subset. A subset can be ordered and still fail this closure. If zero and one are part of the algebraic signature, a bounded subalgebra must retain those constants as well.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "S",
+        "role": "nonempty candidate sublattice",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\cap",
+        "role": "meet in the power-set example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\cup",
+        "role": "join in the power-set example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:sublattices:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "A,B\\in S\\implies A\\cap B\\in S\\text{ and }A\\cup B\\in S",
+          "scope_ref": "scope:sublattices"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:sublattices",
+          "kind": "guidedConcept",
+          "domain_condition": "Operations are inherited from the ambient lattice. The ordinary unbounded sublattice definition requires nonemptiness and binary closure. A bounded subalgebra additionally contains the ambient zero and one."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Select candidate permission sets from the full power set.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Operations are inherited from the ambient lattice. The ordinary unbounded sublattice definition requires nonemptiness and binary closure. A bounded subalgebra additionally contains the ambient zero and one.",
+      "derivation": "S=\\{\\varnothing,\\{r\\},\\{r,s\\}\\}"
+    },
+    {
+      "claim": "Intersections stay inside this chain menu.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Operations are inherited from the ambient lattice. The ordinary unbounded sublattice definition requires nonemptiness and binary closure. A bounded subalgebra additionally contains the ambient zero and one.",
+      "derivation": "\\{r\\}\\cap\\{r,s\\}=\\{r\\}"
+    },
+    {
+      "claim": "Unions also stay inside; both operations are closed.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Operations are inherited from the ambient lattice. The ordinary unbounded sublattice definition requires nonemptiness and binary closure. A bounded subalgebra additionally contains the ambient zero and one.",
+      "derivation": "\\{r\\}\\cup\\{r,s\\}=\\{r,s\\}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:sublattices:case-1",
+      "title": "A three-element chain menu",
+      "role": "original_guided_example",
+      "question": "A three-element chain menu",
+      "setting": "A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.",
+      "assumptions": [
+        "Use exactly the stated case givens: Ambient lattice is the power set of {r,s}; S = {empty,{r},{r,s}}."
+      ],
+      "inputs": {
+        "description": "Ambient lattice is the power set of {r,s}; S = {empty,{r},{r,s}}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\varnothing\\subset\\{r\\}\\subset\\{r,s\\}",
+          "reason": "Check that every pair is comparable."
+        },
+        {
+          "index": 2,
+          "expression": "\\min(A,B),\\max(A,B)\\in S",
+          "reason": "Intersection and union choose the smaller and larger menu elements."
+        }
+      ],
+      "result": {
+        "conclusion": "\\min(A,B),\\max(A,B)\\in S"
+      },
+      "interpretation": "Intersection and union choose the smaller and larger menu elements.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\min(A,B),\\max(A,B)\\in S"
+      },
+      "limits": "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Operations are inherited from the ambient lattice.",
+        "The ordinary unbounded sublattice definition requires nonemptiness and binary closure.",
+        "A bounded subalgebra additionally contains the ambient zero and one."
+      ]
+    },
+    {
+      "id": "math:example:sublattices:case-2",
+      "title": "Only none or all",
+      "role": "original_guided_example",
+      "question": "Only none or all",
+      "setting": "A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.",
+      "assumptions": [
+        "Use exactly the stated case givens: S = {empty,{r,s}} in the same ambient lattice."
+      ],
+      "inputs": {
+        "description": "S = {empty,{r,s}} in the same ambient lattice."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\varnothing\\cap\\{r,s\\}=\\varnothing,\\quad\\varnothing\\cup\\{r,s\\}=\\{r,s\\}",
+          "reason": "Check the mixed pair and idempotent equal pairs."
+        },
+        {
+          "index": 2,
+          "expression": "S\\text{ is a bounded sublattice}",
+          "reason": "It is closed and includes the ambient bounds."
+        }
+      ],
+      "result": {
+        "conclusion": "S\\text{ is a bounded sublattice}"
+      },
+      "interpretation": "It is closed and includes the ambient bounds.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "S\\text{ is a bounded sublattice}"
+      },
+      "limits": "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Operations are inherited from the ambient lattice.",
+        "The ordinary unbounded sublattice definition requires nonemptiness and binary closure.",
+        "A bounded subalgebra additionally contains the ambient zero and one."
+      ]
+    },
+    {
+      "id": "math:example:sublattices:case-3",
+      "title": "The full menu",
+      "role": "original_guided_example",
+      "question": "The full menu",
+      "setting": "A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.",
+      "assumptions": [
+        "Use exactly the stated case givens: S is the entire power set of {r,s}."
+      ],
+      "inputs": {
+        "description": "S is the entire power set of {r,s}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A\\cap B\\subseteq\\{r,s\\},\\quad A\\cup B\\subseteq\\{r,s\\}",
+          "reason": "Use closure of power-set operations."
+        },
+        {
+          "index": 2,
+          "expression": "S\\text{ is a sublattice of itself}",
+          "reason": "All allowed results remain subsets of the same universe."
+        }
+      ],
+      "result": {
+        "conclusion": "S\\text{ is a sublattice of itself}"
+      },
+      "interpretation": "All allowed results remain subsets of the same universe.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "S\\text{ is a sublattice of itself}"
+      },
+      "limits": "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Operations are inherited from the ambient lattice.",
+        "The ordinary unbounded sublattice definition requires nonemptiness and binary closure.",
+        "A bounded subalgebra additionally contains the ambient zero and one."
+      ]
+    },
+    {
+      "id": "math:example:sublattices:case-4",
+      "title": "One menu item",
+      "role": "original_guided_example",
+      "question": "One menu item",
+      "setting": "A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.",
+      "assumptions": [
+        "Use exactly the stated case givens: S = {{r}} inside the power set of {r,s}."
+      ],
+      "inputs": {
+        "description": "S = {{r}} inside the power set of {r,s}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\{r\\}\\cap\\{r\\}=\\{r\\}=\\{r\\}\\cup\\{r\\}",
+          "reason": "Separate binary closure from preservation of named constants."
+        },
+        {
+          "index": 2,
+          "expression": "S\\text{ is an unbounded-signature sublattice}",
+          "reason": "It is not a bounded subalgebra of this ambient lattice because it omits both ambient bounds."
+        }
+      ],
+      "result": {
+        "conclusion": "S\\text{ is an unbounded-signature sublattice}"
+      },
+      "interpretation": "It is not a bounded subalgebra of this ambient lattice because it omits both ambient bounds.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "S\\text{ is an unbounded-signature sublattice}"
+      },
+      "limits": "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Operations are inherited from the ambient lattice.",
+        "The ordinary unbounded sublattice definition requires nonemptiness and binary closure.",
+        "A bounded subalgebra additionally contains the ambient zero and one."
+      ]
+    },
+    {
+      "id": "math:example:sublattices:case-5",
+      "title": "A menu that fails",
+      "role": "original_guided_example",
+      "question": "A menu that fails",
+      "setting": "A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.",
+      "assumptions": [
+        "Use exactly the stated case givens: S = {{r},{s}}."
+      ],
+      "inputs": {
+        "description": "S = {{r},{s}}."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\{r\\}\\cap\\{s\\}=\\varnothing,\\quad\\{r\\}\\cup\\{s\\}=\\{r,s\\}",
+          "reason": "Compute the mixed pair in the ambient lattice."
+        },
+        {
+          "index": 2,
+          "expression": "\\varnothing,\\{r,s\\}\\notin S",
+          "reason": "Both required operations leave the menu."
+        }
+      ],
+      "result": {
+        "conclusion": "\\varnothing,\\{r,s\\}\\notin S"
+      },
+      "interpretation": "Both required operations leave the menu.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\varnothing,\\{r,s\\}\\notin S"
+      },
+      "limits": "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Operations are inherited from the ambient lattice.",
+        "The ordinary unbounded sublattice definition requires nonemptiness and binary closure.",
+        "A bounded subalgebra additionally contains the ambient zero and one."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-sublattices-sublattice-closure",
+      "title": "Sublattice closure",
+      "definition": "Closure of a nonempty subset under the ambient meet and join.",
+      "example": "A chain menu remains closed when each pair’s smaller and larger element are retained.",
+      "symbols": []
+    },
+    {
+      "id": "local-sublattices-inherited-operation",
+      "title": "Inherited operation",
+      "definition": "An operation computed using the ambient structure rather than redefined inside a subset.",
+      "example": "Meet remains set intersection in a power-set sublattice.",
+      "symbols": []
+    },
+    {
+      "id": "local-sublattices-bounded-subalgebra",
+      "title": "Bounded subalgebra",
+      "definition": "A sublattice that also preserves named zero and one constants.",
+      "example": "{empty,{r,s}} contains both power-set bounds.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:meet-join",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:sublattices",
+    "renderer_id": "sublattices-visual-model",
+    "renderer_version": "1",
+    "model_id": "sublattices-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:sublattices:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A three-element chain menu",
+          "case-2": "Only none or all",
+          "case-3": "The full menu",
+          "case-4": "One menu item",
+          "case-5": "A menu that fails"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When does a selection of lattice elements retain both original operations?",
+      "answer": "A nonempty subset is a sublattice when the meet and join of any two of its elements, computed in the ambient lattice, remain in the subset. A subset can be ordered and still fail this closure. If zero and one are part of the algebraic signature, a bounded subalgebra must retain those constants as well."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A three-element chain menu",
+      "mapping": "Intersection and union choose the smaller and larger menu elements.",
+      "limitations": "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:sublattices:case-1"
+    },
+    {
+      "context": "Only none or all",
+      "mapping": "It is closed and includes the ambient bounds.",
+      "limitations": "An induced order on a subset alone does not prove it is an ambient sublattice. The convention about named bounds must be stated.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:sublattices:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:sublattices"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

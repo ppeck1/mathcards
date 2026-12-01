@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-24",
+  "observation": "Startup timing failures revealed both a test-stage filtering error and insufficient runtime headroom; all observations are retained.",
+  "initialCommand": "node --test --test-concurrency=2 tests/*.test.mjs",
+  "initialResult": {
+    "tests": 1554,
+    "passed": 1553,
+    "failed": 1,
+    "skipped": 0,
+    "durationMs": 912881.7261,
+    "failedTest": "browser bootstrap hydrates without a source scan and stays within its CPU budget",
+    "bootstrapElapsedMs": 1849.9,
+    "budgetMs": 1500
+  },
+  "scope": "This failed observation is retained, not discarded or presented as an artifact qualification. The elapsed-time gate is a Node/V8 proxy. Concurrent build and pipeline work were present; attribution to resource contention is an inference, not a separately established cause.",
+  "change": "Run functional tests with two workers, then run the same startup test once in a serial stage after those workers exit. Both stages run once; any stage failure fails the overall command. The startup body and 1500 ms limit remain unchanged.",
+  "followup": "Measured JSON projection and reference freeze optimizations applied. The corrected fixed-stage suite and all three predeclared qualification attempts pass. Earlier failed observations remain retained.",
+  "failedFilterAttempt": {
+    "functionalTests": 1559,
+    "functionalPassed": 1558,
+    "functionalFailed": 1,
+    "functionalBootstrapMs": 2921.1,
+    "serialStartupTests": 1,
+    "serialStartupPassed": 0,
+    "serialBootstrapMs": 1757.6,
+    "cause": "The negative --test-name-pattern did not exclude the case in the actual full run. This was an orchestration bug; the separate serial case also exceeded the budget.",
+    "correction": "Use explicit --test-skip-pattern for the functional stage and --test-name-pattern for serial inclusion. A real CLI fixture proves selection. No change to the timed test body or limit."
+  },
+  "beforeOptimizationReport": "STARTUP_EXPLORE_ACCESSIBILITY_BEFORE.json",
+  "beforeOptimizationResult": {
+    "fixedAttempts": 3,
+    "passedAttempts": 0,
+    "bootstrapMedianMs": 2025,
+    "bootstrapMaximumMs": 2231.6,
+    "budgetMs": 1500,
+    "interpretation": "Failures persisted without concurrent suites. Scheduling alone was insufficient."
+  },
+  "verifiedProtocol": {
+    "command": "npm test",
+    "functionalCases": 1561,
+    "timingCaseExcludedFromFunctionalExecution": true,
+    "reportedSkips": 0,
+    "serialStartupCases": 1,
+    "passedCases": 1562,
+    "failedCases": 0,
+    "serialBootstrapElapsedMs": 920.2,
+    "budgetMs": 1500,
+    "startupTestUnchangedFromParent": true,
+    "artifactSHA256": "d975200b641fb048f9a2974a9909097076764b56d52022d13b114ec1888aca08",
+    "measurementReport": "STARTUP_EXPLORE_ACCESSIBILITY.json"
+  }
+}

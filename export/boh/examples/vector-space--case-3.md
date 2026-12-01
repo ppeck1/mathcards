@@ -1,0 +1,739 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:vector-space:case-3", "id": "math:example:vector-space:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:vector-space", "example_id": "math:example:vector-space:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "520c789d6f22127b11f24139cc3da91005a79e76ee624b973ad9decc4bd01d98"}, "purpose": "A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "520c789d6f22127b11f24139cc3da91005a79e76ee624b973ad9decc4bd01d98", "status": "draft", "title": "The zero polynomial", "topics": ["mathematics", "linear-algebra", "geometry", "vector space"], "type": "reference", "updated": "2026-11-11T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# The zero polynomial
+
+Parent card: math:concept:vector-space; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:vector-space; revision 0.1.0-draft. Setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions. Expression: $c_0=a+b,\quad c_1=a-b,\quad p(z)=c_0+c_1z,\quad L_z(w)=w_1+zw_2$. Conditions required for a defined value (a case may test their violation): The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window. The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function. The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector. Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation. Scope: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+
+Case unit math:example:vector-space:case-3. Setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions. Inputs: {"a": 0, "b": 0, "model": "polynomial", "sample": 0.5}. Result: {"approximate": "0.0"}. Limits: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+
+## Complete worked case
+
+- id: math:example:vector-space:case-3
+- title: The zero polynomial
+- role: original_worked_derivation
+- question: The zero polynomial
+- setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.
+- assumptions:
+  - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+  - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+  - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+  - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+- inputs:
+  - model: polynomial
+  - a: 0
+  - b: 0
+  - sample: 0.5
+- steps:
+  - Item:
+    - index: 1
+    - expression: a=0, b=0, z=0.5; P₁ polynomial representation
+    - reason: Use the stated real weights and choose the probe separately from the vector.
+  - Item:
+    - index: 2
+    - expression: c₀ = 0 + (0) = 0; c₁ = 0 − (0) = 0
+    - reason: Both coefficients vanish, so the entire polynomial is zero.
+  - Item:
+    - index: 3
+    - expression: L(w) = 0 + (0.5) × (0) = 0
+    - reason: Every evaluation of this zero function is zero.
+- result:
+  - approximate: 0.0
+- interpretation: Every evaluation of this zero function is zero.
+- independent check:
+  - method: Independent exact rational evaluation of the two basis functions at the chosen probe; tools/essential_space_reference.py.
+  - expected: 0.0
+- limits: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+- preset:
+  - model: polynomial
+  - a: 0
+  - b: 0
+  - sample: 0.5
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: author-derived; independent review pending
+  - external source refs:
+    []
+- conditions to check:
+  - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+  - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+  - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+  - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+
+## Written exploration recipe
+
+- component id: component:vector-space
+- renderer id: vector-space-visual-model
+- renderer version: 1
+- model id: vector-space-visual-model
+- model revision: 1
+- expression id: ast:vector-space:expression
+- interaction status: implemented
+- description: A real vector space is a nonempty set with addition and real scalar multiplication. Addition forms an abelian group: it is closed, associative and commutative, with a zero vector and additive inverses. Scalar multiplication is closed, has identity one, is associative with scalar products, and distributes over vector addition and scalar addition. R² and the space P₁ of polynomials of degree at most one satisfy these rules. A positive quadrant is not a vector space over all real scalars. The live model combines two basis vectors or basis functions and reads a chosen linear functional; it does not claim its bounded control box is the whole space.
+- controls:
+  - Item:
+    - id: model
+    - type: enum
+    - default: plane
+    - values:
+      - plane
+      - polynomial
+    - value labels:
+      - plane: Real coordinate pairs R²
+      - polynomial: Polynomials P₁
+  - Item:
+    - id: a
+    - type: number
+    - default: 1
+    - min: -2
+    - max: 2
+    - step: 0.05
+  - Item:
+    - id: b
+    - type: number
+    - default: 0.5
+    - min: -2
+    - max: 2
+    - step: 0.05
+  - Item:
+    - id: sample
+    - type: number
+    - default: 0.5
+    - min: -1
+    - max: 1
+    - step: 0.05
+- expected cases:
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: -1
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 0
+      - sample: 0.5
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 1
+      - b: -1
+      - sample: 0.5
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - model: plane
+      - a: -1
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: unknown
+      - a: 1
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: null
+      - a: 1
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: true
+      - a: 1
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: -2.01
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 2.01
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: true
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: null
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: -2.01
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 2.01
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: true
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 2
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: null
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: -1.01
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: 1.01
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 2.5
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+- compute: c_0=a+b,\quad c_1=a-b,\quad p(z)=c_0+c_1z,\quad L_z(w)=w_1+zw_2
+- numeric tolerance: 2e-11
+- invariants:
+  - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+  - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+  - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+  - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - The host owns time and interpolation; the provider is deterministic and clock-free.
+  - Current and pinned quantities use the same fixed axes.
+- limits:
+  - Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+- fallback: Read the five worked examples and exact stated model without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:essential-space:vector-space. [Original offline construction: Vector spaces: vectors and linear functions](). Locator: src/essential-space.js; tools/essential_space_reference.py. Verification: Original offline author derivation with an independent arithmetic implementation. No external source or exact-edition page was consulted; independent mathematical and teaching review remains open.. Rights: Original scenarios, worked examples and code-native graphics; no external exercise, illustration or dataset reproduced.

@@ -1,0 +1,668 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:constant",
+  "slug": "constant",
+  "type": "concept",
+  "title": "Constant values and a fixed fee",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-11T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline derivations with independent numeric fixtures; independent mathematical and teaching review pending.",
+    "history": "No origin or priority claims; external source review pending.",
+    "interaction": "Quantitative Geometry and Graph views with fixed scales and pinned comparisons; browser and phone review pending."
+  },
+  "source_policy": "Original offline explanations, fictional stories and code-native diagrams. No external-source verification or exact-edition book coverage is claimed.",
+  "aliases": ["constant"],
+  "branches": ["mathematical-language", "algebra"],
+  "expressive_job": ["evaluate", "visualize", "compare"],
+  "purpose": "Why does a longer workshop visit leave this entry fee unchanged?",
+  "meaning": "A constant is held fixed in the stated setting. A constant function returns the same value at every input in its domain. Here the workshop entry fee c stays fixed while the visit input x changes. Editing c chooses another constant function; it does not make the old function depend on x.",
+  "prerequisites": {
+    "required": [],
+    "helpful": ["math:concept:variables", "math:concept:function"],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule.",
+    "formal_latex": "f_c(x)=c,\\quad y=f_c(x),\\quad x\\in[0,12],\\ c\\in[0,12]",
+    "signature": {
+      "x": "Visit length, a live input in hours",
+      "c": "Fixed fee for the selected rule, in fictional credits",
+      "y": "Entry fee returned by the selected constant function"
+    },
+    "conditions": [
+      "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+    ],
+    "domain_notes": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.",
+    "proof_status": "Bounded original mathematical derivation; independent numeric fixtures do not certify the general subject.",
+    "source_refs": ["source:essential-number:constant"]
+  },
+  "grammar": {
+    "pronunciation": "Constant values and a fixed fee",
+    "expression_latex": "f_c(x)=c,\\quad y=f_c(x),\\quad x\\in[0,12],\\ c\\in[0,12]",
+    "formation_rule": "A constant is held fixed in the stated setting. A constant function returns the same value at every input in its domain. Here the workshop entry fee c stays fixed while the visit input x changes. Editing c chooses another constant function; it does not make the old function depend on x.",
+    "precedence": "Use the selected rule and declared input domain; powers precede multiplication and addition.",
+    "symbols": [
+      {
+        "token": "x",
+        "role": "Visit length, a live input in hours",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      },
+      {
+        "token": "c",
+        "role": "Fixed fee for the selected rule, in fictional credits",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      },
+      {
+        "token": "y",
+        "role": "Entry fee returned by the selected constant function",
+        "type": "Declared count, real quantity or evaluated numeric result"
+      }
+    ],
+    "ast": {
+      "id": "ast:constant:expression",
+      "root": "n:output",
+      "nodes": [
+        {
+          "id": "n:x",
+          "kind": "variable",
+          "type": "Real input",
+          "symbol": "x",
+          "scope_ref": "scope:constant"
+        },
+        {
+          "id": "n:c",
+          "kind": "variable",
+          "type": "Real input",
+          "symbol": "c",
+          "scope_ref": "scope:constant"
+        },
+        {
+          "id": "n:rule",
+          "kind": "functionRef",
+          "type": "Curried bounded numerical rule",
+          "ref": "f_c(x)=c,\\quad y=f_c(x),\\quad x\\in[0,12],\\ c\\in[0,12]"
+        },
+        {
+          "id": "n:bound-x",
+          "kind": "apply",
+          "type": "Partially specified numerical rule",
+          "function": "n:rule",
+          "argument": "n:x"
+        },
+        {
+          "id": "n:output",
+          "kind": "apply",
+          "type": "Selected numeric result",
+          "function": "n:bound-x",
+          "argument": "n:c"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:constant",
+          "kind": "modelExpression",
+          "free_variables": ["x", "c"],
+          "domain_condition": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "An input outside the stated model",
+        "status": "invalid_parameters",
+        "reason": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      }
+    ],
+    "ast_coverage": "Curried typed application of every actual model input; the numerical evaluator implements the stated bounded rule.",
+    "output_symbol_bindings": {
+      "x": "x",
+      "c": "c",
+      "y": "output"
+    }
+  },
+  "properties": [
+    {
+      "claim": "Input independence",
+      "conditions": "For one selected c, changing the permitted input leaves the output unchanged.",
+      "derivation": "f_c(x_1)=c=f_c(x_2)",
+      "status": "Original exact algebra or definition under the stated conditions; independent review pending.",
+      "example_ref": "math:example:constant:case-1"
+    },
+    {
+      "claim": "A parameter selects a rule",
+      "conditions": "Changing c changes the function chosen for the experiment.",
+      "derivation": "f_6(2)=6,\\quad f_9(2)=9",
+      "status": "Original exact algebra or definition under the stated conditions; independent review pending.",
+      "example_ref": "math:example:constant:case-1"
+    }
+  ],
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Review independent mathematical sources before adding historical or exact-edition claims."
+    ],
+    "reader_text": "Original offline introduction; no historical priority assertions."
+  },
+  "examples": [
+    {
+      "id": "math:example:constant:case-1",
+      "title": "A short workshop visit",
+      "role": "original_applied_model",
+      "question": "A short workshop visit",
+      "setting": "A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule.",
+      "assumptions": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ],
+      "inputs": {
+        "x": 2,
+        "c": 6
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f_6(x)=6",
+          "reason": "Select the declared six-credit entry rule."
+        },
+        {
+          "index": 2,
+          "expression": "f_6(2)=6",
+          "reason": "The visit input is permitted, and the fee has no usage term."
+        }
+      ],
+      "result": {
+        "exact": "6 credits"
+      },
+      "interpretation": "Two hours of permitted use receives the selected fixed entry fee.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 6"
+      },
+      "limits": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.",
+      "preset": {
+        "x": 2,
+        "c": 6
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ]
+    },
+    {
+      "id": "math:example:constant:case-2",
+      "title": "A longer visit, the same rule",
+      "role": "original_applied_model",
+      "question": "A longer visit, the same rule",
+      "setting": "A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule.",
+      "assumptions": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ],
+      "inputs": {
+        "x": 9,
+        "c": 6
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f_6(9)=6",
+          "reason": "Use the same fixed fee at a different input."
+        },
+        {
+          "index": 2,
+          "expression": "f_6(9)-f_6(2)=0",
+          "reason": "Compare the two outputs under one rule."
+        }
+      ],
+      "result": {
+        "exact": "6 credits"
+      },
+      "interpretation": "Seven more visit hours do not change this stipulated entry charge.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 6"
+      },
+      "limits": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.",
+      "preset": {
+        "x": 9,
+        "c": 6
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ]
+    },
+    {
+      "id": "math:example:constant:case-3",
+      "title": "A different fee schedule",
+      "role": "original_applied_model",
+      "question": "A different fee schedule",
+      "setting": "A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule.",
+      "assumptions": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ],
+      "inputs": {
+        "x": 2,
+        "c": 9
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "c=9",
+          "reason": "Select a different constant-rule parameter."
+        },
+        {
+          "index": 2,
+          "expression": "f_9(2)=9",
+          "reason": "Evaluate the newly selected rule."
+        }
+      ],
+      "result": {
+        "exact": "9 credits"
+      },
+      "interpretation": "The changed fee comes from a changed rule, rather than a longer visit.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 9"
+      },
+      "limits": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.",
+      "preset": {
+        "x": 2,
+        "c": 9
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ]
+    },
+    {
+      "id": "math:example:constant:case-4",
+      "title": "A free-entry day",
+      "role": "original_applied_model",
+      "question": "A free-entry day",
+      "setting": "A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule.",
+      "assumptions": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ],
+      "inputs": {
+        "x": 12,
+        "c": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "f_0(x)=0",
+          "reason": "Zero is a valid constant fee."
+        },
+        {
+          "index": 2,
+          "expression": "f_0(12)=0",
+          "reason": "The longest permitted visit still has zero charge."
+        }
+      ],
+      "result": {
+        "exact": "0 credits"
+      },
+      "interpretation": "A zero constant function remains a function.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 0"
+      },
+      "limits": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.",
+      "preset": {
+        "x": 12,
+        "c": 0
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ]
+    },
+    {
+      "id": "math:example:constant:case-5",
+      "title": "At entry time",
+      "role": "original_applied_model",
+      "question": "At entry time",
+      "setting": "A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule.",
+      "assumptions": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ],
+      "inputs": {
+        "x": 0,
+        "c": 12
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=0\\in[0,12]",
+          "reason": "The chosen model includes the moment of entry."
+        },
+        {
+          "index": 2,
+          "expression": "f_{12}(0)=12",
+          "reason": "An entry fee applies once without waiting for elapsed use."
+        }
+      ],
+      "result": {
+        "exact": "12 credits"
+      },
+      "interpretation": "This charge is for entry, under the stated model, and is not proportional to elapsed time.",
+      "independent_check": {
+        "method": "Independent Python integer enumeration or high-precision expanded arithmetic under the declared model.",
+        "expected": "Independent numeric result: 12"
+      },
+      "limits": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.",
+      "preset": {
+        "x": 0,
+        "c": 12
+      },
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "author-derived; independent teaching and source review pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "essential-number-constant-constant-function",
+      "title": "Constant function",
+      "definition": "A function with the same output for every input in its declared domain.",
+      "example": "The workshop fee stays six credits for visits of two or nine hours.",
+      "symbols": []
+    },
+    {
+      "id": "essential-number-constant-rule-parameter",
+      "title": "Rule parameter",
+      "definition": "A value selecting one member of a family of rules, held fixed while that member is evaluated.",
+      "example": "Choosing a fee of nine selects a different rule from a fee of six.",
+      "symbols": []
+    },
+    {
+      "id": "essential-number-constant-input-independence",
+      "title": "Input independence",
+      "definition": "The property that a result does not change when one specified input varies while the rule is fixed.",
+      "example": "Moving the visit marker does not move the fixed fee bar.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "geometry",
+      "description": "Actual measured marks share the story quantities on fixed scales."
+    },
+    {
+      "kind": "graph",
+      "description": "The complete selected bounded rule and pinned rule use fixed axes; whole domains are discrete dots."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:variables",
+      "type": "uses_definition",
+      "conditions": "Use the linked lesson under its own stated conditions.",
+      "reason": "Preparation for the quantities and notation used in this lesson.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:function",
+      "type": "uses_definition",
+      "conditions": "Use the linked lesson under its own stated conditions.",
+      "reason": "Preparation for the quantities and notation used in this lesson.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical link",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:constant",
+    "renderer_id": "constant-visual-model",
+    "renderer_version": "1",
+    "model_id": "constant-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:constant:expression",
+    "interaction_status": "implemented",
+    "description": "A community workshop charges one entry fee c for any permitted visit length x. Move the visit length while keeping that fee fixed. Editing c selects a different pricing rule.",
+    "controls": [
+      {
+        "id": "x",
+        "type": "number",
+        "default": 4,
+        "min": 0,
+        "max": 12,
+        "step": 0.25
+      },
+      {
+        "id": "c",
+        "type": "number",
+        "default": 6,
+        "min": 0,
+        "max": 12,
+        "step": 0.25
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "x": 4,
+          "c": 6
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "x": 2,
+          "c": 6
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "x": 9,
+          "c": 6
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "x": 2,
+          "c": 9
+        },
+        "status": "valid",
+        "output": 9
+      },
+      {
+        "input": {
+          "x": 12,
+          "c": 0
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "x": 0,
+          "c": 12
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "x": 0,
+          "c": 6
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "x": 12,
+          "c": 6
+        },
+        "status": "valid",
+        "output": 6
+      },
+      {
+        "input": {
+          "x": -1,
+          "c": 6
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "x": 13,
+          "c": 6
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "x": true,
+          "c": 6
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "x": "2",
+          "c": 6
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "x": null,
+          "c": 6
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "x": 4,
+          "c": 0
+        },
+        "status": "valid",
+        "output": 0
+      },
+      {
+        "input": {
+          "x": 4,
+          "c": 12
+        },
+        "status": "valid",
+        "output": 12
+      },
+      {
+        "input": {
+          "x": 4,
+          "c": -1
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "x": 4,
+          "c": 13
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "x": 4,
+          "c": true
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "x": 4,
+          "c": "2"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "x": 4,
+          "c": null
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The plotted axes remain fixed for every valid input and pinned value.",
+      "Computed output agrees with the declared exact rule up to stated floating precision."
+    ],
+    "limits": [
+      "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits."
+    ],
+    "fallback": "Read the values, calculation, fixed-scale descriptions and five worked examples without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Why does a longer workshop visit leave this entry fee unchanged?",
+      "answer": "The chosen entry fee applies once. Moving the visit input changes the hour marker, while the measured credit bar stays fixed. Editing the fee chooses another rule."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A short workshop visit",
+      "mapping": "Two hours of permitted use receives the selected fixed entry fee.",
+      "limitations": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:constant:case-1"
+    },
+    {
+      "context": "A longer visit, the same rule",
+      "mapping": "Seven more visit hours do not change this stipulated entry charge.",
+      "limitations": "The visit is 0–12 hours and the fee is 0–12 fictional credits. This stipulated entry fee has no usage charge. A constant is fixed within the chosen experiment; the fee control selects another experiment. The two rulers measure different quantities: hours and credits.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:constant:case-2"
+    }
+  ],
+  "source_refs": ["source:essential-number:constant"],
+  "review_gaps": [
+    "Independent source and teaching review remains pending.",
+    "Compact static proofs do not replace browser, keyboard, assistive-technology or phone review."
+  ],
+  "change_log": [
+    "Dedicated local quantitative lesson with exact domain checks, connected story quantities and Geometry/Graph views."
+  ]
+}

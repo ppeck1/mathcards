@@ -1,9 +1,9 @@
 /* Installed learning modules adapt to one host contract. No module owns a clock. */
 (function(root,factory){
   const node=typeof module==='object'&&module.exports;
-  const api=factory(node?require('./module-registry.js'):root.AtlasModuleRegistry,node?require('./models.js'):root.AtlasModels,node?require('./model-registry.js'):root.AtlasModelRegistry,node?require('./visuals.js'):root.AtlasVisuals,node?require('./spatial.js'):root.AtlasSpatial,node?require('./experiments.js'):root.AtlasExperiments,node?require('./story-library.js'):root.AtlasStoryLibrary,node?require('./scene-inspector.js'):root.AtlasSceneInspector,node?null:root.AtlasCatalog,node?require('./symbol-bindings.js'):root.AtlasSymbolBindings,node?require('./module-graphs.js'):root.AtlasModuleGraphs,node?require('./module-ports.js'):root.AtlasModulePorts);
+  const api=factory(node?require('./module-registry.js'):root.AtlasModuleRegistry,node?require('./models.js'):root.AtlasModels,node?require('./model-registry.js'):root.AtlasModelRegistry,node?require('./visuals.js'):root.AtlasVisuals,node?require('./spatial.js'):root.AtlasSpatial,node?require('./experiments.js'):root.AtlasExperiments,node?require('./story-library.js'):root.AtlasStoryLibrary,node?require('./scene-inspector.js'):root.AtlasSceneInspector,node?null:root.AtlasCatalog,node?require('./symbol-bindings.js'):root.AtlasSymbolBindings,node?require('./module-graphs.js'):root.AtlasModuleGraphs,node?require('./module-ports.js'):root.AtlasModulePorts,node?require('./continuation-metadata.js'):root.AtlasContinuationMetadata,node?require('./scene-tools.js'):root.AtlasSceneTools);
   if(node)module.exports=api;root.AtlasModules=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(Registry,M,D,V,S,Experiments,Stories,Inspector,Catalog,Symbols,Graphs,Ports){
+})(typeof globalThis!=='undefined'?globalThis:this,function(Registry,M,D,V,S,Experiments,Stories,Inspector,Catalog,Symbols,Graphs,Ports,Continuation,SceneTools){
   'use strict';
   const registry=Registry.createRegistry();
   const numeric=(key,label,min,max,extra={})=>({key,label,min,max,type:'number',...extra});
@@ -32,7 +32,7 @@
       setting:'Secant and analytic tangent of the selected real function.',limits:'Secant values are finite calculations. A finite graph cannot establish the existence of a limit.'
     }
   };
-  const ids=['turing-machine','proof','joint-distribution','conditional-entropy','mutual-information','probability-distribution','expected-value','entropy','countability','finite-state-machine','open-set','quantifier-scope','relation','equivalence','inference','torque','logical-connectives','quantifier','cross-product','stability','conditional-probability','variance','recurrence','set','population-sample','computational-complexity','directional-derivative','tangent-plane','gradient-descent','chain-rule','partial-derivative','gradient','linear-combination','basis','matrix-product','vector','inner-product','matrix-linear-map','determinant','function','exponentiation','limit','signed-accumulation','integral-accumulation','quadratic-optimization','complex-multiplication','bayes-theorem','graph-theory','resonance','chaos-theory','fractal-geometry','wave-interference','probability','vector-rotation','pythagorean-theorem','ratio-scale','linear-model','exponential-change','function-composition','real-logarithm','derivative'];
+  const ids=['turing-machine','proof','joint-distribution','conditional-entropy','mutual-information','probability-distribution','expected-value','entropy','countability','finite-state-machine','open-set','quantifier-scope','relation','equivalence','inference','torque','logical-connectives','quantifier','cross-product','stability','conditional-probability','variance','recurrence','set','population-sample','computational-complexity','directional-derivative','tangent-plane','gradient-descent','chain-rule','partial-derivative','gradient','linear-combination','basis','matrix-product','vector','inner-product','matrix-linear-map','determinant','function','exponentiation','limit','signed-accumulation','integral-accumulation','quadratic-optimization','complex-multiplication','bayes-theorem','graph-theory','resonance','chaos-theory','fractal-geometry','wave-interference','probability','vector-rotation','pythagorean-theorem','ratio-scale','linear-model','exponential-change','function-composition','real-logarithm','derivative'].concat(["vector-field", "continuous-flow", "basin-attraction", "fold-bifurcation", "cusp-potential", "partial-order", "meet-join", "lattice-distributivity", "heat-balance", "gibbs-free-energy", "ideal-gas", "artificial-neuron", "hebbian-learning", "sampling-distribution", "confidence-interval", "hypothesis-test", "linear-regression", "correlation", "factorial-interaction", "chi-square-association", "relative-entropy", "binomial-distribution", "poisson-distribution"]).concat(Continuation?.ids||[]);
   const legacyReadout={
     'function-composition'(p,r,{view,format:f}){
       const fg=p.order==='f_after_g';return{expression:(fg?'f(g(x))':'g(f(x))')+' = '+f(r.output),stats:[{label:'INPUT',value:p.x,note:'starting value'},{label:'INTERMEDIATE',value:r.intermediate,note:(fg?'g':'f')+' acts first'},{label:'OUTPUT',value:r.output,note:(fg?'f':'g')+' acts second'}],insight:view==='spatial'?'Each cube’s volume represents magnitude. Follow the input through both transformations; negative values keep their sign.':view==='geometry'?'Each square’s area represents magnitude. A shared scale exposes which step amplifies, shrinks, or reverses the input.':'The curve traces every input through both transformations. Drag the glowing point to follow its output.'};
@@ -47,30 +47,66 @@
   };
   function symbolKeys(id,token){
     if(typeof id!=='string'||typeof token!=='string')return[];
-    const module=registry.get(id);
+    const module=get(id);
     if(module?.symbols&&Object.prototype.hasOwnProperty.call(module.symbols,token))return module.symbols[token];
     return Symbols?.keysFor(id,token)||[];
   }
+  const factories=new Map(),order=new Set(),installing=new Set();
   for(const id of ids){
+    if(order.has(id))throw new RangeError('Module already registered: '+id);
+    order.add(id);
+    factories.set(id,()=>{
     const old=legacy[id],card=Catalog?.cards?.find(c=>c.slug===id),meta=old||D.specs(id);
     const controls=old?.controls||D.controls(id).map(field=>({...field,type:field.type||'number'}));
     const sweeps=meta.sweeps||controls.filter(field=>field.type==='number').map(({key,label,min,max})=>({key,label,min,max}));
     const primary=meta.axis||sweeps[0].key;
     const viewIds=old?['geometry','spatial','graph']:(meta.views||['geometry','graph']);
-    registry.register({
+    return registry.register({
       id,version:String(card?.interactive.model_revision||'1'),title:card?.title||meta.title,expression:meta.expression,unit:meta.unit||'',
-      defaults:()=>M.defaults(id),validateParams:p=>M.validateParams(id,p),evaluate:p=>M.evaluate(id,p),controls,sweeps,ports:Ports.forModule(id),
-      views:viewIds.map(view=>({id:view,label:({geometry:'◈ Geometry',spatial:'⬡ 3D space',graph:'⌁ Graph'})[view],camera:view==='spatial',inspector:!(id==='fractal-geometry'&&view==='graph'),render:(p,context)=>(view==='spatial'&&old?S:view==='graph'&&Graphs.has(id)?Graphs:V).render(id,p,{...context,id:context.id||context.slot||id,view})})),
+      presentationKind:meta.presentationKind||'quantitative',interactionHint:meta.interactionHint||'Grab a glowing handle · arrow keys work too',defaults:()=>M.defaults(id),validateParams:p=>M.validateParams(id,p),evaluate:p=>M.evaluate(id,p),controls,sweeps,ports:Ports.forModule(id),
+      views:viewIds.map(view=>({id:view,label:meta.viewLabels?.[view]||({geometry:'◈ Geometry',spatial:'⬡ 3D space',graph:'⌁ Graph'})[view],camera:view==='spatial',inspector:!(id==='fractal-geometry'&&view==='graph'),overlayInspectorIndependent:(id==='chaos-theory'||id==='sponge-duel')&&view==='graph',render:(p,context)=>(view==='spatial'&&old?S:view==='graph'&&Graphs.has(id)?Graphs:V).render(id,p,{...context,id:context.id||context.slot||id,view})})),
       defaultView:meta.defaultView||'geometry',presets:meta.presets||[],experiments:Experiments.forSlug(id),story:Stories.forSlug(id),
       setting:old?.setting||card?.definition.setting||meta.title,limits:old?.limits||card?.definition.conditions.join(' ')||'Use the declared finite control ranges.',
-      readout:meta.readout||legacyReadout[id]||everydayReadout[id]||((p,r,{format:f,view})=>({expression:meta.expression+' → '+f(r.output)+' '+meta.unit,stats:sweeps.slice(0,3).map(({key,label})=>({label,value:p[key],note:'current input'})),insight:view==='graph'?'Follow '+meta.primaryLabel+' as '+controls.find(control=>control.key===primary).label+' changes. The graph holds the other controls fixed; its caption explains sampling and interpolation.':meta.insight||'Follow the highlighted input through the calculation into the geometry. Finite samples illustrate this model.'})),
-      canInterpolate:(a,b)=>M.evaluate(id,a).valid&&M.evaluate(id,b).valid&&controls.every(field=>!field.discrete||a[field.key]===b[field.key])&&(id!=='real-logarithm'||(a.base-1)*(b.base-1)>0),
+      readout:meta.readout||legacyReadout[id]||everydayReadout[id]||((p,r,{format:f,view})=>({expression:meta.expression+' → '+f(r.output)+' '+meta.unit,stats:sweeps.slice(0,3).map(({key,label})=>({label,value:p[key],note:'current input'})),insight:view==='graph'&&Graphs.isAdapted?.(id)?'Use the controls to change the model. The graph names the quantities and cases being compared; its caption explains which inputs vary across the plot.':view==='graph'?'Follow '+meta.primaryLabel+' as '+controls.find(control=>control.key===primary).label+' changes. The graph holds the other controls fixed; its caption explains sampling and interpolation.':meta.insight||'Follow the highlighted input through the calculation into the geometry. Finite samples illustrate this model.'})),
+      canInterpolate:(a,b)=>M.evaluate(id,a).valid&&M.evaluate(id,b).valid&&controls.every(field=>!field.discrete||a[field.key]===b[field.key])&&(id!=='real-logarithm'||(a.base-1)*(b.base-1)>0)&&(typeof meta.canInterpolate!=='function'||meta.canInterpolate(a,b)),
       referenceWeight:(p,r)=>id==='real-logarithm'?Math.abs(p.argument||0):Math.max(Math.abs(r.output||0),Math.abs(r.intermediate||0),Math.abs(p.x||0)),
       primarySweep:primary,shareScale:id!=='derivative',
-      inspector:Inspector.supported(id)?(host,options)=>Inspector.mount(host,{...options,slug:id}):undefined,
-      validateInspectorState:state=>Inspector.validateState(id,state),
-      replay: id==='chaos-theory'?{key:'generation',from:0,to:36,mode:'once'}:null
+      inspector:SceneTools?.supported(id)?(host,options)=>SceneTools.mount(host,{...options,slug:id}):Inspector.supported(id)?(host,options)=>Inspector.mount(host,{...options,slug:id}):undefined,
+      validateInspectorState:state=>SceneTools?.supported(id)?SceneTools.validateState(id,state):Inspector.validateState(id,state),
+      replay: meta.replay||(id==='chaos-theory'?{key:'generation',from:0,to:36,mode:'once'}:null)
+    });
     });
   }
-  return Object.freeze({...registry,symbolKeys});
+  function get(id){
+    const factory=factories.get(id);
+    if(!factory)return registry.get(id);
+    if(installing.has(id))throw new Error('Module materialization is already in progress: '+id);
+    installing.add(id);
+    try{
+      const definition=factory();
+      // A synchronous callback may explicitly unregister this pending module.
+      // Do not expose the late result or restore its removed declaration.
+      if(factories.get(id)!==factory||!order.has(id)){
+        registry.unregister(id);
+        return undefined;
+      }
+      factories.delete(id);
+      return definition;
+    }finally{installing.delete(id);}
+  }
+  function installAll(){for(const id of order)get(id);}
+  function register(input){
+    installAll();
+    if(installing.size)throw new Error('Cannot register modules during module materialization.');
+    const definition=registry.register(input);
+    order.add(definition.id);
+    return definition;
+  }
+  function unregister(id){
+    const pending=factories.delete(id),registered=registry.unregister(id),declared=order.delete(id);
+    return pending||registered||declared;
+  }
+  function list(){installAll();return Object.freeze([...order].map(id=>registry.get(id)));}
+  function createInstance(id,options={}){get(id);return registry.createInstance(id,options);}
+  return Object.freeze({...registry,register,get,has:id=>order.has(id),list,unregister,createInstance,symbolKeys});
 });

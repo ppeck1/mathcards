@@ -26,7 +26,7 @@
       assumptions:['The calibration and panel are constructed teaching settings; the example does not claim measured manufacturing behavior.','The story restricts x to 0 through 2, so the interpreted side length stays positive. The full polynomial playground allows signed inner values.','The first coefficient has units of metres per unit setting and the offset has units of metres. The outer rule converts squared side length to square metres.','All rules here are differentiable polynomials. The derivative is a local rate, not an exact finite change for a large setting change.'],sourceRefs:['source:openstax:chain-rule']
     },
     {
-      id:'story:hill-eastward-slope',slug:'partial-derivative',scene:'hill-fixed-y-slice',view:'spatial',unit:'m/m',title:'Measure one slope on a small hill model',eyebrow:'A local terrain sketch · partial derivatives',
+      id:'story:hill-eastward-slope',slug:'partial-derivative',presentation:{stage:'spatial',controlHint:'Slide east along the fixed-north slice, then follow the gold tangent into the signed slope. The viewing angle changes the picture only.'},scene:'hill-fixed-y-slice',view:'spatial',unit:'m/m',title:'Measure one slope on a small hill model',eyebrow:'A local terrain sketch · partial derivatives',
       summary:'Keep the north coordinate fixed, slide east, and separate height from the eastward slope.',
       context:'A teaching terrain sketch uses height F(x,y) = 4 − 0.5x² − 0.25y². Horizontal coordinates and height are measured in metres; the quadratic coefficients have inverse-metre units. This is a constructed smooth hill, not a measured terrain survey. We keep the north coordinate y = 0.5 metres fixed.',
       question:'At x = 1 metre and y = 0.5 metres, what is the local rate of height change when moving east?',
@@ -46,7 +46,7 @@
       assumptions:['The coordinates use perpendicular axes with compatible metre scales, and F represents height in metres.','The chosen quadratic coefficients have inverse-metre units, making every term of the height formula a length.','This is an original constructed smooth terrain sketch; it is not a survey, a physical calibration or a navigation recommendation.','The derivative is local. A tangent prediction for a finite move is an approximation, and this particular slice cannot describe all possible directions.'],sourceRefs:['source:openstax:partial-derivatives']
     },
     {
-      id:'story:hill-local-uphill-direction',slug:'gradient',scene:'hill-input-plane-gradient',view:'spatial',unit:'m/m',title:'Find the initial uphill direction on the same hill',eyebrow:'A local terrain sketch · gradients',
+      id:'story:hill-local-uphill-direction',slug:'gradient',scene:'hill-input-plane-gradient',presentation:{stage:'spatial',controlHint:'Drag the coordinate slider and follow the slices into the gradient. The viewing angle changes the picture only.'},view:'spatial',unit:'m/m',title:'Find the initial uphill direction on the same hill',eyebrow:'A local terrain sketch · gradients',
       summary:'Combine the two local slopes into one input-plane vector and read its direction and norm.',
       context:'Use the same constructed height sketch F(x,y) = 4 − 0.5x² − 0.25y², with x, y and height in metres. A teaching rover model asks which horizontal direction would initially increase this height most rapidly per metre traveled. We compare directions at one point; we do not simulate a route to a peak.',
       question:'At (1, 0.5), which initial horizontal direction is steepest uphill, and what is that local rate?',

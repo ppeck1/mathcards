@@ -1,0 +1,11 @@
+.duel-scene svg { display: block; width: 100%; height: auto; }
+.duel-scene .duel-player { transition: transform 180ms ease-out; }
+.duel-tools { color: var(--ink, #183b3b); }
+.duel-tools .duel-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .8rem; }
+.duel-tools .duel-actions button { min-height: 42px; }
+.duel-tools .duel-log { max-height: 15rem; overflow: auto; padding-left: 1.5rem; line-height: 1.6; }
+.duel-tools .duel-outcome { padding: .75rem; border-left: 3px solid #5b7d38; background: #edf2e6; }
+.duel-tools .duel-recommendation { margin-block: .9rem; }
+.companion-story { margin-block: 1.5rem; padding: 1rem; border: 1px solid #cfdbc6; border-radius: 12px; }
+.companion-story > summary { cursor: pointer; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .duel-scene .duel-player { transition: none; } }

@@ -1,0 +1,201 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:polar-coordinate:case-4", "id": "math:example:polar-coordinate:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:polar-coordinate", "example_id": "math:example:polar-coordinate:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "61cd66765eb529fc6c29c6a701cb7158c48378657cb40e81994e812a2544752e"}, "purpose": "How does a turning arm change horizontal and vertical position?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "61cd66765eb529fc6c29c6a701cb7158c48378657cb40e81994e812a2544752e", "status": "draft", "title": "A clockwise sixth-pi turn", "topics": ["mathematics", "geometry", "trigonometry", "polar coordinate"], "type": "reference", "updated": "2026-11-13T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# A clockwise sixth-pi turn
+
+Parent card: math:concept:polar-coordinate; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:polar-coordinate; revision 0.1.0-draft. Setting: A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle. Expression: $x=r\cos\theta,\quad y=r\sin\theta,\quad r\ge0,\quad-\pi\le\theta\le\pi$. Conditions required for a defined value (a case may test their violation): Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance. Scope: Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.
+
+Case unit math:example:polar-coordinate:case-4. Setting: A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle. Inputs: {"angle": -0.5235987755982988, "radius": 2}. Result: {"approximate": "1.7320508075688774"}. Limits: Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.
+
+## Complete worked case
+
+- id: math:example:polar-coordinate:case-4
+- title: A clockwise sixth-pi turn
+- role: original_applied_model
+- question: A clockwise sixth-pi turn
+- setting: A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle.
+- assumptions:
+  - Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.
+- inputs:
+  - radius: 2
+  - angle: -0.5235987755982988
+- steps:
+  - Item:
+    - index: 1
+    - expression: x=2\cos(-\pi/6)=\sqrt3
+    - reason: Substitute the stated inputs under the selected rule.
+  - Item:
+    - index: 2
+    - expression: y=2\sin(-\pi/6)=-1
+    - reason: This negative angle puts the point below the horizontal axis.
+- result:
+  - approximate: 1.7320508075688774
+- interpretation: This negative angle puts the point below the horizontal axis.
+- independent check:
+  - method: Independent high-precision Decimal Taylor sine and cosine calculation. See tools/measurement_geometry_reference.py.
+  - expected: 1.7320508075688774
+- limits: Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.
+- preset:
+  - radius: 2
+  - angle: -0.5235987755982988
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: Author-derived; independent source and teaching review pending.
+  - external source refs:
+    []
+- conditions to check:
+  - Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.
+
+## Written exploration recipe
+
+- component id: component:polar-coordinate
+- renderer id: polar-coordinate-visual-model
+- renderer version: 1
+- model id: polar-coordinate-visual-model
+- model revision: 1
+- expression id: ast:polar-coordinate:expression
+- interaction status: implemented
+- description: A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle.
+- controls:
+  - Item:
+    - id: radius
+    - type: number
+    - default: 2
+    - min: 0
+    - max: 3
+    - step: 0.05
+  - Item:
+    - id: angle
+    - type: number
+    - default: 0.5235987755982988
+    - min: -3.141592653589793
+    - max: 3.141592653589793
+    - step: 0.02
+- expected cases:
+  - Item:
+    - input:
+      - radius: 2
+      - angle: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - radius: 2
+      - angle: 1.5707963267948966
+    - status: valid
+    - output: 1.2246467991473532e-16
+  - Item:
+    - input:
+      - radius: 2
+      - angle: 3.141592653589793
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - radius: 2
+      - angle: -0.5235987755982988
+    - status: valid
+    - output: 1.7320508075688774
+  - Item:
+    - input:
+      - radius: 0
+      - angle: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - radius: 0
+      - angle: 0.5235987755982988
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - radius: 3
+      - angle: 0.5235987755982988
+    - status: valid
+    - output: 2.598076211353316
+  - Item:
+    - input:
+      - radius: -1
+      - angle: 0.5235987755982988
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - radius: 4
+      - angle: 0.5235987755982988
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - radius: true
+      - angle: 0.5235987755982988
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - radius: 2
+      - angle: 0.5235987755982988
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - radius: null
+      - angle: 0.5235987755982988
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - radius: 2
+      - angle: -3.141592653589793
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - radius: 2
+      - angle: 3.141592653589793
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - radius: 2
+      - angle: -4.141592653589793
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - radius: 2
+      - angle: 4.141592653589793
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - radius: 2
+      - angle: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - radius: 2
+      - angle: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - radius: 2
+      - angle: null
+    - status: invalid_parameters
+- invariants:
+  - The plotted axes remain fixed for every valid input and pinned value.
+  - Computed output agrees with the declared exact rule up to stated floating precision.
+- limits:
+  - Radius is 0–3 metres and the chosen angle is −π to π radians, measured counterclockwise from the positive horizontal axis. Both endpoint angles describe the same ray. At radius zero every angle represents the origin; an inverse angle is not uniquely defined there. Primary output is horizontal coordinate, not radius or total distance.
+- fallback: Read the values, calculation, fixed-scale descriptions and five worked examples without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:measurement-geometry:polar-coordinate. [Original offline derivation: Polar coordinates and Cartesian projections](). Locator: content/cards/polar-coordinate.json; src/measurement-geometry.js; tools/measurement_geometry_reference.py. Verification: unverified-offline. Rights: Original fictional scenarios, calculations and code-native diagrams; no external source material reproduced.

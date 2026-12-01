@@ -1,0 +1,605 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:decimal-notation",
+  "slug": "decimal-notation",
+  "type": "concept",
+  "title": "Decimal notation",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "decimal notation"
+  ],
+  "branches": [
+    "mathematical-language"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How does a digit acquire its size from its position?",
+  "meaning": "In base ten, each place is a power of ten. A finite decimal is a rational number obtained by adding digit times place value. An infinite decimal is interpreted through limits of its finite truncations, rather than as a final hidden digit.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:rational-number"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A scale prints a weight as 12.375. Expand its places to see exactly what was recorded, then compare that finite reading with a rounded display.",
+    "formal_latex": "12.375=1\\cdot10+2+3\\cdot10^{-1}+7\\cdot10^{-2}+5\\cdot10^{-3}",
+    "signature": {
+      "10^{-k}": "place value k positions after the decimal point"
+    },
+    "conditions": [
+      "Base ten is used throughout.",
+      "Finite decimal readings and physical measurement accuracy are different issues.",
+      "Repeating decimals denote limits."
+    ],
+    "domain_notes": "This card does not equate the number of printed digits with the accuracy of an instrument.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:decimal-notation"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Decimal notation",
+    "expression_latex": "12.375=1\\cdot10+2+3\\cdot10^{-1}+7\\cdot10^{-2}+5\\cdot10^{-3}",
+    "formation_rule": "In base ten, each place is a power of ten. A finite decimal is a rational number obtained by adding digit times place value. An infinite decimal is interpreted through limits of its finite truncations, rather than as a final hidden digit.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "10^{-k}",
+        "role": "place value k positions after the decimal point",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:decimal-notation:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "12.375=1\\cdot10+2+3\\cdot10^{-1}+7\\cdot10^{-2}+5\\cdot10^{-3}",
+          "scope_ref": "scope:decimal-notation"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:decimal-notation",
+          "kind": "guidedConcept",
+          "domain_condition": "Base ten is used throughout. Finite decimal readings and physical measurement accuracy are different issues. Repeating decimals denote limits."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This card does not equate the number of printed digits with the accuracy of an instrument."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "The first fractional place is tenths, followed by hundredths and thousandths.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Base ten is used throughout. Finite decimal readings and physical measurement accuracy are different issues. Repeating decimals denote limits.",
+      "derivation": "0.375=3/10+7/100+5/1000"
+    },
+    {
+      "claim": "A common denominator converts the finite decimal exactly.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Base ten is used throughout. Finite decimal readings and physical measurement accuracy are different issues. Repeating decimals denote limits.",
+      "derivation": "0.375=375/1000=3/8"
+    },
+    {
+      "claim": "A two-place display is close to the original, but differs from it.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Base ten is used throughout. Finite decimal readings and physical measurement accuracy are different issues. Repeating decimals denote limits.",
+      "derivation": "0.38-0.375=0.005"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:decimal-notation:case-1",
+      "title": "A fraction of a unit",
+      "role": "original_guided_example",
+      "question": "A fraction of a unit",
+      "setting": "A scale prints a weight as 12.375. Expand its places to see exactly what was recorded, then compare that finite reading with a rounded display.",
+      "assumptions": [
+        "Use exactly the stated case givens: Read 0.375 exactly."
+      ],
+      "inputs": {
+        "description": "Read 0.375 exactly."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0.375=375/1000",
+          "reason": "Cancel the common factor 125."
+        },
+        {
+          "index": 2,
+          "expression": "0.375=3/8",
+          "reason": "Finite decimal places determine an exact rational number."
+        }
+      ],
+      "result": {
+        "conclusion": "0.375=3/8"
+      },
+      "interpretation": "Finite decimal places determine an exact rational number.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "0.375=3/8"
+      },
+      "limits": "This card does not equate the number of printed digits with the accuracy of an instrument.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Base ten is used throughout.",
+        "Finite decimal readings and physical measurement accuracy are different issues.",
+        "Repeating decimals denote limits."
+      ]
+    },
+    {
+      "id": "math:example:decimal-notation:case-2",
+      "title": "A trailing zero",
+      "role": "original_guided_example",
+      "question": "A trailing zero",
+      "setting": "A scale prints a weight as 12.375. Expand its places to see exactly what was recorded, then compare that finite reading with a rounded display.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare 2.50 with 2.5."
+      ],
+      "inputs": {
+        "description": "Compare 2.50 with 2.5."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "2.50=250/100=25/10",
+          "reason": "Reduce the two rational expressions."
+        },
+        {
+          "index": 2,
+          "expression": "2.50=2.5",
+          "reason": "A trailing zero leaves the mathematical value unchanged."
+        }
+      ],
+      "result": {
+        "conclusion": "2.50=2.5"
+      },
+      "interpretation": "A trailing zero leaves the mathematical value unchanged.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "2.50=2.5"
+      },
+      "limits": "This card does not equate the number of printed digits with the accuracy of an instrument.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Base ten is used throughout.",
+        "Finite decimal readings and physical measurement accuracy are different issues.",
+        "Repeating decimals denote limits."
+      ]
+    },
+    {
+      "id": "math:example:decimal-notation:case-3",
+      "title": "Leading fractional zeros",
+      "role": "original_guided_example",
+      "question": "Leading fractional zeros",
+      "setting": "A scale prints a weight as 12.375. Expand its places to see exactly what was recorded, then compare that finite reading with a rounded display.",
+      "assumptions": [
+        "Use exactly the stated case givens: Read 0.004."
+      ],
+      "inputs": {
+        "description": "Read 0.004."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0.004=4\\cdot10^{-3}",
+          "reason": "Keep the empty tenths and hundredths places."
+        },
+        {
+          "index": 2,
+          "expression": "0.004=1/250",
+          "reason": "The digit four occupies the thousandths place."
+        }
+      ],
+      "result": {
+        "conclusion": "0.004=1/250"
+      },
+      "interpretation": "The digit four occupies the thousandths place.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "0.004=1/250"
+      },
+      "limits": "This card does not equate the number of printed digits with the accuracy of an instrument.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Base ten is used throughout.",
+        "Finite decimal readings and physical measurement accuracy are different issues.",
+        "Repeating decimals denote limits."
+      ]
+    },
+    {
+      "id": "math:example:decimal-notation:case-4",
+      "title": "A rounded third",
+      "role": "original_guided_example",
+      "question": "A rounded third",
+      "setting": "A scale prints a weight as 12.375. Expand its places to see exactly what was recorded, then compare that finite reading with a rounded display.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare 0.333 with 1/3."
+      ],
+      "inputs": {
+        "description": "Compare 0.333 with 1/3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1/3-333/1000=1/3000",
+          "reason": "Use a common denominator."
+        },
+        {
+          "index": 2,
+          "expression": "0.333<1/3",
+          "reason": "A finite truncation differs from the repeating decimal."
+        }
+      ],
+      "result": {
+        "conclusion": "0.333<1/3"
+      },
+      "interpretation": "A finite truncation differs from the repeating decimal.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "0.333<1/3"
+      },
+      "limits": "This card does not equate the number of printed digits with the accuracy of an instrument.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Base ten is used throughout.",
+        "Finite decimal readings and physical measurement accuracy are different issues.",
+        "Repeating decimals denote limits."
+      ]
+    },
+    {
+      "id": "math:example:decimal-notation:case-5",
+      "title": "Repeating nines",
+      "role": "original_guided_example",
+      "question": "Repeating nines",
+      "setting": "A scale prints a weight as 12.375. Expand its places to see exactly what was recorded, then compare that finite reading with a rounded display.",
+      "assumptions": [
+        "Use exactly the stated case givens: Let s_n be n nines after the decimal point."
+      ],
+      "inputs": {
+        "description": "Let s_n be n nines after the decimal point."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "s_n=1-10^{-n},\\quad10^{-n}\\to0",
+          "reason": "Take the limit of the exact truncation formula."
+        },
+        {
+          "index": 2,
+          "expression": "0.999\\ldots=1",
+          "reason": "The infinite decimal is a limit, with no last digit to alter."
+        }
+      ],
+      "result": {
+        "conclusion": "0.999\\ldots=1"
+      },
+      "interpretation": "The infinite decimal is a limit, with no last digit to alter.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "0.999\\ldots=1"
+      },
+      "limits": "This card does not equate the number of printed digits with the accuracy of an instrument.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Base ten is used throughout.",
+        "Finite decimal readings and physical measurement accuracy are different issues.",
+        "Repeating decimals denote limits."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-decimal-notation-place-value",
+      "title": "Place value",
+      "definition": "The power-of-ten weight assigned to a digit position.",
+      "example": "The 4 in 0.004 contributes four thousandths.",
+      "symbols": []
+    },
+    {
+      "id": "local-decimal-notation-truncation",
+      "title": "Truncation",
+      "definition": "A finite prefix obtained by cutting off later decimal digits.",
+      "example": "0.333 is a three-place truncation of one third.",
+      "symbols": []
+    },
+    {
+      "id": "local-decimal-notation-repeating-decimal",
+      "title": "Repeating decimal",
+      "definition": "An infinite decimal with a recurring block of digits.",
+      "example": "0.333... represents the limit one third.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:rational-number",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:decimal-notation",
+    "renderer_id": "decimal-notation-visual-model",
+    "renderer_version": "1",
+    "model_id": "decimal-notation-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:decimal-notation:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A fraction of a unit",
+          "case-2": "A trailing zero",
+          "case-3": "Leading fractional zeros",
+          "case-4": "A rounded third",
+          "case-5": "Repeating nines"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This card does not equate the number of printed digits with the accuracy of an instrument.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does a digit acquire its size from its position?",
+      "answer": "In base ten, each place is a power of ten. A finite decimal is a rational number obtained by adding digit times place value. An infinite decimal is interpreted through limits of its finite truncations, rather than as a final hidden digit."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A fraction of a unit",
+      "mapping": "Finite decimal places determine an exact rational number.",
+      "limitations": "This card does not equate the number of printed digits with the accuracy of an instrument.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:decimal-notation:case-1"
+    },
+    {
+      "context": "A trailing zero",
+      "mapping": "A trailing zero leaves the mathematical value unchanged.",
+      "limitations": "This card does not equate the number of printed digits with the accuracy of an instrument.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:decimal-notation:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:decimal-notation"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

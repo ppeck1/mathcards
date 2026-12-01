@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:state-functions",
+  "slug": "state-functions",
+  "type": "concept",
+  "title": "State functions",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "state functions"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which changes depend only on endpoints rather than on the route?",
+  "meaning": "A state function assigns a value to each state in the chosen equilibrium description. Its difference depends on the endpoints, so changes add with cancellation of intermediate states and sum to zero around a closed cycle. Heat and work instead describe transfers along a process path.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:heat-balance",
+      "math:concept:thermodynamic-cycles"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A hypothetical thermodynamic ledger gives internal energies to three states A, B and C. Direct and indirect routes connect the same endpoints while transfer ledgers can differ.",
+    "formal_latex": "\\Delta U_{A\\to B}=U_B-U_A,\\qquad\\oint dU=0",
+    "signature": {
+      "\\Delta U_{A\\to B}": "internal-energy change from A to B",
+      "U": "internal-energy state function",
+      "U_A": "internal energy of initial state A",
+      "U_B": "internal energy of final state B"
+    },
+    "conditions": [
+      "States and the system boundary are consistently specified.",
+      "The ledger uses one common energy reference.",
+      "Path examples illustrate necessary energy bookkeeping without asserting a realizable path."
+    ],
+    "domain_notes": "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:state-functions"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "State functions",
+    "expression_latex": "\\Delta U_{A\\to B}=U_B-U_A,\\qquad\\oint dU=0",
+    "formation_rule": "A state function assigns a value to each state in the chosen equilibrium description. Its difference depends on the endpoints, so changes add with cancellation of intermediate states and sum to zero around a closed cycle. Heat and work instead describe transfers along a process path.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\Delta U_{A\\to B}",
+        "role": "internal-energy change from A to B",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "U",
+        "role": "internal-energy state function",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "U_A",
+        "role": "internal energy of initial state A",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "U_B",
+        "role": "internal energy of final state B",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:state-functions:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\Delta U_{A\\to B}=U_B-U_A,\\qquad\\oint dU=0",
+          "scope_ref": "scope:state-functions"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:state-functions",
+          "kind": "guidedConcept",
+          "domain_condition": "States and the system boundary are consistently specified. The ledger uses one common energy reference. Path examples illustrate necessary energy bookkeeping without asserting a realizable path."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "A common reference lets each endpoint carry one value.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "States and the system boundary are consistently specified. The ledger uses one common energy reference. Path examples illustrate necessary energy bookkeeping without asserting a realizable path.",
+      "derivation": "U_A,U_B,U_C"
+    },
+    {
+      "claim": "An intermediate state cancels when route changes are added.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "States and the system boundary are consistently specified. The ledger uses one common energy reference. Path examples illustrate necessary energy bookkeeping without asserting a realizable path.",
+      "derivation": "(U_C-U_A)+(U_B-U_C)=U_B-U_A"
+    },
+    {
+      "claim": "Returning to the same state gives zero net state-function change.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "States and the system boundary are consistently specified. The ledger uses one common energy reference. Path examples illustrate necessary energy bookkeeping without asserting a realizable path.",
+      "derivation": "\\oint dU=0"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:state-functions:case-1",
+      "title": "Direct endpoint change",
+      "role": "original_guided_example",
+      "question": "Direct endpoint change",
+      "setting": "A hypothetical thermodynamic ledger gives internal energies to three states A, B and C. Direct and indirect routes connect the same endpoints while transfer ledgers can differ.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical states A and B have UA=10 J and UB=30 J."
+      ],
+      "inputs": {
+        "description": "Hypothetical states A and B have UA=10 J and UB=30 J."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta U_{A\\to B}=U_B-U_A",
+          "reason": "Choose final minus initial with one reference."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta U=30-10=20\\ \\mathrm J",
+          "reason": "Evaluate the state change."
+        }
+      ],
+      "result": {
+        "conclusion": "Internal energy rises by 20 J."
+      },
+      "interpretation": "The endpoint values alone determine this change.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Internal energy rises by 20 J."
+      },
+      "limits": "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "States and the system boundary are consistently specified.",
+        "The ledger uses one common energy reference.",
+        "Path examples illustrate necessary energy bookkeeping without asserting a realizable path."
+      ]
+    },
+    {
+      "id": "math:example:state-functions:case-2",
+      "title": "Pass through a third state",
+      "role": "original_guided_example",
+      "question": "Pass through a third state",
+      "setting": "A hypothetical thermodynamic ledger gives internal energies to three states A, B and C. Direct and indirect routes connect the same endpoints while transfer ledgers can differ.",
+      "assumptions": [
+        "Use exactly the stated case givens: UA=10 J, UC=25 J, UB=30 J."
+      ],
+      "inputs": {
+        "description": "UA=10 J, UC=25 J, UB=30 J."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta U_{A\\to C}=25-10=15,\\quad\\Delta U_{C\\to B}=30-25=5",
+          "reason": "Compute each intermediate route change in joules."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta U_{A\\to B}=15+5=20\\ \\mathrm J",
+          "reason": "The C state contribution cancels."
+        }
+      ],
+      "result": {
+        "conclusion": "Same 20 J net change as the direct route."
+      },
+      "interpretation": "Intermediate state values affect the separate changes but not their endpoint sum.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Same 20 J net change as the direct route."
+      },
+      "limits": "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "States and the system boundary are consistently specified.",
+        "The ledger uses one common energy reference.",
+        "Path examples illustrate necessary energy bookkeeping without asserting a realizable path."
+      ]
+    },
+    {
+      "id": "math:example:state-functions:case-3",
+      "title": "Return to the initial state",
+      "role": "original_guided_example",
+      "question": "Return to the initial state",
+      "setting": "A hypothetical thermodynamic ledger gives internal energies to three states A, B and C. Direct and indirect routes connect the same endpoints while transfer ledgers can differ.",
+      "assumptions": [
+        "Use exactly the stated case givens: A→B changes U by +20 J and B→A changes it by −20 J."
+      ],
+      "inputs": {
+        "description": "A→B changes U by +20 J and B→A changes it by −20 J."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta U_{B\\to A}=10-30=-20",
+          "reason": "Reverse the endpoint order."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta U_{\\mathrm{cycle}}=20-20=0",
+          "reason": "A closed return cancels the state change."
+        }
+      ],
+      "result": {
+        "conclusion": "Net cycle change zero."
+      },
+      "interpretation": "Individual heat and work transfers around the cycle need not be zero.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Net cycle change zero."
+      },
+      "limits": "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "States and the system boundary are consistently specified.",
+        "The ledger uses one common energy reference.",
+        "Path examples illustrate necessary energy bookkeeping without asserting a realizable path."
+      ]
+    },
+    {
+      "id": "math:example:state-functions:case-4",
+      "title": "Recover an endpoint value",
+      "role": "original_guided_example",
+      "question": "Recover an endpoint value",
+      "setting": "A hypothetical thermodynamic ledger gives internal energies to three states A, B and C. Direct and indirect routes connect the same endpoints while transfer ledgers can differ.",
+      "assumptions": [
+        "Use exactly the stated case givens: UA=10 J and supplied ΔUA→B=20 J."
+      ],
+      "inputs": {
+        "description": "UA=10 J and supplied ΔUA→B=20 J."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "U_B=U_A+\\Delta U_{A\\to B}",
+          "reason": "Invert the endpoint difference."
+        },
+        {
+          "index": 2,
+          "expression": "U_B=10+20=30\\ \\mathrm J",
+          "reason": "Recover the final state value in the same reference."
+        }
+      ],
+      "result": {
+        "conclusion": "UB=30 J."
+      },
+      "interpretation": "A different common zero would shift both endpoint values without changing ΔU.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "UB=30 J."
+      },
+      "limits": "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "States and the system boundary are consistently specified.",
+        "The ledger uses one common energy reference.",
+        "Path examples illustrate necessary energy bookkeeping without asserting a realizable path."
+      ]
+    },
+    {
+      "id": "math:example:state-functions:case-5",
+      "title": "Same state change, different transfers",
+      "role": "original_guided_example",
+      "question": "Same state change, different transfers",
+      "setting": "A hypothetical thermodynamic ledger gives internal energies to three states A, B and C. Direct and indirect routes connect the same endpoints while transfer ledgers can differ.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two proposed paths have (Q,Wout)=(25,5) J and (40,20) J under ΔU=Q−Wout."
+      ],
+      "inputs": {
+        "description": "Two proposed paths have (Q,Wout)=(25,5) J and (40,20) J under ΔU=Q−Wout."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\Delta U_1=25-5=20\\ \\mathrm J",
+          "reason": "Apply the stated first-law transfer convention to path one."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta U_2=40-20=20\\ \\mathrm J",
+          "reason": "Path two shares the state change despite larger heat and work."
+        }
+      ],
+      "result": {
+        "conclusion": "Same ΔU=20 J, with different Q and Wout."
+      },
+      "interpretation": "Heat and work are not determined by the endpoint change separately; these ledgers do not establish the paths’ thermodynamic feasibility.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Same ΔU=20 J, with different Q and Wout."
+      },
+      "limits": "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "States and the system boundary are consistently specified.",
+        "The ledger uses one common energy reference.",
+        "Path examples illustrate necessary energy bookkeeping without asserting a realizable path."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-prep-state-functions-state-function",
+      "title": "State function",
+      "definition": "A quantity defined by the specified state rather than by the process path.",
+      "example": "Internal energy U has one assigned value at each ledger state.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-state-functions-state-reference",
+      "title": "State-function reference",
+      "definition": "An additive zero choice shared across compared state values.",
+      "example": "Adding 100 J to every U does not change any ΔU.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-state-functions-path-quantity",
+      "title": "Path quantity",
+      "definition": "A quantity describing transfer along a process rather than a property stored at an endpoint.",
+      "example": "Two routes can transfer different heat and work while sharing one ΔU.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:heat-balance",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:thermodynamic-cycles",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:state-functions",
+    "renderer_id": "state-functions-visual-model",
+    "renderer_version": "1",
+    "model_id": "state-functions-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:state-functions:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Direct endpoint change",
+          "case-2": "Pass through a third state",
+          "case-3": "Return to the initial state",
+          "case-4": "Recover an endpoint value",
+          "case-5": "Same state change, different transfers"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which changes depend only on endpoints rather than on the route?",
+      "answer": "A state function assigns a value to each state in the chosen equilibrium description. Its difference depends on the endpoints, so changes add with cancellation of intermediate states and sum to zero around a closed cycle. Heat and work instead describe transfers along a process path."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Direct endpoint change",
+      "mapping": "The endpoint values alone determine this change.",
+      "limitations": "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:state-functions:case-1"
+    },
+    {
+      "context": "Pass through a third state",
+      "mapping": "Intermediate state values affect the separate changes but not their endpoint sum.",
+      "limitations": "This is a state-function accounting illustration, not a complete state equation, proof of path feasibility or assertion that heat is stored as a state property.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:state-functions:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:state-functions"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

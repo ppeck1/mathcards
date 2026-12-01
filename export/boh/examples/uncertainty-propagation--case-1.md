@@ -1,0 +1,448 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:uncertainty-propagation:case-1", "id": "math:example:uncertainty-propagation:case-1", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:uncertainty-propagation", "example_id": "math:example:uncertainty-propagation:case-1", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "7c607a21b845cbe60fc849388d689bb7f2816db4c862e34677e9bc3b409316ee"}, "purpose": "A workshop allows every panel size within a nominal length and width plus or minus absolute side bounds. Place the smallest, nominal and largest permitted rectangles on one fixed metre grid. The outer-minus-inner shaded region measures the full possible area span.", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "7c607a21b845cbe60fc849388d689bb7f2816db4c862e34677e9bc3b409316ee", "status": "draft", "title": "Both panel sides may vary", "topics": ["mathematics", "measurement", "mathematical-modeling", "geometry", "uncertainty propagation"], "type": "reference", "updated": "2026-11-13T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Both panel sides may vary
+
+Parent card: math:concept:uncertainty-propagation; revision 0.1.0-draft. Original worked draft; independent review pending.
+
+Definition unit math:concept:uncertainty-propagation; revision 0.1.0-draft. Setting: A workshop allows every panel size within a nominal length and width plus or minus absolute side bounds. Place the smallest, nominal and largest permitted rectangles on one fixed metre grid. The outer-minus-inner shaded region measures the full possible area span. Expression: $A_-=(L-\delta_L)(W-\delta_W),\quad A_+=(L+\delta_L)(W+\delta_W),\quad A_0=LW,\quad S=A_+-A_-$. Conditions required for a defined value (a case may test their violation): Nominal length is 1–4 m, nominal width is 1–3 m, and absolute side bounds are 0–0.5 m; all lower side endpoints remain positive. Every length-width pair in the Cartesian product of the two closed intervals is permitted. This is a deterministic permission statement, not probabilistic independence. The lower and upper area limits are attained by their respective corner rectangles. The shaded shell measures their full difference. The nominal area LW differs from the area-interval midpoint by the product of the two side bounds. No standard deviation, root-sum-of-squares rule, probability or confidence interval is supplied. Scope: This exact monotone rectangle model assumes every pair from two positive side intervals is allowed. Correlated geometric restrictions can narrow the attainable output set and would require a different model. Bounds lost at the numerical representation scale produce an explicit precision failure. The diagram does not assign relative likelihood to possible panels.
+
+Case unit math:example:uncertainty-propagation:case-1. Setting: A workshop allows every panel size within a nominal length and width plus or minus absolute side bounds. Place the smallest, nominal and largest permitted rectangles on one fixed metre grid. The outer-minus-inner shaded region measures the full possible area span. Inputs: {"length": 2, "uL": 0.2, "uW": 0.1, "width": 1.5}. Result: {"approximate": "1.0"}. Limits: This exact monotone rectangle model assumes every pair from two positive side intervals is allowed. Correlated geometric restrictions can narrow the attainable output set and would require a different model. Bounds lost at the numerical representation scale produce an explicit precision failure. The diagram does not assign relative likelihood to possible panels.
+
+## Complete worked case
+
+- id: math:example:uncertainty-propagation:case-1
+- title: Both panel sides may vary
+- role: original_worked_derivation
+- question: Both panel sides may vary
+- setting: A workshop allows every panel size within a nominal length and width plus or minus absolute side bounds. Place the smallest, nominal and largest permitted rectangles on one fixed metre grid. The outer-minus-inner shaded region measures the full possible area span.
+- assumptions:
+  - Nominal length is 1–4 m, nominal width is 1–3 m, and absolute side bounds are 0–0.5 m; all lower side endpoints remain positive.
+  - Every length-width pair in the Cartesian product of the two closed intervals is permitted. This is a deterministic permission statement, not probabilistic independence.
+  - The lower and upper area limits are attained by their respective corner rectangles. The shaded shell measures their full difference.
+  - The nominal area LW differs from the area-interval midpoint by the product of the two side bounds. No standard deviation, root-sum-of-squares rule, probability or confidence interval is supplied.
+- inputs:
+  - length: 2
+  - width: 1.5
+  - uL: 0.2
+  - uW: 0.1
+- steps:
+  - Item:
+    - index: 1
+    - expression: A₋ = 1.8 × 1.4 = 2.52 m²; A₊ = 2.2 × 1.6 = 3.52 m²
+    - reason: Choose the smallest and largest permitted positive side pairs.
+  - Item:
+    - index: 2
+    - expression: S = 3.52 − 2.52 = 1 m²; midpoint = 3.02 m²
+    - reason: The nominal 3 m² panel lies below the interval midpoint by 0.02 m².
+- result:
+  - approximate: 1.0
+- interpretation: The full possible area span is one square metre; the shading carries no probability.
+- independent check:
+  - method: Independent exact rational reference, tools/measurement_models_reference.py; not source or physical validation.
+  - expected: 1.0
+- limits: This exact monotone rectangle model assumes every pair from two positive side intervals is allowed. Correlated geometric restrictions can narrow the attainable output set and would require a different model. Bounds lost at the numerical representation scale produce an explicit precision failure. The diagram does not assign relative likelihood to possible panels.
+- preset:
+  - length: 2
+  - width: 1.5
+  - uL: 0.2
+  - uW: 0.1
+- provenance:
+  - kind: original worked derivation
+  - mathematical review: offline-derived; independent human review pending
+  - external source refs:
+    []
+- conditions to check:
+  - Nominal length is 1–4 m, nominal width is 1–3 m, and absolute side bounds are 0–0.5 m; all lower side endpoints remain positive.
+  - Every length-width pair in the Cartesian product of the two closed intervals is permitted. This is a deterministic permission statement, not probabilistic independence.
+  - The lower and upper area limits are attained by their respective corner rectangles. The shaded shell measures their full difference.
+  - The nominal area LW differs from the area-interval midpoint by the product of the two side bounds. No standard deviation, root-sum-of-squares rule, probability or confidence interval is supplied.
+
+## Written exploration recipe
+
+- component id: component:uncertainty-propagation
+- renderer id: uncertainty-propagation-visual-model
+- renderer version: 1
+- model id: uncertainty-propagation-visual-model
+- model revision: 1
+- expression id: ast:uncertainty-propagation:expression
+- interaction status: implemented
+- description: Deterministic uncertainty propagation maps a declared set of possible inputs into possible outputs. Here positive panel sides range over separate bounded intervals, and every length-width pair in their Cartesian product is allowed. Since area increases with either positive side, the smallest and largest endpoint products are attainable exact bounds. Their difference is the full area span. The nominal area is generally not the interval midpoint. No probability, standard deviation, confidence level or statistical independence is asserted.
+- controls:
+  - Item:
+    - id: length
+    - type: number
+    - default: 2
+    - min: 1
+    - max: 4
+    - step: 0.02
+  - Item:
+    - id: width
+    - type: number
+    - default: 1.5
+    - min: 1
+    - max: 3
+    - step: 0.02
+  - Item:
+    - id: uL
+    - type: number
+    - default: 0.2
+    - min: 0
+    - max: 0.5
+    - step: 0.01
+  - Item:
+    - id: uW
+    - type: number
+    - default: 0.1
+    - min: 0
+    - max: 0.5
+    - step: 0.01
+- expected cases:
+  - Item:
+    - input:
+      - length: 1
+      - width: 1
+      - uL: 0
+      - uW: 0
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - length: 1
+      - width: 1
+      - uL: 0
+      - uW: 0.5
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - length: 1
+      - width: 1
+      - uL: 0.5
+      - uW: 0
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - length: 1
+      - width: 1
+      - uL: 0.5
+      - uW: 0.5
+    - status: valid
+    - output: 2.0
+  - Item:
+    - input:
+      - length: 1
+      - width: 3
+      - uL: 0
+      - uW: 0
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - length: 1
+      - width: 3
+      - uL: 0
+      - uW: 0.5
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - length: 1
+      - width: 3
+      - uL: 0.5
+      - uW: 0
+    - status: valid
+    - output: 3.0
+  - Item:
+    - input:
+      - length: 1
+      - width: 3
+      - uL: 0.5
+      - uW: 0.5
+    - status: valid
+    - output: 4.0
+  - Item:
+    - input:
+      - length: 4
+      - width: 1
+      - uL: 0
+      - uW: 0
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - length: 4
+      - width: 1
+      - uL: 0
+      - uW: 0.5
+    - status: valid
+    - output: 4.0
+  - Item:
+    - input:
+      - length: 4
+      - width: 1
+      - uL: 0.5
+      - uW: 0
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - length: 4
+      - width: 1
+      - uL: 0.5
+      - uW: 0.5
+    - status: valid
+    - output: 5.0
+  - Item:
+    - input:
+      - length: 4
+      - width: 3
+      - uL: 0
+      - uW: 0
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - length: 4
+      - width: 3
+      - uL: 0
+      - uW: 0.5
+    - status: valid
+    - output: 4.0
+  - Item:
+    - input:
+      - length: 4
+      - width: 3
+      - uL: 0.5
+      - uW: 0
+    - status: valid
+    - output: 3.0
+  - Item:
+    - input:
+      - length: 4
+      - width: 3
+      - uL: 0.5
+      - uW: 0.5
+    - status: valid
+    - output: 7.0
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 1e-20
+      - uW: 0.1
+    - status: precision_failure
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 0.2
+      - uW: 0.1
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - length: 2
+      - width: 1
+      - uL: 0
+      - uW: 0
+    - status: valid
+    - output: 0.0
+  - Item:
+    - input:
+      - length: 3
+      - width: 2
+      - uL: 0.25
+      - uW: 0
+    - status: valid
+    - output: 1.0
+  - Item:
+    - input:
+      - length: 1
+      - width: 1
+      - uL: 0.5
+      - uW: 0.5
+    - status: valid
+    - output: 2.0
+  - Item:
+    - input:
+      - length: 4
+      - width: 3
+      - uL: 0.5
+      - uW: 0.5
+    - status: valid
+    - output: 7.0
+  - Item:
+    - input:
+      - length: 0
+      - width: 1.5
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 5
+      - width: 1.5
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: true
+      - width: 1.5
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: null
+      - width: 1.5
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 0
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 4
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: true
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: null
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 2
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: -1
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 1.5
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: true
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: null
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 2
+      - uW: 0.1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 0.2
+      - uW: -1
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 0.2
+      - uW: 1.5
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 0.2
+      - uW: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 0.2
+      - uW: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: 2
+      - width: 1.5
+      - uL: 0.2
+      - uW: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - length: not-a-length
+      - width: 1.5
+      - uL: 0.2
+      - uW: 0.1
+    - status: invalid_parameters
+- compute: A_-=(L-\delta_L)(W-\delta_W),\quad A_+=(L+\delta_L)(W+\delta_W),\quad A_0=LW,\quad S=A_+-A_-
+- numeric tolerance: 2e-11
+- invariants:
+  - Nominal length is 1–4 m, nominal width is 1–3 m, and absolute side bounds are 0–0.5 m; all lower side endpoints remain positive.
+  - Every length-width pair in the Cartesian product of the two closed intervals is permitted. This is a deterministic permission statement, not probabilistic independence.
+  - The lower and upper area limits are attained by their respective corner rectangles. The shaded shell measures their full difference.
+  - The nominal area LW differs from the area-interval midpoint by the product of the two side bounds. No standard deviation, root-sum-of-squares rule, probability or confidence interval is supplied.
+- limits:
+  - This exact monotone rectangle model assumes every pair from two positive side intervals is allowed. Correlated geometric restrictions can narrow the attainable output set and would require a different model. Bounds lost at the numerical representation scale produce an explicit precision failure. The diagram does not assign relative likelihood to possible panels.
+- fallback: Pause to read the quantities. Worked steps, the graph, model-data table and searchable definitions provide text and numeric alternatives.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+- mode: quantitative
+
+## Parent-card sources (case derivation provenance is listed above)
+
+- Source ID: source:measurement-models:uncertainty-propagation. [Original offline lesson: Uncertainty propagation: exact panel-area bounds](). Locator: content/cards/uncertainty-propagation.json; src/measurement-models.js; tools/measurement_models_reference.py. Verification: unverified-offline; author derivations and independent rational cases, not independent source or human verification. Rights: Original fictional scenarios, calculations and code-native diagrams. No external exercise, text or image reproduced.

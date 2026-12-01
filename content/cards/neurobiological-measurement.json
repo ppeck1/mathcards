@@ -1,0 +1,646 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:neurobiological-measurement",
+  "slug": "neurobiological-measurement",
+  "type": "concept",
+  "title": "Neurobiological measurement",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "neurobiological measurement"
+  ],
+  "branches": [
+    "computational-neuroscience"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What can a recorded signal tell us about its hidden source?",
+  "meaning": "A measurement is produced by both a biological source and an instrument or observation process. A simple calibration model separates gain, offset, and noise. Recovering a source from a reading requires assumptions about that process; identical readings can have different explanations.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:linear-model",
+      "math:concept:population-sample"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+    "formal_latex": "y=ax+b+\\varepsilon",
+    "signature": {
+      "y": "recorded value",
+      "x": "source quantity",
+      "a": "instrument gain",
+      "b": "instrument offset",
+      "\\varepsilon": "measurement error"
+    },
+    "conditions": [
+      "The linear observation law is a declared illustration.",
+      "An inverse requires known nonzero gain and a known offset.",
+      "Averaging error is justified only under additional stated error assumptions."
+    ],
+    "domain_notes": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:neurobiological-measurement"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Neurobiological measurement",
+    "expression_latex": "y=ax+b+\\varepsilon",
+    "formation_rule": "A measurement is produced by both a biological source and an instrument or observation process. A simple calibration model separates gain, offset, and noise. Recovering a source from a reading requires assumptions about that process; identical readings can have different explanations.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "y",
+        "role": "recorded value",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x",
+        "role": "source quantity",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "a",
+        "role": "instrument gain",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "b",
+        "role": "instrument offset",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\varepsilon",
+        "role": "measurement error",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:neurobiological-measurement:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "y=ax+b+\\varepsilon",
+          "scope_ref": "scope:neurobiological-measurement"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:neurobiological-measurement",
+          "kind": "guidedConcept",
+          "domain_condition": "The linear observation law is a declared illustration. An inverse requires known nonzero gain and a known offset. Averaging error is justified only under additional stated error assumptions."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Gain scales a source and offset shifts its readout.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The linear observation law is a declared illustration. An inverse requires known nonzero gain and a known offset. Averaging error is justified only under additional stated error assumptions.",
+      "derivation": "y=ax+b"
+    },
+    {
+      "claim": "The measured value can differ from the noiseless readout.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The linear observation law is a declared illustration. An inverse requires known nonzero gain and a known offset. Averaging error is justified only under additional stated error assumptions.",
+      "derivation": "\\varepsilon=y-(ax+b)"
+    },
+    {
+      "claim": "Known calibration permits a model-based source estimate.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The linear observation law is a declared illustration. An inverse requires known nonzero gain and a known offset. Averaging error is justified only under additional stated error assumptions.",
+      "derivation": "\\hat x=(y-b)/a"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:neurobiological-measurement:case-1",
+      "title": "Known calibration",
+      "role": "original_guided_example",
+      "question": "Known calibration",
+      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "assumptions": [
+        "Use exactly the stated case givens: x=3,a=2,b=1,error0."
+      ],
+      "inputs": {
+        "description": "x=3,a=2,b=1,error0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "y=2×3+1=7",
+          "reason": "Apply the observation law."
+        },
+        {
+          "index": 2,
+          "expression": "(7−1)/2=3",
+          "reason": "Invert the known nonzero gain."
+        }
+      ],
+      "result": {
+        "conclusion": "Source3 is recovered in the noiseless model."
+      },
+      "interpretation": "A reading has meaning through calibration.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Source3 is recovered in the noiseless model."
+      },
+      "limits": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The linear observation law is a declared illustration.",
+        "An inverse requires known nonzero gain and a known offset.",
+        "Averaging error is justified only under additional stated error assumptions."
+      ]
+    },
+    {
+      "id": "math:example:neurobiological-measurement:case-2",
+      "title": "Unknown calibration",
+      "role": "original_guided_example",
+      "question": "Unknown calibration",
+      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "assumptions": [
+        "Use exactly the stated case givens: Observed y=7; error0."
+      ],
+      "inputs": {
+        "description": "Observed y=7; error0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a=2,b=1,x=3 gives7",
+          "reason": "One parameter combination fits."
+        },
+        {
+          "index": 2,
+          "expression": "a=1,b=0,x=7 also gives7",
+          "reason": "A different calibration fits the same reading."
+        }
+      ],
+      "result": {
+        "conclusion": "The source is not identified."
+      },
+      "interpretation": "One number cannot determine several unknowns without more information.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The source is not identified."
+      },
+      "limits": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The linear observation law is a declared illustration.",
+        "An inverse requires known nonzero gain and a known offset.",
+        "Averaging error is justified only under additional stated error assumptions."
+      ]
+    },
+    {
+      "id": "math:example:neurobiological-measurement:case-3",
+      "title": "Two opposite errors",
+      "role": "original_guided_example",
+      "question": "Two opposite errors",
+      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "assumptions": [
+        "Use exactly the stated case givens: True noiseless readout7; errors−1 and+1."
+      ],
+      "inputs": {
+        "description": "True noiseless readout7; errors−1 and+1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Readings are6 and8",
+          "reason": "Apply each declared error."
+        },
+        {
+          "index": 2,
+          "expression": "(6+8)/2=7",
+          "reason": "This particular pair cancels exactly."
+        }
+      ],
+      "result": {
+        "conclusion": "Average7 for this pair."
+      },
+      "interpretation": "Cancellation in one constructed pair does not guarantee all repeated measurements cancel.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Average7 for this pair."
+      },
+      "limits": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The linear observation law is a declared illustration.",
+        "An inverse requires known nonzero gain and a known offset.",
+        "Averaging error is justified only under additional stated error assumptions."
+      ]
+    },
+    {
+      "id": "math:example:neurobiological-measurement:case-4",
+      "title": "An uninformative sensor",
+      "role": "original_guided_example",
+      "question": "An uninformative sensor",
+      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "assumptions": [
+        "Use exactly the stated case givens: Gain a=0,offset1,error0."
+      ],
+      "inputs": {
+        "description": "Gain a=0,offset1,error0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "y=0×x+1=1",
+          "reason": "Every source produces the same readout."
+        },
+        {
+          "index": 2,
+          "expression": "(y−b)/a would divide by zero",
+          "reason": "There is no inverse under this model."
+        }
+      ],
+      "result": {
+        "conclusion": "Source cannot be recovered."
+      },
+      "interpretation": "A display can be precise yet contain no information about the desired quantity.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Source cannot be recovered."
+      },
+      "limits": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The linear observation law is a declared illustration.",
+        "An inverse requires known nonzero gain and a known offset.",
+        "Averaging error is justified only under additional stated error assumptions."
+      ]
+    },
+    {
+      "id": "math:example:neurobiological-measurement:case-5",
+      "title": "Sampling can miss change",
+      "role": "original_guided_example",
+      "question": "Sampling can miss change",
+      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "assumptions": [
+        "Use exactly the stated case givens: Signal cos(2πt); sample only at integer times."
+      ],
+      "inputs": {
+        "description": "Signal cos(2πt); sample only at integer times."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "At t=0,1,2, the readings are1,1,1",
+          "reason": "Every sample falls at the same phase."
+        },
+        {
+          "index": 2,
+          "expression": "A constant signal1 has the same sampled values",
+          "reason": "The observed sequence fits more than one continuous signal."
+        }
+      ],
+      "result": {
+        "conclusion": "These samples do not distinguish oscillation from a constant."
+      },
+      "interpretation": "Sampling design constrains the processes a recording can resolve.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "These samples do not distinguish oscillation from a constant."
+      },
+      "limits": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The linear observation law is a declared illustration.",
+        "An inverse requires known nonzero gain and a known offset.",
+        "Averaging error is justified only under additional stated error assumptions."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-neurobiological-measurement-calibration",
+      "title": "Calibration",
+      "definition": "Establishing how instrument output relates to a reference quantity under specified conditions.",
+      "example": "Known gain2 and offset1 map source3 to reading7.",
+      "symbols": []
+    },
+    {
+      "id": "local-neurobiological-measurement-observation-model",
+      "title": "Observation model",
+      "definition": "A relation describing how hidden or target quantities generate measurements.",
+      "example": "The readout includes gain, offset, and error.",
+      "symbols": []
+    },
+    {
+      "id": "local-neurobiological-measurement-identifiability",
+      "title": "Identifiability",
+      "definition": "Whether distinct permitted model explanations can be distinguished by the observations.",
+      "example": "Unknown gain and source can produce the same reading.",
+      "symbols": []
+    },
+    {
+      "id": "local-neurobiological-measurement-aliasing",
+      "title": "Aliasing",
+      "definition": "Different varying signals producing indistinguishable samples under a sampling scheme.",
+      "example": "Integer samples cannot separate cos(2πt) from constant1.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:linear-model",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:population-sample",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:neurobiological-measurement",
+    "renderer_id": "neurobiological-measurement-visual-model",
+    "renderer_version": "1",
+    "model_id": "neurobiological-measurement-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:neurobiological-measurement:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Known calibration",
+          "case-2": "Unknown calibration",
+          "case-3": "Two opposite errors",
+          "case-4": "An uninformative sensor",
+          "case-5": "Sampling can miss change"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What can a recorded signal tell us about its hidden source?",
+      "answer": "A measurement is produced by both a biological source and an instrument or observation process. A simple calibration model separates gain, offset, and noise. Recovering a source from a reading requires assumptions about that process; identical readings can have different explanations."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Known calibration",
+      "mapping": "A reading has meaning through calibration.",
+      "limitations": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:neurobiological-measurement:case-1"
+    },
+    {
+      "context": "Unknown calibration",
+      "mapping": "One number cannot determine several unknowns without more information.",
+      "limitations": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:neurobiological-measurement:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:neurobiological-measurement"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

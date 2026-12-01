@@ -1,0 +1,85 @@
+{
+  "policy": "Original offline notation explanations. Context, source verification and independent mathematical review remain explicit in each card.",
+  "entries": [
+    {
+      "id": "local-notation-accent-mark",
+      "title": "An accent over a mathematical expression",
+      "category": "notation",
+      "symbols": [
+        "x̂",
+        "x̄"
+      ],
+      "tokens": [
+        "\\hat",
+        "\\widehat",
+        "\\bar",
+        "\\overline"
+      ],
+      "definition": "A hat or overbar modifies the expression beneath it. A hat can denote an estimate; an overbar can denote a mean, a conjugate or another explicitly defined operation. The accent alone does not choose the operation: read the card's definition of the decorated quantity.",
+      "example": "A fitted coefficient can be written β̂, while a sample mean can be written x̄. These are different operations.",
+      "readAs": "hat over; bar over"
+    },
+    {
+      "id": "local-notation-negated-relation",
+      "title": "Negating a displayed relation",
+      "category": "notation",
+      "symbols": [
+        "≁",
+        "≢"
+      ],
+      "tokens": [
+        "\\not"
+      ],
+      "definition": "A slash through a relation states that the particular relation does not hold. The surrounding card defines the relation being denied. For example, noncongruence of two elements modulo a stated congruence is different from numerical inequality.",
+      "example": "If a congruence identifies 0 with a but leaves 1 separate, then 0 is not congruent to 1 under that congruence.",
+      "readAs": "does not satisfy this relation"
+    },
+    {
+      "id": "local-notation-sample-mean",
+      "title": "A bar marking a sample mean",
+      "category": "chance",
+      "symbols": [
+        "x̄",
+        "ȳ",
+        "X̄"
+      ],
+      "tokens": [
+        "\\bar x",
+        "\\bar y",
+        "\\bar X",
+        "\\bar{x}",
+        "\\bar{y}",
+        "\\bar{X}"
+      ],
+      "domains": [
+        "statistics",
+        "design"
+      ],
+      "definition": "In these statistical cards, a bar over a sample variable denotes its arithmetic sample mean. A bar over an uppercase random variable can denote the mean as a random quantity before observation. In other branches an overbar can have a different meaning.",
+      "example": "For observed responses 2, 4 and 6, the sample mean ȳ is 4.",
+      "readAs": "x bar; y bar; capital X bar"
+    },
+    {
+      "id": "local-power-set-operator",
+      "title": "Power-set operator",
+      "category": "sets",
+      "symbols": [
+        "𝒫",
+        "𝒫(A)"
+      ],
+      "tokens": [
+        "\\mathcal P",
+        "\\mathcal{P}",
+        "𝒫"
+      ],
+      "definition": "The power set of a set A is the set of all subsets of A, including the empty set and A itself. A calligraphic P used for this operator is distinct from a probability symbol.",
+      "example": "If A={a,b}, its power set is {∅,{a},{b},{a,b}} and has four elements.",
+      "readAs": "power set of A",
+      "definitionCards": [
+        "set-theoretic-foundations",
+        "topological-representation",
+        "infinite-sets"
+      ]
+    }
+  ]
+}

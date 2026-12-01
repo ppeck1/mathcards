@@ -1,0 +1,670 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:analytic-geometry",
+  "slug": "analytic-geometry",
+  "type": "concept",
+  "title": "Analytic geometry",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "analytic geometry"
+  ],
+  "branches": [
+    "geometry"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can an equation specify a shape, and equations together locate an intersection?",
+  "meaning": "Analytic geometry describes geometric points by coordinates and shapes by equations or inequalities. Solving equations simultaneously finds common points. An equation defines a locus in a specified coordinate space, so algebraic candidates must be checked in every defining equation.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:linear-model",
+      "math:concept:quadratic-equation"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A drawing machine needs points lying on both a circular guide and a horizontal track. Solve for their coordinates, then substitute them back into both instructions.",
+    "formal_latex": "x^2+y^2=25,\\quad y=3\\implies x=\\pm4",
+    "signature": {
+      "x": "horizontal Cartesian coordinate",
+      "y": "vertical Cartesian coordinate",
+      "m": "slope of the nonvertical line example",
+      "b": "vertical intercept of that line",
+      "P": "a point being tested for locus membership",
+      "C": "center of a specified circle",
+      "r": "positive circle radius",
+      "\\pm": "both positive and negative choices"
+    },
+    "conditions": [
+      "The coordinate plane is Euclidean with perpendicular axes and equal scale.",
+      "The line slope formula requires different horizontal coordinates.",
+      "Intersections must satisfy all relevant equations.",
+      "A circle radius is positive in the examples."
+    ],
+    "domain_notes": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:analytic-geometry"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Analytic geometry",
+    "expression_latex": "x^2+y^2=25,\\quad y=3\\implies x=\\pm4",
+    "formation_rule": "Analytic geometry describes geometric points by coordinates and shapes by equations or inequalities. Solving equations simultaneously finds common points. An equation defines a locus in a specified coordinate space, so algebraic candidates must be checked in every defining equation.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "x",
+        "role": "horizontal Cartesian coordinate",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "y",
+        "role": "vertical Cartesian coordinate",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "m",
+        "role": "slope of the nonvertical line example",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "b",
+        "role": "vertical intercept of that line",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "P",
+        "role": "a point being tested for locus membership",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "C",
+        "role": "center of a specified circle",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "r",
+        "role": "positive circle radius",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\pm",
+        "role": "both positive and negative choices",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:analytic-geometry:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "x^2+y^2=25,\\quad y=3\\implies x=\\pm4",
+          "scope_ref": "scope:analytic-geometry"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:analytic-geometry",
+          "kind": "guidedConcept",
+          "domain_condition": "The coordinate plane is Euclidean with perpendicular axes and equal scale. The line slope formula requires different horizontal coordinates. Intersections must satisfy all relevant equations. A circle radius is positive in the examples."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+  },
+  "properties": [
+    {
+      "claim": "The circle has radius five and is centered at the origin.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The coordinate plane is Euclidean with perpendicular axes and equal scale. The line slope formula requires different horizontal coordinates. Intersections must satisfy all relevant equations. A circle radius is positive in the examples.",
+      "derivation": "x^2+y^2=25,\\quad y=3"
+    },
+    {
+      "claim": "Substitute the track height into the circle equation.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The coordinate plane is Euclidean with perpendicular axes and equal scale. The line slope formula requires different horizontal coordinates. Intersections must satisfy all relevant equations. A circle radius is positive in the examples.",
+      "derivation": "x^2+9=25\\implies x^2=16"
+    },
+    {
+      "claim": "Both signs give actual intersections.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The coordinate plane is Euclidean with perpendicular axes and equal scale. The line slope formula requires different horizontal coordinates. Intersections must satisfy all relevant equations. A circle radius is positive in the examples.",
+      "derivation": "(-4,3),\\ (4,3)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:analytic-geometry:case-1",
+      "title": "A line through two marks",
+      "role": "original_guided_example",
+      "question": "A line through two marks",
+      "setting": "A drawing machine needs points lying on both a circular guide and a horizontal track. Solve for their coordinates, then substitute them back into both instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Points are (0,1) and (2,5)."
+      ],
+      "inputs": {
+        "description": "Points are (0,1) and (2,5)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "m=(5-1)/(2-0)=2,\\quad b=1",
+          "reason": "Calculate slope and use the first point for the intercept."
+        },
+        {
+          "index": 2,
+          "expression": "y=2x+1",
+          "reason": "Both marks satisfy this nonvertical line equation."
+        }
+      ],
+      "result": {
+        "conclusion": "y=2x+1"
+      },
+      "interpretation": "Both marks satisfy this nonvertical line equation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "y=2x+1"
+      },
+      "limits": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The coordinate plane is Euclidean with perpendicular axes and equal scale.",
+        "The line slope formula requires different horizontal coordinates.",
+        "Intersections must satisfy all relevant equations.",
+        "A circle radius is positive in the examples."
+      ]
+    },
+    {
+      "id": "math:example:analytic-geometry:case-2",
+      "title": "Circle and horizontal track",
+      "role": "original_guided_example",
+      "question": "Circle and horizontal track",
+      "setting": "A drawing machine needs points lying on both a circular guide and a horizontal track. Solve for their coordinates, then substitute them back into both instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x squared + y squared = 25 together with y = 3."
+      ],
+      "inputs": {
+        "description": "Solve x squared + y squared = 25 together with y = 3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x^2=25-3^2=16",
+          "reason": "Substitute then solve both square-root signs."
+        },
+        {
+          "index": 2,
+          "expression": "(x,y)\\in\\{(-4,3),(4,3)\\}",
+          "reason": "The two intersections have the same height and opposite horizontal coordinates."
+        }
+      ],
+      "result": {
+        "conclusion": "(x,y)\\in\\{(-4,3),(4,3)\\}"
+      },
+      "interpretation": "The two intersections have the same height and opposite horizontal coordinates.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(x,y)\\in\\{(-4,3),(4,3)\\}"
+      },
+      "limits": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The coordinate plane is Euclidean with perpendicular axes and equal scale.",
+        "The line slope formula requires different horizontal coordinates.",
+        "Intersections must satisfy all relevant equations.",
+        "A circle radius is positive in the examples."
+      ]
+    },
+    {
+      "id": "math:example:analytic-geometry:case-3",
+      "title": "A curved locus",
+      "role": "original_guided_example",
+      "question": "A curved locus",
+      "setting": "A drawing machine needs points lying on both a circular guide and a horizontal track. Solve for their coordinates, then substitute them back into both instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Use parabola y = x squared at x = -2 and x = 2."
+      ],
+      "inputs": {
+        "description": "Use parabola y = x squared at x = -2 and x = 2."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(-2)^2=2^2=4",
+          "reason": "Evaluate the defining equation at each input."
+        },
+        {
+          "index": 2,
+          "expression": "(-2,4),\\ (2,4)\\text{ lie on }y=x^2",
+          "reason": "The paired points illustrate reflection symmetry about the vertical axis."
+        }
+      ],
+      "result": {
+        "conclusion": "(-2,4),\\ (2,4)\\text{ lie on }y=x^2"
+      },
+      "interpretation": "The paired points illustrate reflection symmetry about the vertical axis.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(-2,4),\\ (2,4)\\text{ lie on }y=x^2"
+      },
+      "limits": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The coordinate plane is Euclidean with perpendicular axes and equal scale.",
+        "The line slope formula requires different horizontal coordinates.",
+        "Intersections must satisfy all relevant equations.",
+        "A circle radius is positive in the examples."
+      ]
+    },
+    {
+      "id": "math:example:analytic-geometry:case-4",
+      "title": "Two line constraints",
+      "role": "original_guided_example",
+      "question": "Two line constraints",
+      "setting": "A drawing machine needs points lying on both a circular guide and a horizontal track. Solve for their coordinates, then substitute them back into both instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve y = x and y = 2 - x."
+      ],
+      "inputs": {
+        "description": "Solve y = x and y = 2 - x."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=2-x\\implies2x=2",
+          "reason": "Equate the two expressions for the same y coordinate."
+        },
+        {
+          "index": 2,
+          "expression": "(x,y)=(1,1)",
+          "reason": "This point satisfies both straight-line equations."
+        }
+      ],
+      "result": {
+        "conclusion": "(x,y)=(1,1)"
+      },
+      "interpretation": "This point satisfies both straight-line equations.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(x,y)=(1,1)"
+      },
+      "limits": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The coordinate plane is Euclidean with perpendicular axes and equal scale.",
+        "The line slope formula requires different horizontal coordinates.",
+        "Intersections must satisfy all relevant equations.",
+        "A circle radius is positive in the examples."
+      ]
+    },
+    {
+      "id": "math:example:analytic-geometry:case-5",
+      "title": "A shifted circle",
+      "role": "original_guided_example",
+      "question": "A shifted circle",
+      "setting": "A drawing machine needs points lying on both a circular guide and a horizontal track. Solve for their coordinates, then substitute them back into both instructions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Circle center C=(2,-1), radius r=3; test P=(5,-1)."
+      ],
+      "inputs": {
+        "description": "Circle center C=(2,-1), radius r=3; test P=(5,-1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(5-2)^2+(-1+1)^2=9",
+          "reason": "Substitute the coordinates into the shifted distance equation."
+        },
+        {
+          "index": 2,
+          "expression": "P\\text{ satisfies }(x-2)^2+(y+1)^2=9",
+          "reason": "The point is three units horizontally from the center."
+        }
+      ],
+      "result": {
+        "conclusion": "P\\text{ satisfies }(x-2)^2+(y+1)^2=9"
+      },
+      "interpretation": "The point is three units horizontally from the center.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "P\\text{ satisfies }(x-2)^2+(y+1)^2=9"
+      },
+      "limits": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The coordinate plane is Euclidean with perpendicular axes and equal scale.",
+        "The line slope formula requires different horizontal coordinates.",
+        "Intersections must satisfy all relevant equations.",
+        "A circle radius is positive in the examples."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-preparation-analytic-geometry-locus",
+      "title": "Locus",
+      "definition": "The set of points satisfying specified geometric or algebraic conditions.",
+      "example": "x squared + y squared = 25 defines a circle in this plane.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-analytic-geometry-simultaneous-equations",
+      "title": "Simultaneous equations",
+      "definition": "Equations required to hold for the same unknown values.",
+      "example": "A circle and a track impose two equations on one point.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-analytic-geometry-cartesian-coordinates",
+      "title": "Cartesian coordinates",
+      "definition": "Coordinates relative to perpendicular axes with specified units.",
+      "example": "The point (4,3) has horizontal coordinate four and vertical coordinate three.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-analytic-geometry-line-intercept",
+      "title": "Line intercept",
+      "definition": "The value where a nonvertical line meets the vertical axis.",
+      "example": "The intercept is one in y = 2x + 1.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:linear-model",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:quadratic-equation",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:analytic-geometry",
+    "renderer_id": "analytic-geometry-visual-model",
+    "renderer_version": "1",
+    "model_id": "analytic-geometry-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:analytic-geometry:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A line through two marks",
+          "case-2": "Circle and horizontal track",
+          "case-3": "A curved locus",
+          "case-4": "Two line constraints",
+          "case-5": "A shifted circle"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can an equation specify a shape, and equations together locate an intersection?",
+      "answer": "Analytic geometry describes geometric points by coordinates and shapes by equations or inequalities. Solving equations simultaneously finds common points. An equation defines a locus in a specified coordinate space, so algebraic candidates must be checked in every defining equation."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A line through two marks",
+      "mapping": "Both marks satisfy this nonvertical line equation.",
+      "limitations": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:analytic-geometry:case-1"
+    },
+    {
+      "context": "Circle and horizontal track",
+      "mapping": "The two intersections have the same height and opposite horizontal coordinates.",
+      "limitations": "A plotted curve alone is not a proof of every intersection. General implicit curves may be singular or fail to be graphs of a single-valued function.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:analytic-geometry:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:analytic-geometry"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:matrix-regression",
+  "slug": "matrix-regression",
+  "type": "concept",
+  "title": "Matrix regression",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "matrix regression"
+  ],
+  "branches": [
+    "algebra"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How can one pair of coefficients fit several measurements at once?",
+  "meaning": "A design matrix collects the predictors for every observation. Least squares chooses coefficients that minimize the sum of squared residuals. When its columns are linearly independent, the normal equations have a unique solution.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:linear-regression",
+      "math:concept:matrix-product"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A maker records three loads at centered settings -1, 0, and 1. Fit one baseline and one change per setting, then inspect which observations the fitted line misses.",
+    "formal_latex": "X^T(y-X\\widehat\\beta)=0,\\qquad \\widehat\\beta=(X^TX)^{-1}X^Ty",
+    "signature": {
+      "X": "design matrix",
+      "y": "observation vector",
+      "\\widehat\\beta": "least-squares coefficient vector",
+      "T": "matrix transpose superscript"
+    },
+    "conditions": [
+      "The inverse formula requires full column rank.",
+      "Residual squares weight these observations equally.",
+      "A fitted association does not establish causation or justify statistical inference."
+    ],
+    "domain_notes": "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:matrix-regression"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Matrix regression",
+    "expression_latex": "X^T(y-X\\widehat\\beta)=0,\\qquad \\widehat\\beta=(X^TX)^{-1}X^Ty",
+    "formation_rule": "A design matrix collects the predictors for every observation. Least squares chooses coefficients that minimize the sum of squared residuals. When its columns are linearly independent, the normal equations have a unique solution.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "X",
+        "role": "design matrix",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "y",
+        "role": "observation vector",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\widehat\\beta",
+        "role": "least-squares coefficient vector",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "T",
+        "role": "matrix transpose superscript",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:matrix-regression:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "X^T(y-X\\widehat\\beta)=0,\\qquad \\widehat\\beta=(X^TX)^{-1}X^Ty",
+          "scope_ref": "scope:matrix-regression"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:matrix-regression",
+          "kind": "guidedConcept",
+          "domain_condition": "The inverse formula requires full column rank. Residual squares weight these observations equally. A fitted association does not establish causation or justify statistical inference."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "For each setting x, use the row (1,x); the first column carries the baseline.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The inverse formula requires full column rank. Residual squares weight these observations equally. A fitted association does not establish causation or justify statistical inference.",
+      "derivation": "X=\\begin{pmatrix}1&-1\\\\1&0\\\\1&1\\end{pmatrix}"
+    },
+    {
+      "claim": "Orthogonality of residuals to both columns gives the baseline and slope.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The inverse formula requires full column rank. Residual squares weight these observations equally. A fitted association does not establish causation or justify statistical inference.",
+      "derivation": "\\widehat\\beta_0=(y_1+y_2+y_3)/3,\\quad\\widehat\\beta_1=(y_3-y_1)/2"
+    },
+    {
+      "claim": "Compute fitted values and residuals; zero column-wise residual sums certify the least-squares condition.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The inverse formula requires full column rank. Residual squares weight these observations equally. A fitted association does not establish causation or justify statistical inference.",
+      "derivation": "r=y-X\\widehat\\beta,\\quad X^Tr=0"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:matrix-regression:case-1",
+      "title": "An exact incline",
+      "role": "original_guided_example",
+      "question": "An exact incline",
+      "setting": "A maker records three loads at centered settings -1, 0, and 1. Fit one baseline and one change per setting, then inspect which observations the fitted line misses.",
+      "assumptions": [
+        "Use exactly the stated case givens: Settings (-1,0,1), loads (1,2,3)."
+      ],
+      "inputs": {
+        "description": "Settings (-1,0,1), loads (1,2,3)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\widehat\\beta_0=6/3=2,\\quad\\widehat\\beta_1=(3-1)/2=1",
+          "reason": "Insert the observations into the two normal-equation solutions."
+        },
+        {
+          "index": 2,
+          "expression": "X\\widehat\\beta=(1,2,3)^T",
+          "reason": "All three residuals vanish."
+        }
+      ],
+      "result": {
+        "conclusion": "X\\widehat\\beta=(1,2,3)^T"
+      },
+      "interpretation": "All three residuals vanish.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "X\\widehat\\beta=(1,2,3)^T"
+      },
+      "limits": "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The inverse formula requires full column rank.",
+        "Residual squares weight these observations equally.",
+        "A fitted association does not establish causation or justify statistical inference."
+      ]
+    },
+    {
+      "id": "math:example:matrix-regression:case-2",
+      "title": "A level response",
+      "role": "original_guided_example",
+      "question": "A level response",
+      "setting": "A maker records three loads at centered settings -1, 0, and 1. Fit one baseline and one change per setting, then inspect which observations the fitted line misses.",
+      "assumptions": [
+        "Use exactly the stated case givens: Settings (-1,0,1), loads (2,2,2)."
+      ],
+      "inputs": {
+        "description": "Settings (-1,0,1), loads (2,2,2)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\widehat\\beta_0=6/3=2,\\quad\\widehat\\beta_1=0",
+          "reason": "The endpoint difference is zero."
+        },
+        {
+          "index": 2,
+          "expression": "X\\widehat\\beta=(2,2,2)^T",
+          "reason": "The best slope is zero."
+        }
+      ],
+      "result": {
+        "conclusion": "X\\widehat\\beta=(2,2,2)^T"
+      },
+      "interpretation": "The best slope is zero.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "X\\widehat\\beta=(2,2,2)^T"
+      },
+      "limits": "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The inverse formula requires full column rank.",
+        "Residual squares weight these observations equally.",
+        "A fitted association does not establish causation or justify statistical inference."
+      ]
+    },
+    {
+      "id": "math:example:matrix-regression:case-3",
+      "title": "An imperfect middle",
+      "role": "original_guided_example",
+      "question": "An imperfect middle",
+      "setting": "A maker records three loads at centered settings -1, 0, and 1. Fit one baseline and one change per setting, then inspect which observations the fitted line misses.",
+      "assumptions": [
+        "Use exactly the stated case givens: Settings (-1,0,1), loads (1,4,3)."
+      ],
+      "inputs": {
+        "description": "Settings (-1,0,1), loads (1,4,3)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\widehat\\beta=(8/3,1)^T,\\quad r=(-2/3,4/3,-2/3)^T",
+          "reason": "Find the coefficients, subtract predictions, and sum residuals against each column."
+        },
+        {
+          "index": 2,
+          "expression": "X^Tr=(0,0)^T",
+          "reason": "The middle discrepancy is balanced by the endpoint residuals."
+        }
+      ],
+      "result": {
+        "conclusion": "X^Tr=(0,0)^T"
+      },
+      "interpretation": "The middle discrepancy is balanced by the endpoint residuals.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "X^Tr=(0,0)^T"
+      },
+      "limits": "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The inverse formula requires full column rank.",
+        "Residual squares weight these observations equally.",
+        "A fitted association does not establish causation or justify statistical inference."
+      ]
+    },
+    {
+      "id": "math:example:matrix-regression:case-4",
+      "title": "A descending response",
+      "role": "original_guided_example",
+      "question": "A descending response",
+      "setting": "A maker records three loads at centered settings -1, 0, and 1. Fit one baseline and one change per setting, then inspect which observations the fitted line misses.",
+      "assumptions": [
+        "Use exactly the stated case givens: Settings (-1,0,1), loads (3,2,1)."
+      ],
+      "inputs": {
+        "description": "Settings (-1,0,1), loads (3,2,1)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\widehat\\beta_0=2,\\quad\\widehat\\beta_1=(1-3)/2=-1",
+          "reason": "Use the endpoint difference and the mean."
+        },
+        {
+          "index": 2,
+          "expression": "X\\widehat\\beta=(3,2,1)^T",
+          "reason": "A negative coefficient expresses decreasing load."
+        }
+      ],
+      "result": {
+        "conclusion": "X\\widehat\\beta=(3,2,1)^T"
+      },
+      "interpretation": "A negative coefficient expresses decreasing load.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "X\\widehat\\beta=(3,2,1)^T"
+      },
+      "limits": "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The inverse formula requires full column rank.",
+        "Residual squares weight these observations equally.",
+        "A fitted association does not establish causation or justify statistical inference."
+      ]
+    },
+    {
+      "id": "math:example:matrix-regression:case-5",
+      "title": "Duplicate predictors",
+      "role": "original_guided_example",
+      "question": "Duplicate predictors",
+      "setting": "A maker records three loads at centered settings -1, 0, and 1. Fit one baseline and one change per setting, then inspect which observations the fitted line misses.",
+      "assumptions": [
+        "Use exactly the stated case givens: Three rows (1,1), loads (1,2,3)."
+      ],
+      "inputs": {
+        "description": "Three rows (1,1), loads (1,2,3)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "X\\beta=(\\beta_0+\\beta_1)(1,1,1)^T",
+          "reason": "Only the sum of the two identical-column coefficients affects predictions."
+        },
+        {
+          "index": 2,
+          "expression": "\\beta_0+\\beta_1=2",
+          "reason": "Every coefficient pair with this sum has the same best predictions; the inverse formula is unavailable."
+        }
+      ],
+      "result": {
+        "conclusion": "\\beta_0+\\beta_1=2"
+      },
+      "interpretation": "Every coefficient pair with this sum has the same best predictions; the inverse formula is unavailable.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\beta_0+\\beta_1=2"
+      },
+      "limits": "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The inverse formula requires full column rank.",
+        "Residual squares weight these observations equally.",
+        "A fitted association does not establish causation or justify statistical inference."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-matrix-regression-design-matrix",
+      "title": "Design matrix",
+      "definition": "A matrix whose rows describe observations and whose columns describe predictors.",
+      "example": "An intercept-and-slope row is (1,x).",
+      "symbols": []
+    },
+    {
+      "id": "local-matrix-regression-residual",
+      "title": "Residual",
+      "definition": "An observed value minus its fitted value.",
+      "example": "At the middle row, 4 - 8/3 = 4/3.",
+      "symbols": []
+    },
+    {
+      "id": "local-matrix-regression-full-column-rank",
+      "title": "Full column rank",
+      "definition": "A condition that no nonzero linear combination of the columns is zero.",
+      "example": "Identical predictor columns fail this condition.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:linear-regression",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:matrix-product",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:matrix-regression",
+    "renderer_id": "matrix-regression-visual-model",
+    "renderer_version": "1",
+    "model_id": "matrix-regression-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:matrix-regression:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "An exact incline",
+          "case-2": "A level response",
+          "case-3": "An imperfect middle",
+          "case-4": "A descending response",
+          "case-5": "Duplicate predictors"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How can one pair of coefficients fit several measurements at once?",
+      "answer": "A design matrix collects the predictors for every observation. Least squares chooses coefficients that minimize the sum of squared residuals. When its columns are linearly independent, the normal equations have a unique solution."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "An exact incline",
+      "mapping": "All three residuals vanish.",
+      "limitations": "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:matrix-regression:case-1"
+    },
+    {
+      "context": "A level response",
+      "mapping": "The best slope is zero.",
+      "limitations": "This is a finite least-squares calculation, not a proof of an error distribution, a confidence interval, or a causal model. The singular example deliberately has no unique coefficient vector.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:matrix-regression:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:matrix-regression"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

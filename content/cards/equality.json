@@ -1,0 +1,611 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:equality",
+  "slug": "equality",
+  "type": "concept",
+  "title": "Equality",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "equality"
+  ],
+  "branches": [
+    "mathematical-language"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What does it mean to keep both sides of an equation equal?",
+  "meaning": "Equality says two expressions denote the same mathematical object. Applying the same well-defined function to equal quantities preserves equality, but reversing that step may require extra conditions. Approximate agreement is a different relation.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:variables"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A balanced price equation describes a purchase. Each transformation must keep the same possible purchases, rather than merely produce a convenient next line.",
+    "formal_latex": "a=b\\implies a+c=b+c",
+    "signature": {
+      "=": "exact equality",
+      "\\implies": "logical implication"
+    },
+    "conditions": [
+      "All expressions must be defined.",
+      "Division preserves equivalence only when the divisor is nonzero.",
+      "Squaring can introduce candidates when reversed."
+    ],
+    "domain_notes": "Preserving truth in one direction does not automatically preserve the complete solution set.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:equality"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Equality",
+    "expression_latex": "a=b\\implies a+c=b+c",
+    "formation_rule": "Equality says two expressions denote the same mathematical object. Applying the same well-defined function to equal quantities preserves equality, but reversing that step may require extra conditions. Approximate agreement is a different relation.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "=",
+        "role": "exact equality",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\implies",
+        "role": "logical implication",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:equality:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "a=b\\implies a+c=b+c",
+          "scope_ref": "scope:equality"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:equality",
+          "kind": "guidedConcept",
+          "domain_condition": "All expressions must be defined. Division preserves equivalence only when the divisor is nonzero. Squaring can introduce candidates when reversed."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Preserving truth in one direction does not automatically preserve the complete solution set."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "The equation says the two expressions have one value.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All expressions must be defined. Division preserves equivalence only when the divisor is nonzero. Squaring can introduce candidates when reversed.",
+      "derivation": "2x+3=11"
+    },
+    {
+      "claim": "Subtracting three preserves equality in both directions.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All expressions must be defined. Division preserves equivalence only when the divisor is nonzero. Squaring can introduce candidates when reversed.",
+      "derivation": "2x=8"
+    },
+    {
+      "claim": "Division by two is permitted, and substitution checks the result.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All expressions must be defined. Division preserves equivalence only when the divisor is nonzero. Squaring can introduce candidates when reversed.",
+      "derivation": "x=4,\\quad2(4)+3=11"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:equality:case-1",
+      "title": "Undo an addition",
+      "role": "original_guided_example",
+      "question": "Undo an addition",
+      "setting": "A balanced price equation describes a purchase. Each transformation must keep the same possible purchases, rather than merely produce a convenient next line.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x + 5 = 12 over the reals."
+      ],
+      "inputs": {
+        "description": "Solve x + 5 = 12 over the reals."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x+5-5=12-5",
+          "reason": "Apply subtraction to both sides."
+        },
+        {
+          "index": 2,
+          "expression": "x=7",
+          "reason": "The same subtraction preserves the equation."
+        }
+      ],
+      "result": {
+        "conclusion": "x=7"
+      },
+      "interpretation": "The same subtraction preserves the equation.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x=7"
+      },
+      "limits": "Preserving truth in one direction does not automatically preserve the complete solution set.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All expressions must be defined.",
+        "Division preserves equivalence only when the divisor is nonzero.",
+        "Squaring can introduce candidates when reversed."
+      ]
+    },
+    {
+      "id": "math:example:equality:case-2",
+      "title": "Undo a nonzero multiplier",
+      "role": "original_guided_example",
+      "question": "Undo a nonzero multiplier",
+      "setting": "A balanced price equation describes a purchase. Each transformation must keep the same possible purchases, rather than merely produce a convenient next line.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve 3x = 15."
+      ],
+      "inputs": {
+        "description": "Solve 3x = 15."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "3x/3=15/3",
+          "reason": "Check that the divisor is nonzero."
+        },
+        {
+          "index": 2,
+          "expression": "x=5",
+          "reason": "Division by the nonzero number three is reversible."
+        }
+      ],
+      "result": {
+        "conclusion": "x=5"
+      },
+      "interpretation": "Division by the nonzero number three is reversible.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x=5"
+      },
+      "limits": "Preserving truth in one direction does not automatically preserve the complete solution set.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All expressions must be defined.",
+        "Division preserves equivalence only when the divisor is nonzero.",
+        "Squaring can introduce candidates when reversed."
+      ]
+    },
+    {
+      "id": "math:example:equality:case-3",
+      "title": "A zero multiplier",
+      "role": "original_guided_example",
+      "question": "A zero multiplier",
+      "setting": "A balanced price equation describes a purchase. Each transformation must keep the same possible purchases, rather than merely produce a convenient next line.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve 0x = 0."
+      ],
+      "inputs": {
+        "description": "Solve 0x = 0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "0x=0\\quad\\text{for every real }x",
+          "reason": "Do not divide either side by zero."
+        },
+        {
+          "index": 2,
+          "expression": "x\\in\\mathbb R",
+          "reason": "The equation does not select one unknown value."
+        }
+      ],
+      "result": {
+        "conclusion": "x\\in\\mathbb R"
+      },
+      "interpretation": "The equation does not select one unknown value.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x\\in\\mathbb R"
+      },
+      "limits": "Preserving truth in one direction does not automatically preserve the complete solution set.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All expressions must be defined.",
+        "Division preserves equivalence only when the divisor is nonzero.",
+        "Squaring can introduce candidates when reversed."
+      ]
+    },
+    {
+      "id": "math:example:equality:case-4",
+      "title": "Squaring loses information",
+      "role": "original_guided_example",
+      "question": "Squaring loses information",
+      "setting": "A balanced price equation describes a purchase. Each transformation must keep the same possible purchases, rather than merely produce a convenient next line.",
+      "assumptions": [
+        "Use exactly the stated case givens: Start with x = -2 and square."
+      ],
+      "inputs": {
+        "description": "Start with x = -2 and square."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=-2\\implies x^2=4",
+          "reason": "Compare the solution sets before claiming equivalence."
+        },
+        {
+          "index": 2,
+          "expression": "x^2=4\\implies x\\in\\{-2,2\\}",
+          "reason": "The reverse equation has an additional candidate."
+        }
+      ],
+      "result": {
+        "conclusion": "x^2=4\\implies x\\in\\{-2,2\\}"
+      },
+      "interpretation": "The reverse equation has an additional candidate.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x^2=4\\implies x\\in\\{-2,2\\}"
+      },
+      "limits": "Preserving truth in one direction does not automatically preserve the complete solution set.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All expressions must be defined.",
+        "Division preserves equivalence only when the divisor is nonzero.",
+        "Squaring can introduce candidates when reversed."
+      ]
+    },
+    {
+      "id": "math:example:equality:case-5",
+      "title": "Exact and rounded",
+      "role": "original_guided_example",
+      "question": "Exact and rounded",
+      "setting": "A balanced price equation describes a purchase. Each transformation must keep the same possible purchases, rather than merely produce a convenient next line.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare 1/8 with its decimal and with a rounded tenth."
+      ],
+      "inputs": {
+        "description": "Compare 1/8 with its decimal and with a rounded tenth."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1/8=0.125,\\quad0.1=1/10",
+          "reason": "Convert the finite decimal before comparing."
+        },
+        {
+          "index": 2,
+          "expression": "1/8\\ne0.1",
+          "reason": "The exact decimal equals the fraction; the rounded tenth does not."
+        }
+      ],
+      "result": {
+        "conclusion": "1/8\\ne0.1"
+      },
+      "interpretation": "The exact decimal equals the fraction; the rounded tenth does not.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "1/8\\ne0.1"
+      },
+      "limits": "Preserving truth in one direction does not automatically preserve the complete solution set.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All expressions must be defined.",
+        "Division preserves equivalence only when the divisor is nonzero.",
+        "Squaring can introduce candidates when reversed."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-equality-equation",
+      "title": "Equation",
+      "definition": "A statement asserting equality of two expressions.",
+      "example": "2x + 3 = 11 is an equation with an unknown.",
+      "symbols": []
+    },
+    {
+      "id": "local-equality-equivalent-equations",
+      "title": "Equivalent equations",
+      "definition": "Equations with the same allowed solutions in the declared domain.",
+      "example": "x + 5 = 12 and x = 7 are equivalent over the reals.",
+      "symbols": []
+    },
+    {
+      "id": "local-equality-identity",
+      "title": "Identity",
+      "definition": "An equation true for every allowed value of its variables.",
+      "example": "x + 0 = x holds for every real x.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:variables",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:equality",
+    "renderer_id": "equality-visual-model",
+    "renderer_version": "1",
+    "model_id": "equality-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:equality:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Undo an addition",
+          "case-2": "Undo a nonzero multiplier",
+          "case-3": "A zero multiplier",
+          "case-4": "Squaring loses information",
+          "case-5": "Exact and rounded"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Preserving truth in one direction does not automatically preserve the complete solution set.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What does it mean to keep both sides of an equation equal?",
+      "answer": "Equality says two expressions denote the same mathematical object. Applying the same well-defined function to equal quantities preserves equality, but reversing that step may require extra conditions. Approximate agreement is a different relation."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Undo an addition",
+      "mapping": "The same subtraction preserves the equation.",
+      "limitations": "Preserving truth in one direction does not automatically preserve the complete solution set.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:equality:case-1"
+    },
+    {
+      "context": "Undo a nonzero multiplier",
+      "mapping": "Division by the nonzero number three is reversible.",
+      "limitations": "Preserving truth in one direction does not automatically preserve the complete solution set.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:equality:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:equality"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

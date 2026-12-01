@@ -8,7 +8,7 @@
 .studio-metadata { display: flex; justify-content: space-between; gap: 12px; margin: 0 1px 13px; align-items: center; }
 .studio-metadata .scale-chip { color: #75816f; font-size: 9px; }
 .interaction-hint { font-size: 9px; color: #81907b; }
-.visual-stage { position: relative; isolation: isolate; }
+.visual-stage { position: relative; isolation: isolate; touch-action:pan-y; }
 .visual-stage[data-dragging] { cursor: grabbing; }
 .spatial-scene { width: 100%; display: block; }
 .visual-stage .spatial-scene { aspect-ratio: 760 / 440; }
@@ -16,9 +16,21 @@
 .spatial-frame .visual-caption { color: #a3b9c4; }
 .spatial-scene text { user-select: none; }
 [data-drag-param] { cursor: grab; touch-action: none; outline: none; }
+/* SVG group touch-action alone does not cover every painted descendant. */
+.visual-stage [data-drag-param] * { touch-action:none; }
 [data-drag-param]:active { cursor: grabbing; }
 .scene-handle-ring { transition: stroke-width .15s, opacity .15s; }
 [data-drag-param]:hover .scene-handle-ring, [data-drag-param]:focus .scene-handle-ring { stroke: #f5fcdd; stroke-width: 3; opacity: 1; filter: drop-shadow(0 0 6px #c6f27699); }
+.visual-stage [data-drag-param]:focus-visible { outline: 3px solid #f5fcdd; outline-offset: 4px; }
+.visual-stage [data-drag-param]:focus-visible .scene-handle-ring { stroke-width: 3px; vector-effect: non-scaling-stroke; }
+#workspace-selection-status:focus { outline: 3px solid #477d5b; outline-offset: 4px; border-radius: 2px; }
+@media (forced-colors: active) {
+ /* The diagrams retain their dark backgrounds in forced colors. Keep a
+    contrasting outer outline; a dark system Highlight alone can disappear. */
+ .visual-stage [data-drag-param]:focus-visible { forced-color-adjust: none; outline-color: #f5fcdd; }
+ #workspace-selection-status:focus { outline-color: Highlight; }
+ .visual-stage [data-drag-param]:focus-visible .scene-handle-ring { stroke: #f5fcdd; filter: none; }
+}
 .spatial-drag-rail:focus > circle, .spatial-drag-rail:hover > circle { stroke: #f4ffdb; filter: drop-shadow(0 0 5px #c6f27688); }
 .camera-control { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; border-bottom: 1px solid #e3e8df; padding: 13px 1px; }
 .camera-control[hidden] { display: none; }
@@ -153,3 +165,27 @@
 @media(prefers-reduced-motion:reduce) {
   .story-result, .journey-pulse { animation: none; }
 }
+
+/* Phone graph text and native controls retain screen-space reading/touch sizes. */
+@media (max-width:600px) {
+  .visual-stage .visual-caption, .visual-stage .visual-legend { font-size:12px; line-height:1.6; }
+  .lab-controls label, .lab-controls .control-label, .lab .presets button { font-size:12px; }
+  .lab-controls input[type="number"], .lab-controls select { font-size:14px; }
+  .lab input[type="range"], .lab .timeline input { min-height:44px; touch-action:pan-y; }
+  .lab input[type="number"], .lab select, .lab .presets button, .lab .view-switch button, .lab .lab-transport button, .lab .focus-toggle, .work-module button { min-height:44px; }
+}
+
+@media (max-width:600px) {
+  /* Narrative equations wrap; the numerical readings below stay intact. */
+  .lab .readout-equation { white-space:normal; overflow-wrap:anywhere; }
+  .lab .readout-stats { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .lab .readout-stat { padding:0; border:0; }
+  .lab .readout-stat span { font-size:12px; min-height:0; margin-bottom:4px; }
+  .lab .readout-stat strong { font-size:26px; white-space:nowrap; overflow-wrap:normal; overflow-x:auto; max-width:100%; }
+  .lab .readout-stat small { font-size:11px; }
+  .lab .lab-insight { font-size:12px; line-height:1.65; }
+}
+
+/* The calculation-result jump is a keyboard reading destination. */
+.lab-surface .story-result:focus { outline: 3px solid #477d5b; outline-offset: 4px; }
+@media (forced-colors: active) { .lab-surface .story-result:focus { outline-color: Highlight; } }

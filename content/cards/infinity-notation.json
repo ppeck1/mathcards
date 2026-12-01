@@ -1,0 +1,611 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:infinity-notation",
+  "slug": "infinity-notation",
+  "type": "concept",
+  "title": "Infinity notation",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "infinity notation"
+  ],
+  "branches": [
+    "mathematical-language"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What does infinity communicate when it is not an ordinary real number?",
+  "meaning": "Infinity notation can express unbounded growth, an unbounded interval, or an infinite collection. These are different uses. In a real-number limit, tending to infinity means eventually exceeding every fixed real bound; it is not arrival at a largest real number.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:limit"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A counter keeps receiving one new bead at a time. Compare the count with a fraction of one bead per count and with differences of two growing counts.",
+    "formal_latex": "n\\to\\infty,\\qquad1/n\\to0",
+    "signature": {
+      "\\infty": "unboundedness or infinity, with the role specified locally",
+      "\\to": "tends to in a limit statement"
+    },
+    "conditions": [
+      "All sequence terms here are finite real numbers.",
+      "The real line has no largest real number.",
+      "Expressions such as infinity minus infinity do not determine a real limit."
+    ],
+    "domain_notes": "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:infinity-notation"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Infinity notation",
+    "expression_latex": "n\\to\\infty,\\qquad1/n\\to0",
+    "formation_rule": "Infinity notation can express unbounded growth, an unbounded interval, or an infinite collection. These are different uses. In a real-number limit, tending to infinity means eventually exceeding every fixed real bound; it is not arrival at a largest real number.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\infty",
+        "role": "unboundedness or infinity, with the role specified locally",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\to",
+        "role": "tends to in a limit statement",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:infinity-notation:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "n\\to\\infty,\\qquad1/n\\to0",
+          "scope_ref": "scope:infinity-notation"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:infinity-notation",
+          "kind": "guidedConcept",
+          "domain_condition": "All sequence terms here are finite real numbers. The real line has no largest real number. Expressions such as infinity minus infinity do not determine a real limit."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "A counter can pass any specified finite count.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All sequence terms here are finite real numbers. The real line has no largest real number. Expressions such as infinity minus infinity do not determine a real limit.",
+      "derivation": "n>M\\quad\\text{when }n>\\max(1,M)"
+    },
+    {
+      "claim": "Its reciprocal eventually falls below each positive tolerance.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All sequence terms here are finite real numbers. The real line has no largest real number. Expressions such as infinity minus infinity do not determine a real limit.",
+      "derivation": "n>1/\\delta\\implies0<1/n<\\delta"
+    },
+    {
+      "claim": "Differences of unbounded expressions depend on their rates.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All sequence terms here are finite real numbers. The real line has no largest real number. Expressions such as infinity minus infinity do not determine a real limit.",
+      "derivation": "n-n=0,\\quad2n-n=n"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:infinity-notation:case-1",
+      "title": "An unbounded count",
+      "role": "original_guided_example",
+      "question": "An unbounded count",
+      "setting": "A counter keeps receiving one new bead at a time. Compare the count with a fraction of one bead per count and with differences of two growing counts.",
+      "assumptions": [
+        "Use exactly the stated case givens: Compare the sequence n with bound 1000."
+      ],
+      "inputs": {
+        "description": "Compare the sequence n with bound 1000."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "n\\ge1001\\implies n>1000",
+          "reason": "Choose an index beyond the proposed bound."
+        },
+        {
+          "index": 2,
+          "expression": "n\\to\\infty",
+          "reason": "The same reasoning works for any fixed real bound."
+        }
+      ],
+      "result": {
+        "conclusion": "n\\to\\infty"
+      },
+      "interpretation": "The same reasoning works for any fixed real bound.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "n\\to\\infty"
+      },
+      "limits": "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All sequence terms here are finite real numbers.",
+        "The real line has no largest real number.",
+        "Expressions such as infinity minus infinity do not determine a real limit."
+      ]
+    },
+    {
+      "id": "math:example:infinity-notation:case-2",
+      "title": "A shrinking share",
+      "role": "original_guided_example",
+      "question": "A shrinking share",
+      "setting": "A counter keeps receiving one new bead at a time. Compare the count with a fraction of one bead per count and with differences of two growing counts.",
+      "assumptions": [
+        "Use exactly the stated case givens: Require 1/n to be smaller than 0.01."
+      ],
+      "inputs": {
+        "description": "Require 1/n to be smaller than 0.01."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "n>100\\implies1/n<0.01",
+          "reason": "Solve the tolerance inequality."
+        },
+        {
+          "index": 2,
+          "expression": "1/n\\to0",
+          "reason": "An arbitrarily small positive bound can be met by choosing a large enough index."
+        }
+      ],
+      "result": {
+        "conclusion": "1/n\\to0"
+      },
+      "interpretation": "An arbitrarily small positive bound can be met by choosing a large enough index.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "1/n\\to0"
+      },
+      "limits": "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All sequence terms here are finite real numbers.",
+        "The real line has no largest real number.",
+        "Expressions such as infinity minus infinity do not determine a real limit."
+      ]
+    },
+    {
+      "id": "math:example:infinity-notation:case-3",
+      "title": "No largest real",
+      "role": "original_guided_example",
+      "question": "No largest real",
+      "setting": "A counter keeps receiving one new bead at a time. Compare the count with a fraction of one bead per count and with differences of two growing counts.",
+      "assumptions": [
+        "Use exactly the stated case givens: Suppose M is any proposed largest real."
+      ],
+      "inputs": {
+        "description": "Suppose M is any proposed largest real."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "M+1>M",
+          "reason": "Add a positive number to the proposed bound."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{there is no largest real number}",
+          "reason": "A larger real can always be constructed."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{there is no largest real number}"
+      },
+      "interpretation": "A larger real can always be constructed.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{there is no largest real number}"
+      },
+      "limits": "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All sequence terms here are finite real numbers.",
+        "The real line has no largest real number.",
+        "Expressions such as infinity minus infinity do not determine a real limit."
+      ]
+    },
+    {
+      "id": "math:example:infinity-notation:case-4",
+      "title": "Two growing terms cancel",
+      "role": "original_guided_example",
+      "question": "Two growing terms cancel",
+      "setting": "A counter keeps receiving one new bead at a time. Compare the count with a fraction of one bead per count and with differences of two growing counts.",
+      "assumptions": [
+        "Use exactly the stated case givens: Subtract n from n."
+      ],
+      "inputs": {
+        "description": "Subtract n from n."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "n\\to\\infty,\\quad n\\to\\infty,\\quad n-n=0",
+          "reason": "Subtract before taking the limit."
+        },
+        {
+          "index": 2,
+          "expression": "\\lim_{n\\to\\infty}(n-n)=0",
+          "reason": "The two divergent terms have an exactly zero difference."
+        }
+      ],
+      "result": {
+        "conclusion": "\\lim_{n\\to\\infty}(n-n)=0"
+      },
+      "interpretation": "The two divergent terms have an exactly zero difference.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\lim_{n\\to\\infty}(n-n)=0"
+      },
+      "limits": "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All sequence terms here are finite real numbers.",
+        "The real line has no largest real number.",
+        "Expressions such as infinity minus infinity do not determine a real limit."
+      ]
+    },
+    {
+      "id": "math:example:infinity-notation:case-5",
+      "title": "Two growing terms do not cancel",
+      "role": "original_guided_example",
+      "question": "Two growing terms do not cancel",
+      "setting": "A counter keeps receiving one new bead at a time. Compare the count with a fraction of one bead per count and with differences of two growing counts.",
+      "assumptions": [
+        "Use exactly the stated case givens: Subtract n from 2n."
+      ],
+      "inputs": {
+        "description": "Subtract n from 2n."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "2n-n=n",
+          "reason": "Keep the growth formulas rather than replacing terms by a symbol."
+        },
+        {
+          "index": 2,
+          "expression": "2n-n\\to\\infty",
+          "reason": "The same informal infinity-minus-infinity description now has a different result."
+        }
+      ],
+      "result": {
+        "conclusion": "2n-n\\to\\infty"
+      },
+      "interpretation": "The same informal infinity-minus-infinity description now has a different result.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "2n-n\\to\\infty"
+      },
+      "limits": "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All sequence terms here are finite real numbers.",
+        "The real line has no largest real number.",
+        "Expressions such as infinity minus infinity do not determine a real limit."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-infinity-notation-unbounded-above",
+      "title": "Unbounded above",
+      "definition": "A set or sequence has values larger than every proposed real upper bound.",
+      "example": "The positive integers are unbounded above.",
+      "symbols": []
+    },
+    {
+      "id": "local-infinity-notation-infinite-collection",
+      "title": "Infinite collection",
+      "definition": "A collection that is not finite.",
+      "example": "The natural numbers form an infinite collection.",
+      "symbols": []
+    },
+    {
+      "id": "local-infinity-notation-indeterminate-form",
+      "title": "Indeterminate form",
+      "definition": "A coarse limit description that does not determine the resulting limit.",
+      "example": "Infinity minus infinity can describe differences with several different limits.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:limit",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:infinity-notation",
+    "renderer_id": "infinity-notation-visual-model",
+    "renderer_version": "1",
+    "model_id": "infinity-notation-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:infinity-notation:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "An unbounded count",
+          "case-2": "A shrinking share",
+          "case-3": "No largest real",
+          "case-4": "Two growing terms cancel",
+          "case-5": "Two growing terms do not cancel"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What does infinity communicate when it is not an ordinary real number?",
+      "answer": "Infinity notation can express unbounded growth, an unbounded interval, or an infinite collection. These are different uses. In a real-number limit, tending to infinity means eventually exceeding every fixed real bound; it is not arrival at a largest real number."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "An unbounded count",
+      "mapping": "The same reasoning works for any fixed real bound.",
+      "limitations": "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:infinity-notation:case-1"
+    },
+    {
+      "context": "A shrinking share",
+      "mapping": "An arbitrarily small positive bound can be met by choosing a large enough index.",
+      "limitations": "Extended-real arithmetic and infinite cardinalities need separately defined rules; this lesson uses finite real terms and their limits.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:infinity-notation:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:infinity-notation"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

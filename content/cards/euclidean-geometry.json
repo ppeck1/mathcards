@@ -1,0 +1,687 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:euclidean-geometry",
+  "slug": "euclidean-geometry",
+  "type": "concept",
+  "title": "Euclidean geometry",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "euclidean geometry"
+  ],
+  "branches": [
+    "geometry"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Which measurements and constructions describe an ideal flat plane?",
+  "meaning": "Euclidean plane geometry studies ideal points, straight lines, distances, and angles in a flat space. Coordinates provide one model in which distance follows the Pythagorean rule, straight lines have affine equations, and triangle angles sum to pi radians.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:pythagorean-theorem",
+      "math:concept:triangle-measurement"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A workshop planner lays out a rectangular floor area, places a midpoint marker, and extends a path parallel to one wall. Each construction uses the same flat-plane assumptions.",
+    "formal_latex": "d(P,Q)=\\sqrt{(x_Q-x_P)^2+(y_Q-y_P)^2}",
+    "signature": {
+      "P": "first point of the Euclidean plane",
+      "Q": "second point",
+      "d": "Euclidean point-distance function",
+      "x_P": "horizontal coordinate of P",
+      "y_P": "vertical coordinate of P",
+      "x_Q": "horizontal coordinate of Q",
+      "y_Q": "vertical coordinate of Q",
+      "M": "midpoint of the stated segment",
+      "\\alpha": "first triangle angle",
+      "\\beta": "second triangle angle",
+      "\\gamma": "third triangle angle",
+      "\\pi": "circle constant used for radian angles"
+    },
+    "conditions": [
+      "Use an ideal Euclidean plane and a single length unit.",
+      "Angles are measured in radians.",
+      "Distinct parallel lines are coplanar straight lines with no intersection.",
+      "Physical floors only approximate the ideal model."
+    ],
+    "domain_notes": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:euclidean-geometry"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Euclidean geometry",
+    "expression_latex": "d(P,Q)=\\sqrt{(x_Q-x_P)^2+(y_Q-y_P)^2}",
+    "formation_rule": "Euclidean plane geometry studies ideal points, straight lines, distances, and angles in a flat space. Coordinates provide one model in which distance follows the Pythagorean rule, straight lines have affine equations, and triangle angles sum to pi radians.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "P",
+        "role": "first point of the Euclidean plane",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "Q",
+        "role": "second point",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "d",
+        "role": "Euclidean point-distance function",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x_P",
+        "role": "horizontal coordinate of P",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "y_P",
+        "role": "vertical coordinate of P",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "x_Q",
+        "role": "horizontal coordinate of Q",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "y_Q",
+        "role": "vertical coordinate of Q",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "M",
+        "role": "midpoint of the stated segment",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\alpha",
+        "role": "first triangle angle",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\beta",
+        "role": "second triangle angle",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\gamma",
+        "role": "third triangle angle",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\pi",
+        "role": "circle constant used for radian angles",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:euclidean-geometry:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "d(P,Q)=\\sqrt{(x_Q-x_P)^2+(y_Q-y_P)^2}",
+          "scope_ref": "scope:euclidean-geometry"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:euclidean-geometry",
+          "kind": "guidedConcept",
+          "domain_condition": "Use an ideal Euclidean plane and a single length unit. Angles are measured in radians. Distinct parallel lines are coplanar straight lines with no intersection. Physical floors only approximate the ideal model."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. The local eight-book inventory guides selection only. Original pages, exact editions, historical priority, and external mathematical references have not been independently verified."
+  },
+  "properties": [
+    {
+      "claim": "Place two corners at (0,0) and (3,4).",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Use an ideal Euclidean plane and a single length unit. Angles are measured in radians. Distinct parallel lines are coplanar straight lines with no intersection. Physical floors only approximate the ideal model.",
+      "derivation": "P=(0,0),\\quad Q=(3,4)"
+    },
+    {
+      "claim": "The coordinate differences form a right triangle.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Use an ideal Euclidean plane and a single length unit. Angles are measured in radians. Distinct parallel lines are coplanar straight lines with no intersection. Physical floors only approximate the ideal model.",
+      "derivation": "d(P,Q)=\\sqrt{3^2+4^2}=5"
+    },
+    {
+      "claim": "A scale factor two doubles all lengths and preserves angles.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Use an ideal Euclidean plane and a single length unit. Angles are measured in radians. Distinct parallel lines are coplanar straight lines with no intersection. Physical floors only approximate the ideal model.",
+      "derivation": "(3,4,5)\\longmapsto(6,8,10)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:euclidean-geometry:case-1",
+      "title": "A floor diagonal",
+      "role": "original_guided_example",
+      "question": "A floor diagonal",
+      "setting": "A workshop planner lays out a rectangular floor area, places a midpoint marker, and extends a path parallel to one wall. Each construction uses the same flat-plane assumptions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Rectangle side lengths are 3 m and 4 m."
+      ],
+      "inputs": {
+        "description": "Rectangle side lengths are 3 m and 4 m."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "d=\\sqrt{3^2+4^2}=\\sqrt{25}",
+          "reason": "Use perpendicular rectangle sides as right-triangle legs."
+        },
+        {
+          "index": 2,
+          "expression": "d=5\\ \\mathrm m",
+          "reason": "The diagonal follows the Euclidean distance rule."
+        }
+      ],
+      "result": {
+        "conclusion": "d=5\\ \\mathrm m"
+      },
+      "interpretation": "The diagonal follows the Euclidean distance rule.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "d=5\\ \\mathrm m"
+      },
+      "limits": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Use an ideal Euclidean plane and a single length unit.",
+        "Angles are measured in radians.",
+        "Distinct parallel lines are coplanar straight lines with no intersection.",
+        "Physical floors only approximate the ideal model."
+      ]
+    },
+    {
+      "id": "math:example:euclidean-geometry:case-2",
+      "title": "A midpoint marker",
+      "role": "original_guided_example",
+      "question": "A midpoint marker",
+      "setting": "A workshop planner lays out a rectangular floor area, places a midpoint marker, and extends a path parallel to one wall. Each construction uses the same flat-plane assumptions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Segment endpoints are (0,0) and (4,2)."
+      ],
+      "inputs": {
+        "description": "Segment endpoints are (0,0) and (4,2)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "M=((0+4)/2,(0+2)/2)",
+          "reason": "Average the coordinates."
+        },
+        {
+          "index": 2,
+          "expression": "M=(2,1)",
+          "reason": "The marker lies halfway along the straight segment."
+        }
+      ],
+      "result": {
+        "conclusion": "M=(2,1)"
+      },
+      "interpretation": "The marker lies halfway along the straight segment.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "M=(2,1)"
+      },
+      "limits": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Use an ideal Euclidean plane and a single length unit.",
+        "Angles are measured in radians.",
+        "Distinct parallel lines are coplanar straight lines with no intersection.",
+        "Physical floors only approximate the ideal model."
+      ]
+    },
+    {
+      "id": "math:example:euclidean-geometry:case-3",
+      "title": "A parallel path",
+      "role": "original_guided_example",
+      "question": "A parallel path",
+      "setting": "A workshop planner lays out a rectangular floor area, places a midpoint marker, and extends a path parallel to one wall. Each construction uses the same flat-plane assumptions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Wall is y = 0; path must pass through (0,2)."
+      ],
+      "inputs": {
+        "description": "Wall is y = 0; path must pass through (0,2)."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "y=2\\text{ passes through }(0,2),\\quad2\\ne0",
+          "reason": "Compare the fixed vertical coordinates."
+        },
+        {
+          "index": 2,
+          "expression": "y=2\\text{ is parallel to }y=0",
+          "reason": "The equal-slope lines have no common point."
+        }
+      ],
+      "result": {
+        "conclusion": "y=2\\text{ is parallel to }y=0"
+      },
+      "interpretation": "The equal-slope lines have no common point.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "y=2\\text{ is parallel to }y=0"
+      },
+      "limits": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Use an ideal Euclidean plane and a single length unit.",
+        "Angles are measured in radians.",
+        "Distinct parallel lines are coplanar straight lines with no intersection.",
+        "Physical floors only approximate the ideal model."
+      ]
+    },
+    {
+      "id": "math:example:euclidean-geometry:case-4",
+      "title": "An angle sum",
+      "role": "original_guided_example",
+      "question": "An angle sum",
+      "setting": "A workshop planner lays out a rectangular floor area, places a midpoint marker, and extends a path parallel to one wall. Each construction uses the same flat-plane assumptions.",
+      "assumptions": [
+        "Use exactly the stated case givens: A right isosceles triangle has alpha = pi/2 and beta = gamma."
+      ],
+      "inputs": {
+        "description": "A right isosceles triangle has alpha = pi/2 and beta = gamma."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\beta+\\gamma=\\pi-\\pi/2=\\pi/2",
+          "reason": "Use the Euclidean triangle angle-sum rule."
+        },
+        {
+          "index": 2,
+          "expression": "\\beta=\\gamma=\\pi/4",
+          "reason": "The two equal acute angles split the remaining angle sum."
+        }
+      ],
+      "result": {
+        "conclusion": "\\beta=\\gamma=\\pi/4"
+      },
+      "interpretation": "The two equal acute angles split the remaining angle sum.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\beta=\\gamma=\\pi/4"
+      },
+      "limits": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Use an ideal Euclidean plane and a single length unit.",
+        "Angles are measured in radians.",
+        "Distinct parallel lines are coplanar straight lines with no intersection.",
+        "Physical floors only approximate the ideal model."
+      ]
+    },
+    {
+      "id": "math:example:euclidean-geometry:case-5",
+      "title": "A scale drawing",
+      "role": "original_guided_example",
+      "question": "A scale drawing",
+      "setting": "A workshop planner lays out a rectangular floor area, places a midpoint marker, and extends a path parallel to one wall. Each construction uses the same flat-plane assumptions.",
+      "assumptions": [
+        "Use exactly the stated case givens: Scale a 3-4-5 triangle by factor two."
+      ],
+      "inputs": {
+        "description": "Scale a 3-4-5 triangle by factor two."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(2\\cdot3)^2+(2\\cdot4)^2=36+64=100",
+          "reason": "Scale every side by the same positive factor."
+        },
+        {
+          "index": 2,
+          "expression": "(6,8,10)\\text{ is a similar right triangle}",
+          "reason": "All lengths double and the angles remain the same."
+        }
+      ],
+      "result": {
+        "conclusion": "(6,8,10)\\text{ is a similar right triangle}"
+      },
+      "interpretation": "All lengths double and the angles remain the same.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(6,8,10)\\text{ is a similar right triangle}"
+      },
+      "limits": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Use an ideal Euclidean plane and a single length unit.",
+        "Angles are measured in radians.",
+        "Distinct parallel lines are coplanar straight lines with no intersection.",
+        "Physical floors only approximate the ideal model."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-preparation-euclidean-geometry-euclidean-distance",
+      "title": "Euclidean distance",
+      "definition": "The square root of the sum of squared coordinate differences in a flat Cartesian model.",
+      "example": "The distance from (0,0) to (3,4) is five.",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-euclidean-geometry-midpoint",
+      "title": "Midpoint",
+      "definition": "The point halfway along a straight segment.",
+      "example": "The midpoint of (0,0) and (4,2) is (2,1).",
+      "symbols": []
+    },
+    {
+      "id": "local-preparation-euclidean-geometry-similarity-scaling",
+      "title": "Similarity scaling",
+      "definition": "Multiplication of every length by one positive factor, preserving angles.",
+      "example": "A factor-two drawing changes 3-4-5 into 6-8-10.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:pythagorean-theorem",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:triangle-measurement",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:euclidean-geometry",
+    "renderer_id": "euclidean-geometry-visual-model",
+    "renderer_version": "1",
+    "model_id": "euclidean-geometry-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:euclidean-geometry:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A floor diagonal",
+          "case-2": "A midpoint marker",
+          "case-3": "A parallel path",
+          "case-4": "An angle sum",
+          "case-5": "A scale drawing"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Which measurements and constructions describe an ideal flat plane?",
+      "answer": "Euclidean plane geometry studies ideal points, straight lines, distances, and angles in a flat space. Coordinates provide one model in which distance follows the Pythagorean rule, straight lines have affine equations, and triangle angles sum to pi radians."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A floor diagonal",
+      "mapping": "The diagonal follows the Euclidean distance rule.",
+      "limitations": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:euclidean-geometry:case-1"
+    },
+    {
+      "context": "A midpoint marker",
+      "mapping": "The marker lies halfway along the straight segment.",
+      "limitations": "The coordinate calculations do not derive all Euclidean axioms or apply their angle-sum and parallel rules to curved surfaces.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:euclidean-geometry:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:euclidean-geometry"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

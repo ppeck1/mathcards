@@ -1,0 +1,677 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:normal-sampling",
+  "slug": "normal-sampling",
+  "type": "concept",
+  "title": "Normal sampling",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "normal sampling"
+  ],
+  "branches": [
+    "statistics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "When is the sampling distribution of a mean exactly normal?",
+  "meaning": "If readings are independent and normally distributed with a common mean and variance, their arithmetic mean is exactly normal at every positive integer sample size. Its variance is the individual variance divided by n; this claim requires more than normal-looking individual values.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:observations",
+      "math:concept:normal-distribution",
+      "math:concept:sampling-distribution"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional reference instrument is assigned an iid normal measurement model with known population parameters. Its subgroup average is compared with duplicated readings of one measurement.",
+    "formal_latex": "X_i\\sim N(\\mu,\\sigma^2)\\ \\text{iid}\\quad\\Rightarrow\\quad \\bar X\\sim N(\\mu,\\sigma^2/n)",
+    "signature": {
+      "X_i": "random individual reading",
+      "\\bar X": "random sample-mean statistic",
+      "\\mu": "common population mean",
+      "\\sigma^2": "individual population variance",
+      "n": "positive integer number of independent readings",
+      "N": "normal distribution with mean and variance arguments",
+      "SE": "standard error of the specified mean",
+      "\\operatorname{Var}": "variance of its random-variable argument"
+    },
+    "conditions": [
+      "Independent identically distributed normal readings.",
+      "N(μ,v) uses v as variance, not standard deviation.",
+      "Known population parameters are supplied for the arithmetic examples."
+    ],
+    "domain_notes": "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:normal-sampling"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Normal sampling",
+    "expression_latex": "X_i\\sim N(\\mu,\\sigma^2)\\ \\text{iid}\\quad\\Rightarrow\\quad \\bar X\\sim N(\\mu,\\sigma^2/n)",
+    "formation_rule": "If readings are independent and normally distributed with a common mean and variance, their arithmetic mean is exactly normal at every positive integer sample size. Its variance is the individual variance divided by n; this claim requires more than normal-looking individual values.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "X_i",
+        "role": "random individual reading",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\bar X",
+        "role": "random sample-mean statistic",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\mu",
+        "role": "common population mean",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\sigma^2",
+        "role": "individual population variance",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "n",
+        "role": "positive integer number of independent readings",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "N",
+        "role": "normal distribution with mean and variance arguments",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "SE",
+        "role": "standard error of the specified mean",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\operatorname{Var}",
+        "role": "variance of its random-variable argument",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:normal-sampling:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "X_i\\sim N(\\mu,\\sigma^2)\\ \\text{iid}\\quad\\Rightarrow\\quad \\bar X\\sim N(\\mu,\\sigma^2/n)",
+          "scope_ref": "scope:normal-sampling"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:normal-sampling",
+          "kind": "guidedConcept",
+          "domain_condition": "Independent identically distributed normal readings. N(μ,v) uses v as variance, not standard deviation. Known population parameters are supplied for the arithmetic examples."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "The readings share a specified normal mean and variance.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Independent identically distributed normal readings. N(μ,v) uses v as variance, not standard deviation. Known population parameters are supplied for the arithmetic examples.",
+      "derivation": "X_i\\sim N(\\mu,\\sigma^2)"
+    },
+    {
+      "claim": "The variance of a mean is the variance sum divided by n².",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Independent identically distributed normal readings. N(μ,v) uses v as variance, not standard deviation. Known population parameters are supplied for the arithmetic examples.",
+      "derivation": "\\operatorname{Var}(\\bar X)=n\\sigma^2/n^2"
+    },
+    {
+      "claim": "Closure of independent normal sums gives the finite-sample distribution.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Independent identically distributed normal readings. N(μ,v) uses v as variance, not standard deviation. Known population parameters are supplied for the arithmetic examples.",
+      "derivation": "\\bar X\\sim N(\\mu,\\sigma^2/n)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:normal-sampling:case-1",
+      "title": "Known normal model, n=4",
+      "role": "original_guided_example",
+      "question": "Known normal model, n=4",
+      "setting": "A fictional reference instrument is assigned an iid normal measurement model with known population parameters. Its subgroup average is compared with duplicated readings of one measurement.",
+      "assumptions": [
+        "Use exactly the stated case givens: Independent normal readings with population mean μ=10, individual σ=2, subgroup n=4."
+      ],
+      "inputs": {
+        "description": "Independent normal readings with population mean μ=10, individual σ=2, subgroup n=4."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\operatorname{Var}(\\bar X)=2^2/4=1",
+          "reason": "Independent averaging divides individual variance by n."
+        },
+        {
+          "index": 2,
+          "expression": "\\bar X\\sim N(10,1),\\quad\\mathrm{SE}=\\sqrt{1}=1",
+          "reason": "The mean is exactly normal here; the second N parameter is variance."
+        }
+      ],
+      "result": {
+        "conclusion": "Exact mean distribution N(10, 1); standard error 1."
+      },
+      "interpretation": "Exact finite-sample normality comes from the normal population assumption, rather than the central limit theorem alone.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Exact mean distribution N(10, 1); standard error 1."
+      },
+      "limits": "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent identically distributed normal readings.",
+        "N(μ,v) uses v as variance, not standard deviation.",
+        "Known population parameters are supplied for the arithmetic examples."
+      ]
+    },
+    {
+      "id": "math:example:normal-sampling:case-2",
+      "title": "Known normal model, n=16",
+      "role": "original_guided_example",
+      "question": "Known normal model, n=16",
+      "setting": "A fictional reference instrument is assigned an iid normal measurement model with known population parameters. Its subgroup average is compared with duplicated readings of one measurement.",
+      "assumptions": [
+        "Use exactly the stated case givens: Independent normal readings with population mean μ=10, individual σ=2, subgroup n=16."
+      ],
+      "inputs": {
+        "description": "Independent normal readings with population mean μ=10, individual σ=2, subgroup n=16."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\operatorname{Var}(\\bar X)=2^2/16=0.25",
+          "reason": "Independent averaging divides individual variance by n."
+        },
+        {
+          "index": 2,
+          "expression": "\\bar X\\sim N(10,0.25),\\quad\\mathrm{SE}=\\sqrt{0.25}=0.5",
+          "reason": "The mean is exactly normal here; the second N parameter is variance."
+        }
+      ],
+      "result": {
+        "conclusion": "Exact mean distribution N(10, 0.25); standard error 0.5."
+      },
+      "interpretation": "Exact finite-sample normality comes from the normal population assumption, rather than the central limit theorem alone.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Exact mean distribution N(10, 0.25); standard error 0.5."
+      },
+      "limits": "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent identically distributed normal readings.",
+        "N(μ,v) uses v as variance, not standard deviation.",
+        "Known population parameters are supplied for the arithmetic examples."
+      ]
+    },
+    {
+      "id": "math:example:normal-sampling:case-3",
+      "title": "Known normal model, n=1",
+      "role": "original_guided_example",
+      "question": "Known normal model, n=1",
+      "setting": "A fictional reference instrument is assigned an iid normal measurement model with known population parameters. Its subgroup average is compared with duplicated readings of one measurement.",
+      "assumptions": [
+        "Use exactly the stated case givens: Independent normal readings with population mean μ=0, individual σ=3, subgroup n=1."
+      ],
+      "inputs": {
+        "description": "Independent normal readings with population mean μ=0, individual σ=3, subgroup n=1."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\operatorname{Var}(\\bar X)=3^2/1=9",
+          "reason": "Independent averaging divides individual variance by n."
+        },
+        {
+          "index": 2,
+          "expression": "\\bar X\\sim N(0,9),\\quad\\mathrm{SE}=\\sqrt{9}=3",
+          "reason": "The mean is exactly normal here; the second N parameter is variance."
+        }
+      ],
+      "result": {
+        "conclusion": "Exact mean distribution N(0, 9); standard error 3."
+      },
+      "interpretation": "Exact finite-sample normality comes from the normal population assumption, rather than the central limit theorem alone.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Exact mean distribution N(0, 9); standard error 3."
+      },
+      "limits": "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent identically distributed normal readings.",
+        "N(μ,v) uses v as variance, not standard deviation.",
+        "Known population parameters are supplied for the arithmetic examples."
+      ]
+    },
+    {
+      "id": "math:example:normal-sampling:case-4",
+      "title": "Find a subgroup size",
+      "role": "original_guided_example",
+      "question": "Find a subgroup size",
+      "setting": "A fictional reference instrument is assigned an iid normal measurement model with known population parameters. Its subgroup average is compared with duplicated readings of one measurement.",
+      "assumptions": [
+        "Use exactly the stated case givens: Known independent normal readings have σ=2; target mean standard error 0.5."
+      ],
+      "inputs": {
+        "description": "Known independent normal readings have σ=2; target mean standard error 0.5."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "2/\\sqrt n=0.5\\ \\Rightarrow\\ \\sqrt n=4",
+          "reason": "Invert the standard-error requirement."
+        },
+        {
+          "index": 2,
+          "expression": "n=16",
+          "reason": "Square the root count."
+        }
+      ],
+      "result": {
+        "conclusion": "Sixteen independent readings give the stated theoretical standard error."
+      },
+      "interpretation": "This precision result presumes the supplied σ; estimating an unknown σ changes inferential quantities.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Sixteen independent readings give the stated theoretical standard error."
+      },
+      "limits": "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent identically distributed normal readings.",
+        "N(μ,v) uses v as variance, not standard deviation.",
+        "Known population parameters are supplied for the arithmetic examples."
+      ]
+    },
+    {
+      "id": "math:example:normal-sampling:case-5",
+      "title": "Normal copies are not independent",
+      "role": "original_guided_example",
+      "question": "Normal copies are not independent",
+      "setting": "A fictional reference instrument is assigned an iid normal measurement model with known population parameters. Its subgroup average is compared with duplicated readings of one measurement.",
+      "assumptions": [
+        "Use exactly the stated case givens: Four recorded values are identical copies of one X∼N(10,4), where 4 denotes variance."
+      ],
+      "inputs": {
+        "description": "Four recorded values are identical copies of one X∼N(10,4), where 4 denotes variance."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\bar X=(X+X+X+X)/4=X",
+          "reason": "Averaging copies preserves the original random variable."
+        },
+        {
+          "index": 2,
+          "expression": "\\operatorname{Var}(\\bar X)=4\\ne4/4",
+          "reason": "The independent-reading variance reduction is unavailable."
+        }
+      ],
+      "result": {
+        "conclusion": "The copied mean still has distribution N(10,4)."
+      },
+      "interpretation": "Normality by itself does not supply independence or additional information from duplicate records.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The copied mean still has distribution N(10,4)."
+      },
+      "limits": "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Independent identically distributed normal readings.",
+        "N(μ,v) uses v as variance, not standard deviation.",
+        "Known population parameters are supplied for the arithmetic examples."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-prep-normal-sampling-normal-sample",
+      "title": "Normal random sample",
+      "definition": "Independent observations with a common normal distribution.",
+      "example": "Four independent N(10,4) readings have an N(10,1) mean.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-normal-sampling-sampling-variance",
+      "title": "Sampling variance",
+      "definition": "Variance of a statistic across repetitions of a declared sampling process.",
+      "example": "The mean variance is σ²/n for the stated iid model.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-normal-sampling-normal-parameter-convention",
+      "title": "Normal parameter convention",
+      "definition": "An explicit choice of what the distribution parameters represent.",
+      "example": "In N(10,4) here, 4 is variance and the standard deviation is 2.",
+      "symbols": []
+    },
+    {
+      "id": "local-prep-normal-sampling-distribution-mark",
+      "title": "Distributed-as relation",
+      "definition": "The relation X∼N(μ,v) states the probability law of X, with mean μ and variance v under this guide’s convention. Here ∼ does not mean numerical approximation or asymptotic equivalence.",
+      "example": "The normal sample mean has X̄∼N(μ,σ²/n) exactly under the declared iid normal model.",
+      "symbols": [
+        "\\sim",
+        "∼"
+      ]
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:observations",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:normal-distribution",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:sampling-distribution",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:normal-sampling",
+    "renderer_id": "normal-sampling-visual-model",
+    "renderer_version": "1",
+    "model_id": "normal-sampling-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:normal-sampling:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Known normal model, n=4",
+          "case-2": "Known normal model, n=16",
+          "case-3": "Known normal model, n=1",
+          "case-4": "Find a subgroup size",
+          "case-5": "Normal copies are not independent"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "When is the sampling distribution of a mean exactly normal?",
+      "answer": "If readings are independent and normally distributed with a common mean and variance, their arithmetic mean is exactly normal at every positive integer sample size. Its variance is the individual variance divided by n; this claim requires more than normal-looking individual values."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Known normal model, n=4",
+      "mapping": "Exact finite-sample normality comes from the normal population assumption, rather than the central limit theorem alone.",
+      "limitations": "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:normal-sampling:case-1"
+    },
+    {
+      "context": "Known normal model, n=16",
+      "mapping": "Exact finite-sample normality comes from the normal population assumption, rather than the central limit theorem alone.",
+      "limitations": "The exact result does not validate a normal population assumption, apply to dependent copies, or replace a method for unknown population variance.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:normal-sampling:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:normal-sampling"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

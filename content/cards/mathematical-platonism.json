@@ -1,0 +1,634 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:mathematical-platonism",
+  "slug": "mathematical-platonism",
+  "type": "concept",
+  "title": "Mathematical Platonism",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "mathematical platonism"
+  ],
+  "branches": [
+    "history"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Does agreement about a theorem settle what mathematical objects are?",
+  "meaning": "Mathematical Platonism is a philosophical position that mathematical objects exist independently of human minds and practices. Agreement about a proof need not settle that ontological claim. Formal, constructive, and structural approaches ask different questions about meaning and existence, and they need not form a single exhaustive opposition.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:proof",
+      "math:concept:relation"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A discussion group agrees on a small arithmetic proof but disagrees about what the numbers are. Separate the proof’s assumptions and conclusion from the philosophical interpretation of its objects.",
+    "formal_latex": "A\\vdash P\\quad\\text{states derivability, not an ontology by itself}",
+    "signature": {
+      "A": "the declared axiom-and-rule collection on the left of the derivability relation",
+      "P": "a proposition whose formal derivability is being discussed",
+      "\\vdash": "formal derivability: the proposition on the right follows from the assumptions and rules on the left"
+    },
+    "conditions": [
+      "The card distinguishes philosophical claims from formal mathematical derivations.",
+      "Positions are introduced as broad questions, not exhaustive or uniform schools.",
+      "No argument here proves or disproves mind-independent mathematical existence."
+    ],
+    "domain_notes": "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:mathematical-platonism"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Mathematical Platonism",
+    "expression_latex": "A\\vdash P\\quad\\text{states derivability, not an ontology by itself}",
+    "formation_rule": "Mathematical Platonism is a philosophical position that mathematical objects exist independently of human minds and practices. Agreement about a proof need not settle that ontological claim. Formal, constructive, and structural approaches ask different questions about meaning and existence, and they need not form a single exhaustive opposition.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "A",
+        "role": "the declared axiom-and-rule collection on the left of the derivability relation",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "P",
+        "role": "a proposition whose formal derivability is being discussed",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\vdash",
+        "role": "formal derivability: the proposition on the right follows from the assumptions and rules on the left",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:mathematical-platonism:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "A\\vdash P\\quad\\text{states derivability, not an ontology by itself}",
+          "scope_ref": "scope:mathematical-platonism"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:mathematical-platonism",
+          "kind": "guidedConcept",
+          "domain_condition": "The card distinguishes philosophical claims from formal mathematical derivations. Positions are introduced as broad questions, not exhaustive or uniform schools. No argument here proves or disproves mind-independent mathematical existence."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "A proof derives a statement from specified assumptions and rules.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The card distinguishes philosophical claims from formal mathematical derivations. Positions are introduced as broad questions, not exhaustive or uniform schools. No argument here proves or disproves mind-independent mathematical existence.",
+      "derivation": "A\\vdash P"
+    },
+    {
+      "claim": "What the objects are is an additional philosophical issue.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The card distinguishes philosophical claims from formal mathematical derivations. Positions are introduced as broad questions, not exhaustive or uniform schools. No argument here proves or disproves mind-independent mathematical existence.",
+      "derivation": "\\mathrm{derivable}\\ne\\mathrm{ontologically\\ settled}"
+    },
+    {
+      "claim": "Different accounts can accept the same calculation while explaining it differently.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "The card distinguishes philosophical claims from formal mathematical derivations. Positions are introduced as broad questions, not exhaustive or uniform schools. No argument here proves or disproves mind-independent mathematical existence.",
+      "derivation": "2+2=4"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:mathematical-platonism:case-1",
+      "title": "Shared arithmetic",
+      "role": "original_guided_example",
+      "question": "Shared arithmetic",
+      "setting": "A discussion group agrees on a small arithmetic proof but disagrees about what the numbers are. Separate the proof’s assumptions and conclusion from the philosophical interpretation of its objects.",
+      "assumptions": [
+        "Use exactly the stated case givens: Two readers accept ordinary natural-number arithmetic."
+      ],
+      "inputs": {
+        "description": "Two readers accept ordinary natural-number arithmetic."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "2+2=4 follows under their shared operations",
+          "reason": "The mathematical calculation agrees."
+        },
+        {
+          "index": 2,
+          "expression": "One reader treats numbers as abstract objects; another emphasizes formal rules",
+          "reason": "Their ontological interpretations can differ."
+        }
+      ],
+      "result": {
+        "conclusion": "Agreement on4 does not settle the philosophy."
+      },
+      "interpretation": "A theorem and an account of mathematical existence are distinct claims.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Agreement on4 does not settle the philosophy."
+      },
+      "limits": "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The card distinguishes philosophical claims from formal mathematical derivations.",
+        "Positions are introduced as broad questions, not exhaustive or uniform schools.",
+        "No argument here proves or disproves mind-independent mathematical existence."
+      ]
+    },
+    {
+      "id": "math:example:mathematical-platonism:case-2",
+      "title": "Same structure, different labels",
+      "role": "original_guided_example",
+      "question": "Same structure, different labels",
+      "setting": "A discussion group agrees on a small arithmetic proof but disagrees about what the numbers are. Separate the proof’s assumptions and conclusion from the philosophical interpretation of its objects.",
+      "assumptions": [
+        "Use exactly the stated case givens: Sets{0,1} and{a,b} each have a two-element group operation with the nonidentity element squaring to identity."
+      ],
+      "inputs": {
+        "description": "Sets{0,1} and{a,b} each have a two-element group operation with the nonidentity element squaring to identity."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Map0→a and1→b",
+          "reason": "Choose a bijection matching identities."
+        },
+        {
+          "index": 2,
+          "expression": "The map preserves the declared operation tables",
+          "reason": "The two structures are isomorphic."
+        }
+      ],
+      "result": {
+        "conclusion": "Structural equivalence is established."
+      },
+      "interpretation": "Isomorphism does not by itself decide what the elements ultimately are.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Structural equivalence is established."
+      },
+      "limits": "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The card distinguishes philosophical claims from formal mathematical derivations.",
+        "Positions are introduced as broad questions, not exhaustive or uniform schools.",
+        "No argument here proves or disproves mind-independent mathematical existence."
+      ]
+    },
+    {
+      "id": "math:example:mathematical-platonism:case-3",
+      "title": "Axioms specify a setting",
+      "role": "original_guided_example",
+      "question": "Axioms specify a setting",
+      "setting": "A discussion group agrees on a small arithmetic proof but disagrees about what the numbers are. Separate the proof’s assumptions and conclusion from the philosophical interpretation of its objects.",
+      "assumptions": [
+        "Use exactly the stated case givens: In one geometry a parallel axiom is assumed; another system uses a different axiom."
+      ],
+      "inputs": {
+        "description": "In one geometry a parallel axiom is assumed; another system uses a different axiom."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "A conclusion must name its axiom system",
+          "reason": "Different premises need not prove the same statements."
+        },
+        {
+          "index": 2,
+          "expression": "A contrast between systems is not a contradiction inside either one",
+          "reason": "Validity is assessed with the stated premises."
+        }
+      ],
+      "result": {
+        "conclusion": "Axiom choice and ontology remain separate questions."
+      },
+      "interpretation": "More than one consistent mathematical setting need not settle which philosophical interpretation is correct.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Axiom choice and ontology remain separate questions."
+      },
+      "limits": "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The card distinguishes philosophical claims from formal mathematical derivations.",
+        "Positions are introduced as broad questions, not exhaustive or uniform schools.",
+        "No argument here proves or disproves mind-independent mathematical existence."
+      ]
+    },
+    {
+      "id": "math:example:mathematical-platonism:case-4",
+      "title": "Witness versus a general claim",
+      "role": "original_guided_example",
+      "question": "Witness versus a general claim",
+      "setting": "A discussion group agrees on a small arithmetic proof but disagrees about what the numbers are. Separate the proof’s assumptions and conclusion from the philosophical interpretation of its objects.",
+      "assumptions": [
+        "Use exactly the stated case givens: Claim: there exists an even integer greater than10."
+      ],
+      "inputs": {
+        "description": "Claim: there exists an even integer greater than10."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Choose12=2×6",
+          "reason": "This supplies an explicit even-integer witness."
+        },
+        {
+          "index": 2,
+          "expression": "12>10",
+          "reason": "The witness meets the remaining condition."
+        }
+      ],
+      "result": {
+        "conclusion": "The existence claim is constructively witnessed."
+      },
+      "interpretation": "Different standards of mathematical existence should be compared using their actual requirements.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The existence claim is constructively witnessed."
+      },
+      "limits": "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The card distinguishes philosophical claims from formal mathematical derivations.",
+        "Positions are introduced as broad questions, not exhaustive or uniform schools.",
+        "No argument here proves or disproves mind-independent mathematical existence."
+      ]
+    },
+    {
+      "id": "math:example:mathematical-platonism:case-5",
+      "title": "Model fit is not ontology",
+      "role": "original_guided_example",
+      "question": "Model fit is not ontology",
+      "setting": "A discussion group agrees on a small arithmetic proof but disagrees about what the numbers are. Separate the proof’s assumptions and conclusion from the philosophical interpretation of its objects.",
+      "assumptions": [
+        "Use exactly the stated case givens: A mathematical model matches three declared observations."
+      ],
+      "inputs": {
+        "description": "A mathematical model matches three declared observations."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "The agreement supports this model on those cases",
+          "reason": "Its empirical performance is bounded by the evidence."
+        },
+        {
+          "index": 2,
+          "expression": "It does not logically establish the mind-independent existence of every mathematical object",
+          "reason": "That wider conclusion needs an additional argument."
+        }
+      ],
+      "result": {
+        "conclusion": "Prediction success does not settle Platonism."
+      },
+      "interpretation": "Separate practical usefulness from the philosophical claim being debated.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Prediction success does not settle Platonism."
+      },
+      "limits": "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "The card distinguishes philosophical claims from formal mathematical derivations.",
+        "Positions are introduced as broad questions, not exhaustive or uniform schools.",
+        "No argument here proves or disproves mind-independent mathematical existence."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-mathematical-platonism-ontology",
+      "title": "Ontology",
+      "definition": "Questions about what exists and what kind of existence it has.",
+      "example": "Whether numbers exist independently of minds is an ontological question.",
+      "symbols": []
+    },
+    {
+      "id": "local-mathematical-platonism-formal-derivability",
+      "title": "Formal derivability",
+      "definition": "Being obtainable from stated axioms by stated inference rules.",
+      "example": "A proof establishes A entails P within its system.",
+      "symbols": []
+    },
+    {
+      "id": "local-mathematical-platonism-constructive-witness",
+      "title": "Constructive witness",
+      "definition": "An explicitly supplied object satisfying an existence claim.",
+      "example": "Twelve witnesses an even integer greater than ten.",
+      "symbols": []
+    },
+    {
+      "id": "local-mathematical-platonism-structural-viewpoint",
+      "title": "Structural viewpoint",
+      "definition": "Attention to relationships preserved across different presentations of a structure.",
+      "example": "Two relabeled group tables can be isomorphic.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:proof",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:relation",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:mathematical-platonism",
+    "renderer_id": "mathematical-platonism-visual-model",
+    "renderer_version": "1",
+    "model_id": "mathematical-platonism-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:mathematical-platonism:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Shared arithmetic",
+          "case-2": "Same structure, different labels",
+          "case-3": "Axioms specify a setting",
+          "case-4": "Witness versus a general claim",
+          "case-5": "Model fit is not ontology"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Does agreement about a theorem settle what mathematical objects are?",
+      "answer": "Mathematical Platonism is a philosophical position that mathematical objects exist independently of human minds and practices. Agreement about a proof need not settle that ontological claim. Formal, constructive, and structural approaches ask different questions about meaning and existence, and they need not form a single exhaustive opposition."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Shared arithmetic",
+      "mapping": "A theorem and an account of mathematical existence are distinct claims.",
+      "limitations": "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:mathematical-platonism:case-1"
+    },
+    {
+      "context": "Same structure, different labels",
+      "mapping": "Isomorphism does not by itself decide what the elements ultimately are.",
+      "limitations": "This introduction is not a verdict on Platonism or a complete history of philosophy of mathematics. A claim that a philosophical school accepts or rejects a particular doctrine needs textual source review.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:mathematical-platonism:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:mathematical-platonism"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

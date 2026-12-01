@@ -1,0 +1,378 @@
+/* Opt-in visual essay shell. Geometry and time remain owned by the story host. */
+.life-story-host[data-story-stage='spatial'] .life-camera {
+  display: block;
+  min-width: 0;
+  color: #25483d;
+  font-size: 14px;
+  font-weight: 600;
+}
+.life-story-host[data-story-stage='spatial'] .life-camera > span {
+  display: block;
+  color: #425e52;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.life-story-host[data-story-stage='spatial'] .life-reader {
+  display: none;
+}
+.life-story-host[data-story-stage='spatial'] .life-timeline-label {
+  display: none;
+}
+.life-story-host[data-story-stage='spatial'] .story-stage-scene .story-cue {
+  opacity: 0.82;
+}
+.life-story-host[data-story-stage='spatial']
+  .story-stage-scene
+  .story-cue[data-story-active='true'],
+.life-story-host[data-story-stage='spatial']
+  .story-stage-scene
+  .story-cue[data-semantic-active='true'] {
+  opacity: 1;
+}
+.life-story-host[data-story-stage='spatial'] {
+  --stage-ink: #eaf4ef;
+  --stage-muted: #b4cbd0;
+  margin-block: 12px 44px;
+}
+.life-story-host[data-story-stage='spatial'] .life-heading {
+  max-width: 860px;
+  margin-bottom: 24px;
+}
+.life-story-host[data-story-stage='spatial'] .life-heading h2 {
+  max-width: 22ch;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 10px 0 14px;
+}
+.life-story-host[data-story-stage='spatial'] .life-heading > p:last-child {
+  max-width: 66ch;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.life-story-host[data-story-stage='spatial'] .life-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+.life-story-host[data-story-stage='spatial'] .life-copy {
+  padding-top: 6px;
+  min-width: 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-context {
+  font-size: 15px;
+  line-height: 1.85;
+  max-width: 60ch;
+}
+.life-story-host[data-story-stage='spatial'] .life-question {
+  font-size: 22px;
+  line-height: 1.5;
+  margin: 22px 0;
+  padding-left: 16px;
+  border-left-color: #2b766d;
+}
+.life-story-host[data-story-stage='spatial'] .life-view {
+  top: 20px;
+}
+.life-story-host[data-story-stage='spatial'] .life-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #34505a;
+  border-radius: 22px;
+  background: #101f2b;
+  box-shadow: 0 20px 48px #102a2724;
+}
+.life-story-host[data-story-stage='spatial'] .life-stage-header {
+  order: 0;
+  align-items: baseline;
+  padding: 18px 22px 10px;
+  color: var(--stage-muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.life-story-host[data-story-stage='spatial'] .life-stage-header > span:first-child {
+  max-width: 75%;
+}
+.life-story-host[data-story-stage='spatial'] .life-stage-header .live-dot {
+  border-radius: 50%;
+}
+.life-story-host[data-story-stage='spatial'] .life-scene {
+  order: 1;
+  min-width: 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-scene > figure > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.life-story-host[data-story-stage='spatial'] .life-scene figcaption {
+  min-height: 0;
+  padding: 8px 22px 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--stage-muted);
+}
+.life-story-host[data-story-stage='spatial'] .life-readout {
+  order: 2;
+  padding: 16px 22px;
+  min-height: 72px;
+  font-size: 14px;
+  gap: 18px;
+  color: var(--stage-muted);
+}
+.life-story-host[data-story-stage='spatial'] .life-readout strong {
+  font-size: clamp(24px, 2vw, 30px);
+  min-inline-size: 7ch;
+  color: #ffcf88;
+}
+.life-story-host[data-story-stage='spatial'] .life-reading-hint {
+  order: 3;
+  font-size: 12px;
+}
+.life-story-host[data-story-stage='spatial'] .life-connection {
+  order: 4;
+  padding: 18px 22px;
+  border-top: 1px solid #ffffff1b;
+  background: #101f2b;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+.life-story-host[data-story-stage='spatial'] .life-connection :focus-visible {
+  outline-color: #a0e5ee;
+}
+.life-story-host[data-story-stage='spatial'] .life-step-context > span {
+  font-size: 11px;
+}
+.life-story-host[data-story-stage='spatial'] .life-step-context strong {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.life-story-host[data-story-stage='spatial'] .life-connection p {
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps {
+  margin-block: 18px;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps > li {
+  padding: 14px 0 14px 14px;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps > li.is-current {
+  border-inline-start-color: var(--story-focus);
+  background: #ffffff70;
+}
+.life-story-host[data-story-stage='spatial']
+  .life-steps
+  > li:not(.is-current)
+  > :is(p, .life-formula) {
+  display: none;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps > li > button {
+  min-height: 44px;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps button strong {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.life-story-host[data-story-stage='spatial'] .life-steps p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.life-story-host[data-story-stage='spatial'] .life-step-number {
+  padding: 8px;
+  min-width: 32px;
+  text-align: center;
+}
+.life-story-host[data-story-stage='spatial'] .life-formula {
+  font-size: 14px;
+  line-height: 1.9;
+}
+.life-story-host[data-story-stage='spatial'] .life-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+  padding: 20px 2px 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-controls .life-variable {
+  grid-column: auto;
+  grid-row: auto;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #25483d;
+}
+.life-story-host[data-story-stage='spatial'] .life-variable > span {
+  color: #0b6071;
+}
+.life-story-host[data-story-stage='spatial'] .life-controls input[type='range'] {
+  height: 36px;
+  margin: 8px 0 0;
+}
+.life-story-host[data-story-stage='spatial']
+  .life-controls
+  :is(.life-choice, .life-playback, .life-timeline-label, .life-hint, .life-actions) {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  margin: 0;
+}
+.life-story-host[data-story-stage='spatial'] .life-playback {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.life-story-host[data-story-stage='spatial'] .life-playback .button {
+  min-height: 44px;
+  font-size: 13px;
+  padding: 11px 17px;
+}
+.life-story-host[data-story-stage='spatial'] .life-hint {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #425e52;
+}
+.life-story-host[data-story-stage='spatial'] .life-actions {
+  gap: 12px 22px;
+}
+.life-story-host[data-story-stage='spatial'] .life-actions button {
+  min-height: 44px;
+  font-size: 13px;
+}
+.life-story-host[data-story-stage='spatial'] .life-step-nav button {
+  min-height: 44px;
+  font-size: 13px;
+}
+.life-story-host[data-story-stage='spatial'] .life-reader-counter {
+  font-size: 12px;
+}
+.life-story-host[data-story-stage='spatial'] .calculation-stage {
+  min-height: 92px;
+  padding: 12px;
+  gap: 8px;
+}
+.life-story-host[data-story-stage='spatial'] .calculation-stage-label {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.life-story-host[data-story-stage='spatial'] .calculation-expression {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.life-story-host[data-story-stage='spatial'] .calculation-trace {
+  min-height: 44px;
+  font-size: 12px;
+}
+.life-story-host[data-story-stage='spatial'] .life-work {
+  margin-top: 18px;
+}
+.life-story-host[data-story-stage='spatial'] .life-work .life-connection {
+  border-radius: 12px;
+  padding: 18px;
+}
+.life-story-host[data-story-stage='spatial'] .life-assumptions {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.life-story-host[data-story-stage='spatial'] :is(button, input, select, summary):focus-visible {
+  outline: 3px solid #2b766d;
+  outline-offset: 4px;
+}
+.life-story-host[data-story-stage='spatial']
+  .life-stage-wrap
+  :is(button, input, select, summary):focus-visible {
+  outline-color: #a0e5ee;
+}
+@media (max-width: 1000px) {
+  .life-story-host[data-story-stage='spatial'] .life-layout {
+    grid-template-columns: minmax(230px, 0.85fr) minmax(0, 1.35fr);
+    gap: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .life-story-host[data-story-stage='spatial'] .life-heading > p:last-child {
+    display: none;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-heading h2 {
+    font-size: clamp(28px, 7vw, 36px);
+    max-width: 24ch;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-view {
+    position: static;
+    order: -1;
+    width: 100%;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-copy {
+    width: 100%;
+    padding: 0;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-stage-wrap {
+    border-radius: 16px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-stage-header {
+    padding: 15px 16px 8px;
+    font-size: 10px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-stage-header > span:last-child {
+    font-size: 10px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-scene figcaption {
+    padding: 6px 16px 16px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-connection {
+    padding: 16px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-readout {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-reader .life-reader-body {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-reader .life-reader-formula {
+    font-size: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .life-story-host[data-story-stage='spatial'] .life-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .life-story-host[data-story-stage='spatial'] .calculation-stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .life-story-host[data-story-stage='spatial'] .calculation-stage {
+    min-height: 70px;
+  }
+  .life-story-host[data-story-stage='spatial'] .calculation-stage:not(:last-child)::after {
+    content: '↓';
+    right: 50%;
+    top: auto;
+    bottom: -15px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-step-nav {
+    gap: 6px;
+  }
+  .life-story-host[data-story-stage='spatial'] .life-step-nav button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .life-story-host[data-story-stage='spatial'] {
+    scroll-behavior: auto;
+  }
+  .life-story-host[data-story-stage='spatial'] * {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "slugs": [
+    "passive-membrane",
+    "synaptic-decay"
+  ],
+  "bindings": {
+    "passive-membrane": {
+      "t": [
+        "time"
+      ],
+      "τ": [
+        "tau"
+      ],
+      "V₀": [
+        "initial"
+      ],
+      "E": [
+        "rest"
+      ],
+      "q": [
+        "remainingFraction"
+      ],
+      "ΔV₀": [
+        "initialOffset"
+      ],
+      "ΔV(t)": [
+        "residual"
+      ],
+      "V(t)": [
+        "output"
+      ]
+    },
+    "synaptic-decay": {
+      "t": [
+        "time"
+      ],
+      "τ": [
+        "tau"
+      ],
+      "g₀": [
+        "initialConductance"
+      ],
+      "ΔE": [
+        "drivingDifference"
+      ],
+      "q": [
+        "remainingFraction"
+      ],
+      "g(t)": [
+        "conductance"
+      ],
+      "I(t)": [
+        "output"
+      ]
+    }
+  },
+  "ports": {
+    "passive-membrane": [
+      {
+        "id": "input:time",
+        "direction": "input",
+        "key": "time",
+        "label": "Elapsed time t",
+        "type": "elapsed-time",
+        "unit": "ms",
+        "description": "Elapsed time since the initial displacement. A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining."
+      },
+      {
+        "id": "input:tau",
+        "direction": "input",
+        "key": "tau",
+        "label": "Membrane time constant τ",
+        "type": "time-constant",
+        "unit": "ms",
+        "description": "Positive membrane time constant. A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining."
+      },
+      {
+        "id": "input:initial",
+        "direction": "input",
+        "key": "initial",
+        "label": "Initial voltage V₀",
+        "type": "membrane-voltage",
+        "unit": "mV",
+        "description": "Initial membrane voltage. A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining."
+      },
+      {
+        "id": "input:rest",
+        "direction": "input",
+        "key": "rest",
+        "label": "Resting voltage E",
+        "type": "membrane-voltage",
+        "unit": "mV",
+        "description": "Fixed resting membrane voltage. A teaching laboratory watches an ideal passive membrane after an initial voltage displacement. Time moves the voltage marker toward a fixed resting value; a second mark measures the signed displacement still remaining."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Membrane voltage V(t)",
+        "type": "membrane-voltage",
+        "unit": "mV",
+        "description": "After an initial displacement, a single passive membrane voltage approaches its fixed resting value exponentially. The time constant sets the duration that leaves a fraction exp(−1) of the signed displacement. The voltage stays between its starting and resting values. A signed residual describes which side of rest the membrane remains on."
+      }
+    ],
+    "synaptic-decay": [
+      {
+        "id": "input:time",
+        "direction": "input",
+        "key": "time",
+        "label": "Time after conductance peak t",
+        "type": "elapsed-time",
+        "unit": "ms",
+        "description": "Elapsed time after the conductance peak. A teaching laboratory holds a membrane voltage fixed while a stipulated synaptic conductance decays after its peak. The remaining conductance determines the current magnitude; the signed reversal-minus-held voltage sets its direction."
+      },
+      {
+        "id": "input:tau",
+        "direction": "input",
+        "key": "tau",
+        "label": "Synaptic decay time constant τ",
+        "type": "time-constant",
+        "unit": "ms",
+        "description": "Positive synaptic decay time constant. A teaching laboratory holds a membrane voltage fixed while a stipulated synaptic conductance decays after its peak. The remaining conductance determines the current magnitude; the signed reversal-minus-held voltage sets its direction."
+      },
+      {
+        "id": "input:initialConductance",
+        "direction": "input",
+        "key": "initialConductance",
+        "label": "Peak conductance g₀",
+        "type": "electrical-conductance",
+        "unit": "nS",
+        "description": "Stipulated peak synaptic conductance. A teaching laboratory holds a membrane voltage fixed while a stipulated synaptic conductance decays after its peak. The remaining conductance determines the current magnitude; the signed reversal-minus-held voltage sets its direction."
+      },
+      {
+        "id": "input:drivingDifference",
+        "direction": "input",
+        "key": "drivingDifference",
+        "label": "Reversal minus held voltage ΔE",
+        "type": "synaptic-driving-voltage",
+        "unit": "mV",
+        "description": "Reversal potential minus fixed held membrane voltage. A teaching laboratory holds a membrane voltage fixed while a stipulated synaptic conductance decays after its peak. The remaining conductance determines the current magnitude; the signed reversal-minus-held voltage sets its direction."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Inward-positive current I(t)",
+        "type": "inward-positive-current",
+        "unit": "pA",
+        "description": "An idealized single synaptic conductance decays exponentially after its stipulated peak. With membrane voltage held fixed, inward-positive current equals conductance times reversal potential minus held voltage. Conductance remains nonnegative; the driving difference sets current direction. The same nonzero conductance can therefore carry inward, outward or zero current."
+      }
+    ]
+  },
+  "atlasPlacements": {
+    "passive-membrane": [
+      "graphs-and-networks",
+      "physical-models"
+    ],
+    "synaptic-decay": [
+      "graphs-and-networks",
+      "physical-models"
+    ]
+  },
+  "learnerAnchors": {
+    "passive-membrane": {
+      "after": "membrane-potentials"
+    },
+    "synaptic-decay": {
+      "after": "synapses"
+    }
+  },
+  "bookMappings": {
+    "membrane-potentials": {
+      "cards": [
+        "passive-membrane"
+      ],
+      "scope_note": "Dedicated single passive-compartment zero-input relaxation, fixed rest and time constant; active conductances and spikes remain outside this bounded extension."
+    },
+    "synapses": {
+      "cards": [
+        "synaptic-decay"
+      ],
+      "scope_note": "Dedicated single-exponential conductance decay under fixed voltage clamp with an explicitly inward-positive current; rising phases, nonlinear channels, plasticity and firing are outside scope."
+    },
+    "neuron-models": {
+      "cards": [
+        "passive-membrane"
+      ],
+      "scope_note": "A dedicated one-compartment passive relaxation equation, not a complete neuron or spiking model."
+    }
+  }
+}

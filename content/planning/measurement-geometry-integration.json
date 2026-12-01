@@ -1,0 +1,153 @@
+{
+  "slugs": ["euclidean-distance", "metric-space", "polar-coordinate"],
+  "bindings": {
+    "euclidean-distance": {
+      "x_1": ["px"],
+      "y_1": ["py"],
+      "x_2": ["qx"],
+      "y_2": ["qy"],
+      "Δx": ["dx"],
+      "Δy": ["dy"],
+      "d": ["output"],
+      "P": ["px", "py"],
+      "Q": ["qx", "qy"]
+    },
+    "metric-space": {
+      "x": ["x"],
+      "y": ["y"],
+      "r": ["radius"],
+      "d": ["output"]
+    },
+    "polar-coordinate": {
+      "r": ["radius"],
+      "θ": ["angle"],
+      "x": ["output", "x"],
+      "y": ["y"]
+    }
+  },
+  "ports": {
+    "euclidean-distance": [
+      {
+        "id": "input:px",
+        "direction": "input",
+        "key": "px",
+        "label": "First location x₁",
+        "type": "real-scalar",
+        "unit": "m",
+        "description": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation."
+      },
+      {
+        "id": "input:py",
+        "direction": "input",
+        "key": "py",
+        "label": "First location y₁",
+        "type": "real-scalar",
+        "unit": "m",
+        "description": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation."
+      },
+      {
+        "id": "input:qx",
+        "direction": "input",
+        "key": "qx",
+        "label": "Second location x₂",
+        "type": "real-scalar",
+        "unit": "m",
+        "description": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation."
+      },
+      {
+        "id": "input:qy",
+        "direction": "input",
+        "key": "qy",
+        "label": "Second location y₂",
+        "type": "real-scalar",
+        "unit": "m",
+        "description": "A surveyor marks two locations on a flat floor. Move either location; the horizontal and vertical changes form the legs of a right triangle. Its diagonal measures the straight-line separation."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Straight-line separation d",
+        "type": "length",
+        "unit": "m",
+        "description": "Euclidean distance is the nonnegative straight-line separation of two points in a flat Cartesian plane. Subtract their coordinates, square the signed changes, add them, and take the nonnegative square root. Translating both endpoints equally leaves their separation unchanged."
+      }
+    ],
+    "metric-space": [
+      {
+        "id": "input:x",
+        "direction": "input",
+        "key": "x",
+        "label": "Location x",
+        "type": "real-scalar",
+        "unit": "m",
+        "description": "A floor-planning desk asks which locations are less than a radius away. Straight-line, axis-by-axis and maximum-coordinate distance give different answers on the same coordinate grid. Choose the rule before interpreting its neighborhood."
+      },
+      {
+        "id": "input:y",
+        "direction": "input",
+        "key": "y",
+        "label": "Location y",
+        "type": "real-scalar",
+        "unit": "m",
+        "description": "A floor-planning desk asks which locations are less than a radius away. Straight-line, axis-by-axis and maximum-coordinate distance give different answers on the same coordinate grid. Choose the rule before interpreting its neighborhood."
+      },
+      {
+        "id": "input:radius",
+        "direction": "input",
+        "key": "radius",
+        "label": "Open-ball radius r",
+        "type": "real-scalar",
+        "unit": "m",
+        "description": "A floor-planning desk asks which locations are less than a radius away. Straight-line, axis-by-axis and maximum-coordinate distance give different answers on the same coordinate grid. Choose the rule before interpreting its neighborhood."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Selected metric distance d",
+        "type": "metric-distance",
+        "unit": "m",
+        "description": "A metric is a nonnegative distance rule that vanishes exactly for identical points, is symmetric and satisfies the triangle inequality. Euclidean, Manhattan and maximum-coordinate distances are different metrics on the real plane. Their open balls are disk, diamond and square interiors. They induce the same usual topology despite different numerical distances. The live window illustrates these metrics on the full plane; finite examples do not prove the axioms for arbitrary spaces."
+      }
+    ],
+    "polar-coordinate": [
+      {
+        "id": "input:radius",
+        "direction": "input",
+        "key": "radius",
+        "label": "Arm radius r",
+        "type": "real-scalar",
+        "unit": "m",
+        "description": "A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle."
+      },
+      {
+        "id": "input:angle",
+        "direction": "input",
+        "key": "angle",
+        "label": "Signed angle θ",
+        "type": "real-scalar",
+        "unit": "rad",
+        "description": "A rotating inspection arm locates a point by its radius and signed angle. Its horizontal and vertical projections give Cartesian coordinates. Move the angle to follow the point around the same circle; change the radius to choose another circle."
+      },
+      {
+        "id": "output:output",
+        "direction": "output",
+        "key": "output",
+        "label": "Horizontal coordinate x",
+        "type": "length",
+        "unit": "m",
+        "description": "Polar coordinates describe a plane point by a nonnegative radius and an angle representative. Measured counterclockwise from the positive horizontal axis, its Cartesian coordinates are radius times cosine and radius times sine. This changes the coordinate description, not the point itself. Angles differing by a full turn describe the same direction. At zero radius every angle represents the origin, so an inverse angle is not unique."
+      },
+      {
+        "id": "output:y",
+        "direction": "output",
+        "key": "y",
+        "label": "Vertical coordinate y",
+        "type": "length",
+        "unit": "m",
+        "description": "The signed vertical coordinate in metres."
+      }
+    ]
+  }
+}

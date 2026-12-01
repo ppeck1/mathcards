@@ -6,7 +6,7 @@
   const hill={x:1,y:.5,a:-.5,b:-.25,c:4};
   const stories=freeze([
     {
-      id:'story:hill-chosen-bearing',slug:'directional-derivative',scene:'chosen-direction-on-hill',view:'spatial',unit:'m/m',title:'Choose which way to take the first step',eyebrow:'The same local hill · a chosen direction',
+      id:'story:hill-chosen-bearing',slug:'directional-derivative',scene:'chosen-direction-on-hill',presentation:{stage:'spatial',controlHint:'Turn the direction slider to move the bearing and surface slice together. The viewing angle changes the picture only.'},view:'spatial',unit:'m/m',title:'Choose which way to take the first step',eyebrow:'The same local hill · a chosen direction',
       summary:'Turn a horizontal direction at one fixed point and follow its two components into the initial height rate.',
       context:'Return to the constructed hill F(x,y)=4−0.5x²−0.25y² at (1,0.5). East, north and height use metres. A walking direction is measured counterclockwise from east: 0 degrees is east, 90 is north and 180 is west. We calculate an initial height rate, not the height change of a whole walk.',
       question:'At (1,0.5), what initial height change per metre does a westward direction give?',
@@ -26,7 +26,7 @@
       assumptions:['The hill is an original quadratic teaching sketch, not measured terrain or a walking-route recommendation.','Horizontal axes are perpendicular and equally scaled, with compatible metre units; quadratic coefficients have inverse-metre units.','The field is differentiable at the selected point, and the chosen direction has unit Euclidean length.','A directional derivative gives a local first-order rate. A finite walk requires reevaluating the field along the path.'],sourceRefs:['source:openstax:gradient-directional']
     },
     {
-      id:'story:hill-short-height-prediction',slug:'tangent-plane',scene:'nearby-height-and-plane',view:'spatial',unit:'m',title:'Estimate a nearby height, then check it',eyebrow:'The same local hill · a small displacement',
+      id:'story:hill-short-height-prediction',slug:'tangent-plane',scene:'nearby-height-and-plane',presentation:{stage:'spatial',controlHint:'Move the displacement slider and compare the predicted point with the actual surface. The viewing angle changes the picture only.'},view:'spatial',unit:'m',title:'Estimate a nearby height, then check it',eyebrow:'The same local hill · a small displacement',
       summary:'Use the height and two local slopes to make a nearby prediction, then show the actual height and signed error.',
       context:'A teaching survey sketch uses the same hill F(x,y)=4−0.5x²−0.25y². At base point (1,0.5), height is 3.4375 m and the eastward partial is −1 m/m. A small eastward move keeps the north coordinate fixed. The tangent plane gives a quick local prediction that we can check against the original formula.',
       question:'After moving 0.4 m east from (1,0.5), what height does the tangent plane predict, and how far is it from the actual model height?',
@@ -46,7 +46,7 @@
       assumptions:['This is a constructed smooth hill used for arithmetic and visualization, not a measured survey or navigation tool.','The coordinates and height use metres, while the quadratic coefficients have inverse-metre units.','The local linear approximation uses differentiability at the fixed base point. Both displacement coordinates remain finite offsets.','The exact error for this chosen family is a(Δx)²+b(Δy)². It shrinks quadratically as both offsets approach zero, and can cancel for some saddle directions.'],sourceRefs:['source:openstax:tangent-planes-linear-approximations']
     },
     {
-      id:'story:alignment-correction-size',slug:'gradient-descent',scene:'calibrated-alignment-cost',unit:'score units',title:'Choose the size of an alignment correction',eyebrow:'Two calibration settings · discrete gradient descent',
+      id:'story:alignment-correction-size',slug:'gradient-descent',presentation:{stage:'spatial',controlHint:'Change the learning rate to recompute four whole updates on the cost bowl. The viewing angle changes the picture only.'},scene:'calibrated-alignment-cost',unit:'score units',title:'Choose the size of an alignment correction',eyebrow:'Two calibration settings · discrete gradient descent',
       summary:'Change the learning rate and watch four actual adjustment steps find a smaller alignment score.',
       context:'Imagine a calibration tool with two normalized alignment errors x and y. This constructed score is C(x,y)=(x²+2y²)/2, starting at (2,1.5). Each update subtracts the selected learning rate times the current gradient. The displayed path contains exactly four updates; changing the learning rate recalculates that whole discrete path.',
       question:'How does changing the learning rate move four gradient-descent updates and change the remaining score?',

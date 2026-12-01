@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "sourceRecords": [
+    {
+      "id": "source:strategy:yale-mixed",
+      "title": "Yale ECON 159 · Lecture 9 and mixed strategies handout",
+      "url": "https://oyc.yale.edu/sites/default/files/mixed_strategies_handout_0_0.pdf",
+      "kind": "primary-reference",
+      "verification": "Primary teaching source checked in this session; original examples and derivations require independent human review.",
+      "locator": "Ben Polak, October 4 2007. Expected-payoff averages and indifference among supported best-response actions.",
+      "rights": "Brief factual paraphrase; no handout text, diagrams, transcript or media reproduced."
+    },
+    {
+      "id": "source:strategy:mit-repeated",
+      "title": "MIT 14.15 · Alexander Wolitzky, Lecture 19: Repeated games",
+      "url": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec19.pdf",
+      "kind": "primary-reference",
+      "verification": "Primary teaching source checked in this session; no claim that the original sandbox payoff numbers occur in that source.",
+      "locator": "PDFpages 5–8: history-dependent simultaneous choices, discounting, and the difference between known finite horizons and continuing play.",
+      "rights": "Original explanatory prose; no exercise or diagram reproduced."
+    },
+    {
+      "id": "source:strategy:axelrod-hamilton",
+      "title": "Axelrod and Hamilton · The Evolution of Cooperation,1981",
+      "url": "https://websites.umich.edu/~axe/research/Axelrod%20and%20Hamilton%20EC%201981.pdf",
+      "kind": "primary-reference",
+      "verification": "Primary article checked in this session for the tit-for-tat rule, not used as empirical validation of the garden model.",
+      "locator": "Printedpage 1393: cooperate first, then follow the opponent’s previous move; repeated payoff weights.",
+      "rights": "Brief original paraphrase; no article text or figures reproduced."
+    },
+    {
+      "id": "source:strategy:opponent-trigger",
+      "title": "Powers, Shoham and Vu · A general criterion and an algorithmic framework for learning in multi-agent systems,2006",
+      "url": "https://ai.stanford.edu/~shoham/www%20papers/Criteria_Journal_20060407.pdf",
+      "kind": "primary-reference",
+      "verification": "Primary paper checked in this session for the opponent-trigger response convention.",
+      "locator": "Printedpage 9, PDFindex 8: an opponent cooperates until the agent defects once, then defects forever. This supports the declared opponent-only variant.",
+      "rights": "Brief factual paraphrase only."
+    },
+    {
+      "id": "source:strategy:original-mixed",
+      "title": "Original mixed-strategy training game",
+      "url": "",
+      "kind": "original-derivation",
+      "verification": "Original stipulated model with independent numerical fixtures; independent mathematical and teaching review pending.",
+      "locator": "content/cards/mixed-strategies.json; src/strategic-games.js. Original game matrix, worked stories, formulas and code-native visuals.",
+      "rights": "Original work; no copied media or transcript."
+    },
+    {
+      "id": "source:strategy:original-repeated",
+      "title": "Original repeated garden-work game",
+      "url": "",
+      "kind": "original-derivation",
+      "verification": "Original stipulated model with independent numerical fixtures; independent mathematical and teaching review pending.",
+      "locator": "content/cards/repeated-games.json; src/strategic-games.js. Original game matrix, worked stories, formulas and code-native visuals.",
+      "rights": "Original work; no copied media or transcript."
+    }
+  ]
+}

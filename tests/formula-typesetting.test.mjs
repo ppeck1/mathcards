@@ -16,7 +16,7 @@ test('every canonical headline is deterministically compiled to annotated native
  assert.equal(data.formatVersion,1);assert.deepEqual(data.compiler,{name:'Temml',version:'0.13.5'});
  assert.deepEqual(Object.keys(data.bySlug).sort(),cards.map(card=>card.slug).sort());
  assert.deepEqual(Compiler.compile([...cards].reverse()),data);
- for(const card of cards){const markup=data.bySlug[card.slug];assert.match(markup,/^<math [^>]*xmlns="http:\/\/www\.w3\.org\/1998\/Math\/MathML"/);assert.match(markup,/<mi[ >]/,card.slug+' has structured mathematical identifiers');const annotation=markup.match(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/)?.[1];assert.equal(decode(annotation),card.definition.formal_latex,card.slug);assert.doesNotMatch(markup,/tml-error|<script|<iframe|<img/i);}
+ for(const card of cards){const markup=data.bySlug[card.slug];assert.match(markup,/^<math [^>]*xmlns="http:\/\/www\.w3\.org\/1998\/Math\/MathML"/);assert.match(markup,card.interactive?.mode==='guided'?/<m(?:i|n|o|text)[ >]/:/<mi[ >]/,card.slug+' has structured mathematics or an explicit conceptual statement');const annotation=markup.match(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/)?.[1];assert.equal(decode(annotation),card.definition.formal_latex,card.slug);assert.doesNotMatch(markup,/tml-error|<script|<iframe|<img/i);}
 });
 
 test('fractions, indices, sums, matrices and quantifiers retain mathematical structure',()=>{
@@ -26,6 +26,14 @@ test('fractions, indices, sums, matrices and quantifiers retain mathematical str
  assert.match(data.bySlug['matrix-linear-map'],/<mtable>/);
  assert.match(data.bySlug['quantifier-scope'],/<m[io][^>]*>∀<\/m[io]>/);
  assert.match(data.bySlug['joint-distribution'],/<msub>/);assert.doesNotMatch(data.bySlug['joint-distribution'],/<mtext>p_X\(x\)<\/mtext>/);
+});
+
+test('quantitative worked expressions use the same prepared native mathematics as guided cards',()=>{
+ const fixture={slug:'quantitative-example',definition:{formal_latex:'y=\\sqrt{x}'},interactive:{mode:'quantitative'},grammar:{symbols:[{token:'\\delta'}]},properties:[{derivation:'\\frac{a}{b}=c'}],examples:[{steps:[{expression:'\\sqrt{4}=2'}],result:{exact:'\\frac{1}{2}'}}]};
+ const compiled=Compiler.compile([fixture]);
+ for(const tex of ['y=\\sqrt{x}','\\delta','\\frac{a}{b}=c','\\sqrt{4}=2','\\frac{1}{2}'])assert.match(compiled.byExpression[tex],/^<math /,tex);
+ const bad={...fixture,examples:[{steps:[{expression:'\\unknowncommand{x}'}],result:{exact:'1'}}]};
+ assert.throws(()=>Compiler.compile([bad]),/Cannot typeset quantitative-example/);
 });
 
 test('bad definitions fail the build with the card identity instead of a red text fallback',()=>{

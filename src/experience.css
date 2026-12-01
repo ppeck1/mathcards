@@ -124,7 +124,7 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 .card-layout > div { min-width: 0; }
 .outline { gap: 7px; }
 .outline a { font-size: 11px; padding: 10px 12px; border-left: 2px solid #dce2d8; }
-.outline a:first-child, .outline a.active, .outline a[aria-current="true"] { color: #2b6e4b; border-color: #619753; font-weight: 650; background: linear-gradient(90deg, #e7eedf, transparent); }
+.outline a[aria-current="location"] { color: #2b6e4b; border-color: #619753; font-weight: 650; background: linear-gradient(90deg, #e7eedf, transparent); }
 .panel { border-color: #d6dfcf; box-shadow: 0 5px 22px #17272a04; }
 .lab-header { padding: 18px 22px; gap: 12px; }
 .lab-title { display: flex; flex-wrap: wrap; gap: 8px 13px; align-items: center; min-width: 0; }
@@ -143,7 +143,7 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 .visualization-frame { margin: 0; }
 .visualization-frame .visual-scene { display: block; width: 100%; height: auto; }
 .visual-stage > .visual-scene, .visual-stage > svg { width: 100%; height: auto; display: block; }
-.visual-stage .visual-scene { aspect-ratio: 1.9; }
+.visual-stage .visual-scene { aspect-ratio: auto; }
 .visual-stage > p { padding: 30px; color: #c0cfc9; font-size: 12px; line-height: 1.8; }
 .visual-caption { padding: 0 18px 15px; color: #aabdb5; font-size: 10px; line-height: 1.7; margin: -4px 0 0; }
 .visual-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0 18px 15px; font-size: 9px; color: #a4b8b0; line-height: 1.7; }
@@ -273,7 +273,7 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
   .card-layout { display: block; }
   .outline { position: static; flex-direction: row; flex-wrap: wrap; padding: 0 0 19px; gap: 6px; }
   .outline a { border: 1px solid var(--line); border-radius: 6px; font-size: 10px; padding: 7px 10px; }
-  .outline a:first-child, .outline a.active, .outline a[aria-current="true"] { background: #e7eedf; border-color: #bed0ae; }
+  .outline a[aria-current="location"] { background: #e7eedf; border-color: #bed0ae; }
   .work-panels { gap: 16px; }
   .work-panel .lab-visual { padding: 15px; }
   .work-panel .lab-header { padding: 14px 15px; }
@@ -445,3 +445,7 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 .hero-footnote, .hero-copy > p.hero-support, .section-label .eyebrow { font-size: 11px; color: #4d6349; }
 .demo-kicker, .demo-kicker span, .demo-footer, .demo-footer a { font-size: 11px; }
 .demo-kicker span:first-child, .demo-footer { color: #b9c9c2; }
+
+/* A route may replace the focused content; its heading is the fallback target. */
+#main h1[tabindex="-1"]:focus { outline: 3px solid #477d5b; outline-offset: 4px; border-radius: 2px; }
+@media (forced-colors: active) { #main h1[tabindex="-1"]:focus { outline-color: Highlight; } }

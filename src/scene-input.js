@@ -38,16 +38,17 @@
     if (!valid(spec) || !Number.isFinite(value)) return null;
     if (key === 'Home') return spec.min;
     if (key === 'End') return spec.max;
-    const direction = {ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[key];
+    const direction = {ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:1,PageDown:-1}[key];
     if (!direction) return null;
-    return snap(value + direction * (spec.step || (spec.max-spec.min)/100) * (shift ? 10 : 1), spec);
+    const largeStep = shift || key === 'PageUp' || key === 'PageDown';
+    return snap(value + direction * (spec.step || (spec.max-spec.min)/100) * (largeStep ? 10 : 1), spec);
   }
   function bind(stage, options) {
     let active = null, pending = null, frame = null;
     const request = options.requestFrame || (callback => requestAnimationFrame(callback));
     const cancel = options.cancelFrame || (id => cancelAnimationFrame(id));
     function specification(handle) {
-      return {key:handle.dataset.dragParam, min:Number(handle.dataset.dragMin), max:Number(handle.dataset.dragMax), x0:Number(handle.dataset.dragX0), x1:Number(handle.dataset.dragX1), step:Number(handle.dataset.dragStep)||.01, mode:handle.dataset.dragMode||'absolute'};
+      return {key:handle.dataset.dragParam, min:Number(handle.dataset.dragMin), max:Number(handle.dataset.dragMax), x0:Number(handle.dataset.dragX0), x1:Number(handle.dataset.dragX1), step:handle.dataset.dragStep === undefined ? .01 : Number(handle.dataset.dragStep), mode:handle.dataset.dragMode||'absolute'};
     }
     function sceneX(event) {
       const svg=stage.querySelector('svg'), matrix=svg?.getScreenCTM();
@@ -89,10 +90,16 @@
       active=null;delete stage.dataset.dragging;options.onEnd?.({source:'pointer'});
     };
     const keyboard=event=>{
+      // Leave browser, assistive-technology, and composition shortcuts alone.
+      if(event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
       const handle=event.target.closest?.('[data-drag-param]');if(!handle||!stage.contains(handle))return;
-      const spec=specification(handle), value=keyValue(spec,options.getValue(spec.key),event.key,event.shiftKey);
+      if(handle.getAttribute?.('aria-disabled')==='true')return;
+      const spec=specification(handle), current=options.getValue(spec.key), value=keyValue(spec,current,event.key,event.shiftKey);
       if(value===null)return;
-      event.preventDefault();options.onStart?.({source:'keyboard'});options.onChange(spec.key,value,{source:'keyboard'});options.onEnd?.({source:'keyboard'});
+      event.preventDefault();
+      // Consume a slider key at its endpoint without pausing or rewriting state.
+      if(value===current)return;
+      options.onStart?.({source:'keyboard'});options.onChange(spec.key,value,{source:'keyboard'});options.onEnd?.({source:'keyboard'});
     };
     stage.addEventListener('pointerdown',start);stage.addEventListener('pointermove',update);
     stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);stage.addEventListener('keydown',keyboard);

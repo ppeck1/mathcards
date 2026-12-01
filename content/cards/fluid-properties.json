@@ -1,0 +1,645 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:fluid-properties",
+  "slug": "fluid-properties",
+  "type": "concept",
+  "title": "Fluid properties",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "fluid properties"
+  ],
+  "branches": [
+    "thermodynamics"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "How does one local fluid property connect pressure to volume change?",
+  "meaning": "Fluid properties describe a state and its responses to controlled changes. Isothermal compressibility measures the fractional volume response to pressure at fixed temperature; a first-order expansion gives a local small-compression model rather than a complete equation of state.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:ideal-gas",
+      "math:concept:derivative"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A fictional one-liter fluid state has a supplied local compressibility. The reader converts a pressure increment into a dimensionless compression and then a volume shift.",
+    "formal_latex": "\\kappa_T=-\\frac1V\\left(\\frac{\\partial V}{\\partial p}\\right)_T,\\qquad V\\approx V_0\\cdot(1-\\kappa_T\\Delta p)",
+    "signature": {
+      "\\kappa_T": "local isothermal compressibility",
+      "V": "volume after the small pressure change",
+      "V_0": "reference volume",
+      "p": "pressure",
+      "\\Delta p": "pressure increment",
+      "T": "fixed absolute temperature"
+    },
+    "conditions": [
+      "Fixed temperature, one phase and a sufficiently small pressure change.",
+      "Compressibility is treated as locally constant in the first-order approximation.",
+      "The assigned positive coefficient is hypothetical property information."
+    ],
+    "domain_notes": "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:fluid-properties"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Fluid properties",
+    "expression_latex": "\\kappa_T=-\\frac1V\\left(\\frac{\\partial V}{\\partial p}\\right)_T,\\qquad V\\approx V_0\\cdot(1-\\kappa_T\\Delta p)",
+    "formation_rule": "Fluid properties describe a state and its responses to controlled changes. Isothermal compressibility measures the fractional volume response to pressure at fixed temperature; a first-order expansion gives a local small-compression model rather than a complete equation of state.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\kappa_T",
+        "role": "local isothermal compressibility",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "V",
+        "role": "volume after the small pressure change",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "V_0",
+        "role": "reference volume",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "p",
+        "role": "pressure",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\Delta p",
+        "role": "pressure increment",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "T",
+        "role": "fixed absolute temperature",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:fluid-properties:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "\\kappa_T=-\\frac1V\\left(\\frac{\\partial V}{\\partial p}\\right)_T,\\qquad V\\approx V_0\\cdot(1-\\kappa_T\\Delta p)",
+          "scope_ref": "scope:fluid-properties"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:fluid-properties",
+          "kind": "guidedConcept",
+          "domain_condition": "Fixed temperature, one phase and a sufficiently small pressure change. Compressibility is treated as locally constant in the first-order approximation. The assigned positive coefficient is hypothetical property information."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "offline author-derived; source verification pending"
+  },
+  "properties": [
+    {
+      "claim": "The derivative holds temperature constant.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Fixed temperature, one phase and a sufficiently small pressure change. Compressibility is treated as locally constant in the first-order approximation. The assigned positive coefficient is hypothetical property information.",
+      "derivation": "(\\partial V/\\partial p)_T"
+    },
+    {
+      "claim": "Compressibility gives a dimensionless local fractional change.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Fixed temperature, one phase and a sufficiently small pressure change. Compressibility is treated as locally constant in the first-order approximation. The assigned positive coefficient is hypothetical property information.",
+      "derivation": "\\Delta V/V_0\\approx-\\kappa_T\\Delta p"
+    },
+    {
+      "claim": "Add the small volume change to the reference state.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Fixed temperature, one phase and a sufficiently small pressure change. Compressibility is treated as locally constant in the first-order approximation. The assigned positive coefficient is hypothetical property information.",
+      "derivation": "V\\approx V_0\\cdot(1-\\kappa_T\\Delta p)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:fluid-properties:case-1",
+      "title": "Pressure increase 0 MPa",
+      "role": "original_guided_example",
+      "question": "Pressure increase 0 MPa",
+      "setting": "A fictional one-liter fluid state has a supplied local compressibility. The reader converts a pressure increment into a dimensionless compression and then a volume shift.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical small-compression isothermal model V≈V₀·(1−κₜΔp), V₀=1 L, κₜ=0.0005 MPa⁻¹, Δp=0 MPa."
+      ],
+      "inputs": {
+        "description": "Hypothetical small-compression isothermal model V≈V₀·(1−κₜΔp), V₀=1 L, κₜ=0.0005 MPa⁻¹, Δp=0 MPa."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\kappa_T\\Delta p=0.0005(0)=0",
+          "reason": "Form the small dimensionless fractional compression."
+        },
+        {
+          "index": 2,
+          "expression": "V\\approx1(1-0)=1",
+          "reason": "Apply the first-order volume change using the reference volume in liters."
+        }
+      ],
+      "result": {
+        "conclusion": "Approximate volume 1 L."
+      },
+      "interpretation": "Positive compressibility produces decreasing volume as pressure rises. The approximation is declared only while the fractional change remains small.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Approximate volume 1 L."
+      },
+      "limits": "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Fixed temperature, one phase and a sufficiently small pressure change.",
+        "Compressibility is treated as locally constant in the first-order approximation.",
+        "The assigned positive coefficient is hypothetical property information."
+      ]
+    },
+    {
+      "id": "math:example:fluid-properties:case-2",
+      "title": "Pressure increase 10 MPa",
+      "role": "original_guided_example",
+      "question": "Pressure increase 10 MPa",
+      "setting": "A fictional one-liter fluid state has a supplied local compressibility. The reader converts a pressure increment into a dimensionless compression and then a volume shift.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical small-compression isothermal model V≈V₀·(1−κₜΔp), V₀=1 L, κₜ=0.0005 MPa⁻¹, Δp=10 MPa."
+      ],
+      "inputs": {
+        "description": "Hypothetical small-compression isothermal model V≈V₀·(1−κₜΔp), V₀=1 L, κₜ=0.0005 MPa⁻¹, Δp=10 MPa."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\kappa_T\\Delta p=0.0005(10)=0.005",
+          "reason": "Form the small dimensionless fractional compression."
+        },
+        {
+          "index": 2,
+          "expression": "V\\approx1(1-0.005)=0.995",
+          "reason": "Apply the first-order volume change using the reference volume in liters."
+        }
+      ],
+      "result": {
+        "conclusion": "Approximate volume 0.995 L."
+      },
+      "interpretation": "Positive compressibility produces decreasing volume as pressure rises. The approximation is declared only while the fractional change remains small.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Approximate volume 0.995 L."
+      },
+      "limits": "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Fixed temperature, one phase and a sufficiently small pressure change.",
+        "Compressibility is treated as locally constant in the first-order approximation.",
+        "The assigned positive coefficient is hypothetical property information."
+      ]
+    },
+    {
+      "id": "math:example:fluid-properties:case-3",
+      "title": "Pressure increase 20 MPa",
+      "role": "original_guided_example",
+      "question": "Pressure increase 20 MPa",
+      "setting": "A fictional one-liter fluid state has a supplied local compressibility. The reader converts a pressure increment into a dimensionless compression and then a volume shift.",
+      "assumptions": [
+        "Use exactly the stated case givens: Hypothetical small-compression isothermal model V≈V₀·(1−κₜΔp), V₀=1 L, κₜ=0.0005 MPa⁻¹, Δp=20 MPa."
+      ],
+      "inputs": {
+        "description": "Hypothetical small-compression isothermal model V≈V₀·(1−κₜΔp), V₀=1 L, κₜ=0.0005 MPa⁻¹, Δp=20 MPa."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\kappa_T\\Delta p=0.0005(20)=0.01",
+          "reason": "Form the small dimensionless fractional compression."
+        },
+        {
+          "index": 2,
+          "expression": "V\\approx1(1-0.01)=0.99",
+          "reason": "Apply the first-order volume change using the reference volume in liters."
+        }
+      ],
+      "result": {
+        "conclusion": "Approximate volume 0.99 L."
+      },
+      "interpretation": "Positive compressibility produces decreasing volume as pressure rises. The approximation is declared only while the fractional change remains small.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Approximate volume 0.99 L."
+      },
+      "limits": "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Fixed temperature, one phase and a sufficiently small pressure change.",
+        "Compressibility is treated as locally constant in the first-order approximation.",
+        "The assigned positive coefficient is hypothetical property information."
+      ]
+    },
+    {
+      "id": "math:example:fluid-properties:case-4",
+      "title": "Infer a small pressure increment",
+      "role": "original_guided_example",
+      "question": "Infer a small pressure increment",
+      "setting": "A fictional one-liter fluid state has a supplied local compressibility. The reader converts a pressure increment into a dimensionless compression and then a volume shift.",
+      "assumptions": [
+        "Use exactly the stated case givens: Assigned isothermal model has V₀=1 L, V=0.99 L, κₜ=0.0005 MPa⁻¹."
+      ],
+      "inputs": {
+        "description": "Assigned isothermal model has V₀=1 L, V=0.99 L, κₜ=0.0005 MPa⁻¹."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1-V/V_0=1-0.99=0.01",
+          "reason": "Recover the small dimensionless compression."
+        },
+        {
+          "index": 2,
+          "expression": "\\Delta p\\approx0.01/0.0005=20",
+          "reason": "Invert the local first-order relation."
+        }
+      ],
+      "result": {
+        "conclusion": "Approximate pressure increase 20 MPa in the assigned model."
+      },
+      "interpretation": "The inferred compression is one percent; this arithmetic inherits the locally constant compressibility assumption.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Approximate pressure increase 20 MPa in the assigned model."
+      },
+      "limits": "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Fixed temperature, one phase and a sufficiently small pressure change.",
+        "Compressibility is treated as locally constant in the first-order approximation.",
+        "The assigned positive coefficient is hypothetical property information."
+      ]
+    },
+    {
+      "id": "math:example:fluid-properties:case-5",
+      "title": "A large extrapolation breaks the volume model",
+      "role": "original_guided_example",
+      "question": "A large extrapolation breaks the volume model",
+      "setting": "A fictional one-liter fluid state has a supplied local compressibility. The reader converts a pressure increment into a dimensionless compression and then a volume shift.",
+      "assumptions": [
+        "Use exactly the stated case givens: Try the first-order expression with V₀=1 L, κₜ=0.0005 MPa⁻¹ and Δp=3000 MPa, far beyond its small-change premise."
+      ],
+      "inputs": {
+        "description": "Try the first-order expression with V₀=1 L, κₜ=0.0005 MPa⁻¹ and Δp=3000 MPa, far beyond its small-change premise."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\kappa_T\\Delta p=0.0005(3000)=1.5",
+          "reason": "The supposed small correction is larger than one."
+        },
+        {
+          "index": 2,
+          "expression": "V_{\\mathrm{formal}}=1(1-1.5)=-0.5\\ \\mathrm L",
+          "reason": "The extrapolated expression even produces an impossible volume."
+        }
+      ],
+      "result": {
+        "conclusion": "The first-order approximation is invalid for this proposed increment."
+      },
+      "interpretation": "An algebraic negative volume is a failed model extrapolation, not an exotic fluid property.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "The first-order approximation is invalid for this proposed increment."
+      },
+      "limits": "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Fixed temperature, one phase and a sufficiently small pressure change.",
+        "Compressibility is treated as locally constant in the first-order approximation.",
+        "The assigned positive coefficient is hypothetical property information."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-fluid-properties-isothermal-compressibility",
+      "title": "Isothermal compressibility",
+      "definition": "The negative fractional volume derivative with respect to pressure at fixed temperature.",
+      "example": "A coefficient 0.0005 MPa⁻¹ gives an approximate 0.5% compression for a 10 MPa increase.",
+      "symbols": []
+    },
+    {
+      "id": "local-fluid-properties-local-property",
+      "title": "Local response property",
+      "definition": "A derivative describing response around a specified thermodynamic state.",
+      "example": "One compressibility value is not a full fluid equation of state.",
+      "symbols": []
+    },
+    {
+      "id": "local-fluid-properties-first-order-volume",
+      "title": "First-order volume approximation",
+      "definition": "A linearized volume change retaining only the term proportional to a small pressure increment.",
+      "example": "V≈V₀·(1−κₜΔp) is used only for small κₜΔp.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:ideal-gas",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:derivative",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:fluid-properties",
+    "renderer_id": "fluid-properties-visual-model",
+    "renderer_version": "1",
+    "model_id": "fluid-properties-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:fluid-properties:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "Pressure increase 0 MPa",
+          "case-2": "Pressure increase 10 MPa",
+          "case-3": "Pressure increase 20 MPa",
+          "case-4": "Infer a small pressure increment",
+          "case-5": "A large extrapolation breaks the volume model"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "How does one local fluid property connect pressure to volume change?",
+      "answer": "Fluid properties describe a state and its responses to controlled changes. Isothermal compressibility measures the fractional volume response to pressure at fixed temperature; a first-order expansion gives a local small-compression model rather than a complete equation of state."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "Pressure increase 0 MPa",
+      "mapping": "Positive compressibility produces decreasing volume as pressure rises. The approximation is declared only while the fractional change remains small.",
+      "limitations": "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:fluid-properties:case-1"
+    },
+    {
+      "context": "Pressure increase 10 MPa",
+      "mapping": "Positive compressibility produces decreasing volume as pressure rises. The approximation is declared only while the fractional change remains small.",
+      "limitations": "The model does not establish a valid high-pressure equation of state, phase stability or actual vessel behavior.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:fluid-properties:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:fluid-properties"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

@@ -1,0 +1,1319 @@
+---
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:vector-space", "id": "math:concept:vector-space", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:vector-space", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "520c789d6f22127b11f24139cc3da91005a79e76ee624b973ad9decc4bd01d98"}, "purpose": "A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "520c789d6f22127b11f24139cc3da91005a79e76ee624b973ad9decc4bd01d98", "status": "draft", "title": "Vector spaces: vectors and polynomials", "topics": ["mathematics", "linear-algebra", "geometry", "vector space"], "type": "reference", "updated": "2026-11-11T00:00:00Z", "version": "0.1.0-draft"}
+---
+
+# Vector spaces: vectors and polynomials
+
+Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
+
+Definition unit math:concept:vector-space; revision 0.1.0-draft. Setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions. Expression: $c_0=a+b,\quad c_1=a-b,\quad p(z)=c_0+c_1z,\quad L_z(w)=w_1+zw_2$. Conditions required for a defined value (a case may test their violation): The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window. The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function. The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector. Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation. Scope: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+
+## Schema Version
+
+0.1.0
+
+## Id
+
+math:concept:vector-space
+
+## Slug
+
+vector-space
+
+## Type
+
+concept
+
+## Title
+
+Vector spaces: vectors and polynomials
+
+## Revision
+
+0.1.0-draft
+
+## Publication Status
+
+draft
+
+## Updated
+
+2026-11-11T00:00:00Z
+
+## Review
+
+- mathematics: Original derivation; independent review pending
+- history: No sources browsed or priority claims made
+- interaction: Implemented quantitative model with independent reference fixtures; device review pending
+
+## Source Policy
+
+Original offline mathematical construction. Finite examples and independent arithmetic fixtures do not certify general theories or establish historical or book-page claims.
+
+## Aliases
+
+- vector space
+
+## Branches
+
+- linear-algebra
+- geometry
+
+## Expressive Job
+
+- evaluate
+- visualize
+- compare
+
+## Purpose
+
+A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.
+
+## Meaning
+
+A real vector space is a nonempty set with addition and real scalar multiplication. Addition forms an abelian group: it is closed, associative and commutative, with a zero vector and additive inverses. Scalar multiplication is closed, has identity one, is associative with scalar products, and distributes over vector addition and scalar addition. R² and the space P₁ of polynomials of degree at most one satisfy these rules. A positive quadrant is not a vector space over all real scalars. The live model combines two basis vectors or basis functions and reads a chosen linear functional; it does not claim its bounded control box is the whole space.
+
+## Prerequisites
+
+- required:
+  []
+- helpful:
+  - math:concept:vector
+  - math:concept:linear-combination
+  - math:concept:function
+- depth:
+  []
+
+## Definition
+
+- setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.
+- formal latex: c_0=a+b,\quad c_1=a-b,\quad p(z)=c_0+c_1z,\quad L_z(w)=w_1+zw_2
+- signature:
+  - a: First real basis weight
+  - b: Second real basis weight
+  - z: Chosen probe or evaluation input
+  - c 0: Constant coefficient / first coordinate
+  - c 1: Linear coefficient / second coordinate
+  - L z(w): Chosen linear functional value
+  - p(z): Evaluation of the polynomial at the selected input
+- conditions:
+  - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+  - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+  - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+  - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+- domain notes: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+- proof status: Definition and original bounded derivations. Finite fixtures are not a proof for arbitrary objects.
+- source refs:
+  - source:essential-space:vector-space
+
+## Grammar
+
+- pronunciation: Vector spaces: vectors and polynomials
+- expression latex: c_0=a+b,\quad c_1=a-b,\quad p(z)=c_0+c_1z,\quad L_z(w)=w_1+zw_2
+- formation rule: A real vector space is a nonempty set with addition and real scalar multiplication. Addition forms an abelian group: it is closed, associative and commutative, with a zero vector and additive inverses. Scalar multiplication is closed, has identity one, is associative with scalar products, and distributes over vector addition and scalar addition. R² and the space P₁ of polynomials of degree at most one satisfy these rules. A positive quadrant is not a vector space over all real scalars. The live model combines two basis vectors or basis functions and reads a chosen linear functional; it does not claim its bounded control box is the whole space.
+- precedence: Use the declared representation, grouping, units and graph conventions before evaluation.
+- symbols:
+  - Item:
+    - token: a
+    - role: First real basis weight
+    - type: Declared model input or measured mathematical result
+  - Item:
+    - token: b
+    - role: Second real basis weight
+    - type: Declared model input or measured mathematical result
+  - Item:
+    - token: z
+    - role: Chosen probe or evaluation input
+    - type: Declared model input or measured mathematical result
+  - Item:
+    - token: c_0
+    - role: Constant coefficient / first coordinate
+    - type: Declared model input or measured mathematical result
+  - Item:
+    - token: c_1
+    - role: Linear coefficient / second coordinate
+    - type: Declared model input or measured mathematical result
+  - Item:
+    - token: L_z(w)
+    - role: Chosen linear functional value
+    - type: Declared model input or measured mathematical result
+  - Item:
+    - token: p(z)
+    - role: Evaluation of the polynomial at the selected input
+    - type: Declared model input or measured mathematical result
+- ast:
+  - id: ast:vector-space:expression
+  - root: n:output
+  - nodes:
+    - Item:
+      - id: n:model
+      - kind: variable
+      - type: Declared model input
+      - symbol: model
+      - scope ref: scope:vector-space
+    - Item:
+      - id: n:a
+      - kind: variable
+      - type: Declared model input
+      - symbol: a
+      - scope ref: scope:vector-space
+    - Item:
+      - id: n:b
+      - kind: variable
+      - type: Declared model input
+      - symbol: b
+      - scope ref: scope:vector-space
+    - Item:
+      - id: n:sample
+      - kind: variable
+      - type: Declared model input
+      - symbol: sample
+      - scope ref: scope:vector-space
+    - Item:
+      - id: n:rule
+      - kind: functionRef
+      - type: Bounded mathematical relation
+      - ref: c_0=a+b,\quad c_1=a-b,\quad p(z)=c_0+c_1z,\quad L_z(w)=w_1+zw_2
+    - Item:
+      - id: n:partial-0
+      - kind: apply
+      - type: Declared model result
+      - function: n:rule
+      - argument: n:model
+    - Item:
+      - id: n:partial-1
+      - kind: apply
+      - type: Declared model result
+      - function: n:partial-0
+      - argument: n:a
+    - Item:
+      - id: n:partial-2
+      - kind: apply
+      - type: Declared model result
+      - function: n:partial-1
+      - argument: n:b
+    - Item:
+      - id: n:output
+      - kind: apply
+      - type: Declared model result
+      - function: n:partial-2
+      - argument: n:sample
+  - scopes:
+    - Item:
+      - id: scope:vector-space
+      - kind: modelExpression
+      - free variables:
+        - model
+        - a
+        - b
+        - sample
+      - external parameters:
+        - Fixed basis or graph; stated model laws
+      - domain condition: The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window. The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function. The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector. Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+- parse errors:
+  - Item:
+    - input: Use an unsupported parameter or ignore the declared representation
+    - status: model mismatch
+    - reason: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+- ast coverage: Typed application outline; the provider implements the bounded relation rather than evaluating formula text.
+- output symbol bindings:
+  - a: a
+  - b: b
+  - z: sample
+  - c 0: constant
+  - c 1: linear
+  - L z(w): output
+  - p(z): valueAtSample
+
+## Properties
+
+- Item:
+  - claim: A vector space is closed under its two operations and obeys the abelian-group and scalar-action laws.
+  - conditions: The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window. The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function. The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector. Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - derivation: u+v\in V,\quad rv\in V,\quad (u+v)+w=u+(v+w),\quad u+v=v+u
+  - status: Original definition or stated-model consequence; independent review pending
+  - example ref: math:example:vector-space:case-1
+- Item:
+  - claim: The zero vector, additive inverses, scalar identity and both distributive laws are required.
+  - conditions: The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window. The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function. The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector. Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - derivation: v+0=v,\quad v+(-v)=0,\quad1v=v,\quad r(sv)=(rs)v,\quad r(u+v)=ru+rv,\quad(r+s)v=rv+sv
+  - status: Original definition or stated-model consequence; independent review pending
+  - example ref: math:example:vector-space:case-1
+- Item:
+  - claim: Coordinate addition and coefficientwise polynomial addition obey those laws because real-number arithmetic does.
+  - conditions: The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window. The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function. The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector. Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - derivation: a(1+z)+b(1-z)=(a+b)+(a-b)z
+  - status: Original definition or stated-model consequence; independent review pending
+  - example ref: math:example:vector-space:case-1
+- Item:
+  - claim: The positive quadrant fails scalar closure even though it is closed under addition.
+  - conditions: The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window. The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function. The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector. Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - derivation: (1,1)\in Q,\quad -1(1,1)=(-1,-1)\notin Q
+  - status: Original definition or stated-model consequence; independent review pending
+  - example ref: math:example:vector-space:case-1
+- Item:
+  - claim: A scalar functional does not identify the entire vector.
+  - conditions: The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window. The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function. The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector. Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - derivation: L_0(0,2)=0\quad\text{but }(0,2)\ne(0,0)
+  - status: Original definition or stated-model consequence; independent review pending
+  - example ref: math:example:vector-space:case-1
+
+## History
+
+- status: source_gap
+- claims:
+  []
+- research tasks:
+  - Verify source and notation history before making priority assertions.
+- reader text: No historical attribution or exact-edition book page was checked offline.
+
+## Connections
+
+- Item:
+  - target: math:concept:vector
+  - type: uses
+  - conditions: Use the linked lesson only under its own declared conditions.
+  - reason: Preparation for this bounded mathematical construction.
+  - target status: available
+  - evidence status: Original editorial mathematical connection; independent review pending
+  - source refs:
+    []
+- Item:
+  - target: math:concept:linear-combination
+  - type: uses
+  - conditions: Use the linked lesson only under its own declared conditions.
+  - reason: Preparation for this bounded mathematical construction.
+  - target status: available
+  - evidence status: Original editorial mathematical connection; independent review pending
+  - source refs:
+    []
+- Item:
+  - target: math:concept:function
+  - type: uses
+  - conditions: Use the linked lesson only under its own declared conditions.
+  - reason: Preparation for this bounded mathematical construction.
+  - target status: available
+  - evidence status: Original editorial mathematical connection; independent review pending
+  - source refs:
+    []
+
+## Examples
+
+- Item:
+  - id: math:example:vector-space:case-1
+  - title: Add two independent patterns
+  - role: original_worked_derivation
+  - question: Add two independent patterns
+  - setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.
+  - assumptions:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - inputs:
+    - model: plane
+    - a: 1
+    - b: 1
+    - sample: 0
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a=1, b=1, z=0; R² coordinate representation
+      - reason: Use the stated real weights and choose the probe separately from the vector.
+    - Item:
+      - index: 2
+      - expression: c₀ = 1 + (1) = 2; c₁ = 1 − (1) = 0
+      - reason: The contributions (1,1) and (1,−1) add to (2,0).
+    - Item:
+      - index: 3
+      - expression: L(w) = 2 + (0) × (0) = 2
+      - reason: The probe at z=0 reads the first coordinate 2.
+  - result:
+    - approximate: 2.0
+  - interpretation: The probe at z=0 reads the first coordinate 2.
+  - independent check:
+    - method: Independent exact rational evaluation of the two basis functions at the chosen probe; tools/essential_space_reference.py.
+    - expected: 2.0
+  - limits: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+  - preset:
+    - model: plane
+    - a: 1
+    - b: 1
+    - sample: 0
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+- Item:
+  - id: math:example:vector-space:case-2
+  - title: A zero reading need not be a zero vector
+  - role: original_worked_derivation
+  - question: A zero reading need not be a zero vector
+  - setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.
+  - assumptions:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - inputs:
+    - model: plane
+    - a: 1
+    - b: -1
+    - sample: 0
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a=1, b=-1, z=0; R² coordinate representation
+      - reason: Use the stated real weights and choose the probe separately from the vector.
+    - Item:
+      - index: 2
+      - expression: c₀ = 1 + (-1) = 0; c₁ = 1 − (-1) = 2
+      - reason: Subtracting the second pattern gives coordinates (0,2).
+    - Item:
+      - index: 3
+      - expression: L(w) = 0 + (0) × (2) = 0
+      - reason: The probe reads 0 while the second coordinate remains 2.
+  - result:
+    - approximate: 0.0
+  - interpretation: The probe reads 0 while the second coordinate remains 2.
+  - independent check:
+    - method: Independent exact rational evaluation of the two basis functions at the chosen probe; tools/essential_space_reference.py.
+    - expected: 0.0
+  - limits: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+  - preset:
+    - model: plane
+    - a: 1
+    - b: -1
+    - sample: 0
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+- Item:
+  - id: math:example:vector-space:case-3
+  - title: The zero polynomial
+  - role: original_worked_derivation
+  - question: The zero polynomial
+  - setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.
+  - assumptions:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - inputs:
+    - model: polynomial
+    - a: 0
+    - b: 0
+    - sample: 0.5
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a=0, b=0, z=0.5; P₁ polynomial representation
+      - reason: Use the stated real weights and choose the probe separately from the vector.
+    - Item:
+      - index: 2
+      - expression: c₀ = 0 + (0) = 0; c₁ = 0 − (0) = 0
+      - reason: Both coefficients vanish, so the entire polynomial is zero.
+    - Item:
+      - index: 3
+      - expression: L(w) = 0 + (0.5) × (0) = 0
+      - reason: Every evaluation of this zero function is zero.
+  - result:
+    - approximate: 0.0
+  - interpretation: Every evaluation of this zero function is zero.
+  - independent check:
+    - method: Independent exact rational evaluation of the two basis functions at the chosen probe; tools/essential_space_reference.py.
+    - expected: 0.0
+  - limits: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+  - preset:
+    - model: polynomial
+    - a: 0
+    - b: 0
+    - sample: 0.5
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+- Item:
+  - id: math:example:vector-space:case-4
+  - title: Evaluate a whole linear function
+  - role: original_worked_derivation
+  - question: Evaluate a whole linear function
+  - setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.
+  - assumptions:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - inputs:
+    - model: polynomial
+    - a: 1
+    - b: -1
+    - sample: 0.5
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a=1, b=-1, z=0.5; P₁ polynomial representation
+      - reason: Use the stated real weights and choose the probe separately from the vector.
+    - Item:
+      - index: 2
+      - expression: c₀ = 1 + (-1) = 0; c₁ = 1 − (-1) = 2
+      - reason: The combination (1+z)−(1−z)=2z is a whole function.
+    - Item:
+      - index: 3
+      - expression: L(w) = 0 + (0.5) × (2) = 1
+      - reason: At z=0.5 its value is 1, although its coefficients are (0,2).
+  - result:
+    - approximate: 1.0
+  - interpretation: At z=0.5 its value is 1, although its coefficients are (0,2).
+  - independent check:
+    - method: Independent exact rational evaluation of the two basis functions at the chosen probe; tools/essential_space_reference.py.
+    - expected: 1.0
+  - limits: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+  - preset:
+    - model: polynomial
+    - a: 1
+    - b: -1
+    - sample: 0.5
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+- Item:
+  - id: math:example:vector-space:case-5
+  - title: Why the positive quadrant fails
+  - role: original_worked_derivation
+  - question: Why the positive quadrant fails
+  - setting: A design desk combines two independent patterns with weights a and b. In R² the patterns are (1,1) and (1,−1); in P₁ they are the whole functions 1+z and 1−z. A violet probe (1,z) selects the value w₁+z·w₂, which equals the polynomial evaluation p(z). Coefficient-plane arrows represent coordinates of functions rather than physical directions.
+  - assumptions:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - inputs:
+    - model: plane
+    - a: -1
+    - b: 0
+    - sample: 1
+  - steps:
+    - Item:
+      - index: 1
+      - expression: a=-1, b=0, z=1; R² coordinate representation
+      - reason: Use the stated real weights and choose the probe separately from the vector.
+    - Item:
+      - index: 2
+      - expression: c₀ = -1 + (0) = -1; c₁ = -1 − (0) = -1
+      - reason: The scalar −1 takes the positive basis vector (1,1) to (−1,−1).
+    - Item:
+      - index: 3
+      - expression: L(w) = -1 + (1) × (-1) = -2
+      - reason: This is valid in R² but outside the positive quadrant; the chosen probe reads −2.
+  - result:
+    - approximate: -2.0
+  - interpretation: This is valid in R² but outside the positive quadrant; the chosen probe reads −2.
+  - independent check:
+    - method: Independent exact rational evaluation of the two basis functions at the chosen probe; tools/essential_space_reference.py.
+    - expected: -2.0
+  - limits: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+  - preset:
+    - model: plane
+    - a: -1
+    - b: 0
+    - sample: 1
+  - provenance:
+    - kind: original worked derivation
+    - mathematical review: author-derived; independent review pending
+    - external source refs:
+      []
+  - conditions to check:
+    - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+    - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+    - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+    - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+
+## Interactive
+
+- component id: component:vector-space
+- renderer id: vector-space-visual-model
+- renderer version: 1
+- model id: vector-space-visual-model
+- model revision: 1
+- expression id: ast:vector-space:expression
+- interaction status: implemented
+- description: A real vector space is a nonempty set with addition and real scalar multiplication. Addition forms an abelian group: it is closed, associative and commutative, with a zero vector and additive inverses. Scalar multiplication is closed, has identity one, is associative with scalar products, and distributes over vector addition and scalar addition. R² and the space P₁ of polynomials of degree at most one satisfy these rules. A positive quadrant is not a vector space over all real scalars. The live model combines two basis vectors or basis functions and reads a chosen linear functional; it does not claim its bounded control box is the whole space.
+- controls:
+  - Item:
+    - id: model
+    - type: enum
+    - default: plane
+    - values:
+      - plane
+      - polynomial
+    - value labels:
+      - plane: Real coordinate pairs R²
+      - polynomial: Polynomials P₁
+  - Item:
+    - id: a
+    - type: number
+    - default: 1
+    - min: -2
+    - max: 2
+    - step: 0.05
+  - Item:
+    - id: b
+    - type: number
+    - default: 0.5
+    - min: -2
+    - max: 2
+    - step: 0.05
+  - Item:
+    - id: sample
+    - type: number
+    - default: 0.5
+    - min: -1
+    - max: 1
+    - step: 0.05
+- expected cases:
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: -2
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: plane
+      - a: 0
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: -2
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: -2
+      - sample: -1
+    - status: valid
+    - output: -4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: -2
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: -2
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 0
+      - sample: -1
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 0
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 2
+      - sample: -1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 2
+      - sample: 0
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 2
+      - b: 2
+      - sample: 1
+    - status: valid
+    - output: 4
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: 0
+    - status: valid
+    - output: 2
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: -1
+      - sample: 0
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 0
+      - b: 0
+      - sample: 0.5
+    - status: valid
+    - output: 0
+  - Item:
+    - input:
+      - model: polynomial
+      - a: 1
+      - b: -1
+      - sample: 0.5
+    - status: valid
+    - output: 1
+  - Item:
+    - input:
+      - model: plane
+      - a: -1
+      - b: 0
+      - sample: 1
+    - status: valid
+    - output: -2
+  - Item:
+    - input:
+      - model: unknown
+      - a: 1
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: null
+      - a: 1
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: true
+      - a: 1
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: -2.01
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 2.01
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: true
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 2
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: null
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: -2.01
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 2.01
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: true
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 2
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: null
+      - sample: 0
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: -1.01
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: 1.01
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: true
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: 2
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 1
+      - b: 1
+      - sample: null
+    - status: invalid_parameters
+  - Item:
+    - input:
+      - model: plane
+      - a: 2.5
+      - b: 1
+      - sample: 0
+    - status: invalid_parameters
+- compute: c_0=a+b,\quad c_1=a-b,\quad p(z)=c_0+c_1z,\quad L_z(w)=w_1+zw_2
+- numeric tolerance: 2e-11
+- invariants:
+  - The general space uses all real coefficients; the model uses a,b from −2 to 2 and probe z from −1 to 1 only as a finite viewing window.
+  - The two displayed basis vectors are linearly independent, as are the functions 1+z and 1−z. P₁ includes constant functions and the zero function.
+  - The scalar reading is the chosen functional L_z, not vector length and not an intrinsic single number representing the whole vector.
+  - Plane and polynomial modes use the same coefficient algebra; comparison pins require the same selected representation.
+  - The host owns time and interpolation; the provider is deterministic and clock-free.
+  - Current and pinned quantities use the same fixed axes.
+- limits:
+  - Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+- fallback: Read the five worked examples and exact stated model without animation.
+- snapshot fields:
+  - card_id
+  - card_revision
+  - component_id
+  - model_revision
+  - renderer_version
+  - parameters
+  - result_status
+  - result
+  - note
+
+## Prompts
+
+- Item:
+  - prompt: What does the primary output mean?
+  - answer: The chosen linear-functional value L_z(w), which equals p(z) in the polynomial representation. It is a scalar reading of a vector, not its length.
+- Item:
+  - prompt: Does the finite display prove the whole subject?
+  - answer: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+
+## Representations
+
+- Item:
+  - kind: geometry
+  - description: Basis-contribution arrows, the combined coordinate or polynomial-coefficient vector, and the chosen linear-functional reading on fixed declared scales.
+- Item:
+  - kind: graph
+  - description: The chosen linear-functional value against the first basis weight a, holding the other weight and the probe fixed.
+- Item:
+  - kind: substitution
+  - description: c_0=a+b,\quad c_1=a-b,\quad p(z)=c_0+c_1z,\quad L_z(w)=w_1+zw_2
+
+## Applications
+
+- Item:
+  - context: Add two independent patterns
+  - mapping: The probe at z=0 reads the first coordinate 2.
+  - limitations: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+  - evidence kind: constructed_example
+  - example ref: math:example:vector-space:case-1
+- Item:
+  - context: A zero reading need not be a zero vector
+  - mapping: The probe reads0 while the second coordinate remains2.
+  - limitations: Finite controls demonstrate particular real linear combinations; they do not test the vector-space axioms for an arbitrary set. The bounded slider box is not closed under arbitrary addition or scalar multiplication. A polynomial is a whole function, not its value at a single z. No higher-degree polynomial space, infinite-dimensional convergence or general basis algorithm is implemented.
+  - evidence kind: constructed_example
+  - example ref: math:example:vector-space:case-2
+
+## Source Refs
+
+- source:essential-space:vector-space
+
+## Review Gaps
+
+- Independent mathematical and teaching review.
+- Primary-source and exact-edition verification.
+- Browser, phone and assistive-technology review.
+
+## Change Log
+
+- Local essential-space lesson: real quantitative controls, connected story and two measured views.
+
+## Glossary
+
+- Item:
+  - id: essential-space-vector-space-axioms
+  - title: Real vector-space axioms
+  - definition: A real vector space has abelian-group addition and a scalar action with identity, associativity and both distributive laws; both operations remain in the set.
+  - example: All real coordinate pairs satisfy the rules, while a positive quadrant fails negative scalar closure.
+  - symbols:
+    []
+- Item:
+  - id: essential-space-vector-space-polynomial-space
+  - title: Polynomial space P₁
+  - definition: The space of all real polynomials of degree at most one, including constants and the zero polynomial, with coefficientwise operations.
+  - example: Combining1+z and1−z with weights1 and−1 gives2z.
+  - symbols:
+    []
+- Item:
+  - id: essential-space-vector-space-linear-functional
+  - title: Linear functional
+  - definition: A linear map from a vector space to its scalar field. One scalar output can discard other vector information.
+  - example: For fixed z, L_z(w)=w₁+z·w₂ is a real linear functional.
+  - symbols:
+    []
+- Item:
+  - id: essential-space-vector-space-control-window
+  - title: Control window
+  - definition: A bounded set of displayed parameters chosen for a visualization, not a claim that the full mathematical space is bounded.
+  - example: Adding two allowed weight values2 produces4, outside this window but still a real coefficient.
+  - symbols:
+    []
+- Item:
+  - id: essential-space-vector-space-scalar-closure
+  - title: Scalar closure
+  - definition: Every allowed scalar multiple of a space element stays in the space.
+  - example: Multiplying the positive vector (1,1) by −1 leaves the positive quadrant.
+  - symbols:
+    []
+
+## Referenced source registry
+
+- Source ID: source:essential-space:vector-space. [Original offline construction: Vector spaces: vectors and linear functions](). Locator: src/essential-space.js; tools/essential_space_reference.py. Verification: Original offline author derivation with an independent arithmetic implementation. No external source or exact-edition page was consulted; independent mathematical and teaching review remains open.. Rights: Original scenarios, worked examples and code-native graphics; no external exercise, illustration or dataset reproduced.

@@ -1,0 +1,1263 @@
+{
+  "protocol": "One warmup pair, then three alternating measured pairs per dataset. No retries; fresh contexts and unique filenames. Source reads and deep equality outside timers.",
+  "datasets": [
+    {
+      "file": "catalog.js",
+      "baselineBytes": 8946196,
+      "candidateBytes": 9547775,
+      "warmupMs": [
+        258.338,
+        185.0435
+      ],
+      "pairs": [
+        {
+          "baseline": 211.7911999999999,
+          "candidate": 149.64869999999996
+        },
+        {
+          "candidate": 146.34969999999998,
+          "baseline": 222.78849999999966
+        },
+        {
+          "baseline": 181.7501000000002,
+          "candidate": 98.41089999999986
+        }
+      ],
+      "baselineMedianMs": 211.7911999999999,
+      "candidateMedianMs": 146.34969999999998,
+      "valuesEqual": true
+    },
+    {
+      "file": "math-index-data.js",
+      "baselineBytes": 7429810,
+      "candidateBytes": 8266857,
+      "warmupMs": [
+        181.4737,
+        142.63729999999987
+      ],
+      "pairs": [
+        {
+          "baseline": 178.42970000000014,
+          "candidate": 102.20910000000003
+        },
+        {
+          "candidate": 123.57940000000053,
+          "baseline": 186.85320000000047
+        },
+        {
+          "baseline": 212.86359999999968,
+          "candidate": 103.32310000000052
+        }
+      ],
+      "baselineMedianMs": 186.85320000000047,
+      "candidateMedianMs": 103.32310000000052,
+      "valuesEqual": true
+    }
+  ],
+  "status": "accepted for implementation; whole startup qualification remains pending",
+  "scope": "Component comparison only, fresh VM contexts and pre-read source. Deep structured-clone equality preserves negative zero. This is not a startup or browser qualification.",
+  "rejectedRegistryCandidate": {
+    "formatVersion": 1,
+    "pass": true,
+    "method": {
+      "warmupPairs": 1,
+      "measuredPairs": 6,
+      "order": "warmup baseline/candidate; measured odd baseline/candidate, even candidate/baseline",
+      "sameDefinitions": true,
+      "sameRealm": true,
+      "modules": 359,
+      "scope": "createRegistry plus register all real raw metadata; imports, capture, comparison and safety checks excluded from timings",
+      "noRetries": true,
+      "qualificationAttempt": false
+    },
+    "source": {
+      "baselineSHA256": "1657274285543981cf63d758cc79bcd1b84f988b992e9378784d28835a26ca6d",
+      "candidateSHA256": "363f2c95e336ec0387c6fe44f960cf6753f4bb909b52074b57a3849e72de1f6a"
+    },
+    "equality": {
+      "values": true,
+      "ownKeysDescriptorsAndPrototypes": true
+    },
+    "safety": [
+      "unsafe own keys rejected",
+      "accessors rejected without reads; cycles rejected",
+      "immutable native reuse; mutable child and hidden branches copied",
+      "sparse array length and foreign prototypes preserved",
+      "own property construction never invokes inherited setters",
+      "defaults and output ports remain eagerly validated",
+      "parameters remain independent mutable copies"
+    ],
+    "warmups": [
+      [
+        {
+          "name": "baseline",
+          "pass": true,
+          "elapsedMs": 79.5746999999999,
+          "cpuMs": 109,
+          "modules": 359
+        },
+        {
+          "name": "candidate",
+          "pass": true,
+          "elapsedMs": 121.06710000000021,
+          "cpuMs": 125,
+          "modules": 359
+        }
+      ]
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "runs": [
+          {
+            "name": "baseline",
+            "pass": true,
+            "elapsedMs": 44.835199999999986,
+            "cpuMs": 94,
+            "modules": 359
+          },
+          {
+            "name": "candidate",
+            "pass": true,
+            "elapsedMs": 120.11609999999996,
+            "cpuMs": 172,
+            "modules": 359
+          }
+        ]
+      },
+      {
+        "pair": 2,
+        "runs": [
+          {
+            "name": "candidate",
+            "pass": true,
+            "elapsedMs": 99.92329999999993,
+            "cpuMs": 141,
+            "modules": 359
+          },
+          {
+            "name": "baseline",
+            "pass": true,
+            "elapsedMs": 58.41339999999991,
+            "cpuMs": 47,
+            "modules": 359
+          }
+        ]
+      },
+      {
+        "pair": 3,
+        "runs": [
+          {
+            "name": "baseline",
+            "pass": true,
+            "elapsedMs": 74.02070000000003,
+            "cpuMs": 93,
+            "modules": 359
+          },
+          {
+            "name": "candidate",
+            "pass": true,
+            "elapsedMs": 99.0199,
+            "cpuMs": 94,
+            "modules": 359
+          }
+        ]
+      },
+      {
+        "pair": 4,
+        "runs": [
+          {
+            "name": "candidate",
+            "pass": true,
+            "elapsedMs": 81.92920000000004,
+            "cpuMs": 94,
+            "modules": 359
+          },
+          {
+            "name": "baseline",
+            "pass": true,
+            "elapsedMs": 55.733999999999924,
+            "cpuMs": 47,
+            "modules": 359
+          }
+        ]
+      },
+      {
+        "pair": 5,
+        "runs": [
+          {
+            "name": "baseline",
+            "pass": true,
+            "elapsedMs": 64.94730000000004,
+            "cpuMs": 62,
+            "modules": 359
+          },
+          {
+            "name": "candidate",
+            "pass": true,
+            "elapsedMs": 66.25430000000006,
+            "cpuMs": 78,
+            "modules": 359
+          }
+        ]
+      },
+      {
+        "pair": 6,
+        "runs": [
+          {
+            "name": "candidate",
+            "pass": true,
+            "elapsedMs": 104.61850000000004,
+            "cpuMs": 78,
+            "modules": 359
+          },
+          {
+            "name": "baseline",
+            "pass": true,
+            "elapsedMs": 51.282500000000255,
+            "cpuMs": 78,
+            "modules": 359
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "baseline": {
+        "medianMs": 57.07369999999992,
+        "medianCpuMs": 70,
+        "maximumMs": 74.02070000000003
+      },
+      "candidate": {
+        "medianMs": 99.47159999999997,
+        "medianCpuMs": 94,
+        "maximumMs": 120.11609999999996
+      },
+      "medianImprovementPercent": -74.28622990974847
+    }
+  },
+  "primitiveGuardExperiment": {
+    "protocol": {
+      "registry": "all current source scripts from index except app, fresh VM context per run; source strings and context creation outside timer; exact 2000 ms per-script watchdog retained",
+      "registryCandidate": "only registry copy-child and registry freeze-child primitive guards",
+      "hydration": "separate math-index freeze-child guard only; fresh full source setup excluded from each hydration timer; actual prepared data hydrated once per fresh context",
+      "predeclared": "each experiment: 1 warmup pair baseline/candidate, then 3 measured pairs; odd baseline/candidate, even candidate/baseline",
+      "noRetries": true,
+      "qualificationAttempt": false,
+      "sourceScriptCount": 187,
+      "limits": "Diagnostic VM setup/hydration only, no app bootstrap, browser, delivery or startup acceptance test; OS/code caches not flushed."
+    },
+    "summary": {
+      "registry": {
+        "baseline": {
+          "samples": 3,
+          "medianMs": 582.0672999999997,
+          "maximumMs": 584.8379000000004,
+          "medianCpuMs": 640,
+          "registryScriptMedianMs": 0.3688000000001921,
+          "playgroundScriptMedianMs": 312.7559999999994
+        },
+        "candidate": {
+          "samples": 3,
+          "medianMs": 563.3780999999999,
+          "maximumMs": 643.6684000000005,
+          "medianCpuMs": 719,
+          "registryScriptMedianMs": 0.2844000000000051,
+          "playgroundScriptMedianMs": 312.91859999999997
+        },
+        "medianImprovementPercent": 3.2108314622724574
+      },
+      "indexHydration": {
+        "baseline": {
+          "samples": 3,
+          "medianMs": 162.79919999999947,
+          "maximumMs": 163.88290000000052,
+          "medianCpuMs": 156
+        },
+        "candidate": {
+          "samples": 3,
+          "medianMs": 144.05329999999958,
+          "maximumMs": 162.95310000000063,
+          "medianCpuMs": 203
+        },
+        "medianImprovementPercent": 11.514737173155613
+      }
+    },
+    "sourceStable": true,
+    "decision": "Reject registry change: playground median unchanged. Apply only the small index deep-freeze child guard; object traversal/immutability remains unchanged. This warm VM/hydration comparison is not startup qualification.",
+    "source": {
+      "baselineRegistrySHA256": "1657274285543981cf63d758cc79bcd1b84f988b992e9378784d28835a26ca6d",
+      "candidateRegistrySHA256": "af18678cb5f0d7382d20d371f270252691ae0eed3e921f1c067b86b8be0a7722",
+      "baselineIndexSHA256": "6c9573019419868796038d20256a52b12c098608de55761194384043b294c5f9",
+      "candidateIndexSHA256": "aad8c5dae21f523c7af57391202d4e3119c4584c7816c02b18ade2d125128a92",
+      "scripts": [
+        {
+          "name": "everyday.js",
+          "sha256": "27bb36b9618fcd2f93426fb282d955edc77055cfa61847b5536cb444e9cc4db1"
+        },
+        {
+          "name": "fractal-lens.js",
+          "sha256": "492e1802994ab99bb29c7af52496157bc1f3ba4d351cd55c5b6e6286eaed2271"
+        },
+        {
+          "name": "chaos-trace.js",
+          "sha256": "214c916aaf318acf1207922a6eab76dc95aac0d8c96346c17b7e0928437bf75d"
+        },
+        {
+          "name": "discovery.js",
+          "sha256": "7d8777476fce139a092118764bb074341cb6474ef4d3d82ce8d024ff189e917b"
+        },
+        {
+          "name": "frontier.js",
+          "sha256": "d3bd4aaa044cec4f76c6fc952ae8999051af6dbb2c1742d498cef3817512e740"
+        },
+        {
+          "name": "plot-view.js",
+          "sha256": "594349c513e63e4fd939563d52a80b800a0c9756a3980d0c61b3b105c3ffbfef"
+        },
+        {
+          "name": "foundations.js",
+          "sha256": "c81aa2749451811e4a1f3c143cbdf4eb80b9a1c3e3a15ba85a88d6b5ae11f8bb"
+        },
+        {
+          "name": "linear-algebra.js",
+          "sha256": "435d063972056a7969ff60af88c6fdb1298bb58e7bfed42fafeac2e2fe2f8e6d"
+        },
+        {
+          "name": "linear-workflows.js",
+          "sha256": "433ee487fa52f51b723adddd097ae9a1fc86c537b6aac3be19cc4b64f7fd9815"
+        },
+        {
+          "name": "calculus-fields.js",
+          "sha256": "86169699461d6d1eaed771cf3049750a83e51d9a5a874437436b22359b9d772e"
+        },
+        {
+          "name": "local-change.js",
+          "sha256": "ae28227ab0f13bc71a0d557e4fe67115e8cf5eca56362b82949a32eb8e9d97d1"
+        },
+        {
+          "name": "atlas-gaps.js",
+          "sha256": "e6b261bfd046af03215afbf087c4e58e9550901e90334b59940659f889ac32eb"
+        },
+        {
+          "name": "data-iteration.js",
+          "sha256": "3bdcbbbf8c71c200b24eced50efc7058922a01783e1fc884d1fd56de30a3b7ca"
+        },
+        {
+          "name": "book-foundations.js",
+          "sha256": "9636f214ec80dfcd96371aea0753033aff5ea6a2dd091421164220ed3ec5b4cc"
+        },
+        {
+          "name": "reasoning.js",
+          "sha256": "a0dab6c43788adeba13d0b2e366ff102beb54b85a8568ef3589b0bcf09fe07a6"
+        },
+        {
+          "name": "structures.js",
+          "sha256": "c17b84968928b721c9cf7b7ed0ad3efc5a3652be634922eb5c1b1556d5b40265"
+        },
+        {
+          "name": "chance-information.js",
+          "sha256": "ef1486de4e5b7eab4af29b85f557585d06bcf4bdd702081e476536a2a9e04640"
+        },
+        {
+          "name": "information-links.js",
+          "sha256": "f87ffbdd7e9ff9a290c0066e453315af19fa223ee1cf0f6700553ca7b4e6c35a"
+        },
+        {
+          "name": "computation.js",
+          "sha256": "dd6f658367cb08c4c6f99b273e3d8506c2329cba6e2c0ecf11800e777cba0994"
+        },
+        {
+          "name": "legacy-models.js",
+          "sha256": "4bc5d563d12f934d54f7c3e54da0c4dc59b49e91bba645735f66d270ccba60bf"
+        },
+        {
+          "name": "systems-models.js",
+          "sha256": "6e48e1d73f2c8b5d787c41312994f91a8380a74ba3ce683991237db7f4ee9108"
+        },
+        {
+          "name": "inference-models.js",
+          "sha256": "49db452bbb25f4dd4e9357aa62195718a9466b7dc51f97add1ff642ee394e7a0"
+        },
+        {
+          "name": "number-foundations.js",
+          "sha256": "0462c636537047457d66f7cc193da9381f2ab988173c151610f82d809f5cb373"
+        },
+        {
+          "name": "spatial-foundations.js",
+          "sha256": "fcedad075dfa07679ea9652bd1e71c2da523dd27a04d9e95fb9e50dca43d899e"
+        },
+        {
+          "name": "dynamics-extensions.js",
+          "sha256": "a5ed73dcf9956e40ee420f46c1edba8b5b40adc5fbab9f5db97c855a70079e68"
+        },
+        {
+          "name": "algebra-extensions.js",
+          "sha256": "2d7c75daf575541d2c49da59613a338078e27506f5ebcfb09e5edeac7e20ee88"
+        },
+        {
+          "name": "algorithm-extensions.js",
+          "sha256": "a1a05c7a09d12b62920bb04535ee38d42998a2d61b66fc256d9d1af2e0b22efa"
+        },
+        {
+          "name": "distribution-extensions.js",
+          "sha256": "03144fda8b827d6c59b547f60f1c8c63f7a24894f3bf20a0054de152a967c00b"
+        },
+        {
+          "name": "analysis-extensions.js",
+          "sha256": "4504ef2dd91b7940ac357822ee7af9868eee7976342c09bc53d41889f16a6759"
+        },
+        {
+          "name": "discrete-extensions.js",
+          "sha256": "29a0f15939541b7d5d3db2a51859fda2e05641875b88b1375ed050e502f2f0e5"
+        },
+        {
+          "name": "estimation-extensions.js",
+          "sha256": "6e7fd1b41b28d7ed84ce0c0f1a4c50da7954ee52f93cd281491de04cb6e74715"
+        },
+        {
+          "name": "sampling-extensions.js",
+          "sha256": "14ff4f62abe9ed0ebd5e917b43a88648236d8c30cf8200fda0d5fc9c8442c431"
+        },
+        {
+          "name": "design-extensions.js",
+          "sha256": "d3f6686e196768d987982db48af58b8da535ecf421a6fe0367c053d50d539e01"
+        },
+        {
+          "name": "comparison-extensions.js",
+          "sha256": "4f195e173b310a964ed73c7048fc3cceb605e2861054d581f621b736e75cb8f7"
+        },
+        {
+          "name": "number-extensions.js",
+          "sha256": "8f97dc8baf756929a920d27598f482cb22a625a1eafc2950876f8a55f271b3a5"
+        },
+        {
+          "name": "geometry-extensions.js",
+          "sha256": "8939e509ccf1cb02bbf064fc0b9d90243e3078d248d3442eda424a3215b7190b"
+        },
+        {
+          "name": "number-insights.js",
+          "sha256": "22e784cb755aae1d87dd278e6362cce2a52ff0c5f088fa5bd511342ee0486873"
+        },
+        {
+          "name": "plane-geometry.js",
+          "sha256": "aea9a3961addd292114a772ebd1d82ef225840159264327bfa573a2408a03401"
+        },
+        {
+          "name": "spatial-insights.js",
+          "sha256": "b1438c0933f3e605b18824465e41b4a34ac71f6dc68d02a426e1ff96a24a82e6"
+        },
+        {
+          "name": "neural-bridges.js",
+          "sha256": "2203699717bac86bc1e36b85ccf5376f603c45a57117ea17c00ec35ad90d2829"
+        },
+        {
+          "name": "information-bridges.js",
+          "sha256": "eb1a2da1ce7c86d974a37ff4aa4204df3518d7f2a480c4623c5f6dd4bd05a906"
+        },
+        {
+          "name": "physics-bridges.js",
+          "sha256": "518e23ed0d29c3cff80c44b2b06e305ed5e5cdf40a50425690c0335942866011"
+        },
+        {
+          "name": "essential-number.js",
+          "sha256": "ae053d3234eba82e6358e22af82876a2a61b102f2ee47c732d4bcfc00d9af8d2"
+        },
+        {
+          "name": "essential-space.js",
+          "sha256": "6f6bbc56f4f914373be7ac80441a6f84f40e24aae5c6878565ed60967b85c8b4"
+        },
+        {
+          "name": "essential-change.js",
+          "sha256": "a35765ce636c7b9528e6ffcbc3a403907e977309b8dedaae8156d4a6feffbd6e"
+        },
+        {
+          "name": "measurement-geometry.js",
+          "sha256": "8cbcae86a4cef5657d6c43ad10d2fca6d485f319086a0d024c366fdb40c7a703"
+        },
+        {
+          "name": "measurement-models.js",
+          "sha256": "4af8e5ff5dcba00246091f0c849de8f14e6984e56116bb1d8f328b5d19de8a5e"
+        },
+        {
+          "name": "duel-visuals.js",
+          "sha256": "5f0c24eec24e3329b1b67708c978f5679b6b57e400aa0ba12eba2e82afd37c4d"
+        },
+        {
+          "name": "sponge-duel.js",
+          "sha256": "8ac67f27c9a130df5ce7bd00f4f26be9f35f158d733aecde5de4d25be801a89f"
+        },
+        {
+          "name": "strategy-visuals.js",
+          "sha256": "2f422feddf19fd9dbd2831eed9b61890db4216ab22267cc7218ce15a77dc94a2"
+        },
+        {
+          "name": "strategic-games.js",
+          "sha256": "5411244d7ce38c91f8652010519152b4a9aa1814b8684184f6ff5a616f7293ad"
+        },
+        {
+          "name": "local-completion-data.js",
+          "sha256": "336768f0e347a0ccd991ef284cca6193452a62b1146fa23bb39aee5ac55c4f9f"
+        },
+        {
+          "name": "local-completion.js",
+          "sha256": "22e2058703e3e29fa07f7c9753bb0aab18c1c5394edb2d9464983c0586efe6ed"
+        },
+        {
+          "name": "model-registry.js",
+          "sha256": "3ae0a89c47384efc2f82635b76da01b7ce0d39dfa1de548add90200a3fe085ae"
+        },
+        {
+          "name": "models.js",
+          "sha256": "7111be477c02dfe19d71cbd1e613b6a10d1d4db9cd9e7c193bd8149a6b75d3b1"
+        },
+        {
+          "name": "catalog.js",
+          "sha256": "7c88f0f98f067f131cbb3e2da0c2ca60b1491db82fd1e8c99475c3184956b554"
+        },
+        {
+          "name": "notebook.js",
+          "sha256": "eff7dde3021ba6ace7bc3322355f35401ca5a48d2f9e5fe56eb37232355aacb7"
+        },
+        {
+          "name": "visuals.js",
+          "sha256": "7acddf195ea0590b3b3f8f00a680e2bb9993ffb63fdcb77c5b81a80a193e14cb"
+        },
+        {
+          "name": "spatial.js",
+          "sha256": "c100dfeb342bcb4b95a0e260077ef8a0aa5548519d1f6a21ac2ae9113c6c72b0"
+        },
+        {
+          "name": "module-graphs.js",
+          "sha256": "32b76fc0392d5b0f9afcaef40bd4f13e1ceeb34f91ea58a1cd9877d30309d7a2"
+        },
+        {
+          "name": "life-stories.js",
+          "sha256": "780b5e073c09f608feec6688c5b32e2a916981f6e02d4e50ea511fcd9dcba85d"
+        },
+        {
+          "name": "discovery-stories.js",
+          "sha256": "b90ca32402fe376f424336252f50674ec37ceb4105c7160df940398688369d72"
+        },
+        {
+          "name": "frontier-stories.js",
+          "sha256": "b37360acfa8911ee32be2a84c6ed11b770392b211f9a14c8d995ca767ae4d546"
+        },
+        {
+          "name": "foundation-stories.js",
+          "sha256": "4fc85ef57e3a763401a42d6568e884d1f1862676ca3eb589312f9195779cae52"
+        },
+        {
+          "name": "linear-algebra-stories.js",
+          "sha256": "3e34df8e9bc87589df6a7b1083fbff954dbcd32d15bb2395b22dc1dedadf93d8"
+        },
+        {
+          "name": "linear-workflow-stories.js",
+          "sha256": "edc3b477357778a7ad78815a625b770cd81d460858686c938ab9609f082cd49c"
+        },
+        {
+          "name": "calculus-field-stories.js",
+          "sha256": "74053587f30eccbc7570b30ea86f3058ce045d599cc004804fed0a3b6cb37f36"
+        },
+        {
+          "name": "local-change-stories.js",
+          "sha256": "d77097a835fef006398557a3be3c80aaaf5c4605536fef44c6331bf04c0127b7"
+        },
+        {
+          "name": "atlas-gap-stories.js",
+          "sha256": "d5ebbb817ae15f2a50e1ce7e8fc357e966a93a11c5aeb25b551c7934a760e2d7"
+        },
+        {
+          "name": "data-iteration-stories.js",
+          "sha256": "ea14ed5017efd2839d1e2710c85c11c4198f1b95643861d0bb94e0a281a3567f"
+        },
+        {
+          "name": "book-foundation-stories.js",
+          "sha256": "a9b47251d9dcc7dbf155be678d5037cd4046cfcae2ae744ba112f19fb950e5e0"
+        },
+        {
+          "name": "reasoning-stories.js",
+          "sha256": "41af6a36db3eb9505e5ec805793473a6f01da9d9b43327c6668fe1e20d60f2f8"
+        },
+        {
+          "name": "structure-stories.js",
+          "sha256": "4120dc5326f8e55e4bf3e21e50a3cfff500b590c5562844868ec60afabbf7a91"
+        },
+        {
+          "name": "chance-information-stories.js",
+          "sha256": "960f8282885f8dd402fca928f440371c5b5dcc84dd6f5649cd85f324968eca56"
+        },
+        {
+          "name": "information-link-stories.js",
+          "sha256": "49a8d41a7e6fa388af1f96dd3fb342f6d46d12b45a334a42ab906fdc131c3236"
+        },
+        {
+          "name": "computation-stories.js",
+          "sha256": "b67d006bca87c2235d6a094a804a283bbf4c4e94f221b51d504c96094612b4ba"
+        },
+        {
+          "name": "systems-stories.js",
+          "sha256": "1d17c9d75a33f45ee389fed0c68d7d6a2fca9a6cb642c8e1a252513cac5ed36d"
+        },
+        {
+          "name": "inference-stories.js",
+          "sha256": "fc9382ebdaeb30f3526726e93c6a6ce7975fafb648c23b18a97c721e7b497ba6"
+        },
+        {
+          "name": "number-foundation-stories.js",
+          "sha256": "ee4ef861fbcbfeec53017fd7148323591c5ed59fa77aac7765ccf28b415bd823"
+        },
+        {
+          "name": "spatial-foundation-stories.js",
+          "sha256": "aef73fd0364983bc444e4ae33aa0fbf10855948d5bcb8b2919bd5980bd5e0071"
+        },
+        {
+          "name": "dynamics-extension-stories.js",
+          "sha256": "05f7f3b1eb52fd3606bc10279e54e4656eef900975d0ecf445675b569310a16c"
+        },
+        {
+          "name": "algebra-extension-stories.js",
+          "sha256": "6a6edf5c43a3296a2d86a46d22bbfaf7fe6dee7bb91d725a39876589d61989db"
+        },
+        {
+          "name": "algorithm-extension-stories.js",
+          "sha256": "b265ae158aa0b3a9b7e3b456f246ca6258c6104d79aba7c72aa7cea89e37b033"
+        },
+        {
+          "name": "distribution-extension-stories.js",
+          "sha256": "4a609597b1d9d9176227c6f008399a58f127653cdef8b2200ee438689fd48d7e"
+        },
+        {
+          "name": "analysis-extension-stories.js",
+          "sha256": "b783e5910423421c3941e9ec830478bcf4be4cdb6c9b859aa22d16622cdd0b30"
+        },
+        {
+          "name": "discrete-extension-stories.js",
+          "sha256": "5226f2c8bd5a3cd90c9887ab0e82c57ec64daceb445be2a9d5692672919aba64"
+        },
+        {
+          "name": "estimation-extension-stories.js",
+          "sha256": "b0847e2e6c6f3a92444d32c841d5ccd84b514708134c1256a928cd57f21efdf7"
+        },
+        {
+          "name": "sampling-extension-stories.js",
+          "sha256": "003af1c45a7a78e78e07116d1ad0a1daa6cfa8be2f1a582fec128ec3e96c3d50"
+        },
+        {
+          "name": "design-extension-stories.js",
+          "sha256": "0e002aa27c4ceb6682c3bc9d06f8798c782b9220c11f346e9c848383fbeb03c8"
+        },
+        {
+          "name": "comparison-extension-stories.js",
+          "sha256": "31c47177d63deeae3bb9facefbd5a1942d0ca335025498c0ded74af5fb145d1d"
+        },
+        {
+          "name": "number-extension-stories.js",
+          "sha256": "aeaf0d972c1e5d21d5048b63064ef2cd82f89545a5d64f913da1ba3e9760dba9"
+        },
+        {
+          "name": "geometry-extension-stories.js",
+          "sha256": "4ba5cf3cf19c0cbd145acd76441cea9165b761796ba16b0eb2d190e5ee17d4f5"
+        },
+        {
+          "name": "number-insight-stories.js",
+          "sha256": "f9cda58a2ec5f27c30ab6904d8af1c4a7cff87d2f86a2e20029978e12cca2e20"
+        },
+        {
+          "name": "plane-geometry-stories.js",
+          "sha256": "6b30c7998fc835bd2f467a0aef62a9db76cf979a2ff1e5f256bd939ada4da1fd"
+        },
+        {
+          "name": "spatial-insight-stories.js",
+          "sha256": "6179fd368f4cba3b7b44172ee968353feca89d44b3f7aabea57b21405e1a44f4"
+        },
+        {
+          "name": "neural-bridge-stories.js",
+          "sha256": "b710be6d4f188fca953b01e00f42d302d58496f5ff48bcc7681f71684dc18a68"
+        },
+        {
+          "name": "information-bridge-stories.js",
+          "sha256": "15fea7983e5d98c2a7779cb466e35b1b59e7445a6911aba1ee0e5235e889f33e"
+        },
+        {
+          "name": "physics-bridge-stories.js",
+          "sha256": "416d1abcad332beee22fa7c169b44730e87f811a1e8ee2797d31e888a0588a58"
+        },
+        {
+          "name": "essential-number-stories.js",
+          "sha256": "0ab523e8337e9082f35f681af99ec26a486c5623d809848418c235e195ca74f3"
+        },
+        {
+          "name": "essential-space-stories.js",
+          "sha256": "51e4d7231b27d068bba20168ece6bfd4d021493aab24175b690a9b2810b5c0b7"
+        },
+        {
+          "name": "essential-change-stories.js",
+          "sha256": "66e9a2191ef7da0b8c6f04a887bd06e8a91286708eb22e257222585b66860b5e"
+        },
+        {
+          "name": "measurement-geometry-stories.js",
+          "sha256": "78f07923446ceda6c856cff070658004561deb2e66c3641fd1d740b1a577cd5c"
+        },
+        {
+          "name": "measurement-models-stories.js",
+          "sha256": "7305c1cdeecbccd5bf34269ad58b893be3ff1d04e1e9ec7a786f0f47af9366fe"
+        },
+        {
+          "name": "duel-stories.js",
+          "sha256": "cf33bd0d1776579667c3ff7fae09d141559a7b15e8d8d2714e594c8508acdf2a"
+        },
+        {
+          "name": "strategy-stories.js",
+          "sha256": "4803895320bb2f83c4541cc41116b7da992d565e76093634ff6c15d86a424723"
+        },
+        {
+          "name": "story-library.js",
+          "sha256": "06b30d845657ee6846b7a3a3169d77bc0720edc624c65da9f691de6d0d1e9ba9"
+        },
+        {
+          "name": "experiments.js",
+          "sha256": "749303b3e44f4d9d811883d2a1d057a5b5becc6a706ff55fca34357ba2c96850"
+        },
+        {
+          "name": "scene-input.js",
+          "sha256": "37edbcbc586d6d4eed2b35756aaf71878ee2ab38faff5e8fe5fa6b02bbabf80e"
+        },
+        {
+          "name": "motion.js",
+          "sha256": "4f8ec4350731cf86f42897b6abf9606b53c10be7fff7b2046acfbd26c0b4efd7"
+        },
+        {
+          "name": "readable-values.js",
+          "sha256": "16d74796f417c5badd44593560be2bd8fb6002725cb1e8018f81d03fe1b36dfe"
+        },
+        {
+          "name": "scene-inspector.js",
+          "sha256": "96b35142143e288fe460620d8e53c020aea3694f7a6eac064a81d145cf621005"
+        },
+        {
+          "name": "module-registry.js",
+          "sha256": "1657274285543981cf63d758cc79bcd1b84f988b992e9378784d28835a26ca6d"
+        },
+        {
+          "name": "semantic-links.js",
+          "sha256": "8378902eef07798c131ef141ef4dcbf183bcd337f4a1f8c3ac08b3e0ba55ee31"
+        },
+        {
+          "name": "continuation-metadata.js",
+          "sha256": "f8501d22677e8b3037719ffddc7ee23e2b902a3585807c80df8cc2cb14b83726"
+        },
+        {
+          "name": "inference-bindings.js",
+          "sha256": "c8f2d72c81d5b391a367ef41cb5f90871b5b63edda38f169634c3337e89f0a36"
+        },
+        {
+          "name": "expansion-bindings.js",
+          "sha256": "d0bcbdf2613a2925a80008ad976fd00a993239a97436dae374fcd504d5d6bbaf"
+        },
+        {
+          "name": "symbol-bindings.js",
+          "sha256": "f228455bf0c8f74c2f395ca6e7baecadb3fc87d0a1dd360836f7759d7a752da3"
+        },
+        {
+          "name": "module-ports.js",
+          "sha256": "afc94e80ae7a0fffda132194b58d7019c1edb517397993a1429fc99fbf3f0f49"
+        },
+        {
+          "name": "duel-tools.js",
+          "sha256": "32972b46769a9275ad0994f96bda22d321788c24ca7810f63c220d3f9b2570b1"
+        },
+        {
+          "name": "scene-tools.js",
+          "sha256": "1dbe14b20066c375ffd0b6c6c4dd677a03c8301be984b6b12f6d87e040d29238"
+        },
+        {
+          "name": "playground-modules.js",
+          "sha256": "2fb3efb714dc6901197a8e774ceb70ac6b22e8a7c8be0c10e309c5eadd354ac3"
+        },
+        {
+          "name": "model-data.js",
+          "sha256": "9d970e1e6119d0364271db1d9afb9db8a7d7e66860e93fc381752a8ba886583f"
+        },
+        {
+          "name": "playground.js",
+          "sha256": "74129f53a58462e091810111a4ed479b744ec62cae63cfccfffb10425a62fe95"
+        },
+        {
+          "name": "workspace-links.js",
+          "sha256": "c8e9f0ca064582660d43ac95f417d267eacfc5aa47cea86d7552c685ba864d98"
+        },
+        {
+          "name": "workspace-panel.js",
+          "sha256": "bccaa94d12b38a855e1ba14c3681555d5d99dea9675d4be51ab9e39a52dc6baa"
+        },
+        {
+          "name": "workspace-store.js",
+          "sha256": "cf889717b72e4fb93f647a2263dcb2358ef4f1c9e0d20aa13df72185b90b2d1a"
+        },
+        {
+          "name": "workspace-runtime.js",
+          "sha256": "c8bf23ce5a4373fcd46b46ddb40555eb65c8a765de096ff06a205789e1afd2cf"
+        },
+        {
+          "name": "workspace-library.js",
+          "sha256": "82ca5ce8c8b33be26b342134e363013c935570f55552131b71506711bb99165f"
+        },
+        {
+          "name": "story-links.js",
+          "sha256": "82a85b5bf95630594cf206c3dbc5bae68360194f338f9289c2c84054fe028f35"
+        },
+        {
+          "name": "story-stage-tools.js",
+          "sha256": "8a7cb9575f381cc3bf1afa3b7db9ac79a1e71db3aa82830656c3896985b528a0"
+        },
+        {
+          "name": "story-cost-stage.js",
+          "sha256": "63d65a0f3c09c14ede47a9077dac2945ff5e9a75fea79476a4ad1cdd7529d9c7"
+        },
+        {
+          "name": "story-geometry-stage.js",
+          "sha256": "d5b17f29c002813ccacde354352c52356d4f3550b04dab9354da0fe7a3568964"
+        },
+        {
+          "name": "story-vector-stage.js",
+          "sha256": "654675a3749a21ba1dacb7af00e8262ea94835f25db9edd1a9da55754888a922"
+        },
+        {
+          "name": "story-stage.js",
+          "sha256": "e119726e43ffda7856f17f86fa2a4a5e837839425a5570cd843fb8b4e19c6956"
+        },
+        {
+          "name": "story-scenes.js",
+          "sha256": "937f58845294a2421c638d9f752138671df8a152b7ce47e18008f5f3f706b430"
+        },
+        {
+          "name": "story-journey.js",
+          "sha256": "77552dc37a21baff08017fa82f9c5e0ede183558e7196e7fb5d179d41f6b8552"
+        },
+        {
+          "name": "calculation-flow.js",
+          "sha256": "a9f04cbf8512f22f905aa528f83fa151555b6b7017b0ccb10e0c86db304ef626"
+        },
+        {
+          "name": "life-story.js",
+          "sha256": "657ca7cedafb03debadf6ecb0404e808d4efeb389cfaa665a6ef4dfe633310cf"
+        },
+        {
+          "name": "inference-previews.js",
+          "sha256": "c3d69f9031536ae64f31a32fd558d9bbc25004d06461a06101a88b3da499ccfe"
+        },
+        {
+          "name": "number-foundation-previews.js",
+          "sha256": "28e2d99ee7d01ef9dfad0f334a751835250d8262ab669098d3c8793bcfbf5e8d"
+        },
+        {
+          "name": "spatial-foundation-previews.js",
+          "sha256": "effe8d3ce13458b6ac1ced03bf29f0a2284464044f5a64008d9dc8add40f37fe"
+        },
+        {
+          "name": "dynamics-extension-previews.js",
+          "sha256": "7ad86974d74ef2db160158cc0d5513b0dfd865273705b15a5795ec581626adba"
+        },
+        {
+          "name": "algebra-extension-previews.js",
+          "sha256": "f9c874378b7eddfdb076abee42864668aefd8ee509f2f71cef6a103d7273629a"
+        },
+        {
+          "name": "algorithm-extension-previews.js",
+          "sha256": "d1d3ad2a37b6029204f6d1818aafdd368cec7af3a714d6ab1f4a1a319bb0991a"
+        },
+        {
+          "name": "distribution-extension-previews.js",
+          "sha256": "1a0878dc6a88fe9a8dfb7c5bc8a4c4134b70f4c043e48e394c41cebb4346b166"
+        },
+        {
+          "name": "analysis-extension-previews.js",
+          "sha256": "f71b7c1a3dca746671621ff66368bf57057f5bef4eccb697aa2b792908b315c1"
+        },
+        {
+          "name": "discrete-extension-previews.js",
+          "sha256": "29cd0ce2f0fa22b27951eeec6322ae37e3dc5480dca1a0ab9e41646da07ea934"
+        },
+        {
+          "name": "estimation-extension-previews.js",
+          "sha256": "636eb343d93d5bc52c3075f8d5cac9a2b461fa42b82507a12c491f8a4c121bea"
+        },
+        {
+          "name": "sampling-extension-previews.js",
+          "sha256": "be27fc26b18da54367c56a1d7c681c1ea7cb416d6695075cb2f169d0d1a97ebc"
+        },
+        {
+          "name": "design-extension-previews.js",
+          "sha256": "7ea49f15aac0c8d61e377a19deb2bafa78948c707b5b65fbc003c1ac41316a43"
+        },
+        {
+          "name": "comparison-extension-previews.js",
+          "sha256": "34f4fbbf2c1751d8aece3fb078b91a2ad8549f60196c9022eaad9f1aa9a26ecf"
+        },
+        {
+          "name": "number-extension-previews.js",
+          "sha256": "5cdd66ff7509e632c857734bb8f54d4ebd4738a63661a0c9f834ece5d1ffc3a2"
+        },
+        {
+          "name": "geometry-extension-previews.js",
+          "sha256": "1ff5043ff09080c3ee313b3229b5b1700c4fe71d26c7aea7022cfdaf74933aed"
+        },
+        {
+          "name": "number-insight-previews.js",
+          "sha256": "354361fba5ef86dd4056b691cc525ed9c73f0114d227ca013489c9c9a1ead09d"
+        },
+        {
+          "name": "plane-geometry-previews.js",
+          "sha256": "136242ef045006061859d02e22d6e254f0d9577e8009c728f2fe8a0d43593d57"
+        },
+        {
+          "name": "spatial-insight-previews.js",
+          "sha256": "1dfa5e261a23128a4fea9d8a74144e258c0b53127197274d4b5a90114442a555"
+        },
+        {
+          "name": "neural-bridge-previews.js",
+          "sha256": "8028e233288e2fadbcb89048e818036097118884722e45da133c48675d80c7e0"
+        },
+        {
+          "name": "information-bridge-previews.js",
+          "sha256": "21ed06fece66b0cf5b29213f23c691915147c57bfbf4d2312b09d7cd067d6ab2"
+        },
+        {
+          "name": "physics-bridge-previews.js",
+          "sha256": "fa84f7d61b4ebc406d7c60ca8a54179a0c6802d98b56e0b97d4d32a374ddc135"
+        },
+        {
+          "name": "essential-number-previews.js",
+          "sha256": "f013c818d8005aa0cc1fe23246302b1b21d0dd712fd185ec0b6b11651594f3de"
+        },
+        {
+          "name": "essential-space-previews.js",
+          "sha256": "abecd1fa52898a041a179df4a49e12ac512f37012f15e155fb41352ffeec172b"
+        },
+        {
+          "name": "essential-change-previews.js",
+          "sha256": "5468b95943560f7269a7b501bec6739ef8a19fc6919e32e2a5f8a818dd160920"
+        },
+        {
+          "name": "measurement-geometry-previews.js",
+          "sha256": "b1ecdf289526d70161ecd4b83d3978313ab16e348bee7193c943586411da0c23"
+        },
+        {
+          "name": "measurement-models-previews.js",
+          "sha256": "f49ca852dd2a7890ef66b48aeeafcf39dda10784479dca94e277ec4f8ce2ed74"
+        },
+        {
+          "name": "duel-previews.js",
+          "sha256": "4de0a92afd8230937c792b07a0350e3d070a3c8df6627cfe9bacabf36a2f794c"
+        },
+        {
+          "name": "strategy-previews.js",
+          "sha256": "ae7ea002c4243bd23da06696f034df44ccabed6abc5f241299bd6c875b8f150c"
+        },
+        {
+          "name": "card-previews.js",
+          "sha256": "f04caeff98f8d9703c994286fac821beac4131d9d01289e566d47677c548f804"
+        },
+        {
+          "name": "concept-atlas.js",
+          "sha256": "1162ecc9a938e6b9f4e125efa0b3ec1f9b43b9ef9a944ccee136d8a4b152072d"
+        },
+        {
+          "name": "atlas-concept-routes.js",
+          "sha256": "ce41ebd988450748d71cf205050757ad81cd2d02c77f21ea369b599c8ee78b25"
+        },
+        {
+          "name": "atlas-regions.js",
+          "sha256": "8c643ef0b6aff1c8f0e01687ea6933022652f6fd66c595937f65f9cede2ec013"
+        },
+        {
+          "name": "atlas-topography.js",
+          "sha256": "6e73b6a25c15e725a2694fe63ae9921b0ba572804d86e5ec6d772fa3315e257f"
+        },
+        {
+          "name": "atlas-landscape.js",
+          "sha256": "10c89145a9f03bfeeb58b74ff9ac63238451b6d9bed1b7444ef02a13e1882823"
+        },
+        {
+          "name": "atlas-explorer.js",
+          "sha256": "311e1cbe8d25e0d3116faa394c0a3335b222a505fa10856a085526e3107a3fcf"
+        },
+        {
+          "name": "math-notation.js",
+          "sha256": "6fed0c2294cd898f98965b803c434c767887706e781da53b6d6fd711e5923466"
+        },
+        {
+          "name": "math-index.js",
+          "sha256": "6c9573019419868796038d20256a52b12c098608de55761194384043b294c5f9"
+        },
+        {
+          "name": "math-index-data.js",
+          "sha256": "ba15f917d1879768975eead6de1fd8cfbd159ab3ad19ff4ed3a8b1dbc68b81fa"
+        },
+        {
+          "name": "atlas-search.js",
+          "sha256": "47fd06b02591e1e93a6a1264b899bfb0cd78c44ec4881d514485c9592f1463dd"
+        },
+        {
+          "name": "learning-order.js",
+          "sha256": "c256053084c7af0b4044875dafe1caa2a76d4c31636105dfcedb3e26bd4468a4"
+        },
+        {
+          "name": "explore-collection.js",
+          "sha256": "a85b8952f057546f1f61bba25fd9bd7cade3d1ef75afe37b2b7d5c59f9021bbb"
+        },
+        {
+          "name": "explore-browser.js",
+          "sha256": "680bc733666e18abd91d4e5a146a0407dcd103a0885b0609306f6501eeb36130"
+        },
+        {
+          "name": "explore-navigation.js",
+          "sha256": "6855831e4d2a5d99cfdbd5a6e2235d8c9029d15b5e9d1db0f142f9fe86c56d0a"
+        },
+        {
+          "name": "explore-card.js",
+          "sha256": "ed2c43799ca9d55f08cbb69779c053df919066e4d4620baaf94f422f25640bea"
+        },
+        {
+          "name": "lesson-navigation.js",
+          "sha256": "16e20d307cc5d7eddc08552a772437d6b46867313ae78f5e38a6bc9f6e42bedf"
+        },
+        {
+          "name": "formula-data.js",
+          "sha256": "6a9b0b97160d1fc580b1a52a357665180195436c6678dc8d9f6dc5401e85b7ae"
+        },
+        {
+          "name": "math-display.js",
+          "sha256": "8432b14aedcd011070b00345e7f3ac90d510cb0c95bc51b5deb276a851b645b3"
+        },
+        {
+          "name": "subject-inventory-data.js",
+          "sha256": "e0f21494d4f689f9c9ea5b1cc5ddc5c96d475865a40bf2b8e978fb7df1099e8c"
+        },
+        {
+          "name": "subject-inventory.js",
+          "sha256": "0e557b26b65694e5881d47d8eb42d207687a698f602b2342c11d66f777761a24"
+        }
+      ]
+    },
+    "safety": {
+      "registry": [
+        "unsafe own keys rejected",
+        "accessors rejected without reads; cycles rejected",
+        "immutable native reuse; mutable child and hidden branches copied",
+        "sparse array length and foreign prototypes preserved",
+        "own property construction never invokes inherited setters",
+        "defaults and output ports remain eagerly validated",
+        "parameters remain independent mutable copies"
+      ],
+      "allMetadataEqual": true,
+      "allHydrationEqual": true
+    },
+    "registry": {
+      "warmups": [
+        [
+          {
+            "variant": "baseline",
+            "pass": true,
+            "totalMs": 1245.3583,
+            "cpuMs": 1328,
+            "modules": 359,
+            "metadataSHA256": "1102f1a9560cc28c0efe725f4f6583c2142efae9a08645322f2408f056b43aab"
+          },
+          {
+            "variant": "candidate",
+            "pass": true,
+            "totalMs": 521.6524999999999,
+            "cpuMs": 719,
+            "modules": 359,
+            "metadataSHA256": "1102f1a9560cc28c0efe725f4f6583c2142efae9a08645322f2408f056b43aab"
+          }
+        ]
+      ],
+      "pairs": [
+        {
+          "pair": 1,
+          "runs": [
+            {
+              "variant": "baseline",
+              "pass": true,
+              "totalMs": 517.3051,
+              "cpuMs": 672,
+              "modules": 359,
+              "metadataSHA256": "1102f1a9560cc28c0efe725f4f6583c2142efae9a08645322f2408f056b43aab"
+            },
+            {
+              "variant": "candidate",
+              "pass": true,
+              "totalMs": 479.2881000000002,
+              "cpuMs": 562,
+              "modules": 359,
+              "metadataSHA256": "1102f1a9560cc28c0efe725f4f6583c2142efae9a08645322f2408f056b43aab"
+            }
+          ]
+        },
+        {
+          "pair": 2,
+          "runs": [
+            {
+              "variant": "candidate",
+              "pass": true,
+              "totalMs": 563.3780999999999,
+              "cpuMs": 734,
+              "modules": 359,
+              "metadataSHA256": "1102f1a9560cc28c0efe725f4f6583c2142efae9a08645322f2408f056b43aab"
+            },
+            {
+              "variant": "baseline",
+              "pass": true,
+              "totalMs": 584.8379000000004,
+              "cpuMs": 640,
+              "modules": 359,
+              "metadataSHA256": "1102f1a9560cc28c0efe725f4f6583c2142efae9a08645322f2408f056b43aab"
+            }
+          ]
+        },
+        {
+          "pair": 3,
+          "runs": [
+            {
+              "variant": "baseline",
+              "pass": true,
+              "totalMs": 582.0672999999997,
+              "cpuMs": 609,
+              "modules": 359,
+              "metadataSHA256": "1102f1a9560cc28c0efe725f4f6583c2142efae9a08645322f2408f056b43aab"
+            },
+            {
+              "variant": "candidate",
+              "pass": true,
+              "totalMs": 643.6684000000005,
+              "cpuMs": 719,
+              "modules": 359,
+              "metadataSHA256": "1102f1a9560cc28c0efe725f4f6583c2142efae9a08645322f2408f056b43aab"
+            }
+          ]
+        }
+      ]
+    },
+    "indexHydration": {
+      "warmups": [
+        [
+          {
+            "variant": "baseline",
+            "pass": true,
+            "milliseconds": 148.1868999999997,
+            "cpuMs": 234,
+            "entries": 3490,
+            "metadataSHA256": "708ff5060631b2fdc884cf4be9a182b702af0922800390ba2c494114960ee350",
+            "setupTiming": {
+              "totalMs": 549.9669000000004,
+              "cpuMs": 548
+            }
+          },
+          {
+            "variant": "candidate",
+            "pass": true,
+            "milliseconds": 170.1110000000008,
+            "cpuMs": 234,
+            "entries": 3490,
+            "metadataSHA256": "708ff5060631b2fdc884cf4be9a182b702af0922800390ba2c494114960ee350",
+            "setupTiming": {
+              "totalMs": 496.83030000000053,
+              "cpuMs": 610
+            }
+          }
+        ]
+      ],
+      "pairs": [
+        {
+          "pair": 1,
+          "runs": [
+            {
+              "variant": "baseline",
+              "pass": true,
+              "milliseconds": 144.3111000000008,
+              "cpuMs": 140,
+              "entries": 3490,
+              "metadataSHA256": "708ff5060631b2fdc884cf4be9a182b702af0922800390ba2c494114960ee350",
+              "setupTiming": {
+                "totalMs": 473.4358000000011,
+                "cpuMs": 515
+              }
+            },
+            {
+              "variant": "candidate",
+              "pass": true,
+              "milliseconds": 162.95310000000063,
+              "cpuMs": 218,
+              "entries": 3490,
+              "metadataSHA256": "708ff5060631b2fdc884cf4be9a182b702af0922800390ba2c494114960ee350",
+              "setupTiming": {
+                "totalMs": 601.3598000000002,
+                "cpuMs": 703
+              }
+            }
+          ]
+        },
+        {
+          "pair": 2,
+          "runs": [
+            {
+              "variant": "candidate",
+              "pass": true,
+              "milliseconds": 144.05329999999958,
+              "cpuMs": 141,
+              "entries": 3490,
+              "metadataSHA256": "708ff5060631b2fdc884cf4be9a182b702af0922800390ba2c494114960ee350",
+              "setupTiming": {
+                "totalMs": 523.3356000000003,
+                "cpuMs": 625
+              }
+            },
+            {
+              "variant": "baseline",
+              "pass": true,
+              "milliseconds": 162.79919999999947,
+              "cpuMs": 188,
+              "entries": 3490,
+              "metadataSHA256": "708ff5060631b2fdc884cf4be9a182b702af0922800390ba2c494114960ee350",
+              "setupTiming": {
+                "totalMs": 512.1561000000002,
+                "cpuMs": 610
+              }
+            }
+          ]
+        },
+        {
+          "pair": 3,
+          "runs": [
+            {
+              "variant": "baseline",
+              "pass": true,
+              "milliseconds": 163.88290000000052,
+              "cpuMs": 156,
+              "entries": 3490,
+              "metadataSHA256": "708ff5060631b2fdc884cf4be9a182b702af0922800390ba2c494114960ee350",
+              "setupTiming": {
+                "totalMs": 512.2884000000013,
+                "cpuMs": 578
+              }
+            },
+            {
+              "variant": "candidate",
+              "pass": true,
+              "milliseconds": 129.27300000000105,
+              "cpuMs": 203,
+              "entries": 3490,
+              "metadataSHA256": "708ff5060631b2fdc884cf4be9a182b702af0922800390ba2c494114960ee350",
+              "setupTiming": {
+                "totalMs": 457.8812999999991,
+                "cpuMs": 515
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

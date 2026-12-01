@@ -1,0 +1,615 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:quintic-equations",
+  "slug": "quintic-equations",
+  "type": "concept",
+  "title": "Quintic equations",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "quintic equations"
+  ],
+  "branches": [
+    "algebra"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "Why can some fifth-degree equations be easy even though there is no general radical formula?",
+  "meaning": "A quintic has degree five. Many particular quintics have simple factorizations or obvious roots. The theorem excluding a universal radicals formula concerns all quintics as a class; it does not say that no quintic can be solved by radicals.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:algebraic-symbolism",
+      "math:concept:roots"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A learner compares five specially structured fifth-degree polynomials. The structure gives exact real solutions, while the general theorem is kept separate from these calculations.",
+    "formal_latex": "x^5-x=x(x-1)(x+1)(x^2+1)",
+    "signature": {
+      "x": "real variable in the worked solution sets"
+    },
+    "conditions": [
+      "All listed solution sets are real.",
+      "The coefficient of the fifth-degree term is nonzero.",
+      "Special examples are not a proof of the general impossibility theorem."
+    ],
+    "domain_notes": "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:quintic-equations"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Quintic equations",
+    "expression_latex": "x^5-x=x(x-1)(x+1)(x^2+1)",
+    "formation_rule": "A quintic has degree five. Many particular quintics have simple factorizations or obvious roots. The theorem excluding a universal radicals formula concerns all quintics as a class; it does not say that no quintic can be solved by radicals.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "x",
+        "role": "real variable in the worked solution sets",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:quintic-equations:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "x^5-x=x(x-1)(x+1)(x^2+1)",
+          "scope_ref": "scope:quintic-equations"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:quintic-equations",
+          "kind": "guidedConcept",
+          "domain_condition": "All listed solution sets are real. The coefficient of the fifth-degree term is nonzero. Special examples are not a proof of the general impossibility theorem."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Extract the common x from this quintic.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All listed solution sets are real. The coefficient of the fifth-degree term is nonzero. Special examples are not a proof of the general impossibility theorem.",
+      "derivation": "x^5-x=x(x^4-1)"
+    },
+    {
+      "claim": "Two differences of squares expose the real zeros.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All listed solution sets are real. The coefficient of the fifth-degree term is nonzero. Special examples are not a proof of the general impossibility theorem.",
+      "derivation": "x^5-x=x(x^2-1)(x^2+1)"
+    },
+    {
+      "claim": "The last quadratic has no real zero.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "All listed solution sets are real. The coefficient of the fifth-degree term is nonzero. Special examples are not a proof of the general impossibility theorem.",
+      "derivation": "x\\in\\{-1,0,1\\}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:quintic-equations:case-1",
+      "title": "A factorizable quintic",
+      "role": "original_guided_example",
+      "question": "A factorizable quintic",
+      "setting": "A learner compares five specially structured fifth-degree polynomials. The structure gives exact real solutions, while the general theorem is kept separate from these calculations.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x to the fifth - x = 0 over the reals."
+      ],
+      "inputs": {
+        "description": "Solve x to the fifth - x = 0 over the reals."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x^5-x=x(x-1)(x+1)(x^2+1)",
+          "reason": "Factor and check each factor in the real domain."
+        },
+        {
+          "index": 2,
+          "expression": "x\\in\\{-1,0,1\\}",
+          "reason": "The remaining quadratic factor has no real zero."
+        }
+      ],
+      "result": {
+        "conclusion": "x\\in\\{-1,0,1\\}"
+      },
+      "interpretation": "The remaining quadratic factor has no real zero.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x\\in\\{-1,0,1\\}"
+      },
+      "limits": "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed solution sets are real.",
+        "The coefficient of the fifth-degree term is nonzero.",
+        "Special examples are not a proof of the general impossibility theorem."
+      ]
+    },
+    {
+      "id": "math:example:quintic-equations:case-2",
+      "title": "A pure fifth power",
+      "role": "original_guided_example",
+      "question": "A pure fifth power",
+      "setting": "A learner compares five specially structured fifth-degree polynomials. The structure gives exact real solutions, while the general theorem is kept separate from these calculations.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x to the fifth = 32 over the reals."
+      ],
+      "inputs": {
+        "description": "Solve x to the fifth = 32 over the reals."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "2^5=32",
+          "reason": "Evaluate the candidate and use monotonicity."
+        },
+        {
+          "index": 2,
+          "expression": "x=2",
+          "reason": "Strict increase of the real fifth-power function makes the real solution unique."
+        }
+      ],
+      "result": {
+        "conclusion": "x=2"
+      },
+      "interpretation": "Strict increase of the real fifth-power function makes the real solution unique.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x=2"
+      },
+      "limits": "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed solution sets are real.",
+        "The coefficient of the fifth-degree term is nonzero.",
+        "Special examples are not a proof of the general impossibility theorem."
+      ]
+    },
+    {
+      "id": "math:example:quintic-equations:case-3",
+      "title": "One real zero",
+      "role": "original_guided_example",
+      "question": "One real zero",
+      "setting": "A learner compares five specially structured fifth-degree polynomials. The structure gives exact real solutions, while the general theorem is kept separate from these calculations.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve x to the fifth + x = 0."
+      ],
+      "inputs": {
+        "description": "Solve x to the fifth + x = 0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x^5+x=x(x^4+1),\\quad x^4+1>0",
+          "reason": "Separate the factor with no real zeros."
+        },
+        {
+          "index": 2,
+          "expression": "x=0",
+          "reason": "Positivity rules out any additional real root."
+        }
+      ],
+      "result": {
+        "conclusion": "x=0"
+      },
+      "interpretation": "Positivity rules out any additional real root.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x=0"
+      },
+      "limits": "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed solution sets are real.",
+        "The coefficient of the fifth-degree term is nonzero.",
+        "Special examples are not a proof of the general impossibility theorem."
+      ]
+    },
+    {
+      "id": "math:example:quintic-equations:case-4",
+      "title": "A root repeated five times",
+      "role": "original_guided_example",
+      "question": "A root repeated five times",
+      "setting": "A learner compares five specially structured fifth-degree polynomials. The structure gives exact real solutions, while the general theorem is kept separate from these calculations.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve (x - 1) to the fifth = 0."
+      ],
+      "inputs": {
+        "description": "Solve (x - 1) to the fifth = 0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(x-1)^5=0\\implies x-1=0",
+          "reason": "Read the repeated linear factor."
+        },
+        {
+          "index": 2,
+          "expression": "x=1\\quad\\text{with multiplicity }5",
+          "reason": "Degree five need not mean five distinct roots."
+        }
+      ],
+      "result": {
+        "conclusion": "x=1\\quad\\text{with multiplicity }5"
+      },
+      "interpretation": "Degree five need not mean five distinct roots.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x=1\\quad\\text{with multiplicity }5"
+      },
+      "limits": "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed solution sets are real.",
+        "The coefficient of the fifth-degree term is nonzero.",
+        "Special examples are not a proof of the general impossibility theorem."
+      ]
+    },
+    {
+      "id": "math:example:quintic-equations:case-5",
+      "title": "Five prescribed roots",
+      "role": "original_guided_example",
+      "question": "Five prescribed roots",
+      "setting": "A learner compares five specially structured fifth-degree polynomials. The structure gives exact real solutions, while the general theorem is kept separate from these calculations.",
+      "assumptions": [
+        "Use exactly the stated case givens: Solve the product of x - 1 through x - 5 equal to zero."
+      ],
+      "inputs": {
+        "description": "Solve the product of x - 1 through x - 5 equal to zero."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "\\prod_{k=1}^{5}(x-k)=0",
+          "reason": "A zero product has a zero factor."
+        },
+        {
+          "index": 2,
+          "expression": "x\\in\\{1,2,3,4,5\\}",
+          "reason": "This quintic is solved directly from its supplied factors."
+        }
+      ],
+      "result": {
+        "conclusion": "x\\in\\{1,2,3,4,5\\}"
+      },
+      "interpretation": "This quintic is solved directly from its supplied factors.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x\\in\\{1,2,3,4,5\\}"
+      },
+      "limits": "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "All listed solution sets are real.",
+        "The coefficient of the fifth-degree term is nonzero.",
+        "Special examples are not a proof of the general impossibility theorem."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-quintic-equations-quintic-polynomial",
+      "title": "Quintic polynomial",
+      "definition": "A polynomial of degree five.",
+      "example": "x to the fifth plus x is quintic.",
+      "symbols": []
+    },
+    {
+      "id": "local-quintic-equations-solution-by-radicals",
+      "title": "Solution by radicals",
+      "definition": "An expression using field operations and successive root extractions from the coefficients.",
+      "example": "The real fifth root of 32 is a radical expression.",
+      "symbols": []
+    },
+    {
+      "id": "local-quintic-equations-general-formula",
+      "title": "General formula",
+      "definition": "One prescribed method intended to cover an entire specified class of equations.",
+      "example": "The absence of a universal radical formula does not exclude easy individual quintics.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:algebraic-symbolism",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:roots",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:quintic-equations",
+    "renderer_id": "quintic-equations-visual-model",
+    "renderer_version": "1",
+    "model_id": "quintic-equations-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:quintic-equations:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A factorizable quintic",
+          "case-2": "A pure fifth power",
+          "case-3": "One real zero",
+          "case-4": "A root repeated five times",
+          "case-5": "Five prescribed roots"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "Why can some fifth-degree equations be easy even though there is no general radical formula?",
+      "answer": "A quintic has degree five. Many particular quintics have simple factorizations or obvious roots. The theorem excluding a universal radicals formula concerns all quintics as a class; it does not say that no quintic can be solved by radicals."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A factorizable quintic",
+      "mapping": "The remaining quadratic factor has no real zero.",
+      "limitations": "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:quintic-equations:case-1"
+    },
+    {
+      "context": "A pure fifth power",
+      "mapping": "Strict increase of the real fifth-power function makes the real solution unique.",
+      "limitations": "The no-general-radicals result is stated as background, not proved by five examples. Solvability of a particular polynomial requires its own analysis.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:quintic-equations:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:quintic-equations"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

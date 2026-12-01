@@ -1,0 +1,646 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:levels-of-organization",
+  "slug": "levels-of-organization",
+  "type": "concept",
+  "title": "Levels of organization",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "levels of organization"
+  ],
+  "branches": [
+    "computational-neuroscience"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What is preserved, and what is lost, when a model changes scale?",
+  "meaning": "Descriptions at molecular, cellular, circuit, and behavioral scales answer different questions. A coarse-graining maps detailed states to a summary. Several detailed states can share one summary, so a successful higher-level description usually cannot reconstruct all lower-level details.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:function-composition",
+      "math:concept:set"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+    "formal_latex": "y=F(x),\\qquad z=G(y),\\qquad z=(G\\circ F)(x)",
+    "signature": {
+      "x": "detailed state",
+      "F": "the declared first summary map from a detailed state to an intermediate summary",
+      "y": "the intermediate summary produced by F",
+      "G": "the declared second summary map from the intermediate summary to a coarser category",
+      "z": "the coarser category produced by G"
+    },
+    "conditions": [
+      "Every mapping is explicitly defined before its outputs are interpreted.",
+      "The examples use counts and categories, not a validated mapping from cells to behavior.",
+      "A many-to-one map has no unique inverse without additional information."
+    ],
+    "domain_notes": "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:levels-of-organization"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Levels of organization",
+    "expression_latex": "y=F(x),\\qquad z=G(y),\\qquad z=(G\\circ F)(x)",
+    "formation_rule": "Descriptions at molecular, cellular, circuit, and behavioral scales answer different questions. A coarse-graining maps detailed states to a summary. Several detailed states can share one summary, so a successful higher-level description usually cannot reconstruct all lower-level details.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "x",
+        "role": "detailed state",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "F",
+        "role": "the declared first summary map from a detailed state to an intermediate summary",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "y",
+        "role": "the intermediate summary produced by F",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "G",
+        "role": "the declared second summary map from the intermediate summary to a coarser category",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "z",
+        "role": "the coarser category produced by G",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:levels-of-organization:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "y=F(x),\\qquad z=G(y),\\qquad z=(G\\circ F)(x)",
+          "scope_ref": "scope:levels-of-organization"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:levels-of-organization",
+          "kind": "guidedConcept",
+          "domain_condition": "Every mapping is explicitly defined before its outputs are interpreted. The examples use counts and categories, not a validated mapping from cells to behavior. A many-to-one map has no unique inverse without additional information."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline-authored bounded introduction. The local eight-book subject inventory guides topic selection; no original book pages, historical sources, biological measurements, or external references were checked in this pass. Mathematical examples are declared toy models; independent source and editorial review remain required."
+  },
+  "properties": [
+    {
+      "claim": "Record the complete state of the three toy units.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Every mapping is explicitly defined before its outputs are interpreted. The examples use counts and categories, not a validated mapping from cells to behavior. A many-to-one map has no unique inverse without additional information.",
+      "derivation": "x=(1,0,0)"
+    },
+    {
+      "claim": "Count activity while discarding which unit is active.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Every mapping is explicitly defined before its outputs are interpreted. The examples use counts and categories, not a validated mapping from cells to behavior. A many-to-one map has no unique inverse without additional information.",
+      "derivation": "F(x)=x_1+x_2+x_3"
+    },
+    {
+      "claim": "A different pattern can yield the same count.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "Every mapping is explicitly defined before its outputs are interpreted. The examples use counts and categories, not a validated mapping from cells to behavior. A many-to-one map has no unique inverse without additional information.",
+      "derivation": "F(1,0,0)=F(0,1,0)=1"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:levels-of-organization:case-1",
+      "title": "One active unit",
+      "role": "original_guided_example",
+      "question": "One active unit",
+      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "assumptions": [
+        "Use exactly the stated case givens: State (1,0,0); summary is the active count."
+      ],
+      "inputs": {
+        "description": "State (1,0,0); summary is the active count."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "1+0+0=1",
+          "reason": "Count active components."
+        },
+        {
+          "index": 2,
+          "expression": "State (0,1,0) also sums to1",
+          "reason": "Move activity without changing the count."
+        }
+      ],
+      "result": {
+        "conclusion": "Two distinct details share one summary."
+      },
+      "interpretation": "The summary loses location.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Two distinct details share one summary."
+      },
+      "limits": "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Every mapping is explicitly defined before its outputs are interpreted.",
+        "The examples use counts and categories, not a validated mapping from cells to behavior.",
+        "A many-to-one map has no unique inverse without additional information."
+      ]
+    },
+    {
+      "id": "math:example:levels-of-organization:case-2",
+      "title": "Compose summaries",
+      "role": "original_guided_example",
+      "question": "Compose summaries",
+      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "assumptions": [
+        "Use exactly the stated case givens: State (1,1,0); F counts, G reports whether the count is positive."
+      ],
+      "inputs": {
+        "description": "State (1,1,0); F counts, G reports whether the count is positive."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "F=1+1+0=2",
+          "reason": "Compute the intermediate level."
+        },
+        {
+          "index": 2,
+          "expression": "G(2)=1",
+          "reason": "Classify positive activity as1."
+        }
+      ],
+      "result": {
+        "conclusion": "Coarser category1."
+      },
+      "interpretation": "A chain of explicit mappings is interpretable step by step.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Coarser category1."
+      },
+      "limits": "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Every mapping is explicitly defined before its outputs are interpreted.",
+        "The examples use counts and categories, not a validated mapping from cells to behavior.",
+        "A many-to-one map has no unique inverse without additional information."
+      ]
+    },
+    {
+      "id": "math:example:levels-of-organization:case-3",
+      "title": "Cannot invert a count",
+      "role": "original_guided_example",
+      "question": "Cannot invert a count",
+      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "assumptions": [
+        "Use exactly the stated case givens: Observed count1 for three binary units."
+      ],
+      "inputs": {
+        "description": "Observed count1 for three binary units."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Possible states include100,010,001",
+          "reason": "Each has exactly one active component."
+        },
+        {
+          "index": 2,
+          "expression": "There are three compatible detailed states",
+          "reason": "The summary does not select one."
+        }
+      ],
+      "result": {
+        "conclusion": "Unique reconstruction is impossible from the count alone."
+      },
+      "interpretation": "Extra measurements are needed to recover a lost distinction.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Unique reconstruction is impossible from the count alone."
+      },
+      "limits": "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Every mapping is explicitly defined before its outputs are interpreted.",
+        "The examples use counts and categories, not a validated mapping from cells to behavior.",
+        "A many-to-one map has no unique inverse without additional information."
+      ]
+    },
+    {
+      "id": "math:example:levels-of-organization:case-4",
+      "title": "Same units, different wiring",
+      "role": "original_guided_example",
+      "question": "Same units, different wiring",
+      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "assumptions": [
+        "Use exactly the stated case givens: Both circuits have state (1,0,0); circuitA connects1→2, circuitB connects1→3."
+      ],
+      "inputs": {
+        "description": "Both circuits have state (1,0,0); circuitA connects1→2, circuitB connects1→3."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "Current count is1 in each",
+          "reason": "The summary ignores connectivity."
+        },
+        {
+          "index": 2,
+          "expression": "A propagation rule would send activity to different destinations",
+          "reason": "Different wiring can matter for a future prediction."
+        }
+      ],
+      "result": {
+        "conclusion": "Equal present summaries do not guarantee equal dynamics."
+      },
+      "interpretation": "A useful higher-level model must justify which omitted details do not matter to its task.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "Equal present summaries do not guarantee equal dynamics."
+      },
+      "limits": "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Every mapping is explicitly defined before its outputs are interpreted.",
+        "The examples use counts and categories, not a validated mapping from cells to behavior.",
+        "A many-to-one map has no unique inverse without additional information."
+      ]
+    },
+    {
+      "id": "math:example:levels-of-organization:case-5",
+      "title": "Observation versus intervention",
+      "role": "original_guided_example",
+      "question": "Observation versus intervention",
+      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "assumptions": [
+        "Use exactly the stated case givens: An observed circuit count rises when an action occurs; no intervention is performed."
+      ],
+      "inputs": {
+        "description": "An observed circuit count rises when an action occurs; no intervention is performed."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "The records establish co-occurrence",
+          "reason": "They describe an association at two levels."
+        },
+        {
+          "index": 2,
+          "expression": "Both may share an unmeasured input",
+          "reason": "The observation alone does not select a causal explanation."
+        }
+      ],
+      "result": {
+        "conclusion": "A causal claim needs additional design and assumptions."
+      },
+      "interpretation": "Moving between descriptive levels does not supply a causal proof.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "A causal claim needs additional design and assumptions."
+      },
+      "limits": "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "Every mapping is explicitly defined before its outputs are interpreted.",
+        "The examples use counts and categories, not a validated mapping from cells to behavior.",
+        "A many-to-one map has no unique inverse without additional information."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-levels-of-organization-coarse-graining",
+      "title": "Coarse-graining",
+      "definition": "A mapping from detailed states to a less detailed description.",
+      "example": "Three binary units become one active count.",
+      "symbols": []
+    },
+    {
+      "id": "local-levels-of-organization-many-to-one-map",
+      "title": "Many-to-one map",
+      "definition": "A mapping in which distinct inputs can share an output.",
+      "example": "100 and010 both map to count1.",
+      "symbols": []
+    },
+    {
+      "id": "local-levels-of-organization-organizational-level",
+      "title": "Organizational level",
+      "definition": "A chosen scale of entities and relationships used in a description.",
+      "example": "A circuit-level count differs from individual unit states.",
+      "symbols": []
+    },
+    {
+      "id": "local-levels-of-organization-cross-level-explanation",
+      "title": "Cross-level explanation",
+      "definition": "An account connecting descriptions at different scales through stated assumptions.",
+      "example": "A justified summary map connects unit states to a dashboard readout.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:function-composition",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    },
+    {
+      "target": "math:concept:set",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:levels-of-organization",
+    "renderer_id": "levels-of-organization-visual-model",
+    "renderer_version": "1",
+    "model_id": "levels-of-organization-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:levels-of-organization:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "One active unit",
+          "case-2": "Compose summaries",
+          "case-3": "Cannot invert a count",
+          "case-4": "Same units, different wiring",
+          "case-5": "Observation versus intervention"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What is preserved, and what is lost, when a model changes scale?",
+      "answer": "Descriptions at molecular, cellular, circuit, and behavioral scales answer different questions. A coarse-graining maps detailed states to a summary. Several detailed states can share one summary, so a successful higher-level description usually cannot reconstruct all lower-level details."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "One active unit",
+      "mapping": "The summary loses location.",
+      "limitations": "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:levels-of-organization:case-1"
+    },
+    {
+      "context": "Compose summaries",
+      "mapping": "A chain of explicit mappings is interpretable step by step.",
+      "limitations": "The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:levels-of-organization:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:levels-of-organization"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}

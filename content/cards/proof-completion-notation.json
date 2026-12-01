@@ -1,0 +1,611 @@
+{
+  "schema_version": "0.1.0",
+  "id": "math:concept:proof-completion-notation",
+  "slug": "proof-completion-notation",
+  "type": "concept",
+  "title": "Proof-completion notation",
+  "revision": "0.1.0-draft",
+  "publication_status": "draft",
+  "updated": "2026-11-10T00:00:00Z",
+  "review": {
+    "mathematics": "Original offline guided introduction; independent review pending.",
+    "history": "No online research or priority verification performed.",
+    "interaction": "Guided-stage navigation; not an executable quantitative model of the subject."
+  },
+  "source_policy": "Local author-derived definitions, scenarios and examples. The user-supplied inventory guides scope; exact-edition book mapping and independent source verification remain open.",
+  "aliases": [
+    "proof completion notation"
+  ],
+  "branches": [
+    "mathematical-language"
+  ],
+  "expressive_job": [
+    "describe",
+    "relate",
+    "reason"
+  ],
+  "purpose": "What does the box at the end of a proof certify?",
+  "meaning": "A proof-completion mark announces that the writer has finished an argument. It is punctuation, not a deduction rule or a substitute for justification. The assumptions and preceding steps must already establish the stated conclusion.",
+  "prerequisites": {
+    "required": [],
+    "helpful": [
+      "math:concept:proof"
+    ],
+    "depth": []
+  },
+  "definition": {
+    "setting": "A learner checks a short proof before placing its final box. Each calculation must connect the initial assumptions to the exact claim being proved.",
+    "formal_latex": "n=2k\\implies n^2=4k^2=2(2k^2).\\quad\\square",
+    "signature": {
+      "\\square": "end-of-proof marker in this context",
+      "\\implies": "implication"
+    },
+    "conditions": [
+      "A proof must state the domain and assumptions it uses.",
+      "A final symbol cannot make an invalid inference valid.",
+      "This box denotes proof completion rather than an unrelated square-shaped symbol."
+    ],
+    "domain_notes": "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness.",
+    "proof_status": "Definition-level or bounded worked derivation; general theorems are not established by finite examples.",
+    "source_refs": [
+      "source:local-completion:proof-completion-notation"
+    ]
+  },
+  "grammar": {
+    "pronunciation": "Proof-completion notation",
+    "expression_latex": "n=2k\\implies n^2=4k^2=2(2k^2).\\quad\\square",
+    "formation_rule": "A proof-completion mark announces that the writer has finished an argument. It is punctuation, not a deduction rule or a substitute for justification. The assumptions and preceding steps must already establish the stated conclusion.",
+    "precedence": "Read the declared symbols and grouping under the conditions shown for this guide.",
+    "symbols": [
+      {
+        "token": "\\square",
+        "role": "end-of-proof marker in this context",
+        "type": "Scoped notation reader; not a live numerical binding"
+      },
+      {
+        "token": "\\implies",
+        "role": "implication",
+        "type": "Scoped notation reader; not a live numerical binding"
+      }
+    ],
+    "ast": {
+      "id": "ast:proof-completion-notation:expression",
+      "root": "n:relation",
+      "nodes": [
+        {
+          "id": "n:relation",
+          "kind": "functionRef",
+          "type": "Declarative concept relation; not an executable expression tree",
+          "ref": "n=2k\\implies n^2=4k^2=2(2k^2).\\quad\\square",
+          "scope_ref": "scope:proof-completion-notation"
+        }
+      ],
+      "scopes": [
+        {
+          "id": "scope:proof-completion-notation",
+          "kind": "guidedConcept",
+          "domain_condition": "A proof must state the domain and assumptions it uses. A final symbol cannot make an invalid inference valid. This box denotes proof completion rather than an unrelated square-shaped symbol."
+        }
+      ]
+    },
+    "parse_errors": [
+      {
+        "input": "Read the finite example as a proof of the general theory",
+        "status": "scope error",
+        "reason": "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness."
+      }
+    ],
+    "ast_coverage": "A declarative relation reference. No claim of executable parsing or numerical symbol binding.",
+    "output_symbol_bindings": {}
+  },
+  "history": {
+    "status": "source_gap",
+    "claims": [],
+    "research_tasks": [
+      "Verify primary sources and exact-edition coverage before adding history or priority assertions."
+    ],
+    "reader_text": "Original offline editorial introduction and hand-worked examples. Local eight-book inventory guides topic selection only. Original pages, exact editions, historical claims, and external mathematical references have not been independently checked."
+  },
+  "properties": [
+    {
+      "claim": "Suppose n is an even integer, so n = 2k for an integer k.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "A proof must state the domain and assumptions it uses. A final symbol cannot make an invalid inference valid. This box denotes proof completion rather than an unrelated square-shaped symbol.",
+      "derivation": "n=2k,\\quad k\\in\\mathbb Z"
+    },
+    {
+      "claim": "Its square is twice an integer.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "A proof must state the domain and assumptions it uses. A final symbol cannot make an invalid inference valid. This box denotes proof completion rather than an unrelated square-shaped symbol.",
+      "derivation": "n^2=4k^2=2(2k^2)"
+    },
+    {
+      "claim": "The definition of even now applies to n squared.",
+      "status": "author-derived guided explanation; review pending",
+      "conditions": "A proof must state the domain and assumptions it uses. A final symbol cannot make an invalid inference valid. This box denotes proof completion rather than an unrelated square-shaped symbol.",
+      "derivation": "n^2\\text{ is even}.\\quad\\square"
+    }
+  ],
+  "examples": [
+    {
+      "id": "math:example:proof-completion-notation:case-1",
+      "title": "A sum of even integers",
+      "role": "original_guided_example",
+      "question": "A sum of even integers",
+      "setting": "A learner checks a short proof before placing its final box. Each calculation must connect the initial assumptions to the exact claim being proved.",
+      "assumptions": [
+        "Use exactly the stated case givens: a = 2r and b = 2s for integers r,s."
+      ],
+      "inputs": {
+        "description": "a = 2r and b = 2s for integers r,s."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "a+b=2r+2s=2(r+s)",
+          "reason": "Use the definition of even."
+        },
+        {
+          "index": 2,
+          "expression": "a+b\\text{ is even}.\\quad\\square",
+          "reason": "The parenthesized sum is an integer."
+        }
+      ],
+      "result": {
+        "conclusion": "a+b\\text{ is even}.\\quad\\square"
+      },
+      "interpretation": "The parenthesized sum is an integer.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "a+b\\text{ is even}.\\quad\\square"
+      },
+      "limits": "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A proof must state the domain and assumptions it uses.",
+        "A final symbol cannot make an invalid inference valid.",
+        "This box denotes proof completion rather than an unrelated square-shaped symbol."
+      ]
+    },
+    {
+      "id": "math:example:proof-completion-notation:case-2",
+      "title": "The square of an odd integer",
+      "role": "original_guided_example",
+      "question": "The square of an odd integer",
+      "setting": "A learner checks a short proof before placing its final box. Each calculation must connect the initial assumptions to the exact claim being proved.",
+      "assumptions": [
+        "Use exactly the stated case givens: n = 2k + 1 for integer k."
+      ],
+      "inputs": {
+        "description": "n = 2k + 1 for integer k."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "n^2=4k^2+4k+1=2(2k^2+2k)+1",
+          "reason": "Expand and collect the even part."
+        },
+        {
+          "index": 2,
+          "expression": "n^2\\text{ is odd}.\\quad\\square",
+          "reason": "The square has the defining odd form."
+        }
+      ],
+      "result": {
+        "conclusion": "n^2\\text{ is odd}.\\quad\\square"
+      },
+      "interpretation": "The square has the defining odd form.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "n^2\\text{ is odd}.\\quad\\square"
+      },
+      "limits": "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A proof must state the domain and assumptions it uses.",
+        "A final symbol cannot make an invalid inference valid.",
+        "This box denotes proof completion rather than an unrelated square-shaped symbol."
+      ]
+    },
+    {
+      "id": "math:example:proof-completion-notation:case-3",
+      "title": "A nonnegative square",
+      "role": "original_guided_example",
+      "question": "A nonnegative square",
+      "setting": "A learner checks a short proof before placing its final box. Each calculation must connect the initial assumptions to the exact claim being proved.",
+      "assumptions": [
+        "Use exactly the stated case givens: x is real."
+      ],
+      "inputs": {
+        "description": "x is real."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x\\ge0\\implies x^2\\ge0,\\quad x<0\\implies(-x)^2\\ge0",
+          "reason": "Use that a product of nonnegative reals is nonnegative."
+        },
+        {
+          "index": 2,
+          "expression": "x^2\\ge0.\\quad\\square",
+          "reason": "The two sign cases cover every real x."
+        }
+      ],
+      "result": {
+        "conclusion": "x^2\\ge0.\\quad\\square"
+      },
+      "interpretation": "The two sign cases cover every real x.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "x^2\\ge0.\\quad\\square"
+      },
+      "limits": "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A proof must state the domain and assumptions it uses.",
+        "A final symbol cannot make an invalid inference valid.",
+        "This box denotes proof completion rather than an unrelated square-shaped symbol."
+      ]
+    },
+    {
+      "id": "math:example:proof-completion-notation:case-4",
+      "title": "A verified identity",
+      "role": "original_guided_example",
+      "question": "A verified identity",
+      "setting": "A learner checks a short proof before placing its final box. Each calculation must connect the initial assumptions to the exact claim being proved.",
+      "assumptions": [
+        "Use exactly the stated case givens: a and b are real."
+      ],
+      "inputs": {
+        "description": "a and b are real."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "(a+b)^2=a^2+ab+ba+b^2",
+          "reason": "Distribute multiplication over addition."
+        },
+        {
+          "index": 2,
+          "expression": "(a+b)^2=a^2+2ab+b^2.\\quad\\square",
+          "reason": "Commutativity combines the two middle products."
+        }
+      ],
+      "result": {
+        "conclusion": "(a+b)^2=a^2+2ab+b^2.\\quad\\square"
+      },
+      "interpretation": "Commutativity combines the two middle products.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "(a+b)^2=a^2+2ab+b^2.\\quad\\square"
+      },
+      "limits": "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A proof must state the domain and assumptions it uses.",
+        "A final symbol cannot make an invalid inference valid.",
+        "This box denotes proof completion rather than an unrelated square-shaped symbol."
+      ]
+    },
+    {
+      "id": "math:example:proof-completion-notation:case-5",
+      "title": "A box cannot fix division by zero",
+      "role": "original_guided_example",
+      "question": "A box cannot fix division by zero",
+      "setting": "A learner checks a short proof before placing its final box. Each calculation must connect the initial assumptions to the exact claim being proved.",
+      "assumptions": [
+        "Use exactly the stated case givens: An attempted proof cancels x in x squared = x at x = 0."
+      ],
+      "inputs": {
+        "description": "An attempted proof cancels x in x squared = x at x = 0."
+      },
+      "steps": [
+        {
+          "index": 1,
+          "expression": "x=0\\implies x^2=x,\\quad x\\ne1",
+          "reason": "Check the nonzero condition required for cancellation."
+        },
+        {
+          "index": 2,
+          "expression": "\\text{cancellation is invalid when }x=0",
+          "reason": "Writing a completion mark after x = 1 would not repair the excluded case."
+        }
+      ],
+      "result": {
+        "conclusion": "\\text{cancellation is invalid when }x=0"
+      },
+      "interpretation": "Writing a completion mark after x = 1 would not repair the excluded case.",
+      "independent_check": {
+        "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
+        "expected": "\\text{cancellation is invalid when }x=0"
+      },
+      "limits": "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness.",
+      "preset": null,
+      "provenance": {
+        "kind": "original worked derivation",
+        "mathematical_review": "offline author-derived; independent verification pending",
+        "external_source_refs": []
+      },
+      "conditions_to_check": [
+        "A proof must state the domain and assumptions it uses.",
+        "A final symbol cannot make an invalid inference valid.",
+        "This box denotes proof completion rather than an unrelated square-shaped symbol."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "local-proof-completion-notation-conclusion",
+      "title": "Conclusion",
+      "definition": "The precise statement the argument is meant to establish.",
+      "example": "The sum of two even integers is even.",
+      "symbols": []
+    },
+    {
+      "id": "local-proof-completion-notation-deduction-rule",
+      "title": "Deduction rule",
+      "definition": "A justified rule for deriving a statement from premises.",
+      "example": "Replacing equals by equals is a deduction step; a final box is not.",
+      "symbols": []
+    },
+    {
+      "id": "local-proof-completion-notation-proof-completion-mark",
+      "title": "Proof completion mark",
+      "definition": "A typographic indication that an argument has ended.",
+      "example": "A square after the last justified line signals completion.",
+      "symbols": []
+    }
+  ],
+  "representations": [
+    {
+      "kind": "worked-path",
+      "description": "Three connected reasoning stages share the story and formulas. Stage selection changes emphasis only."
+    },
+    {
+      "kind": "relationship-map",
+      "description": "A labeled relationship diagram; position and box size are layout, not measurements."
+    }
+  ],
+  "connections": [
+    {
+      "target": "math:concept:proof",
+      "type": "uses",
+      "conditions": "Read each linked card under its own definitions and conditions.",
+      "reason": "This guide uses language or structure explained in the linked card.",
+      "target_status": "available",
+      "evidence_status": "editorial mathematical connection; independent review pending",
+      "source_refs": []
+    }
+  ],
+  "interactive": {
+    "component_id": "component:proof-completion-notation",
+    "renderer_id": "proof-completion-notation-visual-model",
+    "renderer_version": "1",
+    "model_id": "proof-completion-notation-visual-model",
+    "model_revision": "1",
+    "expression_id": "ast:proof-completion-notation:expression",
+    "interaction_status": "implemented",
+    "mode": "guided",
+    "description": "Guided explanation and relationship map. Choose one of five worked examples and a reasoning stage. These controls do not numerically vary a mathematical quantity.",
+    "controls": [
+      {
+        "id": "stage",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "id": "example",
+        "type": "enum",
+        "default": "case-1",
+        "values": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "value_labels": {
+          "case-1": "A sum of even integers",
+          "case-2": "The square of an odd integer",
+          "case-3": "A nonnegative square",
+          "case-4": "A verified identity",
+          "case-5": "A box cannot fix division by zero"
+        }
+      }
+    ],
+    "expected_cases": [
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 1
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 3,
+          "example": "case-1"
+        },
+        "status": "valid",
+        "output": 3
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-2"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-3"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-4"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 2,
+          "example": "case-5"
+        },
+        "status": "valid",
+        "output": 2
+      },
+      {
+        "input": {
+          "stage": 0,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 4,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1.5,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": true,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": null,
+          "example": "case-1"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": "case-0"
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": null
+        },
+        "status": "invalid_parameters"
+      },
+      {
+        "input": {
+          "stage": 1,
+          "example": true
+        },
+        "status": "invalid_parameters"
+      }
+    ],
+    "invariants": [
+      "The three stages change emphasis without changing the mathematical claim.",
+      "Output is lesson progress, not a mathematical result."
+    ],
+    "limits": [
+      "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness.",
+      "Navigation fixtures do not independently verify the mathematics of worked examples."
+    ],
+    "fallback": "Read the story, formulas, five worked examples and labeled relationship list without animation.",
+    "snapshot_fields": [
+      "card_id",
+      "card_revision",
+      "component_id",
+      "model_revision",
+      "renderer_version",
+      "parameters",
+      "result_status",
+      "result",
+      "note"
+    ]
+  },
+  "prompts": [
+    {
+      "prompt": "What does the box at the end of a proof certify?",
+      "answer": "A proof-completion mark announces that the writer has finished an argument. It is punctuation, not a deduction rule or a substitute for justification. The assumptions and preceding steps must already establish the stated conclusion."
+    },
+    {
+      "prompt": "What does the stage control change?",
+      "answer": "Only which explanation is emphasized. It is navigation, not a mathematical measurement."
+    }
+  ],
+  "applications": [
+    {
+      "context": "A sum of even integers",
+      "mapping": "The parenthesized sum is an integer.",
+      "limitations": "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:proof-completion-notation:case-1"
+    },
+    {
+      "context": "The square of an odd integer",
+      "mapping": "The square has the defining odd form.",
+      "limitations": "The examples illustrate elementary proofs; the marker itself carries no independent evidence of correctness.",
+      "evidence_kind": "constructed_example",
+      "example_ref": "math:example:proof-completion-notation:case-2"
+    }
+  ],
+  "source_refs": [
+    "source:local-completion:proof-completion-notation"
+  ],
+  "review_gaps": [
+    "Independent mathematical and pedagogical review remains pending.",
+    "Offline work does not verify historical claims or exact-edition book attribution.",
+    "Browser, phone and assistive-technology review remains open."
+  ],
+  "change_log": [
+    "Local-only roadmap completion: original guided introduction, worked examples and searchable scoped notation."
+  ]
+}
