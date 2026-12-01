@@ -55,6 +55,13 @@ and learner review, broader parameter/theme/zoom combinations and real-device
 startup. Story reading position is retained while mounted, rather than serialized
 across unrelated-page navigation. The lessons remain teaching drafts.
 
+A provider-level follow-up remains for callers supplying a custom interaction
+range that excludes the current value: the local-change Geometry/Spatial rail
+can expose an ARIA value outside that range. Installed stories keep their
+parameters within their declared ranges, and the Workbench does not supply this
+custom bound. The Graph view correctly omits an out-of-frame drag target. This
+synthetic API combination is recorded separately from the qualified host paths.
+
 The portfolio and embedded demo both point to the repository-backed deployment.
 Future validated changes to main rebuild and update the live atlas automatically;
 there is no separate collection to maintain on the portfolio.

@@ -89,7 +89,26 @@ test('all boundary states render finite views and pins with scoped identifiers',
 });
 
 test('validation rejects malformed inputs, and bounds narrow all interactive scene rails',()=>{
-  for(const slug of slugs){for(const input of [null,[],false,'x',{extra:1},{a:NaN},{a:Infinity},{a:'1'},{a:100}])assert.equal(L.evaluate(slug,input).valid,false);const p=L.defaults(slug),axis=L.specs(slug).axis,rule=L.controls(slug).find(c=>c.key===axis),min=rule.min+(rule.max-rule.min)*.2,max=rule.min+(rule.max-rule.min)*.8;for(const view of L.specs(slug).views){const html=L.render(slug,p,{view,controlBounds:{[axis]:{min,max,step:.02}}}),handle=attrs(html.match(new RegExp('<g[^>]*data-drag-param="'+axis+'"[^>]*>'))[0]);near(Number(handle['data-drag-min']),min);near(Number(handle['data-drag-max']),max);assert.equal(Number(handle['data-drag-step']),.02);}}
+  for(const slug of slugs){
+    for(const input of [null,[],false,'x',{extra:1},{a:NaN},{a:Infinity},{a:'1'},{a:100}])assert.equal(L.evaluate(slug,input).valid,false);
+    const axis=L.specs(slug).axis,rule=L.controls(slug).find(c=>c.key===axis),min=rule.min+(rule.max-rule.min)*.2,max=rule.min+(rule.max-rule.min)*.8;
+    for(const value of [min,(min+max)/2,max])for(const view of L.specs(slug).views)for(const compact of [false,true]){
+      const p={...L.defaults(slug),[axis]:value},before={...p},html=L.render(slug,p,{view,compact,controlBounds:{[axis]:{min,max,step:.02}}}),tag=html.match(new RegExp('<g[^>]*data-drag-param="'+axis+'"[^>]*>'));
+      assert.ok(tag,slug+' '+view+' must expose the in-range input handle');
+      const handle=attrs(tag[0]);near(Number(handle['data-drag-min']),min);near(Number(handle['data-drag-max']),max);assert.equal(Number(handle['data-drag-step']),.02);
+      near(Number(handle['aria-valuemin']),min);near(Number(handle['aria-valuemax']),max);near(Number(handle['aria-valuenow']),value);assert.deepEqual(p,before);
+    }
+  }
+  // A valid model input can lie outside an explicitly narrowed graph window.
+  // Keep its actual value; do not invent a draggable observation at the edge.
+  const p=L.defaults('directional-derivative'),before={...p},controlBounds={angleDegrees:{min:-108,max:108,step:.02}};
+  assert.equal(p.angleDegrees,180);assert.equal(L.evaluate('directional-derivative',p).valid,true);
+  for(const compact of [false,true]){
+    const html=L.render('directional-derivative',p,{view:'graph',compact,controlBounds});
+    assert.match(html,/data-series="directional-derivative-curve"/);assert.doesNotMatch(html,/data-role="current-point"|data-drag-param="angleDegrees"/);
+    const axes=JSON.parse(attrs(html.match(/<svg\b[^>]*>/)[0])['data-plot-axes'].replaceAll('&quot;','"'));
+    assert.deepEqual([axes.x.min,axes.x.max],[-108,108]);assert.deepEqual(p,before);
+  }
 });
 
 test('canonical numerical cases and original worked presets match the provider',()=>{

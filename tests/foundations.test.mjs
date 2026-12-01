@@ -179,8 +179,9 @@ test('every family has distinct views, readable descriptions, and a shared keybo
   for (const slug of slugs) {
     const geometry = F.render(slug, {}, { id: 'left card', compact: true });
     const graph = F.render(slug, {}, { id: 'right card', compact: true, view: 'graph' });
-    for (const html of [geometry, graph]) {
-      assert.match(html, /viewBox="0 0 760 420"/);
+    // Limit keeps its native two-sided probe scene; shared Plot graphs use the portrait frame.
+    for (const [html, height] of [[geometry, 420], [graph, slug === 'limit' ? 420 : 800]]) {
+      assert.match(html, new RegExp(`viewBox="0 0 760 ${height}"`));
       assert.match(html, /aria-labelledby="[^"]+"/); assert.match(html, /role="slider" tabindex="0"/);
       assert.match(html, /data-drag-param="/); assert.match(html, /data-quantity="/);
       assert.doesNotMatch(html, /NaN|Infinity|setInterval|setTimeout|<script/);

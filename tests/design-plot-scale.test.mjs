@@ -31,20 +31,43 @@ const spec = () => ({
 
 test('logarithmic spacing projects original endpoints and values while keeping original ticks', () => {
   const input = spec(),
-    before = structuredClone(input),
-    html = Plot.render(input);
-  assert.match(html, /d="M82 326 L400 205 L718 84"/);
-  assert.equal(marks(html)[0]['data-y'], '3');
-  assert.equal(marks(html)[0].cy, '205');
-  const ticks = [...html.matchAll(/<text x="70"[^>]*>([^<]+)<\/text>/g)].map(([, value]) =>
-    Number(value)
-  );
-  assert.deepEqual(ticks, [0, 1, 3, 7, 15]);
-  assert.match(html, /logarithmic spacing/);
-  assert.match(html, /tick labels and point readings show the original values/);
-  assert.match(html, /data-drag-min="0" data-drag-max="10"/);
+    before = structuredClone(input);
+  for (const compact of [false, true]) {
+    const html = Plot.render(input, { compact });
+    const axes = JSON.parse(
+      attributes(html.match(/<svg\b[^>]*>/)[0])['data-plot-axes'].replaceAll('&quot;', '"')
+    );
+    assert.deepEqual([axes.x.min, axes.x.max, axes.y.min, axes.y.max], [0, 10, 0, 15]);
+    assert.equal(axes.y.scale, 'log1p');
+    assert.match(html, compact ? /viewBox="0 0 760 800"/ : /viewBox="0 0 760 420"/);
+    const project = ({ x, y }) => [
+      axes.plot.x + (axes.plot.width * x) / 10,
+      axes.plot.y + axes.plot.height * (1 - Math.log1p(y) / Math.log1p(15))
+    ];
+    const path = attributes(html.match(/<path\b[^>]*data-series="values"[^>]*>/)[0]).d;
+    const vertices = [...path.matchAll(/([ML])(-?[\d.]+) (-?[\d.]+)/g)];
+    assert.equal(vertices.length, input.series[0].points.length);
+    for (const [index, sample] of input.series[0].points.entries()) {
+      assert.equal(vertices[index][1], index ? 'L' : 'M');
+      const expected = project(sample);
+      for (let coordinate = 0; coordinate < 2; coordinate++)
+        assert.ok(Math.abs(Number(vertices[index][coordinate + 2]) - expected[coordinate]) < 0.001);
+    }
+    const current = marks(html)[0],
+      expected = project({ x: 5, y: 3 });
+    assert.equal(current['data-x'], '5');
+    assert.equal(current['data-y'], '3');
+    assert.ok(Math.abs(Number(current.cx) - expected[0]) < 0.001);
+    assert.ok(Math.abs(Number(current.cy) - expected[1]) < 0.001);
+    const ticks = [...html.matchAll(/<text\b[^>]*data-axis-tick="y"[^>]*>([^<]+)<\/text>/g)].map(
+      ([, value]) => Number(value)
+    );
+    assert.deepEqual(ticks, compact ? [0, 3, 15] : [0, 1, 3, 7, 15]);
+    assert.match(html, /logarithmic spacing/);
+    assert.match(html, /tick labels and point readings show the original values/);
+    assert.match(html, /data-drag-min="0" data-drag-max="10"/);
+  }
   assert.deepEqual(input, before);
-  assert.equal(marks(Plot.render(input, { compact: true }))[0].cy, '205');
 });
 
 test('unsupported scale domains reject safely and negative samples remain gaps', () => {
