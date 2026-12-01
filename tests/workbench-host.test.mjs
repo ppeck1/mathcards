@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { createRequire } from 'node:module';
+const WorkspaceStarters = createRequire(import.meta.url)('../src/workspace-starters.js');
 
 const source = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 function harness(phase = 'linked', reverse = false) {
@@ -114,6 +116,7 @@ test('a first mounted graph keeps its complete context before activation commits
       querySelector: selector => (selector.includes('.visual-stage') ? stage : null),
       querySelectorAll: () => []
     },
+    WorkspaceStarters,
     WorkspaceOverlay: {
       paint: (_stage, options) => {
         lastOverlay = options;

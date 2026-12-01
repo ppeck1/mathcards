@@ -1,5 +1,9 @@
 # Mathcards 0.34.0
 
+> Deployment follow-up: the [ready comparison matrix](READY_COMPARISON_MATRIX.md)
+> records the newer Workbench/portfolio entry-point build. The hashes and counts
+> below describe the initial 0.34.0 release checkpoint.
+
 Release date: 2026-12-01.
 
 [Live atlas](https://ppeck.me/mathcards/) ·
