@@ -54,10 +54,10 @@ command is `python3`, substitute that command. The build regenerates the
 catalog, written exports, `START_HERE.html` and `dist/index.html`. The content
 check also verifies metadata, notation coverage and the export pipeline.
 
-The [current release checks](RELEASE_CHECKS_0_34_0.md) distinguish background
-evidence from browser, phone and independent-review work still required for
-the 0.34.0 draft. Passing CI does not perform that device review or deploy a
-pull-request build.
+The [current release record](RELEASE_0_34_0.md) distinguishes automated and
+bounded browser evidence from physical-phone and independent-review work
+still required for the teaching drafts. Passing CI does not perform that device
+review or deploy a pull-request build.
 
 Open `START_HERE.html` or `dist/index.html` directly to review the offline
 application. For a served preview, run `python -m http.server 8000 --directory

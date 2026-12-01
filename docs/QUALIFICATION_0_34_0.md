@@ -1,5 +1,9 @@
 # Device and teaching qualification
 
+> Historical review checkpoint. See the [0.34.0 release record](RELEASE_0_34_0.md)
+> and [latest state matrix](LESSON_STATE_MATRIX.md) for current scope. The
+> original evidence and outstanding device/teaching checks remain below.
+
 Status: prepared, not performed for 0.34.0. The user requested background work
 without interaction with their PC. No browser-control workaround, desktop
 automation, screen-reader simulation or physical-phone certification was used.

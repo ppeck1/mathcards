@@ -1,5 +1,9 @@
 # PR #13 release checks — background review
 
+> Historical review checkpoint. See the [0.34.0 release record](RELEASE_0_34_0.md)
+> and [latest state matrix](LESSON_STATE_MATRIX.md) for current scope. The
+> original evidence and outstanding device/teaching checks remain below.
+
 The [148-card signals/physics matrix](SIGNAL_PHYSICS_EXPANSION_MATRIX_0_34_0.md)
 and [current validation](VALIDATION_0_34_0_SIGNAL_PHYSICS.md) identify the latest
 candidate. The [142-card insight matrix](INSIGHT_EXPANSION_MATRIX_0_34_0.md) and

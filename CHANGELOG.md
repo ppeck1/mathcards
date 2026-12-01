@@ -1,4 +1,4 @@
-# 0.34.0 — Eight-book expansion and consolidation (unreleased review branch)
+# 0.34.0 — Eight-book expansion and consolidation (2026-12-01)
 
 - Keep incomplete lesson and Workbench edits recoverable across page visits,
   while saving only validated module records. Retain per-card views, cameras,
@@ -39,7 +39,8 @@
   declared views. The [atlas depth matrix](docs/ATLAS_DEPTH_MATRIX.md) and
   [validation record](docs/ATLAS_DEPTH_VALIDATION.md) own this checkpoint;
   earlier measured results remain attached to their historical artifacts.
-  Version 0.34.0 stays unreleased and local; live 0.33.0 is unchanged.
+  Version 0.34.0 is released after the local review checkpoints;
+  [the release record](docs/RELEASE_0_34_0.md) owns current publication scope.
 
 - Initialize installed playgrounds on first use, validating each before exposure
   and preserving complete declaration-order listing for the Workbench. Cache
@@ -213,7 +214,7 @@
 - Complete the local eight-book editorial crosswalk: add 192 guided
   introductions for 134 planned and 58 preparation-only subjects. All 295
   supplied subjects now link to bounded draft introductions. The local catalog
-  contains 340 cards, 1,704 examples and 687 views; live 0.33.0 is unchanged.
+  contained 340 cards, 1,704 examples and 687 views during local review.
 - Use one modular guide provider with five selectable worked cases, three
   connected reasoning stages, native mathematical notation, a worked-path
   scene and a distinct relationship map. Preserve the 148 quantitative models;
@@ -301,7 +302,8 @@
 - Extend the eight-book crosswalk to 103 introductions, 58 precursors and
   134 planned subjects. Add the first two direct neural and three direct
   mathematical-physics introductions, plus two information introductions.
-  Preserve stable IDs, book evidence states and the separate live 0.33.0 site.
+  Preserve stable IDs and book evidence states; that checkpoint kept live
+  0.33.0 unchanged.
 - Validate editorial reference authoring before projection. Reject duplicate
   definition IDs, unknown/self/duplicate related-definition links and missing
   source keys in a build-only helper, without adding runtime code or a host.
@@ -318,7 +320,7 @@
 - Add pinned development-only formatting, source checks and current architecture
   documentation. Keep generated/vendor files outside formatting.
 - Retain draft status and explicit human/device qualification gates. The live
-  site remains 0.33.0 until this branch is reviewed and merged.
+  site stayed on 0.33.0 during that review checkpoint.
 - Make generated writes recoverable through sibling staging, atomic replacement
   and bounded Windows sharing-error retries. Preserve deterministic LF bytes.
 - Record background startup and payload measurements without claiming browser
