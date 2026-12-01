@@ -1437,6 +1437,8 @@ main { max-width: 1440px; padding: 45px 4.2% 72px; }
 }
 
 @media (max-width:600px) {
+  /* Narrative equations wrap; the numerical readings below stay intact. */
+  .lab .readout-equation { white-space:normal; overflow-wrap:anywhere; }
   .lab .readout-stats { grid-template-columns:minmax(0,1fr); gap:14px; }
   .lab .readout-stat { padding:0; border:0; }
   .lab .readout-stat span { font-size:12px; min-height:0; margin-bottom:4px; }
@@ -65314,22 +65316,23 @@ return freeze(data);
       if(notify&&onChange)onChange();
     }
     function paintStory() {
+      if(disposed)return;
       const priorFocus=storyContent.contains(document.activeElement)?document.activeElement.dataset.prediction|| (document.activeElement.classList.contains('story-run')?'run':null):null;
       if(!selectedStory){surface.querySelector('.experiment-deck').hidden=true;return;}
       const story=selectedStory, outcome=prediction?{correct:prediction===story.answerId}:null;
       const complete=phase==='complete';
       const status=surface.querySelector('.journey-status');status.hidden=phase!=='running'&&!complete;
       status.innerHTML='<div><span>'+(complete?'EXPERIMENT COMPLETE':'FOLLOW THE CHANGE')+'</span><strong>'+escape(story.title)+'</strong></div>'+(complete?'<button type="button" class="result-jump">What changed? ↓</button>':'<span class="journey-pulse" aria-hidden="true">●</span>');
-      status.querySelector('.result-jump')?.addEventListener('click',()=>{const result=storyContent.querySelector('.story-result');if(result){result.focus({preventScroll:true});result.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}});
+      status.querySelector('.result-jump')?.addEventListener('click',()=>{if(disposed)return;const result=storyContent.querySelector('.story-result');if(result){result.focus({preventScroll:true});result.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}});
       storyContent.innerHTML='<p class="story-kicker">'+escape(story.kicker)+'</p><h4>'+escape(story.question)+'</h4><div class="prediction-choices" role="group" aria-label="Your prediction, optional">'+story.prediction.map(choice=>'<button type="button" data-prediction="'+choice.id+'" aria-pressed="'+(prediction===choice.id)+'">'+escape(choice.label)+'</button>').join('')+'</div><div class="story-actions"><button type="button" class="button story-run">'+(phase==='running'?'↻ Start again':complete?'↻ Replay experiment':'▶ See what happens')+'</button><span>'+(phase==='running'?'Watch the live scene above.':complete?'Change another condition and follow your own question.':phase==='exploring'?'You’re in control. Replay to follow the original path.':'A prediction is optional. Curiosity is enough.')+'</span></div>'+(complete?'<div class="story-result" role="status" tabindex="-1"><span class="result-kicker">'+(outcome?(outcome.correct?'YOUR INTUITION HELD UP':'SOMETHING TO LOOK AT AGAIN'):'HERE’S WHAT CHANGED')+'</span><p>'+escape(story.explanation)+'</p><small>'+escape(story.insight)+'</small></div>':'');
-      storyContent.querySelectorAll('[data-prediction]').forEach(button=>button.onclick=()=>{prediction=button.dataset.prediction;paintStory();});
+      storyContent.querySelectorAll('[data-prediction]').forEach(button=>button.onclick=()=>{if(disposed)return;prediction=button.dataset.prediction;paintStory();});
       storyContent.querySelector('.story-run').onclick=runStory;
       if(priorFocus)storyContent.querySelector(priorFocus==='run'?'.story-run':'[data-prediction="'+priorFocus+'"]')?.focus({preventScroll:true});
       surface.querySelectorAll('[data-story]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.story===story.id)));
     }
     function pause(announce=true,settle=true) {
       if(playing)pausedMode=playing;playing=false;cancelAnimationFrame(frame);frame=0;root.dataset.motion='paused';
-      playButton.textContent='▶ Animate';playButton.setAttribute('aria-pressed','false');if(settle){interacting=false;follower.settle();}if(announce)draw(true,true,true);
+      playButton.textContent='▶ Animate';playButton.setAttribute('aria-pressed','false');if(settle){interacting=false;follower.settle();inspector?.settle?.();}if(announce)draw(true,true,true);
     }
     function manual(clearPath=true) {
       pause(false,false);pausedMode=false;if(clearPath)storyPath=null;
@@ -65400,13 +65403,14 @@ return freeze(data);
       return {valid:true,errors:[]};
     }
     function startMotion(mode) {
-      if(!sweep)return;
+      if(disposed||!sweep)return;
       follower.setTarget(p,{immediate:true});
       if(sweepPosition===null||pausedMode!==mode)sweepPosition=Number(p[mode==='once'?(replayPath||module.replay).key:sweep[0]]);
       playing=mode;pausedMode=false;last=performance.now();root.dataset.motion='playing';
       playButton.textContent='Ⅱ Pause';playButton.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);
     }
     function runStory() {
+      if(disposed)return;
       pause(false);pausedMode=false;Object.assign(p,selectedStory.start);pinned={...p};storyPath=selectedStory;scalePath=selectedStory;lessonElapsed=0, sweepPosition=null;
       // A guided path may suggest a view, but an explicitly chosen perspective
       // belongs to this slot and survives changes to the experiment.
@@ -65440,7 +65444,7 @@ return freeze(data);
       frame=requestAnimationFrame(tick);
     }
     playButton.onclick=()=>{
-      if(!sweep)return;
+      if(disposed||!sweep)return;
       if(playing){pause();return;}
       if(pausedMode==='lesson'&&phase==='running'&&storyPath?.sweep){startMotion('lesson');return;}
       if(pausedMode==='free'){startMotion('free');return;}
@@ -65448,14 +65452,14 @@ return freeze(data);
       manual();scalePath=null;const [key,,min,max]=sweep;if(!Number.isFinite(p[key])||p[key]<min||p[key]>max)p[key]=min;
       direction=sweep[4]||1;startMotion('free');
     };
-    surface.querySelector('.sweep-select').onchange=event=>{const next=selected.find(item=>item[0]===event.target.value);if(!next)return;manual();scalePath=null;sweep=next;draw();};
-    surface.querySelector('.speed-select').onchange=event=>{speed=Number(event.target.value);};
+    surface.querySelector('.sweep-select').onchange=event=>{if(disposed)return;const next=selected.find(item=>item[0]===event.target.value);if(!next)return;manual();scalePath=null;sweep=next;draw();};
+    surface.querySelector('.speed-select').onchange=event=>{if(disposed)return;speed=Number(event.target.value);};
     let timelineKeyboard=false;
     timeline.onpointerdown=()=>{if(sweep)interacting=true;};
     timeline.onkeydown=event=>{timelineKeyboard=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(event.key);};
     timeline.onkeyup=()=>{timelineKeyboard=false;interacting=false;follower.settle();};
     timeline.oninput=()=>{
-      if(!sweep)return;
+      if(disposed||!sweep)return;
       manual(false);const t=Number(timeline.value)/100;
       if(storyPath){Object.assign(p,storyPath.start);if(storyPath.sweep)p[storyPath.sweep.key]=legalValue(storyPath.sweep.key,storyPath.sweep.from+(storyPath.sweep.to-storyPath.sweep.from)*t);else Object.assign(p,t<.5?storyPath.start:storyPath.finish);}
       else p[sweep[0]]=legalValue(sweep[0],sweep[2]+(sweep[3]-sweep[2])*t);
@@ -65463,13 +65467,13 @@ return freeze(data);
     };
     timeline.onchange=()=>{interacting=false;follower.settle();};
     surface.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
-      if(!module.views.some(item=>item.id===button.dataset.view))return;
+      if(disposed||!module.views.some(item=>item.id===button.dataset.view))return;
       manual();view=button.dataset.view;explicitView=true;draw();
       surface.querySelector('.lab-status').textContent=activeView().label+' view selected.';
     });
-    surface.querySelector('.camera-control input').oninput=event=>{camera=Number(event.target.value);draw(false,false);};
-    pinButton.onclick=()=>{if(!pinned&&!module.validateParams({...p}).valid){Readable.writeText(surface.querySelector('.lab-status'),'Enter supported inputs before pinning a comparison.');return;}follower.settle();pinned=pinned?null:{...p};draw(true,true,true);};
-    surface.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{manual();selectedStory=stories.find(story=>story.id===button.dataset.story);prediction=null;phase='ready';paintStory();});
+    surface.querySelector('.camera-control input').oninput=event=>{if(disposed)return;camera=Number(event.target.value);draw(false,false);};
+    pinButton.onclick=()=>{if(disposed)return;if(!pinned&&!module.validateParams({...p}).valid){Readable.writeText(surface.querySelector('.lab-status'),'Enter supported inputs before pinning a comparison.');return;}follower.settle();pinned=pinned?null:{...p};draw(true,true,true);};
+    surface.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{if(disposed)return;manual();selectedStory=stories.find(story=>story.id===button.dataset.story);prediction=null;phase='ready';paintStory();});
     const sceneInput=I.bind(stage,{getValue:key=>p[key],onStart:event=>{manual();interacting=event?.source==='pointer';},onChange:(key,value,event)=>{p[key]=value;draw(false,true,event?.source==='keyboard');},onEnd:()=>{interacting=false;draw(true,true,true);}});
     root.querySelectorAll('[data-param]').forEach(input=>{
       let keyboard=false;
@@ -65478,17 +65482,19 @@ return freeze(data);
       input.onkeyup=()=>{keyboard=false;interacting=false;follower.settle();};
       input.onchange=()=>{interacting=false;follower.settle();};
       input.oninput=()=>{
+        if(disposed)return;
         manual();const key=input.dataset.param;p[key]=input.tagName==='SELECT'?input.value:input.value.trim()===''?NaN:Number(input.value);
         root.querySelectorAll('[data-param="'+key+'"]').forEach(other=>{if(other!==input&&other.type!=='number')other.value=Number.isFinite(p[key])||typeof p[key]==='string'?p[key]:'';});draw(true,true,input.type!=='range'||keyboard);
       };
     });
-    root.querySelector('[data-reset]').onclick=()=>{manual();scalePath=null;Object.assign(p,M.defaults(slug));pinned=null;phase='ready';paintStory();draw(true,true,true);};
+    root.querySelector('[data-reset]').onclick=()=>{if(disposed)return;manual();scalePath=null;Object.assign(p,M.defaults(slug));pinned=null;phase='ready';paintStory();draw(true,true,true);};
     root.querySelectorAll('[data-preset]').forEach(button=>button.onclick=()=>{
+      if(disposed)return;
       manual();const preset=module.presets?.find(item=>item.id===button.dataset.preset);if(preset)Object.assign(p,preset.parameters);draw(true,true,true);
     });
     const focusButton=surface.querySelector('.focus-toggle');
     function setFocus(next,{restoreFocus=true}={}) {
-      if(focused===next)return;focused=next;
+      if(disposed||focused===next)return;focused=next;
       if(next){
         focusReturn=document.activeElement;originalOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
         focusAttributes=['role','aria-modal','aria-label','tabindex'].map(name=>[name,root.getAttribute(name)]);
@@ -65516,7 +65522,7 @@ return freeze(data);
       }
     };
     root.addEventListener('keydown',focusKeys);
-    root.querySelector('[data-capture]').onclick=()=>{pause(false);setFocus(false);onCapture?.();};
+    root.querySelector('[data-capture]').onclick=()=>{if(disposed)return;pause(false);setFocus(false);onCapture?.();};
     dataDetails.ontoggle=()=>{if(dataDetails.open){pause(false);follower.settle();paintData(true);}};
     numeric.parentElement.ontoggle=()=>{if(numeric.parentElement.open&&renderNumeric){renderNumeric(numericScratch,displayed);updateScene(numeric,numericScratch.innerHTML);}};
     const endRange=()=>{if(interacting){interacting=false;follower.settle();}};
@@ -65525,7 +65531,7 @@ return freeze(data);
     compactMedia.addEventListener('change',resize);document.addEventListener('visibilitychange',visibility);document.addEventListener('pointerup',endRange);document.addEventListener('pointercancel',endRange);
     reducedMedia.addEventListener('change',reducedChanged);
     const inspectorHost=document.createElement('div');stage.after(inspectorHost);
-    inspector=module.inspector?.(inspectorHost,{readable:Readable,models:M,getParameters:()=>({...p}),reducedMotion:()=>reducedMedia.matches,onViewChange:()=>{if(disposed||restoringView||!usesInspector())return;if(!inspector?.paintView?.(stage))paint(root.dataset.motion==='paused');},onParameters:next=>{if(restoringView)return;manual();Object.assign(p,next);draw(true,true);},onReplay:request=>{if(restoringView||!module.replay)return false;const path=resolveReplay(module,p,request);if(!path)return false;manual();replayPath=path;scalePath=null;sweep=selected.find(field=>field[0]===path.key)||selected[0];direction=1;sweepPosition=path.from;Object.assign(p,{[path.key]:reducedMedia.matches?path.to:path.from});draw(true,true,true);if(!reducedMedia.matches)startMotion('once');return true;}});
+    inspector=module.inspector?.(inspectorHost,{readable:Readable,models:M,getParameters:()=>({...p}),reducedMotion:()=>reducedMedia.matches,onViewChange:()=>{if(disposed||restoringView||!usesInspector())return;if(!inspector?.paintView?.(stage))paint(root.dataset.motion==='paused');},onParameters:next=>{if(disposed||restoringView)return;manual();Object.assign(p,next);draw(true,true);},onReplay:request=>{if(disposed||restoringView||!module.replay)return false;const path=resolveReplay(module,p,request);if(!path)return false;manual();replayPath=path;scalePath=null;sweep=selected.find(field=>field[0]===path.key)||selected[0];direction=1;sweepPosition=path.from;Object.assign(p,{[path.key]:reducedMedia.matches?path.to:path.from});draw(true,true,true);if(!reducedMedia.matches)startMotion('once');return true;}});
     if(!inspector)inspectorHost.hidden=true;
     const workspaceMedia=options.workspace?matchMedia('(max-width:760px)'):null;
     let workspaceControls=null,workspaceControlsHome=null;
@@ -65549,7 +65555,18 @@ return freeze(data);
     }
     root.querySelector('[data-capture]').disabled=typeof onCapture!=='function';
     paintStory();draw();
-    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){workspaceMedia?.removeEventListener('change',placeWorkspaceControls);dataDetails.ontoggle=null;setFocus(false,{restoreFocus:false});disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
+    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){
+      if(disposed)return;
+      workspaceMedia?.removeEventListener('change',placeWorkspaceControls);
+      setFocus(false,{restoreFocus:false});disposed=true;pause(false);
+      // A detached control can still receive a queued event or be retained by
+      // its caller. Release native handlers as well as delegated listeners.
+      root.querySelectorAll('button,input,select,details').forEach(control=>{
+        for(const event of ['click','input','change','keydown','keyup','pointerdown','toggle'])control['on'+event]=null;
+      });
+      dataDetails.ontoggle=null;numeric.parentElement.ontoggle=null;
+      inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);
+    },pause(){pause();},redraw(){draw(false,false);},refresh(){if(disposed)return;manual();interacting=false;draw(true,true,true);}};
   }
   return Object.freeze({mount,markup,renderInto:updateScene,resolveReplay});
 });
@@ -69583,7 +69600,7 @@ return freeze(data);
     let lastSceneWidth=scene.clientWidth;
     const resize=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const width=scene.clientWidth;if(!destroyed&&Math.abs(width-lastSceneWidth)>1){lastSceneWidth=width;draw(display,{settled:displaySettled,forceText:true});}}):null;
     resize?.observe(scene);
-    return {slug,slot:'life-'+slug,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];selectedQuantity=null;return globalThis.AtlasSemanticLinks.paint(scene,semanticKeys);},pause:()=>stop(),getParameters:()=>({...params}),destroy(){stop();destroyed=true;resize?.disconnect();calculation?.destroy();inspector?.destroy();follower.destroy();input.destroy();document.removeEventListener('visibilitychange',visibility);media.removeEventListener?.('change',reduced);host.removeEventListener('click',selectLink);host.removeEventListener('focusin',selectLink);host.removeEventListener('pointerup',endInteraction);host.removeEventListener('pointercancel',endInteraction);host.querySelectorAll('button,input,select').forEach(el=>{el.onclick=null;el.oninput=null;el.onchange=null;el.onpointerdown=null;});}};
+    return {slug,slot:'life-'+slug,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];selectedQuantity=null;return globalThis.AtlasSemanticLinks.paint(scene,semanticKeys);},pause(){stop();inspector?.settle();},getParameters:()=>({...params}),destroy(){stop();destroyed=true;resize?.disconnect();calculation?.destroy();inspector?.destroy();follower.destroy();input.destroy();document.removeEventListener('visibilitychange',visibility);media.removeEventListener?.('change',reduced);host.removeEventListener('click',selectLink);host.removeEventListener('focusin',selectLink);host.removeEventListener('pointerup',endInteraction);host.removeEventListener('pointercancel',endInteraction);host.querySelectorAll('button,input,select').forEach(el=>{el.onclick=null;el.oninput=null;el.onchange=null;el.onpointerdown=null;});}};
   }
   return Object.freeze({mount,markup,presentation,sceneOptions,parametersAt,formatTemplate,templateParts,tokenRole,formulaLiteral});
 });
@@ -79637,12 +79654,12 @@ let storage;try{storage=localStorage;}catch(_){storage=null;}
 const notebook=N.createNotebook({storage,models:M,catalog:C});
 const savedWorkspaces=WorkspaceStore.createStore({storage,modules:Modules});
 const activeStudios=new Set();
-let exploreController=null,lastRoutedHash=null,lessonHandoff=null,subjectState=null,searchState=null,pendingHeaderTarget=null;
+let exploreController=null,lastRoutedHash=null,lessonHandoff=null,subjectState=null,searchState=null,pendingHeaderTarget=null,activeLesson=null;
 let workspaceSession=null,workspaceReadPacer=null,workspaceLastPaint=null,workspaceOverlayEnabled=true,workspacePeerRevision=0,workspaceLinkRefreshing=false;
 let workspaceLinker=null,workspaceLibrary=null,workspaceRuntime=null,selectedWorkspaceId=null,atlasController=null,indexController=null,searchController=null,subjectController=null,notebookController=null;
-function clearStudios(){syncWork();headerSearch.close();if(subjectController)subjectState=subjectController.getState();subjectController?.destroy();subjectController=null;indexController?.destroy();indexController=null;if(searchController)searchState=searchController.getState();searchController?.destroy();searchController=null;atlasController?.destroy();atlasController=null;notebookController?.destroy();notebookController=null;workspaceLibrary?.destroy();workspaceLibrary=null;workspaceRuntime=null;workspaceLinker?.destroy();workspaceLinker=null;workspaceSession?.destroy();workspaceSession=null;workspaceLastPaint=null;activeStudios.forEach(studio=>studio.destroy());activeStudios.clear();exploreController=null;lessonHandoff=null;}
+function clearStudios(){syncWork();if(activeLesson){rememberLesson();states[activeLesson.slug]={...lessonMemory[activeLesson.slug].parameters};activeLesson=null;}headerSearch.close();if(subjectController)subjectState=subjectController.getState();subjectController?.destroy();subjectController=null;indexController?.destroy();indexController=null;if(searchController)searchState=searchController.getState();searchController?.destroy();searchController=null;atlasController?.destroy();atlasController=null;notebookController?.destroy();notebookController=null;workspaceLibrary?.destroy();workspaceLibrary=null;workspaceRuntime=null;workspaceLinker?.destroy();workspaceLinker=null;workspaceSession?.destroy();workspaceSession=null;workspaceLastPaint=null;activeStudios.forEach(studio=>studio.destroy());activeStudios.clear();exploreController=null;lessonHandoff=null;}
 let observe=false, capture=null;
-const states={};let workspaceActiveSlot='work-0';let work=[{slug:'function-composition',parameters:M.defaults('function-composition')},{slug:'linear-model',parameters:M.defaults('linear-model')}];
+const states={},lessonMemory={};let workspaceActiveSlot='work-0';let work=[{slug:'function-composition',parameters:M.defaults('function-composition')},{slug:'linear-model',parameters:M.defaults('linear-model')}];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const readable=s=>String(s??'').replace(/\\circ/g,'∘').replace(/\\log_b/g,'logᵦ').replace(/\\ln/g,'ln').replace(/\\ne/g,'≠').replace(/\\approx/g,'≈').replace(/\\to/g,'→').replace(/\\infty/g,'∞').replace(/\\in/g,'∈').replace(/\\quad/g,' ').replace(/\\,/g,' ').replace(/\\iff/g,'⇔').replace(/\\times/g,'×').replace(/\\Delta/g,'Δ').replace(/\\operatorname\{([^}]+)\}/g,'$1');
 const e=v=>esc(readable(v));
@@ -79763,7 +79780,7 @@ function markLessonSection(section){
 function cardPage(slug,leaf){clearStudios();const c=bySlug(slug);if(!c)return missing();const p=getState(slug),story=LS.forSlug(slug),compact=!!story?.presentation?.compact||story?.presentation?.stage==='spatial',labFirst=story?.presentation?.playgroundFirst===true;const labMarkup='<details id="lab" class="card-playground"'+(labFirst?' open':'')+'><summary>'+esc(labFirst?'Interactive sandbox · actions, odds and replay':c.interactive.mode==='guided'?'Open the guide · stages and relationships':'Open the playground · other inputs and views')+'</summary><div data-card-playground></div></details>',storyMarkup=labFirst?'<details id="story" class="companion-story"><summary>Story and formulas · a path to this setup</summary><div class="life-story-host" data-card-story></div></details>':'<section id="story" class="life-story-host"></section>',experience=labFirst?labMarkup+storyMarkup:storyMarkup+labMarkup;main.innerHTML=exploreReturnMarkup(slug)+'<div class="page-head'+(compact?' page-head-compact':'')+'"><div><p class="eyebrow">'+esc(c.branches.join(' / '))+' <span class="badge">DRAFT</span></p><h1 id="card-title" tabindex="-1">'+esc(c.title)+'</h1>'+(compact?'':'<p>'+esc(c.purpose)+'</p>')+'</div>'+(compact?'<details class="card-options"><summary>Card options</summary>':'')+'<div class="actions"><a class="button secondary" href="#atlas/'+atlasData.pathForCard(slug).join('/')+'">Place on map ↗</a><button class="button secondary" id="compare-card">Compare ↔</button><button class="button" id="capture-top">Keep experiment ↗</button></div>'+(compact?'</details>':'')+'</div><div class="card-layout'+(compact?' card-layout-compact':'')+'">'+globalThis.AtlasLessonNavigation.markup(c,{leaf,labFirst})+'<div>'+experience+vocabulary(c)+dossier(c)+'</div></div>';
 main.querySelector('[data-explore-return]')?.addEventListener('click',returnToExplore);
 main.addEventListener('click',navigateLessonSection);activeStudios.add({destroy(){main.removeEventListener('click',navigateLessonSection);}});
-const labFold=document.getElementById('lab');let labStudio=null;function openLab(){if(!labFold.isConnected)return null;if(!labStudio){const target=labFold.querySelector('[data-card-playground]');target.innerHTML=lab(c,p,'card');labStudio=wireLab(target.querySelector('.lab'),c,p,()=>{updateAst(c,p);syncSymbol(c,p);});}labFold.open=true;return labStudio;}labFold.addEventListener('toggle',()=>{if(!labFold.isConnected)return;if(labFold.open&&!labStudio)openLab();else if(!labFold.open)labStudio?.pause?.();});const handoff=installLessonHandoff(c,openLab);if(!story||labFirst)openLab();if(story){let storyStudio=null;const storyRoot=document.getElementById('story');function mountStory(){if(storyStudio||!storyRoot.isConnected)return;const target=labFirst?storyRoot.querySelector('[data-card-story]'):storyRoot;storyStudio=L.mount(target,{story:labFirst&&M.validateParams(slug,p).valid?(LS.forParameters?.(slug,p)||story):story,sources:C.sources,sourceRefs:c.source_refs,assumptions:c.definition.conditions,onExplore:params=>{Object.assign(p,params);openLab()?.refresh();handoff('lab',{scroll:false});updateAst(c,p);syncSymbol(c,p);document.getElementById('lab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},onCapture:params=>openCapture(c,params)});activeStudios.add(storyStudio);}if(labFirst)storyRoot.addEventListener('toggle',()=>{if(!storyRoot.isConnected)return;if(storyRoot.open)mountStory();else if(storyStudio){storyStudio.destroy();activeStudios.delete(storyStudio);storyStudio=null;storyRoot.querySelector('[data-card-story]').innerHTML='';}});else mountStory();}updateAst(c,p);document.getElementById('capture-top').onclick=()=>openCapture(c,p);document.getElementById('compare-card').onclick=()=>{work=[{slug,parameters:{...p}},{slug,parameters:{...p,...(slug==='function-composition'?{order:p.order==='f_after_g'?'g_after_f':'f_after_g'}:{})}}];location.hash='workbench';};document.getElementById('export-card').onclick=()=>download(c.slug+'.json',JSON.stringify(c,null,2));document.getElementById('observe').onchange=ev=>{observe=ev.target.checked;connections(c);};connections(c);
+const labFold=document.getElementById('lab');let labStudio=null;function openLab(){if(!labFold.isConnected)return null;if(!labStudio){const saved=lessonMemory[slug],target=labFold.querySelector('[data-card-playground]');target.innerHTML=lab(c,p,'card');labStudio=wireLab(target.querySelector('.lab'),c,p,()=>{rememberLesson();updateAst(c,p);syncSymbol(c,p);});activeLesson={slug,parameters:p,controller:labStudio,host:target.querySelector('.lab')};if(saved?.viewState)labStudio.restoreViewState(saved.viewState);rememberLesson();restoreEditorDraft(activeLesson.host,saved?.draft);}labFold.open=true;return labStudio;}labFold.addEventListener('toggle',()=>{if(!labFold.isConnected)return;if(labFold.open&&!labStudio)openLab();else if(!labFold.open)labStudio?.pause?.();});const handoff=installLessonHandoff(c,openLab);if(!story||labFirst)openLab();if(story){let storyStudio=null;const storyRoot=document.getElementById('story');function mountStory(){if(storyStudio||!storyRoot.isConnected)return;const target=labFirst?storyRoot.querySelector('[data-card-story]'):storyRoot;storyStudio=L.mount(target,{story:labFirst&&M.validateParams(slug,p).valid?(LS.forParameters?.(slug,p)||story):story,sources:C.sources,sourceRefs:c.source_refs,assumptions:c.definition.conditions,onExplore:params=>{Object.assign(p,params);openLab()?.refresh();handoff('lab',{scroll:false});updateAst(c,p);syncSymbol(c,p);document.getElementById('lab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},onCapture:params=>openCapture(c,params)});activeStudios.add(storyStudio);}if(labFirst)storyRoot.addEventListener('toggle',()=>{if(!storyRoot.isConnected)return;if(storyRoot.open)mountStory();else storyStudio?.pause?.();});else mountStory();}updateAst(c,p);document.getElementById('capture-top').onclick=()=>openCapture(c,p);document.getElementById('compare-card').onclick=()=>{if(!M.validateParams(slug,p).valid){message('Enter supported values before comparing this experiment.');return;}work=[{slug,parameters:{...p}},{slug,parameters:{...p,...(slug==='function-composition'?{order:p.order==='f_after_g'?'g_after_f':'f_after_g'}:{})}}];location.hash='workbench';};document.getElementById('export-card').onclick=()=>download(c.slug+'.json',JSON.stringify(c,null,2));document.getElementById('observe').onchange=ev=>{observe=ev.target.checked;connections(c);};connections(c);
 main.querySelectorAll('[data-symbol]').forEach(b=>b.onclick=()=>{main.querySelectorAll('[data-symbol]').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false');});b.classList.add('selected');b.setAttribute('aria-pressed','true');syncSymbol(c,p);});
 main.querySelectorAll('[data-example-preset]').forEach(b=>b.onclick=()=>{const ex=c.examples[Number(b.dataset.examplePreset)];const next={...M.defaults(c.slug),...ex.preset};if(M.validateParams(c.slug,next).valid){Object.assign(p,next);cardPage(slug,'lab');}else message('This example is a written case, outside the installed model controls.');});enterLesson(leaf,handoff);}
 function syncSymbol(c,p){
@@ -79793,11 +79810,30 @@ function workContext(slug){
  const module=Modules.get(slug);return {slug,title:module.title,expressive_job:module.jobs||['explore'],definition:{setting:module.setting||module.title,conditions:[module.limits||'Use the declared control ranges.'],signature:module.signature||{output:module.unit||'Declared module output'}},interactive:{limits:[module.limits||'Use the declared control ranges.']},history:{reader_text:'Local module; no historical account is claimed.'}};
 }
 function workspaceSlots(){return workspaceSession?workspaceSession.getSlots().map((slot,index)=>({...slot,label:index?'B':'A',motion:workspaceSession.getActiveId()===slot.id?main.querySelector('[data-slot="'+slot.id+'"]')?.dataset.motion||'paused':'paused',indicator:main.querySelector('[data-link-badge="'+slot.id+'"]')})):[];}
+function captureEditor(module,parameters,controller,previous,host){
+ const checked=module.validateParams(parameters),valid=checked.valid&&Object.values(parameters).every(value=>typeof value!=='number'||Number.isFinite(value));
+ // Transient editor values are private UI data, never a saved module record.
+ const fields=host?Array.from(host.querySelectorAll('input[type="number"][data-param],select[data-param],input[type="checkbox"][data-param]')):[];
+ const draft=valid?(host?null:previous?.draft||null):fields.length?fields.map(field=>({key:field.dataset.param,value:field.value,kind:field.tagName==='SELECT'?'select':field.type,checked:field.type==='checkbox'?field.checked:undefined})):previous?.draft||null;
+ return{parameters:{...(valid?parameters:previous?.parameters||module.defaults())},viewState:controller.getViewState(),draft};
+}
+function restoreEditorDraft(host,draft){
+ if(!host||!draft)return;
+ // Restore finite fields before an unfinished number, using the same path as
+ // an ordinary edit. The session itself is always created from valid inputs.
+ const rank=item=>item.kind==='select'?0:item.value===''?2:1,ordered=[...draft].sort((a,b)=>rank(a)-rank(b));
+ for(const item of ordered){const field=Array.from(host.querySelectorAll('[data-param]')).find(node=>node.dataset.param===item.key&&(node.tagName==='SELECT'||node.type==='number'||node.type==='checkbox'));if(!field)continue;if(field.type==='checkbox')field.checked=item.checked;else field.value=item.value;field.dispatchEvent(new Event('input',{bubbles:true}));if(field.tagName==='SELECT'||field.type==='checkbox')field.dispatchEvent(new Event('change',{bubbles:true}));}
+}
+function rememberLesson(){
+ if(!activeLesson)return;const {slug,parameters,controller,host}=activeLesson;
+ lessonMemory[slug]=captureEditor(Modules.get(slug),parameters,controller,lessonMemory[slug],host);
+}
 function syncWork(){
  if(!workspaceSession)return;
  // Retain ordinary in-memory data before a route destroys the one mounted host.
  // Reading a view includes inspector changes that do not edit any parameter.
- work=workspaceSession.getSlots().map(slot=>({slug:slot.module.id,parameters:{...slot.parameters},viewState:slot.controller.getViewState()}));
+ const previous=work;
+ work=workspaceSession.getSlots().map((slot,index)=>({slug:slot.module.id,...captureEditor(slot.module,slot.parameters,slot.controller,previous[index]?.slug===slot.module.id?previous[index]:null,main.querySelector('#workspace-playground .lab[data-slot="'+slot.id+'"]'))}));
  const active=workspaceSession.getActiveId();if(active)workspaceActiveSlot=active;
 }
 function workspaceChanged(index){syncWork();refreshWorkspaceLinks('work-'+index);}
@@ -79893,7 +79929,7 @@ function restoreSavedWorkspace(record){
  return result;
 }
 function workbench(configuration){
- clearStudios();if(configuration)work=configuration;workspaceReadPacer=globalThis.AtlasReadableValues.createPacer();workspacePeerRevision=0;workspaceLinkRefreshing=false;
+ clearStudios();if(configuration)work=configuration;const drafts=work.map(item=>item.draft?{slug:item.slug,fields:item.draft}:null);workspaceReadPacer=globalThis.AtlasReadableValues.createPacer();workspacePeerRevision=0;workspaceLinkRefreshing=false;
  const choices=Modules.list();
  main.innerHTML='<div class="page-head"><div><p class="eyebrow">A place to connect ideas</p><h1>One shared playground.</h1><p>Choose a module to inspect. Its inputs, views and pins stay with it when you switch. Connect a quantity to make one idea change another.</p></div></div><section class="work-shared" aria-label="Shared mathematical playground"><div class="work-modules" role="group" aria-label="Modules in this playground">'+work.map((w,i)=>'<section class="work-module" data-work-module="work-'+i+'"><div class="work-top"><label for="choose-'+i+'">MODULE '+(i?'B':'A')+'</label><select class="work-select" id="choose-'+i+'">'+choices.map(module=>'<option value="'+module.id+'" '+(w.slug===module.id?'selected':'')+'>'+esc(module.title)+'</option>').join('')+'</select></div><div class="work-module-bottom"><button class="button secondary small" type="button" data-work-active="work-'+i+'" aria-controls="workspace-playground" aria-pressed="false">Inspect '+(i?'B':'A')+'</button><output data-work-value="work-'+i+'" aria-live="off" aria-label="Module '+(i?'B':'A')+' current result"></output></div><div class="work-link-badge" data-link-badge="work-'+i+'" hidden></div></section>').join('')+'</div><div class="work-shared-heading"><p id="workspace-selection-status" tabindex="-1" data-work-current></p><label><input type="checkbox" data-work-overlay checked> Show matching graphs together</label></div><p class="fine work-overlay-status" data-work-overlay-status></p><div id="workspace-playground"></div></section><section class="workspace-actions" aria-label="Save and connect modules">'+WorkspaceLibrary.markup()+WorkspacePanel.markup()+'</section><details class="comparison"><summary>Compare the structure</summary><div id="comparison-content"></div></details>';
  workspaceSession=WorkspaceSession.create({modules:Modules,slots:work.map((item,index)=>({id:'work-'+index,module_id:item.slug,parameters:item.parameters,...(item.viewState?{viewState:item.viewState}:{})})),mount:slot=>{
@@ -79901,16 +79937,17 @@ function workbench(configuration){
   const studio=wireLab(host.querySelector('.lab'),card,slot.parameters,()=>workspaceChanged(Number(slot.id.slice(-1))),{workspace:true,graphPeers:workspaceGraphPeers,onPaint:frame=>paintWorkspace(frame)}),destroy=studio.destroy.bind(studio);
   studio.destroy=()=>{activeStudios.delete(studio);destroy();};return studio;
  },onChange:(id,reason)=>{syncWork();if(id!==workspaceSession.getActiveId()&&['parameters','replace','view'].includes(reason))workspacePeerRevision++;if(workspaceLinkRefreshing)paintWorkspace();else refreshWorkspaceScene();}});
+ function restoreDraft(id){const index=Number(id.slice(-1)),draft=drafts[index];drafts[index]=null;if(!draft||workspaceSession.getSlots()[index].module.id!==draft.slug)return;restoreEditorDraft(main.querySelector('#workspace-playground .lab[data-slot="'+id+'"]'),draft.fields);}
  const initial=workspaceSession.activate(workspaceActiveSlot);if(!initial.valid)throw new Error(initial.errors?.[0]?.message||'The shared playground could not open.');
  main.querySelectorAll('[data-work-active]').forEach(button=>button.onclick=()=>{
-  const result=workspaceSession.activate(button.dataset.workActive);if(!result.valid)message(result.errors?.[0]?.message||'This module could not open.');
+  const result=workspaceSession.activate(button.dataset.workActive);if(result.valid)restoreDraft(button.dataset.workActive);if(!result.valid)message(result.errors?.[0]?.message||'This module could not open.');
   syncWork();refreshWorkspaceLinks();
  });
  work.forEach((_,i)=>document.getElementById('choose-'+i).onchange=event=>replaceWorkPanel(i,event.target.value));
  main.querySelector('[data-work-overlay]').onchange=event=>{workspaceOverlayEnabled=event.target.checked;paintWorkspace();};
  workspaceLinker=WorkspacePanel.mount(main,{getSlots:workspaceSlots,onChange:()=>{workspacePeerRevision++;refreshWorkspaceScene();}});
  workspaceRuntime=WorkspaceRuntime.create({modules:Modules,getSlots:workspaceSlots,getConnection:()=>workspaceLinker.getState().connection,replace:applyWorkspaceConfiguration});
- workspaceLibrary=WorkspaceLibrary.mount(main,{store:savedWorkspaces,capture:()=>workspaceRuntime.capture(),onRestore:restoreSavedWorkspace,download,onMessage:text=>message(text,{announce:false}),selectedId:selectedWorkspaceId});paintWorkspace();
+ workspaceLibrary=WorkspaceLibrary.mount(main,{store:savedWorkspaces,capture:()=>workspaceRuntime.capture(),onRestore:restoreSavedWorkspace,download,onMessage:text=>message(text,{announce:false}),selectedId:selectedWorkspaceId});restoreDraft(workspaceActiveSlot);paintWorkspace();
 }
 function replaceWorkPanel(index,slug){
  const changed=workspaceSession?.replaceModule('work-'+index,slug);if(!changed?.valid){message(changed?.errors?.[0]?.message||'This module could not open.');document.getElementById('choose-'+index).value=work[index].slug;return;}
@@ -79921,7 +79958,7 @@ function comparison(shown={}){const el=document.getElementById('comparison-conte
 P.renderInto(el,text+'<div class="table-wrap"><table><thead><tr><th>Structure</th><th>Experiment A</th><th>Experiment B</th></tr></thead><tbody>'+[['Expressive job',ca.expressive_job.join(', '),cb.expressive_job.join(', ')],['Setting',ca.definition.setting,cb.definition.setting],['Input/output types',Object.entries(ca.definition.signature).map(([k,v])=>k+': '+v).join('; '),Object.entries(cb.definition.signature).map(([k,v])=>k+': '+v).join('; ')],['Conditions',ca.definition.conditions.join(' '),cb.definition.conditions.join(' ')],['Current output',fmt(ra.output),fmt(rb.output)],['Model limit',ca.interactive.limits[0],cb.interactive.limits[0]],['History',ca.history.reader_text,cb.history.reader_text]].map(row=>'<tr><th>'+esc(row[0])+'</th><td>'+e(row[1])+'</td><td>'+e(row[2])+'</td></tr>').join('')+'</tbody></table></div><p class="fine">Juxtaposition can suggest a question. It does not certify equivalence, a shared cause or a historical relationship.</p>');}
 function openCapture(c,p){activeStudios.forEach(studio=>studio.pause?.());const r=M.evaluate(c.slug,p);if(!M.validateParams(c.slug,p).valid){message('Enter finite, supported parameters before capturing.');return;}capture={card:c,parameters:{...p}};document.getElementById('capture-context').textContent=c.title+' · '+c.revision+' · current model state will be preserved, including undefined outputs.';document.getElementById('note-text').value='';document.getElementById('capture-error').textContent='';document.getElementById('connection-target').innerHTML='<option value="">No specific card</option>'+cards.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+'</option>').join('');['mapping','preserved','counterexample','unresolved'].forEach(k=>document.getElementById('connection-'+k).value='');document.querySelector('.connection-fields').open=false;document.getElementById('capture-dialog').showModal();document.getElementById('note-text').focus();}
 function notebookPage(){notebookController=globalThis.AtlasNotebookView.mount(main,{notebook,cards,download,onReopen:reopen,onChange:updateCount,onMessage:text=>message(text,{announce:false})});}
-function reopen(id){const note=notebook.get(id),snapshot=note?.snapshot,compatibility=notebook.compatibility(note);if(!snapshot||!compatibility.replayable){message(compatibility.reason||'This experiment cannot replay in the installed release.');return;}const card=cards.find(item=>item.id===snapshot.card_id);states[card.slug]={...snapshot.parameters};location.hash='card/'+card.slug+'/section/lab';}
+function reopen(id){const note=notebook.get(id),snapshot=note?.snapshot,compatibility=notebook.compatibility(note);if(!snapshot||!compatibility.replayable){message(compatibility.reason||'This experiment cannot replay in the installed release.');return;}const card=cards.find(item=>item.id===snapshot.card_id);states[card.slug]={...snapshot.parameters};if(lessonMemory[card.slug])lessonMemory[card.slug]={...lessonMemory[card.slug],parameters:{...snapshot.parameters},draft:null};location.hash='card/'+card.slug+'/section/lab';}
 function indexPage(path=[]){clearStudios();let query='',entryId;try{if(path[0]==='search')query=decodeURIComponent(path.slice(1).join('/'));else{entryId=path[0]?decodeURIComponent(path[0]):undefined;if(path[1]==='search')query=decodeURIComponent(path.slice(2).join('/'));}}catch(_){}if(!path.length)entryId='addition';indexController=mathIndex.mount(main,{query,entryId,onNavigate:state=>history.replaceState(null,'','#index/'+(state.entryId?encodeURIComponent(state.entryId)+(state.query?'/search/'+encodeURIComponent(state.query):''):'search/'+encodeURIComponent(state.query||'')))});}
 function searchPage(path=[]){clearStudios();let query='';try{query=decodeURIComponent(path.join('/'));}catch(_){}searchController=searchData.mount(main,{query,kind:searchState?.query===query?searchState.kind:'all',onNavigate:value=>history.replaceState(null,'','#search/'+encodeURIComponent(value))});main.querySelector('[data-search-input]')?.focus({preventScroll:true});}
 function atlasPage(path){clearStudios();atlasController=atlasData.mount(main,{path,onNavigate:next=>{const hash='#atlas'+(next.length?'/'+next.map(encodeURIComponent).join('/') :'');if(location.hash!==hash)history.pushState(null,'',hash);}});}

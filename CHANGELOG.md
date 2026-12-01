@@ -1,5 +1,11 @@
 # 0.34.0 — Eight-book expansion and consolidation (unreleased review branch)
 
+- Keep incomplete lesson and Workbench edits recoverable across page visits,
+  while saving only validated module records. Retain per-card views, cameras,
+  pins and companion-story controls; settle paused inspector animations and
+  release detached native handlers. Wrap long phone readouts without splitting
+  numeric readings. Scope and remaining review are tracked in the local
+  [lesson-state matrix](docs/LESSON_STATE_MATRIX.md).
 - Complete the remaining 18 quantitative Graph adapters through two small
   numeric/structured families. Preserve discrete case meanings, open/closed
   endpoints, equal-scale inverse reflection, information quantities and game

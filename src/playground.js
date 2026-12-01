@@ -242,22 +242,23 @@
       if(notify&&onChange)onChange();
     }
     function paintStory() {
+      if(disposed)return;
       const priorFocus=storyContent.contains(document.activeElement)?document.activeElement.dataset.prediction|| (document.activeElement.classList.contains('story-run')?'run':null):null;
       if(!selectedStory){surface.querySelector('.experiment-deck').hidden=true;return;}
       const story=selectedStory, outcome=prediction?{correct:prediction===story.answerId}:null;
       const complete=phase==='complete';
       const status=surface.querySelector('.journey-status');status.hidden=phase!=='running'&&!complete;
       status.innerHTML='<div><span>'+(complete?'EXPERIMENT COMPLETE':'FOLLOW THE CHANGE')+'</span><strong>'+escape(story.title)+'</strong></div>'+(complete?'<button type="button" class="result-jump">What changed? ↓</button>':'<span class="journey-pulse" aria-hidden="true">●</span>');
-      status.querySelector('.result-jump')?.addEventListener('click',()=>{const result=storyContent.querySelector('.story-result');if(result){result.focus({preventScroll:true});result.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}});
+      status.querySelector('.result-jump')?.addEventListener('click',()=>{if(disposed)return;const result=storyContent.querySelector('.story-result');if(result){result.focus({preventScroll:true});result.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}});
       storyContent.innerHTML='<p class="story-kicker">'+escape(story.kicker)+'</p><h4>'+escape(story.question)+'</h4><div class="prediction-choices" role="group" aria-label="Your prediction, optional">'+story.prediction.map(choice=>'<button type="button" data-prediction="'+choice.id+'" aria-pressed="'+(prediction===choice.id)+'">'+escape(choice.label)+'</button>').join('')+'</div><div class="story-actions"><button type="button" class="button story-run">'+(phase==='running'?'↻ Start again':complete?'↻ Replay experiment':'▶ See what happens')+'</button><span>'+(phase==='running'?'Watch the live scene above.':complete?'Change another condition and follow your own question.':phase==='exploring'?'You’re in control. Replay to follow the original path.':'A prediction is optional. Curiosity is enough.')+'</span></div>'+(complete?'<div class="story-result" role="status" tabindex="-1"><span class="result-kicker">'+(outcome?(outcome.correct?'YOUR INTUITION HELD UP':'SOMETHING TO LOOK AT AGAIN'):'HERE’S WHAT CHANGED')+'</span><p>'+escape(story.explanation)+'</p><small>'+escape(story.insight)+'</small></div>':'');
-      storyContent.querySelectorAll('[data-prediction]').forEach(button=>button.onclick=()=>{prediction=button.dataset.prediction;paintStory();});
+      storyContent.querySelectorAll('[data-prediction]').forEach(button=>button.onclick=()=>{if(disposed)return;prediction=button.dataset.prediction;paintStory();});
       storyContent.querySelector('.story-run').onclick=runStory;
       if(priorFocus)storyContent.querySelector(priorFocus==='run'?'.story-run':'[data-prediction="'+priorFocus+'"]')?.focus({preventScroll:true});
       surface.querySelectorAll('[data-story]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.story===story.id)));
     }
     function pause(announce=true,settle=true) {
       if(playing)pausedMode=playing;playing=false;cancelAnimationFrame(frame);frame=0;root.dataset.motion='paused';
-      playButton.textContent='▶ Animate';playButton.setAttribute('aria-pressed','false');if(settle){interacting=false;follower.settle();}if(announce)draw(true,true,true);
+      playButton.textContent='▶ Animate';playButton.setAttribute('aria-pressed','false');if(settle){interacting=false;follower.settle();inspector?.settle?.();}if(announce)draw(true,true,true);
     }
     function manual(clearPath=true) {
       pause(false,false);pausedMode=false;if(clearPath)storyPath=null;
@@ -328,13 +329,14 @@
       return {valid:true,errors:[]};
     }
     function startMotion(mode) {
-      if(!sweep)return;
+      if(disposed||!sweep)return;
       follower.setTarget(p,{immediate:true});
       if(sweepPosition===null||pausedMode!==mode)sweepPosition=Number(p[mode==='once'?(replayPath||module.replay).key:sweep[0]]);
       playing=mode;pausedMode=false;last=performance.now();root.dataset.motion='playing';
       playButton.textContent='Ⅱ Pause';playButton.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);
     }
     function runStory() {
+      if(disposed)return;
       pause(false);pausedMode=false;Object.assign(p,selectedStory.start);pinned={...p};storyPath=selectedStory;scalePath=selectedStory;lessonElapsed=0, sweepPosition=null;
       // A guided path may suggest a view, but an explicitly chosen perspective
       // belongs to this slot and survives changes to the experiment.
@@ -368,7 +370,7 @@
       frame=requestAnimationFrame(tick);
     }
     playButton.onclick=()=>{
-      if(!sweep)return;
+      if(disposed||!sweep)return;
       if(playing){pause();return;}
       if(pausedMode==='lesson'&&phase==='running'&&storyPath?.sweep){startMotion('lesson');return;}
       if(pausedMode==='free'){startMotion('free');return;}
@@ -376,14 +378,14 @@
       manual();scalePath=null;const [key,,min,max]=sweep;if(!Number.isFinite(p[key])||p[key]<min||p[key]>max)p[key]=min;
       direction=sweep[4]||1;startMotion('free');
     };
-    surface.querySelector('.sweep-select').onchange=event=>{const next=selected.find(item=>item[0]===event.target.value);if(!next)return;manual();scalePath=null;sweep=next;draw();};
-    surface.querySelector('.speed-select').onchange=event=>{speed=Number(event.target.value);};
+    surface.querySelector('.sweep-select').onchange=event=>{if(disposed)return;const next=selected.find(item=>item[0]===event.target.value);if(!next)return;manual();scalePath=null;sweep=next;draw();};
+    surface.querySelector('.speed-select').onchange=event=>{if(disposed)return;speed=Number(event.target.value);};
     let timelineKeyboard=false;
     timeline.onpointerdown=()=>{if(sweep)interacting=true;};
     timeline.onkeydown=event=>{timelineKeyboard=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(event.key);};
     timeline.onkeyup=()=>{timelineKeyboard=false;interacting=false;follower.settle();};
     timeline.oninput=()=>{
-      if(!sweep)return;
+      if(disposed||!sweep)return;
       manual(false);const t=Number(timeline.value)/100;
       if(storyPath){Object.assign(p,storyPath.start);if(storyPath.sweep)p[storyPath.sweep.key]=legalValue(storyPath.sweep.key,storyPath.sweep.from+(storyPath.sweep.to-storyPath.sweep.from)*t);else Object.assign(p,t<.5?storyPath.start:storyPath.finish);}
       else p[sweep[0]]=legalValue(sweep[0],sweep[2]+(sweep[3]-sweep[2])*t);
@@ -391,13 +393,13 @@
     };
     timeline.onchange=()=>{interacting=false;follower.settle();};
     surface.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
-      if(!module.views.some(item=>item.id===button.dataset.view))return;
+      if(disposed||!module.views.some(item=>item.id===button.dataset.view))return;
       manual();view=button.dataset.view;explicitView=true;draw();
       surface.querySelector('.lab-status').textContent=activeView().label+' view selected.';
     });
-    surface.querySelector('.camera-control input').oninput=event=>{camera=Number(event.target.value);draw(false,false);};
-    pinButton.onclick=()=>{if(!pinned&&!module.validateParams({...p}).valid){Readable.writeText(surface.querySelector('.lab-status'),'Enter supported inputs before pinning a comparison.');return;}follower.settle();pinned=pinned?null:{...p};draw(true,true,true);};
-    surface.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{manual();selectedStory=stories.find(story=>story.id===button.dataset.story);prediction=null;phase='ready';paintStory();});
+    surface.querySelector('.camera-control input').oninput=event=>{if(disposed)return;camera=Number(event.target.value);draw(false,false);};
+    pinButton.onclick=()=>{if(disposed)return;if(!pinned&&!module.validateParams({...p}).valid){Readable.writeText(surface.querySelector('.lab-status'),'Enter supported inputs before pinning a comparison.');return;}follower.settle();pinned=pinned?null:{...p};draw(true,true,true);};
+    surface.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{if(disposed)return;manual();selectedStory=stories.find(story=>story.id===button.dataset.story);prediction=null;phase='ready';paintStory();});
     const sceneInput=I.bind(stage,{getValue:key=>p[key],onStart:event=>{manual();interacting=event?.source==='pointer';},onChange:(key,value,event)=>{p[key]=value;draw(false,true,event?.source==='keyboard');},onEnd:()=>{interacting=false;draw(true,true,true);}});
     root.querySelectorAll('[data-param]').forEach(input=>{
       let keyboard=false;
@@ -406,17 +408,19 @@
       input.onkeyup=()=>{keyboard=false;interacting=false;follower.settle();};
       input.onchange=()=>{interacting=false;follower.settle();};
       input.oninput=()=>{
+        if(disposed)return;
         manual();const key=input.dataset.param;p[key]=input.tagName==='SELECT'?input.value:input.value.trim()===''?NaN:Number(input.value);
         root.querySelectorAll('[data-param="'+key+'"]').forEach(other=>{if(other!==input&&other.type!=='number')other.value=Number.isFinite(p[key])||typeof p[key]==='string'?p[key]:'';});draw(true,true,input.type!=='range'||keyboard);
       };
     });
-    root.querySelector('[data-reset]').onclick=()=>{manual();scalePath=null;Object.assign(p,M.defaults(slug));pinned=null;phase='ready';paintStory();draw(true,true,true);};
+    root.querySelector('[data-reset]').onclick=()=>{if(disposed)return;manual();scalePath=null;Object.assign(p,M.defaults(slug));pinned=null;phase='ready';paintStory();draw(true,true,true);};
     root.querySelectorAll('[data-preset]').forEach(button=>button.onclick=()=>{
+      if(disposed)return;
       manual();const preset=module.presets?.find(item=>item.id===button.dataset.preset);if(preset)Object.assign(p,preset.parameters);draw(true,true,true);
     });
     const focusButton=surface.querySelector('.focus-toggle');
     function setFocus(next,{restoreFocus=true}={}) {
-      if(focused===next)return;focused=next;
+      if(disposed||focused===next)return;focused=next;
       if(next){
         focusReturn=document.activeElement;originalOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
         focusAttributes=['role','aria-modal','aria-label','tabindex'].map(name=>[name,root.getAttribute(name)]);
@@ -444,7 +448,7 @@
       }
     };
     root.addEventListener('keydown',focusKeys);
-    root.querySelector('[data-capture]').onclick=()=>{pause(false);setFocus(false);onCapture?.();};
+    root.querySelector('[data-capture]').onclick=()=>{if(disposed)return;pause(false);setFocus(false);onCapture?.();};
     dataDetails.ontoggle=()=>{if(dataDetails.open){pause(false);follower.settle();paintData(true);}};
     numeric.parentElement.ontoggle=()=>{if(numeric.parentElement.open&&renderNumeric){renderNumeric(numericScratch,displayed);updateScene(numeric,numericScratch.innerHTML);}};
     const endRange=()=>{if(interacting){interacting=false;follower.settle();}};
@@ -453,7 +457,7 @@
     compactMedia.addEventListener('change',resize);document.addEventListener('visibilitychange',visibility);document.addEventListener('pointerup',endRange);document.addEventListener('pointercancel',endRange);
     reducedMedia.addEventListener('change',reducedChanged);
     const inspectorHost=document.createElement('div');stage.after(inspectorHost);
-    inspector=module.inspector?.(inspectorHost,{readable:Readable,models:M,getParameters:()=>({...p}),reducedMotion:()=>reducedMedia.matches,onViewChange:()=>{if(disposed||restoringView||!usesInspector())return;if(!inspector?.paintView?.(stage))paint(root.dataset.motion==='paused');},onParameters:next=>{if(restoringView)return;manual();Object.assign(p,next);draw(true,true);},onReplay:request=>{if(restoringView||!module.replay)return false;const path=resolveReplay(module,p,request);if(!path)return false;manual();replayPath=path;scalePath=null;sweep=selected.find(field=>field[0]===path.key)||selected[0];direction=1;sweepPosition=path.from;Object.assign(p,{[path.key]:reducedMedia.matches?path.to:path.from});draw(true,true,true);if(!reducedMedia.matches)startMotion('once');return true;}});
+    inspector=module.inspector?.(inspectorHost,{readable:Readable,models:M,getParameters:()=>({...p}),reducedMotion:()=>reducedMedia.matches,onViewChange:()=>{if(disposed||restoringView||!usesInspector())return;if(!inspector?.paintView?.(stage))paint(root.dataset.motion==='paused');},onParameters:next=>{if(disposed||restoringView)return;manual();Object.assign(p,next);draw(true,true);},onReplay:request=>{if(disposed||restoringView||!module.replay)return false;const path=resolveReplay(module,p,request);if(!path)return false;manual();replayPath=path;scalePath=null;sweep=selected.find(field=>field[0]===path.key)||selected[0];direction=1;sweepPosition=path.from;Object.assign(p,{[path.key]:reducedMedia.matches?path.to:path.from});draw(true,true,true);if(!reducedMedia.matches)startMotion('once');return true;}});
     if(!inspector)inspectorHost.hidden=true;
     const workspaceMedia=options.workspace?matchMedia('(max-width:760px)'):null;
     let workspaceControls=null,workspaceControlsHome=null;
@@ -477,7 +481,18 @@
     }
     root.querySelector('[data-capture]').disabled=typeof onCapture!=='function';
     paintStory();draw();
-    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){workspaceMedia?.removeEventListener('change',placeWorkspaceControls);dataDetails.ontoggle=null;setFocus(false,{restoreFocus:false});disposed=true;pause(false);inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);},pause(){pause();},redraw(){draw(false,false);},refresh(){manual();interacting=false;draw(true,true,true);}};
+    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){
+      if(disposed)return;
+      workspaceMedia?.removeEventListener('change',placeWorkspaceControls);
+      setFocus(false,{restoreFocus:false});disposed=true;pause(false);
+      // A detached control can still receive a queued event or be retained by
+      // its caller. Release native handlers as well as delegated listeners.
+      root.querySelectorAll('button,input,select,details').forEach(control=>{
+        for(const event of ['click','input','change','keydown','keyup','pointerdown','toggle'])control['on'+event]=null;
+      });
+      dataDetails.ontoggle=null;numeric.parentElement.ontoggle=null;
+      inspector?.destroy();instance.destroy();follower.destroy();sceneInput.destroy();root.removeEventListener('keydown',focusKeys);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('pointerup',endRange);document.removeEventListener('pointercancel',endRange);compactMedia.removeEventListener('change',resize);reducedMedia.removeEventListener('change',reducedChanged);
+    },pause(){pause();},redraw(){draw(false,false);},refresh(){if(disposed)return;manual();interacting=false;draw(true,true,true);}};
   }
   return Object.freeze({mount,markup,renderInto:updateScene,resolveReplay});
 });

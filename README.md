@@ -45,6 +45,14 @@ with stable focus and retained settings through lesson sections and history. See
 and [validation](docs/APPLICATION_KEYBOARD_VALIDATION.md) for scope and remaining
 manual checks.
 
+The current lesson-state pass keeps unfinished numeric edits separate from valid
+module records, so leaving and returning stays recoverable without losing views,
+pins or peer settings. Collapsing a companion story pauses it and retains its
+controls; detached playgrounds release their handlers. See the
+[lesson-state matrix](docs/LESSON_STATE_MATRIX.md) and
+[validation record](docs/LESSON_STATE_VALIDATION.md) for boundary coverage and
+remaining physical-device and learner review. Everything remains local.
+
 A visual field notebook for learning mathematics as a language of description.
 Change an input, follow it through a story and formula, and see its effect in a
 shape or graph. This local branch prepares unreleased 0.34.0 with **367 draft cards**:

@@ -176,6 +176,8 @@
 }
 
 @media (max-width:600px) {
+  /* Narrative equations wrap; the numerical readings below stay intact. */
+  .lab .readout-equation { white-space:normal; overflow-wrap:anywhere; }
   .lab .readout-stats { grid-template-columns:minmax(0,1fr); gap:14px; }
   .lab .readout-stat { padding:0; border:0; }
   .lab .readout-stat span { font-size:12px; min-height:0; margin-bottom:4px; }

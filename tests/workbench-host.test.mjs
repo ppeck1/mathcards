@@ -158,7 +158,7 @@ test('a first mounted graph keeps its complete context before activation commits
 test('route cleanup captures both module views before destroying the shared host', () => {
   const events = [],
     live = ['fractal', 'chaos'].map((id, index) => ({
-      module: { id },
+      module: { id, validateParams: () => ({ valid: true }), defaults: () => ({ value: 0 }) },
       parameters: { value: index + 2 },
       controller: {
         getViewState() {
@@ -174,6 +174,8 @@ test('route cleanup captures both module views before destroying the shared host
     }));
   const context = vm.createContext({
     work: [],
+    activeLesson: null,
+    main: { querySelector: () => null },
     workspaceActiveSlot: 'work-0',
     workspaceSession: {
       getSlots: () => live,
@@ -196,7 +198,7 @@ test('route cleanup captures both module views before destroying the shared host
   });
   vm.runInContext(
     source.slice(
-      source.indexOf('function syncWork('),
+      source.indexOf('function captureEditor('),
       source.indexOf('function workspaceChanged(')
     ) + source.slice(source.indexOf('function clearStudios('), source.indexOf('\nlet observe=')),
     context
@@ -208,6 +210,7 @@ test('route cleanup captures both module views before destroying the shared host
   assert.deepEqual(JSON.parse(JSON.stringify(context.work)), [
     {
       slug: 'fractal',
+      draft: null,
       parameters: { value: 2 },
       viewState: {
         view: 'spatial',
@@ -218,6 +221,7 @@ test('route cleanup captures both module views before destroying the shared host
     },
     {
       slug: 'chaos',
+      draft: null,
       parameters: { value: 3 },
       viewState: {
         view: 'graph',
