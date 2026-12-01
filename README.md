@@ -19,6 +19,12 @@ with search and twelve-card batches. The map's elevation represents available
 lesson count. The reference explains unfamiliar terms and symbols, includes a
 collapsible visual notation catalog, and links to lessons that use each entry.
 
+The Workbench opens with **one ready-to-run comparison**: the same two functions
+in opposite orders on shared Graph axes. At x = 3, f(g(x)) = 49 and g(f(x)) = 19.
+Inspect either module to change its input. This first-visit setup leaves existing
+module settings and explicit saved-workspace restores in control. See the
+[entry-point and comparison matrix](docs/READY_COMPARISON_MATRIX.md).
+
 The Workbench mounts **one shared playground**. Switch modules without losing
 inputs, views, cameras, pins or inspectors. Compatible Graph views share one set
 of axes; typed connections let one module's quantity drive another. Personal

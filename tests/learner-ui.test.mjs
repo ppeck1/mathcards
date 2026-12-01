@@ -25,8 +25,8 @@ test('connections link readable card titles and keep review metadata out of the 
  assert.match(context.connectionTarget({target:'external:concept:workflow',target_status:'external'}),/workflow · related topic/);
 });
 
-test('initial Workbench choices differ and Notebook import has an accessible label',()=>{
- const declaration=source.match(/let work=(\[[^;]+);/)[1],context={M:{defaults:slug=>({module:slug})}};vm.runInContext('globalThis.choices='+declaration,vm.createContext(context));assert.deepEqual(Array.from(context.choices,c=>c.slug),['function-composition','linear-model']);
+test('initial Workbench compares opposite orders and Notebook import has an accessible label',()=>{
+ const declaration=source.match(/let work=([^;]+);/)[1],context={M:require('../src/models.js'),WorkspaceStarters:require('../src/workspace-starters.js')};vm.runInContext('globalThis.choices='+declaration,vm.createContext(context));assert.deepEqual(Array.from(context.choices,c=>c.slug),['function-composition','function-composition']);assert.deepEqual(Array.from(context.choices,c=>context.M.evaluate(c.slug,c.parameters).output),[49,19]);assert.ok(context.choices.every(c=>c.viewState.view==='graph'));
  const View=require('../src/notebook-view.js'),nodes=new Map();
  const doc={activeElement:null,body:{},createElement:()=>({})};
  const node=()=>({textContent:'',hidden:false,dataset:{},addEventListener(){},removeEventListener(){}});

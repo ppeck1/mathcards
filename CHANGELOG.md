@@ -1,5 +1,10 @@
 # 0.34.0 — Eight-book expansion and consolidation (2026-12-01)
 
+- Open the Workbench with the same quadratic/affine functions in opposite
+  orders, both in Graph view on shared axes. Label their paced results and keep
+  the first-visit setup separate from module defaults and saved restores. Add
+  direct Ratio & Scale entry and explicit clinical/learning project ordering on
+  the portfolio; see the [follow-up matrix](docs/READY_COMPARISON_MATRIX.md).
 - Keep incomplete lesson and Workbench edits recoverable across page visits,
   while saving only validated module records. Retain per-card views, cameras,
   pins and companion-story controls; settle paused inspector animations and

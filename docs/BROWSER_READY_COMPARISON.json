@@ -1,0 +1,1323 @@
+{
+  "formatVersion": 1,
+  "source": false,
+  "baseURL": "http://127.0.0.1:55093/",
+  "startedAt": "2026-12-01T18:01:02.959Z",
+  "artifactSHA256": "96d77a799dfe0a7b5974165f221a42a0dd01238f6a5ff556eb808364ee83a051",
+  "canonicalContentSHA256": "62885f294ea03461db433fb2ce017e93b2a6915c7e03e3e2e86a25cee8075723",
+  "sourceSHA256": {
+    "src/app.js": "5a626837134f4910797a4ee3173575db990cf90246e9bf5312069fb6bbbe8ab3",
+    "src/workspace-starters.js": "208bf2b53bca4583ae4d2910cf1143933f433b4f58349b3654bba2fa047bce07",
+    "src/workspace-session.js": "ccf8f43bd4aa12238226f7867320267e4f3cde8cd0d78537a1f93429a26f5741",
+    "src/workspace-overlay.js": "da3e8881545a9f04f0285e13a1a07e4a8c7f7c081f5c2d824bbba6f44547ea99",
+    "src/playground.js": "d74b56835d1baa54b7c01b88b9c8629e04148efeade880c9e9599270c7716765"
+  },
+  "protocol": {
+    "widths": [
+      1365,
+      390,
+      320
+    ],
+    "height": 900,
+    "headless": true,
+    "freshContexts": true,
+    "userProfile": false,
+    "network": "External HTTP/WebSockets and service workers blocked.",
+    "reducedMotion": "reduce",
+    "scope": "First-visit graph overlay and native result labels, independent inputs, exact slot/view/pin/camera continuity, conditional explanation, explicit saved non-starter restoration. Public session/controller snapshots; no model evaluation called."
+  },
+  "limitations": [
+    "Phone widths emulate Chrome rather than physical touch/Safari or spoken screen-reader behavior.",
+    "Bounded starter and saved-workspace states only."
+  ],
+  "cases": [
+    {
+      "width": 1365,
+      "checks": [
+        {
+          "name": "Fresh Workbench exposes opposite orders,49/19 and a same-axis peer before interaction",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.65,
+                  "baseline": null,
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.65,
+                  "baseline": null,
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Editing A uses its own input while B retains3 and its opposite order",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3.5,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.37,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.125,
+                    "order": "f_after_g"
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.65,
+                  "baseline": null,
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Inspect B keeps Graph and returns A with exact independent pin and camera",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3.5,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.37,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.125,
+                    "order": "f_after_g"
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Starter explanation follows actual coefficients and does not claim linked inputs",
+          "pass": true,
+          "details": {
+            "text": "Compare the same two functions in opposite orders. Inspect either module and change its input; each keeps its own settings.",
+            "state": {
+              "active": "work-1",
+              "slots": [
+                {
+                  "id": "work-0",
+                  "module_id": "function-composition",
+                  "parameters": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 1,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.5,
+                    "order": "f_after_g"
+                  },
+                  "viewState": {
+                    "view": "graph",
+                    "camera": 0.37,
+                    "baseline": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "m": 2,
+                      "n": 1,
+                      "x": 3.125,
+                      "order": "f_after_g"
+                    },
+                    "inspector": null
+                  }
+                },
+                {
+                  "id": "work-1",
+                  "module_id": "function-composition",
+                  "parameters": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 1,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.5,
+                    "order": "g_after_f"
+                  },
+                  "viewState": {
+                    "view": "graph",
+                    "camera": 0.81,
+                    "baseline": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "m": 2,
+                      "n": 1,
+                      "x": -1.25,
+                      "order": "g_after_f"
+                    },
+                    "inspector": null
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Index and actual browser Back preserve both complete records without storage writes",
+          "pass": true,
+          "details": {
+            "active": "work-1",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3.5,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.37,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.125,
+                    "order": "f_after_g"
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Explicit Save captures a configured non-starter pair with its current views",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "linear-model",
+                "parameters": {
+                  "initial": 20,
+                  "rate": 4,
+                  "time": 5
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.27,
+                  "baseline": {
+                    "initial": 20,
+                    "rate": 4,
+                    "time": 5
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Restore overrides changed live modules instead of reseeding the starter",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "linear-model",
+                "parameters": {
+                  "initial": 20,
+                  "rate": 4,
+                  "time": 5
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.27,
+                  "baseline": {
+                    "initial": 20,
+                    "rate": 4,
+                    "time": 5
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "One paused host remains with no overflow, runtime errors or external requests",
+          "pass": true,
+          "details": {
+            "hosts": 1,
+            "labs": 1,
+            "stages": 1,
+            "motion": "paused",
+            "overflow": false
+          }
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshots": [
+        "ready-comparison-proofs/1365-0.png"
+      ],
+      "pass": true
+    },
+    {
+      "width": 390,
+      "checks": [
+        {
+          "name": "Fresh Workbench exposes opposite orders,49/19 and a same-axis peer before interaction",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.65,
+                  "baseline": null,
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.65,
+                  "baseline": null,
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Editing A uses its own input while B retains3 and its opposite order",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3.5,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.37,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.125,
+                    "order": "f_after_g"
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.65,
+                  "baseline": null,
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Inspect B keeps Graph and returns A with exact independent pin and camera",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3.5,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.37,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.125,
+                    "order": "f_after_g"
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Starter explanation follows actual coefficients and does not claim linked inputs",
+          "pass": true,
+          "details": {
+            "text": "Compare the same two functions in opposite orders. Inspect either module and change its input; each keeps its own settings.",
+            "state": {
+              "active": "work-1",
+              "slots": [
+                {
+                  "id": "work-0",
+                  "module_id": "function-composition",
+                  "parameters": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 1,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.5,
+                    "order": "f_after_g"
+                  },
+                  "viewState": {
+                    "view": "graph",
+                    "camera": 0.37,
+                    "baseline": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "m": 2,
+                      "n": 1,
+                      "x": 3.125,
+                      "order": "f_after_g"
+                    },
+                    "inspector": null
+                  }
+                },
+                {
+                  "id": "work-1",
+                  "module_id": "function-composition",
+                  "parameters": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 1,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.5,
+                    "order": "g_after_f"
+                  },
+                  "viewState": {
+                    "view": "graph",
+                    "camera": 0.81,
+                    "baseline": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "m": 2,
+                      "n": 1,
+                      "x": -1.25,
+                      "order": "g_after_f"
+                    },
+                    "inspector": null
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Index and actual browser Back preserve both complete records without storage writes",
+          "pass": true,
+          "details": {
+            "active": "work-1",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3.5,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.37,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.125,
+                    "order": "f_after_g"
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Explicit Save captures a configured non-starter pair with its current views",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "linear-model",
+                "parameters": {
+                  "initial": 20,
+                  "rate": 4,
+                  "time": 5
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.27,
+                  "baseline": {
+                    "initial": 20,
+                    "rate": 4,
+                    "time": 5
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Restore overrides changed live modules instead of reseeding the starter",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "linear-model",
+                "parameters": {
+                  "initial": 20,
+                  "rate": 4,
+                  "time": 5
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.27,
+                  "baseline": {
+                    "initial": 20,
+                    "rate": 4,
+                    "time": 5
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "One paused host remains with no overflow, runtime errors or external requests",
+          "pass": true,
+          "details": {
+            "hosts": 1,
+            "labs": 1,
+            "stages": 1,
+            "motion": "paused",
+            "overflow": false
+          }
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshots": [
+        "ready-comparison-proofs/390-0.png"
+      ],
+      "pass": true
+    },
+    {
+      "width": 320,
+      "checks": [
+        {
+          "name": "Fresh Workbench exposes opposite orders,49/19 and a same-axis peer before interaction",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.65,
+                  "baseline": null,
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.65,
+                  "baseline": null,
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Editing A uses its own input while B retains3 and its opposite order",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3.5,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.37,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.125,
+                    "order": "f_after_g"
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.65,
+                  "baseline": null,
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Inspect B keeps Graph and returns A with exact independent pin and camera",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3.5,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.37,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.125,
+                    "order": "f_after_g"
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Starter explanation follows actual coefficients and does not claim linked inputs",
+          "pass": true,
+          "details": {
+            "text": "Compare the same two functions in opposite orders. Inspect either module and change its input; each keeps its own settings.",
+            "state": {
+              "active": "work-1",
+              "slots": [
+                {
+                  "id": "work-0",
+                  "module_id": "function-composition",
+                  "parameters": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 1,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.5,
+                    "order": "f_after_g"
+                  },
+                  "viewState": {
+                    "view": "graph",
+                    "camera": 0.37,
+                    "baseline": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "m": 2,
+                      "n": 1,
+                      "x": 3.125,
+                      "order": "f_after_g"
+                    },
+                    "inspector": null
+                  }
+                },
+                {
+                  "id": "work-1",
+                  "module_id": "function-composition",
+                  "parameters": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 1,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.5,
+                    "order": "g_after_f"
+                  },
+                  "viewState": {
+                    "view": "graph",
+                    "camera": 0.81,
+                    "baseline": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "m": 2,
+                      "n": 1,
+                      "x": -1.25,
+                      "order": "g_after_f"
+                    },
+                    "inspector": null
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Index and actual browser Back preserve both complete records without storage writes",
+          "pass": true,
+          "details": {
+            "active": "work-1",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": 3.5,
+                  "order": "f_after_g"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.37,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": 3.125,
+                    "order": "f_after_g"
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Explicit Save captures a configured non-starter pair with its current views",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "linear-model",
+                "parameters": {
+                  "initial": 20,
+                  "rate": 4,
+                  "time": 5
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.27,
+                  "baseline": {
+                    "initial": 20,
+                    "rate": 4,
+                    "time": 5
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Restore overrides changed live modules instead of reseeding the starter",
+          "pass": true,
+          "details": {
+            "active": "work-0",
+            "slots": [
+              {
+                "id": "work-0",
+                "module_id": "linear-model",
+                "parameters": {
+                  "initial": 20,
+                  "rate": 4,
+                  "time": 5
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.27,
+                  "baseline": {
+                    "initial": 20,
+                    "rate": 4,
+                    "time": 5
+                  },
+                  "inspector": null
+                }
+              },
+              {
+                "id": "work-1",
+                "module_id": "function-composition",
+                "parameters": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 1,
+                  "m": 2,
+                  "n": 1,
+                  "x": -1.5,
+                  "order": "g_after_f"
+                },
+                "viewState": {
+                  "view": "graph",
+                  "camera": 0.81,
+                  "baseline": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 2,
+                    "n": 1,
+                    "x": -1.25,
+                    "order": "g_after_f"
+                  },
+                  "inspector": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "One paused host remains with no overflow, runtime errors or external requests",
+          "pass": true,
+          "details": {
+            "hosts": 1,
+            "labs": 1,
+            "stages": 1,
+            "motion": "paused",
+            "overflow": false
+          }
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshots": [
+        "ready-comparison-proofs/320-0.png"
+      ],
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "pass": true,
+  "browserVersion": "157.0.8103.80",
+  "sourceStable": true,
+  "finishedAt": "2026-12-01T18:01:21.135Z",
+  "functionalTests": {
+    "pass": true,
+    "count": 594,
+    "scope": "Focused workspace, overlay, recovery, navigation, UI and startup contracts; includes six new starter tests. Full application suite runs in CI."
+  }
+}
