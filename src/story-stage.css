@@ -33,23 +33,23 @@
 .life-story-host[data-story-stage='spatial'] {
   --stage-ink: #eaf4ef;
   --stage-muted: #b4cbd0;
-  margin-block: 12px 44px;
+  margin-block: 8px 36px;
 }
 .life-story-host[data-story-stage='spatial'] .life-heading {
   max-width: 860px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 .life-story-host[data-story-stage='spatial'] .life-heading h2 {
-  max-width: 22ch;
-  font-size: clamp(28px, 3.2vw, 44px);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  margin: 10px 0 14px;
+  max-width: 38ch;
+  font-size: clamp(25px, 2.3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 8px 0;
 }
 .life-story-host[data-story-stage='spatial'] .life-heading > p:last-child {
   max-width: 66ch;
-  font-size: 16px;
-  line-height: 1.75;
+  font-size: 15px;
+  line-height: 1.65;
 }
 .life-story-host[data-story-stage='spatial'] .life-layout {
   display: grid;
@@ -87,9 +87,9 @@
 .life-story-host[data-story-stage='spatial'] .life-stage-header {
   order: 0;
   align-items: baseline;
-  padding: 18px 22px 10px;
+  padding: 14px 20px 8px;
   color: var(--stage-muted);
-  font-size: 11px;
+  font-size: var(--text-label);
   letter-spacing: 0.04em;
 }
 .life-story-host[data-story-stage='spatial'] .life-stage-header > span:first-child {
@@ -143,7 +143,7 @@
   outline-color: #a0e5ee;
 }
 .life-story-host[data-story-stage='spatial'] .life-step-context > span {
-  font-size: 11px;
+  font-size: var(--text-label);
 }
 .life-story-host[data-story-stage='spatial'] .life-step-context strong {
   font-size: 18px;
@@ -226,7 +226,7 @@
 }
 .life-story-host[data-story-stage='spatial'] .life-playback .button {
   min-height: 44px;
-  font-size: 13px;
+  font-size: var(--text-small);
   padding: 11px 17px;
 }
 .life-story-host[data-story-stage='spatial'] .life-hint {
@@ -239,11 +239,11 @@
 }
 .life-story-host[data-story-stage='spatial'] .life-actions button {
   min-height: 44px;
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 .life-story-host[data-story-stage='spatial'] .life-step-nav button {
   min-height: 44px;
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 .life-story-host[data-story-stage='spatial'] .life-reader-counter {
   font-size: 12px;
@@ -301,8 +301,8 @@
     gap: 28px;
   }
   .life-story-host[data-story-stage='spatial'] .life-heading h2 {
-    font-size: clamp(28px, 7vw, 36px);
-    max-width: 24ch;
+    font-size: 25px;
+    max-width: 30ch;
   }
   .life-story-host[data-story-stage='spatial'] .life-view {
     position: static;
@@ -317,11 +317,11 @@
     border-radius: 16px;
   }
   .life-story-host[data-story-stage='spatial'] .life-stage-header {
-    padding: 15px 16px 8px;
-    font-size: 10px;
+    padding: 12px 16px 8px;
+    font-size: var(--text-label);
   }
   .life-story-host[data-story-stage='spatial'] .life-stage-header > span:last-child {
-    font-size: 10px;
+    font-size: var(--text-label);
   }
   .life-story-host[data-story-stage='spatial'] .life-scene figcaption {
     padding: 6px 16px 16px;
@@ -363,7 +363,7 @@
     gap: 6px;
   }
   .life-story-host[data-story-stage='spatial'] .life-step-nav button {
-    font-size: 12px;
+    font-size: var(--text-label);
     padding-inline: 7px;
   }
 }

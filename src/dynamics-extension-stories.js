@@ -22,7 +22,7 @@
         summary:
           'At each whole sweep step, solve the stationary cubic. Among its stable roots choose the one nearest the preceding selected root. Start at the unique root for b=−0.6, or b=0.6 for the reversed history.',
         context:
-          'A toy snap mechanism rests in one of two wells. Raise its control dial, then lower it again. The mechanism follows its current stable branch until that branch disappears. Returning the dial to zero can leave it in a different well. The chosen history is visible, so position is not silently inferred from the dial alone.',
+          'A dial tilts a toy mechanism with two possible resting wells. Choose the initial sweep direction, then compare steps 20 and 60. Both put the dial at zero. Does the mechanism settle in the same well each time?',
         question: 'Why can the same dial setting hold two different positions?',
         variables: [
           {
@@ -40,6 +40,11 @@
           steps: 20,
           history: 'up-down'
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'The dial alone cannot tell you the position. The direction of the previous sweep can keep the system on a different branch.',
+        conclusionTemplate:
+          'At step {{steps}} the dial reads {{bias}} and the mechanism rests on the {{branch}} branch. At zero, the outward and return sweeps reach opposite wells.',
         timeline: {
           key: 'steps',
           from: 0,
@@ -65,7 +70,7 @@
             to: 0.5,
             focus: 'input',
             title: 'Change Sweep step k',
-            body: 'Sweep step k is {{steps}}. Follow that input in the selected model.',
+            body: 'Step {{steps}} places the dial at {{bias}}. At steps 20 and 60, compare the direction of approach.',
             formula: 'k={{steps}}',
             focusLabel: 'Selected input',
             focusDescription:
@@ -182,6 +187,7 @@
           a: 1,
           b: 0.5
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'time',
           from: 0,
@@ -294,6 +300,9 @@
           angle: 30,
           pole: 'north'
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'Each chart omits its projection pole. Switch poles to give the omitted point a finite coordinate.',
         timeline: {
           key: 'angle',
           from: -180,
@@ -319,7 +328,7 @@
             to: 0.5,
             focus: 'input',
             title: 'Change Position angle θ (degrees)',
-            body: 'Position angle θ (degrees) is {{angle}}. Follow that input in the selected model.',
+            body: 'The marker is at {{angle}} degrees. Switch the projection pole to change the chart while keeping the marker fixed.',
             formula: 'θ={{angle}}',
             focusLabel: 'Selected input',
             focusDescription:
@@ -389,7 +398,7 @@
         summary:
           'Locate the unit-sphere point from latitude and longitude, then apply the selected stereographic chart. The primary result is the plane-coordinate radius; it is different from the fixed sphere radius one.',
         context:
-          'Place a marker on a globe and choose a projection pole. A line through that pole maps the marker to a coordinate plane. Change latitude, longitude or the projection pole. The globe point and its two plane coordinates are shown separately, so a missing coordinate at a pole is not mistaken for a defect in the globe.',
+          'A marker travels from the southern hemisphere to the northern hemisphere. Project from one pole onto a plane to read two coordinates. Try latitude +90° or −90° afterward. At the omitted pole, switch the projection pole to recover the coordinates.',
         question: 'How can a curved sphere have two local coordinates?',
         variables: [
           {
@@ -416,10 +425,15 @@
           longitude: 35,
           pole: 'north'
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'A pair of coordinates locates a point away from the chosen projection pole. Changing charts keeps the point on the same unit sphere.',
+        conclusionTemplate:
+          'The plane coordinates are ({{u}}, {{v}}). Their distance from the plane origin is about {{output}}. Switching poles changes the chart while the globe stays the same.',
         timeline: {
           key: 'latitude',
-          from: -90,
-          to: 90,
+          from: -75,
+          to: 75,
           durationMs: 18000
         },
         steps: [
@@ -441,7 +455,7 @@
             to: 0.5,
             focus: 'input',
             title: 'Change Latitude φ (degrees)',
-            body: 'Latitude φ (degrees) is {{latitude}}. Follow that input in the selected model.',
+            body: 'At latitude {{latitude}}° and longitude {{longitude}}°, follow the ray from the selected pole to the plane.',
             formula: 'φ={{latitude}}',
             focusLabel: 'Selected input',
             focusDescription:
@@ -528,6 +542,11 @@
           perturbation: 0.2,
           family: 'hyperbolic'
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'Compare the number and type of equilibria before and after the change. Moving an equilibrium can preserve the pattern, while creating or losing one changes it.',
+        conclusionTemplate:
+          '{{classification}}. A shifted equilibrium can keep its type. A change in the number of equilibria changes the pattern.',
         timeline: {
           key: 'perturbation',
           from: -0.5,
@@ -553,7 +572,7 @@
             to: 0.5,
             focus: 'input',
             title: 'Change Rule perturbation ε',
-            body: 'Rule perturbation ε is {{perturbation}}. Follow that input in the selected model.',
+            body: 'The offset is {{perturbation}}. Compare the number of zeros of the original rule with the shifted one.',
             formula: 'ε={{perturbation}}',
             focusLabel: 'Selected input',
             focusDescription:
@@ -577,7 +596,7 @@
             to: 1,
             focus: 'output',
             title: 'Read the result in its setting',
-            body: 'There are {{output}} equilibria. {{classification}}.',
+            body: 'Equilibrium count = {{output}}. {{classification}}.',
             formula: 'ε={{perturbation}}; equilibria={{output}}; {{classification}}',
             focusLabel: 'Current result',
             focusDescription:
@@ -602,7 +621,7 @@
           {
             role: 'output',
             label: 'Compare the phase pattern',
-            template: '{{output}} equilibria; {{classification}}',
+            template: 'Equilibrium count = {{output}}; {{classification}}',
             description:
               'Set each selected velocity rule equal to zero. Compare the number and local type of its equilibria with the zero-offset rule; the two explicit perturbation families illustrate different robustness.'
           }

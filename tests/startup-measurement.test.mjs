@@ -158,7 +158,8 @@ test('concatenated production diagnostic keeps all pre-app code and uses the sam
   const prelude =
     'globalThis.AtlasMathIndex={hydrate(){return true;},create(){return true;},compile(){return true;}};globalThis.first=1;';
   const app =
-    '(function(){\n globalThis.second=globalThis.first+1;\n let storage; throw new Error("main view was mounted");})();';
+    '(function(){\n globalThis.second=globalThis.first+1;\n const activeStudios=new Set(); throw new Error("main view was mounted");})();';
+  assert.throws(() => Measurement.bootstrapBoundary(app + app), /ambiguous/);
   const prefix = Measurement.productionPrefix(
     '<script>\n' + prelude + '\n' + app + '\n</script>',
     app.replace(/\n/g, '\r\n')

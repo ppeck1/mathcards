@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "protocol": {
+    "isolatedChrome": true,
+    "userProfile": false,
+    "network": "Loopback only; one required local hashed script deliberately aborted once.",
+    "serviceWorkers": "blocked"
+  },
+  "asset": "assets/runtime-015-ca970421f0c700920c39cd1a206810a6218e111abebffeaa6f6f7d479d469062.js",
+  "errorsFromIntentionalFailure": [],
+  "checks": [
+    {
+      "name": "A required script failure replaces the loading message with a clear recovery message",
+      "pass": true,
+      "failureText": "The atlas could not finish loading. Refresh this page or download the offline atlas below."
+    },
+    {
+      "name": "The offline download remains visible and serves the current standalone artifact",
+      "pass": true,
+      "offlineSHA256": "c36e46c0192b97d8d5032527317311cbdf8c0065257073dcef477b5e1de34734"
+    },
+    {
+      "name": "An ordinary clean reload recovers the ready application",
+      "pass": true,
+      "lessonsVisible": 6
+    }
+  ],
+  "pass": true,
+  "webIndexSHA256": "3f524eabefe9848b2e4969298845273e2c9ab4ef2c718336fd040cb71f767b2f"
+}

@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:bits:case-2", "id": "math:example:bits:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:bits", "example_id": "math:example:bits:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b163284ac5fc1ec0f3184dd777004ed088fc4d75fe7206413d7474209e9b72ee"}, "purpose": "Is a stored binary digit always one bit of uncertainty?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b163284ac5fc1ec0f3184dd777004ed088fc4d75fe7206413d7474209e9b72ee", "status": "draft", "title": "Eight distinct lockers", "topics": ["mathematics", "information", "bits"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:bits:case-2", "id": "math:example:bits:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:bits", "example_id": "math:example:bits:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e18ed14c7efd18a6f61e3c89f7e923f5554548c13698629d8d9bca1c14a7c697"}, "purpose": "Is a stored binary digit always one bit of uncertainty?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e18ed14c7efd18a6f61e3c89f7e923f5554548c13698629d8d9bca1c14a7c697", "status": "draft", "title": "Eight distinct lockers", "topics": ["mathematics", "information", "bits"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Eight distinct lockers
@@ -8,7 +8,7 @@ Parent card: math:concept:bits; revision 0.1.0-draft. Original worked draft; ind
 
 Definition unit math:concept:bits; revision 0.1.0-draft. Setting: A locker panel stores binary labels. Count how many labels fit, then compare independent positions with an exact duplicate of the first position. Expression: $M=2^n,\qquad n_{\min}=\lceil\log_2 M\rceil\ \text{for fixed-length binary labels}$. Conditions required for a defined value (a case may test their violation): M is a positive integer and n is a nonnegative integer. Capacity counts allow every zero-or-one pattern. The fixed-length bound assumes distinct labels must receive distinct patterns. Entropy examples state the joint probability model separately from register size. Scope: The counts do not specify physical memory size, file overhead, channel coding, or the probabilities of an actual device’s states.
 
-Case unit math:example:bits:case-2. Setting: A locker panel stores binary labels. Count how many labels fit, then compare independent positions with an exact duplicate of the first position. Inputs: {"description": "Use fixed-length binary labels for eight lockers."}. Result: {"conclusion": "Minimum3 positions."}. Limits: The counts do not specify physical memory size, file overhead, channel coding, or the probabilities of an actual device’s states.
+Case unit math:example:bits:case-2. Setting: A locker panel stores binary labels. Count how many labels fit, then compare independent positions with an exact duplicate of the first position. Inputs: {"description": "Use fixed-length binary labels for eight lockers."}. Result: {"conclusion": "Minimum 3 positions."}. Limits: The counts do not specify physical memory size, file overhead, channel coding, or the probabilities of an actual device’s states.
 
 ## Complete worked case
 
@@ -31,11 +31,11 @@ Case unit math:example:bits:case-2. Setting: A locker panel stores binary labels
     - expression: 2³=8
     - reason: Three positions distinguish every locker.
 - result:
-  - conclusion: Minimum3 positions.
+  - conclusion: Minimum 3 positions.
 - interpretation: A full power-of-two label set fits exactly.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Minimum3 positions.
+  - expected: Minimum 3 positions.
 - limits: The counts do not specify physical memory size, file overhead, channel coding, or the probabilities of an actual device’s states.
 - preset: null
 - provenance:

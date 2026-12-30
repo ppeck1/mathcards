@@ -1,0 +1,303 @@
+{
+  "date": "2026-12-23T23:47:42.811Z",
+  "scope": "Actual Chrome DOM/AX nodes before and after native focus, with native ArrowRight on SVG handles. No screen-reader speech claim.",
+  "artifact": "a849144c41a9cfc40d7279c8da37114dde6ea242981fc352090aa0556c2e52dc",
+  "cases": [
+    {
+      "slug": "ratio-scale",
+      "view": "geometry",
+      "handles": [
+        {
+          "attributes": {
+            "class": "scene-handle",
+            "data-story-part": "input",
+            "role": "slider",
+            "tabindex": "0",
+            "data-quantity": "servings",
+            "data-drag-param": "servings",
+            "data-drag-min": "1",
+            "data-drag-max": "12",
+            "data-drag-x0": "90",
+            "data-drag-x1": "680",
+            "data-drag-step": "0.05",
+            "aria-label": "Target servings",
+            "aria-orientation": "horizontal",
+            "aria-valuemin": "1",
+            "aria-valuemax": "12",
+            "aria-valuenow": "6",
+            "aria-valuetext": "6 servings",
+            "style": "cursor:ew-resize;touch-action:none"
+          },
+          "dom": {
+            "tag": "g",
+            "tabIndex": 0,
+            "visible": true,
+            "svgRole": "group",
+            "value": "6",
+            "name": "Target servings"
+          },
+          "before": {
+            "ignored": false,
+            "role": "slider",
+            "name": "Target servings",
+            "value": 6,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "settable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "orientation",
+                "value": {
+                  "type": "token",
+                  "value": "horizontal"
+                }
+              },
+              {
+                "name": "valuemin",
+                "value": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              {
+                "name": "valuemax",
+                "value": {
+                  "type": "number",
+                  "value": 12
+                }
+              },
+              {
+                "name": "valuetext",
+                "value": {
+                  "type": "string",
+                  "value": ""
+                }
+              }
+            ]
+          },
+          "focusedAX": {
+            "ignored": false,
+            "role": "slider",
+            "name": "Target servings",
+            "value": 6,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "focused",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "settable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "orientation",
+                "value": {
+                  "type": "token",
+                  "value": "horizontal"
+                }
+              },
+              {
+                "name": "valuemin",
+                "value": {
+                  "type": "number",
+                  "value": 1
+                }
+              },
+              {
+                "name": "valuemax",
+                "value": {
+                  "type": "number",
+                  "value": 12
+                }
+              },
+              {
+                "name": "valuetext",
+                "value": {
+                  "type": "string",
+                  "value": ""
+                }
+              }
+            ]
+          },
+          "afterDOM": {
+            "value": "6.05",
+            "focus": true,
+            "name": "Target servings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "function-composition",
+      "view": "graph",
+      "handles": [
+        {
+          "attributes": {
+            "class": "scene-handle",
+            "role": "slider",
+            "tabindex": "0",
+            "data-quantity": "x",
+            "data-drag-param": "x",
+            "data-drag-min": "-10",
+            "data-drag-max": "10",
+            "data-drag-x0": "64",
+            "data-drag-x1": "722",
+            "data-drag-mode": "absolute",
+            "data-drag-step": "0.1",
+            "aria-label": "Input x on the composed curve. Drag horizontally or use arrow keys.",
+            "aria-orientation": "horizontal",
+            "aria-valuemin": "-10",
+            "aria-valuemax": "10",
+            "aria-valuenow": "3",
+            "aria-valuetext": "3"
+          },
+          "dom": {
+            "tag": "g",
+            "tabIndex": 0,
+            "visible": true,
+            "svgRole": "group",
+            "value": "3",
+            "name": "Input x on the composed curve. Drag horizontally or use arrow keys."
+          },
+          "before": {
+            "ignored": false,
+            "role": "slider",
+            "name": "Input x on the composed curve. Drag horizontally or use arrow keys.",
+            "value": 3,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "settable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "orientation",
+                "value": {
+                  "type": "token",
+                  "value": "horizontal"
+                }
+              },
+              {
+                "name": "valuemin",
+                "value": {
+                  "type": "number",
+                  "value": -10
+                }
+              },
+              {
+                "name": "valuemax",
+                "value": {
+                  "type": "number",
+                  "value": 10
+                }
+              },
+              {
+                "name": "valuetext",
+                "value": {
+                  "type": "string",
+                  "value": ""
+                }
+              }
+            ]
+          },
+          "focusedAX": {
+            "ignored": false,
+            "role": "slider",
+            "name": "Input x on the composed curve. Drag horizontally or use arrow keys.",
+            "value": 3,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "focused",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "settable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "orientation",
+                "value": {
+                  "type": "token",
+                  "value": "horizontal"
+                }
+              },
+              {
+                "name": "valuemin",
+                "value": {
+                  "type": "number",
+                  "value": -10
+                }
+              },
+              {
+                "name": "valuemax",
+                "value": {
+                  "type": "number",
+                  "value": 10
+                }
+              },
+              {
+                "name": "valuetext",
+                "value": {
+                  "type": "string",
+                  "value": ""
+                }
+              }
+            ]
+          },
+          "afterDOM": {
+            "value": "3.1",
+            "focus": true,
+            "name": "Input x on the composed curve. Drag horizontally or use arrow keys."
+          }
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:lattice-homomorphisms", "id": "math:concept:lattice-homomorphisms", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:lattice-homomorphisms", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "258f2ca6e68ab860dd2b9b4f1d08ab9039165904db673bbe05b70730c6f0899a"}, "purpose": "Which maps preserve the way two lattice elements combine?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "258f2ca6e68ab860dd2b9b4f1d08ab9039165904db673bbe05b70730c6f0899a", "status": "draft", "title": "Lattice homomorphisms", "topics": ["mathematics", "order-theory", "lattice homomorphisms"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:lattice-homomorphisms", "id": "math:concept:lattice-homomorphisms", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:lattice-homomorphisms", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "5cb0affeceaeaab3652081762d2990a8ba190c77c3675183916fc36dc3d4960a"}, "purpose": "Which maps preserve the way two lattice elements combine?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "5cb0affeceaeaab3652081762d2990a8ba190c77c3675183916fc36dc3d4960a", "status": "draft", "title": "Lattice homomorphisms", "topics": ["mathematics", "order-theory", "lattice homomorphisms"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Lattice homomorphisms
@@ -224,9 +224,9 @@ A lattice homomorphism preserves binary meet and binary join. It therefore prese
   - question: A binary membership summary
   - setting: A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.
   - assumptions:
-    - Use exactly the stated case givens: Define h(A)=1 if r is in A, and 0 otherwise.
+    - Use exactly the stated case givens: For subsets A of {r, s}, let h(A) be 1 if A contains r and 0 otherwise. Test preservation of intersection.
   - inputs:
-    - description: Define h(A)=1 if r is in A, and 0 otherwise.
+    - description: For subsets A of {r, s}, let h(A) be 1 if A contains r and 0 otherwise. Test preservation of intersection.
   - steps:
     - Item:
       - index: 1
@@ -332,9 +332,9 @@ A lattice homomorphism preserves binary meet and binary join. It therefore prese
   - question: A monotone map that fails
   - setting: A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.
   - assumptions:
-    - Use exactly the stated case givens: Map a subset A to 1 when nonempty and to 0 when empty.
+    - Use exactly the stated case givens: For subsets of {r, s}, let h send nonempty sets to 1 and the empty set to 0. Test the pair {r} and {s}.
   - inputs:
-    - description: Map a subset A to 1 when nonempty and to 0 when empty.
+    - description: For subsets of {r, s}, let h send nonempty sets to 1 and the empty set to 0. Test the pair {r} and {s}.
   - steps:
     - Item:
       - index: 1

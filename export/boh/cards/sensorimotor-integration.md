@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:sensorimotor-integration", "id": "math:concept:sensorimotor-integration", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:sensorimotor-integration", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "142985fea25edc72bdc1591aadb94a63c8af0c87682a474bf9738735b53bc1b0"}, "purpose": "How can a predicted position and a sensed position guide one correction?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "142985fea25edc72bdc1591aadb94a63c8af0c87682a474bf9738735b53bc1b0", "status": "draft", "title": "Sensorimotor integration", "topics": ["mathematics", "computational-neuroscience", "sensorimotor integration"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:sensorimotor-integration", "id": "math:concept:sensorimotor-integration", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:sensorimotor-integration", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "feb15c541e6b9edb115d638b67c438481b6a7663859dcd8b83ff054a830f3c77"}, "purpose": "How can a predicted position and a sensed position guide one correction?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "feb15c541e6b9edb115d638b67c438481b6a7663859dcd8b83ff054a830f3c77", "status": "draft", "title": "Sensorimotor integration", "topics": ["mathematics", "computational-neuroscience", "sensorimotor integration"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Sensorimotor integration
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:sensorimotor-integration; revision 0.1.0-draft. Setting: A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow. Expression: $\hat x=wz+(1-w)p,\qquad u=K\cdot(r-\hat x)$. Conditions required for a defined value (a case may test their violation): Prediction and measurement refer to the same coordinate and moment. The illustrative blend is chosen, not inferred from sensor uncertainty. No delays, plant dynamics, saturation, or stability guarantee are included. Scope: This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.
+Definition unit math:concept:sensorimotor-integration; revision 0.1.0-draft. Setting: A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both. Expression: $\hat x=wz+(1-w)p,\qquad u=K\cdot(r-\hat x)$. Conditions required for a defined value (a case may test their violation): Prediction and measurement refer to the same coordinate and moment. The illustrative blend is chosen, not inferred from sensor uncertainty. No delays, plant dynamics, saturation, or stability guarantee are included. Scope: This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Sensorimotor integration concerns how sensory information and action-related sig
 
 ## Definition
 
-- setting: A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.
+- setting: A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.
 - formal latex: \hat x=wz+(1-w)p,\qquad u=K\cdot(r-\hat x)
 - signature:
   - \hat x: estimated position
@@ -196,7 +196,7 @@ Sensorimotor integration concerns how sensory information and action-related sig
   - title: Equal weighting
   - role: original_guided_example
   - question: Equal weighting
-  - setting: A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.
+  - setting: A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.
   - assumptions:
     - Use exactly the stated case givens: p=6,z=8,w=0.5,r=10,K=1.
   - inputs:
@@ -211,11 +211,11 @@ Sensorimotor integration concerns how sensory information and action-related sig
       - expression: u=1×(10−7)=3
       - reason: Use estimated rather than sensed error.
   - result:
-    - conclusion: Correction3.
+    - conclusion: Correction 3.
   - interpretation: The controller acts on the integrated estimate.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Correction3.
+    - expected: Correction 3.
   - limits: This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.
   - preset: null
   - provenance:
@@ -232,11 +232,11 @@ Sensorimotor integration concerns how sensory information and action-related sig
   - title: Trust only the measurement
   - role: original_guided_example
   - question: Trust only the measurement
-  - setting: A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.
+  - setting: A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.
   - assumptions:
-    - Use exactly the stated case givens: Same values but w=1.
+    - Use exactly the stated case givens: Prediction p = 6, measurement z = 8, target r = 10 and gain K = 1. Give the measurement weight w = 1.
   - inputs:
-    - description: Same values but w=1.
+    - description: Prediction p = 6, measurement z = 8, target r = 10 and gain K = 1. Give the measurement weight w = 1.
   - steps:
     - Item:
       - index: 1
@@ -247,11 +247,11 @@ Sensorimotor integration concerns how sensory information and action-related sig
       - expression: u=10−8=2
       - reason: The sensed position is closer to target.
   - result:
-    - conclusion: Correction2.
+    - conclusion: Correction 2.
   - interpretation: Changing the weight changes the action without changing either input.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Correction2.
+    - expected: Correction 2.
   - limits: This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.
   - preset: null
   - provenance:
@@ -268,11 +268,11 @@ Sensorimotor integration concerns how sensory information and action-related sig
   - title: Trust only prediction
   - role: original_guided_example
   - question: Trust only prediction
-  - setting: A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.
+  - setting: A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.
   - assumptions:
-    - Use exactly the stated case givens: Same values but w=0.
+    - Use exactly the stated case givens: Prediction p = 6, measurement z = 8, target r = 10 and gain K = 1. Give the measurement weight w = 0.
   - inputs:
-    - description: Same values but w=0.
+    - description: Prediction p = 6, measurement z = 8, target r = 10 and gain K = 1. Give the measurement weight w = 0.
   - steps:
     - Item:
       - index: 1
@@ -283,11 +283,11 @@ Sensorimotor integration concerns how sensory information and action-related sig
       - expression: u=10−6=4
       - reason: The prediction leaves a larger error.
   - result:
-    - conclusion: Correction4.
+    - conclusion: Correction 4.
   - interpretation: Ignoring a sensor is a model choice, not an automatically correct strategy.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Correction4.
+    - expected: Correction 4.
   - limits: This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.
   - preset: null
   - provenance:
@@ -304,7 +304,7 @@ Sensorimotor integration concerns how sensory information and action-related sig
   - title: Change control gain
   - role: original_guided_example
   - question: Change control gain
-  - setting: A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.
+  - setting: A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.
   - assumptions:
     - Use exactly the stated case givens: p=6,z=8,w=0.5,r=10; K=2.
   - inputs:
@@ -319,11 +319,11 @@ Sensorimotor integration concerns how sensory information and action-related sig
       - expression: u=2×3=6
       - reason: Only the control gain doubles.
   - result:
-    - conclusion: Correction6.
+    - conclusion: Correction 6.
   - interpretation: Estimator weights and controller gains have different roles.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Correction6.
+    - expected: Correction 6.
   - limits: This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.
   - preset: null
   - provenance:
@@ -340,7 +340,7 @@ Sensorimotor integration concerns how sensory information and action-related sig
   - title: A biased sensor
   - role: original_guided_example
   - question: A biased sensor
-  - setting: A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.
+  - setting: A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.
   - assumptions:
     - Use exactly the stated case givens: p=6,z=10,w=0.5,r=10,K=1; true position declared6.
   - inputs:

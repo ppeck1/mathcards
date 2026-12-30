@@ -31,6 +31,7 @@
           left: 2,
           right: 1
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'p',
           to: 0.65,
@@ -120,7 +121,9 @@
         ],
         sourceRefs: ['source:strategy:original-mixed'],
         conclusion:
-          'At equilibrium, each player makes the other indifferent between supported pure actions. Equal probability is required only when the two rewards are equal.'
+          'At equilibrium, each player makes the other indifferent between supported pure actions. Equal probability is required only when the two rewards are equal.',
+        conclusionTemplate:
+          'A guarantees about {{worstCase}} points with this mix. Choosing Left with probability {{equilibriumP}} protects about {{gameValue}} points against any reply.'
       },
       variables: ['p', 'q'],
       quantities: {
@@ -289,9 +292,9 @@
           controlHint: 'Follow one input through the calculation into the measured scene.'
         },
         summary:
-          'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both 3 for contributing, both 1 for skipping, and 5 to a lone skipper while the contributor gets 0. Select response rules and optionally flip A’s action once. Observe how later choices respond, then discount later scores.',
+          'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both 3 for contributing, both 1 for skipping, and 5 to a lone skipper while the contributor gets 0. Select response rules and watch each neighbor react. In the interactive sandbox, set a round for a single flip of A’s action or disable the flip.',
         context:
-          'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both 3 for contributing, both 1 for skipping, and 5 to a lone skipper while the contributor gets 0. Select response rules and optionally flip A’s action once. Observe how later choices respond, then discount later scores.',
+          'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both 3 for contributing, both 1 for skipping, and 5 to a lone skipper while the contributor gets 0. Select response rules and watch each neighbor react. In the interactive sandbox, set a round for a single flip of A’s action or disable the flip.',
         parameters: {
           strategyA: 'tit-for-tat',
           strategyB: 'tit-for-tat',
@@ -299,6 +302,7 @@
           discount: 0.9,
           mistakeAt: 3
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'rounds',
           to: 8,
@@ -312,12 +316,12 @@
             to: 0.25,
             focus: 'reference',
             title: 'Read the declared game',
-            body: 'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both 3 for contributing, both 1 for skipping, and 5 to a lone skipper while the contributor gets 0. Select response rules and optionally flip A’s action once. Observe how later choices respond, then discount later scores.',
+            body: 'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both 3 for contributing, both 1 for skipping, and 5 to a lone skipper while the contributor gets 0. Select response rules and watch each neighbor react. In the interactive sandbox, set a round for a single flip of A’s action or disable the flip.',
             formula:
               'G_A(N)=\\sum_{t=1}^{N}\\delta^{t-1}u_A(t),\\qquad G_B(N)=\\sum_{t=1}^{N}\\delta^{t-1}u_B(t).',
             focusLabel: 'The declared game',
             focusDescription:
-              'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both3 for contributing, both1 for skipping, and5 to a lone skipper while the contributor gets0. Select response rules and optionally flip A’s action once. Observe how later choices respond, then discount later scores.',
+              'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both 3 for contributing, both 1 for skipping, and 5 to a lone skipper while the contributor gets 0. Select response rules and watch each neighbor react. In the interactive sandbox, set a round for a single flip of A’s action or disable the flip.',
             from: 0
           },
           {
@@ -325,11 +329,11 @@
             to: 0.5,
             focus: 'input',
             title: 'Reveal a shared history',
-            body: 'N selects the whole number of completed rounds shown. The response rules consult only earlier actual choices. The m selector flips A’s action once, with 0 meaning no flip.',
+            body: 'N selects the whole number of completed rounds shown. The response rules consult only earlier actual choices. The sandbox sets the flip round m for A. Zero disables the flip.',
             formula: 'N={{rounds}}; δ={{discount}}; m={{mistakeAt}}',
             focusLabel: 'Reveal a shared history',
             focusDescription:
-              'N selects the whole number of completed rounds shown. The response rules consult only earlier actual choices. The m selector flips A’s action once, with0 meaning no flip.',
+              'N selects the whole number of completed rounds shown. The response rules consult only earlier actual choices. The sandbox sets the flip round m for A. Zero disables the flip.',
             from: 0.25
           },
           {
@@ -363,7 +367,7 @@
             role: 'input',
             label: 'Reveal a shared history',
             description:
-              'N selects the whole number of completed rounds shown. The response rules consult only earlier actual choices. The m selector flips A’s action once, with 0 meaning no flip.',
+              'N selects the whole number of completed rounds shown. The response rules consult only earlier actual choices. The sandbox sets the flip round m for A. Zero disables the flip.',
             template: 'N={{rounds}}; δ={{discount}}; m={{mistakeAt}}'
           },
           {
@@ -389,7 +393,9 @@
         ],
         sourceRefs: ['source:strategy:original-repeated'],
         conclusion:
-          'A simple history rule can carry one action into many later rounds. Changing δ changes their score weight while preserving the chosen history.'
+          'A simple history rule can carry one action into many later rounds. Changing δ changes their score weight while preserving the chosen history.',
+        conclusionTemplate:
+          'When both players use Tit for tat, a single flip can echo as they copy each other. Through round {{rounds}} the discounted totals are about {{output}} for A and {{discountedB}} for B.'
       },
       variables: ['rounds', 'discount'],
       quantities: {
@@ -510,13 +516,13 @@
             focus: 'reference',
             label: 'The declared game',
             description:
-              'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both 3 for contributing, both 1 for skipping, and 5 to a lone skipper while the contributor gets 0. Select response rules and optionally flip A’s action once. Observe how later choices respond, then discount later scores.'
+              'Two neighbors share a garden chore each round. They choose Contribute or Skip simultaneously. The agreed point table gives both 3 for contributing, both 1 for skipping, and 5 to a lone skipper while the contributor gets 0. Select response rules and watch each neighbor react. In the interactive sandbox, set a round for a single flip of A’s action or disable the flip.'
           },
           {
             focus: 'input',
             label: 'Reveal a shared history',
             description:
-              'N selects the whole number of completed rounds shown. The response rules consult only earlier actual choices. The m selector flips A’s action once, with 0 meaning no flip.'
+              'N selects the whole number of completed rounds shown. The response rules consult only earlier actual choices. The sandbox sets the flip round m for A. Zero disables the flip.'
           },
           {
             focus: 'intermediate',

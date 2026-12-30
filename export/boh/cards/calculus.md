@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:calculus", "id": "math:concept:calculus", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:calculus", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "db5a6de1428c4a092639961c9887bc032fc4c4d48c7640e6b6522e911870f975"}, "purpose": "How are an instantaneous rate and an accumulated change connected?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "db5a6de1428c4a092639961c9887bc032fc4c4d48c7640e6b6522e911870f975", "status": "draft", "title": "Calculus", "topics": ["mathematics", "analysis", "calculus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:calculus", "id": "math:concept:calculus", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:calculus", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "329e6d3a8f0390983b02722455c5f790646008bf42d41de1543311caeb44975c"}, "purpose": "How are an instantaneous rate and an accumulated change connected?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "329e6d3a8f0390983b02722455c5f790646008bf42d41de1543311caeb44975c", "status": "draft", "title": "Calculus", "topics": ["mathematics", "analysis", "calculus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Calculus
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:calculus; revision 0.1.0-draft. Setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve. Expression: $F^{\prime}(t)=v(t),\qquad\int_a^b v(t)\,dt=F(b)-F(a)$. Conditions required for a defined value (a case may test their violation): For the stated fundamental-theorem application, v is continuous on [a,b], F is continuous on [a,b] and differentiable on (a,b), and its derivative equals v on (a,b). Instantaneous acceleration is used only where v is differentiable. Distance integrates absolute velocity, while displacement integrates signed velocity. Units must be compatible. Scope: The stated continuous case does not settle integration of arbitrary discontinuous functions or justify exchanging limits without further conditions.
+Definition unit math:concept:calculus; revision 0.1.0-draft. Setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement. Expression: $F^{\prime}(t)=v(t),\qquad\int_a^b v(t)\,dt=F(b)-F(a)$. Conditions required for a defined value (a case may test their violation): For the stated fundamental-theorem application, v is continuous on [a,b], F is continuous on [a,b] and differentiable on (a,b), and its derivative equals v on (a,b). Instantaneous acceleration is used only where v is differentiable. Distance integrates absolute velocity, while displacement integrates signed velocity. Units must be compatible. Scope: The stated continuous case does not settle integration of arbitrary discontinuous functions or justify exchanging limits without further conditions.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Calculus studies limits, local rates, and accumulation. The fundamental theorem 
 
 ## Definition
 
-- setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.
+- setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.
 - formal latex: F^{\prime}(t)=v(t),\qquad\int_a^b v(t)\,dt=F(b)-F(a)
 - signature:
   - t: time in seconds in the cart examples
@@ -232,7 +232,7 @@ Calculus studies limits, local rates, and accumulation. The fundamental theorem 
   - title: A constant rate
   - role: original_guided_example
   - question: A constant rate
-  - setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.
+  - setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.
   - assumptions:
     - Use exactly the stated case givens: v(t)=3 m/s on times 0 through 2 s.
   - inputs:
@@ -269,7 +269,7 @@ Calculus studies limits, local rates, and accumulation. The fundamental theorem 
   - title: An increasing rate
   - role: original_guided_example
   - question: An increasing rate
-  - setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.
+  - setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.
   - assumptions:
     - Use exactly the stated case givens: v(t)=1+2t m/s on 0 through 3 s.
   - inputs:
@@ -306,11 +306,11 @@ Calculus studies limits, local rates, and accumulation. The fundamental theorem 
   - title: The local rate of the rate
   - role: original_guided_example
   - question: The local rate of the rate
-  - setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.
+  - setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.
   - assumptions:
-    - Use exactly the stated case givens: v(t)=1+2t in the same time units.
+    - Use exactly the stated case givens: The velocity is v(t) = 1 + 2t metres per second with t in seconds. Find the acceleration.
   - inputs:
-    - description: v(t)=1+2t in the same time units.
+    - description: The velocity is v(t) = 1 + 2t metres per second with t in seconds. Find the acceleration.
   - steps:
     - Item:
       - index: 1
@@ -343,11 +343,11 @@ Calculus studies limits, local rates, and accumulation. The fundamental theorem 
   - title: Motion that cancels
   - role: original_guided_example
   - question: Motion that cancels
-  - setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.
+  - setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.
   - assumptions:
-    - Use exactly the stated case givens: v(t)=t-1 on times 0 through 2.
+    - Use exactly the stated case givens: The velocity is v(t) = t − 1 metres per second for t from 0 to 2 seconds. Compare displacement and distance.
   - inputs:
-    - description: v(t)=t-1 on times 0 through 2.
+    - description: The velocity is v(t) = t − 1 metres per second for t from 0 to 2 seconds. Compare displacement and distance.
   - steps:
     - Item:
       - index: 1
@@ -380,7 +380,7 @@ Calculus studies limits, local rates, and accumulation. The fundamental theorem 
   - title: A tangent from shrinking secants
   - role: original_guided_example
   - question: A tangent from shrinking secants
-  - setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.
+  - setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.
   - assumptions:
     - Use exactly the stated case givens: Profile f(x)=x squared; calculate its derivative at 2.
   - inputs:

@@ -210,10 +210,10 @@
       "question": "Read a column margin",
       "setting": "A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation.",
       "assumptions": [
-        "Use exactly the stated case givens: Same rows A=(2,1,1), B=(1,2,3); focus on class 3."
+        "Use exactly the stated case givens: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Find the share in class 3."
       ],
       "inputs": {
-        "description": "Same rows A=(2,1,1), B=(1,2,3); focus on class 3."
+        "description": "Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Find the share in class 3."
       },
       "steps": [
         {
@@ -255,10 +255,10 @@
       "question": "Keep a joint cell",
       "setting": "A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation.",
       "assumptions": [
-        "Use exactly the stated case givens: Same table; focus on shelf A together with class 3."
+        "Use exactly the stated case givens: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). What share of all items are both on shelf A and in class 3?"
       ],
       "inputs": {
-        "description": "Same table; focus on shelf A together with class 3."
+        "description": "Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). What share of all items are both on shelf A and in class 3?"
       },
       "steps": [
         {
@@ -345,10 +345,10 @@
       "question": "Add an independence reference model",
       "setting": "A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation.",
       "assumptions": [
-        "Use exactly the stated case givens: Same table has row-A total 4, column-1 total 3 and grand total 10; explicitly assume independence for a reference expected count."
+        "Use exactly the stated case givens: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Under independence, find the expected count on shelf A in class 1."
       ],
       "inputs": {
-        "description": "Same table has row-A total 4, column-1 total 3 and grand total 10; explicitly assume independence for a reference expected count."
+        "description": "Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Under independence, find the expected count on shelf A in class 1."
       },
       "steps": [
         {

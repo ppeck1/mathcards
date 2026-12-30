@@ -189,10 +189,171 @@
                 "minLength": 1
               },
               "viewport": {
-                "type": "object",
-                "additionalProperties": {
-                  "type": "number"
-                }
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "maxProperties": 200,
+                    "propertyNames": {
+                      "not": {
+                        "enum": [
+                          "__proto__",
+                          "prototype",
+                          "constructor"
+                        ]
+                      }
+                    },
+                    "additionalProperties": {
+                      "type": "number"
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "const": 1
+                      },
+                      "view": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]*$",
+                        "maxLength": 200
+                      },
+                      "camera": {
+                        "type": "number",
+                        "minimum": 0.15,
+                        "maximum": 1
+                      },
+                      "baseline": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "maxProperties": 200,
+                            "propertyNames": {
+                              "not": {
+                                "enum": [
+                                  "__proto__",
+                                  "prototype",
+                                  "constructor"
+                                ]
+                              }
+                            },
+                            "additionalProperties": {
+                              "type": [
+                                "number",
+                                "boolean",
+                                "string"
+                              ],
+                              "maxLength": 20000
+                            }
+                          }
+                        ]
+                      },
+                      "inspector": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "maxProperties": 200,
+                            "propertyNames": {
+                              "not": {
+                                "enum": [
+                                  "__proto__",
+                                  "prototype",
+                                  "constructor"
+                                ]
+                              }
+                            },
+                            "additionalProperties": {
+                              "$ref": "#/$defs/viewData"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "view",
+                      "camera",
+                      "baseline",
+                      "inspector"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "const": 1
+                      },
+                      "presentation": {
+                        "const": "story"
+                      },
+                      "camera": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "inspector": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "maxProperties": 200,
+                            "propertyNames": {
+                              "not": {
+                                "enum": [
+                                  "__proto__",
+                                  "prototype",
+                                  "constructor"
+                                ]
+                              }
+                            },
+                            "additionalProperties": {
+                              "$ref": "#/$defs/viewData"
+                            }
+                          }
+                        ]
+                      },
+                      "step": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "focus": {
+                        "enum": [
+                          "reference",
+                          "input",
+                          "intermediate",
+                          "output"
+                        ]
+                      },
+                      "quantities": {
+                        "type": "array",
+                        "maxItems": 32,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "presentation",
+                      "camera",
+                      "inspector",
+                      "step",
+                      "focus",
+                      "quantities"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
               },
               "seed": {
                 "type": [
@@ -268,5 +429,45 @@
     "kind",
     "notes"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "viewData": {
+      "oneOf": [
+        {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        {
+          "type": "string",
+          "maxLength": 20000
+        },
+        {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "$ref": "#/$defs/viewData"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 200,
+          "propertyNames": {
+            "not": {
+              "enum": [
+                "__proto__",
+                "prototype",
+                "constructor"
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/viewData"
+          }
+        }
+      ]
+    }
+  }
 }

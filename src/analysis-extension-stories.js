@@ -58,6 +58,7 @@
           gain: 2,
           offset: 1
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'reading',
           to: 6,
@@ -140,7 +141,8 @@
           'The affine rule has domain and range all real numbers for nonzero a. This demonstration bounds y to [−8,8] cm and b to [−3,3] cm, with gain a in [−3,3] and |a| at least 0.25. The inverse domain is the original range; its inverse range is the original domain. The calibration is declared, not fitted to measurements. Numerical round trips approximate the exact algebraic identity. A nonzero recovered command that underflows is reported as a precision failure.'
         ],
         sourceRefs: ['source:analysis-extension:inverse'],
-        conclusion: 'The original command is 2 cm; the forward check gives 2×2+1=5 cm.'
+        conclusionTemplate:
+          'The original command is about {{output}} cm. Applying the forward rule brings the reading back to {{roundTrip}} cm.'
       },
       {
         id: 'story:analysis-extension:geometric-series',
@@ -193,6 +195,7 @@
           first: 2,
           terms: 6
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'ratio',
           to: 1.25,
@@ -277,7 +280,8 @@
           'The first correction a lies in [0.25,4] cm, ratio r in [−1.5,1.5], and n is a whole number from 1 through 12. Every finite sum is defined, including r=1. Because a is nonzero, the infinite series has a finite sum only for |r|<1. Integer commands do not interpolate into fractional terms. Numeric sums use a compensated recurrence; nonzero term underflow is reported explicitly.'
         ],
         sourceRefs: ['source:analysis-extension:series'],
-        conclusion: 'The six commands total 3.9375 cm; the separate infinite-series limit is 4 cm.'
+        conclusionTemplate:
+          'These commands total about {{output}} cm. A geometric series with a nonzero first term has a finite sum to infinity only when |r| < 1.'
       }
     ],
     quantities: {

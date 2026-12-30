@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:membrane-potentials", "id": "math:concept:membrane-potentials", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:membrane-potentials", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ab053717b036c7010a1951b558a5f54c1dfd0a71c54335b35a19fd16c06157ab"}, "purpose": "How does a passive voltage approach a resting level?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ab053717b036c7010a1951b558a5f54c1dfd0a71c54335b35a19fd16c06157ab", "status": "draft", "title": "Membrane potentials", "topics": ["mathematics", "computational-neuroscience", "membrane potentials"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:membrane-potentials", "id": "math:concept:membrane-potentials", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:membrane-potentials", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "0c1ceb7d7226cb2ce52d0cdd827315cfa56d8366bb03eff954c4f99547a89b22"}, "purpose": "How does a passive voltage approach a resting level?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "0c1ceb7d7226cb2ce52d0cdd827315cfa56d8366bb03eff954c4f99547a89b22", "status": "draft", "title": "Membrane potentials", "topics": ["mathematics", "computational-neuroscience", "membrane potentials"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Membrane potentials
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:membrane-potentials; revision 0.1.0-draft. Setting: A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold. Expression: $V(t)=E+(V_0-E)\exp(-t/\tau)$. Conditions required for a defined value (a case may test their violation): A passive single compartment has constant equilibrium and positive time constant. Values are declared teaching parameters, not reference ranges for a cell type. Active ion channels, spikes, spatial propagation, and synaptic conductance changes are absent. Scope: This passive relaxation is not an action-potential model or a diagnostic interpretation. A formula fit does not identify an actual membrane mechanism without experimental evidence.
+Definition unit math:concept:membrane-potentials; revision 0.1.0-draft. Setting: A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two. Expression: $V(t)=E+(V_0-E)\exp(-t/\tau)$. Conditions required for a defined value (a case may test their violation): A passive single compartment has constant equilibrium and positive time constant. Values are declared teaching parameters, not reference ranges for a cell type. Active ion channels, spikes, spatial propagation, and synaptic conductance changes are absent. Scope: This passive relaxation is not an action-potential model or a diagnostic interpretation. A formula fit does not identify an actual membrane mechanism without experimental evidence.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A membrane potential is a voltage difference across a cell membrane. A passive s
 
 ## Definition
 
-- setting: A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.
+- setting: A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.
 - formal latex: V(t)=E+(V_0-E)\exp(-t/\tau)
 - signature:
   - V(t): model voltage at time t under the declared passive relaxation
@@ -181,7 +181,7 @@ A membrane potential is a voltage difference across a cell membrane. A passive s
   - title: At the starting moment
   - role: original_guided_example
   - question: At the starting moment
-  - setting: A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.
+  - setting: A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.
   - assumptions:
     - Use exactly the stated case givens: E=−60,V0=−80,τ=10,t=0.
   - inputs:
@@ -217,11 +217,11 @@ A membrane potential is a voltage difference across a cell membrane. A passive s
   - title: One time constant
   - role: original_guided_example
   - question: One time constant
-  - setting: A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.
+  - setting: A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.
   - assumptions:
-    - Use exactly the stated case givens: Same model; t=10.
+    - Use exactly the stated case givens: Voltage starts at −80 millivolts and approaches −60 millivolts. Use τ = 10 and t = 10 in matching time units.
   - inputs:
-    - description: Same model; t=10.
+    - description: Voltage starts at −80 millivolts and approaches −60 millivolts. Use τ = 10 and t = 10 in matching time units.
   - steps:
     - Item:
       - index: 1
@@ -253,11 +253,11 @@ A membrane potential is a voltage difference across a cell membrane. A passive s
   - title: Two time constants
   - role: original_guided_example
   - question: Two time constants
-  - setting: A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.
+  - setting: A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.
   - assumptions:
-    - Use exactly the stated case givens: Same model; t=20.
+    - Use exactly the stated case givens: Voltage starts at −80 millivolts and approaches −60 millivolts. Use τ = 10 and t = 20 in matching time units.
   - inputs:
-    - description: Same model; t=20.
+    - description: Voltage starts at −80 millivolts and approaches −60 millivolts. Use τ = 10 and t = 20 in matching time units.
   - steps:
     - Item:
       - index: 1
@@ -289,7 +289,7 @@ A membrane potential is a voltage difference across a cell membrane. A passive s
   - title: Start at equilibrium
   - role: original_guided_example
   - question: Start at equilibrium
-  - setting: A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.
+  - setting: A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.
   - assumptions:
     - Use exactly the stated case givens: E=−60,V0=−60,τ=10.
   - inputs:
@@ -325,7 +325,7 @@ A membrane potential is a voltage difference across a cell membrane. A passive s
   - title: A slower membrane model
   - role: original_guided_example
   - question: A slower membrane model
-  - setting: A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.
+  - setting: A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.
   - assumptions:
     - Use exactly the stated case givens: E=−60,V0=−80,t=10; increase τ from10 to20.
   - inputs:

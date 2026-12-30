@@ -1,41 +1,41 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:stereo-vision:case-2", "id": "math:example:stereo-vision:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:stereo-vision", "example_id": "math:example:stereo-vision:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "212cea2672a450b75fdb85c47e41819ef36ab49e20d34078feee2e041a674195"}, "purpose": "Why does a smaller disparity suggest a more distant point?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "212cea2672a450b75fdb85c47e41819ef36ab49e20d34078feee2e041a674195", "status": "draft", "title": "Double disparity", "topics": ["mathematics", "computational-neuroscience", "stereo vision"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:stereo-vision:case-2", "id": "math:example:stereo-vision:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:stereo-vision", "example_id": "math:example:stereo-vision:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "406ec7d521dfc4ad58b5a51ca98c2786e0336e775fdd5bbc95cffd4daf067253"}, "purpose": "How does the gap between two images reveal depth?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "406ec7d521dfc4ad58b5a51ca98c2786e0336e775fdd5bbc95cffd4daf067253", "status": "draft", "title": "Double disparity", "topics": ["mathematics", "computational-neuroscience", "stereo vision"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Double disparity
 
 Parent card: math:concept:stereo-vision; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:stereo-vision; revision 0.1.0-draft. Setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar. Expression: $Z=\frac{fB}{d}$. Conditions required for a defined value (a case may test their violation): The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive. Scope: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+Definition unit math:concept:stereo-vision; revision 0.1.0-draft. Setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart. Expression: $Z=\frac{fB}{d}$. Conditions required for a defined value (a case may test their violation): The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive. Scope: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
 
-Case unit math:example:stereo-vision:case-2. Setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar. Inputs: {"description": "Same calibration; d=2."}. Result: {"conclusion": "Depth3."}. Limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+Case unit math:example:stereo-vision:case-2. Setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart. Inputs: {"description": "Keep f = 2 and B = 3. The same marker now has disparity d = 2 image units."}. Result: {"conclusion": "Depth = 3 length units."}. Limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
 
 ## Complete worked case
 
 - id: math:example:stereo-vision:case-2
 - title: Double disparity
 - role: original_guided_example
-- question: Double disparity
-- setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+- question: If the image gap doubles, does the depth double too?
+- setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart.
 - assumptions:
-  - Use exactly the stated case givens: Same calibration; d=2.
+  - Use exactly the stated case givens: Keep f = 2 and B = 3. The same marker now has disparity d = 2 image units.
 - inputs:
-  - description: Same calibration; d=2.
+  - description: Keep f = 2 and B = 3. The same marker now has disparity d = 2 image units.
 - steps:
   - Item:
     - index: 1
-    - expression: fB=6
-    - reason: The camera setup is unchanged.
+    - expression: fB = 2 × 3 = 6
+    - reason: The matched images are twice as far apart. The camera spacing and focal length stay fixed.
   - Item:
     - index: 2
-    - expression: Z=6/2=3
-    - reason: A larger separation gives a smaller depth.
+    - expression: Z = 6 / 2 = 3
+    - reason: The same scale is divided by a gap twice as large.
 - result:
-  - conclusion: Depth3.
-- interpretation: In this geometry, doubling disparity halves depth.
+  - conclusion: Depth = 3 length units.
+- interpretation: Doubling the disparity from 1 to 2 halves the depth from 6 to 3.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Depth3.
+  - expected: Depth = 3 length units.
 - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
 - preset: null
 - provenance:

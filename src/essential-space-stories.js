@@ -19,6 +19,8 @@
   const content = {
     'vector-space': {
       question: 'How can the same combination describe an arrow or a whole function?',
+      conclusionTemplate:
+        'The two coordinates can also serve as the coefficients of a polynomial. At the selected probe, the reading is about {{output}}. A single reading cannot identify both coordinates.',
       summary:
         'Combine two independent vectors with real weights. In the polynomial representation, the coordinates are constant and linear coefficients. A chosen linear functional reads a scalar without replacing the vector itself.',
       context:
@@ -49,11 +51,13 @@
         'All real weights define combinations in the full space. The finite slider box is only a viewing window, and a scalar reading does not identify the whole vector.'
     },
     'path-cycle': {
-      question: 'Does a closed courier route have to be a simple cycle?',
+      question: 'What kind of route has the courier traced, and how many stations has it visited?',
+      conclusionTemplate:
+        'The current route is a {{classification}}. Its distinct station count is {{uniqueVertices}}. Repeating an edge rules out a simple cycle.',
       summary:
         'A prefix counts actual traversed links. Count distinct visited vertices separately from traversals; the same edge can be used more than once.',
       context:
-        'Five courier stations are connected only by AB, BC, CD, DA and DE. Choose a four-edge itinerary. Numbered lanes show repeated use of the same link. A closed route with backtracking is a walk, not automatically a simple cycle.',
+        'A courier starts at A. Reveal the route one edge at a time, then compare Simple cycle with Closed walk in the Itinerary menu. Both return to A, but only one repeats an edge. The network contains only AB, BC, CD, DA and DE.',
       timeline: { key: 'prefix', from: 0, to: 4, durationMs: 18000 },
       choices: [{ key: 'walk', label: 'Itinerary', options: M.controls('path-cycle')[1].options }],
       formula: 'K = |{v₀,…,vₙ}|',
@@ -79,6 +83,8 @@
     },
     'phase-space': {
       question: 'Can a cart have the same position and a different future?',
+      conclusionTemplate:
+        'A quarter-second later the green position is about {{futurePosition}} m and the gold position is about {{oppositeFuture}} m. At zero velocity the two states coincide.',
       summary:
         'Position and velocity together determine the state in the stated harmonic model. The rail shows physical position; the ellipse is a phase-plane diagram with different units on its axes.',
       context:
@@ -224,6 +230,7 @@
       variables,
       choices: c.choices,
       parameters: M.defaults(slug),
+      goal: { kind: 'exploration' },
       timeline: c.timeline,
       steps,
       calculation: c.steps.map(([label, description, template], i) => ({
@@ -234,7 +241,8 @@
       })),
       assumptions: [spec.limits],
       sourceRefs: ['source:essential-space:' + slug],
-      conclusion: c.conclusion
+      conclusion: c.conclusion,
+      conclusionTemplate: c.conclusionTemplate
     };
   });
   freeze({ stories, quantities, links });

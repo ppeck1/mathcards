@@ -1,0 +1,289 @@
+{
+  "reviewDate": "2026-12-21",
+  "artifact": {
+    "application_version": "0.34.0",
+    "atlas_presentation": "lesson-count topography; overview fits all territories",
+    "boh_documents": 2206,
+    "boh_scope": "Static metadata only. Live ingestion and retrieval unverified.",
+    "canonical_content_sha256": "62885f294ea03461db433fb2ce017e93b2a6915c7e03e3e2e86a25cee8075723",
+    "cards": 367,
+    "examples": 1839,
+    "index_sha256": "ccfd5dbf4e2625590a5bb0dd4a561e7a91de8dd404e92a48dcad98182cadb181",
+    "offline": "All app code and content are embedded in index.html.",
+    "review_status": "Draft specimens; historical research and independent review remain incomplete.",
+    "schema_version": "0.1.0"
+  },
+  "checks": [
+    "1365 Sphere starts at radius 1",
+    "1365 sphere: no horizontal page overflow",
+    "1365 sphere: primary input in first screen",
+    "1365 sphere: visual starts in first screen",
+    "1365 save previews active Story radius 5",
+    "1365 header saves visible story r5",
+    "1365 header compares story r5",
+    "1365 Sphere comparison hides unsupported shared-x",
+    "1365 story state survives navigation",
+    "1365 header follows active Playground r3",
+    "1365 Story selection leaves lab r3 intact",
+    "1365 header returns to Story r.25",
+    "1365 ratio: no horizontal page overflow",
+    "1365 ratio: primary input in first screen",
+    "1365 ratio: visual starts in first screen",
+    "1365 chaos: no horizontal page overflow",
+    "1365 chaos: primary input in first screen",
+    "1365 chaos: visual starts in first screen",
+    "1365 workbench: no horizontal page overflow",
+    "1365 workbench: visual starts in first screen",
+    "1365 starter stays independent",
+    "1365 shared-x keyboard toggle uses inspected B",
+    "1365 B drives shared x",
+    "1365 A drives shared x",
+    "1365 off restores independent x2/x4",
+    "1365 function orders/views preserved",
+    "1365 navigation releases sharing without losing inputs",
+    "1365 module drawer opens by keyboard",
+    "1365 module name follows the selection",
+    "1365 changing A keeps B settings",
+    "1365 incompatible pair hides shared-x",
+    "390 Sphere starts at radius 1",
+    "390 sphere: no horizontal page overflow",
+    "390 sphere: primary input in first screen",
+    "390 sphere: visual starts in first screen",
+    "390 save previews active Story radius 5",
+    "390 header saves visible story r5",
+    "390 header compares story r5",
+    "390 Sphere comparison hides unsupported shared-x",
+    "390 story state survives navigation",
+    "390 header follows active Playground r3",
+    "390 Story selection leaves lab r3 intact",
+    "390 header returns to Story r.25",
+    "390 ratio: no horizontal page overflow",
+    "390 ratio: primary input in first screen",
+    "390 ratio: visual starts in first screen",
+    "390 chaos: no horizontal page overflow",
+    "390 chaos: primary input in first screen",
+    "390 chaos: visual starts in first screen",
+    "390 workbench: no horizontal page overflow",
+    "390 workbench: visual starts in first screen",
+    "390 starter stays independent",
+    "390 shared-x keyboard toggle uses inspected B",
+    "390 B drives shared x",
+    "390 A drives shared x",
+    "390 off restores independent x2/x4",
+    "390 function orders/views preserved",
+    "390 navigation releases sharing without losing inputs",
+    "390 module drawer opens by keyboard",
+    "390 module name follows the selection",
+    "390 changing A keeps B settings",
+    "390 incompatible pair hides shared-x",
+    "320 Sphere starts at radius 1",
+    "320 sphere: no horizontal page overflow",
+    "320 sphere: primary input in first screen",
+    "320 sphere: visual starts in first screen",
+    "320 save previews active Story radius 5",
+    "320 header saves visible story r5",
+    "320 header compares story r5",
+    "320 Sphere comparison hides unsupported shared-x",
+    "320 story state survives navigation",
+    "320 header follows active Playground r3",
+    "320 Story selection leaves lab r3 intact",
+    "320 header returns to Story r.25",
+    "320 ratio: no horizontal page overflow",
+    "320 ratio: primary input in first screen",
+    "320 ratio: visual starts in first screen",
+    "320 chaos: no horizontal page overflow",
+    "320 chaos: primary input in first screen",
+    "320 chaos: visual starts in first screen",
+    "320 workbench: no horizontal page overflow",
+    "320 workbench: visual starts in first screen",
+    "320 starter stays independent",
+    "320 shared-x keyboard toggle uses inspected B",
+    "320 B drives shared x",
+    "320 A drives shared x",
+    "320 off restores independent x2/x4",
+    "320 function orders/views preserved",
+    "320 navigation releases sharing without losing inputs",
+    "320 module drawer opens by keyboard",
+    "320 module name follows the selection",
+    "320 changing A keeps B settings",
+    "320 incompatible pair hides shared-x",
+    "reduced-motion playback finishes at r2",
+    "exploration endpoint does not request hidden goal",
+    "playback has distinct completed state",
+    "normal-motion playback completes at r2",
+    "normal-motion endpoint remains exploratory",
+    "no runtime errors"
+  ],
+  "layouts": [
+    {
+      "width": 1365,
+      "name": "sphere",
+      "overflow": false,
+      "scene": {
+        "top": 434,
+        "bottom": 1002,
+        "height": 568
+      },
+      "input": {
+        "top": 337,
+        "bottom": 369,
+        "height": 32
+      }
+    },
+    {
+      "width": 1365,
+      "name": "ratio",
+      "overflow": false,
+      "scene": {
+        "top": 418,
+        "bottom": 784,
+        "height": 366
+      },
+      "input": {
+        "top": 328,
+        "bottom": 360,
+        "height": 32
+      }
+    },
+    {
+      "width": 1365,
+      "name": "chaos",
+      "overflow": false,
+      "scene": {
+        "top": 450,
+        "bottom": 842,
+        "height": 393
+      },
+      "input": {
+        "top": 360,
+        "bottom": 392,
+        "height": 32
+      }
+    },
+    {
+      "width": 1365,
+      "name": "workbench",
+      "overflow": false,
+      "scene": {
+        "top": 576,
+        "bottom": 1138,
+        "height": 563
+      },
+      "input": null
+    },
+    {
+      "width": 390,
+      "name": "sphere",
+      "overflow": false,
+      "scene": {
+        "top": 581,
+        "bottom": 1067,
+        "height": 486
+      },
+      "input": {
+        "top": 476,
+        "bottom": 508,
+        "height": 32
+      }
+    },
+    {
+      "width": 390,
+      "name": "ratio",
+      "overflow": false,
+      "scene": {
+        "top": 520,
+        "bottom": 762,
+        "height": 242
+      },
+      "input": {
+        "top": 438,
+        "bottom": 470,
+        "height": 32
+      }
+    },
+    {
+      "width": 390,
+      "name": "chaos",
+      "overflow": false,
+      "scene": {
+        "top": 715,
+        "bottom": 979,
+        "height": 264
+      },
+      "input": {
+        "top": 481,
+        "bottom": 513,
+        "height": 32
+      }
+    },
+    {
+      "width": 390,
+      "name": "workbench",
+      "overflow": false,
+      "scene": {
+        "top": 660,
+        "bottom": 1120,
+        "height": 460
+      },
+      "input": null
+    },
+    {
+      "width": 320,
+      "name": "sphere",
+      "overflow": false,
+      "scene": {
+        "top": 658,
+        "bottom": 1124,
+        "height": 467
+      },
+      "input": {
+        "top": 553,
+        "bottom": 585,
+        "height": 32
+      }
+    },
+    {
+      "width": 320,
+      "name": "ratio",
+      "overflow": false,
+      "scene": {
+        "top": 581,
+        "bottom": 807,
+        "height": 226
+      },
+      "input": {
+        "top": 485,
+        "bottom": 517,
+        "height": 32
+      }
+    },
+    {
+      "width": 320,
+      "name": "chaos",
+      "overflow": false,
+      "scene": {
+        "top": 781,
+        "bottom": 1010,
+        "height": 230
+      },
+      "input": {
+        "top": 534,
+        "bottom": 566,
+        "height": 32
+      }
+    },
+    {
+      "width": 320,
+      "name": "workbench",
+      "overflow": false,
+      "scene": {
+        "top": 784,
+        "bottom": 1222,
+        "height": 438
+      },
+      "input": null
+    }
+  ],
+  "errors": [],
+  "scope": "Isolated local Chrome; native controls; fresh synthetic profile only."
+}

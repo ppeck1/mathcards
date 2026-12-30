@@ -125,6 +125,7 @@
       stage: c.parameters.stage,
       outputKind: 'lesson-progress',
       caseTitle: example.title,
+      caseQuestion: example.question || '',
       caseGiven: example.inputs,
       caseReason1: example.steps[0].reason,
       caseReason2: example.steps
@@ -185,29 +186,82 @@
       }
     };
   }
-  function frame(id, body, o, description, height = 510) {
+  function frame(id, body, o, description, height = 510, calculation = '') {
     const key = String(o.id || o.slot || id).replace(/[^a-zA-Z0-9_-]/g, '-');
-    return `<figure class="visualization-frame guided-concept"><svg class="visual-scene" viewBox="0 0 ${o.compact ? 360 : 760} ${height}" role="img" aria-labelledby="${key}-title ${key}-desc" xmlns="http://www.w3.org/2000/svg"><title id="${key}-title">${esc(get(id).title)}</title><desc id="${key}-desc">${esc(description)}</desc><rect width="100%" height="100%" rx="14" fill="${C.bg}"/><g font-family="system-ui,sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(description)}</figcaption></figure>`;
+    return `<figure class="visualization-frame guided-concept"><svg class="visual-scene" viewBox="0 0 ${o.compact ? 360 : 760} ${height}" role="img" aria-labelledby="${key}-title ${key}-desc" xmlns="http://www.w3.org/2000/svg"><title id="${key}-title">${esc(get(id).title)}</title><desc id="${key}-desc">${esc(description)}</desc><rect width="100%" height="100%" rx="14" fill="${C.bg}"/><g font-family="system-ui,sans-serif">${body}</g></svg><figcaption class="visual-caption">${calculation}${esc(description)}</figcaption></figure>`;
   }
-  function path(id, stage, o, input) {
+  // The camera measurements belong to each worked example. The stage
+  // slider changes what is explained, never the measured disparity.
+  function stereoDiagram({ f, B, d, matched }, stage, w) {
+    const scale = w / 360,
+      x = n => n * scale,
+      left = x(32),
+      right = x(328);
+    const uL = x(207),
+      uR = uL - x(38) * d,
+      depth = matched && d > 0 ? (f * B) / d : null;
+    const row = (y, label, u, color, square = false) =>
+      text(x(20), x(y + 5), label, color, x(15)) +
+      `<path d="M${x(87)} ${x(y)}H${x(250)}" stroke="${C.line}" stroke-width="2"/>` +
+      (square
+        ? `<rect x="${u - x(7)}" y="${x(y - 7)}" width="${x(14)}" height="${x(14)}" fill="${color}"/>`
+        : `<circle cx="${u}" cy="${x(y)}" r="${x(7)}" fill="${color}"/>`);
+    const shown = stage === 3 && depth !== null;
+    const bar = shown ? ((right - left) * depth) / 12 : 0;
+    const label = !matched
+      ? 'Different markers'
+      : !d
+        ? 'No finite depth'
+        : stage === 1
+          ? 'Match the marker'
+          : stage === 2
+            ? 'Divide by the gap'
+            : 'Depth = ' + depth;
+    return `<g data-stereo-gap="${d}" data-match="${matched}">
+      ${row(80, 'Left', uL, C.cyan)}${row(115, 'Right', uR, C.mint, !matched)}
+      <path d="M${uR} ${x(106)}V${x(97.5)}H${uL}V${x(89)}" stroke="${C.gold}" stroke-width="${x(2)}" fill="none"/>
+      ${text(x(334), x(103), matched ? 'd = ' + d : 'No match', C.gold, x(16), 'end')}
+      ${text(x(20), x(153), 'f = ' + f + '   ·   B = ' + B, C.ink, x(16))}
+      ${text(x(340), x(153), label, C.gold, x(16), 'end')}
+      <rect x="${left}" y="${x(171)}" width="${right - left}" height="${x(12)}" rx="3" fill="#2c4856"/>
+      <rect data-depth-bar="" x="${left}" y="${x(171)}" width="${bar}" height="${x(12)}" rx="3" fill="${C.gold}"/>
+      <path d="M${x(180)} ${x(167)}v${x(20)}" stroke="${C.ink}" stroke-width="${x(1.5)}"/>
+      ${[0, 6, 12].map(n => text(left + ((right - left) * n) / 12, x(205), n === 6 && shown && depth !== 6 ? '6 · first case' : n, C.muted, x(15), 'middle')).join('')}
+      ${text(x(180), x(227), 'Depth in length units', C.muted, x(15), 'middle')}
+    </g>`;
+  }
+  function path(id, stage, o, solved) {
     const w = o.compact ? 360 : 760,
-      max = o.compact ? 31 : 74,
-      solved = evaluate(id, input);
-    const reasons = [solved.caseReason1, solved.caseReason2, solved.caseInterpretation],
-      current = reasons[stage - 1];
-    let body = text(24, 31, 'FOLLOW THE REASONING', C.mint, 13);
-    const xs = [w / 6, w / 2, (5 * w) / 6];
-    for (let i = 0; i < 2; i++) {
-      const start = xs[i] + 22,
-        end = xs[i + 1] - 22;
-      body += `<path d="M${start} 68H${end}" stroke="${i < stage - 1 ? C.cyan : C.line}" stroke-width="2"/><path d="M${end - 6} 64L${end} 68L${end - 6} 72" fill="none" stroke="${C.cyan}"/>`;
-    }
+      size = o.compact ? 16 : 23;
+    const current = [solved.caseReason1, solved.caseReason2, solved.caseInterpretation][stage - 1];
+    const expression = [solved.caseExpression1, solved.caseExpression2, solved.caseResult][
+      stage - 1
+    ];
+    const formula =
+      stage === 3
+        ? esc(expression)
+        : (globalThis.AtlasMathDisplay?.formula(expression) ?? esc(expression));
+    const example = get(id).examples[Number(solved.parameters.example.slice(-1)) - 1];
+    const caption =
+      '<span class="guided-expression" data-guide-expression="' +
+      stage +
+      '">' +
+      formula +
+      '</span>';
+    const labels = example.stereo ? ['Match', 'Calculate', 'Depth'] : ['Given', 'Work', 'Result'];
+    let body = '<g aria-label="FOLLOW THE REASONING">';
     for (let i = 0; i < 3; i++) {
-      const active = i + 1 === stage;
-      body += `<g data-story-part="${['input', 'intermediate', 'output'][i]}" data-guide-stage="${i + 1}" opacity="${active ? 1 : 0.62}"><circle cx="${xs[i]}" cy="68" r="19" fill="#203c48" stroke="${active ? C.gold : C.line}" stroke-width="2"/>${text(xs[i], 74, i + 1, active ? C.gold : C.cyan, 18, 'middle')}${text(xs[i], 111, ['Given', 'Work', 'Result'][i], active ? C.gold : C.muted, 14, 'middle')}${active ? wrapped(24, 163, current, max, 16, C.ink) : ''}</g>`;
+      const active = i + 1 === stage,
+        x = (w * (i + 0.5)) / 3;
+      body += `<g data-story-part="${['input', 'intermediate', 'output'][i]}" data-guide-stage="${i + 1}" opacity="${active ? 1 : 0.85}">
+        ${text(x, size * 1.85, labels[i], active ? C.gold : C.ink, size, 'middle')}
+        <rect x="${x - w * 0.143}" y="${size * 2.4}" width="${w * 0.286}" height="${size * 0.24}" rx="2" fill="${active ? C.gold : i < stage ? C.cyan : C.line}"/>
+      </g>`;
     }
-    const height = 188 + lines(current, max).length * 22;
-    return frame(id, body, o, current, height);
+    body += '</g>';
+    if (example.stereo) body += stereoDiagram(example.stereo, stage, w);
+    const height = Math.ceil(example.stereo ? (w * 240) / 360 : size * 3.25);
+    return frame(id, body, o, current, height, caption);
   }
   function relationships(id, stage, o) {
     const r = get(id),
@@ -286,10 +340,11 @@
         'The guide stage is invalid.',
         120
       );
-    return o.view === 'graph' ? relationships(id, r.stage, o) : path(id, r.stage, o, r.parameters);
+    return o.view === 'graph' ? relationships(id, r.stage, o) : path(id, r.stage, o, r);
   }
-  const stories = Data.records.map(r => ({
-    id: 'story:local-completion:' + r.id,
+  const storyPrefix = 'story:local-completion:';
+  const makeStory = r => ({
+    id: storyPrefix + r.id,
     slug: r.id,
     scene: r.id + '-guided-scene',
     unit: 'stage',
@@ -302,8 +357,7 @@
       eyebrow: 'A GUIDED STORY · FOLLOW THE REASONING',
       workLabel: 'Follow the reasoning',
       playLabel: 'Follow stages',
-      controlHint:
-        'Choose a stage to follow its explanation. This control changes emphasis, not a mathematical input.'
+      controlHint: 'Choose an example, then move through its three stages or play them in order.'
     },
     summary: r.meaning,
     context: r.setting,
@@ -350,11 +404,19 @@
     sourceRefs: ['source:local-completion:' + r.id],
     conclusion: r.explanation[2].text,
     conclusionTemplate: '{{caseInterpretation}}'
-  }));
-  freeze(stories);
-  const all = () => stories.slice(),
-    forSlug = id => stories.find(s => s.slug === id) || null,
-    find = id => stories.find(s => s.id === id) || null;
+  });
+  // Only the immutable definition is shared. Each player owns its own edits.
+  const stories = new Map();
+  function forSlug(id) {
+    if (!has(id)) return null;
+    if (!stories.has(id)) stories.set(id, freeze(makeStory(get(id))));
+    return stories.get(id);
+  }
+  const all = () => ids.map(forSlug);
+  function find(id) {
+    if (typeof id !== 'string' || !id.startsWith(storyPrefix)) return null;
+    return forSlug(id.slice(storyPrefix.length));
+  }
   const quantityFor = (id, key) => {
     if (!has(id)) return null;
     if (['stage', 'output'].includes(key))

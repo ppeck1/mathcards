@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:game-of-life", "id": "math:concept:game-of-life", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:game-of-life", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "9572693ab7a2ac25eadb6c3d31082c69760cf855af45d22d99f5cebf00b8e15d"}, "purpose": "How can the same local rule create stillness, oscillation, and disappearance?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "9572693ab7a2ac25eadb6c3d31082c69760cf855af45d22d99f5cebf00b8e15d", "status": "draft", "title": "Game of Life", "topics": ["mathematics", "dynamics", "game of life"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:game-of-life", "id": "math:concept:game-of-life", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:game-of-life", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "20ee1b1006c7a9dba678af7bd1e0e2aae5bfdcfac61deadb6dcb6266ad6bfa77"}, "purpose": "How can the same local rule create stillness, oscillation, and disappearance?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "20ee1b1006c7a9dba678af7bd1e0e2aae5bfdcfac61deadb6dcb6266ad6bfa77", "status": "draft", "title": "Game of Life", "topics": ["mathematics", "dynamics", "game of life"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Game of Life
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:game-of-life; revision 0.1.0-draft. Setting: An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous. Expression: $s_{t+1}=1\iff(n_t=3)\ \text{or}\ (s_t=1\text{ and }n_t=2)$. Conditions required for a defined value (a case may test their violation): The grid is infinite, with only finitely many initially live cells in these examples. Every update uses the same previous generation. The eight neighbors exclude the cell itself. Coordinates below are integer grid coordinates. Scope: The examples establish behavior only for the stated patterns. A finite clipped display needs explicit boundary rules and must not silently wrap the infinite-grid examples.
+Definition unit math:concept:game-of-life; revision 0.1.0-draft. Setting: An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next. Expression: $s_{t+1}=1\iff(n_t=3)\ \text{or}\ (s_t=1\text{ and }n_t=2)$. Conditions required for a defined value (a case may test their violation): The grid is infinite, with only finitely many initially live cells in these examples. Every update uses the same previous generation. The eight neighbors exclude the cell itself. Coordinates below are integer grid coordinates. Scope: The examples establish behavior only for the stated patterns. A finite clipped display needs explicit boundary rules and must not silently wrap the infinite-grid examples.
 
 ## Schema Version
 
@@ -83,7 +83,7 @@ Conway’s Game of Life updates every cell of a square lattice simultaneously. A
 
 ## Definition
 
-- setting: An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.
+- setting: An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.
 - formal latex: s_{t+1}=1\iff(n_t=3)\ \text{or}\ (s_t=1\text{ and }n_t=2)
 - signature:
   - s t: binary cell-state function at time t when supplied grid coordinates; s_t alone denotes the selected cell state
@@ -176,7 +176,7 @@ Conway’s Game of Life updates every cell of a square lattice simultaneously. A
   - title: An isolated lamp
   - role: original_guided_example
   - question: An isolated lamp
-  - setting: An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.
+  - setting: An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.
   - assumptions:
     - Use exactly the stated case givens: Only cell (0,0) is live.
   - inputs:
@@ -213,7 +213,7 @@ Conway’s Game of Life updates every cell of a square lattice simultaneously. A
   - title: A stable block
   - role: original_guided_example
   - question: A stable block
-  - setting: An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.
+  - setting: An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.
   - assumptions:
     - Use exactly the stated case givens: Live cells are (0,0),(1,0),(0,1),(1,1).
   - inputs:
@@ -250,7 +250,7 @@ Conway’s Game of Life updates every cell of a square lattice simultaneously. A
   - title: A blinker turns
   - role: original_guided_example
   - question: A blinker turns
-  - setting: An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.
+  - setting: An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.
   - assumptions:
     - Use exactly the stated case givens: Live cells are (-1,0),(0,0),(1,0).
   - inputs:
@@ -287,7 +287,7 @@ Conway’s Game of Life updates every cell of a square lattice simultaneously. A
   - title: The blinker returns
   - role: original_guided_example
   - question: The blinker returns
-  - setting: An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.
+  - setting: An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.
   - assumptions:
     - Use exactly the stated case givens: Live cells are (0,-1),(0,0),(0,1).
   - inputs:
@@ -324,7 +324,7 @@ Conway’s Game of Life updates every cell of a square lattice simultaneously. A
   - title: An empty board
   - role: original_guided_example
   - question: An empty board
-  - setting: An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.
+  - setting: An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.
   - assumptions:
     - Use exactly the stated case givens: No cells are live.
   - inputs:

@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:scientific-publishing:case-4", "id": "math:example:scientific-publishing:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:scientific-publishing", "example_id": "math:example:scientific-publishing:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "92c6a6bffa0f8af919961048b4b00e9fc3939ff5bab097a36500200f09a2884b"}, "purpose": "What must a published claim include for someone else to check it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "92c6a6bffa0f8af919961048b4b00e9fc3939ff5bab097a36500200f09a2884b", "status": "draft", "title": "Round at different stages", "topics": ["mathematics", "history", "scientific publishing"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:scientific-publishing:case-4", "id": "math:example:scientific-publishing:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:scientific-publishing", "example_id": "math:example:scientific-publishing:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "fb6ed5905db128bc9b993cc8dfa9e2aa67f1b8377e99bcfaa6bbb77ffd8da35b"}, "purpose": "What must a published claim include for someone else to check it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "fb6ed5905db128bc9b993cc8dfa9e2aa67f1b8377e99bcfaa6bbb77ffd8da35b", "status": "draft", "title": "Round at different stages", "topics": ["mathematics", "history", "scientific publishing"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Round at different stages
@@ -8,7 +8,7 @@ Parent card: math:concept:scientific-publishing; revision 0.1.0-draft. Original 
 
 Definition unit math:concept:scientific-publishing; revision 0.1.0-draft. Setting: A fictional editor receives a short mathematical result, a data summary, and a computation log. For each, identify the missing information that prevents a reader from checking the claim. Expression: $\mathrm{claim}+\mathrm{assumptions}+\mathrm{evidence}\longrightarrow\mathrm{checkable\ record}$. Conditions required for a defined value (a case may test their violation): The editorial examples are invented and name no journal policies or historical events. A numerical check and a deductive proof support different types of claim. Reproduction requires the relevant data, procedure, and conventions. Scope: No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.
 
-Case unit math:example:scientific-publishing:case-4. Setting: A fictional editor receives a short mathematical result, a data summary, and a computation log. For each, identify the missing information that prevents a reader from checking the claim. Inputs: {"description": "Compute the sum (1/3+1/3+1/3), either rounding each term to 0.33 or rounding only at the end."}. Result: {"conclusion": "Reported outputs0.99 and1.00."}. Limits: No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.
+Case unit math:example:scientific-publishing:case-4. Setting: A fictional editor receives a short mathematical result, a data summary, and a computation log. For each, identify the missing information that prevents a reader from checking the claim. Inputs: {"description": "Compute the sum (1/3+1/3+1/3), either rounding each term to 0.33 or rounding only at the end."}. Result: {"conclusion": "Reported outputs0.99 and 1.00."}. Limits: No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.
 
 ## Complete worked case
 
@@ -31,11 +31,11 @@ Case unit math:example:scientific-publishing:case-4. Setting: A fictional editor
     - expression: The exact sum is 1; rounded to two decimal places, it is 1.00
     - reason: Exact addition followed by rounding differs.
 - result:
-  - conclusion: Reported outputs0.99 and1.00.
+  - conclusion: Reported outputs0.99 and 1.00.
 - interpretation: A computation record should specify relevant numerical conventions.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Reported outputs0.99 and1.00.
+  - expected: Reported outputs0.99 and 1.00.
 - limits: No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.
 - preset: null
 - provenance:

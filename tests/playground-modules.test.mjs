@@ -219,7 +219,7 @@ const finiteScene = (html, label) => {
     }
 };
 
-function lazyFixture({ declared = require('../src/continuation-metadata.js').ids } = {}) {
+function lazyFixture({ declared = require('../src/continuation-metadata.js').ids, cards } = {}) {
   const Generic = require('../src/module-registry.js');
   const calls = {
     registrations: [],
@@ -294,7 +294,8 @@ function lazyFixture({ declared = require('../src/continuation-metadata.js').ids
         }
       ]
     },
-    AtlasContinuationMetadata: { ids: [...declared] }
+    AtlasContinuationMetadata: { ids: [...declared] },
+    AtlasCatalog: cards && { cards }
   });
   vm.runInContext(
     fs.readFileSync(new URL('../src/playground-modules.js', import.meta.url), 'utf8'),
@@ -320,6 +321,28 @@ const customDefinition = id => ({
   views: [{ id: 'geometry', label: 'Geometry', render: () => '<svg></svg>' }],
   defaultView: 'geometry',
   symbols: { x: ['output'] }
+});
+
+test('Workbench can name every choice without installing unused modules', () => {
+  const cards = expectedIds.map(slug => ({
+    slug,
+    title: 'Lesson ' + slug,
+    interactive: {},
+    definition: { conditions: [] }
+  }));
+  const { api, calls } = lazyFixture({ cards });
+  const labels = () => Array.from(api.choices(), item => [item.id, item.title]);
+  const expected = cards.map(card => [card.slug, card.title]);
+  assert.deepEqual(labels(), expected);
+  assert.equal(calls.registrations.length, 0);
+  api.get('function-composition');
+  assert.deepEqual(labels(), expected);
+  assert.deepEqual(calls.registrations, ['function-composition']);
+  api.unregister('synaptic-decay');
+  assert.ok(!labels().some(([id]) => id === 'synaptic-decay'));
+  api.register(customDefinition('synaptic-decay'));
+  assert.deepEqual(labels().at(-1), ['synaptic-decay', 'Custom module']);
+  assert.deepEqual(labels(), Array.from(api.list(), item => [item.id, item.title]));
 });
 
 test('installed definitions remain pending until get, createInstance or symbolKeys requests one', () => {

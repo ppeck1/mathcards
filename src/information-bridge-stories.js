@@ -43,6 +43,7 @@
         }
       ],
       parameters: { errorChance: 0.1, inputChance: 0.25 },
+      goal: { kind: 'exploration' },
       timeline: { key: 'errorChance', from: 0, to: 1, durationMs: 18000 },
       steps: [
         {
@@ -122,7 +123,9 @@
       ],
       sourceRefs: ['source:information-bridge:channel-capacity'],
       conclusion:
-        'Follow the flip chance into noise entropy, calculate the received symbol mix, then subtract the noise entropy. The best input mix makes the output equally likely and reaches one minus the noise entropy.'
+        'Follow the flip chance into noise entropy, calculate the received symbol mix, then subtract the noise entropy. The best input mix makes the output equally likely and reaches one minus the noise entropy.',
+      conclusionTemplate:
+        'Measured in bits per use, this mix delivers about {{mutualInformation}} against a limit of about {{output}}. Balanced inputs reach that limit.'
     },
     {
       id: 'story:information-bridge:hamming-code',
@@ -164,6 +167,7 @@
         }
       ],
       parameters: { flippedBit: 3, dataWord: 5 },
+      goal: { kind: 'exploration' },
       timeline: { key: 'flippedBit', from: 0, to: 7, durationMs: 18000 },
       steps: [
         {
@@ -245,7 +249,9 @@
       ],
       sourceRefs: ['source:information-bridge:hamming-code'],
       conclusion:
-        'Encode four data bits with three even-parity checks, apply the chosen flip, and read the failed checks as a binary address. Repair that address and recover the original four-bit label.'
+        'Encode four data bits with three even-parity checks, apply the chosen flip, and read the failed checks as a binary address. Repair that address and recover the original four-bit label.',
+      conclusionTemplate:
+        'The check address is {{output}}. Zero means no repair in this model. Otherwise flip the indicated bit to recover the original data, {{recoveredData}}.'
     }
   ];
   const quantities = {

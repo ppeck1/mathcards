@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A toy archive stores two objects as three-feature vectors. Highlight the coordinates used by a cue, then compare how much each stored pattern overlaps the cue.",
+    "setting": "A toy archive records three features for each of two objects. Count the features each record shares with a cue and compare a clear match with a tie.",
     "formal_latex": "\\mathrm{score}(q,v)=q^{\\mathsf T}v",
     "signature": {
       "q": "query feature vector",
@@ -133,7 +133,7 @@
       "title": "A distinctive feature",
       "role": "original_guided_example",
       "question": "A distinctive feature",
-      "setting": "A toy archive stores two objects as three-feature vectors. Highlight the coordinates used by a cue, then compare how much each stored pattern overlaps the cue.",
+      "setting": "A toy archive records three features for each of two objects. Count the features each record shares with a cue and compare a clear match with a tie.",
       "assumptions": [
         "Use exactly the stated case givens: A=(1,1,0), B=(1,0,1), query=(0,1,0)."
       ],
@@ -178,12 +178,12 @@
       "title": "A shared feature",
       "role": "original_guided_example",
       "question": "A shared feature",
-      "setting": "A toy archive stores two objects as three-feature vectors. Highlight the coordinates used by a cue, then compare how much each stored pattern overlaps the cue.",
+      "setting": "A toy archive records three features for each of two objects. Count the features each record shares with a cue and compare a clear match with a tie.",
       "assumptions": [
-        "Use exactly the stated case givens: Same patterns; query=(1,0,0)."
+        "Use exactly the stated case givens: Compare A = (1, 1, 0) and B = (1, 0, 1) with the query (1, 0, 0)."
       ],
       "inputs": {
-        "description": "Same patterns; query=(1,0,0)."
+        "description": "Compare A = (1, 1, 0) and B = (1, 0, 1) with the query (1, 0, 0)."
       },
       "steps": [
         {
@@ -223,12 +223,12 @@
       "title": "No observed features",
       "role": "original_guided_example",
       "question": "No observed features",
-      "setting": "A toy archive stores two objects as three-feature vectors. Highlight the coordinates used by a cue, then compare how much each stored pattern overlaps the cue.",
+      "setting": "A toy archive records three features for each of two objects. Count the features each record shares with a cue and compare a clear match with a tie.",
       "assumptions": [
-        "Use exactly the stated case givens: Same patterns; query=(0,0,0)."
+        "Use exactly the stated case givens: Compare A = (1, 1, 0) and B = (1, 0, 1) with the query (0, 0, 0)."
       ],
       "inputs": {
-        "description": "Same patterns; query=(0,0,0)."
+        "description": "Compare A = (1, 1, 0) and B = (1, 0, 1) with the query (0, 0, 0)."
       },
       "steps": [
         {
@@ -268,12 +268,12 @@
       "title": "Combined features",
       "role": "original_guided_example",
       "question": "Combined features",
-      "setting": "A toy archive stores two objects as three-feature vectors. Highlight the coordinates used by a cue, then compare how much each stored pattern overlaps the cue.",
+      "setting": "A toy archive records three features for each of two objects. Count the features each record shares with a cue and compare a clear match with a tie.",
       "assumptions": [
-        "Use exactly the stated case givens: Same patterns; query=(0,1,1)."
+        "Use exactly the stated case givens: Compare A = (1, 1, 0) and B = (1, 0, 1) with the query (0, 1, 1)."
       ],
       "inputs": {
-        "description": "Same patterns; query=(0,1,1)."
+        "description": "Compare A = (1, 1, 0) and B = (1, 0, 1) with the query (0, 1, 1)."
       },
       "steps": [
         {
@@ -313,12 +313,12 @@
       "title": "Permute the code consistently",
       "role": "original_guided_example",
       "question": "Permute the code consistently",
-      "setting": "A toy archive stores two objects as three-feature vectors. Highlight the coordinates used by a cue, then compare how much each stored pattern overlaps the cue.",
+      "setting": "A toy archive records three features for each of two objects. Count the features each record shares with a cue and compare a clear match with a tie.",
       "assumptions": [
-        "Use exactly the stated case givens: Permute all coordinates from (1,2,3) to (2,3,1)."
+        "Use exactly the stated case givens: Use A = (1, 1, 0) and q = (0, 1, 0). Read both vectors in coordinate order (2, 3, 1) instead of (1, 2, 3)."
       ],
       "inputs": {
-        "description": "Permute all coordinates from (1,2,3) to (2,3,1)."
+        "description": "Use A = (1, 1, 0) and q = (0, 1, 0). Read both vectors in coordinate order (2, 3, 1) instead of (1, 2, 3)."
       },
       "steps": [
         {

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const Inspector = require('../src/scene-inspector.js');
@@ -7,6 +9,8 @@ const DuelTools = require('../src/duel-tools.js');
 const Discovery = require('../src/discovery.js');
 const Duel = require('../src/sponge-duel.js');
 const Readable = require('../src/readable-values.js');
+
+const appSource = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 
 class Text {
   constructor(value) {
@@ -299,4 +303,96 @@ test('rapid chaos keyboard actions follow committed generations while the scene 
   assert.deepEqual(initial, { generation: 0, rate: 3.8, seed: 0.35, delta: 0.000001 });
   assert.equal(doc.activeElement, next);
   inspector.destroy();
+});
+
+function connectionFixture() {
+  const doc = documentFixture(),
+    section = doc.createElement('section'),
+    content = doc.createElement('div'),
+    reveal = doc.createElement('button'),
+    observe = doc.createElement('input'),
+    outside = doc.createElement('input'),
+    scrolls = [];
+  reveal.isConnected = true;
+  observe.checked = true;
+  section.scrollIntoView = options => scrolls.push(options);
+  const nodes = new Map([
+    ['connections', section],
+    ['connections-content', content],
+    ['reveal-connections', reveal],
+    ['observe', observe]
+  ]);
+  doc.getElementById = id => nodes.get(id) || null;
+  // Model only the DOM-removal boundary; the real replacement and native
+  // focus behavior are also exercised in isolated Chrome on six lessons.
+  let html = '';
+  Object.defineProperty(content, 'innerHTML', {
+    get: () => html,
+    set(value) {
+      html = value;
+      if (!value.includes('id="reveal-connections"')) {
+        reveal.isConnected = false;
+        if (doc.activeElement === reveal) doc.activeElement = doc.body;
+      }
+    }
+  });
+  const context = vm.createContext({
+    document: doc,
+    observe: true,
+    esc: String,
+    connectionTarget: item => item.target
+  });
+  const focusStart = appSource.indexOf('function focusLessonSection('),
+    focusEnd = appSource.indexOf('\nfunction revealLessonTarget(', focusStart),
+    connectionsStart = appSource.indexOf('function connections('),
+    connectionsEnd = appSource.indexOf('\nfunction workContext(', connectionsStart);
+  assert.ok(focusStart >= 0 && focusEnd > focusStart);
+  assert.ok(connectionsStart >= 0 && connectionsEnd > connectionsStart);
+  vm.runInContext(
+    appSource.slice(focusStart, focusEnd) +
+      '\n' +
+      appSource.slice(connectionsStart, connectionsEnd),
+    context
+  );
+  const card = {
+    prompts: [{ prompt: 'What changes?', answer: 'The input changes.' }],
+    connections: [
+      {
+        type: 'analogy',
+        target: 'A related lesson',
+        reason: 'The ratio is preserved.',
+        conditions: 'Same units.',
+        evidence_status: 'draft'
+      }
+    ]
+  };
+  context.connections(card);
+  return { doc, section, content, reveal, observe, outside, scrolls, context, card };
+}
+
+test('revealing curated connections transfers focus from the removed button to the revealed section once', () => {
+  const h = connectionFixture(),
+    original = structuredClone(h.card);
+  h.reveal.focus();
+  h.reveal.onclick();
+  assert.equal(h.context.observe, false);
+  assert.equal(h.observe.checked, false);
+  assert.equal(h.reveal.isConnected, false);
+  assert.equal(h.doc.activeElement, h.section);
+  assert.equal(h.section.getAttribute('tabindex'), '-1');
+  assert.deepEqual(JSON.parse(JSON.stringify(h.scrolls)), [{ block: 'start' }]);
+  assert.match(h.content.innerHTML, /What changes\?/);
+  assert.match(h.content.innerHTML, /The ratio is preserved\./);
+  assert.deepEqual(h.card, original);
+});
+
+test('a programmatic connections reveal preserves unrelated focus and scroll position', () => {
+  const h = connectionFixture();
+  h.outside.focus();
+  h.reveal.onclick();
+  assert.equal(h.context.observe, false);
+  assert.equal(h.observe.checked, false);
+  assert.equal(h.doc.activeElement, h.outside);
+  assert.equal(h.section.getAttribute('tabindex'), null);
+  assert.deepEqual(h.scrolls, []);
 });

@@ -144,7 +144,8 @@
         'Follow possible observed counts into the probability that an interval covers a fixed teaching-model value.',
       context:
         'A packet inspector sees k sticker packets among eight independent packets. Every possible k produces a different interval. For this teaching view we also know the underlying chance p, so we can check which intervals contain it. Move p: green rows cover the same cyan value, and their binomial probabilities determine coverage.',
-      question: 'At p=1/2, what probability belongs to intervals that cover p?',
+      question:
+        'When the true sticker chance is 1/2, how often will the interval from eight packets contain that value?',
       variables: [
         {
           key: 'trueChance',
@@ -259,7 +260,7 @@
         'Make a p-value visible as a complete probability tail, then compare it with a threshold declared in advance.',
       context:
         'A sticker supplier claims that half its packets contain a sticker. Before inspecting twelve independent packets, an inspector chooses the alternative that the chance is greater than one half and a significance level of 0.05. Move the observed count. Gold bars include that count and every larger one under the unchanged null model.',
-      question: 'Does ten stickers out of twelve cross the declared 0.05 threshold?',
+      question: 'If 10 of 12 packets contain stickers, is the upper-tail probability below 0.05?',
       variables: [
         {
           key: 'observed',
@@ -351,7 +352,7 @@
         }
       ],
       conclusion:
-        'At k=10 the tail contains counts 10,11,12 and has probability (66+12+1)/4096=79/4096≈0.01929. This rejects the null at α=0.05 within this test; it is not the probability that the null is true.',
+        'The gold bars at 10, 11 and 12 sum to 79/4096, about 0.01929 or 1.93%. This falls below 0.05, so the test rejects the equal-chance claim. The p-value measures a tail probability under that claim.',
       assumptions: [
         'A sticker supplier claims p₀=1/2. Inspect 12 independent packets and test the prespecified alternative p>1/2 using the upper binomial tail at the observed count k.',
         'The p-value assumes the null model and the fixed one-sided alternative; it is not the probability that the null hypothesis is true. The decision threshold is α=0.05, set before seeing the count. These constructed data do not validate a supplier.'
@@ -372,7 +373,7 @@
       },
       summary: 'Connect a moved measurement to the fitted line, its slope and all its residuals.',
       context:
-        'A grower records five seedling heights on days one through five. The first four heights are 2,3,5 and 4 cm. Drag the fifth height h. A fitted line responds to all five measurements together, so moving one point changes both parameters and every residual.',
+        'A grower measures a seedling for five days. The first four heights are 2, 3, 5 and 4 cm. Drag the fifth height. Watch the green line pivot and compare the gold gaps. The fitted height on day two stays at 3.1 cm throughout.',
       question: 'When the fifth height is 6 cm, what slope minimizes squared vertical residuals?',
       variables: [
         {
@@ -401,11 +402,11 @@
           to: 0.25,
           focus: 'reference',
           title: 'Name the model',
-          body: 'A grower records five seedling heights on days one through five. The first four heights are 2,3,5 and 4 cm. Drag the fifth height h. A fitted line responds to all five measurements together, so moving one point changes both parameters and every residual.',
+          body: 'A grower measures a seedling for five days. The first four heights are 2, 3, 5 and 4 cm. Drag the fifth height. Watch the green line pivot and compare the gold gaps. The fitted height on day two stays at 3.1 cm throughout.',
           formula: 'b = Sₓᵧ/Sₓₓ; a = ȳ − bx̄',
           focusLabel: 'Name the model',
           focusDescription:
-            'A grower records five seedling heights on days one through five. The first four heights are 2,3,5 and 4 cm. Drag the fifth height h. A fitted line responds to all five measurements together, so moving one point changes both parameters and every residual.'
+            'A grower measures a seedling for five days. The first four heights are 2, 3, 5 and 4 cm. Drag the fifth height. Watch the green line pivot and compare the gold gaps. The fitted height on day two stays at 3.1 cm throughout.'
         },
         {
           id: 'input',
@@ -464,7 +465,7 @@
         }
       ],
       conclusion:
-        'At h=6, x̄=3, ȳ=4 and Sₓᵧ=9. The fitted slope is 0.9 cm/day and intercept is 1.3 cm. Residuals are −0.2,−0.1,1,−0.9,0.2 cm, with squared sum 1.9 cm².',
+        'At 6 cm on day five, the fitted slope is 9/10 = 0.9 cm/day and the intercept is 1.3 cm. The squared gaps sum to 1.9 cm², the smallest total for a straight line through these data.',
       assumptions: [
         'Five constructed seedling measurements have days x=(1,2,3,4,5) and heights y=(2,3,5,4,h) cm. Move the final height and refit an intercept and slope by ordinary least squares.',
         'The fitted line minimizes vertical squared residuals for these five measurements. No causal growth law, extrapolation guarantee or regression uncertainty interval is inferred. The day values remain distinct, so the fit is defined.'
@@ -598,10 +599,12 @@
         controlHint:
           'Drag Both improvements: mean c. Follow the highlighted quantity through the calculation into its marks.'
       },
-      summary: 'Compare two changes in packing time and see interaction as nonparallel responses.',
+      summary:
+        'Compare the change across the top row with the change across the bottom row. A nonzero difference signals interaction.',
       context:
-        'A packing team compares tool off/on and guide off/on. Four constructed mean times are 12,10,9 and c minutes. Drag the mean for both improvements. Compare the tool saving without a guide against its saving with one: the lines are parallel exactly when those changes agree.',
-      question: 'At c=7 minutes, is there an additive interaction?',
+        'Without a guide, using a packing tool cuts the mean time from 12 to 10 minutes. With a guide, the team takes 9 minutes without the tool. Move the time for using both. Does the tool save the same amount in each row?',
+      question:
+        'When the tool and guide together take 7 minutes, does the guide change the time saved by the tool?',
       variables: [
         {
           key: 'combined',
@@ -629,11 +632,11 @@
           to: 0.25,
           focus: 'reference',
           title: 'Name the model',
-          body: 'A packing team compares tool off/on and guide off/on. Four constructed mean times are 12,10,9 and c minutes. Drag the mean for both improvements. Compare the tool saving without a guide against its saving with one: the lines are parallel exactly when those changes agree.',
+          body: 'Without a guide, using a packing tool cuts the mean time from 12 to 10 minutes. With a guide, the team takes 9 minutes without the tool. Move the time for using both. Does the tool save the same amount in each row?',
           formula: 'Δ = (y₁₁−y₀₁) − (y₁₀−y₀₀)',
           focusLabel: 'Name the model',
           focusDescription:
-            'A packing team compares tool off/on and guide off/on. Four constructed mean times are 12,10,9 and c minutes. Drag the mean for both improvements. Compare the tool saving without a guide against its saving with one: the lines are parallel exactly when those changes agree.'
+            'Without a guide, using a packing tool cuts the mean time from 12 to 10 minutes. With a guide, the team takes 9 minutes without the tool. Move the time for using both. Does the tool save the same amount in each row?'
         },
         {
           id: 'input',
@@ -641,10 +644,10 @@
           to: 0.5,
           focus: 'input',
           title: 'Change the input',
-          body: 'Both improvements: c = {{combined}} minutes',
-          formula: 'Both improvements: c = {{combined}} minutes',
+          body: 'Tool and guide together: c = {{combined}} minutes',
+          formula: 'Tool and guide together: c = {{combined}} minutes',
           focusLabel: 'Change the input',
-          focusDescription: 'Both improvements: c = {{combined}} minutes'
+          focusDescription: 'Tool and guide together: c = {{combined}} minutes'
         },
         {
           id: 'intermediate',
@@ -652,10 +655,12 @@
           to: 0.75,
           focus: 'intermediate',
           title: 'Follow the calculation',
-          body: 'Tool effects: {{without}} and {{withGuide}} minutes',
-          formula: 'Tool effects: {{without}} and {{withGuide}} minutes',
+          body: 'Tool effect without a guide = {{without}} min, with a guide = {{withGuide}} min',
+          formula:
+            'Tool effect without a guide = {{without}} min, with a guide = {{withGuide}} min',
           focusLabel: 'Follow the calculation',
-          focusDescription: 'Tool effects: {{without}} and {{withGuide}} minutes'
+          focusDescription:
+            'Tool effect without a guide = {{without}} min, with a guide = {{withGuide}} min'
         },
         {
           id: 'output',
@@ -667,20 +672,21 @@
           formula: 'Difference of differences Δ = {{difference}} minutes',
           focusLabel: 'Read the result',
           focusDescription:
-            'Compare two changes in packing time and see interaction as nonparallel responses.'
+            'Compare the change across the top row with the change across the bottom row. A nonzero difference signals interaction.'
         }
       ],
       calculation: [
         {
           role: 'input',
           label: 'Set the input',
-          template: 'Both improvements: c = {{combined}} minutes',
+          template: 'Tool and guide together: c = {{combined}} minutes',
           description: 'Set the input'
         },
         {
           role: 'intermediate',
           label: 'Follow calculation',
-          template: 'Tool effects: {{without}} and {{withGuide}} minutes',
+          template:
+            'Tool effect without a guide = {{without}} min, with a guide = {{withGuide}} min',
           description: 'Follow calculation'
         },
         {
@@ -688,11 +694,11 @@
           label: 'Read result',
           template: 'Difference of differences Δ = {{difference}} minutes',
           description:
-            'Compare two changes in packing time and see interaction as nonparallel responses.'
+            'Compare the change across the top row with the change across the bottom row. A nonzero difference signals interaction.'
         }
       ],
       conclusion:
-        'Without a guide the tool changes time by 10−12=−2 minutes. At c=7 it changes time by 7−9=−2 with the guide. Their difference is zero, and the response lines are parallel.',
+        'The tool saves 2 minutes in both rows. The top row goes from 12 to 10 and the bottom from 9 to 7. The difference between the two changes is zero, so there is no interaction on this time scale.',
       assumptions: [
         'A constructed packing experiment combines a tool (off/on) and a guide (off/on). Mean packing times are 12, 10, 9 and c minutes in the four cells. Compare the tool effect with and without the guide.',
         'This is a descriptive difference of differences, not an ANOVA or a significance test. Replication, randomization and an error model would be needed for experimental inference. The conventional ±1 factorial interaction effect is Δ/2; the display names Δ explicitly.'

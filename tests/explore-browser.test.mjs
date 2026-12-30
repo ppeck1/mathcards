@@ -9,6 +9,8 @@ const Browser = require('../src/explore-browser.js');
 const Collection = require('../src/explore-collection.js');
 const Regions = require('../src/atlas-regions.js');
 const Order = require('../src/learning-order.js');
+const Challenges = require('../src/experiments.js');
+const Paths = require('../src/learning-paths.js');
 const cards = Order.order(
   fs
     .readdirSync(new URL('../content/cards/', import.meta.url))
@@ -65,6 +67,9 @@ class Element {
   hasAttribute(name) {
     return Object.hasOwn(this.attrs, name);
   }
+  getAttribute(name) {
+    return this.attrs[name] ?? null;
+  }
   matches(selector) {
     return selector.split(',').some(part => this.hasAttribute(part.trim().slice(1, -1)));
   }
@@ -113,7 +118,7 @@ function fixture(initialState = {}, options = {}) {
   const queries = [];
   const controller = Browser.mount(host, {
     ...options,
-    collection,
+    collection: options.collection || collection,
     initialState,
     search(query) {
       queries.push(query);
@@ -768,10 +773,138 @@ test('invalid section and foreign topic normalize safely and authored labels/que
   f.controller.destroy();
 });
 
+test('experience filters preserve the search control and query while limiting actual lesson kinds', () => {
+  const filtered = Collection.create({
+    cards,
+    areas,
+    challengeCounts: slug => Challenges.forSlug(slug).length
+  });
+  const f = fixture(
+    { mode: 'list', sectionId: 'all', query: 'sphere', limit: 24 },
+    { collection: filtered }
+  );
+  const input = f.input,
+    select = f.host.querySelector('[data-explore-kind]');
+  const native = new Element({ 'data-explore-kind': '' });
+  native.value = 'challenges';
+  f.host.listeners.get('change')({ target: native });
+  assert.equal(f.controller.getState().kind, 'challenges');
+  assert.equal(f.controller.getState().query, 'sphere');
+  assert.equal(f.controller.getState().limit, 12);
+  assert.equal(f.host.querySelector('[data-explore-query]'), input);
+  assert.equal(f.host.querySelector('[data-explore-kind]'), select);
+  assert.equal(select.value, 'challenges');
+  assert.deepEqual(
+    [...f.body.innerHTML.matchAll(/data-card="([^"]+)"/g)].map(match => match[1]),
+    ['sphere-measurement']
+  );
+  assert.equal(f.navigations.at(-1).meta.kind, 'kind');
+  f.click('data-explore-action', 'home');
+  assert.equal(f.controller.getState().mode, 'overview');
+  assert.equal(f.controller.getState().kind, undefined);
+  assert.equal(select.value, 'all');
+  f.controller.destroy();
+});
+
+test('native learning-path disclosure records only presentation state and its stale toggle is inert', () => {
+  const f = fixture({}, { learningPaths: Paths.create({ cards }) });
+  const target = new Element({ 'data-explore-paths': '' });
+  target.open = true;
+  const toggle = f.host.listeners.get('toggle'),
+    rendered = f.rendered.length;
+  toggle({ target });
+  assert.equal(f.controller.getState().pathsOpen, true);
+  assert.equal(f.navigations.at(-1).meta.kind, 'paths');
+  assert.deepEqual(f.navigations.at(-1).path, []);
+  assert.equal(f.rendered.length, rendered, 'A disclosure toggle never recreates lesson tiles.');
+  assert.equal(f.queries.length, 0);
+  target.open = false;
+  toggle({ target });
+  assert.equal(f.controller.getState().pathsOpen, undefined);
+  f.controller.destroy();
+  const before = f.navigations.length;
+  target.open = true;
+  toggle({ target });
+  assert.equal(f.navigations.length, before);
+});
+
+function pathLink(disclosure, attrs = {}) {
+  const link = new Element({
+    'data-explore-path-link': '',
+    href: '#card/ratio-scale',
+    ...attrs
+  });
+  link.closest = selector =>
+    selector === '[data-explore-paths]'
+      ? disclosure
+      : Element.prototype.closest.call(link, selector);
+  return link;
+}
+
+test('native path activation saves the live disclosure before a delayed toggle without intercepting the lesson link', () => {
+  const f = fixture({}, { learningPaths: Paths.create({ cards }) });
+  const disclosure = new Element({ 'data-explore-paths': '' });
+  disclosure.open = true;
+  const link = pathLink(disclosure),
+    body = f.body.innerHTML,
+    renders = f.rendered.length,
+    query = f.input;
+  let prevented = false;
+  assert.equal(f.controller.getState().pathsOpen, undefined);
+  f.host.listeners.get('click')({
+    target: link,
+    preventDefault() {
+      prevented = true;
+    }
+  });
+  assert.equal(prevented, false, 'The browser still follows the ordinary lesson href.');
+  assert.equal(link.getAttribute('href'), '#card/ratio-scale');
+  assert.equal(f.controller.getState().pathsOpen, true);
+  assert.equal(f.navigations.length, 1);
+  assert.deepEqual(f.navigations[0].path, []);
+  assert.equal(f.navigations[0].state.pathsOpen, true);
+  assert.equal(f.navigations[0].meta.kind, 'paths');
+  f.host.listeners.get('toggle')({ target: disclosure });
+  assert.equal(f.navigations.length, 1, 'The delayed toggle has no second history write.');
+  assert.equal(f.body.innerHTML, body);
+  assert.equal(f.rendered.length, renders);
+  assert.equal(f.input, query);
+  assert.equal(f.queries.length, 0);
+  f.controller.destroy();
+});
+
+test('modified, downloaded, new-context and canceled path links retain native behavior without a presentation write', () => {
+  for (const [event, attrs] of [
+    [{ ctrlKey: true }, {}],
+    [{ metaKey: true }, {}],
+    [{ shiftKey: true }, {}],
+    [{ altKey: true }, {}],
+    [{ button: 1 }, {}],
+    [{ button: 2 }, {}],
+    [{ defaultPrevented: true }, {}],
+    [{}, { download: '' }],
+    [{}, { target: '_blank' }]
+  ]) {
+    const f = fixture({}, { learningPaths: Paths.create({ cards }) });
+    const disclosure = new Element({ 'data-explore-paths': '' });
+    disclosure.open = true;
+    f.host.listeners.get('click')({
+      target: pathLink(disclosure, attrs),
+      ...event,
+      preventDefault() {
+        assert.fail('Modified path navigation must stay native.');
+      }
+    });
+    assert.equal(f.controller.getState().pathsOpen, undefined);
+    assert.equal(f.navigations.length, 0);
+    f.controller.destroy();
+  }
+});
+
 test('destroy removes delegated listeners and stale callbacks cannot repaint or navigate', () => {
   const f = fixture();
   const handlers = new Map(f.host.listeners);
-  assert.deepEqual([...handlers.keys()].sort(), ['change', 'click', 'input']);
+  assert.deepEqual([...handlers.keys()].sort(), ['change', 'click', 'input', 'toggle']);
   f.controller.destroy();
   f.controller.destroy();
   assert.equal(f.host.listeners.size, 0);

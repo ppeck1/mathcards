@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-23T23:47:41.373Z",
+  "scope": "Actual Chrome accessibility properties and DOM mutations only; no claim about screen-reader speech.",
+  "artifact": "a849144c41a9cfc40d7279c8da37114dde6ea242981fc352090aa0556c2e52dc",
+  "timelineAX": {
+    "role": "status",
+    "name": "",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      }
+    ]
+  },
+  "timelineDOM": {
+    "ariaLive": "off",
+    "text": "Input x = 3"
+  },
+  "mutations": {
+    "timeline": [
+      {
+        "at": 2144.4000000059605,
+        "text": "Input x = 3.57"
+      },
+      {
+        "at": 2407.7000000178814,
+        "text": "Input x = 4.16"
+      },
+      {
+        "at": 2674.300000011921,
+        "text": "Input x = 4.75"
+      },
+      {
+        "at": 2938.9000000059605,
+        "text": "Input x = 5.34"
+      },
+      {
+        "at": 3203.7000000178814,
+        "text": "Input x = 5.93"
+      },
+      {
+        "at": 3454,
+        "text": "Input x = 6.48"
+      },
+      {
+        "at": 3718.4000000059605,
+        "text": "Input x = 7.07"
+      },
+      {
+        "at": 3969.300000011921,
+        "text": "Input x = 7.63"
+      },
+      {
+        "at": 4236.200000017881,
+        "text": "Input x = 8.23"
+      },
+      {
+        "at": 4503,
+        "text": "Input x = 8.82"
+      },
+      {
+        "at": 4619.4000000059605,
+        "text": "Input x = 9.01733"
+      }
+    ],
+    "settled": [
+      {
+        "at": 4619.4000000059605,
+        "text": "f(g(x)) = 362.319."
+      }
+    ]
+  },
+  "timeWindowMs": 2800,
+  "settledAX": {
+    "role": "status",
+    "properties": [
+      {
+        "name": "live",
+        "value": {
+          "type": "token",
+          "value": "polite"
+        }
+      },
+      {
+        "name": "atomic",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "relevant",
+        "value": {
+          "type": "tokenList",
+          "value": "additions text"
+        }
+      }
+    ]
+  },
+  "heroAX": {
+    "role": "status",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      }
+    ]
+  },
+  "heroDOM": {
+    "ariaLive": "off",
+    "text": "2"
+  },
+  "interpretation": "Visible timeline text continues to update. Explicit aria-live=off removes its implicit live property from Chrome AX, as it does for the hero output. Settled feedback retains a polite live region. This validates exposed semantics, not actual screen-reader speech."
+}

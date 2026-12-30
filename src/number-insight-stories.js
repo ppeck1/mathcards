@@ -19,6 +19,8 @@
   const specs = {
     'irrational-square-root': {
       title: 'How long is the brace across a square frame?',
+      conclusionTemplate:
+        'The diagonal is about {{output}} m. Using {{numerator}}/{{denominator}} in place of √2 gives about {{estimatedDiagonal}} m, with a signed error of about {{signedError}} m.',
       unit: 'm',
       context:
         'A maker builds a square display frame with side s metres. Its diagonal brace has length d=s√2. Choose a finite rational approximation p/q and compare the estimated brace with the true diagonal on the same length scale.',
@@ -133,6 +135,8 @@
     },
     'golden-ratio': {
       title: 'Can a panel keep its proportions after a square is removed?',
+      conclusionTemplate:
+        'Yes. With the golden ratio, the rectangle left after removing the square has the original proportions when turned. The selected Fibonacci ratio, about {{approximation}}, is close but never exact.',
       unit: 'm',
       context:
         'A designer chooses a short side s for a golden rectangular panel. Remove an s-by-s square. The remaining rectangle, rotated a quarter turn, has the same long-to-short ratio φ. Compare that exact rectangle with a finite Fibonacci-ratio candidate.',
@@ -237,6 +241,8 @@
     },
     'circle-measurement': {
       title: 'How much edging and covering does a round table need?',
+      conclusionTemplate:
+        'The edge needs about {{circumference}} m of band and the top about {{output}} m² of covering. Doubling the radius doubles the band length and quadruples the covering area.',
       unit: 'm²',
       context:
         'A maker chooses a round table radius r. The edge band follows the circle boundary; a surface covering fills the disk. Follow the same radius through diameter, circumference and area, keeping length and area in their own units.',
@@ -301,6 +307,8 @@
     },
     'floor-ceiling': {
       title: 'How many containers must hold this batch?',
+      conclusionTemplate:
+        'The required container count is {{output}}. Only a nonzero remainder needs another container. The spare capacity is about {{spare}} L.',
       unit: 'containers',
       context:
         'A workshop has v litres of liquid and containers of capacity c litres. Divide volume by capacity to get x. Floor counts the completely full containers; ceiling counts all containers needed, including a final partly filled one.',
@@ -408,6 +416,7 @@
       context: s.context,
       variables: s.variables.map(({ value, ...v }) => v),
       parameters: Object.fromEntries(s.variables.map(v => [v.key, v.value])),
+      goal: { kind: 'exploration' },
       timeline: {
         key: s.variables[0].key,
         from: s.variables[0].min,
@@ -441,7 +450,8 @@
       calculation,
       assumptions: s.assumptions,
       sourceRefs: ['source:number-insights:' + slug],
-      conclusion: s.summary
+      conclusion: s.summary,
+      conclusionTemplate: s.conclusionTemplate
     };
   });
   const quantities = Object.fromEntries(

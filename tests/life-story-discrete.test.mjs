@@ -65,7 +65,7 @@ function harness(story=gridStory(),valid=p=>[1,3,5,7,9].includes(p.n)&&p.fixed==
   const host=new Element(),slider=new Element('input'),created=[],frames=new Map(),seen=[],key=story.timeline.key;let now=1000,nextFrame=0;
   slider.dataset.storyParam=key;slider.value=String(story.timeline.from);
   host.selectors.set('[data-story-param="'+key+'"]',slider);host.groups.set('[data-story-param]',[slider]);
-  host.groups.set('input[type=range]',[slider,host.querySelector('[data-timeline]')]);host.groups.set('[data-step]',story.steps.map((_,i)=>{const button=host.querySelector('[data-step="'+i+'"]');button.dataset.step=String(i);return button;}));
+  host.groups.set('input[type=range]',[slider,host.querySelector('[data-timeline]')]);host.groups.set('button[data-step]',story.steps.map((_,i)=>{const button=host.querySelector('[data-step="'+i+'"]');button.dataset.step=String(i);return button;}));
   const request=callback=>{frames.set(++nextFrame,callback);return nextFrame;},cancel=id=>frames.delete(id);
   const context=vm.createContext({
     document:{hidden:false,createElement(name){const node=new Element(name);created.push(node);return node;},createTextNode:text,addEventListener(){},removeEventListener(){}},
@@ -133,10 +133,18 @@ test('an explicit empty mounted story reference list suppresses a nonempty canon
   }finally{h.player.destroy();assert.equal(h.frames.size,0);}
 });
 
+function renderedAssumptionsList(html){
+  const section=html.match(/<details class="life-assumptions">([\s\S]*?)<\/details>/);
+  assert.ok(section,'The assumptions disclosure remains available');
+  const list=section[1].match(/<ul>([\s\S]*?)<\/ul>/);
+  assert.ok(list,'The assumptions remain a semantic list');
+  return list[1];
+}
+
 test('direct legacy story markup accepts missing assumptions without inventing conditions',()=>{
   const story=gridStory();delete story.assumptions;
   const html=Player.markup(story,{n:1,fixed:7});
-  assert.match(html,/<details class="life-assumptions"><summary>What this story assumes<\/summary><ul><\/ul>/);
+  assert.equal(renderedAssumptionsList(html),'');
   assert.match(html,/data-story-param="n"/,'The rest of the story still renders');
 });
 
@@ -160,7 +168,7 @@ test('explicit mounted story assumptions take precedence including an empty arra
     try{
       assert.doesNotMatch(h.host.innerHTML,/An unused canonical fallback condition/);
       if(assumptions.length)assert.match(h.host.innerHTML,/<ul><li>Use this story-specific setting\.<\/li><\/ul>/);
-      else assert.match(h.host.innerHTML,/<summary>What this story assumes<\/summary><ul><\/ul>/);
+      else assert.equal(renderedAssumptionsList(h.host.innerHTML),'');
     }finally{h.player.destroy();assert.equal(h.frames.size,0);}
   }
 });

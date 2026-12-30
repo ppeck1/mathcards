@@ -1,0 +1,228 @@
+{
+  "base": "http://127.0.0.1:58617/",
+  "started": "2026-12-23T22:49:16.819Z",
+  "checks": [
+    {
+      "name": "Fresh local preview has real Web Locks and no private store read before intent",
+      "ok": true,
+      "milliseconds": 6,
+      "detail": {
+        "locks": "function",
+        "books": 0,
+        "stores": 0,
+        "reads": []
+      }
+    },
+    {
+      "name": "Two native Story capture dialogs serialize real cross-tab Notebook appends",
+      "ok": true,
+      "milliseconds": 6187,
+      "detail": {
+        "count": 2,
+        "parameters": [
+          {
+            "radius": 0.25
+          },
+          {
+            "radius": 1.5
+          }
+        ],
+        "story": {
+          "parameters": {
+            "radius": 1.5
+          },
+          "viewState": {
+            "version": 1,
+            "presentation": "story",
+            "camera": 0,
+            "step": 2,
+            "focus": "intermediate",
+            "quantities": [],
+            "inspector": null
+          }
+        }
+      }
+    },
+    {
+      "name": "Notebook external notice requires explicit reload without silently replacing visible notes",
+      "ok": true,
+      "milliseconds": 188,
+      "detail": {
+        "displayedBefore": 1,
+        "displayedAfter": 2,
+        "focus": "H2"
+      }
+    },
+    {
+      "name": "Saved Story reopens exact parameters, step, focus, highlights, and camera zero",
+      "ok": true,
+      "milliseconds": 2347,
+      "detail": {
+        "parameters": {
+          "radius": 1.5
+        },
+        "viewState": {
+          "version": 1,
+          "presentation": "story",
+          "camera": 0,
+          "step": 2,
+          "focus": "intermediate",
+          "quantities": [],
+          "inspector": null
+        }
+      }
+    },
+    {
+      "name": "Saved Playground reopens exact graph, camera, parameters and comparison pin",
+      "ok": true,
+      "milliseconds": 10249,
+      "detail": {
+        "parameters": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "m": 2,
+          "n": 1,
+          "x": 2.5,
+          "order": "f_after_g"
+        },
+        "viewState": {
+          "view": "graph",
+          "camera": 0.15,
+          "baseline": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "m": 2,
+            "n": 1,
+            "x": 2.5,
+            "order": "f_after_g"
+          },
+          "inspector": null
+        }
+      }
+    },
+    {
+      "name": "Cancel queued native capture aborts before lock grants and leaves text reusable",
+      "ok": true,
+      "milliseconds": 10020,
+      "detail": {
+        "count": 3,
+        "cancelledAbsent": true
+      }
+    },
+    {
+      "name": "Notebook native Undo restores only its own deletion and preserves external deletion",
+      "ok": true,
+      "milliseconds": 4492,
+      "detail": {
+        "count": 2,
+        "externalDeletedAbsent": true
+      }
+    },
+    {
+      "name": "Two native workspace saves serialize and passive external notice preserves math and focused DOM",
+      "ok": true,
+      "milliseconds": 324,
+      "detail": {
+        "count": 2,
+        "writeSafety": "web-locks"
+      }
+    },
+    {
+      "name": "Workspace Undo merges only deleted record while preserving external save and deletion",
+      "ok": true,
+      "milliseconds": 2349,
+      "detail": {
+        "titles": [
+          "QA Workspace C",
+          "QA Workspace A"
+        ],
+        "externalDeletedAbsent": true
+      }
+    },
+    {
+      "name": "Workspace passive storage notice retains focused field and existing select options",
+      "ok": true,
+      "milliseconds": 2167,
+      "detail": {
+        "focus": true,
+        "value": "Unsaved local name",
+        "option": true
+      }
+    },
+    {
+      "name": "Leaving Workbench cancels queued workspace save before lock grants",
+      "ok": true,
+      "milliseconds": 2245,
+      "detail": {
+        "titles": [
+          "QA Workspace C",
+          "QA Workspace A",
+          "QA Workspace D"
+        ],
+        "cancelledAbsent": true
+      }
+    },
+    {
+      "name": "Large valid synthetic storage does not initialize or read private stores before intent",
+      "ok": true,
+      "milliseconds": 5138,
+      "detail": {
+        "sizes": {
+          "noteBytes": 3210735,
+          "workspaceBytes": 122458,
+          "notes": 2000,
+          "workspaces": 200
+        },
+        "routes": [
+          {
+            "route": "#explore",
+            "ready": 693,
+            "books": 0,
+            "stores": 0,
+            "reads": []
+          },
+          {
+            "route": "#card/ratio-scale/section/story",
+            "ready": 818.8000000119209,
+            "books": 0,
+            "stores": 0,
+            "reads": []
+          },
+          {
+            "route": "#workbench",
+            "ready": 771.4000000059605,
+            "books": 0,
+            "stores": 0,
+            "reads": []
+          }
+        ],
+        "notebook": {
+          "count": 2000,
+          "status": {
+            "persistence": "local",
+            "warning": null,
+            "count": 2000,
+            "preservedCount": 0,
+            "recoveryAvailable": false,
+            "externalChanged": false,
+            "writeSafety": "web-locks"
+          },
+          "reads": 1,
+          "notesRendered": 30
+        }
+      }
+    }
+  ],
+  "pageErrors": [],
+  "blockedRequests": [],
+  "browser": "159.0.8154.113",
+  "largeStorage": {
+    "noteBytes": 3210735,
+    "workspaceBytes": 122458,
+    "notes": 2000,
+    "workspaces": 200
+  },
+  "finished": "2026-12-23T22:50:08.996Z"
+}

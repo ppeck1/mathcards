@@ -672,7 +672,7 @@
         },
         {
           "title": "A fixed budget",
-          "inputs": "A total cost of 15 follows the same rule.",
+          "inputs": "A café charges 3 for setup and 2 per cup. The total is 15. Find the number of cups.",
           "steps": [
             {
               "expression": "15-3=2n",
@@ -688,7 +688,7 @@
         },
         {
           "title": "Two permitted inputs",
-          "inputs": "Compare n = 2 and n = 5.",
+          "inputs": "A café charges 3 for setup and 2 per cup. Compare the costs of 2 cups and 5 cups.",
           "steps": [
             {
               "expression": "C(2)=7,\\quad C(5)=13",
@@ -704,7 +704,7 @@
         },
         {
           "title": "Reject a fractional count",
-          "inputs": "Try total cost 10 in this whole-cup model.",
+          "inputs": "A café charges 3 for setup and 2 per cup. Can an order of whole cups cost exactly 10?",
           "steps": [
             {
               "expression": "10=3+2n\\implies n=3.5",
@@ -720,7 +720,7 @@
         },
         {
           "title": "A locally bound name",
-          "inputs": "Compare sums using index k and index j.",
+          "inputs": "Sum the integers from 1 through 3 twice, first naming the index k and then j.",
           "steps": [
             {
               "expression": "\\sum_{k=1}^{3}k=1+2+3=\\sum_{j=1}^{3}j",
@@ -948,7 +948,7 @@
       "domain": "notation",
       "question": "What instruction does each arithmetic sign give?",
       "meaning": "Addition, subtraction, multiplication, and division combine numbers according to specified rules. Parentheses and the usual precedence convention determine which operations happen first. Division by zero is undefined in the real number system.",
-      "setting": "A snack stall counts boxes of apples, removes damaged fruit, and splits what remains equally among bags. Reading the operators in order prevents a plausible-looking but different count.",
+      "setting": "A snack stall counts apples in baskets and boxes. Compare the totals when the same numbers are grouped in different ways, then check which divisions make sense.",
       "formal": "(3\\times4-2)\\div2=5",
       "symbols": [
         {
@@ -2949,7 +2949,7 @@
         },
         {
           "title": "A different starting amount",
-          "inputs": "Use the limiting model with a starting balance of 3.",
+          "inputs": "Start with 3 units and compound continuously for one year at a nominal annual rate of 1.",
           "steps": [
             {
               "expression": "B=3\\lim_{n\\to\\infty}(1+1/n)^n=3e",
@@ -3183,7 +3183,7 @@
       "domain": "analysis",
       "question": "How is a root of an equation different from a principal radical?",
       "meaning": "A root of a function is an input where the function equals zero. A polynomial may have several roots and repeated roots. The radical sign for a nonnegative real square root selects the nonnegative value, whereas solving x squared = a asks for every allowed solution.",
-      "setting": "A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution.",
+      "setting": "A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution.",
       "formal": "x^2=9\\iff x\\in\\{-3,3\\},\\qquad\\sqrt9=3",
       "symbols": [
         {
@@ -3907,7 +3907,7 @@
       "domain": "algebra",
       "question": "Which root swaps preserve all the arithmetic in a field?",
       "meaning": "Galois theory studies field extensions through automorphisms that fix a specified base field. In the quadratic extension of the rationals obtained by adjoining the square root of two, such a map must send that root to another solution of its polynomial and preserve sums and products.",
-      "setting": "Two encodings of diagonal lengths use the positive or negative square root of two. Test whether the substitution preserves every field calculation rather than merely swapping two labels.",
+      "setting": "An algebra student changes the sign of the square root of two wherever it appears. Check what happens to sums, products and rational numbers under that single substitution.",
       "formal": "\\sigma(a+b\\sqrt2)=a-b\\sqrt2\\quad(a,b\\in\\mathbb Q)",
       "symbols": [
         {
@@ -4540,7 +4540,7 @@
         },
         {
           "title": "A positive tilt",
-          "inputs": "Candidate y = x + 1 through (0,1).",
+          "inputs": "The road is y = 0. Test whether the path y = x + 1 through (0, 1) crosses it.",
           "steps": [
             {
               "expression": "0=x+1",
@@ -4556,7 +4556,7 @@
         },
         {
           "title": "A negative tilt",
-          "inputs": "Candidate y = -2x + 1 through (0,1).",
+          "inputs": "The road is y = 0. Test whether the path y = −2x + 1 through (0, 1) crosses it.",
           "steps": [
             {
               "expression": "0=-2x+1",
@@ -4572,7 +4572,7 @@
         },
         {
           "title": "A vertical candidate",
-          "inputs": "Candidate x = 0 through (0,1).",
+          "inputs": "The road is y = 0. Test whether the path x = 0 through (0, 1) crosses it.",
           "steps": [
             {
               "expression": "x=0,\\quad y=0",
@@ -4636,9 +4636,9 @@
       "id": "space-filling-curves",
       "title": "Space-filling curves",
       "domain": "geometry",
-      "question": "How can successively finer paths lead to a curve covering a square?",
+      "question": "How do the number of visits and the length of a Hilbert path grow as the grid gets finer?",
       "meaning": "A space-filling curve is a continuous map from an interval onto a two-dimensional region such as the unit square. Recursive grid paths can illustrate approximations to a Hilbert-type construction. No finite polygonal approximation fills the square, and the limiting map cannot be one-to-one.",
-      "setting": "A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.",
+      "setting": "A scanner visits each cell center once in a square grid. Compare the number of short links and their total length on successively finer grids. Each example still describes a finite path.",
       "formal": "2^n\\times2^n\\text{ cells},\\quad N_n=4^n,\\quad L_n=(4^n-1)2^{-n}",
       "symbols": [
         {
@@ -4826,7 +4826,7 @@
       "domain": "geometry",
       "question": "What changes when the shortest local paths lie on a sphere?",
       "meaning": "A curved surface can have intrinsic geometry different from a flat plane. On a sphere, great-circle arcs are geodesics, and a suitable spherical triangle has angle sum greater than pi. For a triangle bounded by shorter great-circle arcs, its area equals the sphere radius squared times its angle excess.",
-      "setting": "A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.",
+      "setting": "Two routes run from the north pole to different points on the equator. The equator closes the triangle. Compare triangles with two right angles at the equator and different angles at the pole.",
       "formal": "A=R^2(\\alpha+\\beta+\\gamma-\\pi)=R^2\\theta",
       "symbols": [
         {
@@ -5896,7 +5896,7 @@
         },
         {
           "title": "Add an axiom",
-          "inputs": "Replace the premises by P and Q.",
+          "inputs": "In classical propositional logic, Q is independent of premise P alone. Add Q as a second premise and check whether Q follows.",
           "steps": [
             {
               "expression": "Q\\in\\{P,Q\\}",
@@ -6002,7 +6002,7 @@
       "domain": "logic",
       "question": "What changes when a proof must supply the evidence it claims exists?",
       "meaning": "Intuitionistic logic treats proofs constructively: proving an existential claim supplies a witness, and proving a disjunction supplies a chosen side with evidence. The law of excluded middle and double-negation elimination are not unrestricted intuitionistic rules, although many particular decidable propositions satisfy excluded middle.",
-      "setting": "A learner must deliver a working answer rather than only rule out the possibility that no answer exists. Witnesses, algorithms, and an increasing-information diagram explain what evidence each claim requires.",
+      "setting": "A learner must give evidence for each claim. Compare an explicit witness with a case where more information may become available later.",
       "formal": "\\exists n\\in\\mathbb Z\\ (n^2=4)\\quad\\text{with witness }n=2",
       "symbols": [
         {
@@ -6167,7 +6167,7 @@
         },
         {
           "title": "Double negation need not give a present proof",
-          "inputs": "Use the same two-world model with P established only at w1.",
+          "inputs": "World w0 has no evidence of P. Its only later world, w1, establishes P. Test double negation at w0.",
           "steps": [
             {
               "expression": "\\text{neither }w_0\\text{ nor }w_1\\Vdash\\neg P",
@@ -6225,7 +6225,7 @@
       "domain": "dynamics",
       "question": "How can the same local rule create stillness, oscillation, and disappearance?",
       "meaning": "Conway’s Game of Life updates every cell of a square lattice simultaneously. A dead cell is born with exactly three live neighbors; a live cell survives with two or three. All other cells become or stay dead. Neighbor counts use the eight surrounding cells from the previous generation.",
-      "setting": "An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.",
+      "setting": "An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.",
       "formal": "s_{t+1}=1\\iff(n_t=3)\\ \\text{or}\\ (s_t=1\\text{ and }n_t=2)",
       "symbols": [
         {
@@ -6502,7 +6502,7 @@
       "examples": [
         {
           "title": "Mutual sharing",
-          "inputs": "Action profile (C,C).",
+          "inputs": "Both teams share (C, C) and score 2 each. A team that keeps (D) while the other shares scores 3.",
           "steps": [
             {
               "expression": "u(C,C)=(2,2),\\quad u_1(D,C)=3>2",
@@ -6518,7 +6518,7 @@
         },
         {
           "title": "Only the first shares",
-          "inputs": "Action profile (C,D).",
+          "inputs": "Team 1 shares (C) and team 2 keeps (D), scoring (0, 3). If both keep, each scores 1.",
           "steps": [
             {
               "expression": "u(C,D)=(0,3),\\quad u_1(D,D)=1>0",
@@ -6534,7 +6534,7 @@
         },
         {
           "title": "Only the second shares",
-          "inputs": "Action profile (D,C).",
+          "inputs": "Team 1 keeps (D) and team 2 shares (C), scoring (3, 0). If both keep, each scores 1.",
           "steps": [
             {
               "expression": "u(D,C)=(3,0),\\quad u_2(D,D)=1>0",
@@ -6550,7 +6550,7 @@
         },
         {
           "title": "Mutual keeping",
-          "inputs": "Action profile (D,D).",
+          "inputs": "Both teams keep (D, D) and score 1 each. A team that switches alone to sharing (C) scores 0.",
           "steps": [
             {
               "expression": "u_1(C,D)=0<1,\\quad u_2(D,C)=0<1",
@@ -6566,7 +6566,7 @@
         },
         {
           "title": "An uncertain opponent",
-          "inputs": "The opponent chooses C and D with equal probability.",
+          "inputs": "The opponent shares or keeps with equal probability. Against those two choices, sharing earns 2 or 0 and keeping earns 3 or 1, respectively.",
           "steps": [
             {
               "expression": "E[u_1(C)]=(2+0)/2=1,\\quad E[u_1(D)]=(3+1)/2=2",
@@ -6904,7 +6904,7 @@
         },
         {
           "title": "Only none or all",
-          "inputs": "S = {empty,{r,s}} in the same ambient lattice.",
+          "inputs": "In the power set of {r, s}, let S contain only the empty set and {r, s}.",
           "steps": [
             {
               "expression": "\\varnothing\\cap\\{r,s\\}=\\varnothing,\\quad\\varnothing\\cup\\{r,s\\}=\\{r,s\\}",
@@ -6952,7 +6952,7 @@
         },
         {
           "title": "A menu that fails",
-          "inputs": "S = {{r},{s}}.",
+          "inputs": "In the power set of {r, s}, let S contain only the two singleton sets {r} and {s}.",
           "steps": [
             {
               "expression": "\\{r\\}\\cap\\{s\\}=\\varnothing,\\quad\\{r\\}\\cup\\{s\\}=\\{r,s\\}",
@@ -7141,7 +7141,7 @@
         },
         {
           "title": "A permission filter",
-          "inputs": "In the same power set, anchor A = {r}.",
+          "inputs": "In the power set of {r, s} ordered by inclusion, find the principal filter generated by A = {r}.",
           "steps": [
             {
               "expression": "\\uparrow A=\\{B:\\{r\\}\\subseteq B\\}",
@@ -7312,7 +7312,7 @@
         },
         {
           "title": "A binary membership summary",
-          "inputs": "Define h(A)=1 if r is in A, and 0 otherwise.",
+          "inputs": "For subsets A of {r, s}, let h(A) be 1 if A contains r and 0 otherwise. Test preservation of intersection.",
           "steps": [
             {
               "expression": "r\\in A\\cap B\\iff(r\\in A\\text{ and }r\\in B)",
@@ -7360,7 +7360,7 @@
         },
         {
           "title": "A monotone map that fails",
-          "inputs": "Map a subset A to 1 when nonempty and to 0 when empty.",
+          "inputs": "For subsets of {r, s}, let h send nonempty sets to 1 and the empty set to 0. Test the pair {r} and {s}.",
           "steps": [
             {
               "expression": "h(\\{r\\})=h(\\{s\\})=1,\\quad h(\\{r\\}\\cap\\{s\\})=0",
@@ -8706,7 +8706,7 @@
         },
         {
           "title": "The same extension need not be unique",
-          "inputs": "Use the preceding embedding but evaluate membership at q instead.",
+          "inputs": "Embed 0 as the empty set and 1 as {p, q}. For f fixing 0 and 1, compare extensions that test membership at p or q.",
           "steps": [
             {
               "expression": "h_q(\\{p\\})=0,\\quad h_p(\\{p\\})=1",
@@ -8738,7 +8738,7 @@
         },
         {
           "title": "Choose the other refinement",
-          "inputs": "Use the same embedding and f selecting a; now evaluate at a2.",
+          "inputs": "Embed atoms a and b as {a1, a2} and {b1}. The test f selects a. Check the extension that tests membership at a2.",
           "steps": [
             {
               "expression": "h(X)=1\\iff a_2\\in X",
@@ -8754,7 +8754,7 @@
         },
         {
           "title": "Select the unsplit atom",
-          "inputs": "Use the same embedding but let f select source atom b.",
+          "inputs": "Embed atoms a and b as {a1, a2} and {b1}. The test f selects b. Find an extension of f.",
           "steps": [
             {
               "expression": "h(X)=1\\iff b_1\\in X",
@@ -9224,7 +9224,7 @@
       "domain": "algebra",
       "question": "How can a finite Boolean algebra be represented by open-and-closed subsets?",
       "meaning": "A finite Boolean algebra is represented by all subsets of its atom set. Giving that finite atom set the discrete topology makes every subset both open and closed. More generally, clopen subsets of any topological space form a Boolean algebra, but a topology that cannot separate points may encode fewer distinctions than its point set suggests.",
-      "setting": "A display has one point for each basic permission. Highlighting a collection of points represents an algebra element, and changing the topology changes which highlighted collections count as clopen.",
+      "setting": "A permissions system treats each basic permission as a point. Compare a case where every point can be distinguished with one where two points always occur together. Identify the groups that are both open and closed.",
       "formal": "\\mathcal C(U)=\\mathcal P(U)\\quad\\text{when }U\\text{ has the discrete topology}",
       "symbols": [
         {

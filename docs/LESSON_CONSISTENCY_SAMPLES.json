@@ -1,0 +1,391 @@
+{
+  "date": "2026-12-23T23:45:45.407Z",
+  "scope": "Internal consistency check of the 25 existing lessons on six suggested learning paths. Same implementation team; not independent mathematical or learner review.",
+  "lessons": [
+    {
+      "path": "quantity-and-change",
+      "slug": "ratio-scale",
+      "timeline": {
+        "key": "servings",
+        "from": 4,
+        "to": 6,
+        "durationMs": 10000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 210
+    },
+    {
+      "path": "quantity-and-change",
+      "slug": "linear-model",
+      "timeline": {
+        "key": "time",
+        "from": 0,
+        "to": 5,
+        "durationMs": 10000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 210
+    },
+    {
+      "path": "quantity-and-change",
+      "slug": "exponential-change",
+      "timeline": {
+        "key": "time",
+        "from": 0,
+        "to": 3,
+        "durationMs": 10000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 210
+    },
+    {
+      "path": "quantity-and-change",
+      "slug": "real-logarithm",
+      "timeline": {
+        "key": "argument",
+        "from": 1,
+        "to": 8,
+        "durationMs": 10000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 168
+    },
+    {
+      "path": "functions-and-order",
+      "slug": "function",
+      "timeline": {
+        "key": "x",
+        "from": 0,
+        "to": 2,
+        "durationMs": 12000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 462
+    },
+    {
+      "path": "functions-and-order",
+      "slug": "function-composition",
+      "timeline": {
+        "key": "x",
+        "from": 0,
+        "to": 2,
+        "durationMs": 10000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 238
+    },
+    {
+      "path": "functions-and-order",
+      "slug": "inverse-function",
+      "timeline": {
+        "key": "reading",
+        "to": 6,
+        "durationMs": 18000,
+        "from": -6
+      },
+      "validSamples": 19,
+      "explicitlyInvalidSamples": 1,
+      "rejectedSamples": [
+        {
+          "parameters": {
+            "reading": 5,
+            "gain": 0,
+            "offset": 1
+          },
+          "errors": [
+            {
+              "field": "gain",
+              "message": "Use a nonzero calibration gain with magnitude at least 0.25."
+            }
+          ]
+        }
+      ],
+      "checkedPlaceholders": 266
+    },
+    {
+      "path": "functions-and-order",
+      "slug": "derivative",
+      "timeline": {
+        "key": "a",
+        "from": 0,
+        "to": 2,
+        "durationMs": 10000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 322
+    },
+    {
+      "path": "measure-space",
+      "slug": "triangle-measurement",
+      "timeline": {
+        "key": "skew",
+        "to": 2,
+        "durationMs": 18000,
+        "from": 0
+      },
+      "validSamples": 20,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 360
+    },
+    {
+      "path": "measure-space",
+      "slug": "similar-triangles",
+      "timeline": {
+        "key": "scale",
+        "to": 2,
+        "durationMs": 18000,
+        "from": 0.25
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 252
+    },
+    {
+      "path": "measure-space",
+      "slug": "pythagorean-theorem",
+      "timeline": {
+        "key": "a",
+        "from": 0.5,
+        "to": 3,
+        "durationMs": 10000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 364
+    },
+    {
+      "path": "measure-space",
+      "slug": "sphere-measurement",
+      "timeline": {
+        "key": "radius",
+        "from": 1,
+        "to": 2,
+        "durationMs": 18000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 168
+    },
+    {
+      "path": "uncertainty-and-evidence",
+      "slug": "probability-distribution",
+      "timeline": {
+        "key": "oneChance",
+        "from": 0.25,
+        "to": 0.5,
+        "durationMs": 16000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 238
+    },
+    {
+      "path": "uncertainty-and-evidence",
+      "slug": "expected-value",
+      "timeline": {
+        "key": "twoShare",
+        "from": 0.25,
+        "to": 0.75,
+        "durationMs": 16000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 294
+    },
+    {
+      "path": "uncertainty-and-evidence",
+      "slug": "entropy",
+      "timeline": {
+        "key": "oneChance",
+        "from": 1,
+        "to": 0.3333333333333333,
+        "durationMs": 16000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 238
+    },
+    {
+      "path": "uncertainty-and-evidence",
+      "slug": "conditional-probability",
+      "timeline": {
+        "key": "windowEnd",
+        "from": 100,
+        "to": 40,
+        "durationMs": 14000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 350
+    },
+    {
+      "path": "uncertainty-and-evidence",
+      "slug": "bayes-theorem",
+      "timeline": {
+        "key": "prior",
+        "from": 0.01,
+        "to": 0.1,
+        "durationMs": 10000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 434
+    },
+    {
+      "path": "vectors-and-maps",
+      "slug": "vector",
+      "timeline": {
+        "key": "x",
+        "from": 0,
+        "to": 3,
+        "durationMs": 12000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 378
+    },
+    {
+      "path": "vectors-and-maps",
+      "slug": "linear-combination",
+      "timeline": {
+        "key": "r",
+        "from": 0,
+        "to": 1.5,
+        "durationMs": 12000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 644
+    },
+    {
+      "path": "vectors-and-maps",
+      "slug": "matrix-linear-map",
+      "timeline": {
+        "key": "b",
+        "from": 0,
+        "to": 1,
+        "durationMs": 12000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 602
+    },
+    {
+      "path": "vectors-and-maps",
+      "slug": "determinant",
+      "timeline": {
+        "key": "d",
+        "from": 1,
+        "to": 2,
+        "durationMs": 12000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 476
+    },
+    {
+      "path": "language-and-reasoning",
+      "slug": "set",
+      "timeline": {
+        "key": "maxSize",
+        "from": 3,
+        "to": 7.5,
+        "durationMs": 14000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 294
+    },
+    {
+      "path": "language-and-reasoning",
+      "slug": "logical-connectives",
+      "timeline": {
+        "key": "length",
+        "from": 3,
+        "to": 9,
+        "durationMs": 14000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 308
+    },
+    {
+      "path": "language-and-reasoning",
+      "slug": "quantifier",
+      "timeline": {
+        "key": "threshold",
+        "from": 8,
+        "to": 2,
+        "durationMs": 14000
+      },
+      "validSamples": 14,
+      "explicitlyInvalidSamples": 0,
+      "rejectedSamples": [],
+      "checkedPlaceholders": 196
+    },
+    {
+      "path": "language-and-reasoning",
+      "slug": "proof",
+      "timeline": {
+        "key": "steps",
+        "from": 0,
+        "to": 5,
+        "durationMs": 18000
+      },
+      "validSamples": 13,
+      "explicitlyInvalidSamples": 1,
+      "rejectedSamples": [
+        {
+          "parameters": {
+            "steps": 2.5,
+            "plan": "chain",
+            "world": "111"
+          },
+          "errors": [
+            {
+              "field": "steps",
+              "message": "Use a finite whole-number step."
+            }
+          ]
+        }
+      ],
+      "checkedPlaceholders": 169
+    }
+  ],
+  "failures": [],
+  "totals": {
+    "lessons": 25,
+    "validSamples": 360,
+    "explicitlyInvalidSamples": 2,
+    "checkedPlaceholders": 7851
+  }
+}

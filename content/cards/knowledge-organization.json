@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+    "setting": "Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.",
     "formal_latex": "R\\subseteq I\\times T,\\qquad \\mathrm{AND}=A\\cap B,\\quad\\mathrm{OR}=A\\cup B",
     "signature": {
       "R": "item-to-tag relation",
@@ -169,7 +169,7 @@
       "title": "Find a shared lesson",
       "role": "original_guided_example",
       "question": "Find a shared lesson",
-      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "setting": "Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.",
       "assumptions": [
         "Use exactly the stated case givens: Algebra A={1,2}; geometry B={2,3}."
       ],
@@ -214,12 +214,12 @@
       "title": "Broaden the search",
       "role": "original_guided_example",
       "question": "Broaden the search",
-      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "setting": "Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.",
       "assumptions": [
-        "Use exactly the stated case givens: Same tags; request algebra OR geometry."
+        "Use exactly the stated case givens: Algebra tags belong to cards {1, 2} and geometry tags to cards {2, 3}. Find every card with either tag."
       ],
       "inputs": {
-        "description": "Same tags; request algebra OR geometry."
+        "description": "Algebra tags belong to cards {1, 2} and geometry tags to cards {2, 3}. Find every card with either tag."
       },
       "steps": [
         {
@@ -259,7 +259,7 @@
       "title": "Count overlapping categories",
       "role": "original_guided_example",
       "question": "Count overlapping categories",
-      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "setting": "Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.",
       "assumptions": [
         "Use exactly the stated case givens: A has3 items,B has3; exactly1 is shared."
       ],
@@ -304,7 +304,7 @@
       "title": "Rename a concept",
       "role": "original_guided_example",
       "question": "Rename a concept",
-      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "setting": "Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.",
       "assumptions": [
         "Use exactly the stated case givens: Stable ID42 changes label from old title to revised title."
       ],
@@ -349,7 +349,7 @@
       "title": "Hierarchy versus cross-link",
       "role": "original_guided_example",
       "question": "Hierarchy versus cross-link",
-      "setting": "An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.",
+      "setting": "Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.",
       "assumptions": [
         "Use exactly the stated case givens: A broader-than B and B broader-than C; related links also connect C to A."
       ],

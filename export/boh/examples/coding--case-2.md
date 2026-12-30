@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:coding:case-2", "id": "math:example:coding:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:coding", "example_id": "math:example:coding:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "54a9fecbf05d3ea3eb35669a300f32f8dfb93e416b7fe5b24fa09f6955beb295"}, "purpose": "What does an extra parity position detect, and what can it miss?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "54a9fecbf05d3ea3eb35669a300f32f8dfb93e416b7fe5b24fa09f6955beb295", "status": "draft", "title": "Encode status01", "topics": ["mathematics", "information", "coding"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:coding:case-2", "id": "math:example:coding:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:coding", "example_id": "math:example:coding:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "1436ed8b6d5ef4201a2979c593f09ffa3fefe4958da3aeb868c63960b20e3317"}, "purpose": "What does an extra parity position detect, and what can it miss?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "1436ed8b6d5ef4201a2979c593f09ffa3fefe4958da3aeb868c63960b20e3317", "status": "draft", "title": "Encode status01", "topics": ["mathematics", "information", "coding"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Encode status01
 
 Parent card: math:concept:coding; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:coding; revision 0.1.0-draft. Setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks. Expression: $C(a,b)=(a,b,(a+b)\bmod2)$. Conditions required for a defined value (a case may test their violation): The source message contains exactly two bits and the transmitted block three bits. The code uses even total parity. The receiver knows the block boundary and the code; timing errors are omitted. Scope: This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.
+Definition unit math:concept:coding; revision 0.1.0-draft. Setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two. Expression: $C(a,b)=(a,b,(a+b)\bmod2)$. Conditions required for a defined value (a case may test their violation): The source message contains exactly two bits and the transmitted block three bits. The code uses even total parity. The receiver knows the block boundary and the code; timing errors are omitted. Scope: This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.
 
-Case unit math:example:coding:case-2. Setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks. Inputs: {"description": "Source bits a=0,b=1."}. Result: {"conclusion": "Block011."}. Limits: This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.
+Case unit math:example:coding:case-2. Setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two. Inputs: {"description": "Source bits a=0,b=1."}. Result: {"conclusion": "Block 011."}. Limits: This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.
 
 ## Complete worked case
 
@@ -16,7 +16,7 @@ Case unit math:example:coding:case-2. Setting: A parcel scanner sends two status
 - title: Encode status01
 - role: original_guided_example
 - question: Encode status01
-- setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks.
+- setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two.
 - assumptions:
   - Use exactly the stated case givens: Source bits a=0,b=1.
 - inputs:
@@ -31,11 +31,11 @@ Case unit math:example:coding:case-2. Setting: A parcel scanner sends two status
     - expression: C(0,1)=011
     - reason: Keep the source order unchanged.
 - result:
-  - conclusion: Block011.
+  - conclusion: Block 011.
 - interpretation: Parity does not replace the source bits; it constrains their encoded block.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Block011.
+  - expected: Block 011.
 - limits: This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.
 - preset: null
 - provenance:

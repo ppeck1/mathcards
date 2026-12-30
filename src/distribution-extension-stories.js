@@ -58,6 +58,7 @@
           mean: 0,
           sigma: 1
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'threshold',
           from: -4,
@@ -145,7 +146,9 @@
           'source:distribution-extensions:quadrature'
         ],
         conclusion:
-          'Subtract the mean error from the threshold, divide by the positive standard deviation, and evaluate the standard normal CDF. The density curve supplies a height per millimetre; its accumulated area supplies probability.'
+          'Subtract the mean error from the threshold, divide by the positive standard deviation, and evaluate the standard normal CDF. The density curve supplies a height per millimetre; its accumulated area supplies probability.',
+        conclusionTemplate:
+          'At {{threshold}} mm the area below the threshold gives a probability of about {{output}}. Moving the threshold right includes more of the modeled errors.'
       },
       {
         id: 'story:distribution-extension:exponential-distribution',
@@ -188,6 +191,7 @@
           time: 2,
           rate: 0.5
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'time',
           from: 0,
@@ -270,7 +274,9 @@
         ],
         sourceRefs: ['source:distribution-extensions:exponential'],
         conclusion:
-          'Multiply arrival rate by elapsed waiting time, exponentiate its negative to obtain survival, and subtract survival from one for cumulative arrival probability. Waiting duration differs from the number of events in a fixed interval.'
+          'Multiply arrival rate by elapsed waiting time, exponentiate its negative to obtain survival, and subtract survival from one for cumulative arrival probability. Waiting duration differs from the number of events in a fixed interval.',
+        conclusionTemplate:
+          'The chance of an arrival by the selected time is about {{output}}. The remaining chance of still waiting is about {{survival}}.'
       },
       {
         id: 'story:distribution-extension:sign-test',
@@ -304,6 +310,7 @@
           shift: 1.5,
           pattern: 'varied'
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'shift',
           from: -4,
@@ -391,7 +398,9 @@
           'source:distribution-extensions:median'
         ],
         conclusion:
-          'Compute each shifted after-reading minus its paired before-reading. Omit exact zeros, count k positives among n nonzero pairs, and sum the fair binomial masses from k through n for the predeclared positive-direction alternative.'
+          'Compute each shifted after-reading minus its paired before-reading. Omit exact zeros, count k positives among n nonzero pairs, and sum the fair binomial masses from k through n for the predeclared positive-direction alternative.',
+        conclusionTemplate:
+          'A result at least this positive occurs in {{tailWays}} of {{denominator}} equally likely sign patterns. The one-sided probability is about {{output}}.'
       }
     ],
     quantities: {

@@ -29,8 +29,8 @@ function request(title='A measured connection'){
   return{title,slots:[slot('work-0','pythagorean-theorem',{camera:.8}),slot('work-1','quadratic-optimization',{view:'graph',baseline:{width:4,perimeter:20}})],connection:{sourceSlotId:'work-0',sourcePortId:'output:output',targetSlotId:'work-1',targetPortId:'input:width'}};
 }
 function fixture({store=Store.createStore({storage:disk(),modules:Modules}),capture,onRestore,selectedId}={}){
-  const names=['name','details','summary','select','save','restore','delete','undo','export','import','file','recovery','status','warning','compatibility','raw','raw-details'];
-  const nodes=Object.fromEntries(names.map(name=>[name,new Node(name==='select'?'select':['save','restore','delete','undo','export','import','recovery'].includes(name)?'button':['details','raw-details'].includes(name)?'details':name==='name'||name==='file'?'input':'span')]));
+  const names=['name','details','summary','select','save','restore','delete','undo','export','import','file','recovery','status','warning','compatibility','raw','raw-details','reload'];
+  const nodes=Object.fromEntries(names.map(name=>[name,new Node(name==='select'?'select':['save','restore','delete','undo','export','import','recovery','reload'].includes(name)?'button':['details','raw-details'].includes(name)?'details':name==='name'||name==='file'?'input':'span')]));
   const host=new Node('section');host.matches=selector=>selector==='.workspace-library';host.querySelector=selector=>nodes[selector.slice('[data-workspace-'.length,-1)]||null;
   const document={activeElement:null,body:new Node('body'),createElement:tag=>Object.assign(new Node(tag),{ownerDocument:document})};document.activeElement=document.body;
   for(const node of [host,document.body,...Object.values(nodes)])node.ownerDocument=document;
@@ -38,6 +38,33 @@ function fixture({store=Store.createStore({storage:disk(),modules:Modules}),capt
   const panel=Library.mount(host,{store,selectedId,capture:()=>{captures++;return capture?capture():request();},onRestore:workspace=>{restores.push(workspace);return onRestore?onRestore(workspace):{ok:true};},download:(...args)=>downloads.push(args),onMessage:message=>messages.push(message)});
   return{host,nodes,store,panel,downloads,messages,restores,get captures(){return captures;},save:()=>nodes.save.trigger('click')};
 }
+
+test('queued writes block duplicate actions, preserve typed names and cancel safely on disposal',async()=>{
+  let release,requests=0;
+  const store=Store.createStore({storage:disk(),modules:Modules,lockManager:{request(_name,_options,action){requests++;return new Promise(resolve=>{release=()=>resolve(action());});}}});
+  const view=fixture({store});view.nodes.name.value='Original typed name';
+  const pending=view.save();assert.equal(view.nodes.save.disabled,true);assert.equal(view.nodes.name.disabled,true);
+  await view.save();assert.equal(view.captures,1);assert.equal(requests,1);
+  view.panel.destroy();release();await pending;
+  assert.equal(store.list().length,0);assert.equal(view.nodes.name.value,'Original typed name');
+});
+
+test('an asynchronous deletion reports memory warnings and never steals unrelated focus',async()=>{
+  const underlying=Store.createStore({storage:disk(),modules:Modules});let release;
+  const store={...underlying,removeAsync(id){return new Promise(resolve=>{release=()=>{const result=underlying.remove(id);resolve({...result,warning:'Stored bytes changed; pending deletion is exportable.'});};});}};
+  const view=fixture({store});await view.save();view.nodes.delete.focus();const pending=view.nodes.delete.trigger('click');
+  view.nodes.export.focus();release();await pending;
+  assert.equal(view.host.ownerDocument.activeElement,view.nodes.export);
+  assert.match(view.nodes.status.textContent,/pending deletion is exportable/);view.panel.destroy();
+});
+
+test('outside storage notices retain options and current focus until explicit reload',async()=>{
+  const storage=disk(),events=new EventTarget(),first=Store.createStore({storage,modules:Modules}),store=Store.createStore({storage,modules:Modules,eventTarget:events});
+  const view=fixture({store});view.nodes.name.value='Keep this unfinished title';view.nodes.name.focus();first.add(request('Other tab'));
+  const event=new Event('storage');Object.defineProperty(event,'key',{value:Store.storageKey});events.dispatchEvent(event);
+  assert.equal(view.nodes.reload.hidden,false);assert.equal(view.nodes.select.value,'');assert.equal(view.host.ownerDocument.activeElement,view.nodes.name);
+  await view.nodes.reload.trigger('click');assert.equal(store.list().length,1);assert.equal(view.nodes.reload.hidden,true);assert.equal(view.nodes.name.value,'Keep this unfinished title');view.panel.destroy();
+});
 
 test('saving captures the complete workspace once and restores its copied state through the host callback',async t=>{
   const storage=disk(),store=Store.createStore({storage,modules:Modules}),view=fixture({store});t.after(()=>view.panel.destroy());

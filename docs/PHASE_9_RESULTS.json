@@ -1,0 +1,1479 @@
+{
+  "scope": "Local loopback web release candidate. Fresh headless Chrome profiles and synthetic records only. No hosting, personal profiles or physical devices.",
+  "artifacts": {
+    "version": "0.35.0-rc.1",
+    "web": "28dd5d04e34b786e6c1c991f0d0cb67d4600c7898aa0a1b5b5c92584d370f15c",
+    "offline": "028b8fd18a0d3934f1f2f783c555dc43a0f6c1bb47e88d9998ed231d864ffe66",
+    "canonical": "38f47f4d5d8456eb7698fb9818981fe2bd9889ee13ac135a7733c60b680bd389",
+    "initialAssets": 6,
+    "currentAssets": 27,
+    "retainedAssets": 2
+  },
+  "validation": {
+    "appTests": 209,
+    "pythonDeliveryAndPreviewTests": 25,
+    "integrity": true
+  },
+  "startup": {
+    "budgetMs": 1500,
+    "measure": "Second requestAnimationFrame after the full route ready mutation",
+    "previewPrepareMs": 232,
+    "scope": "Two sets of nine after in-memory delivery. The same web application was also tested using direct disk reads. Browser deadline unchanged.",
+    "passes": 16,
+    "total": 18,
+    "runs": [
+      {
+        "date": "2026-12-28T19:37:32.791Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "budgetPassed": false,
+        "trialCount": 9,
+        "passed": 8,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "readyMs": 1846.5,
+            "framesMs": 2084,
+            "lastAssetMs": 1647,
+            "firstFrameMs": 2050.5
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "readyMs": 676.4,
+            "framesMs": 845,
+            "lastAssetMs": 510.8,
+            "firstFrameMs": 822.5
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "readyMs": 886,
+            "framesMs": 1054.6,
+            "lastAssetMs": 687.6,
+            "firstFrameMs": 1029.8
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "readyMs": 837.3,
+            "framesMs": 912.2,
+            "lastAssetMs": 386.6,
+            "firstFrameMs": 840
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "readyMs": 931.8,
+            "framesMs": 963.5,
+            "lastAssetMs": 503.6,
+            "firstFrameMs": 936.6
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "readyMs": 772.5,
+            "framesMs": 800.1,
+            "lastAssetMs": 417.3,
+            "firstFrameMs": 778.9
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "readyMs": 553.7,
+            "framesMs": 947.1,
+            "lastAssetMs": 289.6,
+            "firstFrameMs": 924.1
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "readyMs": 765.9,
+            "framesMs": 988.3,
+            "lastAssetMs": 591.5,
+            "firstFrameMs": 966.4
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "readyMs": 714.9,
+            "framesMs": 1058.4,
+            "lastAssetMs": 496,
+            "firstFrameMs": 940.5
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28T19:39:03.250Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "budgetPassed": false,
+        "trialCount": 9,
+        "passed": 8,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "readyMs": 561.8,
+            "framesMs": 734.6,
+            "lastAssetMs": 373.2,
+            "firstFrameMs": 700.2
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "readyMs": 530.1,
+            "framesMs": 785.2,
+            "lastAssetMs": 319.8,
+            "firstFrameMs": 687.8
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "readyMs": 620.9,
+            "framesMs": 792.7,
+            "lastAssetMs": 388,
+            "firstFrameMs": 769.8
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "readyMs": 798.4,
+            "framesMs": 873.6,
+            "lastAssetMs": 316.9,
+            "firstFrameMs": 801.5
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "readyMs": 614.3,
+            "framesMs": 864.7,
+            "lastAssetMs": 299.6,
+            "firstFrameMs": 617
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "readyMs": 642.2,
+            "framesMs": 776.2,
+            "lastAssetMs": 244.8,
+            "firstFrameMs": 645.1
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "readyMs": 562,
+            "framesMs": 898.3,
+            "lastAssetMs": 346.3,
+            "firstFrameMs": 755.6
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "readyMs": 537.4,
+            "framesMs": 920.9,
+            "lastAssetMs": 255.1,
+            "firstFrameMs": 902.2
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "readyMs": 1906.1,
+            "framesMs": 2134.6,
+            "lastAssetMs": 1587.1,
+            "firstFrameMs": 2115.4
+          }
+        ]
+      }
+    ],
+    "diagnostic": {
+      "scope": "A repeatability check with server timing in each response. Same application package and unchanged second-frame threshold.",
+      "previewPrepareMs": 333,
+      "runs": [
+        {
+          "date": "2026-12-28T19:43:08.611Z",
+          "version": "159.0.8154.113",
+          "passed": 9,
+          "functionalPassed": 71,
+          "attempts": [
+            {
+              "route": "#explore",
+              "trial": 1,
+              "framesMs": 691.6,
+              "firstFrameMs": 671,
+              "lastAssetMs": 361.5,
+              "lastAsset": {
+                "name": "runtime-002-47a96f110bc31a234b230c08fa793868aa971c8701c049ca04fad548fa4811d9.js",
+                "requestedMs": 135.5,
+                "firstByteMs": 344.5,
+                "serverMs": 8.96
+              },
+              "readyMs": 533.5
+            },
+            {
+              "route": "#explore",
+              "trial": 2,
+              "framesMs": 813.6,
+              "firstFrameMs": 517.3,
+              "lastAssetMs": 140.3,
+              "lastAsset": {
+                "name": "runtime-002-47a96f110bc31a234b230c08fa793868aa971c8701c049ca04fad548fa4811d9.js",
+                "requestedMs": 70.1,
+                "firstByteMs": 86.1,
+                "serverMs": 5.58
+              },
+              "readyMs": 386.3
+            },
+            {
+              "route": "#explore",
+              "trial": 3,
+              "framesMs": 541,
+              "firstFrameMs": 530.3,
+              "lastAssetMs": 134.1,
+              "lastAsset": {
+                "name": "runtime-002-47a96f110bc31a234b230c08fa793868aa971c8701c049ca04fad548fa4811d9.js",
+                "requestedMs": 84.7,
+                "firstByteMs": 96.4,
+                "serverMs": 3.3
+              },
+              "readyMs": 346.7
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 1,
+              "framesMs": 635.6,
+              "firstFrameMs": 576.7,
+              "lastAssetMs": 128.8,
+              "lastAsset": {
+                "name": "runtime-004-ade8c66881e49ecf9f0efba3d0f9fd4a76e71ad1cb4240dc9bd339d3e6d88130.js",
+                "requestedMs": 57.1,
+                "firstByteMs": 109.2,
+                "serverMs": 22.34
+              },
+              "readyMs": 531.7
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 2,
+              "framesMs": 741.6,
+              "firstFrameMs": 543.3,
+              "lastAssetMs": 128.9,
+              "lastAsset": {
+                "name": "runtime-002-47a96f110bc31a234b230c08fa793868aa971c8701c049ca04fad548fa4811d9.js",
+                "requestedMs": 66,
+                "firstByteMs": 79.2,
+                "serverMs": 6.12
+              },
+              "readyMs": 540.4
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 3,
+              "framesMs": 783.7,
+              "firstFrameMs": 583.4,
+              "lastAssetMs": 119.4,
+              "lastAsset": {
+                "name": "runtime-001-d124ab9b0ef8b937b4eb8b0cd758e369707e93a55ebd843c08aac3bbd428a217.js",
+                "requestedMs": 56.9,
+                "firstByteMs": 72.5,
+                "serverMs": 13.02
+              },
+              "readyMs": 580.9
+            },
+            {
+              "route": "#workbench",
+              "trial": 1,
+              "framesMs": 854.2,
+              "firstFrameMs": 716.4,
+              "lastAssetMs": 255,
+              "lastAsset": {
+                "name": "runtime-004-ade8c66881e49ecf9f0efba3d0f9fd4a76e71ad1cb4240dc9bd339d3e6d88130.js",
+                "requestedMs": 91,
+                "firstByteMs": 250.5,
+                "serverMs": 12.98
+              },
+              "readyMs": 525.4
+            },
+            {
+              "route": "#workbench",
+              "trial": 2,
+              "framesMs": 769,
+              "firstFrameMs": 610.3,
+              "lastAssetMs": 247.8,
+              "lastAsset": {
+                "name": "runtime-004-ade8c66881e49ecf9f0efba3d0f9fd4a76e71ad1cb4240dc9bd339d3e6d88130.js",
+                "requestedMs": 125.5,
+                "firstByteMs": 243.8,
+                "serverMs": 19.73
+              },
+              "readyMs": 441.3
+            },
+            {
+              "route": "#workbench",
+              "trial": 3,
+              "framesMs": 842.5,
+              "firstFrameMs": 666.1,
+              "lastAssetMs": 181.1,
+              "lastAsset": {
+                "name": "runtime-002-47a96f110bc31a234b230c08fa793868aa971c8701c049ca04fad548fa4811d9.js",
+                "requestedMs": 57.8,
+                "firstByteMs": 83.6,
+                "serverMs": 5.45
+              },
+              "readyMs": 471.1
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28T19:43:49.466Z",
+          "version": "159.0.8154.113",
+          "passed": 6,
+          "functionalPassed": 71,
+          "attempts": [
+            {
+              "route": "#explore",
+              "trial": 1,
+              "framesMs": 792.5,
+              "firstFrameMs": 613.1,
+              "lastAssetMs": 169.3,
+              "lastAsset": {
+                "name": "runtime-002-47a96f110bc31a234b230c08fa793868aa971c8701c049ca04fad548fa4811d9.js",
+                "requestedMs": 65.3,
+                "firstByteMs": 91.1,
+                "serverMs": 15.73
+              },
+              "readyMs": 390.9
+            },
+            {
+              "route": "#explore",
+              "trial": 2,
+              "framesMs": 948.6,
+              "firstFrameMs": 723.8,
+              "lastAssetMs": 282.9,
+              "lastAsset": {
+                "name": "runtime-001-d124ab9b0ef8b937b4eb8b0cd758e369707e93a55ebd843c08aac3bbd428a217.js",
+                "requestedMs": 215,
+                "firstByteMs": 236,
+                "serverMs": 3.03
+              },
+              "readyMs": 559
+            },
+            {
+              "route": "#explore",
+              "trial": 3,
+              "framesMs": 900.9,
+              "firstFrameMs": 867.8,
+              "lastAssetMs": 237.6,
+              "lastAsset": {
+                "name": "runtime-003-888577809c96f4ac89dac1d29e6567a9fca66bd0866d12bc968248cc3d2949f3.js",
+                "requestedMs": 214.5,
+                "firstByteMs": 217.6,
+                "serverMs": 2.25
+              },
+              "readyMs": 535.7
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 1,
+              "framesMs": 1798,
+              "firstFrameMs": 1551.3,
+              "lastAssetMs": 1028,
+              "lastAsset": {
+                "name": "runtime-004-ade8c66881e49ecf9f0efba3d0f9fd4a76e71ad1cb4240dc9bd339d3e6d88130.js",
+                "requestedMs": 424.2,
+                "firstByteMs": 1019.9,
+                "serverMs": 49.89
+              },
+              "readyMs": 1547.3
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 2,
+              "framesMs": 1517.2,
+              "firstFrameMs": 1216,
+              "lastAssetMs": 493.4,
+              "lastAsset": {
+                "name": "runtime-002-47a96f110bc31a234b230c08fa793868aa971c8701c049ca04fad548fa4811d9.js",
+                "requestedMs": 273.2,
+                "firstByteMs": 437.9,
+                "serverMs": 5.11
+              },
+              "readyMs": 1199.1
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 3,
+              "framesMs": 948.1,
+              "firstFrameMs": 925.2,
+              "lastAssetMs": 279.1,
+              "lastAsset": {
+                "name": "runtime-004-ade8c66881e49ecf9f0efba3d0f9fd4a76e71ad1cb4240dc9bd339d3e6d88130.js",
+                "requestedMs": 124,
+                "firstByteMs": 275.3,
+                "serverMs": 28.09
+              },
+              "readyMs": 917.1
+            },
+            {
+              "route": "#workbench",
+              "trial": 1,
+              "framesMs": 1116,
+              "firstFrameMs": 1086,
+              "lastAssetMs": 604.8,
+              "lastAsset": {
+                "name": "runtime-003-888577809c96f4ac89dac1d29e6567a9fca66bd0866d12bc968248cc3d2949f3.js",
+                "requestedMs": 302.9,
+                "firstByteMs": 597,
+                "serverMs": 66.41
+              },
+              "readyMs": 818.5
+            },
+            {
+              "route": "#workbench",
+              "trial": 2,
+              "framesMs": 1073.9,
+              "firstFrameMs": 977.6,
+              "lastAssetMs": 476.8,
+              "lastAsset": {
+                "name": "runtime-004-ade8c66881e49ecf9f0efba3d0f9fd4a76e71ad1cb4240dc9bd339d3e6d88130.js",
+                "requestedMs": 175.3,
+                "firstByteMs": 473.4,
+                "serverMs": 1.66
+              },
+              "readyMs": 739.8
+            },
+            {
+              "route": "#workbench",
+              "trial": 3,
+              "framesMs": 1953.4,
+              "firstFrameMs": 1655.8,
+              "lastAssetMs": 880,
+              "lastAsset": {
+                "name": "runtime-004-ade8c66881e49ecf9f0efba3d0f9fd4a76e71ad1cb4240dc9bd339d3e6d88130.js",
+                "requestedMs": 275.7,
+                "firstByteMs": 859.1,
+                "serverMs": 8.02
+              },
+              "readyMs": 1337.3
+            }
+          ]
+        }
+      ],
+      "passes": 15,
+      "total": 18
+    },
+    "includingDiagnostic": {
+      "passes": 31,
+      "total": 36,
+      "medianMs": 885.95,
+      "maximumMs": 2134.6
+    }
+  },
+  "earlierPreview": {
+    "sameWebBuild": true,
+    "previewPrepareMs": 407,
+    "scope": "Re-read and re-hash all six already compressed assets. Runs 3 and 4 include last-asset and first-frame diagnostics.",
+    "passes": 26,
+    "total": 36,
+    "runs": [
+      {
+        "date": "2026-12-28T19:27:56.280Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "budgetPassed": false,
+        "trialCount": 9,
+        "passed": 5,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "readyMs": 936.6,
+            "framesMs": 1548
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "readyMs": 753.6,
+            "framesMs": 937.1
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "readyMs": 718.7,
+            "framesMs": 918.8
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "readyMs": 1063.4,
+            "framesMs": 1089.5
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "readyMs": 1302.5,
+            "framesMs": 1343.6
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "readyMs": 1229.8,
+            "framesMs": 2028.4
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "readyMs": 905.3,
+            "framesMs": 1547
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "readyMs": 1024.5,
+            "framesMs": 1351.4
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "readyMs": 1082.4,
+            "framesMs": 1705.6
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28T19:29:07.378Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "budgetPassed": true,
+        "trialCount": 9,
+        "passed": 9,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "readyMs": 420.3,
+            "framesMs": 701.3
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "readyMs": 545.5,
+            "framesMs": 850.9
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "readyMs": 615.9,
+            "framesMs": 865.4
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "readyMs": 686.5,
+            "framesMs": 935
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "readyMs": 735.9,
+            "framesMs": 809.6
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "readyMs": 690.8,
+            "framesMs": 885
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "readyMs": 364.1,
+            "framesMs": 637.7
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "readyMs": 436.6,
+            "framesMs": 853.7
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "readyMs": 565.1,
+            "framesMs": 1014.5
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28T19:32:37.882Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "budgetPassed": false,
+        "trialCount": 9,
+        "passed": 5,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "readyMs": 1701,
+            "framesMs": 2263,
+            "lastAssetMs": 1220.4,
+            "firstFrameMs": 1874.6
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "readyMs": 1683.8,
+            "framesMs": 1895.4,
+            "lastAssetMs": 1212.6,
+            "firstFrameMs": 1871.2
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "readyMs": 1237.8,
+            "framesMs": 1516.1,
+            "lastAssetMs": 1099.8,
+            "firstFrameMs": 1479.2
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "readyMs": 1366.9,
+            "framesMs": 1666.8,
+            "lastAssetMs": 748.8,
+            "firstFrameMs": 1371.9
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "readyMs": 782.7,
+            "framesMs": 814.2,
+            "lastAssetMs": 335.5,
+            "firstFrameMs": 787
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "readyMs": 758.6,
+            "framesMs": 976.9,
+            "lastAssetMs": 194.3,
+            "firstFrameMs": 770.8
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "readyMs": 603.2,
+            "framesMs": 939.4,
+            "lastAssetMs": 260.1,
+            "firstFrameMs": 907.8
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "readyMs": 557.8,
+            "framesMs": 791.8,
+            "lastAssetMs": 229.9,
+            "firstFrameMs": 771.3
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "readyMs": 599.2,
+            "framesMs": 925.7,
+            "lastAssetMs": 312.3,
+            "firstFrameMs": 796.6
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28T19:33:55.650Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "budgetPassed": false,
+        "trialCount": 9,
+        "passed": 7,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "readyMs": 601.1,
+            "framesMs": 971.1,
+            "lastAssetMs": 328.5,
+            "firstFrameMs": 743.7
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "readyMs": 648.7,
+            "framesMs": 960.2,
+            "lastAssetMs": 456.5,
+            "firstFrameMs": 874.3
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "readyMs": 419.5,
+            "framesMs": 931.2,
+            "lastAssetMs": 178.7,
+            "firstFrameMs": 680.1
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "readyMs": 719.7,
+            "framesMs": 837.2,
+            "lastAssetMs": 404.5,
+            "firstFrameMs": 825.2
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "readyMs": 850.6,
+            "framesMs": 909.9,
+            "lastAssetMs": 468.5,
+            "firstFrameMs": 853.2
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "readyMs": 890.6,
+            "framesMs": 995.1,
+            "lastAssetMs": 305.3,
+            "firstFrameMs": 981
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "readyMs": 660.2,
+            "framesMs": 911.4,
+            "lastAssetMs": 377.7,
+            "firstFrameMs": 891.9
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "readyMs": 1019,
+            "framesMs": 1557.9,
+            "lastAssetMs": 878,
+            "firstFrameMs": 1245.9
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "readyMs": 1571.5,
+            "framesMs": 2173.4,
+            "lastAssetMs": 1243.5,
+            "firstFrameMs": 1812.2
+          }
+        ]
+      }
+    ],
+    "delivery": {
+      "date": "2026-12-28T19:27:24.330Z",
+      "version": "159.0.8154.113",
+      "functionalPassed": 49,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0,
+      "profile": {
+        "downloadMbps": 10,
+        "uploadMbps": 2,
+        "latencyMs": 80
+      },
+      "measurements": [
+        {
+          "route": "#explore",
+          "assets": 6,
+          "encodedBytes": 2478442,
+          "htmlBytes": 6088,
+          "contentAtReady": true,
+          "progressMs": 2000,
+          "readyMs": 2710,
+          "framesMs": 2898,
+          "totalBytes": 2484530,
+          "budgetBytes": 3100000
+        },
+        {
+          "route": "#card/ratio-scale",
+          "assets": 6,
+          "encodedBytes": 2478442,
+          "htmlBytes": 6088,
+          "contentAtReady": true,
+          "progressMs": 2121,
+          "readyMs": 2880,
+          "framesMs": 2930,
+          "totalBytes": 2484530,
+          "budgetBytes": 3100000
+        },
+        {
+          "route": "#workbench",
+          "assets": 6,
+          "encodedBytes": 2478442,
+          "htmlBytes": 6088,
+          "contentAtReady": true,
+          "progressMs": 2071,
+          "readyMs": 2578,
+          "framesMs": 2817,
+          "totalBytes": 2484530,
+          "budgetBytes": 3100000
+        },
+        {
+          "route": "#card/stereo-vision",
+          "assets": 7,
+          "encodedBytes": 2535425,
+          "htmlBytes": 6088,
+          "contentAtReady": true,
+          "progressMs": 1971,
+          "readyMs": 2856,
+          "framesMs": 2867,
+          "totalBytes": 2541513,
+          "budgetBytes": 3350000
+        },
+        {
+          "route": "#index/absolute-value",
+          "assets": 7,
+          "encodedBytes": 3446918,
+          "htmlBytes": 6088,
+          "contentAtReady": true,
+          "progressMs": 2016,
+          "readyMs": 3756,
+          "framesMs": 3842,
+          "totalBytes": 3453006,
+          "budgetBytes": 4200000
+        }
+      ],
+      "interrupted": [
+        "app.js",
+        "styles.css"
+      ]
+    }
+  },
+  "delivery": {
+    "date": "2026-12-28T19:40:34.826Z",
+    "version": "159.0.8154.113",
+    "functionalPassed": 49,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "profile": {
+      "downloadMbps": 10,
+      "uploadMbps": 2,
+      "latencyMs": 80
+    },
+    "measurements": [
+      {
+        "route": "#explore",
+        "assets": 6,
+        "encodedBytes": 2478442,
+        "htmlBytes": 6088,
+        "contentAtReady": true,
+        "progressMs": 2052,
+        "readyMs": 2529,
+        "framesMs": 2668,
+        "totalBytes": 2484530,
+        "budgetBytes": 3100000
+      },
+      {
+        "route": "#card/ratio-scale",
+        "assets": 6,
+        "encodedBytes": 2478442,
+        "htmlBytes": 6088,
+        "contentAtReady": true,
+        "progressMs": 2058,
+        "readyMs": 2748,
+        "framesMs": 2761,
+        "totalBytes": 2484530,
+        "budgetBytes": 3100000
+      },
+      {
+        "route": "#workbench",
+        "assets": 6,
+        "encodedBytes": 2478442,
+        "htmlBytes": 6088,
+        "contentAtReady": true,
+        "progressMs": 2086,
+        "readyMs": 2519,
+        "framesMs": 2709,
+        "totalBytes": 2484530,
+        "budgetBytes": 3100000
+      },
+      {
+        "route": "#card/stereo-vision",
+        "assets": 7,
+        "encodedBytes": 2535425,
+        "htmlBytes": 6088,
+        "contentAtReady": true,
+        "progressMs": 2099,
+        "readyMs": 2851,
+        "framesMs": 2862,
+        "totalBytes": 2541513,
+        "budgetBytes": 3350000
+      },
+      {
+        "route": "#index/absolute-value",
+        "assets": 7,
+        "encodedBytes": 3446918,
+        "htmlBytes": 6088,
+        "contentAtReady": true,
+        "progressMs": 2066,
+        "readyMs": 3694,
+        "framesMs": 3799,
+        "totalBytes": 3453006,
+        "budgetBytes": 4200000
+      }
+    ],
+    "interrupted": [
+      "app.js",
+      "styles.css"
+    ],
+    "checks": [
+      "#explore mounted the requested content before reporting readiness",
+      "#explore requested only its required assets",
+      "#explore stayed within its compressed transfer budget",
+      "#explore fetched the declared assets at a constrained rate",
+      "#explore showed loading progress before readiness and cleared it",
+      "#explore opened at the candidate version",
+      "#card/ratio-scale mounted the requested content before reporting readiness",
+      "#card/ratio-scale requested only its required assets",
+      "#card/ratio-scale stayed within its compressed transfer budget",
+      "#card/ratio-scale fetched the declared assets at a constrained rate",
+      "#card/ratio-scale showed loading progress before readiness and cleared it",
+      "#card/ratio-scale opened at the candidate version",
+      "#workbench mounted the requested content before reporting readiness",
+      "#workbench requested only its required assets",
+      "#workbench stayed within its compressed transfer budget",
+      "#workbench fetched the declared assets at a constrained rate",
+      "#workbench showed loading progress before readiness and cleared it",
+      "#workbench opened at the candidate version",
+      "#card/stereo-vision mounted the requested content before reporting readiness",
+      "#card/stereo-vision declares its requested data",
+      "#card/stereo-vision requested only its required assets",
+      "#card/stereo-vision stayed within its compressed transfer budget",
+      "#card/stereo-vision fetched the declared assets at a constrained rate",
+      "#card/stereo-vision showed loading progress before readiness and cleared it",
+      "#card/stereo-vision opened at the candidate version",
+      "#index/absolute-value mounted the requested content before reporting readiness",
+      "#index/absolute-value declares its requested data",
+      "#index/absolute-value requested only its required assets",
+      "#index/absolute-value stayed within its compressed transfer budget",
+      "#index/absolute-value fetched the declared assets at a constrained rate",
+      "#index/absolute-value showed loading progress before readiness and cleared it",
+      "#index/absolute-value opened at the candidate version",
+      "app.js recovery fits at 320 px and has touch-sized actions",
+      "app.js interruption produced an explicit recovery action",
+      "The recovery download matches the verified standalone file",
+      "app.js retry restored the lesson at its original address",
+      "styles.css recovery fits at 320 px and has touch-sized actions",
+      "styles.css interruption produced an explicit recovery action",
+      "styles.css retry restored the lesson at its original address",
+      "Closed module pickers leave the initial playground light",
+      "Keyboard access opens both complete module menus with the working selection",
+      "Interrupted lesson offers a local retry",
+      "Retry opens the requested guide in the same document",
+      "A late Index response leaves unsaved B, title, shared x and overlay alone",
+      "The edited pair is still linked",
+      "Header and Explore share one download, respect Escape and use the latest query",
+      "Return restores the filtered lesson list",
+      "Keyboard retry keeps the suggestions open, focus in search and the lesson edit intact",
+      "No unexpected failed requests, external requests or runtime errors"
+    ]
+  },
+  "sweep": {
+    "date": "2026-12-28T19:29:51.635Z",
+    "version": "159.0.8154.113",
+    "functionalPassed": 76,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "lessons": {
+      "width": 320,
+      "quantitative": 175,
+      "targets": 72,
+      "explorations": 103,
+      "guides": 192,
+      "examples": 960,
+      "stages": 2880,
+      "issues": []
+    },
+    "storyLabels": [
+      {
+        "width": 390,
+        "opened": 367,
+        "compactDrawings": 53,
+        "issues": []
+      },
+      {
+        "width": 320,
+        "opened": 367,
+        "compactDrawings": 53,
+        "issues": []
+      },
+      {
+        "width": 375,
+        "opened": 53,
+        "compactDrawings": 53,
+        "issues": []
+      },
+      {
+        "width": 430,
+        "opened": 53,
+        "compactDrawings": 53,
+        "issues": []
+      }
+    ]
+  },
+  "offline": {
+    "hash": "28dd5d04e34b786e6c1c991f0d0cb67d4600c7898aa0a1b5b5c92584d370f15c",
+    "scope": "Isolated Chrome, 320 px, START_HERE.html offline with synthetic data",
+    "errors": [],
+    "browser": "159.0.8154.113",
+    "chooser": {
+      "n": 367,
+      "same": true
+    },
+    "offlineHash": "028b8fd18a0d3934f1f2f783c555dc43a0f6c1bb47e88d9998ed231d864ffe66",
+    "checked": [
+      "Recipe handoff",
+      "Synthetic note survives reload",
+      "Workbench B retains edited x after visiting the paths",
+      "Stereo vision and Absolute value available offline",
+      "Both Workbench pickers match all 367 full definitions in order",
+      "No external requests"
+    ]
+  },
+  "development": {
+    "scope": "Earlier intermediate app package before correcting the module menu cleanup and first-draw changes. Excluded from final timing results.",
+    "web": "9c945666ce459f8d87f89b1951f068f92483ed171a305e128cb54d2786ee64c3",
+    "afterMenuFix": {
+      "web": "280a13fdf5d4f7beba88f7527971869a698b9008608a73e0728ce21bed1f793e",
+      "previewPrepareMs": 274,
+      "runs": [
+        {
+          "date": "2026-12-28T19:19:38.895Z",
+          "version": "159.0.8154.113",
+          "functionalPassed": 71,
+          "runtimeErrors": 0,
+          "failedRequests": 0,
+          "outsideRequests": 0,
+          "budgetPassed": false,
+          "trialCount": 9,
+          "passed": 5,
+          "attempts": [
+            {
+              "route": "#explore",
+              "trial": 1,
+              "readyMs": 690.5,
+              "framesMs": 900.1
+            },
+            {
+              "route": "#explore",
+              "trial": 2,
+              "readyMs": 1655.2,
+              "framesMs": 1883.5
+            },
+            {
+              "route": "#explore",
+              "trial": 3,
+              "readyMs": 659,
+              "framesMs": 1114.5
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 1,
+              "readyMs": 1303.7,
+              "framesMs": 1348.7
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 2,
+              "readyMs": 1360.7,
+              "framesMs": 1398.4
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 3,
+              "readyMs": 1175,
+              "framesMs": 1218.1
+            },
+            {
+              "route": "#workbench",
+              "trial": 1,
+              "readyMs": 1166.2,
+              "framesMs": 1695.9
+            },
+            {
+              "route": "#workbench",
+              "trial": 2,
+              "readyMs": 1077.4,
+              "framesMs": 1628.3
+            },
+            {
+              "route": "#workbench",
+              "trial": 3,
+              "readyMs": 686.1,
+              "framesMs": 1504.8
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28T19:20:34.999Z",
+          "version": "159.0.8154.113",
+          "functionalPassed": 71,
+          "runtimeErrors": 0,
+          "failedRequests": 0,
+          "outsideRequests": 0,
+          "budgetPassed": true,
+          "trialCount": 9,
+          "passed": 9,
+          "attempts": [
+            {
+              "route": "#explore",
+              "trial": 1,
+              "readyMs": 708.4,
+              "framesMs": 886
+            },
+            {
+              "route": "#explore",
+              "trial": 2,
+              "readyMs": 876.1,
+              "framesMs": 1086.3
+            },
+            {
+              "route": "#explore",
+              "trial": 3,
+              "readyMs": 422.8,
+              "framesMs": 820
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 1,
+              "readyMs": 514,
+              "framesMs": 600.1
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 2,
+              "readyMs": 524.4,
+              "framesMs": 600.9
+            },
+            {
+              "route": "#card/ratio-scale",
+              "trial": 3,
+              "readyMs": 575.4,
+              "framesMs": 771.5
+            },
+            {
+              "route": "#workbench",
+              "trial": 1,
+              "readyMs": 441.3,
+              "framesMs": 840.7
+            },
+            {
+              "route": "#workbench",
+              "trial": 2,
+              "readyMs": 466.8,
+              "framesMs": 690.1
+            },
+            {
+              "route": "#workbench",
+              "trial": 3,
+              "readyMs": 415.4,
+              "framesMs": 647.3
+            }
+          ]
+        }
+      ],
+      "delivery": {
+        "date": "2026-12-28T19:19:04.295Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 49,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      }
+    },
+    "originalServer": {
+      "date": "2026-12-28T19:12:01.915Z",
+      "version": "159.0.8154.113",
+      "functionalPassed": 71,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0,
+      "budgetPassed": false,
+      "trialCount": 9,
+      "passed": 8,
+      "attempts": [
+        {
+          "route": "#explore",
+          "trial": 1,
+          "readyMs": 631.2,
+          "framesMs": 926.6
+        },
+        {
+          "route": "#explore",
+          "trial": 2,
+          "readyMs": 684.4,
+          "framesMs": 971.5
+        },
+        {
+          "route": "#explore",
+          "trial": 3,
+          "readyMs": 756.3,
+          "framesMs": 943.7
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 1,
+          "readyMs": 1175,
+          "framesMs": 1210.1
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 2,
+          "readyMs": 1159.7,
+          "framesMs": 1197.7
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 3,
+          "readyMs": 1007.7,
+          "framesMs": 1035.2
+        },
+        {
+          "route": "#workbench",
+          "trial": 1,
+          "readyMs": 738.6,
+          "framesMs": 988.6
+        },
+        {
+          "route": "#workbench",
+          "trial": 2,
+          "readyMs": 1067.9,
+          "framesMs": 1642.6
+        },
+        {
+          "route": "#workbench",
+          "trial": 3,
+          "readyMs": 1149.6,
+          "framesMs": 1385.1
+        }
+      ]
+    },
+    "preparedServer": [
+      {
+        "date": "2026-12-28T19:14:02.316Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "budgetPassed": true,
+        "trialCount": 9,
+        "passed": 9,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "readyMs": 491.7,
+            "framesMs": 664.3
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "readyMs": 645.2,
+            "framesMs": 873.5
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "readyMs": 748.5,
+            "framesMs": 961.7
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "readyMs": 939.4,
+            "framesMs": 958.4
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "readyMs": 893.9,
+            "framesMs": 977.4
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "readyMs": 819.8,
+            "framesMs": 868.6
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "readyMs": 807.1,
+            "framesMs": 1061.8
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "readyMs": 717.8,
+            "framesMs": 1023.9
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "readyMs": 723.9,
+            "framesMs": 949.8
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28T19:14:37.008Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "budgetPassed": true,
+        "trialCount": 9,
+        "passed": 9,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "readyMs": 330.2,
+            "framesMs": 616.4
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "readyMs": 356.1,
+            "framesMs": 657.6
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "readyMs": 377.8,
+            "framesMs": 734.8
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "readyMs": 544.9,
+            "framesMs": 609.9
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "readyMs": 609.4,
+            "framesMs": 751.5
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "readyMs": 948.2,
+            "framesMs": 974.2
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "readyMs": 738.9,
+            "framesMs": 1002.6
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "readyMs": 688.7,
+            "framesMs": 967.6
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "readyMs": 758.4,
+            "framesMs": 1001.2
+          }
+        ]
+      }
+    ],
+    "preparationMs": 160,
+    "issue": [
+      "TypeError: controller?.destroy is not a function"
+    ],
+    "correction": "Destroy the picker controller on exit, clearing both change handlers. Repeat the interrupted lesson and late index checks.",
+    "exploratoryProfiles": [
+      {
+        "key": "before",
+        "routes": [
+          {
+            "route": "#explore",
+            "lastAsset": 678,
+            "ready": 892,
+            "frames": 1091,
+            "nodes": 728
+          },
+          {
+            "route": "#card/ratio-scale",
+            "lastAsset": 716,
+            "ready": 1146,
+            "frames": 1374,
+            "nodes": 823
+          },
+          {
+            "route": "#workbench",
+            "lastAsset": 555,
+            "ready": 733,
+            "frames": 992,
+            "nodes": 1267
+          }
+        ]
+      },
+      {
+        "key": "after",
+        "routes": [
+          {
+            "route": "#explore",
+            "lastAsset": 1360,
+            "ready": 1615,
+            "frames": 1756,
+            "nodes": 718
+          },
+          {
+            "route": "#card/ratio-scale",
+            "lastAsset": 223,
+            "ready": 624,
+            "frames": 640,
+            "nodes": 813
+          },
+          {
+            "route": "#workbench",
+            "lastAsset": 217,
+            "ready": 546,
+            "frames": 722,
+            "nodes": 519
+          }
+        ]
+      }
+    ]
+  },
+  "publication": "Local and uncommitted. Human review and the clean-source release workflow remain open."
+}

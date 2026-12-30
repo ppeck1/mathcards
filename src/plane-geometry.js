@@ -30,7 +30,7 @@
       unit: 'm²',
       primaryLabel: 'Triangle area A',
       setting:
-        'A triangular shade sail is anchored along a fixed base. Raise its third corner or slide it sideways. The perpendicular height determines area, while sloping edges determine the boundary length.',
+        'A triangular shade sail is anchored along a fixed base. Raise its third corner or slide it sideways. The perpendicular height determines the area. Add all three sides to find the perimeter.',
       limits:
         'Positive base 1–6 m and height 0.5–4 m; signed apex displacement −2–2 m relative to the base midpoint. This is a planar ideal triangle. Perpendicular height can fall outside the base segment. Sideways shear preserves area at fixed base and height; it need not preserve side lengths or angles.',
       max: 12,
@@ -383,13 +383,7 @@
       else
         body += mark(
           'skew',
-          text(
-            m,
-            385,
-            'Slide the top: same area at the same height.',
-            C.muted,
-            o.compact ? 14 : 19
-          ),
+          text(m, 385, 'Fixed base and height, same area.', C.muted, o.compact ? 14 : 19),
           'input'
         );
       if (pin?.valid)

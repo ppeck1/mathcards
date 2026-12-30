@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:powers-and-subscripts:case-3", "id": "math:example:powers-and-subscripts:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:powers-and-subscripts", "example_id": "math:example:powers-and-subscripts:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "7e6bfee7ea81479db628282266b1f4833e54ddbf4b0522828d033a7763511b69"}, "purpose": "Which raised numbers multiply a value, and which lowered numbers label it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "7e6bfee7ea81479db628282266b1f4833e54ddbf4b0522828d033a7763511b69", "status": "draft", "title": "Both marks together", "topics": ["mathematics", "mathematical-language", "powers and subscripts"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:powers-and-subscripts:case-3", "id": "math:example:powers-and-subscripts:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:powers-and-subscripts", "example_id": "math:example:powers-and-subscripts:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "5323d7ea4fd9ace51ddb7a0a4b99c3a81f848022b51466aa01b6443fe95cf85d"}, "purpose": "How does an exponent change a value, and how does a subscript identify it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "5323d7ea4fd9ace51ddb7a0a4b99c3a81f848022b51466aa01b6443fe95cf85d", "status": "draft", "title": "Both marks together", "topics": ["mathematics", "mathematical-language", "powers and subscripts"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Both marks together
@@ -8,7 +8,7 @@ Parent card: math:concept:powers-and-subscripts; revision 0.1.0-draft. Original 
 
 Definition unit math:concept:powers-and-subscripts; revision 0.1.0-draft. Setting: A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected. Expression: $b^3=b\cdot b\cdot b,\qquad a_i=\text{reading at index }i$. Conditions required for a defined value (a case may test their violation): The reading list explicitly starts at index one. Position labels zero and one denote specified time roles rather than powers. A negative power requires b not equal to zero. A subscript has only its locally declared meaning. Scope: Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.
 
-Case unit math:example:powers-and-subscripts:case-3. Setting: A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected. Inputs: {"description": "Use the same reading list and compute the square of its second entry."}. Result: {"conclusion": "(a_2)^2=25"}. Limits: Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.
+Case unit math:example:powers-and-subscripts:case-3. Setting: A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected. Inputs: {"description": "Readings 1 through 3 are (2, 5, 9). Square the second reading."}. Result: {"conclusion": "(a_2)^2=25"}. Limits: Subscripts can encode many other roles, and exponents beyond integers require additional definitions and domain choices.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:powers-and-subscripts:case-3. Setting: A sensor logs succ
 - question: Both marks together
 - setting: A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.
 - assumptions:
-  - Use exactly the stated case givens: Use the same reading list and compute the square of its second entry.
+  - Use exactly the stated case givens: Readings 1 through 3 are (2, 5, 9). Square the second reading.
 - inputs:
-  - description: Use the same reading list and compute the square of its second entry.
+  - description: Readings 1 through 3 are (2, 5, 9). Square the second reading.
 - steps:
   - Item:
     - index: 1

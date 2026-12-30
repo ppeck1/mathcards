@@ -154,7 +154,7 @@ test('a mixed notebook preserves old revisions on startup, export, and later sav
   assert.deepEqual(book.list(), backup.notes, 'One preserved note cannot hide the current note');
   assert.equal(storage.getItem(storageKey), raw, 'Opening the store does not rewrite it');
   assert.deepEqual(JSON.parse(book.exportBackup()), backup);
-  assert.deepEqual(book.status(), { persistence: 'local', warning: null, count: 2, preservedCount: 1, recoveryAvailable: false });
+  assert.deepEqual(book.status(), { persistence: 'local', warning: null, count: 2, preservedCount: 1, recoveryAvailable: false, externalChanged: false, writeSafety: 'stale-check' });
   const old = book.compatibility(backup.notes[0].id), current = book.compatibility(backup.notes[1]);
   assert.equal(old.replayable, false); assert.equal(old.status, 'preserved');
   assert.ok(old.issues.includes('content-revision')); assert.match(old.reason, /without recalculation/);

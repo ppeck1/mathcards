@@ -140,13 +140,17 @@
   }
   function phraseMatcher(phrase) {
     const value = fold(phrase);
-    const boundary = new RegExp(
-      '(^|[^\\p{L}\\p{N}_])' + reEscape(value) + '(?=$|[^\\p{L}\\p{N}_])',
-      'u'
-    );
+    let boundary;
     // Most fields do not contain the phrase. Avoid a Unicode boundary scan in
     // that common case, and compile each phrase only once per compilation.
-    return text => Boolean(value) && text.includes(value) && boundary.test(text);
+    return text => {
+      if (!value || !text.includes(value)) return false;
+      boundary ||= new RegExp(
+        '(^|[^\\p{L}\\p{N}_])' + reEscape(value) + '(?=$|[^\\p{L}\\p{N}_])',
+        'u'
+      );
+      return boundary.test(text);
+    };
   }
   function mathIn(math, token) {
     if (/^\\[A-Za-z]+$/.test(token)) return new RegExp(reEscape(token) + '(?![A-Za-z])').test(math);
@@ -159,6 +163,15 @@
       );
     if (!Array.isArray(cards) || !Array.isArray(sources))
       throw new TypeError('Index cards and sources must be arrays.');
+    // The same literal notation occurs in many fields and local-reader scopes.
+    // Cache only within this compilation so independent authoring fixtures never
+    // share mutable state or retain corpus strings after the build finishes.
+    const normalizedTokens = new Map();
+    function normalizeToken(token) {
+      if (!normalizedTokens.has(token))
+        normalizedTokens.set(token, Notation ? Notation.normalize(token) : token);
+      return normalizedTokens.get(token);
+    }
     const validCards = cards.filter(
       card => card && typeof card.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(card.slug)
     );
@@ -200,7 +213,7 @@
               !entry.definitionCards?.includes(card.slug)
             )
               continue;
-            const form = Notation ? Notation.normalize(token) : token,
+            const form = normalizeToken(token),
               bound = localBindings.get(form) || new Set();
             bound.add(entry.id);
             localBindings.set(form, bound);
@@ -220,7 +233,7 @@
                 .filter(record => !['formatting', 'invalid'].includes(record.kind))
                 .map(record => ({
                   ...record,
-                  normalizedToken: Notation.normalize(record.token),
+                  normalizedToken: normalizeToken(record.token),
                   location: field.location,
                   sourceKind: field.kind
                 }))
@@ -308,9 +321,7 @@
             location: 'Card glossary'
           });
         for (const symbol of info.grammar) {
-          const preferred = info.localBindings.get(
-            Notation ? Notation.normalize(symbol.token) : symbol.token
-          );
+          const preferred = info.localBindings.get(normalizeToken(symbol.token));
           if (preferred?.size && !preferred.has(entry.id)) continue;
           if (
             exactTokens.includes(symbol.token) &&
@@ -698,12 +709,19 @@
         mode = ['symbols', 'az'].includes(options.mode) ? options.mode : 'all',
         letter = /^[A-Z]$/.test(options.letter || '') ? options.letter : '';
       const matches = search(query, { category, mode, letter });
+      const unavailableId =
+        typeof options.unavailableId === 'string' && options.unavailableId
+          ? options.unavailableId.slice(0, 240)
+          : typeof options.entryId === 'string' && options.entryId && !get(options.entryId)
+            ? options.entryId.slice(0, 240)
+            : null;
       return {
         query,
         category,
         mode,
         letter,
-        entryId: get(options.entryId)?.id || matches[0]?.id || null
+        entryId: unavailableId ? null : get(options.entryId)?.id || matches[0]?.id || null,
+        ...(unavailableId ? { unavailableId } : {})
       };
     }
     function scopedToken(query = '') {
@@ -873,16 +891,104 @@
             '</ul></nav>'
         : '';
     }
-    function detail(entry, query = '') {
+    const ENTRY_PAGE = 60,
+      USE_PAGE = 12,
+      SYMBOL_PAGE = 48;
+    const pageAt = (length, page, size) =>
+      Math.max(
+        0,
+        Math.min(Math.max(0, Math.ceil(length / size) - 1), Math.floor(Number(page) || 0))
+      );
+    function pageControls(kind, page, length, size, label, group = '') {
+      if (length <= size) return '';
+      const at = pageAt(length, page, size),
+        first = at * size + 1,
+        last = Math.min(length, (at + 1) * size);
+      const attribute =
+        kind === 'symbol'
+          ? 'data-index-symbol-page'
+          : kind === 'uses'
+            ? 'data-index-use-page'
+            : 'data-index-entry-page';
+      const extra = group ? ' data-index-symbol-category="' + esc(group) + '"' : '';
+      return (
+        '<div class="index-pagination" role="group" aria-label="' +
+        esc(label) +
+        ' pages"><button type="button" ' +
+        attribute +
+        '="' +
+        (at - 1) +
+        '"' +
+        extra +
+        (at === 0 ? ' disabled' : '') +
+        ' aria-label="Previous ' +
+        esc(label.toLowerCase()) +
+        ' page">← Previous</button><span>' +
+        first +
+        '–' +
+        last +
+        ' of ' +
+        length +
+        '</span><button type="button" ' +
+        attribute +
+        '="' +
+        (at + 1) +
+        '"' +
+        extra +
+        (last === length ? ' disabled' : '') +
+        ' aria-label="Next ' +
+        esc(label.toLowerCase()) +
+        ' page">Next →</button></div>'
+      );
+    }
+    const contextMarkup = context =>
+      '<p><code>' + esc(context.token) + '</code> ' + esc(context.meaning) + '</p>';
+    function usageMarkup(usage) {
+      const contexts = usage.contexts.filter(localUse);
+      return (
+        '<li><a href="' +
+        esc(usage.href) +
+        '">' +
+        esc(usage.title) +
+        ' <span aria-hidden="true">↗</span></a>' +
+        contexts.slice(0, 2).map(contextMarkup).join('') +
+        (contexts.length > 2
+          ? '<details class="index-usage-contexts" data-index-use-context="' +
+            esc(usage.slug) +
+            '"><summary>More notation in this card (' +
+            (contexts.length - 2) +
+            ')</summary><div data-index-use-context-body></div></details>'
+          : '') +
+        (!contexts.length
+          ? '<p>' +
+            esc(usage.contexts[0].location) +
+            ' · ' +
+            esc(
+              usage.contexts[0].via === 'formula'
+                ? 'Used in the displayed mathematics.'
+                : 'Named in this card’s explanation.'
+            ) +
+            '</p>'
+          : '') +
+        '</li>'
+      );
+    }
+    function detail(entry, query = '', requestedPage = 0, unavailableId = null) {
+      if (unavailableId)
+        return (
+          '<div class="index-empty" data-index-unavailable><h2>This definition link is unavailable.</h2><p>The requested link <code>' +
+          esc(unavailableId) +
+          '</code> does not identify a readable definition in this edition. Search by a word or symbol, or choose an entry from the list.</p><button type="button" class="button secondary" data-index-clear>Browse available definitions</button></div>'
+        );
       const exactLetter = notationQuery(query) ? query.trim() : null,
-        uses = entry ? usesFor(entry, query) : [];
+        uses = entry ? usesFor(entry, query) : [],
+        page = pageAt(uses.length, requestedPage, USE_PAGE);
       if (!entry)
         return '<div class="index-empty"><h2>No matching entry yet.</h2><p>Try a symbol, its spoken name, or a shorter term. Clear the search to browse the growing index.</p><button type="button" class="button secondary" data-index-clear>Clear search</button></div>';
-      const category = labelCategory(entry.category);
       return (
-        '<article class="index-definition" aria-label="Definition"><p class="eyebrow">' +
-        esc(category) +
-        '</p><h2>' +
+        '<article class="index-definition" aria-label="Definition"><div class="index-definition-head"><p class="eyebrow">' +
+        esc(labelCategory(entry.category)) +
+        '</p><button type="button" data-index-results>← Results</button></div><h2>' +
         esc(entry.title) +
         '</h2>' +
         (entry.symbols.length
@@ -896,45 +1002,17 @@
         esc(entry.definition) +
         '</p><div class="index-example"><span>Try reading this</span><p>' +
         displayNotation(entry.example) +
-        '</p></div><h3>Cards that use this <span>' +
+        '</p></div><h3 data-index-uses-heading tabindex="-1">Cards that use this <span>' +
         uses.length +
         '</span></h3>' +
         (uses.length
           ? '<ul class="index-used-by">' +
             uses
-              .map(
-                usage =>
-                  '<li><a href="' +
-                  esc(usage.href) +
-                  '">' +
-                  esc(usage.title) +
-                  ' <span aria-hidden="true">↗</span></a>' +
-                  usage.contexts
-                    .filter(localUse)
-                    .map(
-                      context =>
-                        '<p><code>' +
-                        esc(context.token) +
-                        '</code> ' +
-                        esc(context.meaning) +
-                        '</p>'
-                    )
-                    .join('') +
-                  (!usage.contexts.some(localUse)
-                    ? '<p>' +
-                      esc(usage.contexts[0].location) +
-                      ' · ' +
-                      esc(
-                        usage.contexts[0].via === 'formula'
-                          ? 'Used in the displayed mathematics.'
-                          : 'Named in this card’s explanation.'
-                      ) +
-                      '</p>'
-                    : '') +
-                  '</li>'
-              )
+              .slice(page * USE_PAGE, (page + 1) * USE_PAGE)
+              .map(usageMarkup)
               .join('') +
-            '</ul>'
+            '</ul>' +
+            pageControls('uses', page, uses.length, USE_PAGE, 'Card uses')
           : '<p class="index-no-use">' +
             (exactLetter
               ? 'No identified uses of ' + esc(exactLetter) + ' in the current cards yet.'
@@ -956,9 +1034,12 @@
       );
     }
     function listMarkup(matches, selected, query = '') {
-      const focusId = matches.some(entry => entry.id === selected) ? selected : matches[0]?.id;
+      const chosen = matches.findIndex(entry => entry.id === selected),
+        page = pageAt(matches.length, Math.floor(Math.max(0, chosen) / ENTRY_PAGE), ENTRY_PAGE),
+        visible = matches.slice(page * ENTRY_PAGE, (page + 1) * ENTRY_PAGE),
+        focusId = chosen >= 0 ? selected : visible[0]?.id;
       return matches.length
-        ? matches
+        ? visible
             .map(
               entry =>
                 '<button type="button" class="index-entry' +
@@ -979,16 +1060,70 @@
                 usesFor(entry, query).length +
                 '</span></button>'
             )
-            .join('')
+            .join('') + pageControls('entries', page, matches.length, ENTRY_PAGE, 'Definitions')
         : '<p class="index-list-empty">No entries match this search.</p>';
     }
-    function symbolMarkup(query, id) {
-      const catalog = symbolCatalog();
-      const focusSymbols = new Set(
-        catalog.groups.map(
-          group => (group.forms.find(form => form.symbol === query) || group.forms[0])?.symbol
+    function symbolGroupBody(group, query, requestedPage) {
+      const page = pageAt(group.forms.length, requestedPage, SYMBOL_PAGE),
+        forms = group.forms.slice(page * SYMBOL_PAGE, (page + 1) * SYMBOL_PAGE),
+        chosen = forms.find(form => form.symbol === query)?.symbol || forms[0]?.symbol;
+      return (
+        '<div class="index-symbol-grid" role="toolbar" aria-label="' +
+        esc(group.title) +
+        ' symbols" data-index-symbol-category="' +
+        esc(group.id) +
+        '">' +
+        forms
+          .map(
+            form =>
+              '<button type="button" data-index-symbol="' +
+              esc(form.symbol) +
+              '" tabindex="' +
+              (form.symbol === chosen ? '0' : '-1') +
+              '" aria-pressed="' +
+              (query === form.symbol) +
+              '" aria-label="Look up ' +
+              esc(form.symbol) +
+              ': ' +
+              esc(form.titles.join('; ')) +
+              '" title="' +
+              esc(form.titles.join(' · ')) +
+              '"><span>' +
+              displayNotation(form.symbol) +
+              '</span>' +
+              (form.entryIds.length > 1
+                ? '<small aria-hidden="true">' + form.entryIds.length + '</small>'
+                : '') +
+              '</button>'
+          )
+          .join('') +
+        '</div>' +
+        pageControls(
+          'symbol',
+          page,
+          group.forms.length,
+          SYMBOL_PAGE,
+          group.title + ' symbols',
+          group.id
         )
       );
+    }
+    function symbolGroupsMarkup() {
+      return symbolCatalog()
+        .groups.map(
+          group =>
+            '<details class="index-symbol-group" data-index-symbol-group="' +
+            esc(group.id) +
+            '"><summary><span>' +
+            esc(group.title) +
+            '</span><small>' +
+            group.forms.length +
+            ' forms</small></summary><div data-index-symbol-body></div></details>'
+        )
+        .join('');
+    }
+    function symbolMarkup() {
+      const catalog = symbolCatalog();
       return (
         '<details class="index-symbol-catalog" data-index-symbols><summary><span class="index-symbol-title">All symbols &amp; notation</span><span class="index-symbol-total">' +
         catalog.forms.length +
@@ -999,69 +1134,40 @@
           .slice(0, 6)
           .map(form => esc(form.symbol))
           .join(' ') +
-        '</span></summary><p class="index-symbol-help">Every symbol and notation form in this index, including alternate forms and units. Choose one to open its definition. A small number marks symbols with several meanings. Within each group, use ←/→ and Home/End to browse. Escape closes this list.</p><div class="index-symbol-groups">' +
-        catalog.groups
-          .map(
-            group =>
-              '<section class="index-symbol-group" aria-labelledby="' +
-              id +
-              '-symbols-' +
-              group.id +
-              '"><h2 id="' +
-              id +
-              '-symbols-' +
-              group.id +
-              '">' +
-              esc(group.title) +
-              ' <span>' +
-              group.forms.length +
-              '</span></h2><div class="index-symbol-grid" role="toolbar" aria-labelledby="' +
-              id +
-              '-symbols-' +
-              group.id +
-              '">' +
-              group.forms
-                .map(
-                  form =>
-                    '<button type="button" data-index-symbol="' +
-                    esc(form.symbol) +
-                    '" tabindex="' +
-                    (focusSymbols.has(form.symbol) ? '0' : '-1') +
-                    '" aria-pressed="' +
-                    (query === form.symbol) +
-                    '" aria-label="Look up ' +
-                    esc(form.symbol) +
-                    ': ' +
-                    esc(form.titles.join('; ')) +
-                    '" title="' +
-                    esc(form.titles.join(' · ')) +
-                    '"><span>' +
-                    displayNotation(form.symbol) +
-                    '</span>' +
-                    (form.entryIds.length > 1
-                      ? '<small aria-hidden="true">' + form.entryIds.length + '</small>'
-                      : '') +
-                    '</button>'
-                )
-                .join('') +
-              '</div></section>'
-          )
-          .join('') +
-        '</div></details>'
+        '</span></summary><p class="index-symbol-help">Every symbol and notation form is available here, grouped by meaning. Open a group to browse its pages. Within a group, use ←/→ or Home/End to reach any symbol. Escape closes this list.</p><div class="index-symbol-groups" data-index-symbol-container></div></details>'
       );
+    }
+    const browseModes = { all: 'All entries', symbols: 'Symbols & notation', az: 'A–Z' };
+    function filterSummary(state) {
+      const field = state.category === 'all' ? 'All fields' : labelCategory(state.category);
+      return field + ' · ' + browseModes[state.mode] + (state.letter ? ' · ' + state.letter : '');
     }
     function markup(options = {}) {
       const state = normalize(options),
         matches = search(state.query, state),
+        browse = options.browse || !options.entryId,
         id = 'math-index-' + String(options.id || 'page').replace(/[^A-Za-z0-9_-]/g, '-');
       return (
-        '<section class="math-index"><header class="index-heading"><div><p class="eyebrow">A reference you can follow</p><h1>Look up the language.</h1><p>From <strong>+</strong> to <strong>δ</strong>: read a symbol, learn a term, and open the cards that use it.</p></div><a href="#atlas">Explore the map ↗</a></header><div class="index-search-controls"><label for="' +
+        '<section class="math-index" data-index-view="' +
+        (browse && state.entryId ? 'results' : 'definition') +
+        '"><header class="index-heading"><div><p class="eyebrow">A reference you can follow</p><h1><span>Look up the language.</span><span>Index</span></h1><p>From <strong>+</strong> to <strong>δ</strong>: read a symbol, learn a term, and open the cards that use it.</p></div><a href="#atlas">Explore the map ↗</a></header><div class="index-search-controls"><label for="' +
         id +
         '-query">Search definitions<input id="' +
         id +
         '-query" data-index-search type="search" value="' +
         esc(state.query) +
-        '" maxlength="240" placeholder="Try +, delta, δ, coefficient, projection…" autocomplete="off"></label><label for="' +
+        '" maxlength="240" placeholder="Try +, delta, δ, coefficient, projection…" autocomplete="off"></label>' +
+        '<button type="button" data-index-filters aria-expanded="false" aria-controls="' +
+        id +
+        '-filters" aria-label="Filters" aria-describedby="' +
+        id +
+        '-summary"><span id="' +
+        id +
+        '-summary" data-index-summary>' +
+        esc(filterSummary(state)) +
+        '</span><strong>Filters</strong></button><div class="index-filter-options" data-index-options id="' +
+        id +
+        '-filters"><label for="' +
         id +
         '-category">Field<select id="' +
         id +
@@ -1080,12 +1186,8 @@
               ')</option>'
           )
           .join('') +
-        '</select></label></div><div class="index-browse" role="group" aria-label="Browse definitions">' +
-        [
-          ['all', 'All entries'],
-          ['symbols', 'Symbols & notation'],
-          ['az', 'A–Z']
-        ]
+        '</select></label><div class="index-browse" role="group" aria-label="Browse definitions">' +
+        Object.entries(browseModes)
           .map(
             ([mode, title]) =>
               '<button type="button" data-index-mode="' +
@@ -1093,14 +1195,13 @@
               '" aria-pressed="' +
               (mode === state.mode) +
               '">' +
-              title +
+              esc(title) +
               '</button>'
           )
           .join('') +
         '<span>' +
         entries.length +
         ' entries · a growing reference for this collection</span></div>' +
-        symbolMarkup(state.query, id) +
         '<div class="index-letters" role="toolbar" aria-label="Browse definitions by first letter" data-index-letters' +
         (state.mode !== 'az' ? ' hidden' : '') +
         '>' +
@@ -1120,7 +1221,9 @@
           .join('') +
         '</div><p class="index-keyboard-help" id="' +
         id +
-        '-keys">In the definition list, use ↑/↓ or Home/End to browse. Tab continues to the definition’s links. Letter and symbol groups use ←/→.</p><p class="index-result-status" data-index-status role="status" aria-live="polite" aria-atomic="true">' +
+        '-keys">In the definition list, use ↑/↓ or Home/End to browse all results. Press Enter to open a definition. Letter and symbol groups use ←/→.</p></div></div>' +
+        symbolMarkup() +
+        '<p class="index-result-status" data-index-status role="status" aria-live="polite" aria-atomic="true">' +
         matches.length +
         ' matching entries</p><div class="index-layout"><nav class="index-entry-list" data-index-list aria-label="Definition entries" aria-describedby="' +
         id +
@@ -1130,10 +1233,12 @@
         esc(
           get(state.entryId)?.title
             ? get(state.entryId).title + ' definition'
-            : 'No matching definition'
+            : state.unavailableId
+              ? 'Unavailable definition link'
+              : 'No matching definition'
         ) +
         '">' +
-        detail(get(state.entryId), state.query) +
+        detail(get(state.entryId), state.query, 0, state.unavailableId) +
         '</div></div></section>'
       );
     }
@@ -1142,21 +1247,92 @@
         throw new TypeError('Index mount needs a host element.');
       let state = normalize(options),
         destroyed = false;
-      host.innerHTML = markup({ ...state, id: 'mount-' + ++nextMount });
-      const query = host.querySelector('[data-index-search]'),
+      const usePages = new Map(),
+        symbolPages = new Map();
+      let symbolsBuilt = false,
+        listPosition = null;
+      host.innerHTML = markup({ ...options, id: 'mount-' + ++nextMount });
+      const compact = host.ownerDocument?.defaultView?.matchMedia?.('(max-width: 680px)'),
+        view = host.querySelector('[data-index-view]'),
+        filters = host.querySelector('[data-index-filters]'),
+        filterOptions = host.querySelector('[data-index-options]'),
+        summary = host.querySelector('[data-index-summary]'),
+        query = host.querySelector('[data-index-search]'),
         category = host.querySelector('[data-index-category]'),
         list = host.querySelector('[data-index-list]'),
         content = host.querySelector('[data-index-detail]'),
         status = host.querySelector('[data-index-status]'),
         letters = host.querySelector('[data-index-letters]'),
         symbols = host.querySelector('[data-index-symbols]');
+      function renderSymbolGroup(element, page, force = false) {
+        const group = symbolCatalog().groups.find(
+            group => group.id === element?.getAttribute('data-index-symbol-group')
+          ),
+          body = element?.querySelector('[data-index-symbol-body]');
+        if (!group || !body || (!force && body.getAttribute('data-index-symbol-ready') === 'true'))
+          return;
+        const chosen = group.forms.findIndex(form => form.symbol === state.query),
+          at = pageAt(
+            group.forms.length,
+            page ?? symbolPages.get(group.id) ?? Math.floor(Math.max(0, chosen) / SYMBOL_PAGE),
+            SYMBOL_PAGE
+          );
+        symbolPages.set(group.id, at);
+        body.innerHTML = symbolGroupBody(group, state.query, at);
+        body.setAttribute('data-index-symbol-ready', 'true');
+      }
+      function ensureSymbols() {
+        const container = symbols?.querySelector('[data-index-symbol-container]');
+        if (!container || symbolsBuilt) return;
+        container.innerHTML = symbolGroupsMarkup();
+        symbolsBuilt = true;
+        const groups = Array.from(container.querySelectorAll('[data-index-symbol-group]')),
+          catalog = symbolCatalog(),
+          chosen =
+            catalog.groups.find(group => group.forms.some(form => form.symbol === state.query)) ||
+            catalog.groups[0],
+          first = groups.find(
+            group => group.getAttribute('data-index-symbol-group') === chosen?.id
+          );
+        if (first) {
+          first.open = true;
+          renderSymbolGroup(first);
+        }
+      }
+      function toggle(event) {
+        if (destroyed) return;
+        if (event.target === symbols && symbols.open) ensureSymbols();
+        else if (event.target?.hasAttribute?.('data-index-symbol-group') && event.target.open)
+          renderSymbolGroup(event.target);
+        else if (event.target?.hasAttribute?.('data-index-use-context') && event.target.open) {
+          const body = event.target.querySelector('[data-index-use-context-body]');
+          if (!body || body.getAttribute('data-index-context-ready') === 'true') return;
+          const usage = usesFor(get(state.entryId), state.query).find(
+            usage => usage.slug === event.target.getAttribute('data-index-use-context')
+          );
+          body.innerHTML = (usage?.contexts || [])
+            .filter(localUse)
+            .slice(2)
+            .map(contextMarkup)
+            .join('');
+          body.setAttribute('data-index-context-ready', 'true');
+        }
+      }
       function paint(reason = 'entry') {
         if (destroyed) return;
+        delete state.unavailableId;
         const matches = search(state.query, state);
         if (!matches.some(entry => entry.id === state.entryId))
           state.entryId = matches[0]?.id || null;
+        listPosition = null;
+        view?.setAttribute(
+          'data-index-view',
+          reason === 'symbol' || !matches.length ? 'definition' : 'results'
+        );
+        if (summary) summary.textContent = filterSummary(state);
         list.innerHTML = listMarkup(matches, state.entryId, state.query);
-        content.innerHTML = detail(get(state.entryId), state.query);
+        list.scrollTop = 0;
+        content.innerHTML = detail(get(state.entryId), state.query, usePages.get(state.entryId));
         content.setAttribute(
           'aria-label',
           get(state.entryId)?.title
@@ -1201,20 +1377,52 @@
               button.tabIndex = button === chosen ? 0 : -1;
             });
         });
+        if (symbolsBuilt)
+          host.querySelectorAll('[data-index-symbol-group]').forEach(element => {
+            if (!element.open) return;
+            const group = symbolCatalog().groups.find(
+                group => group.id === element.getAttribute('data-index-symbol-group')
+              ),
+              chosen = group?.forms.findIndex(form => form.symbol === state.query) ?? -1;
+            if (chosen >= 0 && Math.floor(chosen / SYMBOL_PAGE) !== symbolPages.get(group.id))
+              renderSymbolGroup(element, Math.floor(chosen / SYMBOL_PAGE), true);
+          });
         options.onNavigate?.({
           ...state,
           entryId: reason === 'search' ? null : state.entryId,
           reason
         });
       }
-      function select(id) {
+      function select(id, browse = false) {
         if (destroyed || !get(id)) return false;
+        delete state.unavailableId;
         state.entryId = id;
-        content.innerHTML = detail(get(id), state.query);
+        content.innerHTML = detail(get(id), state.query, usePages.get(id));
         content.setAttribute('aria-label', get(id).title + ' definition');
         list.innerHTML = listMarkup(search(state.query, state), id, state.query);
+        view?.setAttribute('data-index-view', browse ? 'results' : 'definition');
         options.onNavigate?.({ ...state, reason: 'entry' });
         return true;
+      }
+      function focusResults() {
+        view?.setAttribute('data-index-view', 'results');
+        const selected =
+          list.querySelector('[data-index-entry="' + state.entryId + '"]') ||
+          list.querySelector('[data-index-entry]') ||
+          query;
+        // Opening a result replaces its button and hiding the list may reset its scroll.
+        // For a direct link, let focus reveal the selected row on the correct page.
+        if (listPosition === null) return selected.focus();
+        list.scrollTop = listPosition;
+        listPosition = null;
+        selected.focus({ preventScroll: true });
+        list.scrollIntoView?.({ block: 'nearest' });
+      }
+      function focusDefinition() {
+        filters?.setAttribute('aria-expanded', 'false');
+        if (symbols) symbols.open = false;
+        content.focus?.({ preventScroll: true });
+        content.scrollIntoView?.({ block: 'start', behavior: 'auto' });
       }
       function input(event) {
         if (event.target !== query) return;
@@ -1231,15 +1439,53 @@
       }
       function action(event) {
         const target = event.target?.closest?.(
-          '[data-index-entry],[data-index-mode],[data-index-query],[data-index-symbol],[data-index-letter],[data-index-clear]'
+          '[data-index-filters],[data-index-results],[data-index-entry],[data-index-mode],[data-index-query],[data-index-symbol],[data-index-letter],[data-index-clear],[data-index-entry-page],[data-index-use-page],[data-index-symbol-page]'
         );
         if (!target || !host.contains(target)) return;
         event.preventDefault();
-        if (target.hasAttribute('data-index-entry')) {
+        if (target === filters) {
+          filters.setAttribute(
+            'aria-expanded',
+            String(filters.getAttribute('aria-expanded') !== 'true')
+          );
+        } else if (target.hasAttribute('data-index-results')) {
+          focusResults();
+        } else if (target.hasAttribute('data-index-entry-page')) {
+          const matches = search(state.query, state),
+            page = pageAt(matches.length, target.getAttribute('data-index-entry-page'), ENTRY_PAGE);
+          if (matches[page * ENTRY_PAGE]) {
+            select(matches[page * ENTRY_PAGE].id, true);
+            list.querySelector('[data-index-entry="' + state.entryId + '"]')?.focus();
+          }
+        } else if (target.hasAttribute('data-index-use-page')) {
+          const uses = usesFor(get(state.entryId), state.query);
+          usePages.set(
+            state.entryId,
+            pageAt(uses.length, target.getAttribute('data-index-use-page'), USE_PAGE)
+          );
+          content.innerHTML = detail(get(state.entryId), state.query, usePages.get(state.entryId));
+          const heading = content.querySelector('[data-index-uses-heading]');
+          heading?.focus({ preventScroll: true });
+          heading?.scrollIntoView?.({ block: 'start' });
+        } else if (target.hasAttribute('data-index-symbol-page')) {
+          const element = Array.from(host.querySelectorAll('[data-index-symbol-group]')).find(
+            element =>
+              element.getAttribute('data-index-symbol-group') ===
+              target.getAttribute('data-index-symbol-category')
+          );
+          renderSymbolGroup(element, target.getAttribute('data-index-symbol-page'), true);
+          const buttons = Array.from(element?.querySelectorAll('[data-index-symbol]') || []);
+          buttons.forEach((button, index) => {
+            button.tabIndex = index === 0 ? 0 : -1;
+          });
+          buttons[0]?.focus();
+        } else if (target.hasAttribute('data-index-entry')) {
           const id = target.getAttribute('data-index-entry');
           const focused = event.detail === 0 || host.ownerDocument?.activeElement === target;
+          if (compact?.matches) listPosition = list.scrollTop;
           select(id);
-          if (focused) list.querySelector('[data-index-entry="' + id + '"]')?.focus();
+          if (compact?.matches) focusDefinition();
+          else if (focused) list.querySelector('[data-index-entry="' + id + '"]')?.focus();
         } else if (target.hasAttribute('data-index-mode')) {
           state.mode = target.getAttribute('data-index-mode');
           state.letter = '';
@@ -1258,11 +1504,7 @@
             form = symbolCatalog().forms.find(form => form.symbol === state.query);
           state.entryId = form?.entryIds.find(id => matches.some(entry => entry.id === id)) || null;
           paint('symbol');
-          // A selected definition must be reachable without scrolling past the
-          // entire palette, particularly on a phone. Reopening keeps its mark.
-          if (symbols) symbols.open = false;
-          content.focus?.({ preventScroll: true });
-          content.scrollIntoView?.({ block: 'start', behavior: 'auto' });
+          focusDefinition();
         } else {
           state.query = target.hasAttribute('data-index-clear')
             ? ''
@@ -1283,6 +1525,17 @@
           event.metaKey
         )
           return;
+        if (
+          event.key === 'Escape' &&
+          compact?.matches &&
+          filters.getAttribute('aria-expanded') === 'true' &&
+          (event.target === filters || filterOptions.contains(event.target))
+        ) {
+          event.preventDefault();
+          filters.setAttribute('aria-expanded', 'false');
+          filters.focus();
+          return;
+        }
         if (event.target === query && event.key === 'Escape') {
           event.preventDefault();
           state.query = '';
@@ -1293,7 +1546,14 @@
         }
         if (event.target === query && event.key === 'Enter' && state.entryId) {
           event.preventDefault();
-          list.querySelector('[data-index-entry="' + state.entryId + '"]')?.focus();
+          focusResults();
+          return;
+        }
+        if (event.target === query && event.key === 'Enter' && state.unavailableId) {
+          event.preventDefault();
+          paint('search');
+          if (state.entryId)
+            list.querySelector('[data-index-entry="' + state.entryId + '"]')?.focus();
           return;
         }
         if (event.key === 'Escape' && symbols?.open && symbols.contains?.(event.target)) {
@@ -1316,7 +1576,7 @@
           if (current < 0) return;
           event.preventDefault();
           const next = matches[Math.max(0, Math.min(matches.length - 1, current + movement))];
-          if (next.id !== state.entryId) select(next.id);
+          if (next.id !== state.entryId) select(next.id, true);
           list.querySelector('[data-index-entry="' + next.id + '"]')?.focus();
         } else {
           const movement = { ArrowRight: 1, ArrowLeft: -1, Home: -Infinity, End: Infinity }[
@@ -1326,6 +1586,30 @@
           const group = target.hasAttribute('data-index-symbol')
             ? target.closest('.index-symbol-grid')
             : letters;
+          const category = group?.getAttribute?.('data-index-symbol-category'),
+            data = category ? symbolCatalog().groups.find(item => item.id === category) : null;
+          if (data) {
+            const current = data.forms.findIndex(
+              form => form.symbol === target.getAttribute('data-index-symbol')
+            );
+            if (current < 0) return;
+            event.preventDefault();
+            const index = Math.max(0, Math.min(data.forms.length - 1, current + movement)),
+              symbol = data.forms[index].symbol,
+              element = target.closest('[data-index-symbol-group]');
+            if (
+              symbol !== target.getAttribute('data-index-symbol') &&
+              Math.floor(index / SYMBOL_PAGE) !== symbolPages.get(category)
+            )
+              renderSymbolGroup(element, Math.floor(index / SYMBOL_PAGE), true);
+            const buttons = Array.from(element?.querySelectorAll('[data-index-symbol]') || []),
+              next = buttons.find(button => button.getAttribute('data-index-symbol') === symbol);
+            if (next) {
+              for (const button of buttons) button.tabIndex = button === next ? 0 : -1;
+              next.focus();
+            }
+            return;
+          }
           const buttons = Array.from(group?.querySelectorAll('button') || []),
             current = buttons.indexOf(target);
           if (current < 0) return;
@@ -1339,6 +1623,7 @@
       host.addEventListener('change', change);
       host.addEventListener('click', action);
       host.addEventListener('keydown', keydown);
+      host.addEventListener('toggle', toggle, true);
       return Object.freeze({
         select,
         getState: () => ({ ...state }),
@@ -1349,6 +1634,7 @@
           host.removeEventListener('change', change);
           host.removeEventListener('click', action);
           host.removeEventListener('keydown', keydown);
+          host.removeEventListener('toggle', toggle, true);
         }
       });
     }

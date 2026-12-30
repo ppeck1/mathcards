@@ -171,10 +171,10 @@
       "question": "A noiseless status",
       "setting": "A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.",
       "assumptions": [
-        "Use exactly the stated case givens: The receiver sees exactly the sent bit."
+        "Use exactly the stated case givens: The source sends a fair bit. The receiver sees that bit exactly."
       ],
       "inputs": {
-        "description": "The receiver sees exactly the sent bit."
+        "description": "The source sends a fair bit. The receiver sees that bit exactly."
       },
       "steps": [
         {
@@ -216,10 +216,10 @@
       "question": "A constant output",
       "setting": "A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.",
       "assumptions": [
-        "Use exactly the stated case givens: The receiver always sees zero, whatever was sent."
+        "Use exactly the stated case givens: The source sends a fair bit. The receiver always sees zero."
       ],
       "inputs": {
-        "description": "The receiver always sees zero, whatever was sent."
+        "description": "The source sends a fair bit. The receiver always sees zero."
       },
       "steps": [
         {
@@ -261,10 +261,10 @@
       "question": "A fully random replacement",
       "setting": "A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.",
       "assumptions": [
-        "Use exactly the stated case givens: Output is an independent fair bit."
+        "Use exactly the stated case givens: The source sends a fair bit. The receiver sees an independent fair bit."
       ],
       "inputs": {
-        "description": "Output is an independent fair bit."
+        "description": "The source sends a fair bit. The receiver sees an independent fair bit."
       },
       "steps": [
         {
@@ -306,10 +306,10 @@
       "question": "Always invert the bit",
       "setting": "A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.",
       "assumptions": [
-        "Use exactly the stated case givens: Y=1−X, and the receiver knows this rule."
+        "Use exactly the stated case givens: A fair bit X is always inverted so Y = 1 − X. The receiver knows this rule."
       ],
       "inputs": {
-        "description": "Y=1−X, and the receiver knows this rule."
+        "description": "A fair bit X is always inverted so Y = 1 − X. The receiver knows this rule."
       },
       "steps": [
         {
@@ -351,10 +351,10 @@
       "question": "An explicit erasure",
       "setting": "A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.",
       "assumptions": [
-        "Use exactly the stated case givens: Independently erase with probability0.25; otherwise deliver X exactly; the erasure is visibly marked."
+        "Use exactly the stated case givens: A fair bit X is erased independently with probability 0.25. The receiver sees either an erasure mark or the exact bit."
       ],
       "inputs": {
-        "description": "Independently erase with probability0.25; otherwise deliver X exactly; the erasure is visibly marked."
+        "description": "A fair bit X is erased independently with probability 0.25. The receiver sees either an erasure mark or the exact bit."
       },
       "steps": [
         {

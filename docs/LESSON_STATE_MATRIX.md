@@ -1,5 +1,9 @@
 # Lesson-state and edge-case matrix
 
+See the [Phase 4 matrix](PHASE_4_READINESS_MATRIX.md) for moving between lessons,
+Workbench and Notebook, the [Phase 3 matrix](PHASE_3_READINESS_MATRIX.md) for lesson alignment
+and the [Phase 2 matrix](PHASE_2_READINESS_MATRIX.md) for phone readability.
+
 Date: 2026-12-01. Parent: `542bd0ab`.
 Branch: `codex/local-roadmap-completion`. Local work only.
 

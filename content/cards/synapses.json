@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.",
+    "setting": "A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.",
     "formal_latex": "I=g(E-V)",
     "signature": {
       "I": "model current, with inward current defined positive here",
@@ -151,7 +151,7 @@
       "title": "Positive driving difference",
       "role": "original_guided_example",
       "question": "Positive driving difference",
-      "setting": "A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.",
+      "setting": "A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.",
       "assumptions": [
         "Use exactly the stated case givens: g=2,E=0,V=−3."
       ],
@@ -196,7 +196,7 @@
       "title": "Negative driving difference",
       "role": "original_guided_example",
       "question": "Negative driving difference",
-      "setting": "A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.",
+      "setting": "A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.",
       "assumptions": [
         "Use exactly the stated case givens: g=2,E=−5,V=−3."
       ],
@@ -241,7 +241,7 @@
       "title": "At reversal",
       "role": "original_guided_example",
       "question": "At reversal",
-      "setting": "A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.",
+      "setting": "A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.",
       "assumptions": [
         "Use exactly the stated case givens: g=5,E=V=−2."
       ],
@@ -261,12 +261,12 @@
         }
       ],
       "result": {
-        "conclusion": "Current0."
+        "conclusion": "Current 0."
       },
       "interpretation": "A zero current does not prove the connection is absent.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Current0."
+        "expected": "Current 0."
       },
       "limits": "The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell.",
       "preset": null,
@@ -286,7 +286,7 @@
       "title": "Zero conductance",
       "role": "original_guided_example",
       "question": "Zero conductance",
-      "setting": "A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.",
+      "setting": "A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.",
       "assumptions": [
         "Use exactly the stated case givens: g=0,E=1,V=−2."
       ],
@@ -306,12 +306,12 @@
         }
       ],
       "result": {
-        "conclusion": "Current0."
+        "conclusion": "Current 0."
       },
       "interpretation": "Different parameter combinations can explain the same current reading.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Current0."
+        "expected": "Current 0."
       },
       "limits": "The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell.",
       "preset": null,
@@ -331,7 +331,7 @@
       "title": "Cross the reversal level",
       "role": "original_guided_example",
       "question": "Cross the reversal level",
-      "setting": "A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.",
+      "setting": "A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.",
       "assumptions": [
         "Use exactly the stated case givens: Fix g=1,E=0; compare V=−2 and V=2."
       ],

@@ -1305,7 +1305,13 @@ test('mounted search keeps its input stable, recovers from no results and cleans
     true,
     'keyboard activation restores focus after replacing a result button'
   );
-  assert.equal(host.listeners.size, 4);
+  assert.deepEqual([...host.listeners.keys()].sort(), [
+    'change',
+    'click',
+    'input',
+    'keydown',
+    'toggle'
+  ]);
   view.destroy();
   view.destroy();
   assert.equal(host.listeners.size, 0);
@@ -1371,18 +1377,16 @@ test('the visual catalog contains every declared form and every variant without 
   });
   assert.equal(
     (initial.match(/data-index-symbol="/g) || []).length,
-    forms.size,
-    'filters never truncate the catalog'
+    0,
+    'the closed catalog defers glyph controls rather than creating hidden DOM'
   );
   assert.match(
     initial,
     /<details class="index-symbol-catalog" data-index-symbols>/,
     'the full catalog uses a closed native disclosure'
   );
-  assert.ok(
-    initial.includes('data-index-symbol="&lt;"'),
-    'literal comparison signs are escaped in attributes'
-  );
+  assert.ok(forms.has('<'), 'literal comparison signs remain in the complete catalog data');
+  assert.match(initial, /data-index-symbol-container><\/div>/);
   assert.ok(
     !initial.includes('data-index-symbol="\\frac"'),
     'lookup commands are not presented as visible glyphs'

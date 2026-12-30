@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:activity:case-4", "id": "math:example:activity:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:activity", "example_id": "math:example:activity:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "5a9096959aa1d871410a28fec807d5f463b02a32adde005d1290b1fe4bbaea6e"}, "purpose": "Why is a composition fraction sometimes insufficient for free energy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "5a9096959aa1d871410a28fec807d5f463b02a32adde005d1290b1fe4bbaea6e", "status": "draft", "title": "Recover a coefficient from zero potential shift", "topics": ["mathematics", "thermodynamics", "activity"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:activity:case-4", "id": "math:example:activity:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:activity", "example_id": "math:example:activity:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "737ad2a80c7d88c4378933efbc5a9cb400626039526caa7816583fa18ce98793"}, "purpose": "Why is a composition fraction sometimes insufficient for free energy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "737ad2a80c7d88c4378933efbc5a9cb400626039526caa7816583fa18ce98793", "status": "draft", "title": "Recover a coefficient from zero potential shift", "topics": ["mathematics", "thermodynamics", "activity"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Recover a coefficient from zero potential shift
@@ -8,7 +8,7 @@ Parent card: math:concept:activity; revision 0.1.0-draft. Original worked draft;
 
 Definition unit math:concept:activity; revision 0.1.0-draft. Setting: A fictional solution ledger pairs each component fraction with a supplied coefficient, then follows the resulting activity into a chemical-potential change. Expression: $a=\gamma x,\qquad \mu-\mu^\circ=RT\ln a$. Conditions required for a defined value (a case may test their violation): The standard state and composition scale are fixed. Activity is positive wherever its logarithm is evaluated. Coefficients are assigned state data, not inferred from composition alone. Scope: Activity is not a probability. Converting between concentration conventions or predicting coefficients needs additional thermodynamic information.
 
-Case unit math:example:activity:case-4. Setting: A fictional solution ledger pairs each component fraction with a supplied coefficient, then follows the resulting activity into a chemical-potential change. Inputs: {"description": "Same standard-state convention, positive x=0.2 and supplied μ−μ°=0 at fixed positive RT."}. Result: {"conclusion": "Required activity coefficient 5 for this assigned state."}. Limits: Activity is not a probability. Converting between concentration conventions or predicting coefficients needs additional thermodynamic information.
+Case unit math:example:activity:case-4. Setting: A fictional solution ledger pairs each component fraction with a supplied coefficient, then follows the resulting activity into a chemical-potential change. Inputs: {"description": "Use the mole-fraction standard state with x = 0.2, μ − μ° = 0 and fixed positive RT."}. Result: {"conclusion": "Required activity coefficient 5 for this assigned state."}. Limits: Activity is not a probability. Converting between concentration conventions or predicting coefficients needs additional thermodynamic information.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:activity:case-4. Setting: A fictional solution ledger pai
 - question: Recover a coefficient from zero potential shift
 - setting: A fictional solution ledger pairs each component fraction with a supplied coefficient, then follows the resulting activity into a chemical-potential change.
 - assumptions:
-  - Use exactly the stated case givens: Same standard-state convention, positive x=0.2 and supplied μ−μ°=0 at fixed positive RT.
+  - Use exactly the stated case givens: Use the mole-fraction standard state with x = 0.2, μ − μ° = 0 and fixed positive RT.
 - inputs:
-  - description: Same standard-state convention, positive x=0.2 and supplied μ−μ°=0 at fixed positive RT.
+  - description: Use the mole-fraction standard state with x = 0.2, μ − μ° = 0 and fixed positive RT.
 - steps:
   - Item:
     - index: 1

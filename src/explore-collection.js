@@ -6,11 +6,14 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  function create({ cards = [], areas } = {}) {
+  function create({ cards = [], areas, challengeCounts = () => 0 } = {}) {
     if (!Array.isArray(cards) || !Array.isArray(areas?.regions))
       throw new TypeError('Explore needs learner-ordered cards and atlas regions.');
+    if (typeof challengeCounts !== 'function')
+      throw new TypeError('Explore challenge counts need a reader.');
     const ordered = cards.slice(),
       bySlug = new Map(),
+      capabilities = new Map(),
       sectionsById = new Map(),
       topicsById = new Map(),
       assigned = new Set();
@@ -19,6 +22,18 @@
         throw new TypeError('Explore cards need canonical slugs.');
       if (bySlug.has(card.slug)) throw new RangeError('Duplicate Explore card: ' + card.slug);
       bySlug.set(card.slug, card);
+      const guided = card.interactive?.mode === 'guided',
+        model = !!card.interactive && !guided;
+      const supplied = model ? challengeCounts(card.slug) : 0;
+      if (!Number.isInteger(supplied) || supplied < 0)
+        throw new TypeError('Explore challenge counts must be nonnegative integers.');
+      capabilities.set(
+        card.slug,
+        Object.freeze({
+          kind: guided ? 'guided' : model ? 'interactive' : 'reference',
+          challengeCount: supplied
+        })
+      );
     }
     const list = references => {
       const slugs = new Set((references || []).map(card => card.slug));
@@ -78,7 +93,10 @@
             : null;
       return Object.freeze({
         sectionId: section?.id || 'all',
-        topicId: topic?.regionId === section?.id ? topic?.id || null : null
+        topicId: topic?.regionId === section?.id ? topic?.id || null : null,
+        ...(['interactive', 'guided', 'challenges'].includes(value?.kind)
+          ? { kind: value.kind }
+          : {})
       });
     }
     function select(options = {}) {
@@ -96,7 +114,12 @@
             : []
         );
       }
-      const matches = card => !matching || matching.has(card.slug),
+      const matches = card =>
+          (!matching || matching.has(card.slug)) &&
+          (!state.kind ||
+            (state.kind === 'challenges'
+              ? capabilities.get(card.slug).challengeCount > 0
+              : capabilities.get(card.slug).kind === state.kind)),
         filtered = candidates.filter(matches),
         limit =
           Number.isFinite(options.limit) && options.limit > 0 ? Math.floor(options.limit) || 1 : 12;
@@ -122,6 +145,13 @@
       membershipCount,
       overlapping: membershipCount > ordered.length,
       starters: Object.freeze(ordered.slice(0, 6)),
+      capabilityFor: slug => capabilities.get(slug) || null,
+      capabilityCounts: Object.freeze({
+        interactive: [...capabilities.values()].filter(value => value.kind === 'interactive')
+          .length,
+        guided: [...capabilities.values()].filter(value => value.kind === 'guided').length,
+        challenges: [...capabilities.values()].filter(value => value.challengeCount > 0).length
+      }),
       getSection,
       normalize,
       select

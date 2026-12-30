@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:powers-and-subscripts", "id": "math:concept:powers-and-subscripts", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:powers-and-subscripts", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "7e6bfee7ea81479db628282266b1f4833e54ddbf4b0522828d033a7763511b69"}, "purpose": "Which raised numbers multiply a value, and which lowered numbers label it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "7e6bfee7ea81479db628282266b1f4833e54ddbf4b0522828d033a7763511b69", "status": "draft", "title": "Powers and subscripts", "topics": ["mathematics", "mathematical-language", "powers and subscripts"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:powers-and-subscripts", "id": "math:concept:powers-and-subscripts", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:powers-and-subscripts", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "5323d7ea4fd9ace51ddb7a0a4b99c3a81f848022b51466aa01b6443fe95cf85d"}, "purpose": "How does an exponent change a value, and how does a subscript identify it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "5323d7ea4fd9ace51ddb7a0a4b99c3a81f848022b51466aa01b6443fe95cf85d", "status": "draft", "title": "Powers and subscripts", "topics": ["mathematics", "mathematical-language", "powers and subscripts"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Powers and subscripts
@@ -66,7 +66,7 @@ Local author-derived definitions, scenarios and examples. The user-supplied inve
 
 ## Purpose
 
-Which raised numbers multiply a value, and which lowered numbers label it?
+How does an exponent change a value, and how does a subscript identify it?
 
 ## Meaning
 
@@ -288,9 +288,9 @@ An exponent specifies a power of a base; a subscript usually labels an indexed m
   - question: Both marks together
   - setting: A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.
   - assumptions:
-    - Use exactly the stated case givens: Use the same reading list and compute the square of its second entry.
+    - Use exactly the stated case givens: Readings 1 through 3 are (2, 5, 9). Square the second reading.
   - inputs:
-    - description: Use the same reading list and compute the square of its second entry.
+    - description: Readings 1 through 3 are (2, 5, 9). Square the second reading.
   - steps:
     - Item:
       - index: 1
@@ -593,7 +593,7 @@ An exponent specifies a power of a base; a subscript usually labels an indexed m
 ## Prompts
 
 - Item:
-  - prompt: Which raised numbers multiply a value, and which lowered numbers label it?
+  - prompt: How does an exponent change a value, and how does a subscript identify it?
   - answer: An exponent specifies a power of a base; a subscript usually labels an indexed member or a locally defined quantity. Their positions carry different grammar. A negative integer exponent denotes a reciprocal power and requires a nonzero base.
 - Item:
   - prompt: What does the stage control change?

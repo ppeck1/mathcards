@@ -8,7 +8,6 @@
 .subject-browser > p {
   max-width: 85ch;
 }
-.subject-boundary,
 .subject-domain-label,
 .subject-not-authored,
 .subject-source-policy {
@@ -34,19 +33,61 @@
 }
 .subject-controls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
 .subject-controls label {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 7px;
-  font-size: 13px;
+  font-size: var(--text-small);
   color: #31544e;
 }
-.subject-controls .subject-query {
+.subject-controls [data-subject-start] {
   grid-column: 1/-1;
+}
+.subject-controls [data-subject-start]:empty {
+  display: none;
+}
+.subject-starter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 14px 18px;
+  border: 1px solid #bbcfaa;
+  border-radius: 10px;
+  background: #edf3e4;
+  color: #204a40;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  font-size: var(--text-body-secondary);
+  line-height: 1.5;
+}
+.subject-starter small {
+  display: block;
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+.subject-starter strong {
+  display: block;
+  margin: 3px 0;
+  font:
+    1.375rem/1.2 Georgia,
+    serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.subject-starter [aria-hidden] {
+  flex: none;
+  font-size: 1.5rem;
+}
+.subject-starter:hover {
+  border-color: currentColor;
 }
 .subject-controls input,
 .subject-controls select {
@@ -55,6 +96,7 @@
   min-height: 44px;
   padding: 11px 12px;
   font: inherit;
+  font-size: max(16px, 1rem);
   color: #173e39;
   background: #fffef9;
   border: 1px solid #b9cbae;
@@ -144,7 +186,11 @@
   gap: 8px;
 }
 .subject-lesson-links a {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  font-size: var(--text-small);
   line-height: 1.5;
   padding: 8px 10px;
   border: 1px solid #bbcfaa;
@@ -214,7 +260,7 @@
 }
 @media (max-width: 760px) {
   .subject-controls {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .subject-concepts {
     grid-template-columns: 1fr;

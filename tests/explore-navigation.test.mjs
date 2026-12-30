@@ -18,6 +18,23 @@ const cards = Order.order(
 const collection = Collection.create({ cards, areas: Regions.create({ cards }) }),
   nav = Navigation.create({ collection, search: () => cards.map(card => card.slug) });
 
+test('a direct lesson or unrelated history entry leaves the Explore collection untouched', () => {
+  let reads = 0;
+  const lazy = new Proxy(collection, {
+    get(target, key) {
+      reads++;
+      return target[key];
+    }
+  });
+  const direct = Navigation.create({ collection: lazy });
+  assert.equal(direct.returnFor(null, 'ratio-scale'), null);
+  assert.equal(direct.returnFor({ foreign: true }, 'ratio-scale'), null);
+  assert.equal(reads, 0);
+  const entry = nav.lessonEntry(null, {}, 'ratio-scale');
+  assert.equal(direct.returnFor(entry, 'ratio-scale').href, '#explore');
+  assert.ok(reads > 0);
+});
+
 test('entry metadata preserves foreign fields without modifying input and validates its exact route', () => {
   const foreign = { other: { keep: true } },
     state = {

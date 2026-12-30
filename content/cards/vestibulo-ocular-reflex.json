@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+    "setting": "When the head turns, the eyes can turn the other way. Compare the head and eye velocities in each example to find whether the gaze stays steady, drifts or reverses direction.",
     "formal_latex": "g=h+e,\\qquad e=-kh,\\qquad g=(1-k)h",
     "signature": {
       "g": "gaze angular velocity in a fixed frame",
@@ -145,7 +145,7 @@
       "title": "Exact cancellation",
       "role": "original_guided_example",
       "question": "Exact cancellation",
-      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "setting": "When the head turns, the eyes can turn the other way. Compare the head and eye velocities in each example to find whether the gaze stays steady, drifts or reverses direction.",
       "assumptions": [
         "Use exactly the stated case givens: h=10,k=1."
       ],
@@ -190,7 +190,7 @@
       "title": "Partial cancellation",
       "role": "original_guided_example",
       "question": "Partial cancellation",
-      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "setting": "When the head turns, the eyes can turn the other way. Compare the head and eye velocities in each example to find whether the gaze stays steady, drifts or reverses direction.",
       "assumptions": [
         "Use exactly the stated case givens: h=10,k=0.8."
       ],
@@ -235,7 +235,7 @@
       "title": "Overcompensation",
       "role": "original_guided_example",
       "question": "Overcompensation",
-      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "setting": "When the head turns, the eyes can turn the other way. Compare the head and eye velocities in each example to find whether the gaze stays steady, drifts or reverses direction.",
       "assumptions": [
         "Use exactly the stated case givens: h=10,k=1.2."
       ],
@@ -280,7 +280,7 @@
       "title": "No head motion",
       "role": "original_guided_example",
       "question": "No head motion",
-      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "setting": "When the head turns, the eyes can turn the other way. Compare the head and eye velocities in each example to find whether the gaze stays steady, drifts or reverses direction.",
       "assumptions": [
         "Use exactly the stated case givens: h=0,k=0.8."
       ],
@@ -300,12 +300,12 @@
         }
       ],
       "result": {
-        "conclusion": "Residual0."
+        "conclusion": "Residual 0."
       },
       "interpretation": "The rule omits other sources of eye movement.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Residual0."
+        "expected": "Residual 0."
       },
       "limits": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
       "preset": null,
@@ -325,7 +325,7 @@
       "title": "Reverse direction",
       "role": "original_guided_example",
       "question": "Reverse direction",
-      "setting": "A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.",
+      "setting": "When the head turns, the eyes can turn the other way. Compare the head and eye velocities in each example to find whether the gaze stays steady, drifts or reverses direction.",
       "assumptions": [
         "Use exactly the stated case givens: h=−10,k=1."
       ],
@@ -345,12 +345,12 @@
         }
       ],
       "result": {
-        "conclusion": "Residual0."
+        "conclusion": "Residual 0."
       },
       "interpretation": "The relationship concerns relative sign, not one special turning direction.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Residual0."
+        "expected": "Residual 0."
       },
       "limits": "The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.",
       "preset": null,

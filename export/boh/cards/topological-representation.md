@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:topological-representation", "id": "math:concept:topological-representation", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:topological-representation", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f02c4044ba9d62f45b6052485a71b23a38de0295a3ea53cde6ba778b94b9f7c9"}, "purpose": "How can a finite Boolean algebra be represented by open-and-closed subsets?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f02c4044ba9d62f45b6052485a71b23a38de0295a3ea53cde6ba778b94b9f7c9", "status": "draft", "title": "Topological representation", "topics": ["mathematics", "algebra", "topological representation"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:topological-representation", "id": "math:concept:topological-representation", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:topological-representation", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "058a5bfd1deafb1112c491988a8457cae36d30111c42bea7d585cdd016f48e1c"}, "purpose": "How can a finite Boolean algebra be represented by open-and-closed subsets?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "058a5bfd1deafb1112c491988a8457cae36d30111c42bea7d585cdd016f48e1c", "status": "draft", "title": "Topological representation", "topics": ["mathematics", "algebra", "topological representation"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Topological representation
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:topological-representation; revision 0.1.0-draft. Setting: A display has one point for each basic permission. Highlighting a collection of points represents an algebra element, and changing the topology changes which highlighted collections count as clopen. Expression: $\mathcal C(U)=\mathcal P(U)\quad\text{when }U\text{ has the discrete topology}$. Conditions required for a defined value (a case may test their violation): The representation statement here is for finite Boolean algebras. Clopen means both open and closed in the specified topology. The finite discrete space separates its distinct points. The non-discrete examples illustrate clopen algebras; they are not claimed to be Stone spaces. Scope: Only the finite Boolean picture is constructed. The general Stone or Priestley representation theorems need additional hypotheses and proofs; these examples do not represent every lattice by all clopen subsets.
+Definition unit math:concept:topological-representation; revision 0.1.0-draft. Setting: A permissions system treats each basic permission as a point. Compare a case where every point can be distinguished with one where two points always occur together. Identify the groups that are both open and closed. Expression: $\mathcal C(U)=\mathcal P(U)\quad\text{when }U\text{ has the discrete topology}$. Conditions required for a defined value (a case may test their violation): The representation statement here is for finite Boolean algebras. Clopen means both open and closed in the specified topology. The finite discrete space separates its distinct points. The non-discrete examples illustrate clopen algebras; they are not claimed to be Stone spaces. Scope: Only the finite Boolean picture is constructed. The general Stone or Priestley representation theorems need additional hypotheses and proofs; these examples do not represent every lattice by all clopen subsets.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A finite Boolean algebra is represented by all subsets of its atom set. Giving t
 
 ## Definition
 
-- setting: A display has one point for each basic permission. Highlighting a collection of points represents an algebra element, and changing the topology changes which highlighted collections count as clopen.
+- setting: A permissions system treats each basic permission as a point. Compare a case where every point can be distinguished with one where two points always occur together. Identify the groups that are both open and closed.
 - formal latex: \mathcal C(U)=\mathcal P(U)\quad\text{when }U\text{ has the discrete topology}
 - signature:
   - \mathcal C(U): collection of clopen subsets of U
@@ -187,7 +187,7 @@ A finite Boolean algebra is represented by all subsets of its atom set. Giving t
   - title: One atom point
   - role: original_guided_example
   - question: One atom point
-  - setting: A display has one point for each basic permission. Highlighting a collection of points represents an algebra element, and changing the topology changes which highlighted collections count as clopen.
+  - setting: A permissions system treats each basic permission as a point. Compare a case where every point can be distinguished with one where two points always occur together. Identify the groups that are both open and closed.
   - assumptions:
     - Use exactly the stated case givens: U = {p} with the discrete topology.
   - inputs:
@@ -224,7 +224,7 @@ A finite Boolean algebra is represented by all subsets of its atom set. Giving t
   - title: Two atom points
   - role: original_guided_example
   - question: Two atom points
-  - setting: A display has one point for each basic permission. Highlighting a collection of points represents an algebra element, and changing the topology changes which highlighted collections count as clopen.
+  - setting: A permissions system treats each basic permission as a point. Compare a case where every point can be distinguished with one where two points always occur together. Identify the groups that are both open and closed.
   - assumptions:
     - Use exactly the stated case givens: U = {p,q} with the discrete topology.
   - inputs:
@@ -261,7 +261,7 @@ A finite Boolean algebra is represented by all subsets of its atom set. Giving t
   - title: Three atom points
   - role: original_guided_example
   - question: Three atom points
-  - setting: A display has one point for each basic permission. Highlighting a collection of points represents an algebra element, and changing the topology changes which highlighted collections count as clopen.
+  - setting: A permissions system treats each basic permission as a point. Compare a case where every point can be distinguished with one where two points always occur together. Identify the groups that are both open and closed.
   - assumptions:
     - Use exactly the stated case givens: U = {p,q,r} with the discrete topology.
   - inputs:
@@ -298,7 +298,7 @@ A finite Boolean algebra is represented by all subsets of its atom set. Giving t
   - title: A topology with fewer distinctions
   - role: original_guided_example
   - question: A topology with fewer distinctions
-  - setting: A display has one point for each basic permission. Highlighting a collection of points represents an algebra element, and changing the topology changes which highlighted collections count as clopen.
+  - setting: A permissions system treats each basic permission as a point. Compare a case where every point can be distinguished with one where two points always occur together. Identify the groups that are both open and closed.
   - assumptions:
     - Use exactly the stated case givens: U = {p,q}; the only open sets are empty and U.
   - inputs:
@@ -335,7 +335,7 @@ A finite Boolean algebra is represented by all subsets of its atom set. Giving t
   - title: Two indistinguishable points in one block
   - role: original_guided_example
   - question: Two indistinguishable points in one block
-  - setting: A display has one point for each basic permission. Highlighting a collection of points represents an algebra element, and changing the topology changes which highlighted collections count as clopen.
+  - setting: A permissions system treats each basic permission as a point. Compare a case where every point can be distinguished with one where two points always occur together. Identify the groups that are both open and closed.
   - assumptions:
     - Use exactly the stated case givens: U = {p,q,r}; open sets are empty, {p,q}, {r}, U.
   - inputs:

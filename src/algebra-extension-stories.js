@@ -47,6 +47,7 @@
           imag: 2,
           real: 3
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'imag',
           from: -4,
@@ -129,14 +130,15 @@
           'The components are real numbers between −4 and 4 in a declared unitless frame. The complex plane here is a coordinate model; no circuit or empirical measurement is implied. Underflow of a nonzero squared component is reported explicitly.'
         ],
         sourceRefs: ['source:algebra-extension:complex', 'source:algebra-extension:conjugate'],
-        conclusion: 'The common radius is √13; reflection changes the vertical sign.'
+        conclusionTemplate:
+          'Both points are about {{output}} units from the origin. Reflection reverses the vertical component and preserves the distance.'
       },
       {
         id: 'story:algebra-extension:quadratic-equation',
         slug: 'quadratic-equation',
         scene: 'quadratic-equation-algebra-scene',
         unit: 'roots',
-        title: 'When does a calibration trace cross its target level?',
+        title: 'When does the calibration trace cross, touch or miss the target?',
         eyebrow: 'A workshop of algebraic choices',
         presentation: {
           compact: true,
@@ -145,8 +147,8 @@
         summary:
           'The discriminant separates two distinct real crossings, one double root and no real roots. The model classifies its exact represented inputs, then evaluates root positions numerically using a cancellation-resistant quadratic calculation.',
         context:
-          'A calibration trace curves relative to a target line. The leading coefficient fixes the upward curvature, the linear coefficient tilts the trace, and the constant moves it vertically. Drag the constant offset and watch two crossings meet in a tangency before the trace rises clear of the target.',
-        question: 'When does a calibration trace cross its target level?',
+          'A calibration trace curves relative to a target line. The leading coefficient fixes the upward curvature, the linear coefficient tilts the trace, and the constant moves it vertically. Raise the constant offset and check the discriminant. With the initial curvature and tilt, two crossings merge into a tangency and then disappear.',
+        question: 'When does the calibration trace cross, touch or miss the target?',
         variables: [
           {
             key: 'constant',
@@ -181,6 +183,7 @@
           linear: -2,
           leading: 1
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'constant',
           from: -4,
@@ -194,7 +197,7 @@
             to: 0.25,
             focus: 'reference',
             title: 'Set the workshop rule',
-            body: 'A calibration trace curves relative to a target line. The leading coefficient fixes the upward curvature, the linear coefficient tilts the trace, and the constant moves it vertically. Drag the constant offset and watch two crossings meet in a tangency before the trace rises clear of the target.',
+            body: 'A calibration trace curves relative to a target line. The leading coefficient fixes the upward curvature, the linear coefficient tilts the trace, and the constant moves it vertically. Raise the constant offset and check the discriminant. With the initial curvature and tilt, two crossings merge into a tangency and then disappear.',
             formula: 'ax² + bx + c = 0; D = b² − 4ac',
             focusLabel: 'The declared model',
             focusDescription:
@@ -229,10 +232,10 @@
             from: 0.75,
             to: 1.0,
             focus: 'output',
-            title: 'Count the real crossings',
+            title: 'Count the distinct real roots',
             body: 'The current real-root case is: {{rootStatus}}.',
             formula: 'N = {{output}}; roots: {{rootLabel}}',
-            focusLabel: 'Count the real crossings',
+            focusLabel: 'Count the distinct real roots',
             focusDescription:
               'The discriminant separates two distinct real crossings, one double root and no real roots. The model classifies its exact represented inputs, then evaluates root positions numerically using a cancellation-resistant quadratic calculation.'
           }
@@ -252,7 +255,7 @@
           },
           {
             role: 'output',
-            label: 'Count the real crossings',
+            label: 'Count the distinct real roots',
             template: 'N = {{output}}; roots: {{rootLabel}}',
             description: 'The current real-root case is: {{rootStatus}}.'
           }
@@ -261,7 +264,8 @@
           'The leading coefficient is between 0.5 and 2; the other coefficients lie between −4 and 4. Only real solutions are drawn. A double root is one distinct real solution. Exact binary-input discriminant sign is separate from approximate root positions; unresolved numerical distinctions report a precision failure. The fixed drawing window can crop a root.'
         ],
         sourceRefs: ['source:algebra-extension:quadratic'],
-        conclusion: 'The trace crosses zero at −1 and 3.'
+        conclusionTemplate:
+          '{{rootStatus}}. A positive discriminant gives two crossings, zero gives one point of contact, and a negative value gives no real roots.'
       },
       {
         id: 'story:algebra-extension:linear-programming',
@@ -314,6 +318,7 @@
           rateX: 3,
           rateY: 2
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'budget',
           from: 0,
@@ -396,8 +401,8 @@
           'The quantities are continuous litres, not indivisible cans. The fixed capacities are four and three litres; total base ranges from zero to seven litres. Rates range from −3 to 5 credits per litre. The feasible set always contains the origin and is bounded. This two-variable family does not implement arbitrary constraints, integer programming, infeasibility or unboundedness.'
         ],
         sourceRefs: ['source:algebra-extension:lp'],
-        conclusion:
-          'Four litres of the first blend and one of the second contribute fourteen credits.'
+        conclusionTemplate:
+          'One best mixture uses {{bestX}} L of the first blend and {{bestY}} L of the second for about {{output}} credits.'
       }
     ],
     quantities: {
@@ -681,7 +686,7 @@
           },
           {
             focus: 'output',
-            label: 'Count the real crossings',
+            label: 'Count the distinct real roots',
             description:
               'The discriminant separates two distinct real crossings, one double root and no real roots. The model classifies its exact represented inputs, then evaluates root positions numerically using a cancellation-resistant quadratic calculation.'
           }

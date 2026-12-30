@@ -8,6 +8,8 @@
   const specs = {
     'platonic-solids': {
       title: 'How can five different display frames keep the same Euler count?',
+      conclusionTemplate:
+        'For the {{name}}, {{vertexCount}} corners minus {{edgeCount}} edges plus {{faceCount}} faces gives {{euler}}. The counts change from frame to frame, yet this total stays the same.',
       unit: 'faces',
       context:
         'A model maker chooses a regular convex display frame. Count its corners, connecting edges and polygon faces while the actual edge skeleton changes.',
@@ -53,6 +55,8 @@
     },
     tessellation: {
       title: 'Which regular tile corners meet without a gap or overlap?',
+      conclusionTemplate:
+        'The gap is about {{output}}°. A negative gap means overlap. Six triangles, four squares or three hexagons give exactly zero gap.',
       unit: '°',
       context:
         'A floor designer brings q equal corners from regular n-sided tiles to one point. Follow each interior angle into the full turn, then compare the three regular plane tilings.',
@@ -109,6 +113,8 @@
     },
     'perspective-projection': {
       title: 'Why does the same display marker look smaller farther away?',
+      conclusionTemplate:
+        'At depth {{depth}} m the image is about {{output}} m wide. Doubling the depth halves the image width while the real marker stays the same size.',
       unit: 'm',
       context:
         'A photographer moves a straight display marker away from a pinhole. Its real width W stays measured in metres; its projection onto a fixed virtual image plane shrinks as depth z increases.',
@@ -173,6 +179,8 @@
     },
     'sphere-packing': {
       title: 'How much of a repeating bead cell is actually solid?',
+      conclusionTemplate:
+        '{{packingName}} packing fills about {{fraction}} of the cell. Changing the bead radius scales both the solid volume and the cell volume by the same factor.',
       unit: 'fraction',
       context:
         'A materials model repeats one cube of equal solid beads. Compare corner-only simple cubic packing with face-centered cubic packing, accounting for the bead pieces shared by neighboring cubes.',
@@ -401,6 +409,7 @@
       context: spec.context,
       variables: spec.variables,
       parameters: spec.parameters,
+      goal: { kind: 'exploration' },
       timeline: {
         key: spec.variables[0].key,
         from: spec.variables[0].min,
@@ -434,7 +443,8 @@
       calculation,
       assumptions: spec.assumptions,
       sourceRefs: spec.sourceRefs,
-      conclusion: spec.summary
+      conclusion: spec.summary,
+      conclusionTemplate: spec.conclusionTemplate
     };
   });
   const quantities = Object.fromEntries(

@@ -197,7 +197,7 @@
       "result": {
         "conclusion": "Excited-state probability ≈0.5; U≈0.5ε."
       },
-      "interpretation": "The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.",
+      "interpretation": "Both levels are equally likely in this limit. The mean energy is halfway between 0 and ε.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Excited-state probability ≈0.5; U≈0.5ε."
@@ -242,7 +242,7 @@
       "result": {
         "conclusion": "Excited-state probability ≈0.377541; U≈0.377541ε."
       },
-      "interpretation": "The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.",
+      "interpretation": "The upper level is occupied about 38% of the time in this model. Its energy ε contributes that fraction of ε to the mean.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Excited-state probability ≈0.377541; U≈0.377541ε."
@@ -287,7 +287,7 @@
       "result": {
         "conclusion": "Excited-state probability ≈0.268941; U≈0.268941ε."
       },
-      "interpretation": "The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.",
+      "interpretation": "Increasing the ratio from 0.5 to 1 makes the upper level less likely, lowering the mean energy from about 0.378ε to 0.269ε.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Excited-state probability ≈0.268941; U≈0.268941ε."
@@ -636,14 +636,14 @@
   "applications": [
     {
       "context": "Thermal energy ratio βε=0",
-      "mapping": "The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.",
+      "mapping": "Both levels are equally likely in this limit. The mean energy is halfway between 0 and ε.",
       "limitations": "The toy microscopic spectrum is not a real-material model. Shannon entropy is dimensionless or measured in information units, whereas thermodynamic entropy includes a physical entropy scale.",
       "evidence_kind": "constructed_example",
       "example_ref": "math:example:statistical-mechanics:case-1"
     },
     {
       "context": "Thermal energy ratio βε=0.5",
-      "mapping": "The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.",
+      "mapping": "The upper level is occupied about 38% of the time in this model. Its energy ε contributes that fraction of ε to the mean.",
       "limitations": "The toy microscopic spectrum is not a real-material model. Shannon entropy is dimensionless or measured in information units, whereas thermodynamic entropy includes a physical entropy scale.",
       "evidence_kind": "constructed_example",
       "example_ref": "math:example:statistical-mechanics:case-2"

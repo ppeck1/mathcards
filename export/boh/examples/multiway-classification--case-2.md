@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:multiway-classification:case-2", "id": "math:example:multiway-classification:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:multiway-classification", "example_id": "math:example:multiway-classification:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "8734da5645451036bf7d1cffc867fceaabada5631d8966639043196a957dbe61"}, "purpose": "How do crossed category labels become cells and margins?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "8734da5645451036bf7d1cffc867fceaabada5631d8966639043196a957dbe61", "status": "draft", "title": "Read a column margin", "topics": ["mathematics", "experimental-design", "multiway classification"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:multiway-classification:case-2", "id": "math:example:multiway-classification:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:multiway-classification", "example_id": "math:example:multiway-classification:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "c89fd1c60883e28095ec02089e21aba41be0ee5f1e89ed976439f8da877b29a6"}, "purpose": "How do crossed category labels become cells and margins?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "c89fd1c60883e28095ec02089e21aba41be0ee5f1e89ed976439f8da877b29a6", "status": "draft", "title": "Read a column margin", "topics": ["mathematics", "experimental-design", "multiway classification"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Read a column margin
@@ -8,7 +8,7 @@ Parent card: math:concept:multiway-classification; revision 0.1.0-draft. Origina
 
 Definition unit math:concept:multiway-classification; revision 0.1.0-draft. Setting: A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation. Expression: $n_{i+}=\sum_jn_{ij},\qquad n_{+j}=\sum_in_{ij},\qquad n=\sum_i\sum_jn_{ij}$. Conditions required for a defined value (a case may test their violation): Each observed unit occupies one mutually exclusive row-column cell. Counts are nonnegative integers; proportions use a positive grand or relevant conditional total. Expected-count multiplication in the final example additionally assumes an independence reference model. Scope: Descriptive table sums do not establish independent observations, factor effects or an appropriate multiway statistical test.
 
-Case unit math:example:multiway-classification:case-2. Setting: A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation. Inputs: {"description": "Same rows A=(2,1,1), B=(1,2,3); focus on class 3."}. Result: {"conclusion": "Class-3 share 0.4."}. Limits: Descriptive table sums do not establish independent observations, factor effects or an appropriate multiway statistical test.
+Case unit math:example:multiway-classification:case-2. Setting: A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation. Inputs: {"description": "Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Find the share in class 3."}. Result: {"conclusion": "Class-3 share 0.4."}. Limits: Descriptive table sums do not establish independent observations, factor effects or an appropriate multiway statistical test.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:multiway-classification:case-2. Setting: A fictional inve
 - question: Read a column margin
 - setting: A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation.
 - assumptions:
-  - Use exactly the stated case givens: Same rows A=(2,1,1), B=(1,2,3); focus on class 3.
+  - Use exactly the stated case givens: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Find the share in class 3.
 - inputs:
-  - description: Same rows A=(2,1,1), B=(1,2,3); focus on class 3.
+  - description: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Find the share in class 3.
 - steps:
   - Item:
     - index: 1

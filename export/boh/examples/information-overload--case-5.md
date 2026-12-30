@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:information-overload:case-5", "id": "math:example:information-overload:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:information-overload", "example_id": "math:example:information-overload:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "88a0c9c7af4298794e04ef8602431d59a20f1a78660da019243c6b96f6e76612"}, "purpose": "When does an incoming stream outgrow a declared processing capacity?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "88a0c9c7af4298794e04ef8602431d59a20f1a78660da019243c6b96f6e76612", "status": "draft", "title": "Prioritize a queue", "topics": ["mathematics", "information", "information overload"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:information-overload:case-5", "id": "math:example:information-overload:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:information-overload", "example_id": "math:example:information-overload:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "a27eb130cae9c4d5964321cd6270ecff64081e71ef55eadb811e175e033f6d92"}, "purpose": "When does an incoming stream outgrow a declared processing capacity?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "a27eb130cae9c4d5964321cd6270ecff64081e71ef55eadb811e175e033f6d92", "status": "draft", "title": "Prioritize a queue", "topics": ["mathematics", "information", "information overload"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Prioritize a queue
@@ -8,7 +8,7 @@ Parent card: math:concept:information-overload; revision 0.1.0-draft. Original w
 
 Definition unit math:concept:information-overload; revision 0.1.0-draft. Setting: A reading desk receives article requests each day. Track arrivals and completed requests into a backlog, then compare reducing duplicates with merely increasing the display density. Expression: $B_{t+1}=\max(0,B_t+A_t-D_t)$. Conditions required for a defined value (a case may test their violation): Items are treated as interchangeable units of work. Capacity cannot process more items than are available; the maximum prevents a negative queue. The recurrence is a workflow model, not an empirical law of human attention. Scope: No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.
 
-Case unit math:example:information-overload:case-5. Setting: A reading desk receives article requests each day. Track arrivals and completed requests into a backlog, then compare reducing duplicates with merely increasing the display density. Inputs: {"description": "Six items arrive; capacity3; a rule selects three urgent-tagged items."}. Result: {"conclusion": "Backlog3 under both FIFO and priority selection."}. Limits: No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.
+Case unit math:example:information-overload:case-5. Setting: A reading desk receives article requests each day. Track arrivals and completed requests into a backlog, then compare reducing duplicates with merely increasing the display density. Inputs: {"description": "Six items arrive; capacity3; a rule selects three urgent-tagged items."}. Result: {"conclusion": "Backlog 3 under both FIFO and priority selection."}. Limits: No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.
 
 ## Complete worked case
 
@@ -31,11 +31,11 @@ Case unit math:example:information-overload:case-5. Setting: A reading desk rece
     - expression: Which three remain depends on the priority rule
     - reason: A queue size alone omits content.
 - result:
-  - conclusion: Backlog3 under both FIFO and priority selection.
+  - conclusion: Backlog 3 under both FIFO and priority selection.
 - interpretation: An improved workflow needs a purpose and selection criteria, not only a smaller number.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Backlog3 under both FIFO and priority selection.
+  - expected: Backlog 3 under both FIFO and priority selection.
 - limits: No cognitive capacity, clinical threshold, or psychological effect is quantified. The simple queue omits variable task size, deadlines, errors, and whether an item matters to a reader.
 - preset: null
 - provenance:

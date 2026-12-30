@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:hippocampus:case-2", "id": "math:example:hippocampus:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:hippocampus", "example_id": "math:example:hippocampus:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "89219195f762d2f6aa96b774f7febdb6534062fe7da829ef7ea9c026a7f25384"}, "purpose": "What does a partial cue reveal about a remembered episode?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "89219195f762d2f6aa96b774f7febdb6534062fe7da829ef7ea9c026a7f25384", "status": "draft", "title": "A shared location", "topics": ["mathematics", "computational-neuroscience", "hippocampus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:hippocampus:case-2", "id": "math:example:hippocampus:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:hippocampus", "example_id": "math:example:hippocampus:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "412d330e197927cbb6d9cfcb7301ece73ee32dd7569c2ed60cfd511bb3381818"}, "purpose": "What does a partial cue reveal about a remembered episode?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "412d330e197927cbb6d9cfcb7301ece73ee32dd7569c2ed60cfd511bb3381818", "status": "draft", "title": "A shared location", "topics": ["mathematics", "computational-neuroscience", "hippocampus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A shared location
@@ -8,7 +8,7 @@ Parent card: math:concept:hippocampus; revision 0.1.0-draft. Original worked dra
 
 Definition unit math:concept:hippocampus; revision 0.1.0-draft. Setting: A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied. Expression: $\mathrm{cue\ score}(q,e)=q^{\mathsf T}e$. Conditions required for a defined value (a case may test their violation): The score is an illustrative retrieval rule chosen for the journal. EpisodeA=(1,1,0) and episodeB=(1,0,1) use the same coordinate meanings. A score is evidence within this toy rule, not a memory diagnosis. Scope: The lesson does not model hippocampal cells, anatomy, plasticity, disease, or treatment. General memory and spatial associations need original-source review; the toy score is not claimed as a biological theory.
 
-Case unit math:example:hippocampus:case-2. Setting: A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied. Inputs: {"description": "Same entries; harbor cue (1,0,0)."}. Result: {"conclusion": "The scores tie."}. Limits: The lesson does not model hippocampal cells, anatomy, plasticity, disease, or treatment. General memory and spatial associations need original-source review; the toy score is not claimed as a biological theory.
+Case unit math:example:hippocampus:case-2. Setting: A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied. Inputs: {"description": "In harbor, rain, music order, A = (1, 1, 0) and B = (1, 0, 1). The harbor cue is (1, 0, 0)."}. Result: {"conclusion": "The scores tie."}. Limits: The lesson does not model hippocampal cells, anatomy, plasticity, disease, or treatment. General memory and spatial associations need original-source review; the toy score is not claimed as a biological theory.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:hippocampus:case-2. Setting: A toy travel journal represe
 - question: A shared location
 - setting: A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied.
 - assumptions:
-  - Use exactly the stated case givens: Same entries; harbor cue (1,0,0).
+  - Use exactly the stated case givens: In harbor, rain, music order, A = (1, 1, 0) and B = (1, 0, 1). The harbor cue is (1, 0, 0).
 - inputs:
-  - description: Same entries; harbor cue (1,0,0).
+  - description: In harbor, rain, music order, A = (1, 1, 0) and B = (1, 0, 1). The harbor cue is (1, 0, 0).
 - steps:
   - Item:
     - index: 1

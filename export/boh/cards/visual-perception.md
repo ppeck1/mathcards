@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:visual-perception", "id": "math:concept:visual-perception", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:visual-perception", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f76b2a7ad0e85be812c870ee1bc7169b227b594b20b5205f2c0d597224c02260"}, "purpose": "Which visual distinctions survive a chosen feature summary?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f76b2a7ad0e85be812c870ee1bc7169b227b594b20b5205f2c0d597224c02260", "status": "draft", "title": "Visual perception", "topics": ["mathematics", "computational-neuroscience", "visual perception"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:visual-perception", "id": "math:concept:visual-perception", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:visual-perception", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "cc9fc5b201db6c35588d9d7d5739248aed159e220e67f1656cfe825e62e49ff6"}, "purpose": "Which visual distinctions survive a chosen feature summary?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "cc9fc5b201db6c35588d9d7d5739248aed159e220e67f1656cfe825e62e49ff6", "status": "draft", "title": "Visual perception", "topics": ["mathematics", "computational-neuroscience", "visual perception"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Visual perception
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:visual-perception; revision 0.1.0-draft. Setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar. Expression: $d=x_L-x_R,\qquad b=\frac{x_L+x_R}{2}$. Conditions required for a defined value (a case may test their violation): Brightness values are declared scalar image measurements in common units. The difference and mean are hand-chosen features. No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred. Scope: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
+Definition unit math:concept:visual-perception; revision 0.1.0-draft. Setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed. Expression: $d=x_L-x_R,\qquad b=\frac{x_L+x_R}{2}$. Conditions required for a defined value (a case may test their violation): Brightness values are declared scalar image measurements in common units. The difference and mean are hand-chosen features. No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred. Scope: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Visual perception involves interpreting structured observations rather than mere
 
 ## Definition
 
-- setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.
+- setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.
 - formal latex: d=x_L-x_R,\qquad b=\frac{x_L+x_R}{2}
 - signature:
   - d: signed local brightness difference in the toy image
@@ -186,7 +186,7 @@ Visual perception involves interpreting structured observations rather than mere
   - title: A left-bright edge
   - role: original_guided_example
   - question: A left-bright edge
-  - setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.
+  - setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.
   - assumptions:
     - Use exactly the stated case givens: Left3,right1.
   - inputs:
@@ -201,11 +201,11 @@ Visual perception involves interpreting structured observations rather than mere
       - expression: b=(3+1)/2=2
       - reason: Average both values.
   - result:
-    - conclusion: Difference2,mean2.
+    - conclusion: Difference 2, mean 2.
   - interpretation: The features describe different properties of the same pair.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Difference2,mean2.
+    - expected: Difference 2, mean 2.
   - limits: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
   - preset: null
   - provenance:
@@ -222,11 +222,11 @@ Visual perception involves interpreting structured observations rather than mere
   - title: Add the same offset
   - role: original_guided_example
   - question: Add the same offset
-  - setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.
+  - setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.
   - assumptions:
-    - Use exactly the stated case givens: Left8,right6, obtained by adding5 to each previous patch.
+    - Use exactly the stated case givens: Left and right brightness start at 3 and 1. Add 5 to both, giving 8 and 6.
   - inputs:
-    - description: Left8,right6, obtained by adding5 to each previous patch.
+    - description: Left and right brightness start at 3 and 1. Add 5 to both, giving 8 and 6.
   - steps:
     - Item:
       - index: 1
@@ -258,7 +258,7 @@ Visual perception involves interpreting structured observations rather than mere
   - title: Reverse the order
   - role: original_guided_example
   - question: Reverse the order
-  - setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.
+  - setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.
   - assumptions:
     - Use exactly the stated case givens: Left1,right3.
   - inputs:
@@ -273,11 +273,11 @@ Visual perception involves interpreting structured observations rather than mere
       - expression: b=(1+3)/2=2
       - reason: The mean remains the same.
   - result:
-    - conclusion: Difference−2,mean2.
+    - conclusion: Difference−2, mean 2.
   - interpretation: A mean alone cannot identify edge orientation.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Difference−2,mean2.
+    - expected: Difference−2, mean 2.
   - limits: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
   - preset: null
   - provenance:
@@ -294,7 +294,7 @@ Visual perception involves interpreting structured observations rather than mere
   - title: Uniform brightness
   - role: original_guided_example
   - question: Uniform brightness
-  - setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.
+  - setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.
   - assumptions:
     - Use exactly the stated case givens: Left4,right4.
   - inputs:
@@ -309,11 +309,11 @@ Visual perception involves interpreting structured observations rather than mere
       - expression: b=(4+4)/2=4
       - reason: Their average remains bright.
   - result:
-    - conclusion: Difference0,mean4.
+    - conclusion: Difference 0, mean 4.
   - interpretation: No detected edge in this feature does not mean a dark image.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Difference0,mean4.
+    - expected: Difference 0, mean 4.
   - limits: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
   - preset: null
   - provenance:
@@ -330,7 +330,7 @@ Visual perception involves interpreting structured observations rather than mere
   - title: Magnitude loses direction
   - role: original_guided_example
   - question: Magnitude loses direction
-  - setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.
+  - setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.
   - assumptions:
     - Use exactly the stated case givens: Compare pairs (3,1) and (1,3).
   - inputs:

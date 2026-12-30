@@ -1,41 +1,41 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:stereo-vision:case-5", "id": "math:example:stereo-vision:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:stereo-vision", "example_id": "math:example:stereo-vision:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "212cea2672a450b75fdb85c47e41819ef36ab49e20d34078feee2e041a674195"}, "purpose": "Why does a smaller disparity suggest a more distant point?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "212cea2672a450b75fdb85c47e41819ef36ab49e20d34078feee2e041a674195", "status": "draft", "title": "An incorrect match", "topics": ["mathematics", "computational-neuroscience", "stereo vision"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:stereo-vision:case-5", "id": "math:example:stereo-vision:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:stereo-vision", "example_id": "math:example:stereo-vision:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "406ec7d521dfc4ad58b5a51ca98c2786e0336e775fdd5bbc95cffd4daf067253"}, "purpose": "How does the gap between two images reveal depth?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "406ec7d521dfc4ad58b5a51ca98c2786e0336e775fdd5bbc95cffd4daf067253", "status": "draft", "title": "An incorrect match", "topics": ["mathematics", "computational-neuroscience", "stereo vision"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # An incorrect match
 
 Parent card: math:concept:stereo-vision; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:stereo-vision; revision 0.1.0-draft. Setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar. Expression: $Z=\frac{fB}{d}$. Conditions required for a defined value (a case may test their violation): The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive. Scope: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+Definition unit math:concept:stereo-vision; revision 0.1.0-draft. Setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart. Expression: $Z=\frac{fB}{d}$. Conditions required for a defined value (a case may test their violation): The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive. Scope: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
 
-Case unit math:example:stereo-vision:case-5. Setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar. Inputs: {"description": "Image positions yield d=1 but depict different objects."}. Result: {"conclusion": "The computed number is not a supported depth estimate."}. Limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+Case unit math:example:stereo-vision:case-5. Setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart. Inputs: {"description": "With f = 2 and B = 3, two different markers appear one image unit apart."}. Result: {"conclusion": "No supported depth estimate."}. Limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
 
 ## Complete worked case
 
 - id: math:example:stereo-vision:case-5
 - title: An incorrect match
 - role: original_guided_example
-- question: An incorrect match
-- setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+- question: Can a plausible gap give the wrong answer?
+- setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart.
 - assumptions:
-  - Use exactly the stated case givens: Image positions yield d=1 but depict different objects.
+  - Use exactly the stated case givens: With f = 2 and B = 3, two different markers appear one image unit apart.
 - inputs:
-  - description: Image positions yield d=1 but depict different objects.
+  - description: With f = 2 and B = 3, two different markers appear one image unit apart.
 - steps:
   - Item:
     - index: 1
-    - expression: The algebra would return Z=6
-    - reason: The numerical inputs fit the expression.
+    - expression: fB = 2 × 3 = 6
+    - reason: The calibration is known, but the circle and square are different markers.
   - Item:
     - index: 2
-    - expression: The correspondence condition fails
-    - reason: The two rays are not justified as images of the same point.
+    - expression: 6 / 1 = 6
+    - reason: The arithmetic gives 6. The gap compares different objects, so it is not a disparity for either marker.
 - result:
-  - conclusion: The computed number is not a supported depth estimate.
-- interpretation: Checking a model’s input meaning comes before interpreting its output.
+  - conclusion: No supported depth estimate.
+- interpretation: The two images must depict the same point. The number 6 cannot locate either of these markers.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: The computed number is not a supported depth estimate.
+  - expected: No supported depth estimate.
 - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
 - preset: null
 - provenance:

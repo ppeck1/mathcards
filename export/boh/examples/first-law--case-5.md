@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:first-law:case-5", "id": "math:example:first-law:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:first-law", "example_id": "math:example:first-law:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "a08abcf6750e9f822ec23fbe0ad4770f752639b0659d98afa8a09a8949bcd42c"}, "purpose": "How does a signed transfer ledger account for the change in stored energy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "a08abcf6750e9f822ec23fbe0ad4770f752639b0659d98afa8a09a8949bcd42c", "status": "draft", "title": "Reject an inconsistent ledger", "topics": ["mathematics", "thermodynamics", "first law"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:first-law:case-5", "id": "math:example:first-law:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:first-law", "example_id": "math:example:first-law:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e957a89f2356250171c9f361ce918fcff7d4acdc0bf98c5653c1aa1c58bb2712"}, "purpose": "How does a signed transfer ledger account for the change in stored energy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e957a89f2356250171c9f361ce918fcff7d4acdc0bf98c5653c1aa1c58bb2712", "status": "draft", "title": "Reject an inconsistent ledger", "topics": ["mathematics", "thermodynamics", "first law"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Reject an inconsistent ledger
@@ -8,7 +8,7 @@ Parent card: math:concept:first-law; revision 0.1.0-draft. Original worked draft
 
 Definition unit math:concept:first-law; revision 0.1.0-draft. Setting: A fictional closed-system ledger follows signed heat and work entries into an internal-energy change, then solves a missing entry and rejects an inconsistent total. Expression: $\Delta U=Q-W_{\mathrm{out}}$. Conditions required for a defined value (a case may test their violation): Closed system with no mass crossing the boundary. Kinetic and gravitational potential changes are neglected or separately excluded from this internal-energy ledger. All relevant work modes are included in Wout. Scope: An energy balance is necessary but does not by itself establish second-law feasibility, temperature change, reaction rate or a real device operating condition.
 
-Case unit math:example:first-law:case-5. Setting: A fictional closed-system ledger follows signed heat and work entries into an internal-energy change, then solves a missing entry and rejects an inconsistent total. Inputs: {"description": "Proposed Q=30 J, Wout=10 J and ΔU=25 J for the same reduced closed-system balance."}. Result: {"conclusion": "The ledger is incomplete or inconsistent by 5 J."}. Limits: An energy balance is necessary but does not by itself establish second-law feasibility, temperature change, reaction rate or a real device operating condition.
+Case unit math:example:first-law:case-5. Setting: A fictional closed-system ledger follows signed heat and work entries into an internal-energy change, then solves a missing entry and rejects an inconsistent total. Inputs: {"description": "A closed system takes in 30 J of heat, does 10 J of work and reports ΔU = 25 J. Neglect kinetic and potential energy changes."}. Result: {"conclusion": "The ledger is incomplete or inconsistent by 5 J."}. Limits: An energy balance is necessary but does not by itself establish second-law feasibility, temperature change, reaction rate or a real device operating condition.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:first-law:case-5. Setting: A fictional closed-system ledg
 - question: Reject an inconsistent ledger
 - setting: A fictional closed-system ledger follows signed heat and work entries into an internal-energy change, then solves a missing entry and rejects an inconsistent total.
 - assumptions:
-  - Use exactly the stated case givens: Proposed Q=30 J, Wout=10 J and ΔU=25 J for the same reduced closed-system balance.
+  - Use exactly the stated case givens: A closed system takes in 30 J of heat, does 10 J of work and reports ΔU = 25 J. Neglect kinetic and potential energy changes.
 - inputs:
-  - description: Proposed Q=30 J, Wout=10 J and ΔU=25 J for the same reduced closed-system balance.
+  - description: A closed system takes in 30 J of heat, does 10 J of work and reports ΔU = 25 J. Neglect kinetic and potential energy changes.
 - steps:
   - Item:
     - index: 1

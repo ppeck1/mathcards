@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:stereo-vision", "id": "math:concept:stereo-vision", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:stereo-vision", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "212cea2672a450b75fdb85c47e41819ef36ab49e20d34078feee2e041a674195"}, "purpose": "Why does a smaller disparity suggest a more distant point?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "212cea2672a450b75fdb85c47e41819ef36ab49e20d34078feee2e041a674195", "status": "draft", "title": "Stereo vision", "topics": ["mathematics", "computational-neuroscience", "stereo vision"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:stereo-vision", "id": "math:concept:stereo-vision", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:stereo-vision", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "406ec7d521dfc4ad58b5a51ca98c2786e0336e775fdd5bbc95cffd4daf067253"}, "purpose": "How does the gap between two images reveal depth?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "406ec7d521dfc4ad58b5a51ca98c2786e0336e775fdd5bbc95cffd4daf067253", "status": "draft", "title": "Stereo vision", "topics": ["mathematics", "computational-neuroscience", "stereo vision"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Stereo vision
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:stereo-vision; revision 0.1.0-draft. Setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar. Expression: $Z=\frac{fB}{d}$. Conditions required for a defined value (a case may test their violation): The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive. Scope: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
+Definition unit math:concept:stereo-vision; revision 0.1.0-draft. Setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart. Expression: $Z=\frac{fB}{d}$. Conditions required for a defined value (a case may test their violation): The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive. Scope: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
 
 ## Schema Version
 
@@ -66,7 +66,7 @@ Local author-derived definitions, scenarios and examples. The user-supplied inve
 
 ## Purpose
 
-Why does a smaller disparity suggest a more distant point?
+How does the gap between two images reveal depth?
 
 ## Meaning
 
@@ -84,7 +84,7 @@ Stereo geometry compares corresponding image points from two viewpoints. In an i
 
 ## Definition
 
-- setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+- setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart.
 - formal latex: Z=\frac{fB}{d}
 - signature:
   - Z: depth from the camera reference plane
@@ -159,17 +159,17 @@ Stereo geometry compares corresponding image points from two viewpoints. In an i
 ## Properties
 
 - Item:
-  - claim: Correspondence identifies two images of one point.
+  - claim: Find the same marker in both views and measure the horizontal gap.
   - status: author-derived guided explanation; review pending
   - conditions: The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive.
   - derivation: d=u_L-u_R
 - Item:
-  - claim: Focal length and baseline establish a depth scale.
+  - claim: Multiply the focal length by the distance between the cameras and divide by the disparity.
   - status: author-derived guided explanation; review pending
   - conditions: The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive.
   - derivation: fB
 - Item:
-  - claim: Divide the scale by the matched disparity.
+  - claim: With the same cameras and a correct match, halving a positive disparity doubles the depth.
   - status: author-derived guided explanation; review pending
   - conditions: The two ideal pinhole cameras are calibrated and rectified. Both image points correspond to the same physical point. Disparity is positive; focal length and baseline are positive.
   - derivation: Z=fB/d
@@ -180,27 +180,27 @@ Stereo geometry compares corresponding image points from two viewpoints. In an i
   - id: math:example:stereo-vision:case-1
   - title: A first depth
   - role: original_guided_example
-  - question: A first depth
-  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - question: What depth gives a gap of one image unit?
+  - setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart.
   - assumptions:
-    - Use exactly the stated case givens: f=2 image units, B=3 length units, d=1 image unit.
+    - Use exactly the stated case givens: Focal length f = 2 image units, camera spacing B = 3 length units and disparity d = 1 image unit.
   - inputs:
-    - description: f=2 image units, B=3 length units, d=1 image unit.
+    - description: Focal length f = 2 image units, camera spacing B = 3 length units and disparity d = 1 image unit.
   - steps:
     - Item:
       - index: 1
-      - expression: fB=2×3=6
-      - reason: Combine calibration values.
+      - expression: fB = 2 × 3 = 6
+      - reason: Match the same marker in both views. The product of focal length and camera spacing sets the depth scale.
     - Item:
       - index: 2
-      - expression: Z=6/1=6
-      - reason: Divide by the matched disparity.
+      - expression: Z = 6 / 1 = 6
+      - reason: Divide the scale by the gap of one image unit.
   - result:
-    - conclusion: Depth6 length units.
-  - interpretation: Calibration ties image separation to physical depth.
+    - conclusion: Depth = 6 length units.
+  - interpretation: A gap of 1 gives a depth of 6. With the cameras fixed, a smaller gap puts the marker farther away.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Depth6 length units.
+    - expected: Depth = 6 length units.
   - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
   - preset: null
   - provenance:
@@ -216,27 +216,27 @@ Stereo geometry compares corresponding image points from two viewpoints. In an i
   - id: math:example:stereo-vision:case-2
   - title: Double disparity
   - role: original_guided_example
-  - question: Double disparity
-  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - question: If the image gap doubles, does the depth double too?
+  - setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart.
   - assumptions:
-    - Use exactly the stated case givens: Same calibration; d=2.
+    - Use exactly the stated case givens: Keep f = 2 and B = 3. The same marker now has disparity d = 2 image units.
   - inputs:
-    - description: Same calibration; d=2.
+    - description: Keep f = 2 and B = 3. The same marker now has disparity d = 2 image units.
   - steps:
     - Item:
       - index: 1
-      - expression: fB=6
-      - reason: The camera setup is unchanged.
+      - expression: fB = 2 × 3 = 6
+      - reason: The matched images are twice as far apart. The camera spacing and focal length stay fixed.
     - Item:
       - index: 2
-      - expression: Z=6/2=3
-      - reason: A larger separation gives a smaller depth.
+      - expression: Z = 6 / 2 = 3
+      - reason: The same scale is divided by a gap twice as large.
   - result:
-    - conclusion: Depth3.
-  - interpretation: In this geometry, doubling disparity halves depth.
+    - conclusion: Depth = 3 length units.
+  - interpretation: Doubling the disparity from 1 to 2 halves the depth from 6 to 3.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Depth3.
+    - expected: Depth = 3 length units.
   - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
   - preset: null
   - provenance:
@@ -252,27 +252,27 @@ Stereo geometry compares corresponding image points from two viewpoints. In an i
   - id: math:example:stereo-vision:case-3
   - title: Wider baseline
   - role: original_guided_example
-  - question: Wider baseline
-  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - question: What if the cameras move twice as far apart and the gap stays at 1?
+  - setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart.
   - assumptions:
-    - Use exactly the stated case givens: f=2,B=6,d=1.
+    - Use exactly the stated case givens: Focal length f = 2, camera spacing B = 6 and disparity d = 1.
   - inputs:
-    - description: f=2,B=6,d=1.
+    - description: Focal length f = 2, camera spacing B = 6 and disparity d = 1.
   - steps:
     - Item:
       - index: 1
-      - expression: fB=12
-      - reason: The declared baseline doubles.
+      - expression: fB = 2 × 6 = 12
+      - reason: The distance between the cameras, called the baseline, doubles from 3 to 6.
     - Item:
       - index: 2
-      - expression: Z=12/1=12
-      - reason: Keep the observed disparity fixed for this comparison.
+      - expression: Z = 12 / 1 = 12
+      - reason: Divide the larger scale by the same one-unit gap.
   - result:
-    - conclusion: Depth12.
-  - interpretation: Disparity has no standalone depth meaning without camera calibration.
+    - conclusion: Depth = 12 length units.
+  - interpretation: The same image gap now corresponds to twice the depth. Comparing gaps alone only works when the calibration stays fixed.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Depth12.
+    - expected: Depth = 12 length units.
   - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
   - preset: null
   - provenance:
@@ -288,27 +288,27 @@ Stereo geometry compares corresponding image points from two viewpoints. In an i
   - id: math:example:stereo-vision:case-4
   - title: Zero disparity
   - role: original_guided_example
-  - question: Zero disparity
-  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - question: Can we find a finite depth if the image positions line up?
+  - setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart.
   - assumptions:
-    - Use exactly the stated case givens: f=2,B=3,d=0.
+    - Use exactly the stated case givens: Focal length f = 2 and camera spacing B = 3. The two positions coincide, so d = 0.
   - inputs:
-    - description: f=2,B=3,d=0.
+    - description: Focal length f = 2 and camera spacing B = 3. The two positions coincide, so d = 0.
   - steps:
     - Item:
       - index: 1
-      - expression: fB=6
-      - reason: The calibration remains finite.
+      - expression: fB = 2 × 3 = 6
+      - reason: The calibrated scale is still 6, but the two views show no horizontal gap.
     - Item:
       - index: 2
-      - expression: 6/0 is undefined
-      - reason: The finite-depth formula cannot divide by zero.
+      - expression: 6 / 0
+      - reason: Division by zero is undefined. The finite-depth rule needs a positive gap.
   - result:
-    - conclusion: No finite depth from this formula.
-  - interpretation: The limiting ideal geometry does not justify a measured finite distance.
+    - conclusion: No finite depth.
+  - interpretation: As a positive gap approaches zero, the calculated depth grows without bound. A zero gap gives no finite distance.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: No finite depth from this formula.
+    - expected: No finite depth.
   - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
   - preset: null
   - provenance:
@@ -324,27 +324,27 @@ Stereo geometry compares corresponding image points from two viewpoints. In an i
   - id: math:example:stereo-vision:case-5
   - title: An incorrect match
   - role: original_guided_example
-  - question: An incorrect match
-  - setting: Two aligned toy cameras view the same marker. Move the marker’s matching image positions and follow their separation into a depth bar.
+  - question: Can a plausible gap give the wrong answer?
+  - setting: Two cameras look at one marker. The horizontal gap between its two image positions is called disparity. Compare the first two examples with the cameras fixed, then see what changes when the cameras move apart.
   - assumptions:
-    - Use exactly the stated case givens: Image positions yield d=1 but depict different objects.
+    - Use exactly the stated case givens: With f = 2 and B = 3, two different markers appear one image unit apart.
   - inputs:
-    - description: Image positions yield d=1 but depict different objects.
+    - description: With f = 2 and B = 3, two different markers appear one image unit apart.
   - steps:
     - Item:
       - index: 1
-      - expression: The algebra would return Z=6
-      - reason: The numerical inputs fit the expression.
+      - expression: fB = 2 × 3 = 6
+      - reason: The calibration is known, but the circle and square are different markers.
     - Item:
       - index: 2
-      - expression: The correspondence condition fails
-      - reason: The two rays are not justified as images of the same point.
+      - expression: 6 / 1 = 6
+      - reason: The arithmetic gives 6. The gap compares different objects, so it is not a disparity for either marker.
   - result:
-    - conclusion: The computed number is not a supported depth estimate.
-  - interpretation: Checking a model’s input meaning comes before interpreting its output.
+    - conclusion: No supported depth estimate.
+  - interpretation: The two images must depict the same point. The number 6 cannot locate either of these markers.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: The computed number is not a supported depth estimate.
+    - expected: No supported depth estimate.
   - limits: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
   - preset: null
   - provenance:
@@ -557,7 +557,7 @@ Stereo geometry compares corresponding image points from two viewpoints. In an i
 ## Prompts
 
 - Item:
-  - prompt: Why does a smaller disparity suggest a more distant point?
+  - prompt: How does the gap between two images reveal depth?
   - answer: Stereo geometry compares corresponding image points from two viewpoints. In an ideal rectified pinhole setup, depth is focal length times baseline divided by disparity. The equation depends on calibration and correct correspondence; it is not a complete explanation of visual perception.
 - Item:
   - prompt: What does the stage control change?
@@ -567,13 +567,13 @@ Stereo geometry compares corresponding image points from two viewpoints. In an i
 
 - Item:
   - context: A first depth
-  - mapping: Calibration ties image separation to physical depth.
+  - mapping: A gap of 1 gives a depth of 6. With the cameras fixed, a smaller gap puts the marker farther away.
   - limitations: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
   - evidence kind: constructed_example
   - example ref: math:example:stereo-vision:case-1
 - Item:
   - context: Double disparity
-  - mapping: In this geometry, doubling disparity halves depth.
+  - mapping: Doubling the disparity from 1 to 2 halves the depth from 6 to 3.
   - limitations: Occlusion, lens distortion, noisy calibration, and correspondence uncertainty are omitted. The geometric computation does not establish a biological mechanism for stereo perception.
   - evidence kind: constructed_example
   - example ref: math:example:stereo-vision:case-2

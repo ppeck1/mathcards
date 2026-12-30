@@ -1,0 +1,509 @@
+{
+  "startedAt": "2026-12-23T22:49:27.302Z",
+  "base": "http://127.0.0.1:58617/",
+  "expectedSHA256": "3f524eabefe9848b2e4969298845273e2c9ab4ef2c718336fd040cb71f767b2f",
+  "browser": {
+    "headless": true,
+    "freshContexts": true,
+    "userProfile": false,
+    "version": "159.0.8154.113"
+  },
+  "cases": [
+    {
+      "name": "desktop-1365",
+      "width": 1365,
+      "exhaustive": true,
+      "checks": [
+        {
+          "name": "Prepared corpus and initial rendering remain complete and bounded",
+          "pass": true,
+          "details": {
+            "entries": 3613,
+            "forms": 1475,
+            "groups": 14,
+            "uses": 239
+          }
+        },
+        {
+          "name": "Every definition is reachable through all native result pages",
+          "pass": true,
+          "details": {
+            "visited": 3613,
+            "pages": 61
+          }
+        },
+        {
+          "name": "Definition arrows cross hidden pages; Home/End reach corpus endpoints",
+          "pass": true,
+          "details": {
+            "first": "notation-28-78-2212-3bc-29-b2",
+            "last": "zeta",
+            "arrowCrossing": "local-optimization-preparation-active-constraint"
+          }
+        },
+        {
+          "name": "Card-use pages are bounded, focus their heading and preserve the chosen page",
+          "pass": true,
+          "details": {
+            "visited": 239,
+            "pageSize": 12,
+            "rememberedFirstLink": "#card/vector-field"
+          }
+        },
+        {
+          "name": "Symbol groups are constructed lazily and keyboard Escape restores summary focus",
+          "pass": true,
+          "details": {
+            "lazyGroups": 14,
+            "firstPage": 48
+          }
+        },
+        {
+          "name": "All symbol forms are reachable through native group pages and keyboard endpoints",
+          "pass": true,
+          "details": {
+            "visited": 1475,
+            "uniqueForms": 1475,
+            "groups": 14,
+            "pages": 38
+          }
+        },
+        {
+          "name": "Greek glyph activation follows its exact meaning and focuses a visible definition",
+          "pass": true,
+          "details": {
+            "selected": "delta-small",
+            "title": "Small delta",
+            "y": -0.265625
+          }
+        },
+        {
+          "name": "Search, Enter, Escape and empty-filter recovery preserve native focus",
+          "pass": true,
+          "details": {
+            "inputStable": true,
+            "clearFocus": "search"
+          }
+        },
+        {
+          "name": "Extra card notation contexts render only when their disclosure opens",
+          "pass": true,
+          "details": {
+            "id": "fraction",
+            "slug": "activity-coefficients",
+            "extra": 1
+          }
+        },
+        {
+          "name": "Definition card link and browser Back restore the route and a useful focus target",
+          "pass": true,
+          "details": {
+            "hash": "#index/fraction",
+            "title": "Fraction",
+            "focus": {
+              "tag": "H1",
+              "entry": null,
+              "symbol": null
+            }
+          }
+        },
+        {
+          "name": "Reflow, touch target samples and native accessibility names remain usable",
+          "pass": true,
+          "details": {
+            "width": 1365,
+            "scrollWidth": 1365,
+            "list": {
+              "x": 57.328125,
+              "y": 530.734375,
+              "bottom": 1187.734375
+            },
+            "detail": {
+              "x": 401.328125,
+              "y": 530.734375
+            }
+          }
+        },
+        {
+          "name": "No runtime errors or external requests",
+          "pass": true,
+          "details": {
+            "pageErrors": 0,
+            "externalRequests": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "<repo>\\qa-index-progressive-web-proofs\\desktop-1365.png",
+      "pass": true
+    },
+    {
+      "name": "phone-390",
+      "width": 390,
+      "checks": [
+        {
+          "name": "Prepared corpus and initial rendering remain complete and bounded",
+          "pass": true,
+          "details": {
+            "entries": 3613,
+            "forms": 1475,
+            "groups": 14,
+            "uses": 239
+          }
+        },
+        {
+          "name": "Definition arrows cross hidden pages; Home/End reach corpus endpoints",
+          "pass": true,
+          "details": {
+            "first": "notation-28-78-2212-3bc-29-b2",
+            "last": "zeta",
+            "arrowCrossing": "local-optimization-preparation-active-constraint"
+          }
+        },
+        {
+          "name": "Card-use pages are bounded, focus their heading and preserve the chosen page",
+          "pass": true,
+          "details": {
+            "visited": 24,
+            "pageSize": 12,
+            "rememberedFirstLink": "#card/randomization-distribution"
+          }
+        },
+        {
+          "name": "Symbol groups are constructed lazily and keyboard Escape restores summary focus",
+          "pass": true,
+          "details": {
+            "lazyGroups": 14,
+            "firstPage": 48
+          }
+        },
+        {
+          "name": "Symbol page boundaries and endpoints retain one group Tab stop",
+          "pass": true,
+          "details": {
+            "visited": 55,
+            "uniqueForms": 55,
+            "groups": 1,
+            "pages": 2
+          }
+        },
+        {
+          "name": "Greek glyph activation follows its exact meaning and focuses a visible definition",
+          "pass": true,
+          "details": {
+            "selected": "delta-small",
+            "title": "Small delta",
+            "y": -0.046875
+          }
+        },
+        {
+          "name": "Search, Enter, Escape and empty-filter recovery preserve native focus",
+          "pass": true,
+          "details": {
+            "inputStable": true,
+            "clearFocus": "search"
+          }
+        },
+        {
+          "name": "Extra card notation contexts render only when their disclosure opens",
+          "pass": true,
+          "details": {
+            "id": "fraction",
+            "slug": "activity-coefficients",
+            "extra": 1
+          }
+        },
+        {
+          "name": "Definition card link and browser Back restore the route and a useful focus target",
+          "pass": true,
+          "details": {
+            "hash": "#index/fraction",
+            "title": "Fraction",
+            "focus": {
+              "tag": "H1",
+              "entry": null,
+              "symbol": null
+            }
+          }
+        },
+        {
+          "name": "Reflow, touch target samples and native accessibility names remain usable",
+          "pass": true,
+          "details": {
+            "width": 390,
+            "scrollWidth": 390,
+            "list": {
+              "x": 19.5,
+              "y": 862.953125,
+              "bottom": 1242.953125
+            },
+            "detail": {
+              "x": 19.5,
+              "y": 1260.953125
+            }
+          }
+        },
+        {
+          "name": "No runtime errors or external requests",
+          "pass": true,
+          "details": {
+            "pageErrors": 0,
+            "externalRequests": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "<repo>\\qa-index-progressive-web-proofs\\phone-390.png",
+      "pass": true
+    },
+    {
+      "name": "narrow-320",
+      "width": 320,
+      "checks": [
+        {
+          "name": "Prepared corpus and initial rendering remain complete and bounded",
+          "pass": true,
+          "details": {
+            "entries": 3613,
+            "forms": 1475,
+            "groups": 14,
+            "uses": 239
+          }
+        },
+        {
+          "name": "Definition arrows cross hidden pages; Home/End reach corpus endpoints",
+          "pass": true,
+          "details": {
+            "first": "notation-28-78-2212-3bc-29-b2",
+            "last": "zeta",
+            "arrowCrossing": "local-optimization-preparation-active-constraint"
+          }
+        },
+        {
+          "name": "Card-use pages are bounded, focus their heading and preserve the chosen page",
+          "pass": true,
+          "details": {
+            "visited": 24,
+            "pageSize": 12,
+            "rememberedFirstLink": "#card/randomization-distribution"
+          }
+        },
+        {
+          "name": "Symbol groups are constructed lazily and keyboard Escape restores summary focus",
+          "pass": true,
+          "details": {
+            "lazyGroups": 14,
+            "firstPage": 48
+          }
+        },
+        {
+          "name": "Symbol page boundaries and endpoints retain one group Tab stop",
+          "pass": true,
+          "details": {
+            "visited": 55,
+            "uniqueForms": 55,
+            "groups": 1,
+            "pages": 2
+          }
+        },
+        {
+          "name": "Greek glyph activation follows its exact meaning and focuses a visible definition",
+          "pass": true,
+          "details": {
+            "selected": "delta-small",
+            "title": "Small delta",
+            "y": -0.046875
+          }
+        },
+        {
+          "name": "Search, Enter, Escape and empty-filter recovery preserve native focus",
+          "pass": true,
+          "details": {
+            "inputStable": true,
+            "clearFocus": "search"
+          }
+        },
+        {
+          "name": "Extra card notation contexts render only when their disclosure opens",
+          "pass": true,
+          "details": {
+            "id": "fraction",
+            "slug": "activity-coefficients",
+            "extra": 1
+          }
+        },
+        {
+          "name": "Definition card link and browser Back restore the route and a useful focus target",
+          "pass": true,
+          "details": {
+            "hash": "#index/fraction",
+            "title": "Fraction",
+            "focus": {
+              "tag": "H1",
+              "entry": null,
+              "symbol": null
+            }
+          }
+        },
+        {
+          "name": "Reflow, touch target samples and native accessibility names remain usable",
+          "pass": true,
+          "details": {
+            "width": 320,
+            "scrollWidth": 320,
+            "list": {
+              "x": 16,
+              "y": 908.953125,
+              "bottom": 1288.953125
+            },
+            "detail": {
+              "x": 16,
+              "y": 1306.953125
+            }
+          }
+        },
+        {
+          "name": "No runtime errors or external requests",
+          "pass": true,
+          "details": {
+            "pageErrors": 0,
+            "externalRequests": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "<repo>\\qa-index-progressive-web-proofs\\narrow-320.png",
+      "pass": true
+    },
+    {
+      "name": "reflow-200-percent-equivalent",
+      "width": 683,
+      "dpr": 2,
+      "checks": [
+        {
+          "name": "Prepared corpus and initial rendering remain complete and bounded",
+          "pass": true,
+          "details": {
+            "entries": 3613,
+            "forms": 1475,
+            "groups": 14,
+            "uses": 239
+          }
+        },
+        {
+          "name": "Definition arrows cross hidden pages; Home/End reach corpus endpoints",
+          "pass": true,
+          "details": {
+            "first": "notation-28-78-2212-3bc-29-b2",
+            "last": "zeta",
+            "arrowCrossing": "local-optimization-preparation-active-constraint"
+          }
+        },
+        {
+          "name": "Card-use pages are bounded, focus their heading and preserve the chosen page",
+          "pass": true,
+          "details": {
+            "visited": 24,
+            "pageSize": 12,
+            "rememberedFirstLink": "#card/randomization-distribution"
+          }
+        },
+        {
+          "name": "Symbol groups are constructed lazily and keyboard Escape restores summary focus",
+          "pass": true,
+          "details": {
+            "lazyGroups": 14,
+            "firstPage": 48
+          }
+        },
+        {
+          "name": "Symbol page boundaries and endpoints retain one group Tab stop",
+          "pass": true,
+          "details": {
+            "visited": 55,
+            "uniqueForms": 55,
+            "groups": 1,
+            "pages": 2
+          }
+        },
+        {
+          "name": "Greek glyph activation follows its exact meaning and focuses a visible definition",
+          "pass": true,
+          "details": {
+            "selected": "delta-small",
+            "title": "Small delta",
+            "y": -0.03125
+          }
+        },
+        {
+          "name": "Search, Enter, Escape and empty-filter recovery preserve native focus",
+          "pass": true,
+          "details": {
+            "inputStable": true,
+            "clearFocus": "search"
+          }
+        },
+        {
+          "name": "Extra card notation contexts render only when their disclosure opens",
+          "pass": true,
+          "details": {
+            "id": "fraction",
+            "slug": "activity-coefficients",
+            "extra": 1
+          }
+        },
+        {
+          "name": "Definition card link and browser Back restore the route and a useful focus target",
+          "pass": true,
+          "details": {
+            "hash": "#index/fraction",
+            "title": "Fraction",
+            "focus": {
+              "tag": "H1",
+              "entry": null,
+              "symbol": null
+            }
+          }
+        },
+        {
+          "name": "Reflow, touch target samples and native accessibility names remain usable",
+          "pass": true,
+          "details": {
+            "width": 683,
+            "scrollWidth": 683,
+            "list": {
+              "x": 34.140625,
+              "y": 655.96875,
+              "bottom": 1312.96875
+            },
+            "detail": {
+              "x": 297.140625,
+              "y": 655.96875
+            }
+          }
+        },
+        {
+          "name": "No runtime errors or external requests",
+          "pass": true,
+          "details": {
+            "pageErrors": 0,
+            "externalRequests": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "<repo>\\qa-index-progressive-web-proofs\\reflow-200-percent-equivalent.png",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Bounded isolated Chrome checks; no physical phone, Safari or screen-reader speech.",
+    "200% reflow is represented by a 683 CSS-pixel viewport at DPR 2, equivalent to a 1365-pixel viewport at 200%; it is not a native browser zoom command."
+  ],
+  "finishedAt": "2026-12-23T22:50:02.649Z",
+  "pass": true
+}

@@ -109,6 +109,7 @@ function harness(configuration = {}) {
         events.push('destroy:' + slot.id);
       }
     };
+    configuration.decorateController?.(controller, slot);
     controllers.push(controller);
     return controller;
   }
@@ -120,6 +121,74 @@ function harness(configuration = {}) {
   });
   return { session, inputs, modules, events, changes, controllers, tally };
 }
+
+function withChallenges(controller) {
+  let progress = null;
+  controller.getExperimentState = () => clone(progress);
+  controller.setChallenge = state => {
+    progress = clone(state);
+  };
+  controller.restoreExperimentState = state => {
+    if (state.storyId === 'removed') return { valid: false };
+    progress = clone(state);
+    return { valid: true };
+  };
+}
+
+test('prediction and return snapshots survive one-host switching without changing mathematical state', () => {
+  const h = harness({ decorateController: withChallenges });
+  const progress = {
+    storyId: 'alpha-question',
+    prediction: 'choice-b',
+    phase: 'complete',
+    backup: { parameters: { x: 9 } }
+  };
+  h.session.activate('work-0');
+  h.session.controller('work-0').applyParameters({ x: 5 });
+  h.controllers.at(-1).setChallenge(progress);
+  assert.equal(h.session.activate('work-1').valid, true);
+  assert.equal(h.session.controller('work-1').getExperimentState(), null);
+  assert.deepEqual(h.session.controller('work-0').getExperimentState(), progress);
+  assert.equal(h.session.activate('work-0').valid, true);
+  assert.equal(h.session.controller('work-0').getParameters().x, 5);
+  assert.deepEqual(h.session.controller('work-0').getExperimentState(), progress);
+  const detached = h.session.controller('work-0').getExperimentState();
+  detached.backup.parameters.x = 1;
+  assert.equal(h.session.controller('work-0').getExperimentState().backup.parameters.x, 9);
+  assert.equal(h.session.replaceModule('work-0', 'gamma').valid, true);
+  assert.equal(h.session.controller('work-0').getExperimentState(), null);
+  h.session.destroy();
+});
+
+test('rollback retains prediction progress while obsolete presentation cannot block valid inputs', () => {
+  const h = harness({
+    decorateController: withChallenges,
+    beforeMount: slot => {
+      if (slot.module.id === 'beta') throw new Error('Missing view');
+    }
+  });
+  h.session.activate('work-0');
+  h.controllers.at(-1).setChallenge({ storyId: 'keep', backup: { parameters: { x: 8 } } });
+  assert.equal(h.session.activate('work-1').valid, false);
+  assert.equal(h.session.controller('work-0').getExperimentState().storyId, 'keep');
+  h.session.destroy();
+  const stale = harness({
+    decorateController: withChallenges,
+    slots: [
+      {
+        id: 'work-0',
+        module_id: 'alpha',
+        parameters: { x: 7 },
+        experimentState: { storyId: 'removed' }
+      },
+      { id: 'work-1', module_id: 'beta', parameters: { x: 2 } }
+    ]
+  });
+  assert.equal(stale.session.activate('work-0').valid, true);
+  assert.equal(stale.session.controller('work-0').getParameters().x, 7);
+  assert.equal(stale.session.controller('work-0').getExperimentState(), null);
+  stale.session.destroy();
+});
 
 test('a single mounted playground switches modules while keeping their inputs and exact view state', () => {
   const h = harness(),

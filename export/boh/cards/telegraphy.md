@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:telegraphy", "id": "math:concept:telegraphy", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:telegraphy", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "1fb38870a05e09b9bc2bc56d3a5385095b9c11d3f6d6619d7d05cbc20da2eba0"}, "purpose": "When can a stream of pulses be separated into messages?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "1fb38870a05e09b9bc2bc56d3a5385095b9c11d3f6d6619d7d05cbc20da2eba0", "status": "draft", "title": "Telegraphy", "topics": ["mathematics", "information", "telegraphy"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:telegraphy", "id": "math:concept:telegraphy", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:telegraphy", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b25caf547718d91343e3bc773fa05544ccf9baa7923beabb4a8f5a68ba7423b3"}, "purpose": "When can a stream of pulses be separated into messages?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b25caf547718d91343e3bc773fa05544ccf9baa7923beabb4a8f5a68ba7423b3", "status": "draft", "title": "Telegraphy", "topics": ["mathematics", "information", "telegraphy"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Telegraphy
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:telegraphy; revision 0.1.0-draft. Setting: A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries. Expression: $L=\sum_i p_i\ell_i$. Conditions required for a defined value (a case may test their violation): The invented code is A=0,B=10,C=11. Received binary symbols have no errors in decoding examples. Binary code length is distinct from physical pulse duration and spacing. Scope: No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.
+Definition unit math:concept:telegraphy; revision 0.1.0-draft. Setting: A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways. Expression: $L=\sum_i p_i\ell_i$. Conditions required for a defined value (a case may test their violation): The invented code is A=0,B=10,C=11. Received binary symbols have no errors in decoding examples. Binary code length is distinct from physical pulse duration and spacing. Scope: No actual telegraph standard, timing protocol, device performance, or historical chronology is described. Prefix-free decoding does not itself detect or correct transmission errors.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Telegraphy represents messages as transmitted signals under a shared code and ti
 
 ## Definition
 
-- setting: A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.
+- setting: A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.
 - formal latex: L=\sum_i p_i\ell_i
 - signature:
   - L: average code length per symbol
@@ -186,7 +186,7 @@ Telegraphy represents messages as transmitted signals under a shared code and ti
   - title: Decode two symbols
   - role: original_guided_example
   - question: Decode two symbols
-  - setting: A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.
+  - setting: A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.
   - assumptions:
     - Use exactly the stated case givens: CodeA=0,B=10,C=11; stream010.
   - inputs:
@@ -222,11 +222,11 @@ Telegraphy represents messages as transmitted signals under a shared code and ti
   - title: Decode in another order
   - role: original_guided_example
   - question: Decode in another order
-  - setting: A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.
+  - setting: A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.
   - assumptions:
-    - Use exactly the stated case givens: Same code; stream110.
+    - Use exactly the stated case givens: A is 0, B is 10 and C is 11. Decode the pulse stream 110.
   - inputs:
-    - description: Same code; stream110.
+    - description: A is 0, B is 10 and C is 11. Decode the pulse stream 110.
   - steps:
     - Item:
       - index: 1
@@ -258,11 +258,11 @@ Telegraphy represents messages as transmitted signals under a shared code and ti
   - title: An ambiguous code
   - role: original_guided_example
   - question: An ambiguous code
-  - setting: A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.
+  - setting: A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.
   - assumptions:
-    - Use exactly the stated case givens: Replace code by A=0,B=00; receive00.
+    - Use exactly the stated case givens: A is 0 and B is 00. Decode 00 without a separator.
   - inputs:
-    - description: Replace code by A=0,B=00; receive00.
+    - description: A is 0 and B is 00. Decode 00 without a separator.
   - steps:
     - Item:
       - index: 1
@@ -294,7 +294,7 @@ Telegraphy represents messages as transmitted signals under a shared code and ti
   - title: Use an explicit separator
   - role: original_guided_example
   - question: Use an explicit separator
-  - setting: A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.
+  - setting: A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.
   - assumptions:
     - Use exactly the stated case givens: CodeA=0,B=00; transmitted string0|00, with|reserved as delimiter.
   - inputs:
@@ -330,11 +330,11 @@ Telegraphy represents messages as transmitted signals under a shared code and ti
   - title: Average code length
   - role: original_guided_example
   - question: Average code length
-  - setting: A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.
+  - setting: A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.
   - assumptions:
-    - Use exactly the stated case givens: Original code; probabilitiesA=0.5,B=0.25,C=0.25.
+    - Use exactly the stated case givens: A is 0, B is 10 and C is 11. Their probabilities are 0.5, 0.25 and 0.25, respectively.
   - inputs:
-    - description: Original code; probabilitiesA=0.5,B=0.25,C=0.25.
+    - description: A is 0, B is 10 and C is 11. Their probabilities are 0.5, 0.25 and 0.25, respectively.
   - steps:
     - Item:
       - index: 1

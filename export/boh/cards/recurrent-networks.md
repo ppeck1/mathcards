@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:recurrent-networks", "id": "math:concept:recurrent-networks", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:recurrent-networks", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b5c4774c48daf58272375e8c47210dad6013269d70bfa213cb92fb81a98f8a64"}, "purpose": "How does yesterday’s state change today’s output?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b5c4774c48daf58272375e8c47210dad6013269d70bfa213cb92fb81a98f8a64", "status": "draft", "title": "Recurrent networks", "topics": ["mathematics", "computation", "recurrent networks"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:recurrent-networks", "id": "math:concept:recurrent-networks", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:recurrent-networks", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "5089bfa0554e8a98574231f7811bd51df26993709c0f5cddf6299002b14535e2"}, "purpose": "How does yesterday’s state change today’s output?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "5089bfa0554e8a98574231f7811bd51df26993709c0f5cddf6299002b14535e2", "status": "draft", "title": "Recurrent networks", "topics": ["mathematics", "computation", "recurrent networks"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Recurrent networks
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:recurrent-networks; revision 0.1.0-draft. Setting: A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input. Expression: $h_{t+1}=a h_t+b x_t$. Conditions required for a defined value (a case may test their violation): The card uses a deterministic scalar linear recurrence. Inputs and initial state are explicitly supplied. Convergence examples assume the specified constant parameters for all steps. Scope: Nonlinear, multidimensional, trained recurrent networks can behave differently from this scalar case. No claim is made that a particular biological memory follows this recurrence.
+Definition unit math:concept:recurrent-networks; revision 0.1.0-draft. Setting: A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input. Expression: $h_{t+1}=a h_t+b x_t$. Conditions required for a defined value (a case may test their violation): The card uses a deterministic scalar linear recurrence. Inputs and initial state are explicitly supplied. Convergence examples assume the specified constant parameters for all steps. Scope: Nonlinear, multidimensional, trained recurrent networks can behave differently from this scalar case. No claim is made that a particular biological memory follows this recurrence.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A recurrent model feeds its state into the next update. Even a scalar linear rec
 
 ## Definition
 
-- setting: A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.
+- setting: A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.
 - formal latex: h_{t+1}=a h_t+b x_t
 - signature:
   - h t: state at step t
@@ -181,7 +181,7 @@ A recurrent model feeds its state into the next update. Even a scalar linear rec
   - title: Fading memory
   - role: original_guided_example
   - question: Fading memory
-  - setting: A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.
+  - setting: A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.
   - assumptions:
     - Use exactly the stated case givens: h0=1; a=0.5; all inputs zero.
   - inputs:
@@ -217,7 +217,7 @@ A recurrent model feeds its state into the next update. Even a scalar linear rec
   - title: Persistent memory
   - role: original_guided_example
   - question: Persistent memory
-  - setting: A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.
+  - setting: A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.
   - assumptions:
     - Use exactly the stated case givens: h0=1; a=1; all inputs zero.
   - inputs:
@@ -253,7 +253,7 @@ A recurrent model feeds its state into the next update. Even a scalar linear rec
   - title: Alternating sign
   - role: original_guided_example
   - question: Alternating sign
-  - setting: A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.
+  - setting: A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.
   - assumptions:
     - Use exactly the stated case givens: h0=1; a=−1; all inputs zero.
   - inputs:
@@ -289,7 +289,7 @@ A recurrent model feeds its state into the next update. Even a scalar linear rec
   - title: Amplified perturbation
   - role: original_guided_example
   - question: Amplified perturbation
-  - setting: A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.
+  - setting: A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.
   - assumptions:
     - Use exactly the stated case givens: h0=1; a=1.2; all inputs zero.
   - inputs:
@@ -325,7 +325,7 @@ A recurrent model feeds its state into the next update. Even a scalar linear rec
   - title: A constant input
   - role: original_guided_example
   - question: A constant input
-  - setting: A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.
+  - setting: A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.
   - assumptions:
     - Use exactly the stated case givens: h0=0; a=0.5; b=1; xt=1 each step.
   - inputs:

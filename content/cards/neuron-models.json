@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.",
+    "setting": "A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.",
     "formal_latex": "u_{t+1}=\\alpha v_t+I_t,\\quad s_{t+1}=\\begin{cases}1&u_{t+1}\\ge\\theta\\\\0&u_{t+1}<\\theta\\end{cases},\\quad v_{t+1}=(1-s_{t+1})u_{t+1}",
     "signature": {
       "u_{t+1}": "proposed pre-reset state at the next update",
@@ -158,7 +158,7 @@
       "title": "No drive at rest",
       "role": "original_guided_example",
       "question": "No drive at rest",
-      "setting": "A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.",
+      "setting": "A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.",
       "assumptions": [
         "Use exactly the stated case givens: State0,retention1,input0,threshold1."
       ],
@@ -204,7 +204,7 @@
       "title": "Accumulate two pulses",
       "role": "original_guided_example",
       "question": "Accumulate two pulses",
-      "setting": "A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.",
+      "setting": "A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.",
       "assumptions": [
         "Use exactly the stated case givens: Start0,retention1,threshold1; each input0.6."
       ],
@@ -250,7 +250,7 @@
       "title": "Leak a stored state",
       "role": "original_guided_example",
       "question": "Leak a stored state",
-      "setting": "A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.",
+      "setting": "A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.",
       "assumptions": [
         "Use exactly the stated case givens: State0.8,retention0.5,input0,threshold1."
       ],
@@ -296,7 +296,7 @@
       "title": "Equality triggers the event",
       "role": "original_guided_example",
       "question": "Equality triggers the event",
-      "setting": "A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.",
+      "setting": "A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.",
       "assumptions": [
         "Use exactly the stated case givens: State0,input1,retention1,threshold1."
       ],
@@ -342,7 +342,7 @@
       "title": "Large input does not count multiple events",
       "role": "original_guided_example",
       "question": "Large input does not count multiple events",
-      "setting": "A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.",
+      "setting": "A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.",
       "assumptions": [
         "Use exactly the stated case givens: State0,input3,retention1,threshold1."
       ],

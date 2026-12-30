@@ -1,4 +1,107 @@
 /* Notebook feedback and programmatic focus; storage is independent of this view. */
+[data-notebook-view] {
+  max-width: 50rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+[data-notebook-view] .page-head {
+  margin-bottom: 20px;
+}
+[data-notebook-empty] {
+  background: #fffdf6;
+  padding: 32px 22px;
+}
+[data-notebook-empty] h2 {
+  line-height: 1.4;
+  margin: 10px 0 12px;
+}
+[data-notebook-empty] p {
+  max-width: 45ch;
+  margin: 0 auto 18px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+[data-notebook-empty] .button {
+  width: min(100%, 20rem);
+  background: #23554b;
+  border-color: #23554b;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+[data-notebook-view] .notes-toolbar {
+  margin: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.notes-toolbar #restore,
+[data-notebook-exports] > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 45px;
+  padding: 10px 4px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-size: var(--text-body-secondary);
+  text-align: start;
+  cursor: pointer;
+  list-style: none;
+}
+.notes-toolbar #restore {
+  font-weight: 650;
+}
+[data-notebook-exports] > summary::-webkit-details-marker {
+  display: none;
+}
+[data-notebook-exports] > summary::after {
+  content: '';
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 3px;
+  transform: rotate(45deg);
+}
+[data-notebook-exports][open] > summary::after {
+  transform: rotate(225deg);
+}
+.notes-toolbar #restore:hover,
+[data-notebook-exports] > summary:hover {
+  background: var(--soft);
+}
+[data-notebook-empty]:not([hidden]) + .notes-toolbar > :is(button, details) {
+  width: 100%;
+  border-bottom: 1px solid #cdd8ca;
+}
+[data-notebook-exports][open] {
+  padding-bottom: 14px;
+}
+[data-notebook-exports] p {
+  margin-top: 0;
+}
+.note .note-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.note > .note-text {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.note > details > summary {
+  margin-top: 8px;
+  padding-block: 11px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.note .button.danger:hover {
+  background: #f9ece6;
+  border-color: currentColor;
+}
 [data-notebook-view] [hidden] {
   display: none;
 }
@@ -19,4 +122,59 @@
   [data-notebook-view] [tabindex='-1']:focus {
     outline-color: Highlight;
   }
+}
+.notebook-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+.notebook-pagination[hidden] {
+  display: none;
+}
+.notebook-pagination .button {
+  min-height: 44px;
+}
+.notebook-pagination p {
+  margin: 0;
+}
+.note-visual {
+  color: #335a50;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.note-connection {
+  margin-block: 14px;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid #649b8b;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.note-connection-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+.note-connection a,
+.note-connection summary {
+  min-height: 44px;
+  padding-block: 11px;
+  color: var(--teal);
+  cursor: pointer;
+}
+.note-connection a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.note-connection dl {
+  margin: 0;
+}
+.note-connection dt {
+  font-weight: 600;
+}
+.note-connection dd {
+  margin: 3px 0 12px;
 }

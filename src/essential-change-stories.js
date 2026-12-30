@@ -33,10 +33,10 @@
         ]
       ],
       conclusion:
-        'Every nonzero complex input has logarithm values separated by full imaginary turns. A branch needs a suitable domain; a principal boundary value is not holomorphic on its cut.'
+        'The input moves smoothly across the cut, but the selected angle jumps by a full turn. The log-radius stays fixed because the radius stays fixed.'
     },
     continuity: {
-      question: 'Does this one passing window prove a plotting rule is continuous?',
+      question: 'Can one passing window prove the rule is continuous?',
       summary:
         'Choose the separate value at zero, then a punctured input window and output tolerance. Compare the exact supremum with the tolerance, and read the separate analytic continuity classification.',
       context:
@@ -61,7 +61,7 @@
         ]
       ],
       conclusion:
-        'Continuity quantifies over every positive output tolerance and some matching input radius. This model classifies its two analytic families separately from the supplied finite window.'
+        'No. A passing window checks one tolerance. Continuity requires a suitable input radius for every positive output tolerance.'
     },
     'local-global-optimum': {
       question: 'Can a locally best planning choice still lose to another well?',
@@ -89,7 +89,7 @@
         ]
       ],
       conclusion:
-        'A local minimum compares nearby feasible settings. A global minimum compares every feasible setting. This analytic quartic makes that distinction checkable, including its boundary candidates.'
+        'Yes. With a nonzero tilt, the higher well beats nearby choices but loses to the lower well. At zero tilt both wells tie for the global minimum.'
     }
   };
   const meaning = {
@@ -374,6 +374,7 @@
         .filter(v => v.type === 'select')
         .map(v => ({ key: v.key, label: v.label, options: v.options })),
       parameters: M.defaults(slug),
+      goal: { kind: 'exploration' },
       timeline: c.timeline,
       steps,
       calculation: c.steps.map(([label, description, template], i) => ({

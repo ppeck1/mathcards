@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input.",
+    "setting": "One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed.",
     "formal_latex": "y=wx,\\qquad m_{t+1}=\\rho m_t+u_t",
     "signature": {
       "y": "output of the declared static gain example",
@@ -157,7 +157,7 @@
       "title": "Response without learning",
       "role": "original_guided_example",
       "question": "Response without learning",
-      "setting": "A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input.",
+      "setting": "One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed.",
       "assumptions": [
         "Use exactly the stated case givens: Fixed gain w=2; input x=3."
       ],
@@ -177,12 +177,12 @@
         }
       ],
       "result": {
-        "conclusion": "Output6 without a learning update."
+        "conclusion": "Output 6 without a learning update."
       },
       "interpretation": "Producing a response is not itself evidence of learning.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Output6 without a learning update."
+        "expected": "Output 6 without a learning update."
       },
       "limits": "The distinction is a modeling aid, not an exhaustive taxonomy of biological learning or memory. The trace is neither a measured cell process nor a prediction of real retention time.",
       "preset": null,
@@ -202,7 +202,7 @@
       "title": "A changed parameter",
       "role": "original_guided_example",
       "question": "A changed parameter",
-      "setting": "A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input.",
+      "setting": "One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed.",
       "assumptions": [
         "Use exactly the stated case givens: Keep input3; change gain from2 to3 by an explicitly supplied update."
       ],
@@ -247,7 +247,7 @@
       "title": "A fading state",
       "role": "original_guided_example",
       "question": "A fading state",
-      "setting": "A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input.",
+      "setting": "One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed.",
       "assumptions": [
         "Use exactly the stated case givens: m0=0,retention0.5; first input1,then zero inputs."
       ],
@@ -267,12 +267,12 @@
         }
       ],
       "result": {
-        "conclusion": "Trace1,0.5,0.25."
+        "conclusion": "Trace 1,0.5,0.25."
       },
       "interpretation": "History persists in state without changing the retention parameter.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Trace1,0.5,0.25."
+        "expected": "Trace 1,0.5,0.25."
       },
       "limits": "The distinction is a modeling aid, not an exhaustive taxonomy of biological learning or memory. The trace is neither a measured cell process nor a prediction of real retention time.",
       "preset": null,
@@ -292,7 +292,7 @@
       "title": "Same new input, different histories",
       "role": "original_guided_example",
       "question": "Same new input, different histories",
-      "setting": "A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input.",
+      "setting": "One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed.",
       "assumptions": [
         "Use exactly the stated case givens: Retention1; compare initial traces0 and1; new input1 in each."
       ],
@@ -337,7 +337,7 @@
       "title": "Reset a trace, keep a rule",
       "role": "original_guided_example",
       "question": "Reset a trace, keep a rule",
-      "setting": "A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input.",
+      "setting": "One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed.",
       "assumptions": [
         "Use exactly the stated case givens: Gain stays2; a stored trace7 is explicitly reset to0."
       ],

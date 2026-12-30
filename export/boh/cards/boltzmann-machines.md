@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:boltzmann-machines", "id": "math:concept:boltzmann-machines", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:boltzmann-machines", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "183db8425379c1602af5bda85ac13c9661b82cb3ca0ec17284ec5369dd852569"}, "purpose": "How does an energy difference become a probability difference?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "183db8425379c1602af5bda85ac13c9661b82cb3ca0ec17284ec5369dd852569", "status": "draft", "title": "Boltzmann machines", "topics": ["mathematics", "computation", "boltzmann machines"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:boltzmann-machines", "id": "math:concept:boltzmann-machines", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:boltzmann-machines", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e45df726489b93e73a1a73b77d90d3f44a279dba9dff2b6c1b4b022b72d419c1"}, "purpose": "How does an energy difference become a probability difference?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e45df726489b93e73a1a73b77d90d3f44a279dba9dff2b6c1b4b022b72d419c1", "status": "draft", "title": "Boltzmann machines", "topics": ["mathematics", "computation", "boltzmann machines"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Boltzmann machines
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:boltzmann-machines; revision 0.1.0-draft. Setting: A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile. Expression: $P(s)=\frac{\exp(-E(s)/T)}{Z},\qquad Z=\sum_s\exp(-E(s)/T)$. Conditions required for a defined value (a case may test their violation): There are finitely many states and T is positive. Energies and temperature use compatible dimensionless units here. The distribution is specified directly; no sampling-convergence claim is assumed. Scope: A Boltzmann machine also requires a specified architecture and a learning procedure; this card introduces its finite probability law. This dimensionless model is not a measured thermodynamic or neural system.
+Definition unit math:concept:boltzmann-machines; revision 0.1.0-draft. Setting: A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example. Expression: $P(s)=\frac{\exp(-E(s)/T)}{Z},\qquad Z=\sum_s\exp(-E(s)/T)$. Conditions required for a defined value (a case may test their violation): There are finitely many states and T is positive. Energies and temperature use compatible dimensionless units here. The distribution is specified directly; no sampling-convergence claim is assumed. Scope: A Boltzmann machine also requires a specified architecture and a learning procedure; this card introduces its finite probability law. This dimensionless model is not a measured thermodynamic or neural system.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A finite Boltzmann model assigns higher probability to lower-energy states throu
 
 ## Definition
 
-- setting: A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.
+- setting: A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.
 - formal latex: P(s)=\frac{\exp(-E(s)/T)}{Z},\qquad Z=\sum_s\exp(-E(s)/T)
 - signature:
   - s: one state of the finite model
@@ -186,7 +186,7 @@ A finite Boltzmann model assigns higher probability to lower-energy states throu
   - title: Favor a lower energy
   - role: original_guided_example
   - question: Favor a lower energy
-  - setting: A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.
+  - setting: A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.
   - assumptions:
     - Use exactly the stated case givens: Two energies 0 and ln(3); T=1.
   - inputs:
@@ -222,7 +222,7 @@ A finite Boltzmann model assigns higher probability to lower-energy states throu
   - title: Equal energies
   - role: original_guided_example
   - question: Equal energies
-  - setting: A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.
+  - setting: A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.
   - assumptions:
     - Use exactly the stated case givens: Both energies are 2; T=1.
   - inputs:
@@ -258,7 +258,7 @@ A finite Boltzmann model assigns higher probability to lower-energy states throu
   - title: Increase temperature
   - role: original_guided_example
   - question: Increase temperature
-  - setting: A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.
+  - setting: A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.
   - assumptions:
     - Use exactly the stated case givens: Energies 0 and ln(3); T=2.
   - inputs:
@@ -294,7 +294,7 @@ A finite Boltzmann model assigns higher probability to lower-energy states throu
   - title: Shift all energies
   - role: original_guided_example
   - question: Shift all energies
-  - setting: A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.
+  - setting: A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.
   - assumptions:
     - Use exactly the stated case givens: Energies 0 and ln(3) become 5 and 5+ln(3); T=1.
   - inputs:
@@ -330,7 +330,7 @@ A finite Boltzmann model assigns higher probability to lower-energy states throu
   - title: Add a third state
   - role: original_guided_example
   - question: Add a third state
-  - setting: A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.
+  - setting: A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.
   - assumptions:
     - Use exactly the stated case givens: Energies 0,0,ln(2); T=1.
   - inputs:

@@ -1,10 +1,10 @@
 /* Interaction layer: the mathematical models and SVG renderers remain independent. */
 (function (root, factory) {
   'use strict';
-  const api = factory();
+  const api = factory(typeof module === 'object' && module.exports ? require('./experiment-panel.js') : root.AtlasExperimentPanel);
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.AtlasPlayground = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (ExperimentPanel) {
   'use strict';
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const format = (v, options) => globalThis.AtlasReadableValues.format(v, options);
@@ -52,7 +52,7 @@
     for(const group of new Set(module.controls.map(field=>field.group).filter(Boolean)))controls+='<details><summary>'+escape(group)+'</summary>'+module.controls.filter(field=>field.group===group).map(field=>controlMarkup(field,p,slot)).join('')+'</details>';
     if(module.presets?.length)controls+='<div class="preset-buttons full">'+module.presets.map(preset=>'<button class="button secondary small" data-preset="'+escape(preset.id)+'">'+escape(preset.label)+'</button>').join('')+'</div>';
     const intro=module.controls.length?'<p class="eyebrow">YOU’RE IN CONTROL</p><h3>Pull a thread.</h3><p>Drag a slider or enter a precise value.</p>':'<p class="eyebrow">LOOK CLOSER</p><h3>Inspect the model.</h3><p>Explore the views or pin a comparison.</p>';
-    return '<div class="panel lab" data-slot="'+escape(slot)+'" data-slug="'+escape(id)+'"><div class="lab-header"><div class="lab-title"><strong>The visual playground</strong><span class="lab-subtitle">'+(module.controls.length?'Change one thing. Follow what happens.':'Look closely. Explore another perspective.')+'</span></div><button class="button secondary small" data-reset>Reset</button></div><div class="lab-body"><div class="lab-visual"><div class="lab-surface"></div><details class="numeric-detail"><summary>Inspect the numbers &amp; tables</summary><div class="output"></div></details></div><div class="lab-controls"><div class="control-intro">'+intro+'</div>'+controls+'<button class="button full" data-capture>Keep experiment ↗</button></div></div><div class="domain"><strong>Setting.</strong> '+escape(module.setting||module.title)+'<br>'+escape(module.limits||'Use this module’s declared parameter ranges.')+'</div></div>';
+    return '<div class="panel lab" data-slot="'+escape(slot)+'" data-slug="'+escape(id)+'"><div class="lab-header"><div class="lab-title"><strong>The visual playground</strong><span class="lab-subtitle">'+(module.controls.length?'Change one thing. Follow what happens.':'Look closely. Explore another perspective.')+'</span></div><button class="button secondary small" data-reset>Reset</button></div><div class="lab-body"><div class="lab-visual"><div class="lab-surface"></div><details class="numeric-detail"><summary>Inspect the numbers &amp; tables</summary><div class="output"></div></details></div><div class="lab-controls"><div class="control-intro">'+intro+'</div>'+controls+'<button class="button full" data-capture>'+escape(options.captureLabel||'Keep experiment')+' ↗</button></div></div><div class="domain"><strong>Setting.</strong> '+escape(module.setting||module.title)+'<br>'+escape(module.limits||'Use this module’s declared parameter ranges.')+'</div></div>';
   }
   // Preserve SVG elements between updates so geometry transitions and particle phases continue.
   function reconcile(current, next, options = {}) {
@@ -81,9 +81,17 @@
   function updateScene(container, html, options = {}) {
     const focused=container.contains(document.activeElement)?document.activeElement.closest?.('[data-drag-param]')?.dataset.dragParam:null;
     const next = document.createElement('div'); next.innerHTML = html;
-    if (options.formatText) {
+    // A worked example already specifies precision, significant zeros and
+    // typeset mathematics. Only live numeric labels use the moving formatter.
+    if (options.formatText && !next.firstElementChild?.classList?.contains('guided-concept')) {
       const formatNodes = node => { if (node.nodeType === 3) node.nodeValue = options.formatText(node.nodeValue); else for (const child of node.childNodes) formatNodes(child); };
       formatNodes(next);
+    }
+    // On first paint the prepared nodes can move straight into the empty host.
+    // Subsequent updates reconcile in place to preserve focus and drag handles.
+    if(container.nodeName==='DIV'&&!container.firstChild&&container.replaceChildren){
+      container.replaceChildren(...next.childNodes);
+      return;
     }
     for(const attr of container.attributes)next.setAttribute(attr.name,attr.value);
     reconcile(container, next, options);
@@ -119,8 +127,9 @@
     let view=module.defaultView, explicitView=false, camera=.65, restoringView=false,replayPath=null;
     let pinned=null, playing=false, pausedMode=false, frame=0, last=0, direction=1, speed=1, disposed=false, interacting=false;
     let sweep=selected.find(field=>field[0]===module.primarySweep)||selected[0], lastAnnounced=0, selectedStory=stories[0], prediction=null, phase='ready', storyPath=null, scalePath=null, lessonElapsed=0, sweepPosition=null;
+    let experimentBackup=null,transferRevealed=false,transferOpen=false,experimentNotice='';
     let focused=false, focusReturn=null, originalOverflow='', inertElements=[], focusAttributes=[];
-    surface.innerHTML=`<div class="visual-toolbar"><div class="view-switch" role="group" aria-label="Visualization mode">${module.views.map(item=>'<button type="button" data-view="'+escape(item.id)+'">'+escape(item.label)+'</button>').join('')}</div><button type="button" class="focus-toggle" aria-expanded="false" aria-label="Expand playground">⤢ Focus</button></div><div class="studio-metadata"><span class="scale-chip">${module.presentationKind==='guided'?'Guided reasoning':'Linked to your expression'}</span><span class="interaction-hint">${escape(module.interactionHint||'Grab a glowing handle · arrow keys work too')}</span></div><div class="visual-stage"></div><div class="camera-control"><label>Rotate the view <input type="range" min="0.15" max="1" step=".01" value=".65" aria-label="Spatial viewing angle"></label><span>Same values. Another perspective.</span></div><div class="lab-transport"><button class="button motion-toggle" type="button" aria-pressed="false">▶ Animate</button><label class="sweep-label">Vary <select class="sweep-select" aria-label="Variable to animate">`+selected.map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+`</select></label><label class="speed-label"><span class="sr-only">Animation speed</span><select class="speed-select" aria-label="Animation speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button class="button secondary pin-toggle" type="button" aria-pressed="false">◎ Pin comparison</button></div><div class="timeline"><div><span class="timeline-label">Scrub the input</span><output class="timeline-value"></output></div><input type="range" min="0" max="100" step=".1" value="0" aria-label="Scrub the experiment"></div><div class="journey-status" hidden></div><div class="live-readout"></div><p class="lab-insight"></p><details class="model-data"><summary>Read the model as data</summary><p class="model-data-status"></p><div class="model-data-content"></div></details><section class="experiment-deck" aria-label="Guided experiments"><div class="deck-heading"><div><p class="eyebrow">FOLLOW A QUESTION</p><h3>What do you think will happen?</h3></div><span>Predict. Play. Notice.</span></div><div class="story-tabs" role="group" aria-label="Choose an experiment">`+stories.map((story,i)=>'<button type="button" data-story="'+story.id+'" aria-pressed="'+(i===0)+'"><span>0'+(i+1)+'</span>'+escape(story.title)+'</button>').join('')+`</div><div class="story-content"></div></section><p class="sr-only lab-status" role="status" aria-live="polite"></p>`;
+    surface.innerHTML=`<div class="visual-toolbar"><div class="view-switch" role="group" aria-label="Visualization mode">${module.views.map(item=>'<button type="button" data-view="'+escape(item.id)+'">'+escape(item.label)+'</button>').join('')}</div><button type="button" class="focus-toggle" aria-expanded="false" aria-label="Expand playground">⤢ Focus</button></div><div class="studio-metadata"><span class="scale-chip">${module.presentationKind==='guided'?'Guided reasoning':'Linked to your expression'}</span><span class="interaction-hint">${escape(module.interactionHint||'Grab a glowing handle · arrow keys work too')}</span></div><div class="visual-stage"></div><div class="camera-control"><label>Rotate the view <input type="range" min="0.15" max="1" step=".01" value=".65" aria-label="Spatial viewing angle"></label><span>Same values. Another perspective.</span></div><div class="lab-transport"><button class="button motion-toggle" type="button" aria-pressed="false">▶ Animate</button><label class="sweep-label">Vary <select class="sweep-select" aria-label="Variable to animate">`+selected.map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+`</select></label><label class="speed-label"><span class="sr-only">Animation speed</span><select class="speed-select" aria-label="Animation speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button class="button secondary pin-toggle" type="button" aria-pressed="false">◎ Pin comparison</button></div><div class="timeline"><div><span class="timeline-label">Scrub the input</span><output class="timeline-value" aria-live="off"></output></div><input type="range" min="0" max="100" step=".1" value="0" aria-label="Scrub the experiment"></div><div class="journey-status" hidden></div><div class="live-readout"></div><p class="lab-insight"></p><details class="model-data"><summary>Read the model as data</summary><p class="model-data-status"></p><div class="model-data-content"></div></details><section class="experiment-deck" aria-label="Guided experiments"><div class="deck-heading"><div><p class="eyebrow">FOLLOW A QUESTION</p><h3>What do you think will happen?</h3></div><span>Predict. Play. Notice.</span></div><div class="story-tabs" role="group" aria-label="Choose an experiment">`+stories.map((story,i)=>'<button type="button" data-story="'+story.id+'" aria-pressed="'+(i===0)+'"><span>0'+(i+1)+'</span>'+escape(story.title)+'</button>').join('')+`</div><div class="story-content"></div></section><p class="sr-only lab-status" role="status" aria-live="polite"></p>`;
     const stage=surface.querySelector('.visual-stage'), playButton=surface.querySelector('.motion-toggle'), pinButton=surface.querySelector('.pin-toggle');
     const numeric=root.querySelector('.output'), timeline=surface.querySelector('.timeline input'), storyContent=surface.querySelector('.story-content');
     // A static module has views and results, without inventing an input to animate.
@@ -168,7 +177,14 @@
       const candidates=[...sources,...ranges.flatMap(range=>sources.flatMap(source=>Array.from({length:21},(_,i)=>({...source,[range[0]]:legalValue(range[0],range[1]+(range[2]-range[1])*i/20)}))))];
       surface.querySelector('.scale-chip').textContent=shared?'Shared scale · same topic':scalePath?'Experiment viewing scale':'One scale throughout the change';
       const weight=module.referenceWeight||((_p,result)=>Math.abs(result.output||0));
-      referenceValue=candidates.reduce((best,candidate)=>{const r=M.evaluate(slug,candidate),b=M.evaluate(slug,best),cw=weight(candidate,r),bw=weight(best,b);return cw>bw?candidate:best;},candidates[0]);
+      // Shared axes sample every sweep for both slots. Score each sample once,
+      // retaining the first winner on ties.
+      let bestWeight;
+      referenceValue=null;
+      for(const candidate of candidates){
+        const score=weight(candidate,M.evaluate(slug,candidate));
+        if(!referenceValue||score>bestWeight){referenceValue=candidate;bestWeight=score;}
+      }
       return referenceValue;
     }
 
@@ -196,7 +212,9 @@
       surface.querySelector('.sweep-select').value=sweep?.[0]||'';
       surface.querySelector('.camera-control').hidden=!activeView().camera;
       inspectorHost.hidden=!usesInspector();
-      pinButton.textContent=pinned?'◉ Clear comparison':'◎ Pin comparison';pinButton.setAttribute('aria-pressed',String(!!pinned));
+      // A number field can settle between pointer down and click. Keep the
+      // button's text node in place so WebKit can finish the same tap.
+      Readable.writeText(pinButton,pinned?'◉ Clear comparison':'◎ Pin comparison');pinButton.setAttribute('aria-pressed',String(!!pinned));
     }
     function readout(result,parameters,settled){
       const f=value=>Readable.format(value,{settled});
@@ -241,28 +259,112 @@
       follower.setTarget(p,{immediate:immediate||!!playing});
       if(notify&&onChange)onChange();
     }
+    function experimentTransport(){return {sweepKey:sweep?.[0]??null,speed,direction};}
+    function checkedExperimentTransport(input){
+      if(!input||Object.keys(input).length!==3||!['sweepKey','speed','direction'].every(key=>Object.hasOwn(input,key))||![.5,1,2].includes(input.speed)||![-1,1].includes(input.direction))throw new TypeError('Unsupported experiment playback controls.');
+      const field=selected.find(item=>item[0]===input.sweepKey);
+      if(input.sweepKey!==null&&!field)throw new TypeError('The saved animation variable is unavailable.');
+      return input;
+    }
+    function restoreExperimentTransport(input){
+      const field=selected.find(item=>item[0]===input.sweepKey);
+      if(field){sweep=field;surface.querySelector('.sweep-select').value=field[0];}
+      speed=input.speed;direction=input.direction;surface.querySelector('.speed-select').value=String(speed);
+    }
+    function checkedExperimentParameters(input){
+      const candidate=copyViewData(input);
+      if(!candidate||Array.isArray(candidate)||Object.keys(candidate).length!==parameterKeys.size||[...parameterKeys].some(key=>!Object.hasOwn(candidate,key)))throw new TypeError('Complete experiment parameters are required.');
+      const checked=module.validateParams(candidate);
+      if(!checked?.valid||!checked.parameters)throw new TypeError('The experiment inputs are unsupported.');
+      return copyViewData(checked.parameters);
+    }
+    function checkedExperimentBackup(input){
+      const backup=copyViewData(input);
+      if(!backup||Object.keys(backup).length!==4||!['parameters','viewState','semanticKeys','transport'].every(key=>Object.hasOwn(backup,key)))throw new TypeError('A complete experiment backup is required.');
+      backup.parameters=checkedExperimentParameters(backup.parameters);
+      const v=backup.viewState;
+      if(!v||Array.isArray(v)||Object.keys(v).length!==4||!['view','camera','baseline','inspector'].every(key=>Object.hasOwn(v,key))||!module.views.some(view=>view.id===v.view)||!Number.isFinite(v.camera)||v.camera<.15||v.camera>1)throw new TypeError('The experiment view is unavailable.');
+      if(v.baseline!==null)v.baseline=checkedExperimentParameters(v.baseline);
+      const inspection=module.validateInspectorState?module.validateInspectorState(v.inspector):{valid:v.inspector===null};
+      if(inspection!==true&&!inspection?.valid)throw new TypeError('The experiment inspector is unavailable.');
+      if(!Array.isArray(backup.semanticKeys)||backup.semanticKeys.some(key=>typeof key!=='string'))throw new TypeError('Unsupported scene highlights.');
+      checkedExperimentTransport(backup.transport);return backup;
+    }
+    function getExperimentState(){
+      if(!selectedStory)return null;
+      return copyViewData({version:1,storyId:selectedStory.id,prediction,phase,backup:experimentBackup,transferRevealed,transferOpen,transport:experimentTransport(),semanticKeys,scaleStoryId:scalePath?.id??null});
+    }
+    function restoreExperimentState(input){
+      const invalid=message=>({valid:false,errors:[{field:'experimentState',message}]});
+      if(disposed)return invalid('This playground has been removed.');
+      if(input===null||input===undefined)return {valid:true,errors:[]};
+      let state,story,backup;
+      try{
+        state=copyViewData(input);
+        if(!state||Array.isArray(state)||Object.keys(state).length!==10||state.version!==1||!['version','storyId','prediction','phase','backup','transferRevealed','transferOpen','transport','semanticKeys','scaleStoryId'].every(key=>Object.hasOwn(state,key)))return invalid('Unsupported prediction state.');
+        story=stories.find(item=>item.id===state.storyId);
+        if(!story||state.prediction!==null&&!story.prediction.some(choice=>choice.id===state.prediction)||!['ready','running','complete','exploring'].includes(state.phase)||typeof state.transferRevealed!=='boolean'||typeof state.transferOpen!=='boolean')return invalid('This prediction is unavailable.');
+        if(!Array.isArray(state.semanticKeys)||state.semanticKeys.some(key=>typeof key!=='string')||state.scaleStoryId!==null&&!stories.some(item=>item.id===state.scaleStoryId))return invalid('The saved visual connection is unavailable.');
+        backup=state.backup===null?null:checkedExperimentBackup(state.backup);checkedExperimentTransport(state.transport);
+      }catch(error){return invalid(error.message);}
+      selectedStory=story;prediction=state.prediction;experimentBackup=backup;transferRevealed=state.transferRevealed;transferOpen=state.transferOpen;
+      phase=state.phase==='running'?'exploring':state.phase;
+      if(phase==='complete'&&Object.keys(story.finish).some(key=>p[key]!==story.finish[key]))phase='exploring';
+      storyPath=null;scalePath=stories.find(item=>item.id===state.scaleStoryId)||null;restoreExperimentTransport(state.transport);experimentNotice='';semanticKeys=[...state.semanticKeys];
+      paintStory();draw(false,false,true);return {valid:true,errors:[]};
+    }
+    function openExperiments(){
+      if(disposed||!selectedStory)return false;
+      const deck=surface.querySelector('.experiment-deck'),fold=deck.closest?.('details.workspace-guided-experiments');if(fold)fold.open=true;
+      const target=surface.querySelector('[data-story="'+selectedStory.id+'"]')||deck;
+      target.setAttribute('tabindex','0');target.focus({preventScroll:true});deck.scrollIntoView?.({block:'start',behavior:reducedMedia.matches?'auto':'smooth'});return true;
+    }
+    function permitExperiment(action){
+      const permission=options.canRunExperiment?.(action);
+      if(permission?.valid===false){experimentNotice=permission.reason||'Disconnect the other experiment before trying this example.';paintStory();Readable.writeText(surface.querySelector('.lab-status'),experimentNotice);return false;}
+      experimentNotice='';return true;
+    }
+    function returnExperiment(){
+      if(disposed||!experimentBackup||!permitExperiment('return'))return;
+      const backup=experimentBackup;
+      try{checkedExperimentBackup(backup);}catch(error){experimentNotice=error.message;paintStory();return;}
+      pause(false);const restored=restoreViewState(backup.viewState);
+      if(!restored.valid){experimentNotice=restored.errors?.[0]?.message||'Your settings could not be restored.';paintStory();return;}
+      Object.assign(p,backup.parameters);semanticKeys=[...backup.semanticKeys];restoreExperimentTransport(backup.transport);
+      experimentBackup=null;storyPath=null;scalePath=null;referenceKey='';phase='ready';transferRevealed=false;transferOpen=false;
+      paintStory();draw(true,true,true);storyContent.querySelector('.story-run')?.focus({preventScroll:true});
+    }
     function paintStory() {
       if(disposed)return;
-      const priorFocus=storyContent.contains(document.activeElement)?document.activeElement.dataset.prediction|| (document.activeElement.classList.contains('story-run')?'run':null):null;
+      const active=storyContent.contains(document.activeElement)?document.activeElement:null;
+      const priorFocus=active?.dataset.prediction?'[data-prediction="'+active.dataset.prediction+'"]':active?.classList.contains('story-run')?'.story-run':active?.hasAttribute?.('data-experiment-return')?'[data-experiment-return]':active?.hasAttribute?.('data-transfer-reveal')?'[data-transfer-reveal]':null;
       if(!selectedStory){surface.querySelector('.experiment-deck').hidden=true;return;}
-      const story=selectedStory, outcome=prediction?{correct:prediction===story.answerId}:null;
-      const complete=phase==='complete';
+      const story=selectedStory,outcome=(prediction?globalThis.AtlasExperiments?.outcome(slug,story.id,prediction):null)||ExperimentPanel.feedback(story,prediction),complete=phase==='complete';
       const status=surface.querySelector('.journey-status');status.hidden=phase!=='running'&&!complete;
       status.innerHTML='<div><span>'+(complete?'EXPERIMENT COMPLETE':'FOLLOW THE CHANGE')+'</span><strong>'+escape(story.title)+'</strong></div>'+(complete?'<button type="button" class="result-jump">What changed? ↓</button>':'<span class="journey-pulse" aria-hidden="true">●</span>');
-      status.querySelector('.result-jump')?.addEventListener('click',()=>{if(disposed)return;const result=storyContent.querySelector('.story-result');if(result){result.focus({preventScroll:true});result.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}});
-      storyContent.innerHTML='<p class="story-kicker">'+escape(story.kicker)+'</p><h4>'+escape(story.question)+'</h4><div class="prediction-choices" role="group" aria-label="Your prediction, optional">'+story.prediction.map(choice=>'<button type="button" data-prediction="'+choice.id+'" aria-pressed="'+(prediction===choice.id)+'">'+escape(choice.label)+'</button>').join('')+'</div><div class="story-actions"><button type="button" class="button story-run">'+(phase==='running'?'↻ Start again':complete?'↻ Replay experiment':'▶ See what happens')+'</button><span>'+(phase==='running'?'Watch the live scene above.':complete?'Change another condition and follow your own question.':phase==='exploring'?'You’re in control. Replay to follow the original path.':'A prediction is optional. Curiosity is enough.')+'</span></div>'+(complete?'<div class="story-result" role="status" tabindex="-1"><span class="result-kicker">'+(outcome?(outcome.correct?'YOUR INTUITION HELD UP':'SOMETHING TO LOOK AT AGAIN'):'HERE’S WHAT CHANGED')+'</span><p>'+escape(story.explanation)+'</p><small>'+escape(story.insight)+'</small></div>':'');
+      status.querySelector('.result-jump')?.addEventListener('click',()=>{if(disposed)return;const result=storyContent.querySelector('.story-result');if(result){result.focus({preventScroll:true});result.scrollIntoView({block:'center',behavior:reducedMedia.matches?'auto':'smooth'});}});
+      storyContent.innerHTML=ExperimentPanel.markup(story,{prediction,phase,hasBackup:!!experimentBackup,transferRevealed,transferOpen,notice:experimentNotice,connectionViewLabel:module.views.find(item=>item.id===story.view)?.label?.replace(/^[^\p{L}\p{N}]+/u,'')},outcome);
       storyContent.querySelectorAll('[data-prediction]').forEach(button=>button.onclick=()=>{if(disposed)return;prediction=button.dataset.prediction;paintStory();});
       storyContent.querySelector('.story-run').onclick=runStory;
-      if(priorFocus)storyContent.querySelector(priorFocus==='run'?'.story-run':'[data-prediction="'+priorFocus+'"]')?.focus({preventScroll:true});
+      const back=storyContent.querySelector('[data-experiment-return]');if(back)back.onclick=returnExperiment;
+      const trace=storyContent.querySelector('[data-challenge-scene]');if(trace)trace.onclick=()=>{
+        if(disposed)return;
+        const suggested=Array.from(surface.querySelectorAll('[data-view]')).find(button=>button.dataset.view===story.view);if(suggested)suggested.onclick();
+        semanticKeys=[...(story.connection?.focus||[])];globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);
+        stage.setAttribute('tabindex','-1');stage.focus({preventScroll:true});stage.scrollIntoView({block:'start',behavior:reducedMedia.matches?'auto':'smooth'});
+      };
+      const transfer=storyContent.querySelector('.challenge-transfer');if(transfer)transfer.ontoggle=()=>{if(!disposed)transferOpen=transfer.open;};
+      const reveal=storyContent.querySelector('[data-transfer-reveal]');if(reveal)reveal.onclick=()=>{if(disposed)return;transferRevealed=!transferRevealed;transferOpen=true;paintStory();};
+      if(priorFocus)storyContent.querySelector(priorFocus)?.focus({preventScroll:true});
       surface.querySelectorAll('[data-story]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.story===story.id)));
     }
     function pause(announce=true,settle=true) {
       if(playing)pausedMode=playing;playing=false;cancelAnimationFrame(frame);frame=0;root.dataset.motion='paused';
       playButton.textContent='▶ Animate';playButton.setAttribute('aria-pressed','false');if(settle){interacting=false;follower.settle();inspector?.settle?.();}if(announce)draw(true,true,true);
     }
-    function manual(clearPath=true) {
+    function manual(clearPath=true,changesMath=true) {
       pause(false,false);pausedMode=false;if(clearPath)storyPath=null;
-      if(phase==='running'||phase==='complete'){phase='exploring';paintStory();}
+      if(changesMath&&(phase==='running'||phase==='complete')){phase='exploring';transferRevealed=false;transferOpen=false;paintStory();}
     }
     function applyParameters(patch,settings={}) {
       const invalid=(message,field='parameters')=>({valid:false,parameters:{...p},errors:[{field,message}]});
@@ -310,8 +412,8 @@
           if(Object.keys(baseline).length!==parameterKeys.size||Object.keys(baseline).some(key=>!parameterKeys.has(key))||[...parameterKeys].some(key=>!Object.hasOwn(baseline,key)))return invalid('Comparison parameters must preserve the module keys.');
         }
         inspection=module.validateInspectorState?module.validateInspectorState(state.inspector):{valid:state.inspector===null,state:null,errors:[]};
-        if(!inspection?.valid)return invalid(inspection?.errors?.[0]?.message||'The saved inspector settings are unavailable.');
-        inspection=copyViewData(inspection.state);
+        if(inspection!==true&&!inspection?.valid)return invalid(inspection?.errors?.[0]?.message||'The saved inspector settings are unavailable.');
+        inspection=copyViewData(inspection===true?state.inspector:inspection.state);
         if(inspection!==null&&typeof inspector?.restoreState!=='function')return invalid('This inspector cannot restore saved settings.');
       }catch(error){return invalid(error.message||'The saved view state is invalid.');}
       if(inspector?.restoreState){
@@ -323,27 +425,35 @@
         }catch(error){try{if(previous!==undefined)inspector.restoreState(previous);}catch(_){}return invalid('The inspector settings could not be restored.');}
         finally{restoringView=false;}
       }
-      manual();interacting=false;scalePath=null;referenceKey='';view=state.view;explicitView=true;camera=state.camera;pinned=baseline;
+      manual(true,false);interacting=false;scalePath=null;referenceKey='';view=state.view;explicitView=true;camera=state.camera;pinned=baseline;
       surface.querySelector('.camera-control input').value=String(camera);
       draw(false,false,true);
       return {valid:true,errors:[]};
     }
     function startMotion(mode) {
-      if(disposed||!sweep)return;
+      if(disposed||!sweep&&mode!=='lesson')return;
       follower.setTarget(p,{immediate:true});
-      if(sweepPosition===null||pausedMode!==mode)sweepPosition=Number(p[mode==='once'?(replayPath||module.replay).key:sweep[0]]);
+      if(sweepPosition===null||pausedMode!==mode)sweepPosition=Number(p[mode==='lesson'?storyPath.sweep.key:mode==='once'?(replayPath||module.replay).key:sweep[0]]);
       playing=mode;pausedMode=false;last=performance.now();root.dataset.motion='playing';
       playButton.textContent='Ⅱ Pause';playButton.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);
     }
     function runStory() {
-      if(disposed)return;
-      pause(false);pausedMode=false;Object.assign(p,selectedStory.start);pinned={...p};storyPath=selectedStory;scalePath=selectedStory;lessonElapsed=0, sweepPosition=null;
-      // A guided path may suggest a view, but an explicitly chosen perspective
-      // belongs to this slot and survives changes to the experiment.
+      if(disposed||!selectedStory||!permitExperiment('run'))return;
+      try{
+        checkedExperimentParameters(p);checkedExperimentParameters(selectedStory.start);checkedExperimentParameters(selectedStory.finish);
+        const path=selectedStory.sweep;
+        if(path&&(!parameterKeys.has(path.key)||!Number.isFinite(path.from)||!Number.isFinite(path.to)||path.from===path.to||!Number.isFinite(path.durationMs)||path.durationMs<=0||selectedStory.start[path.key]!==path.from||selectedStory.finish[path.key]!==path.to))throw new TypeError('This example has an unsupported animation path.');
+        if(!experimentBackup)experimentBackup=checkedExperimentBackup({parameters:{...p},viewState:getViewState(),semanticKeys:[...semanticKeys],transport:experimentTransport()});
+      }catch{experimentNotice='This example could not start. Check the supported input ranges; your settings have been kept.';paintStory();Readable.writeText(surface.querySelector('.lab-status'),experimentNotice);return;}
+      pause(false);pausedMode=false;Object.assign(p,selectedStory.start);pinned={...p};storyPath=selectedStory;scalePath=selectedStory;lessonElapsed=0;sweepPosition=null;transferRevealed=false;transferOpen=false;
+      semanticKeys=[...(selectedStory.connection?.focus||[])];
       if(!explicitView||!activeView())view=module.views.some(item=>item.id===selectedStory.view)?selectedStory.view:module.defaultView;
       phase='running';
-      const field=selected.find(item=>item[0]===selectedStory.sweep?.key);if(field){sweep=field;surface.querySelector('.sweep-select').value=field[0];}
-      if(selectedStory.sweep&&sweep){paintStory();draw(true,true,true);surface.querySelector('.visual-toolbar').scrollIntoView({block:'start',behavior:reducedMedia.matches?'auto':'smooth'});startMotion('lesson');playButton.focus({preventScroll:true});}
+      if(selectedStory.sweep){
+        const field=selected.find(item=>item[0]===selectedStory.sweep.key);
+        if(field){sweep=field;surface.querySelector('.sweep-select').value=field[0];}
+      }
+      if(selectedStory.sweep&&!reducedMedia.matches){paintStory();draw(true,true,true);surface.querySelector('.visual-toolbar').scrollIntoView({block:'start',behavior:'smooth'});startMotion('lesson');playButton.focus({preventScroll:true});}
       else{Object.assign(p,selectedStory.finish);phase='complete';paintStory();draw(true,true,true);}
     }
     function tick(time) {
@@ -394,12 +504,12 @@
     timeline.onchange=()=>{interacting=false;follower.settle();};
     surface.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
       if(disposed||!module.views.some(item=>item.id===button.dataset.view))return;
-      manual();view=button.dataset.view;explicitView=true;draw();
+      manual(true,false);view=button.dataset.view;explicitView=true;draw();
       surface.querySelector('.lab-status').textContent=activeView().label+' view selected.';
     });
     surface.querySelector('.camera-control input').oninput=event=>{if(disposed)return;camera=Number(event.target.value);draw(false,false);};
     pinButton.onclick=()=>{if(disposed)return;if(!pinned&&!module.validateParams({...p}).valid){Readable.writeText(surface.querySelector('.lab-status'),'Enter supported inputs before pinning a comparison.');return;}follower.settle();pinned=pinned?null:{...p};draw(true,true,true);};
-    surface.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{if(disposed)return;manual();selectedStory=stories.find(story=>story.id===button.dataset.story);prediction=null;phase='ready';paintStory();});
+    surface.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{if(disposed)return;manual();selectedStory=stories.find(story=>story.id===button.dataset.story);prediction=null;phase='ready';transferRevealed=false;transferOpen=false;experimentNotice='';paintStory();});
     const sceneInput=I.bind(stage,{getValue:key=>p[key],onStart:event=>{manual();interacting=event?.source==='pointer';},onChange:(key,value,event)=>{p[key]=value;draw(false,true,event?.source==='keyboard');},onEnd:()=>{interacting=false;draw(true,true,true);}});
     root.querySelectorAll('[data-param]').forEach(input=>{
       let keyboard=false;
@@ -419,6 +529,11 @@
       manual();const preset=module.presets?.find(item=>item.id===button.dataset.preset);if(preset)Object.assign(p,preset.parameters);draw(true,true,true);
     });
     const focusButton=surface.querySelector('.focus-toggle');
+    // Workbench already has a heading. Let its view and action groups
+    // share one toolbar, wrapping as groups on narrower screens.
+    const header=root.querySelector('.lab-header');
+    header?.append?.(focusButton);
+    if(options.workspace&&header)surface.querySelector('.visual-toolbar').append(header);
     function setFocus(next,{restoreFocus=true}={}) {
       if(disposed||focused===next)return;focused=next;
       if(next){
@@ -434,7 +549,11 @@
       }
       focusButton.textContent=next?'↙ Exit focus':'⤢ Focus';focusButton.setAttribute('aria-expanded',String(next));focusButton.setAttribute('aria-label',next?'Exit expanded playground':'Expand playground');
       if(next)focusButton.focus({preventScroll:true});
-      else if(restoreFocus&&focusReturn?.isConnected&&!focusReturn.closest('[inert]'))focusReturn.focus({preventScroll:true});
+      else if(restoreFocus&&focusReturn?.isConnected&&!focusReturn.closest('[inert]')){
+        focusReturn.focus();
+        // The opener can still have focus when the panel returns to the page.
+        if(focusReturn===focusButton)focusButton.scrollIntoView?.({block:'nearest',inline:'nearest'});
+      }
       if(!next)focusReturn=null;
     }
     focusButton.onclick=()=>setFocus(!focused);
@@ -444,7 +563,11 @@
         const targets=focusTargets(root);
         const first=targets[0],last=targets[targets.length-1];
         if(!first){event.preventDefault();root.focus({preventScroll:true});}
-        else if(!targets.includes(document.activeElement)||event.shiftKey&&document.activeElement===first||!event.shiftKey&&document.activeElement===last){event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});}
+        else if(!targets.includes(document.activeElement)||event.shiftKey&&document.activeElement===first||!event.shiftKey&&document.activeElement===last){
+          event.preventDefault();
+          // Let native focus reveal the other end of the scrollable dialog.
+          (event.shiftKey?last:first).focus();
+        }
       }
     };
     root.addEventListener('keydown',focusKeys);
@@ -453,7 +576,7 @@
     numeric.parentElement.ontoggle=()=>{if(numeric.parentElement.open&&renderNumeric){renderNumeric(numericScratch,displayed);updateScene(numeric,numericScratch.innerHTML);}};
     const endRange=()=>{if(interacting){interacting=false;follower.settle();}};
     const resize=()=>draw(),visibility=()=>{if(document.hidden&&(playing||interacting))pause(false);};
-    const reducedChanged=()=>{if(reducedMedia.matches){follower.settle();inspector?.settle();}};
+    const reducedChanged=()=>{if(disposed||!reducedMedia.matches)return;const wasPlaying=!!playing;pause(false);if(wasPlaying)Readable.writeText(surface.querySelector('.lab-status'),'Animation paused for reduced motion.');};
     compactMedia.addEventListener('change',resize);document.addEventListener('visibilitychange',visibility);document.addEventListener('pointerup',endRange);document.addEventListener('pointercancel',endRange);
     reducedMedia.addEventListener('change',reducedChanged);
     const inspectorHost=document.createElement('div');stage.after(inspectorHost);
@@ -480,8 +603,12 @@
       }
     }
     root.querySelector('[data-capture]').disabled=typeof onCapture!=='function';
-    paintStory();draw();
-    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getBaseline(){return pinned;},destroy(){
+    paintStory();
+    // WorkspaceSession restores the validated view synchronously during mount.
+    // Let that call paint the requested axes and pin without a default frame.
+    if(!options.workspace||!options.deferInitialDraw)draw();
+    if(options.initialExperimentState)restoreExperimentState(options.initialExperimentState);
+    return {slug,slot:root.dataset.slot,selectQuantities(keys){semanticKeys=Array.isArray(keys)?[...keys]:[];return globalThis.AtlasSemanticLinks.paint(stage,semanticKeys);},getParameters(){return {...p};},applyParameters,getViewState,restoreViewState,getExperimentState,restoreExperimentState,openExperiments,getBaseline(){return pinned;},destroy(){
       if(disposed)return;
       workspaceMedia?.removeEventListener('change',placeWorkspaceControls);
       setFocus(false,{restoreFocus:false});disposed=true;pause(false);

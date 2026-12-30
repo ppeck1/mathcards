@@ -50,6 +50,7 @@
           steps: 5,
           target: 10
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'steps',
           from: 0,
@@ -134,7 +135,9 @@
         ],
         sourceRefs: ['source:algorithm-extensions:linear'],
         conclusion:
-          'Each additional whole step reveals one check, until the first match or the end. A completed absent search checks all eight bins. The completed run cost remains separate from the shown prefix.'
+          'Each additional whole step reveals one check, until the first match or the end. A completed absent search checks all eight bins. The completed run cost remains separate from the shown prefix.',
+        conclusionTemplate:
+          '{{statusLabel}}. Checks so far = {{output}} of {{completedCost}}. Stop at the first match or after checking all eight bins.'
       },
       {
         id: 'story:algorithm-extension:binary-search',
@@ -179,6 +182,7 @@
           steps: 3,
           target: 10
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'steps',
           from: 0,
@@ -263,7 +267,9 @@
         ],
         sourceRefs: ['source:algorithm-extensions:binary'],
         conclusion:
-          'Sorted order makes the discarded half impossible for this target. The displayed window is the one remaining after the shown checks. An empty window certifies absence in this fixed list.'
+          'Sorted order makes the discarded half impossible for this target. The displayed window is the one remaining after the shown checks. An empty window certifies absence in this fixed list.',
+        conclusionTemplate:
+          '{{statusLabel}}. Checks so far = {{output}} of {{completedCost}}. Stop at a match or when no candidate remains.'
       },
       {
         id: 'story:algorithm-extension:minimum-spanning-tree',
@@ -308,6 +314,7 @@
           ac: 4,
           bd: 4
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'ac',
           from: 1,
@@ -389,7 +396,9 @@
         ],
         sourceRefs: ['source:algorithm-extensions:mst'],
         conclusion:
-          'Three links connect all four stations in a tree. Mint marks one minimum tree; dashed mint marks links in alternative tied minima. Every tied minimum is counted, using exact whole-metre totals.'
+          'Three links connect all four stations in a tree. Mint marks one minimum tree; dashed mint marks links in alternative tied minima. Every tied minimum is counted, using exact whole-metre totals.',
+        conclusionTemplate:
+          'One shortest network uses {{selectedLabel}} for {{output}} m of cable. The number of minimum trees is {{tieCount}}.'
       }
     ],
     quantities: {

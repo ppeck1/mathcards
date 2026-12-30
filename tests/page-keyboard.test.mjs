@@ -60,6 +60,7 @@ function fixture({ page = 'atlas', modal = false, handoff = false } = {}) {
       location: { hash: '#' + page },
       window: { scrollTo() {} },
       capture: { parameters: { x: 2 } },
+      captureJob: null,
       clearStudios() {
         events.push('dispose');
         oldButton.isConnected = false;
@@ -93,6 +94,26 @@ for (const page of ['atlas', 'index', 'notebook', 'workbench']) {
     }
   );
 }
+
+test('routing reveals offscreen focus without refocusing controls or moving visible ones', () => {
+  const h = fixture({ handoff: true });
+  const { window } = h.context;
+  window.innerHeight = 320;
+  const scrolled = [];
+  h.mounted.scrollIntoView = ({ block }) => scrolled.push(block);
+  for (const [top, height] of [
+    [40, 44],
+    [410, 44],
+    [-20, 44],
+    [8, 900],
+    [400, 900]
+  ]) {
+    h.mounted.getBoundingClientRect = () => ({ top, height, bottom: top + height });
+    h.context.route();
+    assert.equal(h.document.activeElement, h.mounted);
+  }
+  assert.deepEqual(scrolled, ['center', 'center', 'start']);
+});
 
 test('route fallback keeps an explicit lesson or collection focus handoff', () => {
   const h = fixture({ handoff: true });

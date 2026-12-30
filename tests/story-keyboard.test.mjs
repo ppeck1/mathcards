@@ -62,6 +62,54 @@ test('ordinary navigation and background story updates do not steal focus', () =
   assert.equal(background.focus(), null);
 });
 
+test('step playback announces the final result and prompts Next only when available', () => {
+  const playback = storySource.slice(
+    storySource.indexOf('    function announceStepComplete('),
+    storySource.indexOf('    function moveStep(')
+  );
+  for (const reduced of [false, true]) {
+    const messages = [],
+      params = {};
+    const context = vm.createContext({
+      Journey,
+      story: { steps: [{}, { title: 'Scale', to: 0.5 }, { title: 'Result', to: 1 }] },
+      activeStep: 0,
+      timeline: { key: 'servings', durationMs: 4000 },
+      params,
+      frameAt: t => ({ servings: 4 + 2 * t }),
+      update: next => Object.assign(params, next),
+      media: { matches: reduced },
+      announce: text => messages.push(text),
+      answerNote: p => p.servings + ' portions use ' + p.servings * 75 + ' g.',
+      paintLinks() {},
+      playing: false,
+      destroyed: false,
+      stepRun: null,
+      phase: 0,
+      last: 0,
+      startClock(kind) {
+        context.playing = true;
+        context.playKind = kind;
+        context.last = 0;
+      },
+      stop() {
+        context.playing = false;
+      }
+    });
+    vm.runInContext(playback, context);
+    for (const index of [0, 1, 2]) {
+      context.activeStep = index;
+      context.playStep();
+      if (!reduced && index) context.tick(2000);
+    }
+    assert.equal(messages.length, 3);
+    assert.match(messages[0], /Choose Next/);
+    assert.match(messages[1], /Choose Next/);
+    assert.match(messages[2], /Step 3 complete.*6 portions use 450 g/);
+    assert.doesNotMatch(messages[2], /Next/);
+  }
+});
+
 function routeFixture() {
   const events = [],
     card = { slug: 'fixture', examples: [{ id: 'worked-case' }] };

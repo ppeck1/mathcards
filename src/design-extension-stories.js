@@ -8,6 +8,8 @@
   const specs = {
     covariance: {
       title: 'Do longer boards also take longer to finish?',
+      conclusionTemplate:
+        'The sample covariance is about {{output}} m·min. A positive sign means longer boards tend to take longer here. A negative sign means they tend to take less time.',
       unit: 'm·min',
       context:
         'A workshop compares five board lengths, from 1 to 5 metres, with five constructed finishing times. The times share a mean of 10 minutes. Change the trend c to tilt the paired pattern, or change the extra variation w to move times around that pattern.',
@@ -58,7 +60,9 @@
       sourceRefs: ['source:design-extensions:covariance']
     },
     'normal-variance-interval': {
-      title: 'How uncertain is the spread of the cutting errors?',
+      title: 'What range of population variances is consistent with these cutting errors?',
+      conclusionTemplate:
+        'The 95% interval runs from about {{lowerVariance}} to {{upperVariance}} mm². The bounds describe the variance, so the unit is squared.',
       unit: 'mm²',
       context:
         'A calibration workshop summarizes independent cutting errors by the reading count n and the sample standard deviation s. The population mean and variance are unknown. Keep the entered spread visible while changing the reading count, then follow a chi-square interval for the population variance.',
@@ -110,7 +114,9 @@
       sourceRefs: ['source:design-extensions:variance-interval']
     },
     'normal-test-power': {
-      title: 'How many readings give a planned mean increase a chance to be detected?',
+      title: 'How does the number of readings per jig affect the chance of detecting an increase?',
+      conclusionTemplate:
+        'With {{perGroup}} readings per jig, the rejection probability is about {{output}}. For a positive increase this measures power. At zero increase it measures false alarms.',
       unit: '',
       context:
         'A workshop plans to compare cut lengths from a current jig and a proposed jig. Suppose the proposed jig truly cuts δ millimetres longer on average. Before collecting readings, choose n independent readings per jig and a known common spread σ. Each curve shows the tail probability above a possible cutoff; compare their heights at the same test cutoff.',
@@ -197,6 +203,7 @@
       question: spec.title,
       variables: spec.variables,
       parameters: spec.parameters,
+      goal: { kind: 'exploration' },
       timeline: {
         key: spec.variables[0].key,
         from: spec.variables[0].min,
@@ -230,7 +237,8 @@
       calculation,
       assumptions: spec.assumptions,
       sourceRefs: spec.sourceRefs,
-      conclusion: spec.summary
+      conclusion: spec.summary,
+      conclusionTemplate: spec.conclusionTemplate
     };
   });
   const q = (label, role, unit, description) => ({ label, role, unit, description });

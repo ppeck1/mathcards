@@ -306,6 +306,10 @@
   }
   function geometry(id, p, r, o) {
     const w = o.compact ? 360 : 760,
+      narrow = o.compact && o.sceneControl === false,
+      tickSize = narrow ? 15 : 12,
+      noteSize = narrow ? 15 : 13,
+      labelSize = narrow ? 15 : 14,
       left = 45,
       right = w - 45,
       width = right - left,
@@ -337,8 +341,8 @@
           dot(tx, 80, C.cyan, 'data-role="temperature-marker" data-value="' + p.temperature + '"'),
         'input'
       ) +
-      text(left, 102, minT + ' K', C.muted, 12) +
-      text(right, 102, maxT + ' K', C.muted, 12);
+      text(left, 102, minT + ' K', C.muted, tickSize) +
+      text(right, 102, maxT + ' K', C.muted, tickSize);
     if (id === 'boltzmann-populations') {
       const Y = v => 410 - (v / 2000) * 140;
       body +=
@@ -360,7 +364,7 @@
           'partitionFunction upperWeight',
           text(right, 126, 'Z ≈ ' + f(r.partitionFunction), C.gold, 15, 'end')
         ) +
-        text(cx, 170, 'Probability area · total = 1', C.muted, 14) +
+        text(cx, 170, 'Probability area · total = 1', C.muted, labelSize) +
         mark(
           'lowerProbability',
           rect(
@@ -415,13 +419,13 @@
             232,
             'Lower p₀ ≈ ' + f(r.lowerProbability) + ' · upper states: ' + p.degeneracy,
             C.ink,
-            14
+            labelSize
           )
         ) +
-        text(cx, 252, 'Level height = energy / k_B (K)', C.muted, 14) +
+        text(cx, narrow ? 255 : 252, 'Level height = energy / k_B (K)', C.muted, labelSize) +
         line(left + 16, Y(0), left + 16, Y(2000), C.grid);
       for (const tick of [0, 1000, 2000])
-        body += text(left + 8, Y(tick) + 4, tick, C.muted, 12, 'end');
+        body += text(left + 8, Y(tick) + 4, tick, C.muted, tickSize, 'end');
       body += line(left + 40, Y(0), right, Y(0), C.cyan, 2) + dot(left + 55, Y(0), C.cyan);
       let states = '';
       for (let i = 0; i < p.degeneracy; i++) {
@@ -454,7 +458,7 @@
         ) +
         mark(
           'output upperProbability',
-          text(cx, 487, 'Upper group ≈ ' + f(r.output), C.mint, 24),
+          text(cx, 487, 'Upper group ≈ ' + f(r.output), C.mint, narrow ? 21 : 24),
           'output'
         );
       return frame(
@@ -478,7 +482,7 @@
           13,
           C.cyan,
           'data-role="before-amount-a" data-value="' + r.amountA + '"'
-        ) + text(left, 148, 'A: ' + f(r.amountA) + ' mol', C.cyan, 14, 'start'),
+        ) + text(left, 148, 'A: ' + f(r.amountA) + ' mol', C.cyan, labelSize, 'start'),
         'input'
       ) +
       mark(
@@ -490,7 +494,7 @@
           13,
           C.gold,
           'data-role="before-amount-b" data-value="' + r.amountB + '"'
-        ) + text(left, 193, 'B: ' + f(r.amountB) + ' mol', C.gold, 14, 'start')
+        ) + text(left, 193, 'B: ' + f(r.amountB) + ' mol', C.gold, labelSize, 'start')
       ) +
       text(cx, 235, 'After · same amounts in one mixture', C.ink, 15) +
       line(left, 284, right, 284, C.grid) +
@@ -534,9 +538,9 @@
         307,
         p.moles === 0
           ? 'Empty model · requested x = ' + f(p.fraction)
-          : 'Amount ledger · x = ' + f(p.fraction) + ' · 0–4 mol scale',
+          : (narrow ? 'x = ' : 'Amount ledger · x = ') + f(p.fraction) + ' · 0–4 mol scale',
         C.muted,
-        13
+        noteSize
       ) +
       mark(
         'output entropy',
@@ -555,11 +559,11 @@
       ) +
       mark(
         'compositionFactor',
-        text(cx, 383, 'Composition factor ≈ ' + f(r.compositionFactor), C.muted, 13)
+        text(cx, 383, 'Composition factor ≈ ' + f(r.compositionFactor), C.muted, noteSize)
       ) +
       mark(
         'freeEnergy temperature',
-        text(cx, 406, 'ΔG ≈ ' + f(r.freeEnergy) + ' J', C.violet, 21) +
+        text(cx, narrow ? 410 : 406, 'ΔG ≈ ' + f(r.freeEnergy) + ' J', C.violet, 21) +
           line(left, 428, right, 428, C.grid) +
           line(right, 419, right, 437, C.muted) +
           line(
@@ -572,11 +576,11 @@
             'data-role="mixing-free-energy" data-value="' + r.freeEnergy + '"'
           )
       ) +
-      text(left, 452, '−15000 J', C.muted, 12) +
-      text(right, 452, '0 J', C.muted, 12) +
+      text(left, 452, '−15000 J', C.muted, tickSize) +
+      text(right, 452, '0 J', C.muted, tickSize) +
       mark(
         'gasConstant',
-        text(cx, 489, 'Natural logs · R ≈ ' + f(R) + ' J/(mol·K)', C.muted, 13),
+        text(cx, 489, 'Natural logs · R ≈ ' + f(R) + ' J/(mol·K)', C.muted, noteSize),
         'reference'
       );
     if (pin?.valid)

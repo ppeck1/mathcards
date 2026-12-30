@@ -207,7 +207,7 @@
       "domain": "probability",
       "question": "How do overlapping outcome sets combine?",
       "meaning": "An event is a subset of a sample space. Combining events uses set operations: an intersection means both occur, a union means at least one occurs, and a complement means the event does not occur. Overlap must be subtracted once when adding two event probabilities.",
-      "setting": "A hypothetical six-position selector gives each position equal weight. Two label rules highlight overlapping positions and link those marks to union and intersection probabilities.",
+      "setting": "A selector has six equally likely positions. One event includes the even numbers and another includes the three highest numbers. Count the shared positions before combining the two sets.",
       "formal": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)",
       "symbols": [
         {
@@ -2617,7 +2617,7 @@
             }
           ],
           "result": "Observed mean change 2; estimated standard error 0.57735.",
-          "interpretation": "Zero sample difference variance does not prove the population has no variation; the sample calculation is distinct from a complete inferential claim."
+          "interpretation": "The changes range from 1 to 3. Pairing lets us estimate the uncertainty in the average change directly from those three differences."
         },
         {
           "title": "Within-unit changes 1,1,3,3",
@@ -2633,7 +2633,7 @@
             }
           ],
           "result": "Observed mean change 2; estimated standard error 0.57735.",
-          "interpretation": "Zero sample difference variance does not prove the population has no variation; the sample calculation is distinct from a complete inferential claim."
+          "interpretation": "Each pair contributes one change. The wider spread of the four changes offsets the larger sample size, giving the same standard error as in the three-pair example."
         },
         {
           "title": "Within-unit changes 2,2,2",
@@ -2828,7 +2828,7 @@
         },
         {
           "title": "Mix low and high responses",
-          "inputs": "Same fixed values; T receives units 1 and 3, C receives 2 and 4.",
+          "inputs": "Units 1 through 4 have fixed responses (2, 4, 6, 8). Assign 1 and 3 to T and 2 and 4 to C.",
           "steps": [
             {
               "expression": "\\bar y_T=(2+6)/2=4,\\quad\\bar y_C=(4+8)/2=6",
@@ -2844,7 +2844,7 @@
         },
         {
           "title": "Enumerate the design distribution",
-          "inputs": "The six T subsets are {1,2},{1,3},{1,4},{2,3},{2,4},{3,4}.",
+          "inputs": "Units 1 through 4 have fixed responses (2, 4, 6, 8). Assign two to T and the rest to C, with each of the six assignments equally likely.",
           "steps": [
             {
               "expression": "\\hat\\tau\\in(-4,-2,0,0,2,4)",
@@ -2860,7 +2860,7 @@
         },
         {
           "title": "Recover an allocation for a target contrast",
-          "inputs": "Same four responses total 20; each group has two units; target T-minus-C difference is 2.",
+          "inputs": "Units 1 through 4 have fixed responses (2, 4, 6, 8). Assign two units to each group for a T-minus-C mean difference of 2.",
           "steps": [
             {
               "expression": "\\bar y_T+\\bar y_C=10,\\quad\\bar y_T-\\bar y_C=2\\ \\Rightarrow\\ \\bar y_T=6",
@@ -2876,7 +2876,7 @@
         },
         {
           "title": "A deterministic label rule",
-          "inputs": "Instead of randomizing, always label the two largest fixed responses T.",
+          "inputs": "Units 1 through 4 have fixed responses (2, 4, 6, 8). Always assign the two largest responses to T and the other two to C.",
           "steps": [
             {
               "expression": "\\hat\\tau=(6+8)/2-(2+4)/2=4",
@@ -3234,7 +3234,7 @@
         },
         {
           "title": "Read a column margin",
-          "inputs": "Same rows A=(2,1,1), B=(1,2,3); focus on class 3.",
+          "inputs": "Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Find the share in class 3.",
           "steps": [
             {
               "expression": "n_{+3}=1+3=4",
@@ -3250,7 +3250,7 @@
         },
         {
           "title": "Keep a joint cell",
-          "inputs": "Same table; focus on shelf A together with class 3.",
+          "inputs": "Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). What share of all items are both on shelf A and in class 3?",
           "steps": [
             {
               "expression": "n_{A3}=1",
@@ -3282,7 +3282,7 @@
         },
         {
           "title": "Add an independence reference model",
-          "inputs": "Same table has row-A total 4, column-1 total 3 and grand total 10; explicitly assume independence for a reference expected count.",
+          "inputs": "Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Under independence, find the expected count on shelf A in class 1.",
           "steps": [
             {
               "expression": "E_{A1}=n_{A+}n_{+1}/n",
@@ -4087,7 +4087,7 @@
         },
         {
           "title": "Reject an inconsistent ledger",
-          "inputs": "Proposed Q=30 J, Wout=10 J and ΔU=25 J for the same reduced closed-system balance.",
+          "inputs": "A closed system takes in 30 J of heat, does 10 J of work and reports ΔU = 25 J. Neglect kinetic and potential energy changes.",
           "steps": [
             {
               "expression": "Q-W_{\\mathrm{out}}=30-10=20\\ \\mathrm J",
@@ -4469,7 +4469,7 @@
         },
         {
           "title": "Recover a local virial coefficient",
-          "inputs": "Assigned approximate state has Z=0.95 and Vm=0.4 L/mol under the same one-correction model.",
+          "inputs": "Use the first correction Z ≈ 1 + B/Vm with Z = 0.95 and Vm = 0.4 L/mol. Find B.",
           "steps": [
             {
               "expression": "B\\approx(Z-1)V_m",
@@ -4684,7 +4684,7 @@
         },
         {
           "title": "Recover the fixed-site unit count",
-          "inputs": "The same two-level internal model with ε/(kBT)=1 has supplied Fint=−3kBT ln(1+e⁻¹).",
+          "inputs": "Each independent, distinguishable fixed site has levels 0 and ε with ε/(kBT) = 1. Given Fint = −3kBT ln(1 + e⁻¹), find the site count.",
           "steps": [
             {
               "expression": "N=-F_{\\mathrm{int}}/[k_BT\\ln(1+e^{-1})]",

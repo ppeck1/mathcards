@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:algorithmic-information", "id": "math:concept:algorithmic-information", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:algorithmic-information", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b34fefe3a738e0e7af8dc75320396ba9225f56fa4ef2eb2a1f7093ea1157717f"}, "purpose": "What does a short description establish about one particular string?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b34fefe3a738e0e7af8dc75320396ba9225f56fa4ef2eb2a1f7093ea1157717f", "status": "draft", "title": "Algorithmic information", "topics": ["mathematics", "information", "algorithmic information"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:algorithmic-information", "id": "math:concept:algorithmic-information", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:algorithmic-information", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "8d03c6561b4554e61235f0193b24e8172505d24c25d7df05d0aae6f4597fec99"}, "purpose": "What does a short description establish about one particular string?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "8d03c6561b4554e61235f0193b24e8172505d24c25d7df05d0aae6f4597fec99", "status": "draft", "title": "Algorithmic information", "topics": ["mathematics", "information", "algorithmic information"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Algorithmic information
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:algorithmic-information; revision 0.1.0-draft. Setting: A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value. Expression: $K_U(x)=\min\{|p|:U(p)=x\}$. Conditions required for a defined value (a case may test their violation): The reference universal prefix-free machine and output convention are fixed. Candidate lengths include every instruction and required encoded parameter. A successful candidate bounds complexity from above; failed searching alone does not give a lower bound. Scope: No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.
+Definition unit math:concept:algorithmic-information; revision 0.1.0-draft. Setting: Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description. Expression: $K_U(x)=\min\{|p|:U(p)=x\}$. Conditions required for a defined value (a case may test their violation): The reference universal prefix-free machine and output convention are fixed. Candidate lengths include every instruction and required encoded parameter. A successful candidate bounds complexity from above; failed searching alone does not give a lower bound. Scope: No displayed ordinary compressor computes exact Kolmogorov complexity. The card gives consequences of the formal definition, not a proof of every incomputability or invariance theorem.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Algorithmic information asks for the shortest program producing a particular fin
 
 ## Definition
 
-- setting: A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.
+- setting: Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.
 - formal latex: K_U(x)=\min\{|p|:U(p)=x\}
 - signature:
   - K U: shortest-program-length function on finite strings for the fixed universal prefix-free machine U
@@ -201,7 +201,7 @@ Algorithmic information asks for the shortest program producing a particular fin
   - title: A twelve-bit candidate
   - role: original_guided_example
   - question: A twelve-bit candidate
-  - setting: A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.
+  - setting: Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.
   - assumptions:
     - Use exactly the stated case givens: A verified12-bit program outputs x on the fixed machine.
   - inputs:
@@ -237,11 +237,11 @@ Algorithmic information asks for the shortest program producing a particular fin
   - title: Find a shorter candidate
   - role: original_guided_example
   - question: Find a shorter candidate
-  - setting: A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.
+  - setting: Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.
   - assumptions:
-    - Use exactly the stated case givens: A second verified program for x has8 bits.
+    - Use exactly the stated case givens: Verified programs of lengths 12 bits and 8 bits both output x on the fixed machine. Compare their upper bounds.
   - inputs:
-    - description: A second verified program for x has8 bits.
+    - description: Verified programs of lengths 12 bits and 8 bits both output x on the fixed machine. Compare their upper bounds.
   - steps:
     - Item:
       - index: 1
@@ -273,7 +273,7 @@ Algorithmic information asks for the shortest program producing a particular fin
   - title: Unsuccessful search
   - role: original_guided_example
   - question: Unsuccessful search
-  - setting: A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.
+  - setting: Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.
   - assumptions:
     - Use exactly the stated case givens: A finite search strategy has not found a program shorter than8 bits.
   - inputs:
@@ -309,7 +309,7 @@ Algorithmic information asks for the shortest program producing a particular fin
   - title: Count the parameters
   - role: original_guided_example
   - question: Count the parameters
-  - setting: A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.
+  - setting: Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.
   - assumptions:
     - Use exactly the stated case givens: A repeat instruction costs r bits and the encoded repeat count costs c bits.
   - inputs:
@@ -345,7 +345,7 @@ Algorithmic information asks for the shortest program producing a particular fin
   - title: Change reference machine
   - role: original_guided_example
   - question: Change reference machine
-  - setting: A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.
+  - setting: Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.
   - assumptions:
     - Use exactly the stated case givens: A compiler from machineV toU has fixed description overhead d.
   - inputs:

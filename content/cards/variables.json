@@ -179,10 +179,10 @@
       "question": "A fixed budget",
       "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
       "assumptions": [
-        "Use exactly the stated case givens: A total cost of 15 follows the same rule."
+        "Use exactly the stated case givens: A café charges 3 for setup and 2 per cup. The total is 15. Find the number of cups."
       ],
       "inputs": {
-        "description": "A total cost of 15 follows the same rule."
+        "description": "A café charges 3 for setup and 2 per cup. The total is 15. Find the number of cups."
       },
       "steps": [
         {
@@ -224,10 +224,10 @@
       "question": "Two permitted inputs",
       "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
       "assumptions": [
-        "Use exactly the stated case givens: Compare n = 2 and n = 5."
+        "Use exactly the stated case givens: A café charges 3 for setup and 2 per cup. Compare the costs of 2 cups and 5 cups."
       ],
       "inputs": {
-        "description": "Compare n = 2 and n = 5."
+        "description": "A café charges 3 for setup and 2 per cup. Compare the costs of 2 cups and 5 cups."
       },
       "steps": [
         {
@@ -269,10 +269,10 @@
       "question": "Reject a fractional count",
       "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
       "assumptions": [
-        "Use exactly the stated case givens: Try total cost 10 in this whole-cup model."
+        "Use exactly the stated case givens: A café charges 3 for setup and 2 per cup. Can an order of whole cups cost exactly 10?"
       ],
       "inputs": {
-        "description": "Try total cost 10 in this whole-cup model."
+        "description": "A café charges 3 for setup and 2 per cup. Can an order of whole cups cost exactly 10?"
       },
       "steps": [
         {
@@ -314,10 +314,10 @@
       "question": "A locally bound name",
       "setting": "A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.",
       "assumptions": [
-        "Use exactly the stated case givens: Compare sums using index k and index j."
+        "Use exactly the stated case givens: Sum the integers from 1 through 3 twice, first naming the index k and then j."
       ],
       "inputs": {
-        "description": "Compare sums using index k and index j."
+        "description": "Sum the integers from 1 through 3 twice, first naming the index k and then j."
       },
       "steps": [
         {

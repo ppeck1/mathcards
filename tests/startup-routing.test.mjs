@@ -4,6 +4,36 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('../src/story-library.js', import.meta.url), 'utf8');
+test('guided definitions are created once on demand and stay frozen across lookup routes', () => {
+  const data = vm.createContext({});
+  const run = name =>
+    vm.runInContext(fs.readFileSync(new URL('../src/' + name, import.meta.url), 'utf8'), data);
+  run('local-completion-data.js');
+  const [record, other] = data.AtlasLocalCompletionData.records;
+  let reads = 0;
+  const watched = Object.freeze({
+    ...record,
+    get examples() {
+      reads++;
+      return record.examples;
+    }
+  });
+  data.AtlasLocalCompletionData = { records: [watched, other] };
+  run('local-completion.js');
+  const provider = data.AtlasLocalCompletion;
+  assert.equal(provider.forSlug('ratio-scale'), null);
+  assert.equal(provider.find('wrong:' + record.id), null);
+  assert.ok(provider.forSlug(other.id));
+  assert.equal(reads, 0);
+  const story = provider.forSlug(record.id);
+  assert.ok(Object.isFrozen(story.choices[0].options));
+  assert.equal(provider.find(story.id), story);
+  const list = provider.all();
+  assert.equal(list.shift(), story);
+  assert.equal(provider.all().length, 2);
+  assert.equal(reads, 1);
+});
+
 function fixture() {
   const calls = [];
   function provider(name, matching) {

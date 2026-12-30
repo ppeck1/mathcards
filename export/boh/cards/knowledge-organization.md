@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:knowledge-organization", "id": "math:concept:knowledge-organization", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:knowledge-organization", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "c642665f6487a80e10676ed6fdeed0957244082f4b181751ea5d6f50be4a9123"}, "purpose": "How can the same item belong to several useful routes through a collection?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "c642665f6487a80e10676ed6fdeed0957244082f4b181751ea5d6f50be4a9123", "status": "draft", "title": "Knowledge organization", "topics": ["mathematics", "information", "knowledge organization"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:knowledge-organization", "id": "math:concept:knowledge-organization", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:knowledge-organization", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b20659ec5090c9984bec04ec999202bd480abc1476c658b5a71dc6a25e4ddb9c"}, "purpose": "How can the same item belong to several useful routes through a collection?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b20659ec5090c9984bec04ec999202bd480abc1476c658b5a71dc6a25e4ddb9c", "status": "draft", "title": "Knowledge organization", "topics": ["mathematics", "information", "knowledge organization"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Knowledge organization
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:knowledge-organization; revision 0.1.0-draft. Setting: An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice. Expression: $R\subseteq I\times T,\qquad \mathrm{AND}=A\cap B,\quad\mathrm{OR}=A\cup B$. Conditions required for a defined value (a case may test their violation): Tags have stated meanings and stable item identifiers. Search AND and OR operate on sets, not duplicate-bearing lists. Related-to links need not obey the no-cycle rule of a strict hierarchy. Scope: A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.
+Definition unit math:concept:knowledge-organization; revision 0.1.0-draft. Setting: Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once. Expression: $R\subseteq I\times T,\qquad \mathrm{AND}=A\cap B,\quad\mathrm{OR}=A\cup B$. Conditions required for a defined value (a case may test their violation): Tags have stated meanings and stable item identifiers. Search AND and OR operate on sets, not duplicate-bearing lists. Related-to links need not obey the no-cycle rule of a strict hierarchy. Scope: A useful classification is editorial and task-dependent; it does not certify a universal map of all knowledge. Set membership and cross-links require ongoing review as definitions and content change.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Knowledge organization supplies categories, identifiers, and relationships for f
 
 ## Definition
 
-- setting: An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.
+- setting: Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.
 - formal latex: R\subseteq I\times T,\qquad \mathrm{AND}=A\cap B,\quad\mathrm{OR}=A\cup B
 - signature:
   - R: item-to-tag relation
@@ -201,7 +201,7 @@ Knowledge organization supplies categories, identifiers, and relationships for f
   - title: Find a shared lesson
   - role: original_guided_example
   - question: Find a shared lesson
-  - setting: An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.
+  - setting: Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.
   - assumptions:
     - Use exactly the stated case givens: Algebra A={1,2}; geometry B={2,3}.
   - inputs:
@@ -237,11 +237,11 @@ Knowledge organization supplies categories, identifiers, and relationships for f
   - title: Broaden the search
   - role: original_guided_example
   - question: Broaden the search
-  - setting: An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.
+  - setting: Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.
   - assumptions:
-    - Use exactly the stated case givens: Same tags; request algebra OR geometry.
+    - Use exactly the stated case givens: Algebra tags belong to cards {1, 2} and geometry tags to cards {2, 3}. Find every card with either tag.
   - inputs:
-    - description: Same tags; request algebra OR geometry.
+    - description: Algebra tags belong to cards {1, 2} and geometry tags to cards {2, 3}. Find every card with either tag.
   - steps:
     - Item:
       - index: 1
@@ -273,7 +273,7 @@ Knowledge organization supplies categories, identifiers, and relationships for f
   - title: Count overlapping categories
   - role: original_guided_example
   - question: Count overlapping categories
-  - setting: An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.
+  - setting: Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.
   - assumptions:
     - Use exactly the stated case givens: A has3 items,B has3; exactly1 is shared.
   - inputs:
@@ -309,7 +309,7 @@ Knowledge organization supplies categories, identifiers, and relationships for f
   - title: Rename a concept
   - role: original_guided_example
   - question: Rename a concept
-  - setting: An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.
+  - setting: Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.
   - assumptions:
     - Use exactly the stated case givens: Stable ID42 changes label from old title to revised title.
   - inputs:
@@ -345,7 +345,7 @@ Knowledge organization supplies categories, identifiers, and relationships for f
   - title: Hierarchy versus cross-link
   - role: original_guided_example
   - question: Hierarchy versus cross-link
-  - setting: An atlas desk tags three lesson cards with algebra and geometry. Follow an intersecting search into the shared card, then widen it to either field without counting the shared card twice.
+  - setting: Three lesson cards carry algebra or geometry tags. Compare the cards matching both tags with those matching either tag. Count each card only once.
   - assumptions:
     - Use exactly the stated case givens: A broader-than B and B broader-than C; related links also connect C to A.
   - inputs:

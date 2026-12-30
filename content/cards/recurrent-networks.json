@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.",
+    "setting": "A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.",
     "formal_latex": "h_{t+1}=a h_t+b x_t",
     "signature": {
       "h_t": "state at step t",
@@ -145,7 +145,7 @@
       "title": "Fading memory",
       "role": "original_guided_example",
       "question": "Fading memory",
-      "setting": "A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.",
+      "setting": "A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.",
       "assumptions": [
         "Use exactly the stated case givens: h0=1; a=0.5; all inputs zero."
       ],
@@ -190,7 +190,7 @@
       "title": "Persistent memory",
       "role": "original_guided_example",
       "question": "Persistent memory",
-      "setting": "A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.",
+      "setting": "A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.",
       "assumptions": [
         "Use exactly the stated case givens: h0=1; a=1; all inputs zero."
       ],
@@ -235,7 +235,7 @@
       "title": "Alternating sign",
       "role": "original_guided_example",
       "question": "Alternating sign",
-      "setting": "A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.",
+      "setting": "A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.",
       "assumptions": [
         "Use exactly the stated case givens: h0=1; a=−1; all inputs zero."
       ],
@@ -280,7 +280,7 @@
       "title": "Amplified perturbation",
       "role": "original_guided_example",
       "question": "Amplified perturbation",
-      "setting": "A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.",
+      "setting": "A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.",
       "assumptions": [
         "Use exactly the stated case givens: h0=1; a=1.2; all inputs zero."
       ],
@@ -325,7 +325,7 @@
       "title": "A constant input",
       "role": "original_guided_example",
       "question": "A constant input",
-      "setting": "A memory gauge carries a fraction of its previous reading forward, then adds a new pulse. Trace an initial pulse across several updates before introducing another input.",
+      "setting": "A gauge keeps a fraction of its previous reading and adds the next input. Compare the readings after a single pulse with those under a steady input.",
       "assumptions": [
         "Use exactly the stated case givens: h0=0; a=0.5; b=1; xt=1 each step."
       ],

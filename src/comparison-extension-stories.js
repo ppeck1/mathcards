@@ -8,6 +8,8 @@
   const specs = {
     'covariance-matrix': {
       title: 'How do horizontal and vertical positioning errors vary together?',
+      conclusionTemplate:
+        'The covariance is about {{sxy}} mm². Its sign shows whether the two errors tend to move together or in opposite directions. The diagonal sum measures total spread.',
       unit: 'mm²',
       context:
         'A laser jig has five constructed pairs of horizontal and vertical positioning errors, both measured in millimetres. Change the horizontal amplitude a, shared amplitude b or residual amplitude c. The same five paired marks change the covariance matrix and its descriptive ellipse.',
@@ -68,7 +70,9 @@
       sourceRefs: ['source:comparison-extensions:covariance-matrix']
     },
     'wilcoxon-signed-rank': {
-      title: 'Do the paired time differences keep their direction after ranking their sizes?',
+      title: 'How unusual is the imbalance between positive and negative ranks?',
+      conclusionTemplate:
+        'The signed rank total is {{signedScore}}. A positive total favors increases, a negative total favors decreases, and zero balances the two. The two-sided probability is about {{output}}.',
       unit: '',
       context:
         'A packing workshop compares methods A and B on five constructed pairs. Method A takes 10 minutes in each pair; method B adds that pair’s difference. Change the fifth difference d₅ or choose a fixed pattern for the first four pairs. Rank the nonzero difference sizes while keeping their signs.',
@@ -110,7 +114,9 @@
       sourceRefs: ['source:comparison-extensions:signed-rank']
     },
     'mann-whitney': {
-      title: 'How often does an A score outrank a B score?',
+      title: 'How often does A outrank B, and how unusual is that result under random labeling?',
+      conclusionTemplate:
+        'Counting each tie as half a win gives A {{uA}} out of 9, a share of about {{probabilitySuperiority}}. The separate two-sided test gives a probability of about {{output}}.',
       unit: '',
       context:
         'Three workshop learners using instruction A have constructed challenge scores 1, 3 and v; three using B score 2, 4 and 6. Move the third A score v, then compare all nine A-versus-B pairs. A positive calibration multiplier k moves every displayed score together while preserving their order.',
@@ -187,6 +193,7 @@
       question: spec.title,
       variables: spec.variables,
       parameters: spec.parameters,
+      goal: { kind: 'exploration' },
       timeline: {
         key: spec.variables[0].key,
         from: spec.variables[0].min,
@@ -220,7 +227,8 @@
       calculation,
       assumptions: spec.assumptions,
       sourceRefs: spec.sourceRefs,
-      conclusion: spec.summary
+      conclusion: spec.summary,
+      conclusionTemplate: spec.conclusionTemplate
     };
   });
   const q = (label, role, unit, description) => ({ label, role, unit, description });

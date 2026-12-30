@@ -1,0 +1,334 @@
+{
+  "hash": "56b57f02fbeec682d2c78783b1ff5638c165d6475b0fa67a95964052c6d7b57e",
+  "scope": "Isolated local Chromium, synthetic data",
+  "errors": [],
+  "browser": "159.0.8154.113",
+  "example": {
+    "inputs": {
+      "fraction": 0.25,
+      "moles": 2,
+      "temperature": 300
+    },
+    "state": "pending",
+    "feedback": "Hold the total amount fixed. Move the fraction toward equal amounts and watch the entropy bar.",
+    "answer": [
+      "ΔS ≈ 9.351 J/K"
+    ]
+  },
+  "maximum": {
+    "inputs": {
+      "fraction": 0.5,
+      "moles": 2,
+      "temperature": 300
+    },
+    "state": "reached",
+    "feedback": "At a fixed positive amount, equal fractions maximize the entropy gain. Temperature changes the free energy while the entropy gain stays the same.",
+    "answer": [
+      "ΔS ≈ 11.53 J/K"
+    ]
+  },
+  "empty": {
+    "inputs": {
+      "fraction": 0.5,
+      "moles": 0,
+      "temperature": 300
+    },
+    "state": "unavailable",
+    "feedback": "With zero moles, every preparation gives zero entropy change. Add some gas to compare mixtures.",
+    "answer": [
+      "ΔS ≈ 0 J/K"
+    ]
+  },
+  "hot": {
+    "inputs": {
+      "fraction": 0.5,
+      "moles": 3,
+      "temperature": 495
+    },
+    "state": "reached",
+    "feedback": "At a fixed positive amount, equal fractions maximize the entropy gain. Temperature changes the free energy while the entropy gain stays the same.",
+    "answer": [
+      "ΔS ≈ 17.29 J/K"
+    ]
+  },
+  "light": {
+    "inputs": {
+      "mass": 2,
+      "vx": -1.25,
+      "vy": 1.75
+    },
+    "state": "exploration",
+    "feedback": "At fixed velocity, doubling the mass doubles both momentum components. A cart at rest has zero momentum for any mass.",
+    "answer": [
+      "Linear momentum",
+      "Momentum magnitude",
+      "Momentum · 4.8 px per kg·m/s"
+    ]
+  },
+  "heavy": {
+    "inputs": {
+      "mass": 4,
+      "vx": -1.25,
+      "vy": 1.75
+    },
+    "state": "exploration",
+    "feedback": "At fixed velocity, doubling the mass doubles both momentum components. A cart at rest has zero momentum for any mass.",
+    "answer": [
+      "Linear momentum",
+      "Momentum magnitude",
+      "Momentum · 4.8 px per kg·m/s"
+    ]
+  },
+  "choices": [
+    12,
+    12,
+    12
+  ],
+  "queries": {
+    "point": {
+      "preview": [
+        "point-estimation",
+        "continuity",
+        "derivative",
+        "structural-stability"
+      ],
+      "lessons": "4 results",
+      "titleMatches": 4
+    },
+    "area": {
+      "preview": [
+        "triangle-measurement",
+        "similar-triangles",
+        "regular-polygon",
+        "uncertainty-propagation"
+      ],
+      "lessons": "7 results",
+      "titleMatches": 6
+    },
+    "real": {
+      "preview": [
+        "real-numbers",
+        "real-logarithm",
+        "real-gases",
+        "quadratic-equation"
+      ],
+      "lessons": "5 results",
+      "titleMatches": 4
+    },
+    "mean": {
+      "preview": [
+        "sampling-distribution",
+        "normal-mean-interval",
+        "covariance-matrix",
+        "lattice-projection"
+      ],
+      "lessons": "122 results · Showing 1–25",
+      "titleMatches": 2
+    },
+    "ratio": {
+      "preview": [
+        "ratio-scale",
+        "golden-ratio",
+        "countability",
+        "finite-state-machine"
+      ],
+      "lessons": "157 results · Showing 1–25",
+      "titleMatches": 2
+    }
+  },
+  "back": {
+    "label": "157 results · Showing 26–50",
+    "first": "#card/catastrophe-theory"
+  },
+  "restores": [
+    {
+      "bytes": 1326861,
+      "count": 1000,
+      "err": "",
+      "report": "Backup imported.",
+      "identical": true,
+      "reopenedServings": "6"
+    },
+    {
+      "bytes": 1328190,
+      "count": 1001,
+      "err": "",
+      "report": "Backup imported.",
+      "identical": true,
+      "reopenedServings": "6"
+    },
+    {
+      "bytes": 2655861,
+      "count": 2000,
+      "err": "",
+      "report": "Backup imported.",
+      "identical": true,
+      "reopenedServings": "6"
+    }
+  ],
+  "offline": {
+    "hash": "56b57f02fbeec682d2c78783b1ff5638c165d6475b0fa67a95964052c6d7b57e",
+    "scope": "Isolated local Chromium, synthetic data",
+    "errors": [],
+    "browser": "159.0.8154.113",
+    "offlineHash": "56fd2d7c3d70974b828b6539b3a7bc6362253f364fb775f9d55e03653e855dd3",
+    "outside": [],
+    "area": "Triangle area and shear\n↗\nCan a shade sail change shape without changing its area?",
+    "titles": {
+      "total": 367,
+      "wrong": []
+    },
+    "mixing": "reached",
+    "mass": "4"
+  },
+  "localBrowserRuns": [
+    {
+      "date": "2026-12-28T13:09:44.002Z",
+      "browserVersion": "159.0.8154.113",
+      "checksPassed": 36,
+      "runtimeErrors": [],
+      "failedRequests": [],
+      "outsideRequests": [],
+      "startup": [
+        {
+          "route": "#explore",
+          "trial": 1,
+          "framesMs": 1006.8999999761581,
+          "readyMs": 887.1999999284744
+        },
+        {
+          "route": "#explore",
+          "trial": 2,
+          "framesMs": 946.1000000238419,
+          "readyMs": 827
+        },
+        {
+          "route": "#explore",
+          "trial": 3,
+          "framesMs": 936.2999999523163,
+          "readyMs": 807.8999999761581
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 1,
+          "framesMs": 956.2000000476837,
+          "readyMs": 937.2999999523163
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 2,
+          "framesMs": 1152.1000000238419,
+          "readyMs": 1123.6000000238419
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 3,
+          "framesMs": 1139.6000000238419,
+          "readyMs": 1113.5
+        },
+        {
+          "route": "#workbench",
+          "trial": 1,
+          "framesMs": 1454,
+          "readyMs": 1184.1999999284744
+        },
+        {
+          "route": "#workbench",
+          "trial": 2,
+          "framesMs": 1787.1000000238419,
+          "readyMs": 1308.1000000238419
+        },
+        {
+          "route": "#workbench",
+          "trial": 3,
+          "framesMs": 1496.3999999761581,
+          "readyMs": 1276
+        }
+      ],
+      "startupSummary": {
+        "attempts": 9,
+        "passed": false,
+        "failed": [
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "framesMs": 1787.1000000238419
+          }
+        ],
+        "minimumMs": 936.2999999523163,
+        "maximumMs": 1787.1000000238419
+      }
+    },
+    {
+      "date": "2026-12-28T13:12:13.509Z",
+      "browserVersion": "159.0.8154.113",
+      "checksPassed": 36,
+      "runtimeErrors": [],
+      "failedRequests": [],
+      "outsideRequests": [],
+      "startup": [
+        {
+          "route": "#explore",
+          "trial": 1,
+          "framesMs": 933.0999999046326,
+          "readyMs": 807.6999999284744
+        },
+        {
+          "route": "#explore",
+          "trial": 2,
+          "framesMs": 1352.1999999284744,
+          "readyMs": 1168.2999999523163
+        },
+        {
+          "route": "#explore",
+          "trial": 3,
+          "framesMs": 976.3000000715256,
+          "readyMs": 862.2000000476837
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 1,
+          "framesMs": 963.1000000238419,
+          "readyMs": 941.2000000476837
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 2,
+          "framesMs": 1008.6000000238419,
+          "readyMs": 994.7000000476837
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 3,
+          "framesMs": 1133.6999999284744,
+          "readyMs": 1109.1000000238419
+        },
+        {
+          "route": "#workbench",
+          "trial": 1,
+          "framesMs": 1281.2000000476837,
+          "readyMs": 1115
+        },
+        {
+          "route": "#workbench",
+          "trial": 2,
+          "framesMs": 1117.3000000715256,
+          "readyMs": 974.5
+        },
+        {
+          "route": "#workbench",
+          "trial": 3,
+          "framesMs": 1179,
+          "readyMs": 1003.6000000238419
+        }
+      ],
+      "startupSummary": {
+        "attempts": 9,
+        "passed": true,
+        "failed": [],
+        "minimumMs": 933.0999999046326,
+        "maximumMs": 1352.1999999284744
+      }
+    }
+  ]
+}

@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+    "setting": "A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.",
     "formal_latex": "P(Y\\ne X)=\\varepsilon,\\qquad \\mathbb E[K]=n\\varepsilon",
     "signature": {
       "X": "transmitted binary variable",
@@ -163,7 +163,7 @@
       "title": "No flips",
       "role": "original_guided_example",
       "question": "No flips",
-      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "setting": "A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.",
       "assumptions": [
         "Use exactly the stated case givens: Flip probability0; transmit sixteen bits."
       ],
@@ -208,7 +208,7 @@
       "title": "Occasional flips",
       "role": "original_guided_example",
       "question": "Occasional flips",
-      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "setting": "A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.",
       "assumptions": [
         "Use exactly the stated case givens: Flip probability0.25; transmit sixteen bits."
       ],
@@ -253,7 +253,7 @@
       "title": "A fair random flip",
       "role": "original_guided_example",
       "question": "A fair random flip",
-      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "setting": "A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.",
       "assumptions": [
         "Use exactly the stated case givens: Uniform source; independent flip probability0.5."
       ],
@@ -298,7 +298,7 @@
       "title": "Always invert",
       "role": "original_guided_example",
       "question": "Always invert",
-      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "setting": "A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.",
       "assumptions": [
         "Use exactly the stated case givens: Flip probability1, and the receiver knows the rule."
       ],
@@ -343,7 +343,7 @@
       "title": "Independent and shared errors",
       "role": "original_guided_example",
       "question": "Independent and shared errors",
-      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "setting": "A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.",
       "assumptions": [
         "Use exactly the stated case givens: Two uses each have flip probability0.25."
       ],

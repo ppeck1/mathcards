@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url),
   Search = require('../src/atlas-search.js');
 
-function fixture({ compact = true, kind } = {}) {
+function fixture({ compact = true, kind, entryCount = 3 } = {}) {
   const document = {
     activeElement: null,
     listeners: new Map(),
@@ -115,6 +115,7 @@ function fixture({ compact = true, kind } = {}) {
     }
   }
   const host = new Node(),
+    toggle = new Node({ 'data-search-toggle': '', 'aria-expanded': 'false' }, host),
     input = new Node({ 'data-search-input': '' }, host),
     results = new Node({}, host),
     content = compact ? new Node({}, results) : results,
@@ -126,6 +127,7 @@ function fixture({ compact = true, kind } = {}) {
   );
   host.querySelector = selector =>
     ({
+      '[data-search-toggle]': toggle,
       '[data-search-input]': input,
       '[data-search-results]': results,
       '[data-search-content]': content,
@@ -145,7 +147,7 @@ function fixture({ compact = true, kind } = {}) {
       }
     }
   ];
-  const entries = [1, 2, 3].map(number => ({
+  const entries = Array.from({ length: entryCount }, (_, i) => i + 1).map(number => ({
     id: 'math-' + number,
     title: 'Math ' + number,
     definition: 'Read mathematics ' + number,
@@ -186,6 +188,7 @@ function fixture({ compact = true, kind } = {}) {
   const key = (target, value, extra = {}) => host.emit('keydown', target, { key: value, ...extra });
   return {
     host,
+    toggle,
     input,
     results,
     content,
@@ -201,6 +204,7 @@ function fixture({ compact = true, kind } = {}) {
     navigation,
     followed,
     dispose,
+    resultButton: (attribute, value) => new Node({ [attribute]: String(value) }, results),
     reads: () => ({ proseReads, searches }),
     links: () => results.querySelectorAll('[data-search-hit]')
   };
@@ -326,6 +330,36 @@ test('full filter and clear retain controls and give focus a safe target when Cl
   assert.equal(f.document.activeElement, f.input);
 });
 
+test('show all and page turns focus results and preserve the query and filter', t => {
+  const f = fixture({ compact: false, entryCount: 51 });
+  t.after(f.dispose);
+  f.input.focus();
+  f.type('math');
+  function activate(attribute, value) {
+    assert.ok(f.content.innerHTML.includes(attribute + '="' + value + '"'));
+    const button = f.resultButton(attribute, value);
+    button.focus();
+    f.host.emit('click', button);
+    assert.equal(f.document.activeElement, f.links()[0]);
+    assert.equal(f.links().filter(link => link.tabIndex === 0).length, 1);
+    assert.equal(f.kinds[1].getAttribute('aria-pressed'), 'true');
+  }
+  activate('data-search-show', 'term');
+  assert.equal(f.links().length, 25);
+  activate('data-search-page', 2);
+  assert.deepEqual(f.view.getState(), { query: 'math', kind: 'term', page: 2 });
+  assert.match(f.status.textContent, /Page 2 of 3/);
+  assert.equal(f.links()[0].getAttribute('href'), '#index/math-26');
+  assert.match(f.model.markup(f.view.getState()), /Showing 26–50/);
+  activate('data-search-page', 3);
+  assert.equal(f.links().length, 1);
+  activate('data-search-page', 2);
+  f.input.focus();
+  assert.equal(f.view.getState().page, 2);
+  f.type('edited');
+  assert.deepEqual(f.view.getState(), { query: 'edited', kind: 'term', page: 1 });
+});
+
 test('outside dismissal and route cleanup do not steal focus or leave live listeners', t => {
   const f = fixture();
   t.after(f.dispose);
@@ -366,7 +400,7 @@ test('a validated initial result kind restores without warming providers and una
     const html = f.model.markup({ query: 'math', kind });
     assert.ok(html.includes('data-search-kind="' + expected + '" aria-pressed="true"'));
     if (expected === 'card') {
-      assert.match(html, /Interactive cards/);
+      assert.match(html, /<h2>Lessons<\/h2>/);
       assert.doesNotMatch(html, /<h2>Definitions & notation<\/h2>/);
     }
     f.dispose();
@@ -404,6 +438,26 @@ test('plain compact links request a meaningful handoff before closing while modi
   assert.equal(f.host.emit('click', link).prevented, false);
   assert.deepEqual(f.followed, [{ href: link.getAttribute('href'), popupOpen: true }]);
   assert.equal(f.results.hidden, true);
+});
+
+test('compact search preserves a query and returns to the trigger after dismissing suggestions', t => {
+  const f = fixture();
+  t.after(f.dispose);
+  f.host.emit('click', f.toggle);
+  assert.equal(f.document.activeElement, f.input);
+  assert.equal(f.toggle.getAttribute('aria-expanded'), 'true');
+  f.type('math');
+  f.key(f.input, 'Escape');
+  assert.equal(f.results.hidden, true);
+  assert.equal(f.document.activeElement, f.input);
+  f.key(f.input, 'Escape');
+  assert.equal(f.toggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(f.document.activeElement, f.toggle);
+  f.host.emit('click', f.toggle);
+  assert.equal(f.input.value, 'math');
+  assert.equal(f.results.hidden, false);
+  f.view.close();
+  assert.equal(f.toggle.getAttribute('aria-expanded'), 'false');
 });
 
 test('plain See all delegates to the same open callback as query Enter instead of hiding a focused same-hash link', t => {

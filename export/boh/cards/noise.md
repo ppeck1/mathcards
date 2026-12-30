@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:noise", "id": "math:concept:noise", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:noise", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b7144666dd880bb9a07a106bb2740c8b179cedcf2dc2e9966efdf3d6944c4d4b"}, "purpose": "Can a predictable change carry less uncertainty than an occasional error?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b7144666dd880bb9a07a106bb2740c8b179cedcf2dc2e9966efdf3d6944c4d4b", "status": "draft", "title": "Noise", "topics": ["mathematics", "information", "noise"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:noise", "id": "math:concept:noise", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:noise", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "3835c84389a2bc386cdb078c6ae32a7e395b555b6c53be760e0e038a47a021a1"}, "purpose": "Can a predictable change carry less uncertainty than an occasional error?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "3835c84389a2bc386cdb078c6ae32a7e395b555b6c53be760e0e038a47a021a1", "status": "draft", "title": "Noise", "topics": ["mathematics", "information", "noise"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Noise
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:noise; revision 0.1.0-draft. Setting: A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion. Expression: $P(Y\ne X)=\varepsilon,\qquad \mathbb E[K]=n\varepsilon$. Conditions required for a defined value (a case may test their violation): The bit flip probability is the same for both source values. Every transmission has the stated marginal flip probability. Independence is additionally assumed only where joint flip probabilities are multiplied. Scope: The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.
+Definition unit math:concept:noise; revision 0.1.0-draft. Setting: A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be. Expression: $P(Y\ne X)=\varepsilon,\qquad \mathbb E[K]=n\varepsilon$. Conditions required for a defined value (a case may test their violation): The bit flip probability is the same for both source values. Every transmission has the stated marginal flip probability. Independence is additionally assumed only where joint flip probabilities are multiplied. Scope: The model omits burst timing, analog noise, bit insertions, deletions, and actual device measurements. The expectation formula alone does not supply a binomial distribution or a decoding guarantee.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Noise is variation introduced by a measurement or communication process relative
 
 ## Definition
 
-- setting: A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.
+- setting: A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.
 - formal latex: P(Y\ne X)=\varepsilon,\qquad \mathbb E[K]=n\varepsilon
 - signature:
   - X: transmitted binary variable
@@ -196,7 +196,7 @@ Noise is variation introduced by a measurement or communication process relative
   - title: No flips
   - role: original_guided_example
   - question: No flips
-  - setting: A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.
+  - setting: A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.
   - assumptions:
     - Use exactly the stated case givens: Flip probability0; transmit sixteen bits.
   - inputs:
@@ -232,7 +232,7 @@ Noise is variation introduced by a measurement or communication process relative
   - title: Occasional flips
   - role: original_guided_example
   - question: Occasional flips
-  - setting: A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.
+  - setting: A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.
   - assumptions:
     - Use exactly the stated case givens: Flip probability0.25; transmit sixteen bits.
   - inputs:
@@ -268,7 +268,7 @@ Noise is variation introduced by a measurement or communication process relative
   - title: A fair random flip
   - role: original_guided_example
   - question: A fair random flip
-  - setting: A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.
+  - setting: A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.
   - assumptions:
     - Use exactly the stated case givens: Uniform source; independent flip probability0.5.
   - inputs:
@@ -304,7 +304,7 @@ Noise is variation introduced by a measurement or communication process relative
   - title: Always invert
   - role: original_guided_example
   - question: Always invert
-  - setting: A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.
+  - setting: A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.
   - assumptions:
     - Use exactly the stated case givens: Flip probability1, and the receiver knows the rule.
   - inputs:
@@ -340,7 +340,7 @@ Noise is variation introduced by a measurement or communication process relative
   - title: Independent and shared errors
   - role: original_guided_example
   - question: Independent and shared errors
-  - setting: A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.
+  - setting: A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.
   - assumptions:
     - Use exactly the stated case givens: Two uses each have flip probability0.25.
   - inputs:

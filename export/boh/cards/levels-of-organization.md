@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:levels-of-organization", "id": "math:concept:levels-of-organization", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:levels-of-organization", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "d7c6e71b85eb28ea697fd6d3901d6b5ee7a5341b24af9500294835c299c49568"}, "purpose": "What is preserved, and what is lost, when a model changes scale?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "d7c6e71b85eb28ea697fd6d3901d6b5ee7a5341b24af9500294835c299c49568", "status": "draft", "title": "Levels of organization", "topics": ["mathematics", "computational-neuroscience", "levels of organization"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:levels-of-organization", "id": "math:concept:levels-of-organization", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:levels-of-organization", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "57feafc9fbf0097c63c91561fe35eb29c2e52b1475e11ef0c56bacffbda670b6"}, "purpose": "What is preserved, and what is lost, when a model changes scale?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "57feafc9fbf0097c63c91561fe35eb29c2e52b1475e11ef0c56bacffbda670b6", "status": "draft", "title": "Levels of organization", "topics": ["mathematics", "computational-neuroscience", "levels of organization"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Levels of organization
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:levels-of-organization; revision 0.1.0-draft. Setting: A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes. Expression: $y=F(x),\qquad z=G(y),\qquad z=(G\circ F)(x)$. Conditions required for a defined value (a case may test their violation): Every mapping is explicitly defined before its outputs are interpreted. The examples use counts and categories, not a validated mapping from cells to behavior. A many-to-one map has no unique inverse without additional information. Scope: The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.
+Definition unit math:concept:levels-of-organization; revision 0.1.0-draft. Setting: A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count. Expression: $y=F(x),\qquad z=G(y),\qquad z=(G\circ F)(x)$. Conditions required for a defined value (a case may test their violation): Every mapping is explicitly defined before its outputs are interpreted. The examples use counts and categories, not a validated mapping from cells to behavior. A many-to-one map has no unique inverse without additional information. Scope: The toy mapping does not establish reduction of a biological function to a particular cellular mechanism. A summary that fits present observations may omit details needed for interventions or future predictions.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Descriptions at molecular, cellular, circuit, and behavioral scales answer diffe
 
 ## Definition
 
-- setting: A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.
+- setting: A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.
 - formal latex: y=F(x),\qquad z=G(y),\qquad z=(G\circ F)(x)
 - signature:
   - x: detailed state
@@ -186,7 +186,7 @@ Descriptions at molecular, cellular, circuit, and behavioral scales answer diffe
   - title: One active unit
   - role: original_guided_example
   - question: One active unit
-  - setting: A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.
+  - setting: A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.
   - assumptions:
     - Use exactly the stated case givens: State (1,0,0); summary is the active count.
   - inputs:
@@ -222,7 +222,7 @@ Descriptions at molecular, cellular, circuit, and behavioral scales answer diffe
   - title: Compose summaries
   - role: original_guided_example
   - question: Compose summaries
-  - setting: A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.
+  - setting: A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.
   - assumptions:
     - Use exactly the stated case givens: State (1,1,0); F counts, G reports whether the count is positive.
   - inputs:
@@ -258,7 +258,7 @@ Descriptions at molecular, cellular, circuit, and behavioral scales answer diffe
   - title: Cannot invert a count
   - role: original_guided_example
   - question: Cannot invert a count
-  - setting: A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.
+  - setting: A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.
   - assumptions:
     - Use exactly the stated case givens: Observed count1 for three binary units.
   - inputs:
@@ -294,7 +294,7 @@ Descriptions at molecular, cellular, circuit, and behavioral scales answer diffe
   - title: Same units, different wiring
   - role: original_guided_example
   - question: Same units, different wiring
-  - setting: A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.
+  - setting: A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.
   - assumptions:
     - Use exactly the stated case givens: Both circuits have state (1,0,0); circuitA connects1→2, circuitB connects1→3.
   - inputs:
@@ -330,7 +330,7 @@ Descriptions at molecular, cellular, circuit, and behavioral scales answer diffe
   - title: Observation versus intervention
   - role: original_guided_example
   - question: Observation versus intervention
-  - setting: A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.
+  - setting: A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.
   - assumptions:
     - Use exactly the stated case givens: An observed circuit count rises when an action occurs; no intervention is performed.
   - inputs:

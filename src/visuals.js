@@ -17,11 +17,12 @@
   function formatNumber(value) {
     if (value === null || value === undefined || !finite(value)) return 'undefined';
     if (value === 0) return '0';
-    // Preserve the distinction between a legal near-one logarithm base and 1.
-    if (value !== 1 && Math.abs(value - 1) < 0.00001) return String(value);
     const magnitude = Math.abs(value);
     if (magnitude >= 100000 || magnitude < 0.001) return value.toExponential(2).replace(/\.00e/, 'e').replace(/e\+/, 'e');
-    return Number(value.toPrecision(5)).toLocaleString('en-US', { maximumFractionDigits: 6 });
+    const rounded = Number(value.toPrecision(5));
+    // Five significant digits round to 1 over different intervals on each side.
+    if (value !== 1 && (rounded === 1 || Math.abs(value - 1) < 0.00001)) return String(value);
+    return rounded.toLocaleString('en-US', { maximumFractionDigits: 6 });
   }
 
   // Each square uses one common scale: its area, rather than its side, encodes |value|.

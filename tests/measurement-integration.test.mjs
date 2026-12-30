@@ -353,7 +353,7 @@ test('quantity links retain explicit semantic types and units without an implici
   }
 });
 
-test('the expansion preserves all 192 previously frozen guided introductions byte for byte', () => {
+test('the 192 guided introductions retain their identities, settings and reviewed content', () => {
   const records = fs
     .readdirSync(new URL('../content/cards/', import.meta.url))
     .filter(file => file.endsWith('.json'))
@@ -363,15 +363,25 @@ test('the expansion preserves all 192 previously frozen guided introductions byt
     .sort((a, b) => (a.card.slug < b.card.slug ? -1 : a.card.slug > b.card.slug ? 1 : 0));
   assert.equal(records.length, 192);
   const digest = createHash('sha256');
-  for (const record of records)
+  // The pre-review snapshot and Phase 3 agree on all example IDs, controls
+  // and snapshot fields. Keep this guard separate from the edited prose.
+  const settings = createHash('sha256');
+  for (const record of records) {
+    const { id, examples, interactive } = record.card;
+    settings.update(JSON.stringify([id, examples.map(e => e.id), interactive]) + '\n');
     digest
       .update(record.card.slug + String.fromCharCode(0))
       .update(record.raw)
       .update(String.fromCharCode(0));
+  }
+  assert.equal(
+    settings.digest('hex'),
+    '102294598855f1e78454a2d882e32212f1428ff72be0f207076f2d1cc499bcb0'
+  );
   assert.equal(
     digest.digest('hex'),
-    '2c856459324626d6e005239f77a993da5b3e667492ef3ad8bf60dc6ce0178daa',
-    'Guide bytes and identities match the pre-expansion local checkpoint.'
+    '6a1463e55c2495c367ef9079152ec311b4cea28d4cbc5c767bd62c57fa84c656',
+    'Guide bytes and identities match the Phase 3 lesson review.'
   );
   for (const { card } of records) {
     assert.ok(!ids.includes(card.slug));

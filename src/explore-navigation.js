@@ -10,14 +10,11 @@
   const record = value => value && typeof value === 'object' && !Array.isArray(value);
   const own = (value, name) => record(value) && Object.hasOwn(value, name);
   function create({ collection, search = () => [] }) {
-    const slugs = new Set(
-      collection.select({ limit: collection.total || 1 }).visible.map(card => card.slug)
-    );
     function view(input = {}) {
       input = record(input) ? input : {};
       const scope = collection.normalize(input),
         query = String(input.query || '').slice(0, 160);
-      const mode = input.mode === 'list' || query.trim() ? 'list' : 'overview';
+      const mode = input.mode === 'list' || query.trim() || scope.kind ? 'list' : 'overview';
       const maximum = Math.max(12, Math.ceil(collection.total / 12) * 12);
       const limit =
         Number.isFinite(input.limit) && input.limit >= 12 && input.limit <= maximum
@@ -27,6 +24,7 @@
         ...(mode === 'overview' ? { sectionId: 'all', topicId: null } : scope),
         mode,
         query,
+        ...(mode === 'overview' && input.pathsOpen === true ? { pathsOpen: true } : {}),
         limit
       };
     }
@@ -41,7 +39,9 @@
       return hashFor(state) === hash ? state : null;
     }
     function accepts(state, slug) {
-      if (typeof slug !== 'string' || !slugs.has(slug)) return false;
+      // Both sets below come from the collection. A direct lesson link with
+      // no Explore history should never have to build or enumerate it.
+      if (typeof slug !== 'string') return false;
       const allowed =
         state.mode === 'overview'
           ? collection.starters
@@ -58,6 +58,7 @@
         version: 1,
         kind: 'browse',
         hash: hashFor(state),
+        ...(state.pathsOpen ? { pathsOpen: true } : {}),
         focusSlug: accepts(state, focusSlug) ? focusSlug : null
       });
     }
@@ -69,6 +70,7 @@
         kind: 'lesson',
         cardSlug: slug,
         returnHash: hashFor(state),
+        ...(state.pathsOpen ? { pathsOpen: true } : {}),
         focusSlug: slug
       });
     }
@@ -89,7 +91,10 @@
       const state = stateForHash(hash);
       if (!state) return null;
       return {
-        state,
+        state:
+          own(value, 'pathsOpen') && value.pathsOpen === true && state.mode === 'overview'
+            ? { ...state, pathsOpen: true }
+            : state,
         focusSlug:
           own(value, 'focusSlug') && accepts(state, value.focusSlug) ? value.focusSlug : null
       };
@@ -105,8 +110,10 @@
         value.focusSlug !== slug
       )
         return null;
-      const state = stateForHash(value.returnHash);
+      let state = stateForHash(value.returnHash);
       if (!state || !accepts(state, slug)) return null;
+      if (own(value, 'pathsOpen') && value.pathsOpen === true && state.mode === 'overview')
+        state = { ...state, pathsOpen: true };
       const section = collection.getSection(state.sectionId),
         topic = section?.topics.find(item => item.id === state.topicId);
       return {
@@ -114,9 +121,14 @@
         focusSlug: slug,
         href: hashFor(state),
         label:
-          state.mode === 'overview'
+          (state.mode === 'overview'
             ? 'Explore sections'
-            : topic?.title || section?.title || 'All ideas'
+            : topic?.title || section?.title || 'All ideas') +
+          ({
+            interactive: ' · Interactive models',
+            guided: ' · Worked guides',
+            challenges: ' · Prediction challenges'
+          }[state.kind] || '')
       };
     }
     return Object.freeze({

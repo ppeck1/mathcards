@@ -46,16 +46,18 @@ test('browser bootstrap hydrates without a source scan and stays within its CPU 
   const names=[...template.matchAll(/<script\s+src="([^"]+)"[^>]*data-development/g)].map(([,name])=>name.split('?')[0]);
   const scripts=names.filter(name=>name!=='app.js').map(name=>[name,fs.readFileSync(new URL(name,sourceDirectory),'utf8')]);
   const app=fs.readFileSync(new URL('app.js',sourceDirectory),'utf8');
-  const boundary=app.indexOf('let storage;');
-  assert.ok(boundary>0,'bootstrap phase ends before browser storage and view mounting');
+  const boundary=require('../tools/measure_startup.cjs').bootstrapBoundary(app);
+  let storageReads=0;
   const node={innerHTML:'',value:'',querySelector(){return this;},addEventListener(){},removeEventListener(){}};
   const context=vm.createContext({document:{getElementById:()=>node,querySelector:()=>node,addEventListener(){}}});
+  Object.defineProperty(context,'localStorage',{get(){storageReads++;return null;}});
   const started=performance.now();
   for(const [name,source]of scripts)vm.runInContext(source,context,{filename:name,timeout:2000});
   const api=context.AtlasMathIndex;
   context.AtlasMathIndex=Object.freeze({...api,create(){throw new Error('Runtime cross-link compilation blocks startup.');},compile(){throw new Error('Runtime compilation must remain in the build.');}});
   vm.runInContext(app.slice(0,boundary)+'})();',context,{filename:'app-bootstrap.js',timeout:1500});
   const elapsed=performance.now()-started;
+  assert.equal(storageReads,0,'initialization must leave private storage unopened');
   // This checks JavaScript parsing, module setup, reference hydration, atlas
   // providers and search initialization. Browser layout/paint is measured in
   // the separate visual walkthrough, not simulated by this minimal DOM host.

@@ -64,7 +64,7 @@
       analytic:{label:'Instantaneous speed',role:'output',description:'The gold arrow and speed readout show speed at the solid cart, in metres per second. This is distinct from position and the next 0.1-second average.'}
     },
     'ratio-scale':{
-      servings:{label:'Target portion-equivalents',role:'input',description:'The cyan target count sets the batch size. The right jar changes with it while the reference batch stays fixed.'},
+      servings:{label:'Portions to make',role:'input',description:'The right jar shows how much flour you need. The left jar always holds the original 300 g.'},
       factor:{label:'Batch multiplier',role:'intermediate',description:'The violet multiplier is the target portion count divided by the reference count. Applying it to the reference flour mass gives the target mass.'},
       output:{label:'Target flour mass',role:'output',description:'The gold fill level and mass bracket show flour needed for the target batch, on the same mass scale as the reference jar.'},
       perServing:{label:'Flour per portion',role:'reference',description:'The flour per portion stays fixed as the batch changes. Each portion uses the same share of flour as the reference recipe.'}

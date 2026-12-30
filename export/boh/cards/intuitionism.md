@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:intuitionism", "id": "math:concept:intuitionism", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:intuitionism", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "fcd7a72ca6c002108f46752ceaf23de77f17b1542cf0f3d9eab5b37527cc6e04"}, "purpose": "What changes when a proof must supply the evidence it claims exists?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "fcd7a72ca6c002108f46752ceaf23de77f17b1542cf0f3d9eab5b37527cc6e04", "status": "draft", "title": "Intuitionism", "topics": ["mathematics", "logic", "intuitionism"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:intuitionism", "id": "math:concept:intuitionism", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:intuitionism", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "0c8c7f95c57a828225d462cbb8e0a010bd4521c15577439dfd5c1df87b4d1a4c"}, "purpose": "What changes when a proof must supply the evidence it claims exists?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "0c8c7f95c57a828225d462cbb8e0a010bd4521c15577439dfd5c1df87b4d1a4c", "status": "draft", "title": "Intuitionism", "topics": ["mathematics", "logic", "intuitionism"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Intuitionism
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:intuitionism; revision 0.1.0-draft. Setting: A learner must deliver a working answer rather than only rule out the possibility that no answer exists. Witnesses, algorithms, and an increasing-information diagram explain what evidence each claim requires. Expression: $\exists n\in\mathbb Z\ (n^2=4)\quad\text{with witness }n=2$. Conditions required for a defined value (a case may test their violation): Use intuitionistic deduction rather than silently invoking excluded middle. A witness must belong to the stated domain. The two-world information example uses persistent truth: a proposition proved now remains proved later. Scope: The information diagram illustrates propositional intuitionistic semantics, not a proof that mathematical truth depends on a person’s psychology or that classical arithmetic calculations cease to work.
+Definition unit math:concept:intuitionism; revision 0.1.0-draft. Setting: A learner must give evidence for each claim. Compare an explicit witness with a case where more information may become available later. Expression: $\exists n\in\mathbb Z\ (n^2=4)\quad\text{with witness }n=2$. Conditions required for a defined value (a case may test their violation): Use intuitionistic deduction rather than silently invoking excluded middle. A witness must belong to the stated domain. The two-world information example uses persistent truth: a proposition proved now remains proved later. Scope: The information diagram illustrates propositional intuitionistic semantics, not a proof that mathematical truth depends on a person’s psychology or that classical arithmetic calculations cease to work.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Intuitionistic logic treats proofs constructively: proving an existential claim 
 
 ## Definition
 
-- setting: A learner must deliver a working answer rather than only rule out the possibility that no answer exists. Witnesses, algorithms, and an increasing-information diagram explain what evidence each claim requires.
+- setting: A learner must give evidence for each claim. Compare an explicit witness with a case where more information may become available later.
 - formal latex: \exists n\in\mathbb Z\ (n^2=4)\quad\text{with witness }n=2
 - signature:
   - \exists: there exists
@@ -201,7 +201,7 @@ Intuitionistic logic treats proofs constructively: proving an existential claim 
   - title: A concrete witness
   - role: original_guided_example
   - question: A concrete witness
-  - setting: A learner must deliver a working answer rather than only rule out the possibility that no answer exists. Witnesses, algorithms, and an increasing-information diagram explain what evidence each claim requires.
+  - setting: A learner must give evidence for each claim. Compare an explicit witness with a case where more information may become available later.
   - assumptions:
     - Use exactly the stated case givens: Prove an integer n with n squared = 4 exists.
   - inputs:
@@ -237,7 +237,7 @@ Intuitionistic logic treats proofs constructively: proving an existential claim 
   - title: A decidable disjunction
   - role: original_guided_example
   - question: A decidable disjunction
-  - setting: A learner must deliver a working answer rather than only rule out the possibility that no answer exists. Witnesses, algorithms, and an increasing-information diagram explain what evidence each claim requires.
+  - setting: A learner must give evidence for each claim. Compare an explicit witness with a case where more information may become available later.
   - assumptions:
     - Use exactly the stated case givens: For the specified integer 7, decide whether it is even or odd.
   - inputs:
@@ -273,7 +273,7 @@ Intuitionistic logic treats proofs constructively: proving an existential claim 
   - title: Transform evidence
   - role: original_guided_example
   - question: Transform evidence
-  - setting: A learner must deliver a working answer rather than only rule out the possibility that no answer exists. Witnesses, algorithms, and an increasing-information diagram explain what evidence each claim requires.
+  - setting: A learner must give evidence for each claim. Compare an explicit witness with a case where more information may become available later.
   - assumptions:
     - Use exactly the stated case givens: Given an integer k and a proof n = 2k, show n + 2 is even.
   - inputs:
@@ -309,7 +309,7 @@ Intuitionistic logic treats proofs constructively: proving an existential claim 
   - title: Information may grow
   - role: original_guided_example
   - question: Information may grow
-  - setting: A learner must deliver a working answer rather than only rule out the possibility that no answer exists. Witnesses, algorithms, and an increasing-information diagram explain what evidence each claim requires.
+  - setting: A learner must give evidence for each claim. Compare an explicit witness with a case where more information may become available later.
   - assumptions:
     - Use exactly the stated case givens: World w0 has no evidence of P; its sole later world w1 has P.
   - inputs:
@@ -345,11 +345,11 @@ Intuitionistic logic treats proofs constructively: proving an existential claim 
   - title: Double negation need not give a present proof
   - role: original_guided_example
   - question: Double negation need not give a present proof
-  - setting: A learner must deliver a working answer rather than only rule out the possibility that no answer exists. Witnesses, algorithms, and an increasing-information diagram explain what evidence each claim requires.
+  - setting: A learner must give evidence for each claim. Compare an explicit witness with a case where more information may become available later.
   - assumptions:
-    - Use exactly the stated case givens: Use the same two-world model with P established only at w1.
+    - Use exactly the stated case givens: World w0 has no evidence of P. Its only later world, w1, establishes P. Test double negation at w0.
   - inputs:
-    - description: Use the same two-world model with P established only at w1.
+    - description: World w0 has no evidence of P. Its only later world, w1, establishes P. Test double negation at w0.
   - steps:
     - Item:
       - index: 1

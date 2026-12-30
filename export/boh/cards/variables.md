@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:variables", "id": "math:concept:variables", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:variables", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "bccd011e11e76132e4ba1f944de61c2ca68093122b754f656f94eacc8a8a3160"}, "purpose": "What changes when a letter stands for a quantity?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "bccd011e11e76132e4ba1f944de61c2ca68093122b754f656f94eacc8a8a3160", "status": "draft", "title": "Variables", "topics": ["mathematics", "mathematical-language", "variables"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:variables", "id": "math:concept:variables", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:variables", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "01cf951e0a53034aebd84c170f956249119d035f34bf8a8196de0538c5d7119d"}, "purpose": "What changes when a letter stands for a quantity?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "01cf951e0a53034aebd84c170f956249119d035f34bf8a8196de0538c5d7119d", "status": "draft", "title": "Variables", "topics": ["mathematics", "mathematical-language", "variables"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Variables
@@ -208,9 +208,9 @@ A variable is a named placeholder whose allowed values and role must be specifie
   - question: A fixed budget
   - setting: A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.
   - assumptions:
-    - Use exactly the stated case givens: A total cost of 15 follows the same rule.
+    - Use exactly the stated case givens: A café charges 3 for setup and 2 per cup. The total is 15. Find the number of cups.
   - inputs:
-    - description: A total cost of 15 follows the same rule.
+    - description: A café charges 3 for setup and 2 per cup. The total is 15. Find the number of cups.
   - steps:
     - Item:
       - index: 1
@@ -244,9 +244,9 @@ A variable is a named placeholder whose allowed values and role must be specifie
   - question: Two permitted inputs
   - setting: A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.
   - assumptions:
-    - Use exactly the stated case givens: Compare n = 2 and n = 5.
+    - Use exactly the stated case givens: A café charges 3 for setup and 2 per cup. Compare the costs of 2 cups and 5 cups.
   - inputs:
-    - description: Compare n = 2 and n = 5.
+    - description: A café charges 3 for setup and 2 per cup. Compare the costs of 2 cups and 5 cups.
   - steps:
     - Item:
       - index: 1
@@ -280,9 +280,9 @@ A variable is a named placeholder whose allowed values and role must be specifie
   - question: Reject a fractional count
   - setting: A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.
   - assumptions:
-    - Use exactly the stated case givens: Try total cost 10 in this whole-cup model.
+    - Use exactly the stated case givens: A café charges 3 for setup and 2 per cup. Can an order of whole cups cost exactly 10?
   - inputs:
-    - description: Try total cost 10 in this whole-cup model.
+    - description: A café charges 3 for setup and 2 per cup. Can an order of whole cups cost exactly 10?
   - steps:
     - Item:
       - index: 1
@@ -316,9 +316,9 @@ A variable is a named placeholder whose allowed values and role must be specifie
   - question: A locally bound name
   - setting: A café charges a fixed setup fee plus a price per cup. Name the cup count, predict a total, and then reverse the same relationship when a budget is given.
   - assumptions:
-    - Use exactly the stated case givens: Compare sums using index k and index j.
+    - Use exactly the stated case givens: Sum the integers from 1 through 3 twice, first naming the index k and then j.
   - inputs:
-    - description: Compare sums using index k and index j.
+    - description: Sum the integers from 1 through 3 twice, first naming the index k and then j.
   - steps:
     - Item:
       - index: 1

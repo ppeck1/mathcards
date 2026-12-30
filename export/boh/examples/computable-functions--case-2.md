@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:computable-functions:case-2", "id": "math:example:computable-functions:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:computable-functions", "example_id": "math:example:computable-functions:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "20e88667c77a9ca2787c43dc6039f467f83e097355c14d6472b6fcb1221214a2"}, "purpose": "What distinguishes a rule that sometimes finishes from one that finishes for every allowed input?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "20e88667c77a9ca2787c43dc6039f467f83e097355c14d6472b6fcb1221214a2", "status": "draft", "title": "A bounded sum", "topics": ["mathematics", "computation", "computable functions"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:computable-functions:case-2", "id": "math:example:computable-functions:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:computable-functions", "example_id": "math:example:computable-functions:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "51e3ec6bc895ccb2a54405ae3cc6fc3bf20b34d0bfe0ac873db85dec3282d717"}, "purpose": "What distinguishes a rule that sometimes finishes from one that finishes for every allowed input?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "51e3ec6bc895ccb2a54405ae3cc6fc3bf20b34d0bfe0ac873db85dec3282d717", "status": "draft", "title": "A bounded sum", "topics": ["mathematics", "computation", "computable functions"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A bounded sum
@@ -8,7 +8,7 @@ Parent card: math:concept:computable-functions; revision 0.1.0-draft. Original w
 
 Definition unit math:concept:computable-functions; revision 0.1.0-draft. Setting: A tiny instruction desk accepts nonnegative integers. Compare a successor routine, a bounded loop, and an unbounded search that waits for an exact square. Expression: $f:\mathbb N_0\to\mathbb N_0,\qquad f(n)=n+1$. Conditions required for a defined value (a case may test their violation): The allowed inputs are nonnegative integers. A totality claim requires both correct output and finite termination on every allowed input. Search steps use exact integer arithmetic in the toy model. Scope: These examples do not decide termination for arbitrary programs or prove the general halting theorem. Treating integer addition as one primitive step is a declared model convention, not a hardware-time claim.
 
-Case unit math:example:computable-functions:case-2. Setting: A tiny instruction desk accepts nonnegative integers. Compare a successor routine, a bounded loop, and an unbounded search that waits for an exact square. Inputs: {"description": "Input n=4; initialize total0 and add1,2,3,4."}. Result: {"conclusion": "Output10."}. Limits: These examples do not decide termination for arbitrary programs or prove the general halting theorem. Treating integer addition as one primitive step is a declared model convention, not a hardware-time claim.
+Case unit math:example:computable-functions:case-2. Setting: A tiny instruction desk accepts nonnegative integers. Compare a successor routine, a bounded loop, and an unbounded search that waits for an exact square. Inputs: {"description": "Input n=4; initialize total0 and add1,2,3,4."}. Result: {"conclusion": "Output 10."}. Limits: These examples do not decide termination for arbitrary programs or prove the general halting theorem. Treating integer addition as one primitive step is a declared model convention, not a hardware-time claim.
 
 ## Complete worked case
 
@@ -31,11 +31,11 @@ Case unit math:example:computable-functions:case-2. Setting: A tiny instruction 
     - expression: The counter takes exactly4 iterations
     - reason: The supplied n is a finite loop bound.
 - result:
-  - conclusion: Output10.
+  - conclusion: Output 10.
 - interpretation: A loop can be total even when its number of steps depends on input.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Output10.
+  - expected: Output 10.
 - limits: These examples do not decide termination for arbitrary programs or prove the general halting theorem. Treating integer addition as one primitive step is a declared model convention, not a hardware-time claim.
 - preset: null
 - provenance:

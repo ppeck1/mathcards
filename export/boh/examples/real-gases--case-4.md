@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:real-gases:case-4", "id": "math:example:real-gases:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:real-gases", "example_id": "math:example:real-gases:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "a493b32a34a39df434d424674ea8ff55ae9de40fc72c00f1c901079b3ee46bed"}, "purpose": "How can a declared correction reveal a departure from ideal-gas behavior?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "a493b32a34a39df434d424674ea8ff55ae9de40fc72c00f1c901079b3ee46bed", "status": "draft", "title": "Recover a local virial coefficient", "topics": ["mathematics", "thermodynamics", "real gases"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:real-gases:case-4", "id": "math:example:real-gases:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:real-gases", "example_id": "math:example:real-gases:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "3e2520cb44402a6935fe411a9524e693eac612865bf6190912295730275bdb27"}, "purpose": "How can a declared correction reveal a departure from ideal-gas behavior?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "3e2520cb44402a6935fe411a9524e693eac612865bf6190912295730275bdb27", "status": "draft", "title": "Recover a local virial coefficient", "topics": ["mathematics", "thermodynamics", "real gases"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Recover a local virial coefficient
@@ -8,7 +8,7 @@ Parent card: math:concept:real-gases; revision 0.1.0-draft. Original worked draf
 
 Definition unit math:concept:real-gases; revision 0.1.0-draft. Setting: A fictional gas ledger supplies a second virial coefficient at one temperature. Molar volume feeds the compressibility factor and then pressure, with an explicit failed extrapolation at much smaller volume. Expression: $Z=\frac{pV_m}{RT}\approx1+\frac{B(T)}{V_m}$. Conditions required for a defined value (a case may test their violation): One hypothetical gas temperature with supplied second virial coefficient in volume per mole. The retained correction and omitted higher-density terms must be sufficiently small in the stated range. No phase-boundary, material identity or validated equation of state is supplied. Scope: A small displayed correction alone does not independently bound all omitted terms. The supplied model is not an engineering correlation or source-verified material table.
 
-Case unit math:example:real-gases:case-4. Setting: A fictional gas ledger supplies a second virial coefficient at one temperature. Molar volume feeds the compressibility factor and then pressure, with an explicit failed extrapolation at much smaller volume. Inputs: {"description": "Assigned approximate state has Z=0.95 and Vm=0.4 L/mol under the same one-correction model."}. Result: {"conclusion": "B≈−0.02 L/mol."}. Limits: A small displayed correction alone does not independently bound all omitted terms. The supplied model is not an engineering correlation or source-verified material table.
+Case unit math:example:real-gases:case-4. Setting: A fictional gas ledger supplies a second virial coefficient at one temperature. Molar volume feeds the compressibility factor and then pressure, with an explicit failed extrapolation at much smaller volume. Inputs: {"description": "Use the first correction Z ≈ 1 + B/Vm with Z = 0.95 and Vm = 0.4 L/mol. Find B."}. Result: {"conclusion": "B≈−0.02 L/mol."}. Limits: A small displayed correction alone does not independently bound all omitted terms. The supplied model is not an engineering correlation or source-verified material table.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:real-gases:case-4. Setting: A fictional gas ledger suppli
 - question: Recover a local virial coefficient
 - setting: A fictional gas ledger supplies a second virial coefficient at one temperature. Molar volume feeds the compressibility factor and then pressure, with an explicit failed extrapolation at much smaller volume.
 - assumptions:
-  - Use exactly the stated case givens: Assigned approximate state has Z=0.95 and Vm=0.4 L/mol under the same one-correction model.
+  - Use exactly the stated case givens: Use the first correction Z ≈ 1 + B/Vm with Z = 0.95 and Vm = 0.4 L/mol. Find B.
 - inputs:
-  - description: Assigned approximate state has Z=0.95 and Vm=0.4 L/mol under the same one-correction model.
+  - description: Use the first correction Z ≈ 1 + B/Vm with Z = 0.95 and Vm = 0.4 L/mol. Find B.
 - steps:
   - Item:
     - index: 1

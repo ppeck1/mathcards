@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.",
+    "setting": "An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.",
     "formal_latex": "H=-\\sum_i p_i\\log_2p_i,\\qquad S=k_{\\mathrm B}\\ln\\Omega\\ \\text{for the stated equal-microstate model}",
     "signature": {
       "H": "Shannon entropy in bits for the specified distribution",
@@ -157,7 +157,7 @@
       "title": "Four uniform labels",
       "role": "original_guided_example",
       "question": "Four uniform labels",
-      "setting": "An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.",
+      "setting": "An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.",
       "assumptions": [
         "Use exactly the stated case givens: Four outcomes each have probability1/4."
       ],
@@ -202,7 +202,7 @@
       "title": "A biased choice",
       "role": "original_guided_example",
       "question": "A biased choice",
-      "setting": "An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.",
+      "setting": "An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.",
       "assumptions": [
         "Use exactly the stated case givens: Probabilities are0.75 and0.25."
       ],
@@ -247,7 +247,7 @@
       "title": "A certain label",
       "role": "original_guided_example",
       "question": "A certain label",
-      "setting": "An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.",
+      "setting": "An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.",
       "assumptions": [
         "Use exactly the stated case givens: One outcome has probability1 and all others0."
       ],
@@ -267,12 +267,12 @@
         }
       ],
       "result": {
-        "conclusion": "Entropy0."
+        "conclusion": "Entropy 0."
       },
       "interpretation": "Unused possibilities do not add uncertainty to this distribution.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Entropy0."
+        "expected": "Entropy 0."
       },
       "limits": "The card does not equate all uses of the word entropy, derive thermodynamics from a message count, or establish the validity of a microstate model for a real substance.",
       "preset": null,
@@ -292,7 +292,7 @@
       "title": "Merge outcomes",
       "role": "original_guided_example",
       "question": "Merge outcomes",
-      "setting": "An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.",
+      "setting": "An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.",
       "assumptions": [
         "Use exactly the stated case givens: Four uniform labels are grouped into two equally sized visible categories."
       ],
@@ -337,7 +337,7 @@
       "title": "Declare physical microstates",
       "role": "original_guided_example",
       "question": "Declare physical microstates",
-      "setting": "An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.",
+      "setting": "An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.",
       "assumptions": [
         "Use exactly the stated case givens: Exactly four equally weighted accessible microstates; use the stated counting model."
       ],

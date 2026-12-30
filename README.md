@@ -6,9 +6,25 @@ shape or graph. The application works in a browser without an account or API key
 
 **[Open the live atlas](https://ppeck.me/mathcards/)** ·
 [Project story](https://ppeck.me/projects/mathematical-expression-atlas/) ·
-[0.34.0 release record](docs/RELEASE_0_34_0.md) · [Release history](CHANGELOG.md)
+[0.35.0 beta release notes](docs/RELEASE_0_35_0.md) · [Release history](CHANGELOG.md)
 
-Version **0.34.0** expands the collection to **367 draft cards**: 175 quantitative
+The **0.35.0 public beta** opens with [**Ratio & scale**](https://ppeck.me/mathcards/#card/ratio-scale). Try changing a recipe from
+four portions to six, then open the lesson to see why the flour amount changes.
+Choose a learning path to explore a different question, or search for
+`math basics` to see the six starting lessons.
+
+See the [current review matrix](docs/RELEASE_READINESS_MATRIX.md),
+[earlier startup checks](docs/PHASE_17_READINESS_MATRIX.md),
+[corrective build](docs/PHASE_16_READINESS_MATRIX.md),
+[previous hands-on review](docs/PHASE_15_READINESS_MATRIX.md),
+[device and accessibility checks](docs/PHASE_13_READINESS_MATRIX.md),
+[previous startup pass](docs/PHASE_12_READINESS_MATRIX.md),
+[UI and saving review](docs/PHASE_11_READINESS_MATRIX.md),
+[discovery matrix](docs/PHASE_6_READINESS_MATRIX.md),
+[accessibility and device checks](docs/PHASE_5_READINESS_MATRIX.md) and
+[continuity checks](docs/PHASE_4_READINESS_MATRIX.md).
+
+The collection includes **367 draft cards**, with 175 quantitative
 lessons and 192 guided worked-case introductions. The library has 1,839 examples,
 741 declared views and 3,613 searchable reference entries. All 295 subjects in
 the supplied eight-book inventory have bounded draft introductions; that is
@@ -29,6 +45,12 @@ The Workbench mounts **one shared playground**. Switch modules without losing
 inputs, views, cameras, pins or inspectors. Compatible Graph views share one set
 of axes; typed connections let one module's quantity drive another. Personal
 notebooks and workspaces stay in browser storage and can be exported.
+
+Open **Card options → Compare** to bring the current lesson into module A.
+**Resume a comparison** brings back an earlier pair, including unfinished edits.
+This history lasts until you reload or close the tab. Use **Save workspace** to
+keep both modules for another visit. **Keep experiment** records just the active
+module in Notebook, where you can also link a related lesson.
 
 Stories connect variables, calculations and visible changes. Quantitative
 lessons include probability and information, number theory, geometry, calculus,
@@ -61,8 +83,8 @@ The release version comes from [package.json](package.json). The
 and hashes. [Canonical lessons](content/cards/) are rebuilt for every validated
 push to main; GitHub Pages publishes that same build to the demo.
 
-For a fresh local review, run `python tools/preview.py` after building and open
-the printed loopback URL. The preview serves only the built app and an identity
+For a fresh local review, run `python tools/preview.py --web` after building and open
+the printed loopback URL. The preview serves only the built app and its allowlisted assets and identity
 endpoint. Local scratch directories, including `.local/`, are excluded from the ZIP.
 
 ## Explore
@@ -99,21 +121,30 @@ python tools/check_source.py
 npm run check:scenes
 npm test
 python tools/check.py
-python -m http.server 4173 --directory src
+python -m http.server 4173 --bind 127.0.0.1 --directory src
 ```
 
-Open `http://localhost:4173/`. `npm test` runs functional checks with two workers,
+Open `http://127.0.0.1:4173/`. `npm test` runs functional checks with two workers,
 then runs the unchanged startup-budget case in a serial stage. Both stages must
 pass; neither is retried. The [retained timing observation](docs/STARTUP_TEST_ISOLATION.json)
 explains why the timed case is separated from the reference compilers.
 To make a standalone ZIP, run `python tools/package.py`. Prettier is a pinned
 development tool; the published app has no npm runtime dependency.
+The [archive contract](docs/PACKAGING.md) lists public inputs and private-directory
+boundaries; packaging validates the output before replacing an existing ZIP.
 `npm run format` covers the declared incremental scope, excluding generated and
 vendored files. `npm run measure:startup` runs three sequential background Node
 measurements after a completed build; it does not launch a browser. Add
 `--profile --runs=5` to the underlying Node command for five fixed attempts,
 per-script CPU diagnostics and the separate built-prefix comparison. Failed
 attempts remain in the JSON report and make the command fail.
+
+For an optional real-browser smoke review, see the
+[repository browser harness](docs/BROWSER_REVIEW.md). It uses an existing
+Playwright installation and a fresh isolated profile, checks only the built
+loopback preview, and can record all nine cold starts with `--startup`.
+The [hands-on guide](docs/REVIEW_GUIDE.md) covers physical-device, speech and
+independent reviews separately.
 
 ## Contribute a lesson
 

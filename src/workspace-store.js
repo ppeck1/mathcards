@@ -2,9 +2,9 @@
    applies a connection. Unavailable implementations remain portable data. */
 (function(root,factory){
   const node=typeof module==='object'&&module.exports;
-  const api=factory(node?require('./workspace-links.js'):root.AtlasWorkspaceLinks);
+  const api=factory(node?require('./workspace-links.js'):root.AtlasWorkspaceLinks,node?require('./private-storage.js'):root.AtlasPrivateStorage);
   if(node)module.exports=api;root.AtlasWorkspaceStore=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(Links){
+})(typeof globalThis!=='undefined'?globalThis:this,function(Links,PrivateStorage){
   'use strict';
   const VERSION='1.0.0',KEY='math-expression-atlas:workspaces:1.0',MAX_BYTES=8*1024*1024,MAX_ENTRIES=200;
   const unsafe=new Set(['__proto__','prototype','constructor']);
@@ -69,7 +69,7 @@
     const modules=options.modules||(typeof globalThis!=='undefined'&&globalThis.AtlasModules);
     if(!modules||typeof modules.get!=='function')throw new TypeError('Workspace storage needs the installed module registry.');
     if(!Links||typeof Links.compatible!=='function'||typeof Links.check!=='function')throw new TypeError('Workspace storage needs the connection contract.');
-    let storage=options.storage,state=empty(),persistence='local',warning='',recovery=null,lastStoredRaw=null;
+    let storage=options.storage,state=empty(),persistence='local',warning='',recovery=null,lastStoredRaw=null,externalChanged=false,closed=false;
     function fallback(message,action='Workspaces shown in this tab are held in memory. Export a backup before closing it.'){storage=null;persistence='memory';warning=message+' '+action;}
     if(!own(options,'storage')){try{storage=globalThis.localStorage;}catch(_){fallback('Browser storage is unavailable.');}}
     if(!storage&&!warning)fallback('Browser storage is unavailable.');
@@ -148,14 +148,28 @@
         if(canWrite&&currentRaw!==lastStoredRaw)fallback('Saved workspaces changed in another tab.','This tab’s changes are held in memory. Export a backup before reloading to see the other tab’s saved records.');
         else if(canWrite){try{storage.setItem(KEY,raw);lastStoredRaw=raw;}catch(_){fallback('Browser storage is full or blocked.');}}
       }
-      state=copy(next);return{ok:true,persistence,warning:warning||null};
+      state=copy(next);coordinator.emit();return{ok:true,persistence,warning:warning||null};
     }
     if(storage){let saved;try{saved=storage.getItem(KEY);lastStoredRaw=saved;if(saved)state=read(saved);}catch(_){if(typeof saved==='string')recovery=saved;fallback('Stored workspaces could not be opened safely. Their stored bytes were left untouched.'+(recovery!==null?' Download the original stored data for recovery.':''));}}
-    const guarded=fn=>{try{return fn();}catch(error){return{ok:false,error:error.message};}};
-    return Object.freeze({
+    const coordinatorOptions={key:KEY,storage,onExternal(){
+      if(!storage)return false;
+      try{if(storage.getItem(KEY)===lastStoredRaw)return false;}catch(_){/* Keep the displayed data. */}
+      externalChanged=true;if(persistence==='local')warning='Saved workspaces changed in another tab. Reload saved workspaces to see them; your current copy remains available to export.';return true;
+    }};
+    for(const name of ['lockManager','eventTarget'])if(Object.hasOwn(options,name))coordinatorOptions[name]=options[name];
+    const coordinator=PrivateStorage.create(coordinatorOptions);
+    function refreshAppend(){
+      if(!storage||persistence!=='local')return;
+      try{const raw=storage.getItem(KEY);if(raw===lastStoredRaw)return;state=raw===null?empty():read(raw);lastStoredRaw=raw;externalChanged=false;warning='';}
+      catch(_){fallback('Saved workspaces could not be refreshed safely. Stored data was left untouched.');}
+    }
+    const guarded=fn=>{if(closed)return{ok:false,error:'This private store has been closed.'};try{return fn();}catch(error){return{ok:false,error:error.message};}};
+    const api={
       list(){return copy(state.workspaces);},
       get(id){const workspace=state.workspaces.find(item=>item.id===id);return workspace?copy(workspace):null;},
-      status(){return{persistence,warning:warning||null,count:state.workspaces.length,preservedCount:state.workspaces.filter(item=>!compatibilityFor(item).replayable).length,recoveryAvailable:recovery!==null};},
+      status(){return{persistence,warning:warning||null,count:state.workspaces.length,preservedCount:state.workspaces.filter(item=>!compatibilityFor(item).replayable).length,recoveryAvailable:recovery!==null,externalChanged,writeSafety:persistence==='local'?coordinator.mode:'memory'};},
+      subscribe:coordinator.subscribe,destroy(){closed=true;coordinator.destroy();},
+      reload(){return guarded(()=>{if(!storage||persistence!=='local')throw new Error('Export this tab’s pending workspaces before reloading stored data.');const raw=storage.getItem(KEY),loaded=raw===null?empty():read(raw);state=loaded;lastStoredRaw=raw;externalChanged=false;warning='';coordinator.emit();return{ok:true};});},
       compatibility(workspaceOrId){
         const candidate=typeof workspaceOrId==='string'?state.workspaces.find(item=>item.id===workspaceOrId):workspaceOrId;
         if(!candidate)return{replayable:false,status:'unavailable',reason:'This saved workspace is unavailable.',issues:['workspace-unavailable']};
@@ -173,7 +187,10 @@
         return{...persist(next),workspace:copy(workspace)};
       });},
       remove(id){return guarded(()=>{if(!state.workspaces.some(item=>item.id===id))throw new Error('This saved workspace is unavailable.');return persist({...empty(),workspaces:state.workspaces.filter(item=>item.id!==id)});});},
-      exportBackup(){return JSON.stringify(state,null,2);},
+      exportBackup(){
+        const formatted=JSON.stringify(state,null,2);
+        return bytes(formatted)<=MAX_BYTES?formatted:JSON.stringify(state);
+      },
       importBackup(raw,options={}){return guarded(()=>{
         const incoming=typeof raw==='string'?read(raw):validateBackup(raw),mode=options.mode||'merge';
         if(!['merge','replace'].includes(mode))throw new Error('Choose merge or replace for this backup.');
@@ -185,7 +202,11 @@
         }
         const next=validateBackup({...empty(),workspaces});return{...persist(next),count:incoming.workspaces.length,imported:incoming.workspaces.length};
       });}
-    });
+    };
+    api.addAsync=(input,settings={})=>guarded(()=>{const captured=copy(input);return coordinator.run(()=>{if(coordinator.mode==='web-locks')refreshAppend();return api.add(captured);},settings);});
+    api.removeAsync=(id,settings={})=>coordinator.run(()=>api.remove(id),settings);
+    api.importBackupAsync=(raw,settings={})=>guarded(()=>{const incoming=typeof raw==='string'?read(raw):validateBackup(copy(raw)),mode=settings.mode||'merge';if(!['merge','replace'].includes(mode))throw new Error('Choose merge or replace for this backup.');return coordinator.run(()=>{if(coordinator.mode==='web-locks'&&mode!=='replace')refreshAppend();return api.importBackup(incoming,{mode});},settings);});
+    return Object.freeze(api);
   }
   return Object.freeze({createStore,schemaVersion:VERSION,storageKey:KEY});
 });

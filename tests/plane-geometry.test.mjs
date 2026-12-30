@@ -9,6 +9,7 @@ const M = require('../src/plane-geometry.js');
 const S = require('../src/plane-geometry-stories.js');
 const P = require('../src/plane-geometry-previews.js');
 const T = require('../src/plane-geometry-terms.js');
+const StoryPlayer = require('../src/life-story.js');
 const near = (a, b, tolerance = 5e-11) =>
   assert.ok(
     Number.isFinite(a) && Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(b)),
@@ -74,6 +75,44 @@ test('triangle area is shear invariant including an exterior height foot, while 
         near(r.leftSide, Math.hypot(r.vertices[2][0], height));
         near(r.rightSide, Math.hypot(base - r.vertices[2][0], height));
       }
+});
+
+test('the shade-sail story animates shear at a fixed base and height while its measured area stays constant', () => {
+  const story = S.forSlug('triangle-measurement');
+  const link = S.linksFor(story.slug);
+  assert.equal(story.timeline.key, 'skew');
+  assert.equal(link.variableKey, story.timeline.key);
+  assert.equal(link.symbol, 's');
+  assert.match(story.presentation.playLabel, /Slide the upper anchor/);
+  const frames = Array.from({ length: 11 }, (_, index) => {
+    const parameters = StoryPlayer.parametersAt(story, index / 10);
+    assert.deepEqual(parameters, { base: 4, height: 2, skew: index / 5 });
+    assert.deepEqual(StoryPlayer.goalState(story, parameters), {
+      kind: 'exploration',
+      reached: false
+    });
+    const result = M.evaluate(story.slug, parameters);
+    assert.equal(result.valid, true);
+    near(result.output, 4);
+    const scenes = [false, true].map(compact => {
+      const html = M.render(story.slug, parameters, { compact, id: 'shear-' + index });
+      const polygon = attrs(html.match(/<polygon data-role="measured-triangle"[^>]+>/)[0]);
+      const vertices = polygon.points.split(' ').map(point => point.split(',').map(Number));
+      near(area(vertices) / Number(polygon['data-scale']) ** 2, 4);
+      near(Number(polygon['data-area']), 4);
+      assert.match(html, /data-quantity="[^"]*skew/);
+      return polygon.points;
+    });
+    return { result, scenes };
+  });
+  assert.equal(frames[0].result.apex, 2);
+  assert.equal(frames.at(-1).result.apex, 4);
+  for (let index = 1; index < frames.length; index++) {
+    assert.ok(frames[index].result.perimeter > frames[index - 1].result.perimeter);
+    for (const compactIndex of [0, 1])
+      assert.notEqual(frames[index].scenes[compactIndex], frames[index - 1].scenes[compactIndex]);
+  }
+  assert.deepEqual(story.parameters, M.defaults(story.slug));
 });
 
 test('similarity keeps every side ratio and angle while scaling area quadratically', () => {

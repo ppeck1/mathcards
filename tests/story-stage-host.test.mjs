@@ -15,6 +15,7 @@ const Readable = require('../src/readable-values.js');
 const Journey = require('../src/story-journey.js');
 const Links = require('../src/story-links.js');
 const Modules = require('../src/playground-modules.js');
+const Inspector = require('../src/scene-inspector.js');
 const plain = value => JSON.parse(JSON.stringify(value));
 
 // This adapts the existing discrete-story harness. The actual story player,
@@ -118,7 +119,13 @@ class Element {
     this.listeners.delete(key);
   }
 }
-function harness({ width = 500, reducedMotion = false, story = Stories.forSlug('gradient') } = {}) {
+function harness({
+  width = 500,
+  reducedMotion = false,
+  story = Stories.forSlug('gradient'),
+  initialParameters,
+  beforeMount
+} = {}) {
   const host = new Element('section', width),
     sliders = new Map(
       story.variables.map(variable => {
@@ -160,7 +167,7 @@ function harness({ width = 500, reducedMotion = false, story = Stories.forSlug('
     play
   ]);
   host.groups.set(
-    '[data-step]',
+    'button[data-step]',
     story.steps.map((_, index) => {
       const button = host.querySelector('[data-step="' + index + '"]');
       button.dataset.step = String(index);
@@ -231,14 +238,23 @@ function harness({ width = 500, reducedMotion = false, story = Stories.forSlug('
     AtlasStoryJourney: Journey,
     AtlasSceneInput: { bind: () => ({ destroy() {} }) },
     AtlasSceneInspector: {
-      mount: () => ({ update() {}, settle() {}, destroy() {}, viewOptions: () => ({}) })
+      validateState: Inspector.validateState,
+      mount: () => ({
+        update() {},
+        settle() {},
+        destroy() {},
+        getState: () => null,
+        restoreState() {},
+        viewOptions: () => ({})
+      })
     }
   });
   for (const file of ['calculation-flow.js', 'life-story.js'])
     vm.runInContext(fs.readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'), context, {
       filename: file
     });
-  const player = context.AtlasLifeStory.mount(host, { story });
+  beforeMount?.(context, host);
+  const player = context.AtlasLifeStory.mount(host, { story, initialParameters });
   const advanceFrame = elapsed => {
     now += elapsed;
     const callbacks = [...frames.values()];
@@ -268,6 +284,71 @@ function harness({ width = 500, reducedMotion = false, story = Stories.forSlug('
     advanceFrame
   };
 }
+
+test('Story measures once on mount and reuses that width until a real resize', () => {
+  let width = 500,
+    reads = 0,
+    notify,
+    disconnected = false;
+  const h = harness({
+    beforeMount(context, host) {
+      const scene = host.querySelector('.life-scene');
+      Object.defineProperty(scene, 'clientWidth', {
+        get() {
+          reads++;
+          return width;
+        }
+      });
+      context.ResizeObserver = class {
+        constructor(callback) {
+          notify = callback;
+        }
+        observe(target) {
+          assert.equal(target, scene);
+        }
+        disconnect() {
+          disconnected = true;
+        }
+      };
+    }
+  });
+  try {
+    assert.equal(reads, 1);
+    h.camera.oninput();
+    assert.equal(reads, 1);
+    assert.equal(h.seen.at(-1).options.storyWidth, 500);
+    width = 499;
+    notify();
+    assert.equal(h.frames.size, 0);
+    width = 470;
+    notify();
+    width = 360;
+    notify();
+    assert.equal(h.frames.size, 1);
+    const before = reads;
+    h.advanceFrame(16);
+    assert.equal(reads, before + 1);
+    assert.equal(h.seen.at(-1).options.storyWidth, 360);
+    assert.equal(h.seen.at(-1).options.compact, true);
+    width = 600;
+    notify();
+  } finally {
+    h.player.destroy();
+  }
+  assert.ok(disconnected);
+  assert.equal(h.frames.size, 0);
+});
+
+test('Story checks the live width on redraw without ResizeObserver', () => {
+  const h = harness();
+  try {
+    h.host.querySelector('.life-scene').clientWidth = 360;
+    h.camera.oninput();
+    assert.equal(h.seen.at(-1).options.storyWidth, 360);
+  } finally {
+    h.player.destroy();
+  }
+});
 
 test('only opted-in stories forward the spatial stage and actual width while separating mathematical and viewing controls', () => {
   const story = Stories.forSlug('gradient');
@@ -306,12 +387,41 @@ test('only opted-in stories forward the spatial stage and actual width while sep
       const scene = h.host.querySelector('.life-scene');
       const connection = h.created.find(node => node.className === 'life-connection');
       h.host.listeners.get('click')({ target: token, type: 'click' });
-      const spatial = selected.presentation?.stage === 'spatial';
-      assert.equal(scene.scrollCalls?.length || 0, spatial ? 1 : 0);
-      assert.equal(connection.scrollCalls?.length || 0, spatial ? 0 : 1);
+      assert.equal(
+        scene.scrollCalls?.length || 0,
+        1,
+        'A selected quantity reveals the scene above its secondary explanation.'
+      );
+      assert.equal(connection.scrollCalls?.length || 0, 0);
     } finally {
       h.player.destroy();
     }
+  }
+});
+
+test('a saved story view restores its camera, step and semantic selection without editing its values', () => {
+  const h = harness({ reducedMotion: true });
+  try {
+    const parameters = plain(h.player.getParameters());
+    h.turnView(22);
+    h.player.selectQuantities(['radius', 'volume']);
+    const saved = plain(h.player.getViewState());
+    h.turnView(81);
+    assert.equal(h.player.restoreViewState(saved).valid, true);
+    assert.deepEqual(plain(h.player.getParameters()), parameters);
+    assert.deepEqual(plain(h.player.getViewState()), saved);
+    assert.equal(h.camera.value, '22');
+    for (const bad of [
+      { ...saved, camera: 2 },
+      { ...saved, step: 500 },
+      { ...saved, focus: 'unknown' },
+      { ...saved, quantities: ['x'.repeat(161)] }
+    ]) {
+      assert.equal(h.player.restoreViewState(bad).valid, false);
+      assert.deepEqual(plain(h.player.getViewState()), saved);
+    }
+  } finally {
+    h.player.destroy();
   }
 });
 
@@ -407,6 +517,130 @@ test('camera edits preserve live playback, reduced motion and destruction use th
     reduced.player.destroy();
   }
   assert.equal(reduced.camera.oninput, null);
+});
+
+test('sphere exploration keeps its current explanation at any radius and finishes playback without a hidden goal', () => {
+  const story = StoryLibrary.forSlug('sphere-measurement');
+  for (const reducedMotion of [false, true]) {
+    const h = harness({ story, reducedMotion, initialParameters: { radius: 3 } });
+    try {
+      assert.equal(
+        h.player.getParameters().radius,
+        3,
+        'A remembered story state is restored before the first draw.'
+      );
+      h.slider.value = '5';
+      h.slider.oninput();
+      h.slider.onchange();
+      const answer = h.host.querySelector('.life-answer'),
+        note = answer.querySelector('.life-answer-note');
+      assert.equal(h.player.getParameters().radius, 5);
+      assert.equal(answer.getAttribute('data-goal-state'), 'exploration');
+      assert.match(note.textContent, /radius 5 m.*523\.599 m³.*eightfold/);
+      assert.doesNotMatch(note.textContent, /final story marker|set .*2.*check/i);
+      h.play.onclick();
+      if (!reducedMotion) {
+        h.advanceFrame(1);
+        h.advanceFrame(story.timeline.durationMs);
+      }
+      assert.equal(h.player.getParameters().radius, 2);
+      assert.equal(answer.getAttribute('data-goal-state'), 'exploration');
+      assert.match(note.textContent, /radius 2 m.*33\.5103 m³.*eightfold/);
+      const status = h.created.find(node => node.className === 'sr-only life-step-status');
+      assert.match(status.textContent, /^Playback complete\./);
+      assert.match(
+        h.host.querySelector('[data-running]').textContent,
+        /PLAYBACK COMPLETE|FINAL STATE/
+      );
+      assert.equal(h.play.getAttribute('aria-pressed'), 'false');
+    } finally {
+      h.player.destroy();
+    }
+  }
+});
+
+test('question stories show the named target while changed and complete only when that target is restored', () => {
+  const story = StoryLibrary.forSlug('ratio-scale'),
+    h = harness({ story, reducedMotion: true });
+  try {
+    const answer = h.host.querySelector('.life-answer'),
+      note = answer.querySelector('.life-answer-note');
+    assert.equal(answer.getAttribute('data-goal-state'), 'pending');
+    assert.match(note.textContent, /For the original question, set/);
+    assert.doesNotMatch(note.textContent, /final story marker/);
+    h.play.onclick();
+    assert.equal(answer.getAttribute('data-goal-state'), 'reached');
+    assert.equal(h.play.getAttribute('aria-pressed'), 'false');
+    assert.equal(note.textContent, story.conclusion);
+    h.slider.value = String(story.variables[0].max);
+    h.slider.oninput();
+    assert.equal(answer.getAttribute('data-goal-state'), 'pending');
+    assert.match(note.textContent, /For the original question, set/);
+  } finally {
+    h.player.destroy();
+  }
+});
+
+test('the mixing story accepts equal fractions with the chosen amount and temperature', () => {
+  const story = StoryLibrary.forSlug('ideal-mixing-entropy');
+  for (const reducedMotion of [false, true]) {
+    const h = harness({
+      story,
+      reducedMotion,
+      initialParameters: { fraction: 0.25, moles: 3, temperature: 490 }
+    });
+    try {
+      const answer = h.host.querySelector('.life-answer'),
+        note = answer.querySelector('.life-answer-note');
+      assert.equal(answer.getAttribute('data-goal-state'), 'pending');
+      assert.match(note.textContent, /equal amounts/);
+      h.play.onclick();
+      if (!reducedMotion) {
+        h.advanceFrame(1);
+        h.advanceFrame(story.timeline.durationMs);
+      }
+      assert.deepEqual(plain(h.player.getParameters()), {
+        fraction: 0.5,
+        moles: 3,
+        temperature: 490
+      });
+      assert.equal(answer.getAttribute('data-goal-state'), 'reached');
+      assert.equal(note.textContent, story.conclusion);
+      const amount = h.sliders.get('moles');
+      for (const value of ['0', '1']) {
+        amount.value = value;
+        amount.oninput();
+        amount.onchange();
+        assert.equal(
+          answer.getAttribute('data-goal-state'),
+          value === '0' ? 'unavailable' : 'reached'
+        );
+        assert.equal(note.textContent, value === '0' ? story.goal.unavailable : story.conclusion);
+      }
+    } finally {
+      h.player.destroy();
+    }
+  }
+});
+
+test('an inverse with zero gain gives a recovery instruction, then follows the new calibration', () => {
+  const story = StoryLibrary.forSlug('inverse-function'),
+    h = harness({ story, reducedMotion: true, initialParameters: story.parameters });
+  try {
+    const answer = h.host.querySelector('.life-answer'),
+      note = answer.querySelector('.life-answer-note'),
+      gain = h.sliders.get('gain');
+    gain.value = '0';
+    gain.oninput();
+    assert.equal(answer.getAttribute('data-goal-state'), 'unavailable');
+    assert.match(note.textContent, /nonzero calibration gain/);
+    gain.value = '-1';
+    gain.oninput();
+    assert.equal(answer.getAttribute('data-goal-state'), 'exploration');
+    assert.match(note.textContent, /-4 cm/);
+  } finally {
+    h.player.destroy();
+  }
 });
 
 test('the added stages retain their own mathematical controls and continuous flow uses the same host clock', () => {

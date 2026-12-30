@@ -49,7 +49,7 @@
       id:'story:alignment-correction-size',slug:'gradient-descent',presentation:{stage:'spatial',controlHint:'Change the learning rate to recompute four whole updates on the cost bowl. The viewing angle changes the picture only.'},scene:'calibrated-alignment-cost',unit:'score units',title:'Choose the size of an alignment correction',eyebrow:'Two calibration settings · discrete gradient descent',
       summary:'Change the learning rate and watch four actual adjustment steps find a smaller alignment score.',
       context:'Imagine a calibration tool with two normalized alignment errors x and y. This constructed score is C(x,y)=(x²+2y²)/2, starting at (2,1.5). Each update subtracts the selected learning rate times the current gradient. The displayed path contains exactly four updates; changing the learning rate recalculates that whole discrete path.',
-      question:'How does changing the learning rate move four gradient-descent updates and change the remaining score?',
+      question:'After four updates from the same starting point, how does raising the learning rate from 0.1 to 0.4 change the remaining score?',
       variables:[{key:'stepSize',symbol:'η',label:'Learning rate',unit:'unitless',min:.05,max:.9,step:.01}],parameters:{startX:2,startY:1.5,a:1,b:2,stepSize:.4,iteration:4},timeline:{key:'stepSize',from:.1,to:.4,durationMs:14000},
       steps:stages([
         {title:'Keep the starting calibration and score',focusLabel:'The initial point and the cost contours stay fixed',focusDescription:'The positive quadratic weights define a strictly convex bowl with its unique minimum at zero. The learning-rate control changes the update size, not the score function.',body:'At learning rate {{stepSize}}, start at ({{startX}},{{startY}}) with score {{initialCost}}. The fixed weights are {{a}} and {{b}}.',formula:'C(x,y) = ({{a}}x² + {{b}}y²)/2'},
@@ -62,7 +62,7 @@
         {role:'intermediate',label:'Follow the discrete iterates',template:'current = ({{currentX}},{{currentY}}); ∇C = ({{partialX}},{{partialY}})',description:'Numbered points are recomputed by exact discrete updates, not by interpolating iteration time.'},
         {role:'output',label:'Read the score after those updates',template:'C(xₖ,yₖ) = {{cost}} score units',description:'A smaller nonnegative cost measures improvement in the stipulated calibration score.'}
       ],
-      conclusion:'For η=0.4, the coordinate factors are 0.6 and 0.2. Four updates give (2×0.6⁴,1.5×0.2⁴)=(0.2592,0.0024), and the remaining score is 0.03359808. This is close to, but not exactly at, the unique zero-score minimum.',
+      conclusion:'At 0.1, four updates leave a score of about 1.23842. At 0.4 the coordinates shrink by factors of 0.6 and 0.2 per update. Four updates reach (0.2592, 0.0024) with a score of 0.03359808, closer to the minimum of zero.',
       assumptions:['The score and calibration are original normalized teaching examples, not a measured device or optimization recommendation.','Both quadratic weights stay positive, making this cost strictly convex with its unique global minimum at (0,0).','For this quadratic with separate coordinate terms, every initial point contracts when 0<η<2/max(a,b). Rates at or beyond that boundary need not converge; the full playground includes those cases.','The algorithm has discrete whole-number updates. The story varies the learning rate continuously at a fixed count, and the fixed coordinate frame can clip large trajectories.'],sourceRefs:['source:stanford:gradient-descent']
     }
   ]);

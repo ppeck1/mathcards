@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:complexity:case-2", "id": "math:example:complexity:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:complexity", "example_id": "math:example:complexity:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e62e1e271f33970bbded0d6ddcb881cde1f12aba7e83ada6799c7725c03f6a48"}, "purpose": "Which input growth changes a counted workload most?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e62e1e271f33970bbded0d6ddcb881cde1f12aba7e83ada6799c7725c03f6a48", "status": "draft", "title": "A larger catalog", "topics": ["mathematics", "computation", "complexity"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:complexity:case-2", "id": "math:example:complexity:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:complexity", "example_id": "math:example:complexity:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "4573fe23efec550eef68a0cff3fd405ff7cf84f44101320478e4239d3e136596"}, "purpose": "Which input growth changes a counted workload most?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "4573fe23efec550eef68a0cff3fd405ff7cf84f44101320478e4239d3e136596", "status": "draft", "title": "A larger catalog", "topics": ["mathematics", "computation", "complexity"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A larger catalog
@@ -8,7 +8,7 @@ Parent card: math:concept:complexity; revision 0.1.0-draft. Original worked draf
 
 Definition unit math:concept:complexity; revision 0.1.0-draft. Setting: A catalog desk compares sequential and binary lookup in a sorted list. Count key comparisons, double the list, and keep the algorithm’s assumptions beside each count. Expression: $T(n)=n,\qquad B(n)=\lfloor\log_2 n\rfloor+1\quad(n\ge1)$. Conditions required for a defined value (a case may test their violation): A sequential search compares one key at a time; its worst case inspects every key. Binary search uses distinct sorted keys and one comparison with each chosen midpoint. The count treats a key comparison as one operation and omits sorting, storage access, and string-length costs. Scope: A comparison model does not account for all implementation costs. These examples do not establish lower bounds for every search model, complexity-class separations, or measured performance on a real device.
 
-Case unit math:example:complexity:case-2. Setting: A catalog desk compares sequential and binary lookup in a sorted list. Count key comparisons, double the list, and keep the algorithm’s assumptions beside each count. Inputs: {"description": "A sorted list contains1024 distinct keys."}. Result: {"conclusion": "Counts1024 versus11."}. Limits: A comparison model does not account for all implementation costs. These examples do not establish lower bounds for every search model, complexity-class separations, or measured performance on a real device.
+Case unit math:example:complexity:case-2. Setting: A catalog desk compares sequential and binary lookup in a sorted list. Count key comparisons, double the list, and keep the algorithm’s assumptions beside each count. Inputs: {"description": "A sorted list contains1024 distinct keys."}. Result: {"conclusion": "Counts 1024 versus 11."}. Limits: A comparison model does not account for all implementation costs. These examples do not establish lower bounds for every search model, complexity-class separations, or measured performance on a real device.
 
 ## Complete worked case
 
@@ -31,11 +31,11 @@ Case unit math:example:complexity:case-2. Setting: A catalog desk compares seque
     - expression: B(1024)=floor(log2(1024))+1=11
     - reason: Ten halvings plus the stated final comparison give the bound.
 - result:
-  - conclusion: Counts1024 versus11.
+  - conclusion: Counts 1024 versus 11.
 - interpretation: These operation counts are not measured milliseconds.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Counts1024 versus11.
+  - expected: Counts 1024 versus 11.
 - limits: A comparison model does not account for all implementation costs. These examples do not establish lower bounds for every search model, complexity-class separations, or measured performance on a real device.
 - preset: null
 - provenance:

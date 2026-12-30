@@ -18,7 +18,10 @@
   };
   const content = {
     'boltzmann-populations': {
+      goal: { kind: 'exploration' },
       question: 'Can an upper energy group be more likely than the lower group?',
+      conclusionTemplate:
+        'The upper group has probability about {{output}}. It is more likely than the lower group when this exceeds 0.5. Several upper states can outweigh the energy penalty of each one.',
       summary:
         'Compare the gap with bath temperature, assign a weight to each state, then add the g upper states before normalizing.',
       context:
@@ -45,6 +48,14 @@
         'More upper states can outweigh their individual energy penalty. Group probability and probability of one state answer different questions.'
     },
     'ideal-mixing-entropy': {
+      goal: {
+        kind: 'target',
+        parameters: { fraction: 0.5 },
+        requiresPositive: 'moles',
+        unavailable:
+          'With zero moles, every preparation gives zero entropy change. Add some gas to compare mixtures.',
+        hint: 'Hold the total amount fixed. Move the fraction toward equal amounts and watch the entropy bar.'
+      },
       question: 'Which prepared mixture gives the largest entropy gain?',
       summary:
         'Prepare the species amounts, form the natural-log composition factor, then scale it into entropy and free energy.',
@@ -69,7 +80,7 @@
         ]
       ],
       conclusion:
-        'At fixed total amount, equal fractions maximize the entropy gain. Temperature changes free energy, while pure endpoints and the empty extension have zero mixing changes.'
+        'At a fixed positive amount, equal fractions maximize the entropy gain. Temperature changes the free energy while the entropy gain stays the same.'
     }
   };
   const extra = {
@@ -169,7 +180,13 @@
       variables: fields.map(v => ({ ...v, symbol: c.symbols[v.key] })),
       choices: [],
       parameters: M.defaults(slug),
-      timeline: { key: fields[0].key, from: fields[0].min, to: fields[0].max, durationMs: 24000 },
+      goal: c.goal,
+      timeline: {
+        key: fields[0].key,
+        from: fields[0].min,
+        to: c.goal.parameters?.[fields[0].key] ?? fields[0].max,
+        durationMs: 24000
+      },
       steps,
       calculation: c.stages.map(([label, description, template], i) => ({
         role: roles[i],
@@ -179,7 +196,8 @@
       })),
       assumptions: [spec.limits],
       sourceRefs: ['source:statistical-physics:' + slug],
-      conclusion: c.conclusion
+      conclusion: c.conclusion,
+      conclusionTemplate: c.conclusionTemplate
     };
   });
   freeze({ stories, quantities, links });

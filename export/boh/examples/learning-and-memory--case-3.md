@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:learning-and-memory:case-3", "id": "math:example:learning-and-memory:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:learning-and-memory", "example_id": "math:example:learning-and-memory:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "18c12a05adbde3e257c9de2c9463dab444bdd7a38dc1842dd5a5afac2bc86bbc"}, "purpose": "Does a changed response come from new parameters or a carried state?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "18c12a05adbde3e257c9de2c9463dab444bdd7a38dc1842dd5a5afac2bc86bbc", "status": "draft", "title": "A fading state", "topics": ["mathematics", "computational-neuroscience", "learning and memory"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:learning-and-memory:case-3", "id": "math:example:learning-and-memory:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:learning-and-memory", "example_id": "math:example:learning-and-memory:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "079e051699abd9ffea01a4dcf0a0d8493db4b6e5f57448d80f2af99a58d74ab7"}, "purpose": "Does a changed response come from new parameters or a carried state?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "079e051699abd9ffea01a4dcf0a0d8493db4b6e5f57448d80f2af99a58d74ab7", "status": "draft", "title": "A fading state", "topics": ["mathematics", "computational-neuroscience", "learning and memory"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A fading state
 
 Parent card: math:concept:learning-and-memory; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:learning-and-memory; revision 0.1.0-draft. Setting: A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input. Expression: $y=wx,\qquad m_{t+1}=\rho m_t+u_t$. Conditions required for a defined value (a case may test their violation): The gain example and the trace example are separate declared abstractions. Trace parameters are fixed while its state changes. No neural learning mechanism, memory localization, or behavioral diagnosis is inferred. Scope: The distinction is a modeling aid, not an exhaustive taxonomy of biological learning or memory. The trace is neither a measured cell process nor a prediction of real retention time.
+Definition unit math:concept:learning-and-memory; revision 0.1.0-draft. Setting: One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed. Expression: $y=wx,\qquad m_{t+1}=\rho m_t+u_t$. Conditions required for a defined value (a case may test their violation): The gain example and the trace example are separate declared abstractions. Trace parameters are fixed while its state changes. No neural learning mechanism, memory localization, or behavioral diagnosis is inferred. Scope: The distinction is a modeling aid, not an exhaustive taxonomy of biological learning or memory. The trace is neither a measured cell process nor a prediction of real retention time.
 
-Case unit math:example:learning-and-memory:case-3. Setting: A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input. Inputs: {"description": "m0=0,retention0.5; first input1,then zero inputs."}. Result: {"conclusion": "Trace1,0.5,0.25."}. Limits: The distinction is a modeling aid, not an exhaustive taxonomy of biological learning or memory. The trace is neither a measured cell process nor a prediction of real retention time.
+Case unit math:example:learning-and-memory:case-3. Setting: One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed. Inputs: {"description": "m0=0,retention0.5; first input1,then zero inputs."}. Result: {"conclusion": "Trace 1,0.5,0.25."}. Limits: The distinction is a modeling aid, not an exhaustive taxonomy of biological learning or memory. The trace is neither a measured cell process nor a prediction of real retention time.
 
 ## Complete worked case
 
@@ -16,7 +16,7 @@ Case unit math:example:learning-and-memory:case-3. Setting: A toy gauge has a fi
 - title: A fading state
 - role: original_guided_example
 - question: A fading state
-- setting: A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input.
+- setting: One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed.
 - assumptions:
   - Use exactly the stated case givens: m0=0,retention0.5; first input1,then zero inputs.
 - inputs:
@@ -31,11 +31,11 @@ Case unit math:example:learning-and-memory:case-3. Setting: A toy gauge has a fi
     - expression: m3=0.25
     - reason: The same fixed retention rule continues.
 - result:
-  - conclusion: Trace1,0.5,0.25.
+  - conclusion: Trace 1,0.5,0.25.
 - interpretation: History persists in state without changing the retention parameter.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Trace1,0.5,0.25.
+  - expected: Trace 1,0.5,0.25.
 - limits: The distinction is a modeling aid, not an exhaustive taxonomy of biological learning or memory. The trace is neither a measured cell process nor a prediction of real retention time.
 - preset: null
 - provenance:

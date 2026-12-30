@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:real-gases", "id": "math:concept:real-gases", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:real-gases", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "a493b32a34a39df434d424674ea8ff55ae9de40fc72c00f1c901079b3ee46bed"}, "purpose": "How can a declared correction reveal a departure from ideal-gas behavior?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "a493b32a34a39df434d424674ea8ff55ae9de40fc72c00f1c901079b3ee46bed", "status": "draft", "title": "Real gases", "topics": ["mathematics", "thermodynamics", "real gases"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:real-gases", "id": "math:concept:real-gases", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:real-gases", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "3e2520cb44402a6935fe411a9524e693eac612865bf6190912295730275bdb27"}, "purpose": "How can a declared correction reveal a departure from ideal-gas behavior?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "3e2520cb44402a6935fe411a9524e693eac612865bf6190912295730275bdb27", "status": "draft", "title": "Real gases", "topics": ["mathematics", "thermodynamics", "real gases"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Real gases
@@ -302,9 +302,9 @@ Real-gas models describe departures from the ideal relation using state informat
   - question: Recover a local virial coefficient
   - setting: A fictional gas ledger supplies a second virial coefficient at one temperature. Molar volume feeds the compressibility factor and then pressure, with an explicit failed extrapolation at much smaller volume.
   - assumptions:
-    - Use exactly the stated case givens: Assigned approximate state has Z=0.95 and Vm=0.4 L/mol under the same one-correction model.
+    - Use exactly the stated case givens: Use the first correction Z ≈ 1 + B/Vm with Z = 0.95 and Vm = 0.4 L/mol. Find B.
   - inputs:
-    - description: Assigned approximate state has Z=0.95 and Vm=0.4 L/mol under the same one-correction model.
+    - description: Use the first correction Z ≈ 1 + B/Vm with Z = 0.95 and Vm = 0.4 L/mol. Find B.
   - steps:
     - Item:
       - index: 1

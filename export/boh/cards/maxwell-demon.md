@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:maxwell-demon", "id": "math:concept:maxwell-demon", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:maxwell-demon", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "43b0eb23fc21d1ad6592a4e3ab9474854c40d8f94e8374ca7cbbf674bde4a37e"}, "purpose": "What happens when the controller’s memory is included in the cycle?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "43b0eb23fc21d1ad6592a4e3ab9474854c40d8f94e8374ca7cbbf674bde4a37e", "status": "draft", "title": "Maxwell’s demon", "topics": ["mathematics", "information", "maxwell demon"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:maxwell-demon", "id": "math:concept:maxwell-demon", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:maxwell-demon", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "fd4574645a71cf3cf7d65d08bea3f7dcf73b9f677735f6d0fe51679938222a80"}, "purpose": "What happens when the controller’s memory is included in the cycle?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "fd4574645a71cf3cf7d65d08bea3f7dcf73b9f677735f6d0fe51679938222a80", "status": "draft", "title": "Maxwell’s demon", "topics": ["mathematics", "information", "maxwell demon"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Maxwell’s demon
@@ -183,9 +183,9 @@ Maxwell’s demon is a thought-experiment family asking how information-guided c
   - question: One ideal cycle
   - setting: An ideal engine records whether a particle is on the left or right, extracts work using that record, then asks how to restore the controller to its initial state. Use one shared energy unit to compare both sides of the cycle.
   - assumptions:
-    - Use exactly the stated case givens: Work output at mostu; unbiased one-bit reset work at leastu.
+    - Use exactly the stated case givens: Let u = kBT ln 2. The engine delivers at most u of work. Resetting one unbiased bit requires at least u.
   - inputs:
-    - description: Work output at mostu; unbiased one-bit reset work at leastu.
+    - description: Let u = kBT ln 2. The engine delivers at most u of work. Resetting one unbiased bit requires at least u.
   - steps:
     - Item:
       - index: 1
@@ -219,9 +219,9 @@ Maxwell’s demon is a thought-experiment family asking how information-guided c
   - question: Two independent records
   - setting: An ideal engine records whether a particle is on the left or right, extracts work using that record, then asks how to restore the controller to its initial state. Use one shared energy unit to compare both sides of the cycle.
   - assumptions:
-    - Use exactly the stated case givens: Two unbiased independent binary records must both be reset.
+    - Use exactly the stated case givens: Let u = kBT ln 2. Reset two independent unbiased bits at temperature T, with minimum work u per bit.
   - inputs:
-    - description: Two unbiased independent binary records must both be reset.
+    - description: Let u = kBT ln 2. Reset two independent unbiased bits at temperature T, with minimum work u per bit.
   - steps:
     - Item:
       - index: 1
@@ -327,9 +327,9 @@ Maxwell’s demon is a thought-experiment family asking how information-guided c
   - question: An inefficient controller
   - setting: An ideal engine records whether a particle is on the left or right, extracts work using that record, then asks how to restore the controller to its initial state. Use one shared energy unit to compare both sides of the cycle.
   - assumptions:
-    - Use exactly the stated case givens: Declared Wout=0.8u and reset work=1.2u.
+    - Use exactly the stated case givens: In units of u = kBT ln 2, the engine delivers 0.8u of work and resetting costs 1.2u.
   - inputs:
-    - description: Declared Wout=0.8u and reset work=1.2u.
+    - description: In units of u = kBT ln 2, the engine delivers 0.8u of work and resetting costs 1.2u.
   - steps:
     - Item:
       - index: 1

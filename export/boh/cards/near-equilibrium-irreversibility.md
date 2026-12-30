@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:near-equilibrium-irreversibility", "id": "math:concept:near-equilibrium-irreversibility", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:near-equilibrium-irreversibility", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "347fc1d893de11656e79c62738edfc1f615c4f00d04430341372e3b6e9b278bd"}, "purpose": "Why can reversing a weak driving force still produce entropy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "347fc1d893de11656e79c62738edfc1f615c4f00d04430341372e3b6e9b278bd", "status": "draft", "title": "Near-equilibrium irreversibility", "topics": ["mathematics", "thermodynamics", "near equilibrium irreversibility"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:near-equilibrium-irreversibility", "id": "math:concept:near-equilibrium-irreversibility", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:near-equilibrium-irreversibility", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "dd411fee4443734f35ab9fe9f9027b74365f7d056de3e621fdd0672ea2379d97"}, "purpose": "Why can reversing a weak driving force still produce entropy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "dd411fee4443734f35ab9fe9f9027b74365f7d056de3e621fdd0672ea2379d97", "status": "draft", "title": "Near-equilibrium irreversibility", "topics": ["mathematics", "thermodynamics", "near equilibrium irreversibility"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Near-equilibrium irreversibility
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:near-equilibrium-irreversibility; revision 0.1.0-draft. Setting: A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive. Expression: $J=LX,\qquad \sigma=JX=LX^2\geq0\quad(L\geq0)$. Conditions required for a defined value (a case may test their violation): One scalar near-equilibrium transport channel with conjugate variables. Normalization absorbs the compatible physical units into the declared scales. L is nonnegative and treated as constant over the small displayed drive range. Scope: This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.
+Definition unit math:concept:near-equilibrium-irreversibility; revision 0.1.0-draft. Setting: A transport channel carries a flux proportional to a small driving force. Compare the signs of the force and flux, then check the sign of their product in each case. Expression: $J=LX,\qquad \sigma=JX=LX^2\geq0\quad(L\geq0)$. Conditions required for a defined value (a case may test their violation): One scalar near-equilibrium transport channel with conjugate variables. Normalization absorbs the compatible physical units into the declared scales. L is nonnegative and treated as constant over the small displayed drive range. Scope: This scalar example does not prove a multichannel reciprocity relation or extend linear response far from equilibrium. Thermodynamic entropy production carries physical units before normalization.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Close to equilibrium, a simple dissipative channel can be approximated by flux p
 
 ## Definition
 
-- setting: A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.
+- setting: A transport channel carries a flux proportional to a small driving force. Compare the signs of the force and flux, then check the sign of their product in each case.
 - formal latex: J=LX,\qquad \sigma=JX=LX^2\geq0\quad(L\geq0)
 - signature:
   - J: normalized conjugate flux
@@ -181,7 +181,7 @@ Close to equilibrium, a simple dissipative channel can be approximated by flux p
   - title: Normalized thermodynamic drive -0.2
   - role: original_guided_example
   - question: Normalized thermodynamic drive -0.2
-  - setting: A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.
+  - setting: A transport channel carries a flux proportional to a small driving force. Compare the signs of the force and flux, then check the sign of their product in each case.
   - assumptions:
     - Use exactly the stated case givens: One assigned near-equilibrium channel in normalized conjugate coordinates: L=2, drive X=-0.2, flux J=LX; entropy-production scale is normalized consistently.
   - inputs:
@@ -217,7 +217,7 @@ Close to equilibrium, a simple dissipative channel can be approximated by flux p
   - title: Normalized thermodynamic drive -0.1
   - role: original_guided_example
   - question: Normalized thermodynamic drive -0.1
-  - setting: A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.
+  - setting: A transport channel carries a flux proportional to a small driving force. Compare the signs of the force and flux, then check the sign of their product in each case.
   - assumptions:
     - Use exactly the stated case givens: One assigned near-equilibrium channel in normalized conjugate coordinates: L=2, drive X=-0.1, flux J=LX; entropy-production scale is normalized consistently.
   - inputs:
@@ -253,7 +253,7 @@ Close to equilibrium, a simple dissipative channel can be approximated by flux p
   - title: Normalized thermodynamic drive 0
   - role: original_guided_example
   - question: Normalized thermodynamic drive 0
-  - setting: A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.
+  - setting: A transport channel carries a flux proportional to a small driving force. Compare the signs of the force and flux, then check the sign of their product in each case.
   - assumptions:
     - Use exactly the stated case givens: One assigned near-equilibrium channel in normalized conjugate coordinates: L=2, drive X=0, flux J=LX; entropy-production scale is normalized consistently.
   - inputs:
@@ -289,7 +289,7 @@ Close to equilibrium, a simple dissipative channel can be approximated by flux p
   - title: Infer the response coefficient
   - role: original_guided_example
   - question: Infer the response coefficient
-  - setting: A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.
+  - setting: A transport channel carries a flux proportional to a small driving force. Compare the signs of the force and flux, then check the sign of their product in each case.
   - assumptions:
     - Use exactly the stated case givens: A small normalized drive X=0.1 produces supplied normalized flux J=0.3 in a single conjugate channel.
   - inputs:
@@ -325,7 +325,7 @@ Close to equilibrium, a simple dissipative channel can be approximated by flux p
   - title: A negative response fails this dissipative model
   - role: original_guided_example
   - question: A negative response fails this dissipative model
-  - setting: A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.
+  - setting: A transport channel carries a flux proportional to a small driving force. Compare the signs of the force and flux, then check the sign of their product in each case.
   - assumptions:
     - Use exactly the stated case givens: Proposed scalar coefficient L=−2 with normalized conjugate drive X=0.1.
   - inputs:

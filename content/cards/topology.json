@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+    "setting": "A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.",
     "formal_latex": "\\varnothing,X\\in\\mathcal T,\\quad\\bigcup_{i\\in I}U_i\\in\\mathcal T,\\quad U\\cap V\\in\\mathcal T",
     "signature": {
       "X": "underlying point set",
@@ -206,7 +206,7 @@
       "title": "A discrete two-point space",
       "role": "original_guided_example",
       "question": "A discrete two-point space",
-      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "setting": "A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.",
       "assumptions": [
         "Use exactly the stated case givens: X={a,b}; declare every subset open."
       ],
@@ -252,7 +252,7 @@
       "title": "An indiscrete two-point space",
       "role": "original_guided_example",
       "question": "An indiscrete two-point space",
-      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "setting": "A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.",
       "assumptions": [
         "Use exactly the stated case givens: X={a,b}; declare only empty and X open."
       ],
@@ -298,7 +298,7 @@
       "title": "Nested observations",
       "role": "original_guided_example",
       "question": "Nested observations",
-      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "setting": "A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.",
       "assumptions": [
         "Use exactly the stated case givens: X={a,b,c}; use empty,{a},{a,b},X."
       ],
@@ -344,7 +344,7 @@
       "title": "A proposed topology fails",
       "role": "original_guided_example",
       "question": "A proposed topology fails",
-      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "setting": "A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.",
       "assumptions": [
         "Use exactly the stated case givens: X={a,b,c}; candidate collection empty,{a},{b},X."
       ],
@@ -390,7 +390,7 @@
       "title": "A continuous coarse map",
       "role": "original_guided_example",
       "question": "A continuous coarse map",
-      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "setting": "A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.",
       "assumptions": [
         "Use exactly the stated case givens: Source X={a,b} has the discrete topology; target Y={0,1} has only empty and Y open; f(a)=0,f(b)=1."
       ],

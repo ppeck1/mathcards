@@ -128,7 +128,7 @@
       "examples": [
         {
           "title": "A noiseless status",
-          "inputs": "The receiver sees exactly the sent bit.",
+          "inputs": "The source sends a fair bit. The receiver sees that bit exactly.",
           "steps": [
             {
               "expression": "H(X)=1 bit",
@@ -144,7 +144,7 @@
         },
         {
           "title": "A constant output",
-          "inputs": "The receiver always sees zero, whatever was sent.",
+          "inputs": "The source sends a fair bit. The receiver always sees zero.",
           "steps": [
             {
               "expression": "H(X)=1 bit",
@@ -160,7 +160,7 @@
         },
         {
           "title": "A fully random replacement",
-          "inputs": "Output is an independent fair bit.",
+          "inputs": "The source sends a fair bit. The receiver sees an independent fair bit.",
           "steps": [
             {
               "expression": "For either output, source probabilities remain1/2 and1/2",
@@ -176,7 +176,7 @@
         },
         {
           "title": "Always invert the bit",
-          "inputs": "Y=1−X, and the receiver knows this rule.",
+          "inputs": "A fair bit X is always inverted so Y = 1 − X. The receiver knows this rule.",
           "steps": [
             {
               "expression": "X=1−Y",
@@ -192,7 +192,7 @@
         },
         {
           "title": "An explicit erasure",
-          "inputs": "Independently erase with probability0.25; otherwise deliver X exactly; the erasure is visibly marked.",
+          "inputs": "A fair bit X is erased independently with probability 0.25. The receiver sees either an erasure mark or the exact bit.",
           "steps": [
             {
               "expression": "Remaining uncertainty=0.25×1+0.75×0=0.25 bit",
@@ -250,7 +250,7 @@
       "domain": "information",
       "question": "When do uncertainty in bits and physical entropy describe the same count?",
       "meaning": "Shannon entropy measures uncertainty in a declared probability model. Thermodynamic entropy is a physical state quantity with units of energy per temperature. In a special equally weighted microstate model their counting expressions are related by a unit conversion, but an arbitrary message distribution is not automatically a thermodynamic state.",
-      "setting": "An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.",
+      "setting": "An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.",
       "formal": "H=-\\sum_i p_i\\log_2p_i,\\qquad S=k_{\\mathrm B}\\ln\\Omega\\ \\text{for the stated equal-microstate model}",
       "symbols": [
         {
@@ -392,7 +392,7 @@
               "reason": "Use the declared continuous-limit convention."
             }
           ],
-          "result": "Entropy0.",
+          "result": "Entropy 0.",
           "interpretation": "Unused possibilities do not add uncertainty to this distribution."
         },
         {
@@ -582,7 +582,7 @@
               "reason": "Every fixed three-position binary pattern is permitted."
             }
           ],
-          "result": "Capacity8 labels.",
+          "result": "Capacity 8 labels.",
           "interpretation": "Capacity counts possible representations before probabilities are specified."
         },
         {
@@ -598,7 +598,7 @@
               "reason": "Three positions distinguish every locker."
             }
           ],
-          "result": "Minimum3 positions.",
+          "result": "Minimum 3 positions.",
           "interpretation": "A full power-of-two label set fits exactly."
         },
         {
@@ -614,7 +614,7 @@
               "reason": "Round the required real-valued logarithm upward."
             }
           ],
-          "result": "Minimum4 positions.",
+          "result": "Minimum 4 positions.",
           "interpretation": "Unused binary patterns are normal when the label count is not a power of two."
         },
         {
@@ -693,7 +693,7 @@
       "domain": "information",
       "question": "What does an extra parity position detect, and what can it miss?",
       "meaning": "A code maps source messages into signal patterns under an agreed rule. Redundant patterns can reveal some errors. A single even-parity position detects one changed bit in the stated block, but it neither uniquely corrects every one-bit error nor detects every two-bit error.",
-      "setting": "A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks.",
+      "setting": "A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two.",
       "formal": "C(a,b)=(a,b,(a+b)\\bmod2)",
       "symbols": [
         {
@@ -814,7 +814,7 @@
               "reason": "Append the parity position after the source."
             }
           ],
-          "result": "Block101.",
+          "result": "Block 101.",
           "interpretation": "The block contains the original status plus a redundant check."
         },
         {
@@ -830,7 +830,7 @@
               "reason": "Keep the source order unchanged."
             }
           ],
-          "result": "Block011.",
+          "result": "Block 011.",
           "interpretation": "Parity does not replace the source bits; it constrains their encoded block."
         },
         {
@@ -925,7 +925,7 @@
       "domain": "information",
       "question": "Can a predictable change carry less uncertainty than an occasional error?",
       "meaning": "Noise is variation introduced by a measurement or communication process relative to a declared model. A binary symmetric channel flips a bit with a specified probability. Error frequency, randomness, and recoverable information are related but different: an always-inverting channel is reversible if its rule is known.",
-      "setting": "A status wire sometimes flips a transmitted bit. Turn the flip probability, count expected mismatches, then compare random errors with a fully predictable inversion.",
+      "setting": "A status wire sometimes flips a transmitted bit. Compare the expected numbers of errors for different flip probabilities, then consider how predictable a complete inversion would be.",
       "formal": "P(Y\\ne X)=\\varepsilon,\\qquad \\mathbb E[K]=n\\varepsilon",
       "symbols": [
         {
@@ -1261,7 +1261,7 @@
               "reason": "There is no input-dependent search."
             }
           ],
-          "result": "Output8.",
+          "result": "Output 8.",
           "interpretation": "The same one-step argument works for every allowed integer in this ideal arithmetic model."
         },
         {
@@ -1277,7 +1277,7 @@
               "reason": "The supplied n is a finite loop bound."
             }
           ],
-          "result": "Output10.",
+          "result": "Output 10.",
           "interpretation": "A loop can be total even when its number of steps depends on input."
         },
         {
@@ -1293,7 +1293,7 @@
               "reason": "Because n²≥n, a finite bound exists; n=0 stops immediately."
             }
           ],
-          "result": "Output4.",
+          "result": "Output 4.",
           "interpretation": "A search can be total when a termination bound is proved."
         },
         {
@@ -1931,7 +1931,7 @@
               "reason": "The binary worst case uses four midpoint comparisons."
             }
           ],
-          "result": "Counts8 versus4.",
+          "result": "Counts 8 versus 4.",
           "interpretation": "The comparison assumes the sorted list already exists."
         },
         {
@@ -1947,12 +1947,12 @@
               "reason": "Ten halvings plus the stated final comparison give the bound."
             }
           ],
-          "result": "Counts1024 versus11.",
+          "result": "Counts 1024 versus 11.",
           "interpretation": "These operation counts are not measured milliseconds."
         },
         {
           "title": "Double the input",
-          "inputs": "Compare n=8 with n=16 under the same models.",
+          "inputs": "Compare worst-case key comparisons for sequential and binary search on sorted lists of 8 and 16 distinct keys.",
           "steps": [
             {
               "expression": "T grows8→16",
@@ -2270,7 +2270,7 @@
       "domain": "neuroscience",
       "question": "What does a simple input-output abstraction keep, and what does it omit?",
       "meaning": "A biological neuron is a cell whose activity depends on membrane processes and interactions with other cells. A rectified input-output rule is one deliberately limited abstraction: it adds signed input contributions and reports zero below a chosen threshold offset. The arithmetic is not a simulated action potential or a validated biological response law.",
-      "setting": "A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.",
+      "setting": "A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.",
       "formal": "y=\\max\\left(0,\\sum_i w_i x_i+b\\right)",
       "symbols": [
         {
@@ -2490,7 +2490,7 @@
       "domain": "neuroscience",
       "question": "Why does a connection’s effect depend on both conductance and voltage?",
       "meaning": "A synapse is a site of interaction between a neuron and another cell. A simplified conductance description makes one dependency visible: a current contribution depends on conductance and the difference between reversal and membrane voltage. A large conductance does not imply a large current when that difference is zero.",
-      "setting": "A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.",
+      "setting": "A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.",
       "formal": "I=g(E-V)",
       "symbols": [
         {
@@ -2627,7 +2627,7 @@
               "reason": "A positive conductance can have zero current."
             }
           ],
-          "result": "Current0.",
+          "result": "Current 0.",
           "interpretation": "A zero current does not prove the connection is absent."
         },
         {
@@ -2643,7 +2643,7 @@
               "reason": "The zero conductance removes this contribution."
             }
           ],
-          "result": "Current0.",
+          "result": "Current 0.",
           "interpretation": "Different parameter combinations can explain the same current reading."
         },
         {
@@ -2706,7 +2706,7 @@
       "domain": "neuroscience",
       "question": "Which visual distinctions survive a chosen feature summary?",
       "meaning": "Visual perception involves interpreting structured observations rather than merely counting brightness values. A two-pixel feature exercise separates a local difference from an average. It illustrates what a chosen representation preserves and discards, without asserting that this is a complete biological visual computation.",
-      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "setting": "An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.",
       "formal": "d=x_L-x_R,\\qquad b=\\frac{x_L+x_R}{2}",
       "symbols": [
         {
@@ -2811,12 +2811,12 @@
               "reason": "Average both values."
             }
           ],
-          "result": "Difference2,mean2.",
+          "result": "Difference 2, mean 2.",
           "interpretation": "The features describe different properties of the same pair."
         },
         {
           "title": "Add the same offset",
-          "inputs": "Left8,right6, obtained by adding5 to each previous patch.",
+          "inputs": "Left and right brightness start at 3 and 1. Add 5 to both, giving 8 and 6.",
           "steps": [
             {
               "expression": "d=8−6=2",
@@ -2843,7 +2843,7 @@
               "reason": "The mean remains the same."
             }
           ],
-          "result": "Difference−2,mean2.",
+          "result": "Difference−2, mean 2.",
           "interpretation": "A mean alone cannot identify edge orientation."
         },
         {
@@ -2859,7 +2859,7 @@
               "reason": "Their average remains bright."
             }
           ],
-          "result": "Difference0,mean4.",
+          "result": "Difference 0, mean 4.",
           "interpretation": "No detected edge in this feature does not mean a dark image."
         },
         {
@@ -2922,7 +2922,7 @@
       "domain": "neuroscience",
       "question": "Does a changed response come from new parameters or a carried state?",
       "meaning": "Learning and memory are related but distinguishable modeling ideas. A parameter update changes a model’s input-output rule, while a state can carry information from earlier inputs without changing that rule. A single observed response does not by itself identify which mechanism produced it.",
-      "setting": "A toy gauge has a fixed gain and a fading trace. First change the gain, then hold it fixed and send a pulse, tracing which variable preserves the earlier input.",
+      "setting": "One gauge changes how strongly it responds to the same input. Another carries a trace of an earlier input. Compare the two cases to identify what changed and what stayed fixed.",
       "formal": "y=wx,\\qquad m_{t+1}=\\rho m_t+u_t",
       "symbols": [
         {
@@ -3047,7 +3047,7 @@
               "reason": "The calculation changes no parameter."
             }
           ],
-          "result": "Output6 without a learning update.",
+          "result": "Output 6 without a learning update.",
           "interpretation": "Producing a response is not itself evidence of learning."
         },
         {
@@ -3079,7 +3079,7 @@
               "reason": "The same fixed retention rule continues."
             }
           ],
-          "result": "Trace1,0.5,0.25.",
+          "result": "Trace 1,0.5,0.25.",
           "interpretation": "History persists in state without changing the retention parameter."
         },
         {
@@ -3158,7 +3158,7 @@
       "domain": "neuroscience",
       "question": "How does a bounded co-activity rule change a model connection?",
       "meaning": "Synaptic plasticity concerns changes in the efficacy or properties of synaptic interactions. A bounded co-activity rule gives one transparent mathematical exercise: add a term proportional to the product of pre- and postsynaptic activity, then keep the weight within a declared range. This rule permits strengthening only; real plasticity is not exhausted by it.",
-      "setting": "A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.",
+      "setting": "A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.",
       "formal": "w'=\\min(1,\\max(0,w+\\eta xy))",
       "symbols": [
         {
@@ -3394,7 +3394,7 @@
       "domain": "neuroscience",
       "question": "How do integration, leakage, and a reset create a toy spike event?",
       "meaning": "A neuron model selects which cell behaviors to describe. A discrete integrate-and-fire sketch carries a voltage-like state, adds an input, compares it with a threshold, and resets after a modeled event. Its threshold and update interval are declared mathematical choices rather than measured firing behavior.",
-      "setting": "A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.",
+      "setting": "A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.",
       "formal": "u_{t+1}=\\alpha v_t+I_t,\\quad s_{t+1}=\\begin{cases}1&u_{t+1}\\ge\\theta\\\\0&u_{t+1}<\\theta\\end{cases},\\quad v_{t+1}=(1-s_{t+1})u_{t+1}",
       "symbols": [
         {

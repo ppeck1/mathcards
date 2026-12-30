@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.",
+    "setting": "A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.",
     "formal_latex": "V(t)=E+(V_0-E)\\exp(-t/\\tau)",
     "signature": {
       "V(t)": "model voltage at time t under the declared passive relaxation",
@@ -145,7 +145,7 @@
       "title": "At the starting moment",
       "role": "original_guided_example",
       "question": "At the starting moment",
-      "setting": "A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.",
+      "setting": "A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.",
       "assumptions": [
         "Use exactly the stated case givens: E=−60,V0=−80,τ=10,t=0."
       ],
@@ -190,12 +190,12 @@
       "title": "One time constant",
       "role": "original_guided_example",
       "question": "One time constant",
-      "setting": "A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.",
+      "setting": "A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.",
       "assumptions": [
-        "Use exactly the stated case givens: Same model; t=10."
+        "Use exactly the stated case givens: Voltage starts at −80 millivolts and approaches −60 millivolts. Use τ = 10 and t = 10 in matching time units."
       ],
       "inputs": {
-        "description": "Same model; t=10."
+        "description": "Voltage starts at −80 millivolts and approaches −60 millivolts. Use τ = 10 and t = 10 in matching time units."
       },
       "steps": [
         {
@@ -235,12 +235,12 @@
       "title": "Two time constants",
       "role": "original_guided_example",
       "question": "Two time constants",
-      "setting": "A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.",
+      "setting": "A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.",
       "assumptions": [
-        "Use exactly the stated case givens: Same model; t=20."
+        "Use exactly the stated case givens: Voltage starts at −80 millivolts and approaches −60 millivolts. Use τ = 10 and t = 20 in matching time units."
       ],
       "inputs": {
-        "description": "Same model; t=20."
+        "description": "Voltage starts at −80 millivolts and approaches −60 millivolts. Use τ = 10 and t = 20 in matching time units."
       },
       "steps": [
         {
@@ -280,7 +280,7 @@
       "title": "Start at equilibrium",
       "role": "original_guided_example",
       "question": "Start at equilibrium",
-      "setting": "A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.",
+      "setting": "A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.",
       "assumptions": [
         "Use exactly the stated case givens: E=−60,V0=−60,τ=10."
       ],
@@ -325,7 +325,7 @@
       "title": "A slower membrane model",
       "role": "original_guided_example",
       "question": "A slower membrane model",
-      "setting": "A model membrane starts at −80 model millivolts and relaxes toward −60. Follow the shrinking voltage gap rather than mistaking the equilibrium line for a firing threshold.",
+      "setting": "A model membrane has a resting voltage of −60 millivolts. Compare the remaining voltage gap at the start, after one time constant and after two.",
       "assumptions": [
         "Use exactly the stated case givens: E=−60,V0=−80,t=10; increase τ from10 to20."
       ],

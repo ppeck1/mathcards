@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:dictionaries", "id": "math:concept:dictionaries", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:dictionaries", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "2cc71f50006f158071f211b7bfce1333a6341668562658ddf68b82054cfd1d55"}, "purpose": "Why does looking up a word return choices rather than one universal meaning?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "2cc71f50006f158071f211b7bfce1333a6341668562658ddf68b82054cfd1d55", "status": "draft", "title": "Dictionaries", "topics": ["mathematics", "information", "dictionaries"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:dictionaries", "id": "math:concept:dictionaries", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:dictionaries", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "9e4966480ad224d9d4fe012b28caeecec85a92a63f834a08eaf3c81f4fb39c3c"}, "purpose": "Why does looking up a word return choices rather than one universal meaning?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "9e4966480ad224d9d4fe012b28caeecec85a92a63f834a08eaf3c81f4fb39c3c", "status": "draft", "title": "Dictionaries", "topics": ["mathematics", "information", "dictionaries"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Dictionaries
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:dictionaries; revision 0.1.0-draft. Setting: A small reference desk stores seven headwords. Search for bank, compare its two senses, then inspect what happens when upper- and lowercase forms are merged. Expression: $D(w)\subseteq S$. Conditions required for a defined value (a case may test their violation): The seven-entry dictionary and its senses are fictional examples. Search complexity examples assume distinct sorted headwords and balanced binary comparison. An absent entry does not prove a word or usage does not exist. Scope: These examples establish reference-design principles, not a history of any named dictionary. A selected sense is not guaranteed correct from a keyword match alone.
+Definition unit math:concept:dictionaries; revision 0.1.0-draft. Setting: A reference desk lists two meanings of “bank” and distinguishes “US” from “us.” Compare how context and capitalization affect which entry a reader needs. Expression: $D(w)\subseteq S$. Conditions required for a defined value (a case may test their violation): The seven-entry dictionary and its senses are fictional examples. Search complexity examples assume distinct sorted headwords and balanced binary comparison. An absent entry does not prove a word or usage does not exist. Scope: These examples establish reference-design principles, not a history of any named dictionary. A selected sense is not guaranteed correct from a keyword match alone.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A dictionary connects headwords to senses, usage information, and examples withi
 
 ## Definition
 
-- setting: A small reference desk stores seven headwords. Search for bank, compare its two senses, then inspect what happens when upper- and lowercase forms are merged.
+- setting: A reference desk lists two meanings of “bank” and distinguishes “US” from “us.” Compare how context and capitalization affect which entry a reader needs.
 - formal latex: D(w)\subseteq S
 - signature:
   - D(w): the set of senses recorded for headword w in the declared dictionary
@@ -171,7 +171,7 @@ A dictionary connects headwords to senses, usage information, and examples withi
   - title: Two senses
   - role: original_guided_example
   - question: Two senses
-  - setting: A small reference desk stores seven headwords. Search for bank, compare its two senses, then inspect what happens when upper- and lowercase forms are merged.
+  - setting: A reference desk lists two meanings of “bank” and distinguishes “US” from “us.” Compare how context and capitalization affect which entry a reader needs.
   - assumptions:
     - Use exactly the stated case givens: Entry bank records river edge and financial institution.
   - inputs:
@@ -207,7 +207,7 @@ A dictionary connects headwords to senses, usage information, and examples withi
   - title: Search seven headwords
   - role: original_guided_example
   - question: Search seven headwords
-  - setting: A small reference desk stores seven headwords. Search for bank, compare its two senses, then inspect what happens when upper- and lowercase forms are merged.
+  - setting: A reference desk lists two meanings of “bank” and distinguishes “US” from “us.” Compare how context and capitalization affect which entry a reader needs.
   - assumptions:
     - Use exactly the stated case givens: Seven distinct sorted entries; balanced binary search.
   - inputs:
@@ -243,7 +243,7 @@ A dictionary connects headwords to senses, usage information, and examples withi
   - title: Normalization can lose meaning
   - role: original_guided_example
   - question: Normalization can lose meaning
-  - setting: A small reference desk stores seven headwords. Search for bank, compare its two senses, then inspect what happens when upper- and lowercase forms are merged.
+  - setting: A reference desk lists two meanings of “bank” and distinguishes “US” from “us.” Compare how context and capitalization affect which entry a reader needs.
   - assumptions:
     - Use exactly the stated case givens: Entries US and us are case-sensitive in the supplied reference.
   - inputs:
@@ -279,7 +279,7 @@ A dictionary connects headwords to senses, usage information, and examples withi
   - title: Synonyms share a destination
   - role: original_guided_example
   - question: Synonyms share a destination
-  - setting: A small reference desk stores seven headwords. Search for bank, compare its two senses, then inspect what happens when upper- and lowercase forms are merged.
+  - setting: A reference desk lists two meanings of “bank” and distinguishes “US” from “us.” Compare how context and capitalization affect which entry a reader needs.
   - assumptions:
     - Use exactly the stated case givens: Search terms average and arithmetic mean point to the same declared entry.
   - inputs:
@@ -315,7 +315,7 @@ A dictionary connects headwords to senses, usage information, and examples withi
   - title: An absent specialist word
   - role: original_guided_example
   - question: An absent specialist word
-  - setting: A small reference desk stores seven headwords. Search for bank, compare its two senses, then inspect what happens when upper- and lowercase forms are merged.
+  - setting: A reference desk lists two meanings of “bank” and distinguishes “US” from “us.” Compare how context and capitalization affect which entry a reader needs.
   - assumptions:
     - Use exactly the stated case givens: A general reference omits one technical term included in a specialist reference.
   - inputs:

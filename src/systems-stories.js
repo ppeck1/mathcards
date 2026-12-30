@@ -57,6 +57,11 @@
           y: 1,
           rate: 1
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'At a positive rate, the correction points toward the origin. At the origin or at zero rate, the arrow has length zero.',
+        conclusionTemplate:
+          'The correction is ({{vx}}, {{vy}}). Its arrow points toward the origin unless the mount is already there or the rate is zero. In those cases the arrow has zero length.',
         timeline: {
           key: 'x',
           from: -2,
@@ -187,6 +192,11 @@
           initial: 2,
           rate: 0.5
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'A positive rate reduces the distance to the target by the same fraction in each equal time interval. At zero rate the starting position stays fixed.',
+        conclusionTemplate:
+          'At time {{time}}, the position is {{output}}. The remaining fraction of the initial displacement is {{factor}}. At zero rate the factor stays at one.',
         timeline: {
           key: 'time',
           from: 0,
@@ -307,6 +317,11 @@
           initial: 0.3,
           time: 2
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'The sign of the starting position selects the destination. Positive starts approach +1, negative starts approach −1 and a start at zero stays there.',
+        conclusionTemplate:
+          'From {{initial}}, the position at time {{time}} is {{output}}. The long-term destination is {{destination}}. Changing the sign of the start swaps the two outer destinations.',
         timeline: {
           key: 'initial',
           from: -2,
@@ -324,7 +339,7 @@
             formula: 'dx/dt = x − x³',
             focusLabel: 'Start with the stated model',
             focusDescription:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           },
           {
             id: 'input',
@@ -332,11 +347,11 @@
             to: 0.5,
             focus: 'input',
             title: 'Change Starting position x₀',
-            body: 'Starting position x₀ is now {{initial}}. The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.',
+            body: 'Starting position x₀ is now {{initial}}. The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.',
             formula: 'x₀ = {{initial}}',
             focusLabel: 'Change Starting position x₀',
             focusDescription:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           },
           {
             id: 'calculate',
@@ -348,7 +363,7 @@
             formula: 'x₀ = {{initial}}; x({{time}}) = {{output}}; destination = {{destination}}',
             focusLabel: 'Follow the calculation',
             focusDescription:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           },
           {
             id: 'solve',
@@ -360,7 +375,7 @@
             formula: 'x₀ = {{initial}}; x({{time}}) = {{output}}; destination = {{destination}}',
             focusLabel: 'Read the result in its setting',
             focusDescription:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           }
         ],
         calculation: [
@@ -369,7 +384,7 @@
             label: 'Choose the declared input',
             template: 'x₀ = {{initial}}',
             description:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           },
           {
             role: 'intermediate',
@@ -383,7 +398,7 @@
             label: 'Read the model result',
             template: '{{output}} position units',
             description:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           }
         ]
       },
@@ -418,10 +433,14 @@
         parameters: {
           mu: 1
         },
+        goal: { kind: 'exploration' },
+        conclusion: 'Two equilibria meet at μ = 0. For negative μ neither remains.',
+        conclusionTemplate:
+          'At μ = {{mu}}, the number of balance points is {{output}}. The two zeros meet at μ = 0. Below zero the curve misses the axis entirely.',
         timeline: {
           key: 'mu',
-          from: -1,
-          to: 2,
+          from: 2,
+          to: -1,
           durationMs: 16000
         },
         steps: [
@@ -539,6 +558,11 @@
           bias: 0,
           shape: 1
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'A tilt can remove a resting point. When the discriminant changes from positive to negative, three distinct stationary points give way to one.',
+        conclusionTemplate:
+          'At tilt {{bias}}, the stationary point count is {{output}}. A positive discriminant gives three distinct positions and a negative one gives just one.',
         timeline: {
           key: 'bias',
           from: -1,
@@ -661,6 +685,11 @@
           a: 3,
           b: 5
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'A kit lies below another when every one of its tools is in the other kit. If each has a tool the other lacks, neither ranks above the other.',
+        conclusionTemplate:
+          '{{classification}}. A ranking is possible when one kit contains all the tools of the other. If each has a tool the other lacks, neither ranks above the other.',
         timeline: {
           key: 'a',
           from: 0,
@@ -710,7 +739,7 @@
             to: 1,
             focus: 'output',
             title: 'Read the result in its setting',
-            body: 'The current result is {{output}} truth value. All eight subsets of a fixed three-tool collection, ordered by inclusion. Incomparable sets are possible; a drawn vertical ordering is not an additional relation.',
+            body: '{{classification}}. An upward path shows inclusion. A zero for A ⊆ B still leaves two possibilities. B may fit inside A, or each kit may have a tool the other lacks.',
             formula: 'A = {{labelA}}; B = {{labelB}}; inclusion = {{output}}',
             focusLabel: 'Read the result in its setting',
             focusDescription:
@@ -783,6 +812,11 @@
           b: 5,
           operation: 'meet'
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'The meet keeps only tools in both kits. The join takes every tool in either kit and counts each one once.',
+        conclusionTemplate:
+          'The selected {{operation}} gives {{resultLabel}}. Meet keeps shared tools. Join includes each tool from either kit once.',
         timeline: {
           key: 'a',
           from: 0,
@@ -832,7 +866,7 @@
             to: 1,
             focus: 'output',
             title: 'Read the result in its setting',
-            body: 'The current result is {{output}} tools. In this powerset lattice meet is intersection and join is union. Other lattices need not use sets, and their operations need not be literal intersection and union.',
+            body: 'The gold kit is {{resultLabel}}. Its tool count is {{output}}. Switch operations to compare shared tools with the combined kit.',
             formula: 'A = {{labelA}}; B = {{labelB}}; result = {{resultLabel}}',
             focusLabel: 'Read the result in its setting',
             focusDescription:
@@ -917,6 +951,11 @@
           b: 5,
           c: 6
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'Both routes keep precisely the tools that belong to A and also to at least one of B and C.',
+        conclusionTemplate:
+          'Both routes give {{resultLabel}}. Every selected tool belongs to A and to at least one of B and C.',
         timeline: {
           key: 'a',
           from: 0,
@@ -966,7 +1005,7 @@
             to: 1,
             focus: 'output',
             title: 'Read the result in its setting',
-            body: 'The current result is {{output}} tools. This finite powerset lattice is distributive, as a membership argument establishes for every triple. Not every lattice is distributive.',
+            body: 'Both routes select {{resultLabel}}. The tool count is {{output}}. Here each selected tool belongs to A and to at least one of B and C.',
             formula: 'Both selection routes give {{resultLabel}}',
             focusLabel: 'Read the result in its setting',
             focusDescription:
@@ -1028,6 +1067,11 @@
         parameters: {
           heat: 25
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'Each joule leaving the warmer body enters the cooler one. While their temperatures differ, the cooler body gains more entropy than the warmer one loses.',
+        conclusionTemplate:
+          'Transferring {{heat}} J gives a total entropy change of {{output}} J/K. While temperatures differ, the same joule adds more entropy to the cooler body than the warmer one loses.',
         timeline: {
           key: 'heat',
           from: 0,
@@ -1159,6 +1203,11 @@
           enthalpy: 2000,
           entropy: 5
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'The forward change is favorable for negative ΔG and the reverse for positive ΔG. Zero marks the balance point.',
+        conclusionTemplate:
+          'At {{temperature}} K, ΔG is {{output}} J. Negative values favor the forward change and positive values favor the reverse. Zero marks balance.',
         timeline: {
           key: 'temperature',
           from: 100,
@@ -1280,6 +1329,10 @@
           volume: 20,
           temperature: 300
         },
+        goal: { kind: 'exploration' },
+        conclusion: 'Doubling the volume at constant temperature halves the pressure.',
+        conclusionTemplate:
+          'At {{volume}} L and {{temperature}} K, pressure is {{output}} kPa. At fixed temperature the move from 5 L to 40 L divides the pressure by eight.',
         timeline: {
           key: 'volume',
           from: 5,
@@ -1410,6 +1463,11 @@
           weight: 1,
           bias: 0
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'The weight scales the signal and the bias shifts it. The sigmoid gives an activation of one half when their combined input is zero.',
+        conclusionTemplate:
+          'The weighted signal {{weighted}} and bias {{bias}} give {{z}}. The sigmoid turns this into {{output}}. A combined input of zero always gives one half.',
         timeline: {
           key: 'signal',
           from: -3,
@@ -1540,6 +1598,11 @@
           post: 0.5,
           rate: 0.1
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'The increase is proportional to the product of the two activity levels. If either is zero, the weight stays at its starting value.',
+        conclusionTemplate:
+          'The activity product is {{product}}. With learning rate {{rate}}, the weight increases by {{change}} to {{output}}. Zero activity in either unit leaves the weight unchanged.',
         timeline: {
           key: 'pre',
           from: 0,
@@ -1705,14 +1768,14 @@
           role: 'input',
           unit: '',
           description:
-            'Use the exact solution for finite time; separately classify the limiting destination by the sign of the start. The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+            'Use the exact solution for finite time; separately classify the limiting destination by the sign of the start. The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
         },
         time: {
           label: 'Elapsed time t',
           role: 'input',
           unit: '',
           description:
-            'Use the exact solution for finite time; separately classify the limiting destination by the sign of the start. The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+            'Use the exact solution for finite time; separately classify the limiting destination by the sign of the start. The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
         },
         output: {
           label: 'Basins of attraction result',
@@ -2185,31 +2248,31 @@
         variableLabel: 'Starting position x₀',
         unit: '',
         effectLabel:
-          'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.',
+          'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.',
         steps: [
           {
             focus: 'reference',
             label: 'Start with the stated model',
             description:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           },
           {
             focus: 'input',
             label: 'Change Starting position x₀',
             description:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           },
           {
             focus: 'intermediate',
             label: 'Follow the calculation',
             description:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           },
           {
             focus: 'output',
             label: 'Read the result in its setting',
             description:
-              'The starting dot and the current dot remain distinct. The two outer resting points and the central unstable point are marked.'
+              'The violet start and the gold current position can overlap. The two outer resting points and the central unstable point are marked.'
           }
         ]
       },

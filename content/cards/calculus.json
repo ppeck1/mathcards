@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.",
+    "setting": "A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.",
     "formal_latex": "F^{\\prime}(t)=v(t),\\qquad\\int_a^b v(t)\\,dt=F(b)-F(a)",
     "signature": {
       "t": "time in seconds in the cart examples",
@@ -206,7 +206,7 @@
       "title": "A constant rate",
       "role": "original_guided_example",
       "question": "A constant rate",
-      "setting": "A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.",
+      "setting": "A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.",
       "assumptions": [
         "Use exactly the stated case givens: v(t)=3 m/s on times 0 through 2 s."
       ],
@@ -252,7 +252,7 @@
       "title": "An increasing rate",
       "role": "original_guided_example",
       "question": "An increasing rate",
-      "setting": "A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.",
+      "setting": "A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.",
       "assumptions": [
         "Use exactly the stated case givens: v(t)=1+2t m/s on 0 through 3 s."
       ],
@@ -298,12 +298,12 @@
       "title": "The local rate of the rate",
       "role": "original_guided_example",
       "question": "The local rate of the rate",
-      "setting": "A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.",
+      "setting": "A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.",
       "assumptions": [
-        "Use exactly the stated case givens: v(t)=1+2t in the same time units."
+        "Use exactly the stated case givens: The velocity is v(t) = 1 + 2t metres per second with t in seconds. Find the acceleration."
       ],
       "inputs": {
-        "description": "v(t)=1+2t in the same time units."
+        "description": "The velocity is v(t) = 1 + 2t metres per second with t in seconds. Find the acceleration."
       },
       "steps": [
         {
@@ -344,12 +344,12 @@
       "title": "Motion that cancels",
       "role": "original_guided_example",
       "question": "Motion that cancels",
-      "setting": "A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.",
+      "setting": "A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.",
       "assumptions": [
-        "Use exactly the stated case givens: v(t)=t-1 on times 0 through 2."
+        "Use exactly the stated case givens: The velocity is v(t) = t − 1 metres per second for t from 0 to 2 seconds. Compare displacement and distance."
       ],
       "inputs": {
-        "description": "v(t)=t-1 on times 0 through 2."
+        "description": "The velocity is v(t) = t − 1 metres per second for t from 0 to 2 seconds. Compare displacement and distance."
       },
       "steps": [
         {
@@ -390,7 +390,7 @@
       "title": "A tangent from shrinking secants",
       "role": "original_guided_example",
       "question": "A tangent from shrinking secants",
-      "setting": "A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.",
+      "setting": "A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.",
       "assumptions": [
         "Use exactly the stated case givens: Profile f(x)=x squared; calculate its derivative at 2."
       ],

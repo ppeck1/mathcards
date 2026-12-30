@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.",
+    "setting": "A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.",
     "formal_latex": "P(s)=\\frac{\\exp(-E(s)/T)}{Z},\\qquad Z=\\sum_s\\exp(-E(s)/T)",
     "signature": {
       "s": "one state of the finite model",
@@ -151,7 +151,7 @@
       "title": "Favor a lower energy",
       "role": "original_guided_example",
       "question": "Favor a lower energy",
-      "setting": "A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.",
+      "setting": "A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.",
       "assumptions": [
         "Use exactly the stated case givens: Two energies 0 and ln(3); T=1."
       ],
@@ -196,7 +196,7 @@
       "title": "Equal energies",
       "role": "original_guided_example",
       "question": "Equal energies",
-      "setting": "A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.",
+      "setting": "A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.",
       "assumptions": [
         "Use exactly the stated case givens: Both energies are 2; T=1."
       ],
@@ -241,7 +241,7 @@
       "title": "Increase temperature",
       "role": "original_guided_example",
       "question": "Increase temperature",
-      "setting": "A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.",
+      "setting": "A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.",
       "assumptions": [
         "Use exactly the stated case givens: Energies 0 and ln(3); T=2."
       ],
@@ -286,7 +286,7 @@
       "title": "Shift all energies",
       "role": "original_guided_example",
       "question": "Shift all energies",
-      "setting": "A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.",
+      "setting": "A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.",
       "assumptions": [
         "Use exactly the stated case givens: Energies 0 and ln(3) become 5 and 5+ln(3); T=1."
       ],
@@ -331,7 +331,7 @@
       "title": "Add a third state",
       "role": "original_guided_example",
       "question": "Add a third state",
-      "setting": "A two-state display alternates between a plain and a striped tile. Give the striped tile a higher model energy, calculate both weights, then watch the normalized share move toward the plain tile.",
+      "setting": "A display can show a plain tile or a striped one. Each tile has an assigned energy. Compare their chances of appearing at the same temperature, then try the higher-temperature example.",
       "assumptions": [
         "Use exactly the stated case givens: Energies 0,0,ln(2); T=1."
       ],

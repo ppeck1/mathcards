@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:injective-algebras:case-4", "id": "math:example:injective-algebras:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:injective-algebras", "example_id": "math:example:injective-algebras:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e8f8d250a857b67684aac9bfe3987c44dd9e224e569912a22fdb7cd8493f5a90"}, "purpose": "When can a map on an embedded algebra always extend to the larger one?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e8f8d250a857b67684aac9bfe3987c44dd9e224e569912a22fdb7cd8493f5a90", "status": "draft", "title": "Choose the other refinement", "topics": ["mathematics", "order-theory", "injective algebras"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:injective-algebras:case-4", "id": "math:example:injective-algebras:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:injective-algebras", "example_id": "math:example:injective-algebras:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "8acad147c02c9284ee160c969a1fc42c85d70747c331d66b3ed60dbc21358626"}, "purpose": "When can a map on an embedded algebra always extend to the larger one?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "8acad147c02c9284ee160c969a1fc42c85d70747c331d66b3ed60dbc21358626", "status": "draft", "title": "Choose the other refinement", "topics": ["mathematics", "order-theory", "injective algebras"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Choose the other refinement
@@ -8,7 +8,7 @@ Parent card: math:concept:injective-algebras; revision 0.1.0-draft. Original wor
 
 Definition unit math:concept:injective-algebras; revision 0.1.0-draft. Setting: A binary permission test is already defined on a coarse Boolean menu. A larger menu splits a basic permission into finer atoms; extend the test by selecting one finer atom beneath the previously selected coarse atom. Expression: $h\circ i=f$. Conditions required for a defined value (a case may test their violation): The category for the worked extension rule is finite Boolean algebras. Embeddings are injective homomorphisms preserving the Boolean operations and bounds. The extension must exist; it need not be unique. Claims of injectivity in another algebra category require a separate theorem. Scope: The finite atom-selection argument does not classify injective objects in arbitrary lattice or algebra categories and does not claim unique extensions.
 
-Case unit math:example:injective-algebras:case-4. Setting: A binary permission test is already defined on a coarse Boolean menu. A larger menu splits a basic permission into finer atoms; extend the test by selecting one finer atom beneath the previously selected coarse atom. Inputs: {"description": "Use the same embedding and f selecting a; now evaluate at a2."}. Result: {"conclusion": "h(i(a))=1,\\quad h(i(b))=0"}. Limits: The finite atom-selection argument does not classify injective objects in arbitrary lattice or algebra categories and does not claim unique extensions.
+Case unit math:example:injective-algebras:case-4. Setting: A binary permission test is already defined on a coarse Boolean menu. A larger menu splits a basic permission into finer atoms; extend the test by selecting one finer atom beneath the previously selected coarse atom. Inputs: {"description": "Embed atoms a and b as {a1, a2} and {b1}. The test f selects a. Check the extension that tests membership at a2."}. Result: {"conclusion": "h(i(a))=1,\\quad h(i(b))=0"}. Limits: The finite atom-selection argument does not classify injective objects in arbitrary lattice or algebra categories and does not claim unique extensions.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:injective-algebras:case-4. Setting: A binary permission t
 - question: Choose the other refinement
 - setting: A binary permission test is already defined on a coarse Boolean menu. A larger menu splits a basic permission into finer atoms; extend the test by selecting one finer atom beneath the previously selected coarse atom.
 - assumptions:
-  - Use exactly the stated case givens: Use the same embedding and f selecting a; now evaluate at a2.
+  - Use exactly the stated case givens: Embed atoms a and b as {a1, a2} and {b1}. The test f selects a. Check the extension that tests membership at a2.
 - inputs:
-  - description: Use the same embedding and f selecting a; now evaluate at a2.
+  - description: Embed atoms a and b as {a1, a2} and {b1}. The test f selects a. Check the extension that tests membership at a2.
 - steps:
   - Item:
     - index: 1

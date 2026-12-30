@@ -171,12 +171,12 @@
         }
       ],
       "result": {
-        "conclusion": "Counts8 versus4."
+        "conclusion": "Counts 8 versus 4."
       },
       "interpretation": "The comparison assumes the sorted list already exists.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Counts8 versus4."
+        "expected": "Counts 8 versus 4."
       },
       "limits": "A comparison model does not account for all implementation costs. These examples do not establish lower bounds for every search model, complexity-class separations, or measured performance on a real device.",
       "preset": null,
@@ -216,12 +216,12 @@
         }
       ],
       "result": {
-        "conclusion": "Counts1024 versus11."
+        "conclusion": "Counts 1024 versus 11."
       },
       "interpretation": "These operation counts are not measured milliseconds.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Counts1024 versus11."
+        "expected": "Counts 1024 versus 11."
       },
       "limits": "A comparison model does not account for all implementation costs. These examples do not establish lower bounds for every search model, complexity-class separations, or measured performance on a real device.",
       "preset": null,
@@ -243,10 +243,10 @@
       "question": "Double the input",
       "setting": "A catalog desk compares sequential and binary lookup in a sorted list. Count key comparisons, double the list, and keep the algorithm’s assumptions beside each count.",
       "assumptions": [
-        "Use exactly the stated case givens: Compare n=8 with n=16 under the same models."
+        "Use exactly the stated case givens: Compare worst-case key comparisons for sequential and binary search on sorted lists of 8 and 16 distinct keys."
       ],
       "inputs": {
-        "description": "Compare n=8 with n=16 under the same models."
+        "description": "Compare worst-case key comparisons for sequential and binary search on sorted lists of 8 and 16 distinct keys."
       },
       "steps": [
         {

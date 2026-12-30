@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:solution-thermal-properties", "id": "math:concept:solution-thermal-properties", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:solution-thermal-properties", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "c2aa0b708fd8c316af744f2b2a5bd3c62ebe1eec48db893332e4915d0a606a40"}, "purpose": "Can the same composition pattern represent heat absorbed or released?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "c2aa0b708fd8c316af744f2b2a5bd3c62ebe1eec48db893332e4915d0a606a40", "status": "draft", "title": "Solution thermal properties", "topics": ["mathematics", "thermodynamics", "solution thermal properties"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:solution-thermal-properties", "id": "math:concept:solution-thermal-properties", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:solution-thermal-properties", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "65a1495992bed36a424539b49f5a307d48616bd1b39eda6ec703ecf2d3a217fd"}, "purpose": "How does the composition of a two-liquid mixture affect its enthalpy of mixing?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "65a1495992bed36a424539b49f5a307d48616bd1b39eda6ec703ecf2d3a217fd", "status": "draft", "title": "Solution thermal properties", "topics": ["mathematics", "thermodynamics", "solution thermal properties"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Solution thermal properties
@@ -66,7 +66,7 @@ Local author-derived definitions, scenarios and examples. The user-supplied inve
 
 ## Purpose
 
-Can the same composition pattern represent heat absorbed or released?
+How does the composition of a two-liquid mixture affect its enthalpy of mixing?
 
 ## Meaning
 
@@ -197,7 +197,7 @@ Thermal properties of solutions require information beyond their composition fra
       - reason: Apply the assigned excess-enthalpy parameter and molar amount.
   - result:
     - conclusion: Mixing enthalpy 1 kJ in this model.
-  - interpretation: Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.
+  - interpretation: At equal fractions, the product of the two fractions reaches its maximum of one quarter. With this positive coefficient, mixing requires the most heat here at constant pressure with only pressure-volume work.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
     - expected: Mixing enthalpy 1 kJ in this model.
@@ -233,7 +233,7 @@ Thermal properties of solutions require information beyond their composition fra
       - reason: Apply the assigned excess-enthalpy parameter and molar amount.
   - result:
     - conclusion: Mixing enthalpy 0.75 kJ in this model.
-  - interpretation: Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.
+  - interpretation: At a fraction of one quarter, the predicted enthalpy of mixing is three quarters of its value at equal fractions.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
     - expected: Mixing enthalpy 0.75 kJ in this model.
@@ -269,7 +269,7 @@ Thermal properties of solutions require information beyond their composition fra
       - reason: Apply the assigned excess-enthalpy parameter and molar amount.
   - result:
     - conclusion: Mixing enthalpy 0.75 kJ in this model.
-  - interpretation: Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.
+  - interpretation: Exchanging the fractions leaves their product unchanged. The model gives the same enthalpy of mixing at one quarter and three quarters.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
     - expected: Mixing enthalpy 0.75 kJ in this model.
@@ -327,9 +327,9 @@ Thermal properties of solutions require information beyond their composition fra
   - question: Check a pure endpoint
   - setting: A fictional binary-liquid model gives its excess enthalpy as a symmetric composition curve. The sign of an assigned interaction parameter changes whether the mixing ledger absorbs or releases heat.
   - assumptions:
-    - Use exactly the stated case givens: Take n=2 mol, assigned A=−4 kJ/mol and x=1 in the same excess-enthalpy reference.
+    - Use exactly the stated case givens: Use the symmetric excess-enthalpy model with n = 2 mol, A = −4 kJ/mol and composition x = 1.
   - inputs:
-    - description: Take n=2 mol, assigned A=−4 kJ/mol and x=1 in the same excess-enthalpy reference.
+    - description: Use the symmetric excess-enthalpy model with n = 2 mol, A = −4 kJ/mol and composition x = 1.
   - steps:
     - Item:
       - index: 1
@@ -550,7 +550,7 @@ Thermal properties of solutions require information beyond their composition fra
 ## Prompts
 
 - Item:
-  - prompt: Can the same composition pattern represent heat absorbed or released?
+  - prompt: How does the composition of a two-liquid mixture affect its enthalpy of mixing?
   - answer: Thermal properties of solutions require information beyond their composition fractions. A declared excess-enthalpy function illustrates how a mixing contribution can be endothermic, exothermic or zero without changing the composition arithmetic.
 - Item:
   - prompt: What does the stage control change?
@@ -560,13 +560,13 @@ Thermal properties of solutions require information beyond their composition fra
 
 - Item:
   - context: Composition 0.5, interaction parameter 4
-  - mapping: Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.
+  - mapping: At equal fractions, the product of the two fractions reaches its maximum of one quarter. With this positive coefficient, mixing requires the most heat here at constant pressure with only pressure-volume work.
   - limitations: This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.
   - evidence kind: constructed_example
   - example ref: math:example:solution-thermal-properties:case-1
 - Item:
   - context: Composition 0.25, interaction parameter 4
-  - mapping: Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.
+  - mapping: At a fraction of one quarter, the predicted enthalpy of mixing is three quarters of its value at equal fractions.
   - limitations: This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.
   - evidence kind: constructed_example
   - example ref: math:example:solution-thermal-properties:case-2

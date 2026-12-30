@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:hippocampus", "id": "math:concept:hippocampus", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:hippocampus", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "89219195f762d2f6aa96b774f7febdb6534062fe7da829ef7ea9c026a7f25384"}, "purpose": "What does a partial cue reveal about a remembered episode?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "89219195f762d2f6aa96b774f7febdb6534062fe7da829ef7ea9c026a7f25384", "status": "draft", "title": "Hippocampus", "topics": ["mathematics", "computational-neuroscience", "hippocampus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:hippocampus", "id": "math:concept:hippocampus", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:hippocampus", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "412d330e197927cbb6d9cfcb7301ece73ee32dd7569c2ed60cfd511bb3381818"}, "purpose": "What does a partial cue reveal about a remembered episode?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "412d330e197927cbb6d9cfcb7301ece73ee32dd7569c2ed60cfd511bb3381818", "status": "draft", "title": "Hippocampus", "topics": ["mathematics", "computational-neuroscience", "hippocampus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Hippocampus
@@ -209,9 +209,9 @@ The hippocampus is studied in relation to memory and spatial representation. A f
   - question: A shared location
   - setting: A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied.
   - assumptions:
-    - Use exactly the stated case givens: Same entries; harbor cue (1,0,0).
+    - Use exactly the stated case givens: In harbor, rain, music order, A = (1, 1, 0) and B = (1, 0, 1). The harbor cue is (1, 0, 0).
   - inputs:
-    - description: Same entries; harbor cue (1,0,0).
+    - description: In harbor, rain, music order, A = (1, 1, 0) and B = (1, 0, 1). The harbor cue is (1, 0, 0).
   - steps:
     - Item:
       - index: 1
@@ -245,9 +245,9 @@ The hippocampus is studied in relation to memory and spatial representation. A f
   - question: An absent cue
   - setting: A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied.
   - assumptions:
-    - Use exactly the stated case givens: Same entries; cue (0,0,0).
+    - Use exactly the stated case givens: Score the empty cue (0, 0, 0) against entries A = (1, 1, 0) and B = (1, 0, 1).
   - inputs:
-    - description: Same entries; cue (0,0,0).
+    - description: Score the empty cue (0, 0, 0) against entries A = (1, 1, 0) and B = (1, 0, 1).
   - steps:
     - Item:
       - index: 1
@@ -281,9 +281,9 @@ The hippocampus is studied in relation to memory and spatial representation. A f
   - question: Context narrows candidates
   - setting: A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied.
   - assumptions:
-    - Use exactly the stated case givens: Candidate list is A and B; require both harbor and rain.
+    - Use exactly the stated case givens: Entry A has harbor and rain. Entry B has harbor and music. Require both harbor and rain.
   - inputs:
-    - description: Candidate list is A and B; require both harbor and rain.
+    - description: Entry A has harbor and rain. Entry B has harbor and music. Require both harbor and rain.
   - steps:
     - Item:
       - index: 1

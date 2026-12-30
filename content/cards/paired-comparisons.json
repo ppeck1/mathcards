@@ -192,7 +192,7 @@
       "result": {
         "conclusion": "Observed mean change 2; estimated standard error 0.57735."
       },
-      "interpretation": "Zero sample difference variance does not prove the population has no variation; the sample calculation is distinct from a complete inferential claim.",
+      "interpretation": "The changes range from 1 to 3. Pairing lets us estimate the uncertainty in the average change directly from those three differences.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Observed mean change 2; estimated standard error 0.57735."
@@ -237,7 +237,7 @@
       "result": {
         "conclusion": "Observed mean change 2; estimated standard error 0.57735."
       },
-      "interpretation": "Zero sample difference variance does not prove the population has no variation; the sample calculation is distinct from a complete inferential claim.",
+      "interpretation": "Each pair contributes one change. The wider spread of the four changes offsets the larger sample size, giving the same standard error as in the three-pair example.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Observed mean change 2; estimated standard error 0.57735."
@@ -640,14 +640,14 @@
   "applications": [
     {
       "context": "Within-unit changes 2,3,1",
-      "mapping": "Zero sample difference variance does not prove the population has no variation; the sample calculation is distinct from a complete inferential claim.",
+      "mapping": "The changes range from 1 to 3. Pairing lets us estimate the uncertainty in the average change directly from those three differences.",
       "limitations": "Pairing does not remove time trends, order effects, confounding or measurement error. No causal treatment effect or p value is established by these summaries.",
       "evidence_kind": "constructed_example",
       "example_ref": "math:example:paired-comparisons:case-1"
     },
     {
       "context": "Within-unit changes 1,1,3,3",
-      "mapping": "Zero sample difference variance does not prove the population has no variation; the sample calculation is distinct from a complete inferential claim.",
+      "mapping": "Each pair contributes one change. The wider spread of the four changes offsets the larger sample size, giving the same standard error as in the three-pair example.",
       "limitations": "Pairing does not remove time trends, order effects, confounding or measurement error. No causal treatment effect or p value is established by these summaries.",
       "evidence_kind": "constructed_example",
       "example_ref": "math:example:paired-comparisons:case-2"

@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-24T21:10:37.344Z",
+  "artifact": "a849144c41a9cfc40d7279c8da37114dde6ea242981fc352090aa0556c2e52dc",
+  "scope": "Fresh isolated Chrome, local preview, synthetic settings and native browser controls. Native pointer-capture loss is induced through the DOM API; no physical-device or screen-reader speech claim.",
+  "checks": [
+    {
+      "name": "Story: reduced motion pauses math and view",
+      "pass": true
+    },
+    {
+      "name": "Story: reduced-motion pause clears application RAFs",
+      "pass": true
+    },
+    {
+      "name": "Story: preference reversal does not restart playback",
+      "pass": true
+    },
+    {
+      "name": "story sphere-measurement: route-away freezes the removed controller",
+      "pass": true
+    },
+    {
+      "name": "story sphere-measurement: route-away cancels application RAFs",
+      "pass": true
+    },
+    {
+      "name": "Chaos lab: replay pauses when motion preference changes",
+      "pass": true
+    },
+    {
+      "name": "Chaos lab: pause preserves starts and growth rule",
+      "pass": true
+    },
+    {
+      "name": "Chaos lab: two explicit generation steps use committed values",
+      "pass": true
+    },
+    {
+      "name": "lab chaos-theory: route-away freezes the removed controller",
+      "pass": true
+    },
+    {
+      "name": "lab chaos-theory: route-away cancels application RAFs",
+      "pass": true
+    },
+    {
+      "name": "Chaos story: explicit replay under reduced motion uses final state",
+      "pass": true
+    },
+    {
+      "name": "Chaos story: replay preserves starts and rule",
+      "pass": true
+    },
+    {
+      "name": "Fractal: magnification reaches target without changing refinement",
+      "pass": true
+    },
+    {
+      "name": "Fractal: disabled plus transfers focus to its zoom slider",
+      "pass": true
+    },
+    {
+      "name": "Fractal: refinement preserves magnification",
+      "pass": true
+    },
+    {
+      "name": "Fractal: resetting camera preserves mathematical refinement",
+      "pass": true
+    },
+    {
+      "name": "lab fractal-geometry: route-away freezes the removed controller",
+      "pass": true
+    },
+    {
+      "name": "lab fractal-geometry: route-away cancels application RAFs",
+      "pass": true
+    },
+    {
+      "name": "Atlas: camera settles and selected region survives reduced motion",
+      "pass": true
+    },
+    {
+      "name": "Atlas: keyboard pan retains focus",
+      "pass": true
+    },
+    {
+      "name": "Atlas: reduced-motion keyboard pan leaves no RAF",
+      "pass": true
+    },
+    {
+      "name": "SVG pointer: native loss was actually exercised",
+      "pass": true
+    },
+    {
+      "name": "SVG pointer: lost capture clears dragging",
+      "pass": false
+    },
+    {
+      "name": "SVG pointer: hover after outside release cannot edit inputs",
+      "pass": false
+    },
+    {
+      "name": "No application runtime errors",
+      "pass": true
+    },
+    {
+      "name": "No local asset delivery failures",
+      "pass": true
+    }
+  ],
+  "details": [
+    {
+      "case": "lost-capture hover",
+      "cap": [
+        1
+      ],
+      "pointerBefore": {
+        "p": {
+          "servings": 6.5,
+          "amount": 300,
+          "baseServings": 4
+        },
+        "v": {
+          "view": "geometry",
+          "camera": 0.65,
+          "baseline": null,
+          "inspector": null
+        },
+        "frames": 0
+      },
+      "pointerAfter": {
+        "p": {
+          "servings": 7.241551751605535,
+          "amount": 300,
+          "baseServings": 4
+        },
+        "v": {
+          "view": "geometry",
+          "camera": 0.65,
+          "baseline": null,
+          "inspector": null
+        },
+        "frames": 0
+      },
+      "dragging": "servings",
+      "events": [
+        {
+          "type": "lostpointercapture",
+          "pointerId": 1
+        }
+      ]
+    },
+    {
+      "case": "native blur/visibility observation",
+      "events": []
+    }
+  ],
+  "errors": [],
+  "network": []
+}

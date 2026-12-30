@@ -36,11 +36,14 @@ def json_text(value):
 
 def script(name, value):
     payload = json.dumps(value, ensure_ascii=False, separators=(',', ':'))
+    # Keep large authoring records as data so startup need not compile
+    # thousands of nested JavaScript object literals.
+    payload = json.dumps(payload, ensure_ascii=False)
     for char, escaped in [('&', '\\u0026'), ('<', '\\u003c'), ('>', '\\u003e'),
                           ('\u2028', '\\u2028'), ('\u2029', '\\u2029')]:
         payload = payload.replace(char, escaped)
     return ('/* Generated from offline local-completion authoring records. */\n'
-            '(function(root){\n\'use strict\';\nconst data=' + payload + ';\n'
+            '(function(root){\n\'use strict\';\nconst data=JSON.parse(' + payload + ');\n'
             "if(typeof module==='object'&&module.exports)module.exports=data;\n"
             'root.' + name + '=data;\n})(typeof globalThis!==\'undefined\'?globalThis:this);\n')
 
@@ -89,7 +92,7 @@ def card(r, known):
     for i, e in enumerate(r['examples'], 1):
         examples.append({
             'id': f'math:example:{slug}:case-{i}', 'title': e['title'],
-            'role': 'original_guided_example', 'question': e['title'], 'setting': r['setting'],
+            'role': 'original_guided_example', 'question': e.get('question', e['title']), 'setting': r['setting'],
             'assumptions': ['Use exactly the stated case givens: '+e['inputs']], 'inputs': {'description': e['inputs']},
             'steps': [dict(index=j, **step) for j, step in enumerate(e['steps'], 1)],
             'result': {'conclusion': e['result']}, 'interpretation': e['interpretation'],

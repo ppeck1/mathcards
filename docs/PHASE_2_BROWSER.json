@@ -1,0 +1,860 @@
+{
+  "date": "2026-12-28T13:38:46.567Z",
+  "browser": "159.0.8154.113",
+  "scope": "Local isolated Chromium with synthetic settings. Viewports are CSS pixels. Physical devices, Safari and speech output remain unverified.",
+  "artifacts": {
+    "web": "17c191b123c82315f5f5c6d615d827c38ea1849f319af54ab48e1bd62997087e",
+    "offline": "2c3ee4f464b72d8ca8235273d48775d2ce9cdf233e7bc0a46e1a7732536908cf",
+    "canonical": "62885f294ea03461db433fb2ce017e93b2a6915c7e03e3e2e86a25cee8075723"
+  },
+  "measure": "Computed SVG font size multiplied by the length of the transformed vertical unit vector. Hidden and empty labels excluded. Per-lesson sizes are rounded to 0.01 px.",
+  "checks": 40,
+  "passed": true,
+  "startupBudgetMs": 1500,
+  "startup": [
+    {
+      "route": "#explore",
+      "trial": 1,
+      "framesMs": 785
+    },
+    {
+      "route": "#explore",
+      "trial": 2,
+      "framesMs": 784.8
+    },
+    {
+      "route": "#explore",
+      "trial": 3,
+      "framesMs": 856.1
+    },
+    {
+      "route": "#card/ratio-scale",
+      "trial": 1,
+      "framesMs": 919.5
+    },
+    {
+      "route": "#card/ratio-scale",
+      "trial": 2,
+      "framesMs": 870.7
+    },
+    {
+      "route": "#card/ratio-scale",
+      "trial": 3,
+      "framesMs": 904
+    },
+    {
+      "route": "#workbench",
+      "trial": 1,
+      "framesMs": 905.9
+    },
+    {
+      "route": "#workbench",
+      "trial": 2,
+      "framesMs": 908.6
+    },
+    {
+      "route": "#workbench",
+      "trial": 3,
+      "framesMs": 908.8
+    }
+  ],
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "outsideRequests": [],
+  "priorAttempt": {
+    "web": "187f27311eae04a84f0b28e6277e159aa1a0a71088d6af7c1f2cdee2084f6df3",
+    "failed": "Page overflow in narrow desktop viewports. Long unbroken equations in prose were subsequently wrapped.",
+    "slugs": [
+      "directional-derivative",
+      "tangent-plane",
+      "chain-rule",
+      "resonance",
+      "signed-accumulation"
+    ],
+    "framesMs": [
+      775,
+      757.2,
+      757.2,
+      797.3,
+      798.2,
+      771,
+      888.4,
+      895.2,
+      906.1
+    ]
+  },
+  "sweep": [
+    {
+      "width": 320,
+      "openingRoutes": 367,
+      "openingLabelsUnder8": 0,
+      "openingLabelsUnder10": 104,
+      "compactLessons": 32,
+      "compactStates": 202,
+      "compactLabels": 1689,
+      "compactMinimumPx": 12.6,
+      "issues": []
+    },
+    {
+      "width": 375,
+      "openingRoutes": 32,
+      "openingLabelsUnder8": 0,
+      "openingLabelsUnder10": 0,
+      "compactLessons": 32,
+      "compactStates": 202,
+      "compactLabels": 1689,
+      "compactMinimumPx": 14.77,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "openingRoutes": 367,
+      "openingLabelsUnder8": 0,
+      "openingLabelsUnder10": 0,
+      "compactLessons": 32,
+      "compactStates": 202,
+      "compactLabels": 1689,
+      "compactMinimumPx": 15.36,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "openingRoutes": 32,
+      "openingLabelsUnder8": 0,
+      "openingLabelsUnder10": 0,
+      "compactLessons": 32,
+      "compactStates": 202,
+      "compactLabels": 1689,
+      "compactMinimumPx": 16.93,
+      "issues": []
+    }
+  ],
+  "phoneRoundTrip": {
+    "widths": [
+      390,
+      1366,
+      390
+    ],
+    "sameReadingsAndControls": 32,
+    "errors": [],
+    "notes": [
+      {
+        "slug": "ratio-scale",
+        "saved": {
+          "params": [
+            [
+              "servings",
+              "5.95"
+            ]
+          ],
+          "result": "446.25 g",
+          "zoom": null,
+          "comparison": false,
+          "trace": false,
+          "cursor": "0"
+        },
+        "reopenedIdentically": true
+      },
+      {
+        "slug": "chaos-theory",
+        "saved": {
+          "params": [
+            [
+              "generation",
+              "17"
+            ],
+            [
+              "seed",
+              "0.451"
+            ],
+            [
+              "delta",
+              "0.00450055"
+            ]
+          ],
+          "result": "0.025506 of capacity",
+          "zoom": null,
+          "comparison": false,
+          "trace": true,
+          "cursor": "0"
+        },
+        "reopenedIdentically": true
+      },
+      {
+        "slug": "fractal-geometry",
+        "saved": {
+          "params": [
+            [
+              "depth",
+              "5"
+            ]
+          ],
+          "result": "12.642 m",
+          "zoom": "9",
+          "comparison": true,
+          "trace": false,
+          "cursor": "0"
+        },
+        "reopenedIdentically": true
+      }
+    ],
+    "offline320": {
+      "checked": 32,
+      "problems": [],
+      "failures": []
+    }
+  },
+  "lessons": [
+    {
+      "slug": "ratio-scale",
+      "learningPath": true,
+      "before390": {
+        "labels": 11,
+        "under8": 8,
+        "under10": 9,
+        "minimum": 4.62
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.88,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "linear-model",
+      "learningPath": true,
+      "before390": {
+        "labels": 15,
+        "under8": 12,
+        "under10": 15,
+        "minimum": 4.62
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.87,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "exponential-change",
+      "learningPath": true,
+      "before390": {
+        "labels": 13,
+        "under8": 10,
+        "under10": 11,
+        "minimum": 4.62
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.87,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "real-logarithm",
+      "learningPath": true,
+      "before390": {
+        "labels": 11,
+        "under8": 8,
+        "under10": 9,
+        "minimum": 4.62
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.87,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "function",
+      "learningPath": true,
+      "before390": {
+        "labels": 12,
+        "under8": 3,
+        "under10": 3,
+        "minimum": 6.93
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.87,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "function-composition",
+      "learningPath": true,
+      "before390": {
+        "labels": 12,
+        "under8": 9,
+        "under10": 10,
+        "minimum": 5.08
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.88,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "derivative",
+      "learningPath": true,
+      "before390": {
+        "labels": 19,
+        "under8": 16,
+        "under10": 16,
+        "minimum": 5.08
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.88,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "pythagorean-theorem",
+      "learningPath": true,
+      "before390": {
+        "labels": 12,
+        "under8": 7,
+        "under10": 9,
+        "minimum": 4.62
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "bayes-theorem",
+      "learningPath": true,
+      "before390": {
+        "labels": 13,
+        "under8": 12,
+        "under10": 12,
+        "minimum": 5.08
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "vector",
+      "learningPath": true,
+      "before390": {
+        "labels": 18,
+        "under8": 13,
+        "under10": 13,
+        "minimum": 5.08
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "linear-combination",
+      "learningPath": true,
+      "before390": {
+        "labels": 19,
+        "under8": 13,
+        "under10": 13,
+        "minimum": 5.08
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "matrix-linear-map",
+      "learningPath": true,
+      "before390": {
+        "labels": 17,
+        "under8": 10,
+        "under10": 10,
+        "minimum": 5.08
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "determinant",
+      "learningPath": true,
+      "before390": {
+        "labels": 17,
+        "under8": 10,
+        "under10": 11,
+        "minimum": 5.08
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "set",
+      "learningPath": true,
+      "before390": {
+        "labels": 30,
+        "under8": 23,
+        "under10": 28,
+        "minimum": 5.54
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "basis",
+      "learningPath": false,
+      "before390": {
+        "labels": 20,
+        "under8": 14,
+        "under10": 14,
+        "minimum": 5.08
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "chain-rule",
+      "learningPath": false,
+      "before390": {
+        "labels": 25,
+        "under8": 15,
+        "under10": 17,
+        "minimum": 5.08
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "chaos-theory",
+      "learningPath": false,
+      "before390": {
+        "labels": 25,
+        "under8": 21,
+        "under10": 21,
+        "minimum": 4.62
+      },
+      "after390": 15.36,
+      "minima": {
+        "320": 12.6,
+        "375": 14.77,
+        "390": 15.36,
+        "430": 16.93
+      }
+    },
+    {
+      "slug": "complex-multiplication",
+      "learningPath": false,
+      "before390": {
+        "labels": 25,
+        "under8": 23,
+        "under10": 24,
+        "minimum": 4.16
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "computational-complexity",
+      "learningPath": false,
+      "before390": {
+        "labels": 52,
+        "under8": 46,
+        "under10": 47,
+        "minimum": 3.69
+      },
+      "after390": 15.36,
+      "minima": {
+        "320": 12.6,
+        "375": 14.77,
+        "390": 15.36,
+        "430": 16.93
+      }
+    },
+    {
+      "slug": "exponentiation",
+      "learningPath": false,
+      "before390": {
+        "labels": 12,
+        "under8": 2,
+        "under10": 7,
+        "minimum": 6.93
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.87,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "fractal-geometry",
+      "learningPath": false,
+      "before390": {
+        "labels": 10,
+        "under8": 9,
+        "under10": 9,
+        "minimum": 4.62
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "graph-theory",
+      "learningPath": false,
+      "before390": {
+        "labels": 18,
+        "under8": 17,
+        "under10": 17,
+        "minimum": 4.62
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "inner-product",
+      "learningPath": false,
+      "before390": {
+        "labels": 19,
+        "under8": 12,
+        "under10": 13,
+        "minimum": 5.08
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "integral-accumulation",
+      "learningPath": false,
+      "before390": {
+        "labels": 25,
+        "under8": 21,
+        "under10": 23,
+        "minimum": 4.16
+      },
+      "after390": 15.36,
+      "minima": {
+        "320": 12.6,
+        "375": 14.77,
+        "390": 15.36,
+        "430": 16.93
+      }
+    },
+    {
+      "slug": "limit",
+      "learningPath": false,
+      "before390": {
+        "labels": 11,
+        "under8": 2,
+        "under10": 3,
+        "minimum": 6.93
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.87,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "matrix-product",
+      "learningPath": false,
+      "before390": {
+        "labels": 19,
+        "under8": 12,
+        "under10": 12,
+        "minimum": 5.08
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "probability",
+      "learningPath": false,
+      "before390": {
+        "labels": 25,
+        "under8": 25,
+        "under10": 25,
+        "minimum": 4.62
+      },
+      "after390": 15.36,
+      "minima": {
+        "320": 12.6,
+        "375": 14.77,
+        "390": 15.36,
+        "430": 16.93
+      }
+    },
+    {
+      "slug": "quadratic-optimization",
+      "learningPath": false,
+      "before390": {
+        "labels": 17,
+        "under8": 17,
+        "under10": 17,
+        "minimum": 4.16
+      },
+      "after390": 15.36,
+      "minima": {
+        "320": 12.6,
+        "375": 14.77,
+        "390": 15.36,
+        "430": 16.93
+      }
+    },
+    {
+      "slug": "resonance",
+      "learningPath": false,
+      "before390": {
+        "labels": 21,
+        "under8": 20,
+        "under10": 20,
+        "minimum": 4.62
+      },
+      "after390": 15.36,
+      "minima": {
+        "320": 12.6,
+        "375": 14.77,
+        "390": 15.36,
+        "430": 16.93
+      }
+    },
+    {
+      "slug": "signed-accumulation",
+      "learningPath": false,
+      "before390": {
+        "labels": 15,
+        "under8": 2,
+        "under10": 11,
+        "minimum": 6.93
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.88,
+        "390": 17.55,
+        "430": 19.35
+      }
+    },
+    {
+      "slug": "vector-rotation",
+      "learningPath": false,
+      "before390": {
+        "labels": 24,
+        "under8": 21,
+        "under10": 21,
+        "minimum": 4.16
+      },
+      "after390": 16.45,
+      "minima": {
+        "320": 13.5,
+        "375": 15.82,
+        "390": 16.45,
+        "430": 18.14
+      }
+    },
+    {
+      "slug": "wave-interference",
+      "learningPath": false,
+      "before390": {
+        "labels": 15,
+        "under8": 15,
+        "under10": 15,
+        "minimum": 4.62
+      },
+      "after390": 17.55,
+      "minima": {
+        "320": 14.4,
+        "375": 16.88,
+        "390": 17.55,
+        "430": 19.35
+      }
+    }
+  ],
+  "otherLessonsAt320": [
+    {
+      "slug": "artificial-neuron",
+      "min": 9.6,
+      "under10": 3
+    },
+    {
+      "slug": "boltzmann-populations",
+      "min": 9.6,
+      "under10": 5
+    },
+    {
+      "slug": "chi-square-association",
+      "min": 9.6,
+      "under10": 1
+    },
+    {
+      "slug": "conditional-probability",
+      "min": 9.6,
+      "under10": 2
+    },
+    {
+      "slug": "countability",
+      "min": 8.8,
+      "under10": 26
+    },
+    {
+      "slug": "entropy",
+      "min": 8.8,
+      "under10": 3
+    },
+    {
+      "slug": "expected-value",
+      "min": 8.8,
+      "under10": 5
+    },
+    {
+      "slug": "factorial-interaction",
+      "min": 9.6,
+      "under10": 1
+    },
+    {
+      "slug": "finite-state-machine",
+      "min": 9.6,
+      "under10": 3
+    },
+    {
+      "slug": "hebbian-learning",
+      "min": 9.6,
+      "under10": 3
+    },
+    {
+      "slug": "ideal-mixing-entropy",
+      "min": 9.6,
+      "under10": 4
+    },
+    {
+      "slug": "inference",
+      "min": 9.6,
+      "under10": 1
+    },
+    {
+      "slug": "joint-distribution",
+      "min": 8.8,
+      "under10": 8
+    },
+    {
+      "slug": "open-set",
+      "min": 9.6,
+      "under10": 10
+    },
+    {
+      "slug": "probability-distribution",
+      "min": 8.8,
+      "under10": 3
+    },
+    {
+      "slug": "quantifier-scope",
+      "min": 8.8,
+      "under10": 3
+    },
+    {
+      "slug": "quantifier",
+      "min": 9.6,
+      "under10": 2
+    },
+    {
+      "slug": "relation",
+      "min": 9.6,
+      "under10": 1
+    },
+    {
+      "slug": "stability",
+      "min": 9.6,
+      "under10": 11
+    },
+    {
+      "slug": "torque",
+      "min": 9.6,
+      "under10": 2
+    },
+    {
+      "slug": "variance",
+      "min": 8.8,
+      "under10": 7
+    }
+  ]
+}

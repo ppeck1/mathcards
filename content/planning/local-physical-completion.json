@@ -787,7 +787,7 @@
       "domain": "design",
       "question": "What does a grand mean weigh when group sizes differ?",
       "meaning": "An unbalanced design has unequal numbers of observations in its treatment combinations or groups. Even a grand mean then depends on the intended weighting: weighting each observation equally generally differs from weighting each group equally.",
-      "setting": "A fictional delivery log has different numbers of records from two depots. Their depot means are known, and a combined observation mean is needed.",
+      "setting": "Two depots report their average delivery times and the number of deliveries. Compare the average across all deliveries with the average across the two depots.",
       "formal": "\\bar y=\\frac{\\sum_g n_g\\bar y_g}{\\sum_g n_g}",
       "symbols": [
         {
@@ -1739,9 +1739,9 @@
       "id": "statistical-quality-control",
       "title": "Statistical quality control",
       "domain": "statistics",
-      "question": "When does a running average depart from a stable reference model?",
+      "question": "When does a subgroup mean fall outside the control limits for a stable process?",
       "meaning": "A control chart compares a process summary against limits derived from a declared stable model. For independent normal measurements with known mean and standard deviation, a subgroup mean has standard error σ/√n, making its limits depend on subgroup size.",
-      "setting": "A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.",
+      "setting": "A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.",
       "formal": "\\mathrm{LCL}=\\mu-3\\sigma/\\sqrt n,\\qquad \\mathrm{UCL}=\\mu+3\\sigma/\\sqrt n",
       "symbols": [
         {
@@ -2936,7 +2936,7 @@
       "domain": "thermodynamics",
       "question": "How can a mixture describe composition without confusing mass and moles?",
       "meaning": "A solution is a homogeneous phase containing more than one component. Mole fractions describe its composition by counting chemical amounts relative to the total; they are neither mass fractions nor, by themselves, activities. Pure-component endpoints can be used as composition limits.",
-      "setting": "A hypothetical two-component liquid ledger counts moles of A and B, then gives each a proportional share of a composition bar.",
+      "setting": "A mixture contains two liquids. Use their amounts in moles to find each liquid’s share of the total. Compare equal amounts in moles with equal masses.",
       "formal": "x_A=\\frac{n_A}{n_A+n_B},\\qquad x_B=1-x_A",
       "symbols": [
         {
@@ -3120,7 +3120,7 @@
       "domain": "thermodynamics",
       "question": "What makes an ideal mixture favor mixing?",
       "meaning": "An ideal solution assigns each component activity equal to its mole fraction under the pure-component standard-state convention. Its Gibbs energy of mixing has a logarithmic composition form; this ideal model has no enthalpy of mixing when that ideality is maintained over the temperature range.",
-      "setting": "Two hypothetical liquids form a one-mole ideal solution. The composition bar feeds the logarithmic mixing terms, whose sum becomes the free-energy change.",
+      "setting": "Two liquids can stay separate or form an ideal solution. Compare the free energy of mixing at different compositions, including a pure liquid and an equal mixture.",
       "formal": "\\mu_i=\\mu_i^*+RT\\ln x_i,\\qquad \\Delta G_{\\mathrm{mix}}=nRT\\sum_i x_i\\ln x_i",
       "symbols": [
         {
@@ -3645,7 +3645,7 @@
         },
         {
           "title": "Recover a coefficient from zero potential shift",
-          "inputs": "Same standard-state convention, positive x=0.2 and supplied μ−μ°=0 at fixed positive RT.",
+          "inputs": "Use the mole-fraction standard state with x = 0.2, μ − μ° = 0 and fixed positive RT.",
           "steps": [
             {
               "expression": "\\ln a=0\\ \\Rightarrow\\ a=1",
@@ -3792,7 +3792,7 @@
       "examples": [
         {
           "title": "Composition 0.1, activity 0.1",
-          "inputs": "Same mole-fraction standard-state convention throughout; supplied x=0.1, a=0.1, RT=2.5 kJ/mol.",
+          "inputs": "Use a mole-fraction standard state with x = 0.1, a = 0.1 and RT = 2.5 kJ/mol.",
           "steps": [
             {
               "expression": "\\gamma=0.1/0.1=1",
@@ -3808,7 +3808,7 @@
         },
         {
           "title": "Composition 0.1, activity 0.2",
-          "inputs": "Same mole-fraction standard-state convention throughout; supplied x=0.1, a=0.2, RT=2.5 kJ/mol.",
+          "inputs": "Use a mole-fraction standard state with x = 0.1, a = 0.2 and RT = 2.5 kJ/mol.",
           "steps": [
             {
               "expression": "\\gamma=0.2/0.1=2",
@@ -3824,7 +3824,7 @@
         },
         {
           "title": "Composition 0.2, activity 0.1",
-          "inputs": "Same mole-fraction standard-state convention throughout; supplied x=0.2, a=0.1, RT=2.5 kJ/mol.",
+          "inputs": "Use a mole-fraction standard state with x = 0.2, a = 0.1 and RT = 2.5 kJ/mol.",
           "steps": [
             {
               "expression": "\\gamma=0.1/0.2=0.5",
@@ -4695,7 +4695,7 @@
       "id": "solution-thermal-properties",
       "title": "Solution thermal properties",
       "domain": "thermodynamics",
-      "question": "Can the same composition pattern represent heat absorbed or released?",
+      "question": "How does the composition of a two-liquid mixture affect its enthalpy of mixing?",
       "meaning": "Thermal properties of solutions require information beyond their composition fractions. A declared excess-enthalpy function illustrates how a mixing contribution can be endothermic, exothermic or zero without changing the composition arithmetic.",
       "setting": "A fictional binary-liquid model gives its excess enthalpy as a symmetric composition curve. The sign of an assigned interaction parameter changes whether the mixing ledger absorbs or releases heat.",
       "formal": "H^E=A\\cdot n\\cdot x\\cdot(1-x)",
@@ -4785,7 +4785,7 @@
             }
           ],
           "result": "Mixing enthalpy 1 kJ in this model.",
-          "interpretation": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work."
+          "interpretation": "At equal fractions, the product of the two fractions reaches its maximum of one quarter. With this positive coefficient, mixing requires the most heat here at constant pressure with only pressure-volume work."
         },
         {
           "title": "Composition 0.25, interaction parameter 4",
@@ -4801,7 +4801,7 @@
             }
           ],
           "result": "Mixing enthalpy 0.75 kJ in this model.",
-          "interpretation": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work."
+          "interpretation": "At a fraction of one quarter, the predicted enthalpy of mixing is three quarters of its value at equal fractions."
         },
         {
           "title": "Composition 0.75, interaction parameter 4",
@@ -4817,7 +4817,7 @@
             }
           ],
           "result": "Mixing enthalpy 0.75 kJ in this model.",
-          "interpretation": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work."
+          "interpretation": "Exchanging the fractions leaves their product unchanged. The model gives the same enthalpy of mixing at one quarter and three quarters."
         },
         {
           "title": "Infer the enthalpy parameter",
@@ -4837,7 +4837,7 @@
         },
         {
           "title": "Check a pure endpoint",
-          "inputs": "Take n=2 mol, assigned A=−4 kJ/mol and x=1 in the same excess-enthalpy reference.",
+          "inputs": "Use the symmetric excess-enthalpy model with n = 2 mol, A = −4 kJ/mol and composition x = 1.",
           "steps": [
             {
               "expression": "x\\cdot(1-x)=1(0)=0",
@@ -5032,7 +5032,7 @@
         },
         {
           "title": "A warmer phase comparison",
-          "inputs": "Use the same hypothetical Tm=300 K and ΔHfus=6 kJ/mol at T=330 K.",
+          "inputs": "Use a melting temperature of 300 K and a molar fusion enthalpy of 6 kJ/mol. Compare the phases at 330 K.",
           "steps": [
             {
               "expression": "1-330/300=-0.1",
@@ -5082,7 +5082,7 @@
       "domain": "thermodynamics",
       "question": "Why can reversing a weak driving force still produce entropy?",
       "meaning": "Close to equilibrium, a simple dissipative channel can be approximated by flux proportional to its thermodynamic driving force. With conjugate variables and a positive response coefficient, their product gives a nonnegative entropy-production rate. The linear law is a local model.",
-      "setting": "A fictional transport channel uses explicitly normalized conjugate variables so the reader can reverse its small drive and see flux reverse while dissipation stays positive.",
+      "setting": "A transport channel carries a flux proportional to a small driving force. Compare the signs of the force and flux, then check the sign of their product in each case.",
       "formal": "J=LX,\\qquad \\sigma=JX=LX^2\\geq0\\quad(L\\geq0)",
       "symbols": [
         {
@@ -6244,7 +6244,7 @@
       "domain": "thermodynamics",
       "question": "Why can two different temperature powers contribute to the same heat capacity?",
       "meaning": "Low-temperature behavior depends on which excitations remain thermally accessible. A common idealized metal model combines a linear electronic term with a cubic lattice term; the coefficients and valid range are material dependent, so the model is not universal.",
-      "setting": "A hypothetical metal is assigned two low-temperature heat-capacity coefficients. Two contribution bands combine into the total molar heat capacity.",
+      "setting": "A model metal has two contributions to its molar heat capacity. One grows with temperature and the other with its cube. Compare them at different temperatures and find where they are equal.",
       "formal": "C_{p,m}=\\gamma T+\\beta T^3",
       "symbols": [
         {
@@ -6952,7 +6952,7 @@
             }
           ],
           "result": "Excited-state probability ≈0.5; U≈0.5ε.",
-          "interpretation": "The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy."
+          "interpretation": "Both levels are equally likely in this limit. The mean energy is halfway between 0 and ε."
         },
         {
           "title": "Thermal energy ratio βε=0.5",
@@ -6968,7 +6968,7 @@
             }
           ],
           "result": "Excited-state probability ≈0.377541; U≈0.377541ε.",
-          "interpretation": "The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy."
+          "interpretation": "The upper level is occupied about 38% of the time in this model. Its energy ε contributes that fraction of ε to the mean."
         },
         {
           "title": "Thermal energy ratio βε=1",
@@ -6984,7 +6984,7 @@
             }
           ],
           "result": "Excited-state probability ≈0.268941; U≈0.268941ε.",
-          "interpretation": "The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy."
+          "interpretation": "Increasing the ratio from 0.5 to 1 makes the upper level less likely, lowering the mean energy from about 0.378ε to 0.269ε."
         },
         {
           "title": "Recover the thermal energy ratio",
@@ -7623,7 +7623,7 @@
       "id": "flow-processes",
       "title": "Flow processes",
       "domain": "physics",
-      "question": "Why does energy carried by a flowing stream use enthalpy?",
+      "question": "How do heat, shaft work and speed changes affect a steady stream’s outlet enthalpy?",
       "meaning": "A steady-flow energy balance accounts for energy transported by mass as well as heat and shaft work. Flow work combines with internal energy into enthalpy; neglecting kinetic and potential changes gives a compact per-unit-mass one-inlet/one-outlet relation.",
       "setting": "A fictional steady stream ledger records its inlet specific enthalpy and signed heat and shaft-work transfers. The reader follows those transfers to the outlet value.",
       "formal": "h_{\\mathrm{out}}-h_{\\mathrm{in}}=q-w_s",
@@ -7709,7 +7709,7 @@
             }
           ],
           "result": "Outlet specific enthalpy 90 kJ/kg.",
-          "interpretation": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred."
+          "interpretation": "The stream delivers 30 kJ/kg of work and gains 20 kJ/kg of heat. Its enthalpy falls by the difference of 10 kJ/kg."
         },
         {
           "title": "Heat 0, outward shaft work 25 kJ/kg",
@@ -7725,7 +7725,7 @@
             }
           ],
           "result": "Outlet specific enthalpy 75 kJ/kg.",
-          "interpretation": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred."
+          "interpretation": "With no heat entering, the 25 kJ/kg delivered as shaft work comes entirely from the drop in enthalpy."
         },
         {
           "title": "Heat 10, outward shaft work 0 kJ/kg",
@@ -7741,7 +7741,7 @@
             }
           ],
           "result": "Outlet specific enthalpy 110 kJ/kg.",
-          "interpretation": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred."
+          "interpretation": "The stream does no shaft work. All 10 kJ/kg of added heat goes into the increase in enthalpy."
         },
         {
           "title": "Recover required heat transfer",

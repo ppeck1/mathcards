@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:statistical-quality-control", "id": "math:concept:statistical-quality-control", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:statistical-quality-control", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "cc3af438e246ed0a1b5c95be8218368df9aa827f6cee369621705cc7378c6fcc"}, "purpose": "When does a running average depart from a stable reference model?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "cc3af438e246ed0a1b5c95be8218368df9aa827f6cee369621705cc7378c6fcc", "status": "draft", "title": "Statistical quality control", "topics": ["mathematics", "statistics", "statistical quality control"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:statistical-quality-control", "id": "math:concept:statistical-quality-control", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:statistical-quality-control", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "472b4d8fa0e5b8b606f75c210782befd8bef313643bd879a2f0c4fb2133ba622"}, "purpose": "When does a subgroup mean fall outside the control limits for a stable process?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "472b4d8fa0e5b8b606f75c210782befd8bef313643bd879a2f0c4fb2133ba622", "status": "draft", "title": "Statistical quality control", "topics": ["mathematics", "statistics", "statistical quality control"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Statistical quality control
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:statistical-quality-control; revision 0.1.0-draft. Setting: A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions. Expression: $\mathrm{LCL}=\mu-3\sigma/\sqrt n,\qquad \mathrm{UCL}=\mu+3\sigma/\sqrt n$. Conditions required for a defined value (a case may test their violation): The numerical illustration assumes independent normal observations and known stable reference parameters. Subgroups and reference parameters are specified before examining the plotted result. Estimated parameters, serial dependence and nonnormal data need an appropriate chart model. Scope: These introductory limits are not a full quality-control procedure, a process-capability estimate, or evidence that an inside point guarantees acceptable quality.
+Definition unit math:concept:statistical-quality-control; revision 0.1.0-draft. Setting: A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model. Expression: $\mathrm{LCL}=\mu-3\sigma/\sqrt n,\qquad \mathrm{UCL}=\mu+3\sigma/\sqrt n$. Conditions required for a defined value (a case may test their violation): The numerical illustration assumes independent normal observations and known stable reference parameters. Subgroups and reference parameters are specified before examining the plotted result. Estimated parameters, serial dependence and nonnormal data need an appropriate chart model. Scope: These introductory limits are not a full quality-control procedure, a process-capability estimate, or evidence that an inside point guarantees acceptable quality.
 
 ## Schema Version
 
@@ -66,7 +66,7 @@ Local author-derived definitions, scenarios and examples. The user-supplied inve
 
 ## Purpose
 
-When does a running average depart from a stable reference model?
+When does a subgroup mean fall outside the control limits for a stable process?
 
 ## Meaning
 
@@ -84,7 +84,7 @@ A control chart compares a process summary against limits derived from a declare
 
 ## Definition
 
-- setting: A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.
+- setting: A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.
 - formal latex: \mathrm{LCL}=\mu-3\sigma/\sqrt n,\qquad \mathrm{UCL}=\mu+3\sigma/\sqrt n
 - signature:
   - \mu: known stable reference mean
@@ -206,7 +206,7 @@ A control chart compares a process summary against limits derived from a declare
   - title: Mean of 1 items
   - role: original_guided_example
   - question: Mean of 1 items
-  - setting: A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.
+  - setting: A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.
   - assumptions:
     - Use exactly the stated case givens: Known stable reference μ=100 units, individual σ=6 units; independent normal observations; subgroup size 1, observed mean 110.
   - inputs:
@@ -242,7 +242,7 @@ A control chart compares a process summary against limits derived from a declare
   - title: Mean of 4 items
   - role: original_guided_example
   - question: Mean of 4 items
-  - setting: A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.
+  - setting: A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.
   - assumptions:
     - Use exactly the stated case givens: Known stable reference μ=100 units, individual σ=6 units; independent normal observations; subgroup size 4, observed mean 111.
   - inputs:
@@ -278,7 +278,7 @@ A control chart compares a process summary against limits derived from a declare
   - title: Mean of 9 items
   - role: original_guided_example
   - question: Mean of 9 items
-  - setting: A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.
+  - setting: A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.
   - assumptions:
     - Use exactly the stated case givens: Known stable reference μ=100 units, individual σ=6 units; independent normal observations; subgroup size 9, observed mean 95.
   - inputs:
@@ -314,7 +314,7 @@ A control chart compares a process summary against limits derived from a declare
   - title: Choose subgroup size from a limit width
   - role: original_guided_example
   - question: Choose subgroup size from a limit width
-  - setting: A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.
+  - setting: A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.
   - assumptions:
     - Use exactly the stated case givens: Known independent normal reference μ=100, σ=6; require three-standard-error half-width 3 units.
   - inputs:
@@ -350,7 +350,7 @@ A control chart compares a process summary against limits derived from a declare
   - title: Perfect dependence breaks √n scaling
   - role: original_guided_example
   - question: Perfect dependence breaks √n scaling
-  - setting: A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.
+  - setting: A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.
   - assumptions:
     - Use exactly the stated case givens: Four measurements are exact copies of one normal reading with standard deviation 6, rather than four independent readings.
   - inputs:
@@ -575,7 +575,7 @@ A control chart compares a process summary against limits derived from a declare
 ## Prompts
 
 - Item:
-  - prompt: When does a running average depart from a stable reference model?
+  - prompt: When does a subgroup mean fall outside the control limits for a stable process?
   - answer: A control chart compares a process summary against limits derived from a declared stable model. For independent normal measurements with known mean and standard deviation, a subgroup mean has standard error σ/√n, making its limits depend on subgroup size.
 - Item:
   - prompt: What does the stage control change?

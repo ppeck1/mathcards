@@ -24,7 +24,7 @@
     "relate",
     "reason"
   ],
-  "purpose": "What can examples establish about a statement concerning every prime?",
+  "purpose": "What can a few examples tell us about a conjecture involving primes?",
   "meaning": "A prime-number claim may quantify over infinitely many integers. A successful finite test verifies its tested cases, while one counterexample disproves a universal statement. This card examines even-sum and twin-prime claims without asserting their present resolution status or supplying a general proof.",
   "prerequisites": {
     "required": [],
@@ -160,10 +160,10 @@
       "question": "The first even case",
       "setting": "A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion.",
       "assumptions": [
-        "Use exactly the stated case givens: Test the even-sum claim at n = 4."
+        "Use exactly the stated case givens: Test whether the even integer 4 can be written as a sum of two primes. Repeated primes are allowed."
       ],
       "inputs": {
-        "description": "Test the even-sum claim at n = 4."
+        "description": "Test whether the even integer 4 can be written as a sum of two primes. Repeated primes are allowed."
       },
       "steps": [
         {
@@ -206,10 +206,10 @@
       "question": "A larger even case",
       "setting": "A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion.",
       "assumptions": [
-        "Use exactly the stated case givens: Test n = 28 using 5 and 23."
+        "Use exactly the stated case givens: Test whether 5 and 23 express the even integer 28 as a sum of two primes."
       ],
       "inputs": {
-        "description": "Test n = 28 using 5 and 23."
+        "description": "Test whether 5 and 23 express the even integer 28 as a sum of two primes."
       },
       "steps": [
         {
@@ -252,10 +252,10 @@
       "question": "One twin pair",
       "setting": "A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion.",
       "assumptions": [
-        "Use exactly the stated case givens: Test 11 and 13."
+        "Use exactly the stated case givens: Test whether 11 and 13 are both prime and differ by 2."
       ],
       "inputs": {
-        "description": "Test 11 and 13."
+        "description": "Test whether 11 and 13 are both prime and differ by 2."
       },
       "steps": [
         {
@@ -298,10 +298,10 @@
       "question": "A later twin pair",
       "setting": "A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion.",
       "assumptions": [
-        "Use exactly the stated case givens: Test 17 and 19."
+        "Use exactly the stated case givens: Test whether 17 and 19 are both prime and differ by 2."
       ],
       "inputs": {
-        "description": "Test 17 and 19."
+        "description": "Test whether 17 and 19 are both prime and differ by 2."
       },
       "steps": [
         {
@@ -620,7 +620,7 @@
   },
   "prompts": [
     {
-      "prompt": "What can examples establish about a statement concerning every prime?",
+      "prompt": "What can a few examples tell us about a conjecture involving primes?",
       "answer": "A prime-number claim may quantify over infinitely many integers. A successful finite test verifies its tested cases, while one counterexample disproves a universal statement. This card examines even-sum and twin-prime claims without asserting their present resolution status or supplying a general proof."
     },
     {

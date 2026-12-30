@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:euler-number", "id": "math:concept:euler-number", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:euler-number", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "38f2278e6d4a376adbe46eab6f00c0c981a14e8c59e51431f5214137c7f0a276"}, "purpose": "What value appears as compounding is divided into finer and finer intervals?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "38f2278e6d4a376adbe46eab6f00c0c981a14e8c59e51431f5214137c7f0a276", "status": "draft", "title": "Euler number", "topics": ["mathematics", "number-theory", "euler number"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:euler-number", "id": "math:concept:euler-number", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:euler-number", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ee05bd2855cea8330c0280929cb6d9aa7ee0787ba2057618867b8115bc470ad1"}, "purpose": "What value appears as compounding is divided into finer and finer intervals?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ee05bd2855cea8330c0280929cb6d9aa7ee0787ba2057618867b8115bc470ad1", "status": "draft", "title": "Euler number", "topics": ["mathematics", "number-theory", "euler number"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Euler number
@@ -317,9 +317,9 @@ The constant e is the limit of (1 + 1/n) raised to the nth power as positive int
   - question: A different starting amount
   - setting: A savings model starts with one unit and a nominal annual rate of one. Increasing the number of equal compounding periods makes a sequence of end-of-year balances.
   - assumptions:
-    - Use exactly the stated case givens: Use the limiting model with a starting balance of 3.
+    - Use exactly the stated case givens: Start with 3 units and compound continuously for one year at a nominal annual rate of 1.
   - inputs:
-    - description: Use the limiting model with a starting balance of 3.
+    - description: Start with 3 units and compound continuously for one year at a nominal annual rate of 1.
   - steps:
     - Item:
       - index: 1

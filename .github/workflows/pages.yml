@@ -63,11 +63,26 @@ jobs:
       - name: Reject stale committed generated files
         run: python tools/check_generated.py
 
+      - name: Qualify 108 cold launches on the release branch
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          driver="$RUNNER_TEMP/atlas-driver"
+          mkdir -p "$driver"
+          npm pack playwright-core@1.62.1 --ignore-scripts --silent --pack-destination "$driver"
+          tarball="$driver/playwright-core-1.62.1.tgz"
+          test "$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)" = "wPYSwEBJY9GHraISXqyqtx0na0LpO3XEX7jNDhntbex7tzUS7kLnZsOlFruFJB4Hi/rhDMjXGqHewDZ68nYZVw=="
+          tar -xzf "$tarball" -C "$driver"
+          export MATHCARDS_PLAYWRIGHT_MODULE="$driver/package"
+          chrome="$(command -v google-chrome)"
+          export MATHCARDS_BROWSER_PATH="$chrome"
+          python tools/qualify_startup.py
+
       - name: Upload the Pages application
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: dist/
+          path: dist/web/
 
   deploy:
     name: Deploy the validated application

@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neurons", "id": "math:concept:neurons", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neurons", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "789cc4ec7c17740f0b5071bf20764187250b03f25de6987a307a1b9cd9685024"}, "purpose": "What does a simple input-output abstraction keep, and what does it omit?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "789cc4ec7c17740f0b5071bf20764187250b03f25de6987a307a1b9cd9685024", "status": "draft", "title": "Neurons", "topics": ["mathematics", "computational-neuroscience", "neurons"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neurons", "id": "math:concept:neurons", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neurons", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "34c4f0d64d2bd6f48835c300ad6183ef10e847c109c8432081d76da3c7d1ff05"}, "purpose": "What does a simple input-output abstraction keep, and what does it omit?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "34c4f0d64d2bd6f48835c300ad6183ef10e847c109c8432081d76da3c7d1ff05", "status": "draft", "title": "Neurons", "topics": ["mathematics", "computational-neuroscience", "neurons"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Neurons
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:neurons; revision 0.1.0-draft. Setting: A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part. Expression: $y=\max\left(0,\sum_i w_i x_i+b\right)$. Conditions required for a defined value (a case may test their violation): The rule is a static rate-like abstraction with declared numerical units. Signed weights describe this mathematical model, not measured synaptic identities. No voltage dynamics, spikes, conduction delays, or cell morphology is included. Scope: This rate-like toy cannot predict an individual cell’s firing, membrane voltage, physiology, disease, or treatment response. Biological statements require original-source review.
+Definition unit math:concept:neurons; revision 0.1.0-draft. Setting: A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it. Expression: $y=\max\left(0,\sum_i w_i x_i+b\right)$. Conditions required for a defined value (a case may test their violation): The rule is a static rate-like abstraction with declared numerical units. Signed weights describe this mathematical model, not measured synaptic identities. No voltage dynamics, spikes, conduction delays, or cell morphology is included. Scope: This rate-like toy cannot predict an individual cell’s firing, membrane voltage, physiology, disease, or treatment response. Biological statements require original-source review.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A biological neuron is a cell whose activity depends on membrane processes and i
 
 ## Definition
 
-- setting: A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.
+- setting: A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.
 - formal latex: y=\max\left(0,\sum_i w_i x_i+b\right)
 - signature:
   - y: nonnegative output of the declared toy unit
@@ -191,7 +191,7 @@ A biological neuron is a cell whose activity depends on membrane processes and i
   - title: Below the offset threshold
   - role: original_guided_example
   - question: Below the offset threshold
-  - setting: A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.
+  - setting: A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.
   - assumptions:
     - Use exactly the stated case givens: One input x=1,w=1,b=−2.
   - inputs:
@@ -227,7 +227,7 @@ A biological neuron is a cell whose activity depends on membrane processes and i
   - title: Above the offset threshold
   - role: original_guided_example
   - question: Above the offset threshold
-  - setting: A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.
+  - setting: A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.
   - assumptions:
     - Use exactly the stated case givens: One input x=3,w=1,b=−2.
   - inputs:
@@ -263,7 +263,7 @@ A biological neuron is a cell whose activity depends on membrane processes and i
   - title: A negative influence
   - role: original_guided_example
   - question: A negative influence
-  - setting: A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.
+  - setting: A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.
   - assumptions:
     - Use exactly the stated case givens: One input x=3,w=−1,b=4.
   - inputs:
@@ -299,7 +299,7 @@ A biological neuron is a cell whose activity depends on membrane processes and i
   - title: Offset without signal
   - role: original_guided_example
   - question: Offset without signal
-  - setting: A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.
+  - setting: A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.
   - assumptions:
     - Use exactly the stated case givens: One input x=0,w=5,b=2.
   - inputs:
@@ -335,7 +335,7 @@ A biological neuron is a cell whose activity depends on membrane processes and i
   - title: Combine two paths
   - role: original_guided_example
   - question: Combine two paths
-  - setting: A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.
+  - setting: A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.
   - assumptions:
     - Use exactly the stated case givens: Inputs2 and3; weights1 and−1; offset2.
   - inputs:

@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:writing-systems", "id": "math:concept:writing-systems", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:writing-systems", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "dad45ad9e808298d5f4c88a68dbf04146d3eefdbfc81b64df24b9a5483d4cf1b"}, "purpose": "What does a written mark represent, and which units are being counted?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "dad45ad9e808298d5f4c88a68dbf04146d3eefdbfc81b64df24b9a5483d4cf1b", "status": "draft", "title": "Writing systems", "topics": ["mathematics", "information", "writing systems"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:writing-systems", "id": "math:concept:writing-systems", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:writing-systems", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "5cccd32f76f132cd665c38753d93a78d98413d87305b122fabc35fa20c05c5d0"}, "purpose": "What does a written mark represent, and which units are being counted?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "5cccd32f76f132cd665c38753d93a78d98413d87305b122fabc35fa20c05c5d0", "status": "draft", "title": "Writing systems", "topics": ["mathematics", "information", "writing systems"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Writing systems
@@ -224,9 +224,9 @@ Writing systems relate visible marks to linguistic units under conventions. A ch
   - question: Several permitted lengths
   - setting: A labeling desk has two invented marks. Build short labels, compare their order, then distinguish a displayed accent-bearing letter from the computer code points used to store it.
   - assumptions:
-    - Use exactly the stated case givens: Same marks; nonempty labels of length1 or2.
+    - Use exactly the stated case givens: Use the marks A and B to form all nonempty labels of length 1 or 2. Repetition is allowed.
   - inputs:
-    - description: Same marks; nonempty labels of length1 or2.
+    - description: Use the marks A and B to form all nonempty labels of length 1 or 2. Repetition is allowed.
   - steps:
     - Item:
       - index: 1

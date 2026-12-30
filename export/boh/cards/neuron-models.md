@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neuron-models", "id": "math:concept:neuron-models", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neuron-models", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ab13ceaac4bdddbf0cb137c32168d70b663627c14b488a71e7b7f340f6e3496b"}, "purpose": "How do integration, leakage, and a reset create a toy spike event?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ab13ceaac4bdddbf0cb137c32168d70b663627c14b488a71e7b7f340f6e3496b", "status": "draft", "title": "Neuron models", "topics": ["mathematics", "computational-neuroscience", "neuron models"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neuron-models", "id": "math:concept:neuron-models", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neuron-models", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "a1d75ecf40761c15615b58c1eadcbe44a830a8f73888e3e0ad65071da29c7735"}, "purpose": "How do integration, leakage, and a reset create a toy spike event?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "a1d75ecf40761c15615b58c1eadcbe44a830a8f73888e3e0ad65071da29c7735", "status": "draft", "title": "Neuron models", "topics": ["mathematics", "computational-neuroscience", "neuron models"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Neuron models
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:neuron-models; revision 0.1.0-draft. Setting: A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level. Expression: $u_{t+1}=\alpha v_t+I_t,\quad s_{t+1}=\begin{cases}1&u_{t+1}\ge\theta\\0&u_{t+1}<\theta\end{cases},\quad v_{t+1}=(1-s_{t+1})u_{t+1}$. Conditions required for a defined value (a case may test their violation): The reset value is zero and threshold is positive. Retention lies between zero and one; the examples use nonnegative states and inputs. At equality with threshold the event occurs. At most one event is represented per update, regardless of overshoot. Scope: This discrete model omits action-potential waveform, refractory behavior, ion channels, conductance dynamics, spatial structure, and a physical time calibration. It must not be interpreted as a validated cell or clinical model.
+Definition unit math:concept:neuron-models; revision 0.1.0-draft. Setting: A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero. Expression: $u_{t+1}=\alpha v_t+I_t,\quad s_{t+1}=\begin{cases}1&u_{t+1}\ge\theta\\0&u_{t+1}<\theta\end{cases},\quad v_{t+1}=(1-s_{t+1})u_{t+1}$. Conditions required for a defined value (a case may test their violation): The reset value is zero and threshold is positive. Retention lies between zero and one; the examples use nonnegative states and inputs. At equality with threshold the event occurs. At most one event is represented per update, regardless of overshoot. Scope: This discrete model omits action-potential waveform, refractory behavior, ion channels, conductance dynamics, spatial structure, and a physical time calibration. It must not be interpreted as a validated cell or clinical model.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A neuron model selects which cell behaviors to describe. A discrete integrate-an
 
 ## Definition
 
-- setting: A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.
+- setting: A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.
 - formal latex: u_{t+1}=\alpha v_t+I_t,\quad s_{t+1}=\begin{cases}1&u_{t+1}\ge\theta\\0&u_{t+1}<\theta\end{cases},\quad v_{t+1}=(1-s_{t+1})u_{t+1}
 - signature:
   - u {t+1}: proposed pre-reset state at the next update
@@ -192,7 +192,7 @@ A neuron model selects which cell behaviors to describe. A discrete integrate-an
   - title: No drive at rest
   - role: original_guided_example
   - question: No drive at rest
-  - setting: A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.
+  - setting: A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.
   - assumptions:
     - Use exactly the stated case givens: State0,retention1,input0,threshold1.
   - inputs:
@@ -229,7 +229,7 @@ A neuron model selects which cell behaviors to describe. A discrete integrate-an
   - title: Accumulate two pulses
   - role: original_guided_example
   - question: Accumulate two pulses
-  - setting: A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.
+  - setting: A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.
   - assumptions:
     - Use exactly the stated case givens: Start0,retention1,threshold1; each input0.6.
   - inputs:
@@ -266,7 +266,7 @@ A neuron model selects which cell behaviors to describe. A discrete integrate-an
   - title: Leak a stored state
   - role: original_guided_example
   - question: Leak a stored state
-  - setting: A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.
+  - setting: A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.
   - assumptions:
     - Use exactly the stated case givens: State0.8,retention0.5,input0,threshold1.
   - inputs:
@@ -303,7 +303,7 @@ A neuron model selects which cell behaviors to describe. A discrete integrate-an
   - title: Equality triggers the event
   - role: original_guided_example
   - question: Equality triggers the event
-  - setting: A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.
+  - setting: A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.
   - assumptions:
     - Use exactly the stated case givens: State0,input1,retention1,threshold1.
   - inputs:
@@ -340,7 +340,7 @@ A neuron model selects which cell behaviors to describe. A discrete integrate-an
   - title: Large input does not count multiple events
   - role: original_guided_example
   - question: Large input does not count multiple events
-  - setting: A toy accumulator fills from repeated input pulses. Watch the pre-threshold state cross the line, trigger a binary event, and return to the stated reset level.
+  - setting: A model unit keeps part of its previous state and adds each new pulse. Compare the total with the threshold to decide whether the state carries forward or resets to zero.
   - assumptions:
     - Use exactly the stated case givens: State0,input3,retention1,threshold1.
   - inputs:

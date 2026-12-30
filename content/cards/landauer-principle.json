@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A two-state memory starts in an unknown equally likely state. Compare sending both inputs to zero with swapping zero and one, and keep the environment visible in the reset diagram.",
+    "setting": "A memory starts with an equally likely zero or one. Compare a reset, which leaves zero in either case, with a flip, which preserves the distinction between the inputs.",
     "formal_latex": "Q_{\\mathrm{bath}}\\ge k_{\\mathrm B}T\\ln2\\quad\\text{for the stated unbiased-bit reset}",
     "signature": {
       "Q_{\\mathrm{bath}}": "average heat released to the reservoir",
@@ -139,7 +139,7 @@
       "title": "One unbiased bit",
       "role": "original_guided_example",
       "question": "One unbiased bit",
-      "setting": "A two-state memory starts in an unknown equally likely state. Compare sending both inputs to zero with swapping zero and one, and keep the environment visible in the reset diagram.",
+      "setting": "A memory starts with an equally likely zero or one. Compare a reset, which leaves zero in either case, with a flip, which preserves the distinction between the inputs.",
       "assumptions": [
         "Use exactly the stated case givens: Let u=kBT ln2; reset one unbiased degenerate bit."
       ],
@@ -184,12 +184,12 @@
       "title": "Two independent bits",
       "role": "original_guided_example",
       "question": "Two independent bits",
-      "setting": "A two-state memory starts in an unknown equally likely state. Compare sending both inputs to zero with swapping zero and one, and keep the environment visible in the reset diagram.",
+      "setting": "A memory starts with an equally likely zero or one. Compare a reset, which leaves zero in either case, with a flip, which preserves the distinction between the inputs.",
       "assumptions": [
-        "Use exactly the stated case givens: Reset two independent unbiased bits under the same conditions."
+        "Use exactly the stated case givens: Let u = kBT ln 2. Reset two independent unbiased bits isothermally at temperature T. Each bit’s two states have equal free energy."
       ],
       "inputs": {
-        "description": "Reset two independent unbiased bits under the same conditions."
+        "description": "Let u = kBT ln 2. Reset two independent unbiased bits isothermally at temperature T. Each bit’s two states have equal free energy."
       },
       "steps": [
         {
@@ -229,7 +229,7 @@
       "title": "A reversible flip",
       "role": "original_guided_example",
       "question": "A reversible flip",
-      "setting": "A two-state memory starts in an unknown equally likely state. Compare sending both inputs to zero with swapping zero and one, and keep the environment visible in the reset diagram.",
+      "setting": "A memory starts with an equally likely zero or one. Compare a reset, which leaves zero in either case, with a flip, which preserves the distinction between the inputs.",
       "assumptions": [
         "Use exactly the stated case givens: Apply NOT to an unknown bit."
       ],
@@ -274,7 +274,7 @@
       "title": "An already known zero",
       "role": "original_guided_example",
       "question": "An already known zero",
-      "setting": "A two-state memory starts in an unknown equally likely state. Compare sending both inputs to zero with swapping zero and one, and keep the environment visible in the reset diagram.",
+      "setting": "A memory starts with an equally likely zero or one. Compare a reset, which leaves zero in either case, with a flip, which preserves the distinction between the inputs.",
       "assumptions": [
         "Use exactly the stated case givens: The bit is known to be0; the command leaves0 unchanged."
       ],
@@ -319,12 +319,12 @@
       "title": "A real reset above the bound",
       "role": "original_guided_example",
       "question": "A real reset above the bound",
-      "setting": "A two-state memory starts in an unknown equally likely state. Compare sending both inputs to zero with swapping zero and one, and keep the environment visible in the reset diagram.",
+      "setting": "A memory starts with an equally likely zero or one. Compare a reset, which leaves zero in either case, with a flip, which preserves the distinction between the inputs.",
       "assumptions": [
-        "Use exactly the stated case givens: A declared device releases3u on average for one standard reset."
+        "Use exactly the stated case givens: Let u = kBT ln 2. An isothermal reset of one unbiased bit releases 3u of heat on average. Both bit states have equal free energy."
       ],
       "inputs": {
-        "description": "A declared device releases3u on average for one standard reset."
+        "description": "Let u = kBT ln 2. An isothermal reset of one unbiased bit releases 3u of heat on average. Both bit states have equal free energy."
       },
       "steps": [
         {

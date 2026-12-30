@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:visual-perception:case-1", "id": "math:example:visual-perception:case-1", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:visual-perception", "example_id": "math:example:visual-perception:case-1", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f76b2a7ad0e85be812c870ee1bc7169b227b594b20b5205f2c0d597224c02260"}, "purpose": "Which visual distinctions survive a chosen feature summary?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f76b2a7ad0e85be812c870ee1bc7169b227b594b20b5205f2c0d597224c02260", "status": "draft", "title": "A left-bright edge", "topics": ["mathematics", "computational-neuroscience", "visual perception"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:visual-perception:case-1", "id": "math:example:visual-perception:case-1", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:visual-perception", "example_id": "math:example:visual-perception:case-1", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "cc9fc5b201db6c35588d9d7d5739248aed159e220e67f1656cfe825e62e49ff6"}, "purpose": "Which visual distinctions survive a chosen feature summary?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "cc9fc5b201db6c35588d9d7d5739248aed159e220e67f1656cfe825e62e49ff6", "status": "draft", "title": "A left-bright edge", "topics": ["mathematics", "computational-neuroscience", "visual perception"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A left-bright edge
 
 Parent card: math:concept:visual-perception; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:visual-perception; revision 0.1.0-draft. Setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar. Expression: $d=x_L-x_R,\qquad b=\frac{x_L+x_R}{2}$. Conditions required for a defined value (a case may test their violation): Brightness values are declared scalar image measurements in common units. The difference and mean are hand-chosen features. No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred. Scope: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
+Definition unit math:concept:visual-perception; revision 0.1.0-draft. Setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed. Expression: $d=x_L-x_R,\qquad b=\frac{x_L+x_R}{2}$. Conditions required for a defined value (a case may test their violation): Brightness values are declared scalar image measurements in common units. The difference and mean are hand-chosen features. No retinal or cortical measurement, psychophysical effect size, or biological decoder is inferred. Scope: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
 
-Case unit math:example:visual-perception:case-1. Setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar. Inputs: {"description": "Left3,right1."}. Result: {"conclusion": "Difference2,mean2."}. Limits: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
+Case unit math:example:visual-perception:case-1. Setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed. Inputs: {"description": "Left3,right1."}. Result: {"conclusion": "Difference 2, mean 2."}. Limits: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
 
 ## Complete worked case
 
@@ -16,7 +16,7 @@ Case unit math:example:visual-perception:case-1. Setting: A tiny image strip has
 - title: A left-bright edge
 - role: original_guided_example
 - question: A left-bright edge
-- setting: A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.
+- setting: An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.
 - assumptions:
   - Use exactly the stated case givens: Left3,right1.
 - inputs:
@@ -31,11 +31,11 @@ Case unit math:example:visual-perception:case-1. Setting: A tiny image strip has
     - expression: b=(3+1)/2=2
     - reason: Average both values.
 - result:
-  - conclusion: Difference2,mean2.
+  - conclusion: Difference 2, mean 2.
 - interpretation: The features describe different properties of the same pair.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Difference2,mean2.
+  - expected: Difference 2, mean 2.
 - limits: Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.
 - preset: null
 - provenance:

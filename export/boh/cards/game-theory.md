@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:game-theory", "id": "math:concept:game-theory", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:game-theory", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e5b1b2f162a51d8315c54d142a154c9f77760f533f178856a57182c5c4fbd744"}, "purpose": "When can individually stable choices leave both players worse off?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e5b1b2f162a51d8315c54d142a154c9f77760f533f178856a57182c5c4fbd744", "status": "draft", "title": "Game theory", "topics": ["mathematics", "dynamics", "game theory"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:game-theory", "id": "math:concept:game-theory", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:game-theory", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f49013e966f16654ade824c4541cc9fe931e92ac09b88afe60f71ed0cdc6ba99"}, "purpose": "When can individually stable choices leave both players worse off?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f49013e966f16654ade824c4541cc9fe931e92ac09b88afe60f71ed0cdc6ba99", "status": "draft", "title": "Game theory", "topics": ["mathematics", "dynamics", "game theory"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Game theory
@@ -193,9 +193,9 @@ A strategic game specifies players, available actions, and payoffs for every act
   - question: Mutual sharing
   - setting: Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.
   - assumptions:
-    - Use exactly the stated case givens: Action profile (C,C).
+    - Use exactly the stated case givens: Both teams share (C, C) and score 2 each. A team that keeps (D) while the other shares scores 3.
   - inputs:
-    - description: Action profile (C,C).
+    - description: Both teams share (C, C) and score 2 each. A team that keeps (D) while the other shares scores 3.
   - steps:
     - Item:
       - index: 1
@@ -230,9 +230,9 @@ A strategic game specifies players, available actions, and payoffs for every act
   - question: Only the first shares
   - setting: Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.
   - assumptions:
-    - Use exactly the stated case givens: Action profile (C,D).
+    - Use exactly the stated case givens: Team 1 shares (C) and team 2 keeps (D), scoring (0, 3). If both keep, each scores 1.
   - inputs:
-    - description: Action profile (C,D).
+    - description: Team 1 shares (C) and team 2 keeps (D), scoring (0, 3). If both keep, each scores 1.
   - steps:
     - Item:
       - index: 1
@@ -267,9 +267,9 @@ A strategic game specifies players, available actions, and payoffs for every act
   - question: Only the second shares
   - setting: Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.
   - assumptions:
-    - Use exactly the stated case givens: Action profile (D,C).
+    - Use exactly the stated case givens: Team 1 keeps (D) and team 2 shares (C), scoring (3, 0). If both keep, each scores 1.
   - inputs:
-    - description: Action profile (D,C).
+    - description: Team 1 keeps (D) and team 2 shares (C), scoring (3, 0). If both keep, each scores 1.
   - steps:
     - Item:
       - index: 1
@@ -304,9 +304,9 @@ A strategic game specifies players, available actions, and payoffs for every act
   - question: Mutual keeping
   - setting: Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.
   - assumptions:
-    - Use exactly the stated case givens: Action profile (D,D).
+    - Use exactly the stated case givens: Both teams keep (D, D) and score 1 each. A team that switches alone to sharing (C) scores 0.
   - inputs:
-    - description: Action profile (D,D).
+    - description: Both teams keep (D, D) and score 1 each. A team that switches alone to sharing (C) scores 0.
   - steps:
     - Item:
       - index: 1
@@ -341,9 +341,9 @@ A strategic game specifies players, available actions, and payoffs for every act
   - question: An uncertain opponent
   - setting: Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.
   - assumptions:
-    - Use exactly the stated case givens: The opponent chooses C and D with equal probability.
+    - Use exactly the stated case givens: The opponent shares or keeps with equal probability. Against those two choices, sharing earns 2 or 0 and keeping earns 3 or 1, respectively.
   - inputs:
-    - description: The opponent chooses C and D with equal probability.
+    - description: The opponent shares or keeps with equal probability. Against those two choices, sharing earns 2 or 0 and keeping earns 3 or 1, respectively.
   - steps:
     - Item:
       - index: 1

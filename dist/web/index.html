@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Crect width=%2760%27 height=%2760%27 rx=%2710%27 fill=%27%23253a39%27/%3E%3Ctext x=%2730%27 y=%2746%27 font-size=%2748%27 text-anchor=%27middle%27 fill=%27%23f5f3eb%27%3E∑%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f5f3eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mathematical Expression Atlas">
+<meta property="og:description" content="Change a variable. Follow the story, formula, shape and graph through the same mathematical relationship.">
+<meta property="og:url" content="https://ppeck.me/mathcards/">
+<meta property="og:image" content="https://ppeck.me/images/projects/mathcards-sample-0-24.png">
+<meta property="og:image:alt" content="An interactive crate-mass lesson compares the mean of a selected group with the mean of all twelve crates.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mathematical Expression Atlas">
+<meta name="twitter:description" content="Explore connected stories, formulas, shapes and graphs in a visual field notebook for mathematics.">
+<meta name="twitter:image" content="https://ppeck.me/images/projects/mathcards-sample-0-24.png">
+<meta name="description" content="Explore mathematics as a language for expressing relationships. Offline interactive cards, experiments and a private notebook.">
+<title>Mathematical Expression Atlas</title>
+<link rel="stylesheet" href="assets/styles-35d08fa21225d63483a9d1904764f5a96300cf5ae67fdf6291bb6f33bf9bb647.css" integrity="sha256-NdCPohIl1jSDqdGQR2T1qWMAz1rmf99ikbtvM7+btkc=" crossorigin="anonymous">
+<link rel="preload" as="script" href="assets/runtime-000-25bbd111bfd3ca4c15e50713598a30e0ef992a772cce3bbf2ad2d4012689901e.js" integrity="sha256-JbvREb/TykwV5QcTWYow4O+ZKncszju/KtLUASaJkB4=" crossorigin="anonymous">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="#explore" aria-label="Mathematical Expression Atlas home"><span class="brand-mark" aria-hidden="true">∑</span><span>EXPRESSION ATLAS<small>A field notebook for mathematics</small></span></a><nav aria-label="Main navigation"><a href="#explore" data-nav="explore">Explore</a><a href="#subjects" data-nav="subjects">Subjects</a><a href="#atlas" data-nav="atlas">Atlas</a><a href="#index" data-nav="index">Index</a><a href="#workbench" data-nav="workbench">Workbench</a><a href="#notebook" data-nav="notebook">Notebook <span id="note-count" hidden></span></a></nav><div data-site-search></div><span class="offline"><i></i> Offline file available</span></header>
+<main id="main" tabindex="-1"><p role="status">Opening the atlas…</p><noscript>Enable JavaScript to use the interactive lessons.</noscript></main>
+<footer class="footer"><span>MATHEMATICAL EXPRESSION ATLAS <b>·</b> <span data-application-version>0.35.0</span></span><span>Follow an idea. Look closer.</span><a class="offline-download" href="standalone.html" download="Mathcards.html">Download the offline atlas</a></footer>
+<dialog id="capture-dialog" aria-labelledby="capture-title" aria-describedby="capture-context"><form id="capture-form"><p class="eyebrow">Your own field notes</p><h2 id="capture-title">Keep this experiment</h2><p id="capture-context" class="muted"></p><label for="note-text">What did you notice?</label><textarea id="note-text" rows="4" maxlength="20000" placeholder="What changed? What stayed fixed? Where might this structure be useful?"></textarea><label for="note-status">How would you describe it?</label><select id="note-status"><option value="observation">Observation</option><option value="conjecture">Conjecture</option><option value="tested_instance">Tested instance</option><option value="unresolved">Unresolved</option><option value="rejected">Rejected</option><option value="supported_relationship">Supported relationship</option></select><details class="connection-fields"><summary class="fine">Add a possible connection (optional)</summary><label for="connection-target">Compare with</label><select id="connection-target"><option value="">No specific card</option></select><label for="connection-mapping">Which roles correspond?</label><textarea id="connection-mapping" rows="2" maxlength="20000"></textarea><label for="connection-preserved">What seems to be preserved?</label><textarea id="connection-preserved" rows="2" maxlength="20000"></textarea><label for="connection-counterexample">A counterexample to try</label><textarea id="connection-counterexample" rows="2" maxlength="20000"></textarea><label for="connection-unresolved">Conditions still unresolved</label><textarea id="connection-unresolved" rows="2" maxlength="20000"></textarea></details><p class="fine">Saved on this browser. Export a backup to keep a durable copy. A tested instance is not a proof.</p><p id="capture-error" role="alert"></p><div class="actions"><button type="button" class="button secondary" id="cancel-capture">Cancel</button><button class="button" type="submit">Save to notebook</button></div></form></dialog>
+<div id="notice-status" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+<div id="toast" aria-hidden="true" class="toast" hidden></div>
+<script>
+/* Inlined before the ordered web scripts. Never reload a running session. */
+(() => {
+  const main = document.getElementById('main');
+  const message = main.querySelector('[role="status"]');
+  const progress = document.createElement('progress');
+  progress.setAttribute('aria-label', 'Atlas components loaded');
+  let loaded = 0;
+
+  function count(event) {
+    if (!event.target.matches?.('script[defer][src]')) return;
+    progress.value = ++loaded;
+  }
+  // The stylesheet can block this script. Count that wait from navigation.
+  const progressDelay = Math.max(0, 1500 - performance.now());
+  const timer = setTimeout(() => {
+    if (!message.isConnected || main.hasAttribute('data-app-error')) return;
+    message.textContent = 'Loading lessons and diagrams…';
+    progress.max = document.querySelectorAll('script[defer][src]').length;
+    progress.value = loaded;
+    main.append(progress);
+  }, progressDelay);
+
+  function cleanup() {
+    clearTimeout(timer);
+    window.removeEventListener('error', failed, true);
+    document.removeEventListener('load', count, true);
+  }
+  function failed(event) {
+    if (event && event.target !== window && !event.target.matches?.('script[defer][src]')) return;
+    cleanup();
+    if (main.hasAttribute('data-app-ready') || main.hasAttribute('data-app-error')) return;
+    main.setAttribute('data-app-error', 'true');
+    // Recovery must be usable even when the missing file is the stylesheet.
+    const fallback = document.createElement('style');
+    fallback.textContent = `
+      body {margin:0 auto; max-width:36rem; padding:1.25rem; background:#f5f6ef;
+        color:#173532; font:1rem/1.6 system-ui,sans-serif; overflow-wrap:anywhere}
+      body:has(#main[data-app-error]) .topbar, .footer > span, .skip {display:none}
+      #main, .footer {display:block; min-height:0; margin:0; padding:0; border:none}
+      #main h1 {font:normal 2rem/1.2 Georgia,serif}
+      #main button, .offline-download {display:inline-block; min-height:44px;
+        box-sizing:border-box; padding:12px 16px; font:inherit}
+      #main button {border:0; border-radius:8px; color:white; background:#245849; cursor:pointer}
+      .offline-download {color:#20554a; margin:12px 0; padding-left:0; text-decoration:underline}`;
+    document.head.append(fallback);
+    const heading = document.createElement('h1');
+    heading.textContent = 'Expression Atlas';
+    const problem = document.createElement('p');
+    problem.setAttribute('role', 'alert');
+    problem.textContent =
+      'The atlas could not finish loading. Try again or download the offline atlas below.';
+    const retry = document.createElement('button');
+    retry.className = 'button';
+    retry.type = 'button';
+    retry.textContent = 'Try again';
+    retry.onclick = () => location.reload();
+    main.replaceChildren(heading, problem, retry);
+  }
+
+  window.addEventListener('error', failed, true);
+  document.addEventListener('load', count, true);
+  document.addEventListener(
+    'DOMContentLoaded',
+    () => {
+      cleanup();
+      if (!main.hasAttribute('data-app-ready') && !main.hasAttribute('data-route-pending'))
+        failed();
+    },
+    { once: true }
+  );
+  // The preceding same-origin stylesheet blocks this script. A failed fetch
+  // can still leave a sheet object whose rules are empty or inaccessible.
+  try {
+    if (!document.querySelector('link[rel="stylesheet"]')?.sheet?.cssRules.length) failed();
+  } catch {
+    failed();
+  }
+})();
+
+</script>
+<script type="application/json" id="atlas-packs">{"index":{"integrity":"sha256-/5sxy/ZKYtfUoBQqMIcNYP0tezE5Rhcit+DttGmdcWI=","src":"assets/runtime-022-ff9b31cbf64a62d7d4a0142a30870d60fd2d7b3139461722b7e0edb4699d7162.js"},"lessons-00":{"integrity":"sha256-o/R6HpAK3UmqDErHNsf3ET6EOjwpXk3Xndq/GsKchb0=","src":"assets/runtime-002-a3f47a1e900add49aa0c4ac736c7f7113e843a3c295e4dd79ddabf1ac29c85bd.js"},"lessons-01":{"integrity":"sha256-SUcvLZLUJuUuiuOVc08VPtRODO2fWflvbkzr0HoVMsk=","src":"assets/runtime-003-49472f2d92d426e52e8ae395734f153ed44e0ced9f59f96f6e4cebd07a1532c9.js"},"lessons-02":{"integrity":"sha256-01+VRrNr08miveyC4mrztpZ7vGF20JsjP6nvsJ4NANo=","src":"assets/runtime-004-d35f9546b36bd3c9a2bdec82e26af3b6967bbc6176d09b233fa9efb09e0d00da.js"},"lessons-03":{"integrity":"sha256-dnfyTqJkJ3FNzEIUFs//FuNyYkkaArqqrjCnM7ny+PA=","src":"assets/runtime-005-7677f24ea26427714dcc421416cfff16e37262491a02baaaae30a733b9f2f8f0.js"},"lessons-04":{"integrity":"sha256-+Htq2Aj/yJLWzenGz9D2aQAZgW5E0ueAp/UHw1ZRCso=","src":"assets/runtime-006-f87b6ad808ffc892d6cde9c6cfd0f6690019816e44d2e780a7f507c356510aca.js"},"lessons-05":{"integrity":"sha256-vqMZfj4+w4+JSNA945Gp/0ekbiD6t2snZsmTvytIpaE=","src":"assets/runtime-007-bea3197e3e3ec38f8948d03de391a9ff47a46e20fab76b2766c993bf2b48a5a1.js"},"lessons-06":{"integrity":"sha256-SXMjm4+X9XIqWWyT6Ec/T1xV1nTNsEswa0wMvH95GuE=","src":"assets/runtime-008-4973239b8f97f5722a596c93e8473f4f5c55d674cdb04b306b4c0cbc7f791ae1.js"},"lessons-07":{"integrity":"sha256-nRmqVW58oppNx5kQzqGlivCeOKQbWNiwfe9N1B+VEwU=","src":"assets/runtime-009-9d19aa556e7ca29a4dc79910cea1a58af09e38a41b58d8b07def4dd41f951305.js"},"lessons-08":{"integrity":"sha256-FrnGbpA1wlh19z8KiDgLhcmABbNl3G2eDatDLL+zfOQ=","src":"assets/runtime-010-16b9c66e9035c25875f73f0a88380b85c98005b365dc6d9e0dab432cbfb37ce4.js"},"lessons-09":{"integrity":"sha256-TIjtMQSGtccbAIYF0XIJ6bEkH2zR/WlR2zndxyiYSjw=","src":"assets/runtime-011-4c88ed310486b5c71b008605d17209e9b1241f6cd1fd6951db39ddc728984a3c.js"},"lessons-10":{"integrity":"sha256-wlXz//CQY1fAMzgJVXfWRsnRRTRh4mstskKU5kXFi6c=","src":"assets/runtime-012-c255f3fff0906357c03338095577d646c9d1453461e26b2db24294e645c58ba7.js"},"lessons-11":{"integrity":"sha256-36FJMFUOnMmf/K8QwApRRjQ+DxuCRZWkCFJes5DVpYg=","src":"assets/runtime-013-dfa14930550e9cc99ffcaf10c00a5146343e0f1b824595a408525eb390d5a588.js"},"lessons-12":{"integrity":"sha256-q2bjQLigdvjqcopOyJhXDrzORje6Sa6ZKpIMYx2tDZY=","src":"assets/runtime-014-ab66e340b8a076f8ea728a4ec898570ebcce4637ba49ae992a920c631dad0d96.js"},"lessons-13":{"integrity":"sha256-TvMrZHfheQhwf/SYHPA2xdSrD0nHf63m4BwDeSJn0/M=","src":"assets/runtime-015-4ef32b6477e17908707ff4981cf036c5d4ab0f49c77fade6e01c03792267d3f3.js"},"lessons-14":{"integrity":"sha256-6yxuWuFUlznFH0xIaZw4V6XI1hur+S0h68AuFzLC8iM=","src":"assets/runtime-016-eb2c6e5ae1549739c51f4c48699c3857a5c8d61babf92d21ebc02e1732c2f223.js"},"lessons-15":{"integrity":"sha256-3B2GGBuHRvx0hGSDIqAaPaytPwL5xGB1utaekjDqNcE=","src":"assets/runtime-017-dc1d86181b8746fc7484648322a01a3dacad3f02f9c46075bad69e9230ea35c1.js"},"lessons-16":{"integrity":"sha256-Mut6ReuQ+BPHXTOjfAWbsoWdMr44Ddbi9ZeTv1TfgxI=","src":"assets/runtime-018-32eb7a45eb90f813c75d33a37c059bb2859d32be380dd6e2f59793bf54df8312.js"},"lessons-17":{"integrity":"sha256-iE035m7SPWczlatNzWSHDyUPuNQ6X4WW8N4lZkwTUSI=","src":"assets/runtime-019-884d37e66ed23d673395ab4dcd64870f250fb8d43a5f8596f0de25664c135122.js"},"lessons-18":{"integrity":"sha256-J+a+b1kcw+HdWqLkhraPehxtVN3PzX9YCVtL4Y9Y7zI=","src":"assets/runtime-020-27e6be6f591cc3e1dd5aa2e486b68f7a1c6d54ddcfcd7f58095b4be18f58ef32.js"},"lessons-19":{"integrity":"sha256-9U2qaSlhHXNoSFhmpr8LWLVO7orBUqSWqZNPULp2ITE=","src":"assets/runtime-021-f54daa6929611d7368485866a6bf0b58b54eee8ac152a496a9934f50ba762131.js"}}</script>
+<script defer src="assets/runtime-000-25bbd111bfd3ca4c15e50713598a30e0ef992a772cce3bbf2ad2d4012689901e.js" integrity="sha256-JbvREb/TykwV5QcTWYow4O+ZKncszju/KtLUASaJkB4=" crossorigin="anonymous"></script>
+</body></html>

@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neural-oscillators", "id": "math:concept:neural-oscillators", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neural-oscillators", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "231aefeda9e86f1528d9e61768c13b238c784b71661d83b221b82bba516c3172"}, "purpose": "Which changes alter an oscillation’s height, timing, or repetition rate?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "231aefeda9e86f1528d9e61768c13b238c784b71661d83b221b82bba516c3172", "status": "draft", "title": "Neural oscillators", "topics": ["mathematics", "computational-neuroscience", "neural oscillators"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neural-oscillators", "id": "math:concept:neural-oscillators", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neural-oscillators", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "803473de659b38c62358bcb530a0aad618d73ae605ddad2dea5317d4b0b2ad4e"}, "purpose": "Which changes alter an oscillation’s height, timing, or repetition rate?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "803473de659b38c62358bcb530a0aad618d73ae605ddad2dea5317d4b0b2ad4e", "status": "draft", "title": "Neural oscillators", "topics": ["mathematics", "computational-neuroscience", "neural oscillators"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Neural oscillators
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:neural-oscillators; revision 0.1.0-draft. Setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks. Expression: $x(t)=A\cos(\omega t+\phi),\qquad P=2\pi/\omega$. Conditions required for a defined value (a case may test their violation): The traces are ideal stationary sinusoids. Angular phase is in radians and time units are consistent. A zero-amplitude trace has no observable phase in this model. Scope: Real neural oscillations can be noisy, transient, nonsinusoidal, and spatially mixed. Matching frequency or phase alone does not prove functional significance or causal coupling.
+Definition unit math:concept:neural-oscillators; revision 0.1.0-draft. Setting: Two ideal signals can peak together or half a cycle apart. Compare those cases with examples where the frequency doubles or the amplitude falls to zero. Expression: $x(t)=A\cos(\omega t+\phi),\qquad P=2\pi/\omega$. Conditions required for a defined value (a case may test their violation): The traces are ideal stationary sinusoids. Angular phase is in radians and time units are consistent. A zero-amplitude trace has no observable phase in this model. Scope: Real neural oscillations can be noisy, transient, nonsinusoidal, and spatially mixed. Matching frequency or phase alone does not prove functional significance or causal coupling.
 
 ## Schema Version
 
@@ -83,7 +83,7 @@ Oscillatory neural signals are studied at several scales. A sinusoid separates t
 
 ## Definition
 
-- setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks.
+- setting: Two ideal signals can peak together or half a cycle apart. Compare those cases with examples where the frequency doubles or the amplitude falls to zero.
 - formal latex: x(t)=A\cos(\omega t+\phi),\qquad P=2\pi/\omega
 - signature:
   - A: nonnegative amplitude
@@ -195,7 +195,7 @@ Oscillatory neural signals are studied at several scales. A sinusoid separates t
   - title: An aligned pair
   - role: original_guided_example
   - question: An aligned pair
-  - setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks.
+  - setting: Two ideal signals can peak together or half a cycle apart. Compare those cases with examples where the frequency doubles or the amplitude falls to zero.
   - assumptions:
     - Use exactly the stated case givens: A=1,ω=1,φ1=φ2=0.
   - inputs:
@@ -231,7 +231,7 @@ Oscillatory neural signals are studied at several scales. A sinusoid separates t
   - title: Opposite phase
   - role: original_guided_example
   - question: Opposite phase
-  - setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks.
+  - setting: Two ideal signals can peak together or half a cycle apart. Compare those cases with examples where the frequency doubles or the amplitude falls to zero.
   - assumptions:
     - Use exactly the stated case givens: A=1,ω=1,φ1=0,φ2=π.
   - inputs:
@@ -267,7 +267,7 @@ Oscillatory neural signals are studied at several scales. A sinusoid separates t
   - title: Double frequency
   - role: original_guided_example
   - question: Double frequency
-  - setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks.
+  - setting: Two ideal signals can peak together or half a cycle apart. Compare those cases with examples where the frequency doubles or the amplitude falls to zero.
   - assumptions:
     - Use exactly the stated case givens: A=1,φ=0; increaseω from1 to2.
   - inputs:
@@ -303,7 +303,7 @@ Oscillatory neural signals are studied at several scales. A sinusoid separates t
   - title: Zero amplitude
   - role: original_guided_example
   - question: Zero amplitude
-  - setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks.
+  - setting: Two ideal signals can peak together or half a cycle apart. Compare those cases with examples where the frequency doubles or the amplitude falls to zero.
   - assumptions:
     - Use exactly the stated case givens: A=0,ω=1; compare phases0 andπ/2.
   - inputs:
@@ -339,7 +339,7 @@ Oscillatory neural signals are studied at several scales. A sinusoid separates t
   - title: Wrap phase
   - role: original_guided_example
   - question: Wrap phase
-  - setting: Two ideal traces run beside one another. Adjust their phase offset while keeping amplitude and frequency fixed, then compare aligned peaks with opposite peaks.
+  - setting: Two ideal signals can peak together or half a cycle apart. Compare those cases with examples where the frequency doubles or the amplitude falls to zero.
   - assumptions:
     - Use exactly the stated case givens: A=1,ω=1; phases0 and2π.
   - inputs:

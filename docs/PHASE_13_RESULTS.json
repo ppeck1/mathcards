@@ -1,0 +1,636 @@
+{
+  "scope": "Local loopback only. Disposable browser profiles and synthetic records. Mobile input, screen sizes and 200% root text are emulated. No actual mobile hardware or speech certification.",
+  "artifacts": {
+    "version": "0.35.0-rc.1",
+    "web": "5c3d5cd4c0841561c605084d423e6cf8cd75ec21ebda00d80e8f28818cf5e4e9",
+    "offline": "7173a8a4fc8e583aff1420f4d726d6dd916c04ff2ab58a3df929f8ff5f99e7f8",
+    "canonical": "38f47f4d5d8456eb7698fb9818981fe2bd9889ee13ac135a7733c60b680bd389",
+    "cards": 367,
+    "examples": 1839
+  },
+  "environment": {
+    "touchPoints": 0,
+    "androidDevices": 0,
+    "physicalPhone": "unavailable",
+    "physicalTablet": "unavailable",
+    "appleSafari": "unavailable",
+    "spokenNVDA": "not run",
+    "spokenVoiceOver": "not run"
+  },
+  "browser": {
+    "chrome": {
+      "version": "159.0.8154.113",
+      "date": "2026-12-29T15:10:36.878Z",
+      "passed": true,
+      "passedChecks": 38,
+      "totalChecks": 38,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    "edge": {
+      "version": "159.0.4402.78",
+      "date": "2026-12-29T15:10:46.853Z",
+      "passed": true,
+      "passedChecks": 38,
+      "totalChecks": 38,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    "firefox": {
+      "version": "159.0",
+      "date": "2026-12-29T15:10:53.973Z",
+      "passed": true,
+      "passedChecks": 32,
+      "totalChecks": 32,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    "webkit": {
+      "version": "27.2",
+      "date": "2026-12-29T15:10:28.599Z",
+      "passed": true,
+      "passedChecks": 32,
+      "totalChecks": 32,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    }
+  },
+  "earlierWebKit": {
+    "web": "d7f6aa6ea1bd9495463a3c051b0e0c3df371594779a7fac39f5df0e6bce5ebde",
+    "version": "27.2",
+    "date": "2026-12-29T15:07:37.399Z",
+    "passed": false,
+    "passedChecks": 21,
+    "totalChecks": 22,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "failed": "Escape restores the visible Focus control"
+  },
+  "webKitRecheck": {
+    "version": "27.2",
+    "date": "2026-12-29T15:14:54.061Z",
+    "passed": true,
+    "passedChecks": 32,
+    "totalChecks": 32,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0
+  },
+  "checks": {
+    "common": [
+      "Skip to content reaches the single main landmark without changing the route",
+      "Explore fits 320 CSS pixels with doubled root text",
+      "The preview slider names both quantities",
+      "A tap opens six choices, with the path heading in view",
+      "The path chooser collapses by keyboard",
+      "The learning path reveals the focused Ratio heading",
+      "Ratio exposes a named slider with units",
+      "The Story value responds to a keyboard endpoint",
+      "The capture dialog has a name and reveals its observation field",
+      "Connection fields fit the short landscape dialog",
+      "A Notebook connection reveals the focused lesson title",
+      "Full search reveals its input after a keyboard handoff",
+      "function-composition fits with doubled text",
+      "real-logarithm fits with doubled text",
+      "pseudocomplements fits with doubled text",
+      "Workbench controls fit with doubled text",
+      "Rotation retains the selected B, its pin and shared input",
+      "Expanded playground exposes a named dialog",
+      "Tab stays in the expanded playground",
+      "Reverse Tab reveals the final disclosure in the short expanded playground",
+      "Forward Tab reveals the first view again",
+      "Escape restores the visible Focus control",
+      "Resume focuses a heading naming the selected module",
+      "One playground resumes with B pinned and x still shared",
+      "The resumed B graph exposes its edited shared value and retains keyboard focus",
+      "Both original x values survive the detour",
+      "This run kept the enlarged text setting",
+      "Tablet portrait keeps one shared playground at doubled text",
+      "Tablet Index opens the requested definition",
+      "Tablet landscape fits the Index and retains the definition",
+      "Tablet navigation keeps the independent input and selected A",
+      "No outside requests or runtime errors"
+    ],
+    "chromiumAdditional": [
+      "Cancelling a graph drag releases the handle and ignores hover",
+      "Graph arrow keys update the same input and keep handle focus",
+      "Forced colors retain an underline for the selected module and view",
+      "Exposed Workbench controls have names",
+      "The accessible graph value matches the edited number",
+      "Changing the motion preference stops playback and leaves the value stable"
+    ]
+  },
+  "sweep": {
+    "hash": "5c3d5cd4c0841561c605084d423e6cf8cd75ec21ebda00d80e8f28818cf5e4e9",
+    "browser": "159.0.8154.113",
+    "viewport": [
+      320,
+      740
+    ],
+    "text": "200%",
+    "opened": 367,
+    "controls": 2902,
+    "missing": [],
+    "narrow": [],
+    "short": [],
+    "overflow": [],
+    "unnamed": [],
+    "errors": [],
+    "outside": [],
+    "logs": []
+  },
+  "standalone": {
+    "checks": [
+      "shortcut keeps the workspace title and focuses it",
+      "save identifies B",
+      "one notebook entry with readable date",
+      "unsaved name, active B, x=4, shared x and hidden overlay survived route change",
+      "note survived offline reload",
+      "no offline page errors"
+    ],
+    "logs": []
+  },
+  "validation": {
+    "nodeFocused": 202,
+    "integrity": true,
+    "generatedGitGatePassed": false,
+    "format": true,
+    "source": true,
+    "archive": {
+      "version": "0.35.0-rc.1",
+      "files": 3932,
+      "current_assets": 25,
+      "cards": 367,
+      "web": "5c3d5cd4c0841561c605084d423e6cf8cd75ec21ebda00d80e8f28818cf5e4e9",
+      "offline": "7173a8a4fc8e583aff1420f4d726d6dd916c04ff2ab58a3df929f8ff5f99e7f8"
+    }
+  },
+  "delivery": {
+    "version": "159.0.8154.113",
+    "date": "2026-12-29T15:13:29.565Z",
+    "passed": true,
+    "passedChecks": 49,
+    "totalChecks": 49,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0
+  },
+  "lessons": {
+    "version": "159.0.8154.113",
+    "date": "2026-12-29T15:13:54.864Z",
+    "passed": true,
+    "passedChecks": 82,
+    "totalChecks": 82,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "width": 320,
+    "quantitative": 175,
+    "targets": 72,
+    "explorations": 103,
+    "guides": 192,
+    "examples": 960,
+    "stages": 2880,
+    "issues": []
+  },
+  "startupRuns": [
+    {
+      "date": "2026-12-29T15:11:13.476Z",
+      "passed": true,
+      "passedChecks": 81,
+      "totalChecks": 81,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    {
+      "date": "2026-12-29T15:11:39.173Z",
+      "passed": false,
+      "passedChecks": 81,
+      "totalChecks": 81,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    {
+      "date": "2026-12-29T15:12:13.743Z",
+      "passed": true,
+      "passedChecks": 81,
+      "totalChecks": 81,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    {
+      "date": "2026-12-29T15:12:45.294Z",
+      "passed": true,
+      "passedChecks": 81,
+      "totalChecks": 81,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    }
+  ],
+  "startup": {
+    "budgetMs": 1500,
+    "method": "Four successive --startup runs. One local preview, fresh Chrome processes at 1365 x 900. Navigation through two animation frames after route readiness.",
+    "serverPreparationMs": 907,
+    "overall": {
+      "attempts": 36,
+      "underBudget": 35,
+      "medianMs": 914.2,
+      "p95Ms": 1404.9,
+      "maximumMs": 1562.9
+    },
+    "routes": {
+      "#explore": {
+        "attempts": 12,
+        "underBudget": 12,
+        "medianMs": 822.45,
+        "p95Ms": 1038,
+        "maximumMs": 1038
+      },
+      "#card/ratio-scale": {
+        "attempts": 12,
+        "underBudget": 11,
+        "medianMs": 915.2,
+        "p95Ms": 1562.9,
+        "maximumMs": 1562.9
+      },
+      "#workbench": {
+        "attempts": 12,
+        "underBudget": 12,
+        "medianMs": 1032.1,
+        "p95Ms": 1250.3,
+        "maximumMs": 1250.3
+      }
+    },
+    "observations": [
+      {
+        "batch": 1,
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 572.5,
+        "readyMs": 397,
+        "firstFrameMs": 553.7,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 823.6,
+        "readyMs": 465.4,
+        "firstFrameMs": 668.9,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 650.6,
+        "readyMs": 363.7,
+        "firstFrameMs": 639.6,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 889.6,
+        "readyMs": 634.5,
+        "firstFrameMs": 639.7,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 685.4,
+        "readyMs": 613,
+        "firstFrameMs": 615.1,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 523.8,
+        "readyMs": 380.1,
+        "firstFrameMs": 381.9,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 455,
+        "readyMs": 240.5,
+        "firstFrameMs": 413.5,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 516.5,
+        "readyMs": 305.1,
+        "firstFrameMs": 468.9,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 468.7,
+        "readyMs": 264.9,
+        "firstFrameMs": 417.2,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 821.3,
+        "readyMs": 619.2,
+        "firstFrameMs": 759.9,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 1021.2,
+        "readyMs": 692.6,
+        "firstFrameMs": 948,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 841.8,
+        "readyMs": 585.7,
+        "firstFrameMs": 815.9,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 1090.4,
+        "readyMs": 949.8,
+        "firstFrameMs": 954,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 1178,
+        "readyMs": 1152,
+        "firstFrameMs": 1160.1,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 1562.9,
+        "readyMs": 1303.1,
+        "firstFrameMs": 1306.4,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 1054.6,
+        "readyMs": 839.9,
+        "firstFrameMs": 1023.5,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 938.8,
+        "readyMs": 557,
+        "firstFrameMs": 773.8,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 1250.3,
+        "readyMs": 691,
+        "firstFrameMs": 958.3,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 762,
+        "readyMs": 313.5,
+        "firstFrameMs": 429.3,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 744.5,
+        "readyMs": 482.8,
+        "firstFrameMs": 716.4,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 1019,
+        "readyMs": 675.9,
+        "firstFrameMs": 845.4,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 1404.9,
+        "readyMs": 960.5,
+        "firstFrameMs": 963.6,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 967.8,
+        "readyMs": 810,
+        "firstFrameMs": 814.5,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 861,
+        "readyMs": 833.7,
+        "firstFrameMs": 840.4,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 1070.6,
+        "readyMs": 609.9,
+        "firstFrameMs": 826.6,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 1042.1,
+        "readyMs": 581.4,
+        "firstFrameMs": 824.1,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 1162.7,
+        "readyMs": 884.9,
+        "firstFrameMs": 1134.7,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 620.4,
+        "readyMs": 287.2,
+        "firstFrameMs": 440.2,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 947.3,
+        "readyMs": 519.2,
+        "firstFrameMs": 683.9,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 1038,
+        "readyMs": 564.1,
+        "firstFrameMs": 811.9,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 940.8,
+        "readyMs": 785.3,
+        "firstFrameMs": 932.3,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 860.2,
+        "readyMs": 841.7,
+        "firstFrameMs": 846.8,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 762.3,
+        "readyMs": 700.8,
+        "firstFrameMs": 749.2,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 1061.3,
+        "readyMs": 519.4,
+        "firstFrameMs": 974.2,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 745.2,
+        "readyMs": 516.3,
+        "firstFrameMs": 718,
+        "bytes": 1825413,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 1022.1,
+        "readyMs": 573.5,
+        "firstFrameMs": 1011.9,
+        "bytes": 1825413,
+        "complete": true
+      }
+    ]
+  }
+}

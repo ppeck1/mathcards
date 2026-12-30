@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:prime-conjectures:case-4", "id": "math:example:prime-conjectures:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:prime-conjectures", "example_id": "math:example:prime-conjectures:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "91ae6f13804042358925f3e59116f0be5148eba8a240ce9f9e09c7c6f9ad2ddd"}, "purpose": "What can examples establish about a statement concerning every prime?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "91ae6f13804042358925f3e59116f0be5148eba8a240ce9f9e09c7c6f9ad2ddd", "status": "draft", "title": "A later twin pair", "topics": ["mathematics", "number-theory", "prime conjectures"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:prime-conjectures:case-4", "id": "math:example:prime-conjectures:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:prime-conjectures", "example_id": "math:example:prime-conjectures:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "0e9900e558b99e38d37ae3c3d1278d1d9f2eaedd37accdc558e2973a0faaaf8b"}, "purpose": "What can a few examples tell us about a conjecture involving primes?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "0e9900e558b99e38d37ae3c3d1278d1d9f2eaedd37accdc558e2973a0faaaf8b", "status": "draft", "title": "A later twin pair", "topics": ["mathematics", "number-theory", "prime conjectures"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A later twin pair
@@ -8,7 +8,7 @@ Parent card: math:concept:prime-conjectures; revision 0.1.0-draft. Original work
 
 Definition unit math:concept:prime-conjectures; revision 0.1.0-draft. Setting: A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion. Expression: $\text{Even-sum claim: }\forall n\in2\mathbb Z,\ n\ge4\implies\exists p,q\in\mathbb P:\ n=p+q$. Conditions required for a defined value (a case may test their violation): A prime is an integer greater than one with only one and itself as positive divisors. Prime pairs may use the same prime unless distinctness is explicitly required. The two named claims are objects of study, not conclusions established here. No current resolution status is asserted. Scope: The checked cases do not prove either infinite prime claim. No assertion is made about their current research status, historical priority, or exact book treatment.
 
-Case unit math:example:prime-conjectures:case-4. Setting: A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion. Inputs: {"description": "Test 17 and 19."}. Result: {"conclusion": "(17,19)\\text{ is a twin-prime pair}"}. Limits: The checked cases do not prove either infinite prime claim. No assertion is made about their current research status, historical priority, or exact book treatment.
+Case unit math:example:prime-conjectures:case-4. Setting: A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion. Inputs: {"description": "Test whether 17 and 19 are both prime and differ by 2."}. Result: {"conclusion": "(17,19)\\text{ is a twin-prime pair}"}. Limits: The checked cases do not prove either infinite prime claim. No assertion is made about their current research status, historical priority, or exact book treatment.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:prime-conjectures:case-4. Setting: A number club records 
 - question: A later twin pair
 - setting: A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion.
 - assumptions:
-  - Use exactly the stated case givens: Test 17 and 19.
+  - Use exactly the stated case givens: Test whether 17 and 19 are both prime and differ by 2.
 - inputs:
-  - description: Test 17 and 19.
+  - description: Test whether 17 and 19 are both prime and differ by 2.
 - steps:
   - Item:
     - index: 1

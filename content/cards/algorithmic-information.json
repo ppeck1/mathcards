@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+    "setting": "Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.",
     "formal_latex": "K_U(x)=\\min\\{|p|:U(p)=x\\}",
     "signature": {
       "K_U": "shortest-program-length function on finite strings for the fixed universal prefix-free machine U",
@@ -169,7 +169,7 @@
       "title": "A twelve-bit candidate",
       "role": "original_guided_example",
       "question": "A twelve-bit candidate",
-      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "setting": "Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.",
       "assumptions": [
         "Use exactly the stated case givens: A verified12-bit program outputs x on the fixed machine."
       ],
@@ -214,12 +214,12 @@
       "title": "Find a shorter candidate",
       "role": "original_guided_example",
       "question": "Find a shorter candidate",
-      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "setting": "Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.",
       "assumptions": [
-        "Use exactly the stated case givens: A second verified program for x has8 bits."
+        "Use exactly the stated case givens: Verified programs of lengths 12 bits and 8 bits both output x on the fixed machine. Compare their upper bounds."
       ],
       "inputs": {
-        "description": "A second verified program for x has8 bits."
+        "description": "Verified programs of lengths 12 bits and 8 bits both output x on the fixed machine. Compare their upper bounds."
       },
       "steps": [
         {
@@ -259,7 +259,7 @@
       "title": "Unsuccessful search",
       "role": "original_guided_example",
       "question": "Unsuccessful search",
-      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "setting": "Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.",
       "assumptions": [
         "Use exactly the stated case givens: A finite search strategy has not found a program shorter than8 bits."
       ],
@@ -304,7 +304,7 @@
       "title": "Count the parameters",
       "role": "original_guided_example",
       "question": "Count the parameters",
-      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "setting": "Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.",
       "assumptions": [
         "Use exactly the stated case givens: A repeat instruction costs r bits and the encoded repeat count costs c bits."
       ],
@@ -349,7 +349,7 @@
       "title": "Change reference machine",
       "role": "original_guided_example",
       "question": "Change reference machine",
-      "setting": "A description desk receives a long repeated string and several candidate programs. Keep the best known upper bound visible while distinguishing it from an exact complexity value.",
+      "setting": "Several programs print the same repeated string. Compare their lengths, including any parameters, and consider what the shortest candidate can establish about the best possible description.",
       "assumptions": [
         "Use exactly the stated case givens: A compiler from machineV toU has fixed description overhead d."
       ],

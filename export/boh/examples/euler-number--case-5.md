@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:euler-number:case-5", "id": "math:example:euler-number:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:euler-number", "example_id": "math:example:euler-number:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "38f2278e6d4a376adbe46eab6f00c0c981a14e8c59e51431f5214137c7f0a276"}, "purpose": "What value appears as compounding is divided into finer and finer intervals?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "38f2278e6d4a376adbe46eab6f00c0c981a14e8c59e51431f5214137c7f0a276", "status": "draft", "title": "A different starting amount", "topics": ["mathematics", "number-theory", "euler number"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:euler-number:case-5", "id": "math:example:euler-number:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:euler-number", "example_id": "math:example:euler-number:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ee05bd2855cea8330c0280929cb6d9aa7ee0787ba2057618867b8115bc470ad1"}, "purpose": "What value appears as compounding is divided into finer and finer intervals?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ee05bd2855cea8330c0280929cb6d9aa7ee0787ba2057618867b8115bc470ad1", "status": "draft", "title": "A different starting amount", "topics": ["mathematics", "number-theory", "euler number"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A different starting amount
@@ -8,7 +8,7 @@ Parent card: math:concept:euler-number; revision 0.1.0-draft. Original worked dr
 
 Definition unit math:concept:euler-number; revision 0.1.0-draft. Setting: A savings model starts with one unit and a nominal annual rate of one. Increasing the number of equal compounding periods makes a sequence of end-of-year balances. Expression: $e=\lim_{n\to\infty}(1+1/n)^n\approx2.718281828$. Conditions required for a defined value (a case may test their violation): This is an idealized constant-rate model with no fees or withdrawals. n is a positive integer in the compounding sequence. Displayed decimal values are approximations when the expansion is truncated. Scope: The examples calculate selected terms; they do not prove convergence, irrationality, or transcendence of e.
 
-Case unit math:example:euler-number:case-5. Setting: A savings model starts with one unit and a nominal annual rate of one. Increasing the number of equal compounding periods makes a sequence of end-of-year balances. Inputs: {"description": "Use the limiting model with a starting balance of 3."}. Result: {"conclusion": "B\\approx8.154845485"}. Limits: The examples calculate selected terms; they do not prove convergence, irrationality, or transcendence of e.
+Case unit math:example:euler-number:case-5. Setting: A savings model starts with one unit and a nominal annual rate of one. Increasing the number of equal compounding periods makes a sequence of end-of-year balances. Inputs: {"description": "Start with 3 units and compound continuously for one year at a nominal annual rate of 1."}. Result: {"conclusion": "B\\approx8.154845485"}. Limits: The examples calculate selected terms; they do not prove convergence, irrationality, or transcendence of e.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:euler-number:case-5. Setting: A savings model starts with
 - question: A different starting amount
 - setting: A savings model starts with one unit and a nominal annual rate of one. Increasing the number of equal compounding periods makes a sequence of end-of-year balances.
 - assumptions:
-  - Use exactly the stated case givens: Use the limiting model with a starting balance of 3.
+  - Use exactly the stated case givens: Start with 3 units and compound continuously for one year at a nominal annual rate of 1.
 - inputs:
-  - description: Use the limiting model with a starting balance of 3.
+  - description: Start with 3 units and compound continuously for one year at a nominal annual rate of 1.
 - steps:
   - Item:
     - index: 1

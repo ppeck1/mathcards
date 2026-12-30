@@ -503,6 +503,71 @@ test('discrete sweeps retain a continuous clock while publishing only legal stat
 });
 
 
+test('the session paints the requested view once when mounting each Workbench slot', () => {
+  const Session = require('../src/workspace-session.js');
+  const h = harness(true), paints = [], changes = [];
+  const viewState = { view: 'table', camera: 0.42, baseline: { q: 5 }, inspector: null };
+  let session;
+  try {
+    h.document.createComment = () => new Element();
+    session = Session.create({
+      modules: h.registry,
+      slots: [
+        { id: 'work-0', module_id: 'static-test', parameters: { q: 3 }, viewState },
+        { id: 'work-1', module_id: 'static-test', parameters: { q: 6 } }
+      ],
+      mount(slot) {
+        const { root } = h.createPanel(slot.id);
+        const controls = new Element();
+        controls.before = () => {};
+        root.selectors.set('.lab-controls', controls);
+        return Playground.mount(root, {
+          slug: slot.module_id, parameters: slot.parameters, workspace: true,
+          deferInitialDraw: true, onPaint: frame => paints.push(frame),
+          onChange: () => changes.push(slot.id)
+        });
+      }
+    });
+    assert.equal(session.activate('work-0').valid, true);
+    assert.deepEqual(changes, [], 'Mounting must not publish a phantom edit.');
+    assert.deepEqual(paints.map(frame => frame.view), ['table']);
+    assert.equal(paints[0].result.output, 9);
+    assert.equal(paints[0].camera, 0.42);
+    assert.deepEqual(paints[0].baseline, { q: 5 });
+    assert.equal(session.activate('work-1').valid, true);
+    const second = paints.filter(frame => frame.slot === 'work-1');
+    assert.deepEqual(second.map(frame => frame.view), ['geometry']);
+    assert.equal(second[0].result.output, 36);
+    assert.deepEqual(session.controller('work-0').getViewState(), viewState);
+  } finally { session?.destroy(); h.restore(); }
+});
+
+test('shared scale scores each candidate once and keeps the first equal maximum', () => {
+  const scores = [], paints = [];
+  const h = harness(true, {
+    sweeps: [{ key: 'q', label: 'Side', min: 0, max: 8 }],
+    referenceWeight(parameters, result) {
+      scores.push(parameters.q);
+      return result.output === 16 || result.output === 64 ? 1 : 0;
+    }
+  });
+  let host;
+  try {
+    host = Playground.mount(h.root, {
+      slug: 'static-test', parameters: h.parameters,
+      sharedScale: () => true, peerParameters: () => [{ q: 4 }],
+      onPaint: frame => paints.push(frame)
+    });
+    assert.equal(scores.length, 2 + 2 * 21);
+    assert.deepEqual(paints[0].graphReference, { q: 4 });
+    host.redraw();
+    assert.equal(scores.length, 44, 'An unchanged scale still uses the cached result.');
+    host.applyParameters({ q: 8 }, { immediate: true });
+    assert.equal(scores.length, 88);
+    assert.deepEqual(paints.at(-1).graphReference, { q: 8 });
+  } finally { host?.destroy(); h.restore(); }
+});
+
 test('a containing workspace receives scoped painted values without owning model state', () => {
   const h = harness(true), paints = [];
   let host;

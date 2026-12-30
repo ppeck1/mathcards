@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:coding", "id": "math:concept:coding", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:coding", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "54a9fecbf05d3ea3eb35669a300f32f8dfb93e416b7fe5b24fa09f6955beb295"}, "purpose": "What does an extra parity position detect, and what can it miss?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "54a9fecbf05d3ea3eb35669a300f32f8dfb93e416b7fe5b24fa09f6955beb295", "status": "draft", "title": "Coding", "topics": ["mathematics", "information", "coding"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:coding", "id": "math:concept:coding", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:coding", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "1436ed8b6d5ef4201a2979c593f09ffa3fefe4958da3aeb868c63960b20e3317"}, "purpose": "What does an extra parity position detect, and what can it miss?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "1436ed8b6d5ef4201a2979c593f09ffa3fefe4958da3aeb868c63960b20e3317", "status": "draft", "title": "Coding", "topics": ["mathematics", "information", "coding"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Coding
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:coding; revision 0.1.0-draft. Setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks. Expression: $C(a,b)=(a,b,(a+b)\bmod2)$. Conditions required for a defined value (a case may test their violation): The source message contains exactly two bits and the transmitted block three bits. The code uses even total parity. The receiver knows the block boundary and the code; timing errors are omitted. Scope: This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.
+Definition unit math:concept:coding; revision 0.1.0-draft. Setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two. Expression: $C(a,b)=(a,b,(a+b)\bmod2)$. Conditions required for a defined value (a case may test their violation): The source message contains exactly two bits and the transmitted block three bits. The code uses even total parity. The receiver knows the block boundary and the code; timing errors are omitted. Scope: This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A code maps source messages into signal patterns under an agreed rule. Redundant
 
 ## Definition
 
-- setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks.
+- setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two.
 - formal latex: C(a,b)=(a,b,(a+b)\bmod2)
 - signature:
   - C: the declared even-parity encoding function
@@ -201,7 +201,7 @@ A code maps source messages into signal patterns under an agreed rule. Redundant
   - title: Encode status10
   - role: original_guided_example
   - question: Encode status10
-  - setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks.
+  - setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two.
   - assumptions:
     - Use exactly the stated case givens: Source bits a=1,b=0.
   - inputs:
@@ -216,11 +216,11 @@ A code maps source messages into signal patterns under an agreed rule. Redundant
       - expression: C(1,0)=101
       - reason: Append the parity position after the source.
   - result:
-    - conclusion: Block101.
+    - conclusion: Block 101.
   - interpretation: The block contains the original status plus a redundant check.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Block101.
+    - expected: Block 101.
   - limits: This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.
   - preset: null
   - provenance:
@@ -237,7 +237,7 @@ A code maps source messages into signal patterns under an agreed rule. Redundant
   - title: Encode status01
   - role: original_guided_example
   - question: Encode status01
-  - setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks.
+  - setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two.
   - assumptions:
     - Use exactly the stated case givens: Source bits a=0,b=1.
   - inputs:
@@ -252,11 +252,11 @@ A code maps source messages into signal patterns under an agreed rule. Redundant
       - expression: C(0,1)=011
       - reason: Keep the source order unchanged.
   - result:
-    - conclusion: Block011.
+    - conclusion: Block 011.
   - interpretation: Parity does not replace the source bits; it constrains their encoded block.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Block011.
+    - expected: Block 011.
   - limits: This is a fixed three-bit toy code. It does not correct synchronization errors, certify a real protocol, or establish the capabilities of stronger error-correcting codes.
   - preset: null
   - provenance:
@@ -273,7 +273,7 @@ A code maps source messages into signal patterns under an agreed rule. Redundant
   - title: Detect a single flip
   - role: original_guided_example
   - question: Detect a single flip
-  - setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks.
+  - setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two.
   - assumptions:
     - Use exactly the stated case givens: Send101; receive001 after the first position changes.
   - inputs:
@@ -309,7 +309,7 @@ A code maps source messages into signal patterns under an agreed rule. Redundant
   - title: Two flips can pass
   - role: original_guided_example
   - question: Two flips can pass
-  - setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks.
+  - setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two.
   - assumptions:
     - Use exactly the stated case givens: Send000; receive110 after two positions change.
   - inputs:
@@ -345,7 +345,7 @@ A code maps source messages into signal patterns under an agreed rule. Redundant
   - title: Why detection is not correction
   - role: original_guided_example
   - question: Why detection is not correction
-  - setting: A parcel scanner sends two status bits and appends their parity. Highlight the check bit, flip selected received positions, and compare valid and invalid blocks.
+  - setting: A parcel scanner sends two status bits and a third bit that makes the number of ones even. Compare the sent and received blocks after one change and after two.
   - assumptions:
     - Use exactly the stated case givens: Receive001; assume at most one changed position.
   - inputs:

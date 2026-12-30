@@ -30,14 +30,22 @@
     return cameraBox({x:box.x+(box.width-width)/2,y:box.y+(box.height-height)/2,width,height});
   }
   function create(input={}){
-    const areas=Regions.create(input),connections=Concepts.create(input),first=connections.node('function')?.slug||connections.nodes[0]?.slug||null;
+    // Lesson links and map navigation only need titles and territories.
+    const areas=Regions.create(input),cards=new Map();
+    for(const card of input.cards||[]){
+      if(cards.has(card.slug))throw new RangeError('Duplicate atlas concept: '+card.slug);
+      cards.set(card.slug,card);
+    }
+    const first=cards.has('function')?'function':cards.keys().next().value||null;
+    let graph;
+    const connections=()=>graph ??= Concepts.create(input);
     const initial=()=>({mode:'map',regionId:null,topicId:null,selectedSlug:first});
     function normalize(value={}){
       const state=initial(),region=areas.getRegion(value.regionId),topic=areas.getTopic(value.topicId);
       state.mode=value.mode==='connections'?'connections':'map';
       state.regionId=topic?.regionId||region?.id||null;state.topicId=topic?.id||null;
       const nearby=topic?.availableCards.length?topic.availableCards:areas.getRegion(state.regionId)?.availableCards||[];
-      state.selectedSlug=connections.node(value.selectedSlug)?.slug||nearby[0]?.slug||first;
+      state.selectedSlug=cards.get(value.selectedSlug)?.slug||nearby[0]?.slug||first;
       return state;
     }
     function stateFromPath(path=[]){
@@ -45,20 +53,13 @@
       if(!Array.isArray(path))return initial();
       let parts;try{parts=path.map(part=>decodeURIComponent(String(part)));}catch(_){return initial();}
       if(parts[0]==='map')return normalize({regionId:parts[1],topicId:parts[1]&&parts[2]?parts[1]+':'+parts[2]:null});
-      return connections.node(parts[0])?normalize({mode:'connections',selectedSlug:parts[0]}):initial();
+      return cards.has(parts[0])?normalize({mode:'connections',selectedSlug:parts[0]}):initial();
     }
     function pathForState(value){
       const state=normalize(value),topic=areas.getTopic(state.topicId);
       return state.mode==='connections'&&state.selectedSlug?[state.selectedSlug]:state.regionId?['map',state.regionId,...(topic?[topic.shortId]:[])]:[];
     }
-    function pathForCard(slug){
-      const card=connections.node(slug);if(!card)return[];
-      const words=value=>String(value).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(word=>word.length>2).map(word=>word.replace(/s$/,''));
-      const terms=new Set(words(card.title+' '+slug.replace(/-/g,' ')));
-      const score=topic=>words(topic.title+' '+topic.aliases.join(' ')).reduce((sum,word)=>sum+(terms.has(word)?1:0),0);
-      const topic=areas.topics.filter(item=>item.availableCards.some(candidate=>candidate.slug===slug)).map((item,index)=>({item,index,score:score(item)})).sort((a,b)=>b.score-a.score||a.index-b.index)[0]?.item;
-      return topic?['map',topic.regionId,topic.shortId]:[];
-    }
+    const pathForCard=slug=>Regions.pathForCard(cards.get(slug));
     function selectedBounds(state){return cameraBox(Landscape.boundsForTopic(state.topicId)||Landscape.boundsForRegion(state.regionId)||Landscape.overviewBounds());}
     const scopeCounts=scope=>scope.availableCount+' lessons'+(scope.introducedCount?' · '+scope.introducedCount+' introductions':'')+' · '+scope.plannedCount+' planned';
     function topicButton(topic,selected=false){
@@ -129,7 +130,7 @@
           if(focusKey)focusSelection(focusKey);
         }else{
           follower.settle();neighborhood?.destroy();
-          neighborhood=connections.mount(connectionHost,{selectedSlug:state.selectedSlug,onSelect:slug=>{state.selectedSlug=slug;notify();}});
+          neighborhood=connections().mount(connectionHost,{selectedSlug:state.selectedSlug,onSelect:slug=>{state.selectedSlug=slug;notify();}});
         }
       }
       function chooseRegion(id,settings={}){
@@ -142,7 +143,7 @@
         state=normalize({...state,mode:'map',topicId:topic.id,regionId:topic.regionId,selectedSlug:topic.availableCards[0]?.slug||state.selectedSlug});paint(settings);notify();return true;
       }
       function showConnections(slug){
-        if(destroyed||!connections.node(slug))return false;
+        if(destroyed||!cards.has(slug))return false;
         state=normalize({...state,mode:'connections',selectedSlug:slug});paint();notify();return true;
       }
       function zoom(factor){if(destroyed||state.mode!=='map')return;follower.setTarget(scaleCamera(follower.current(),factor));}
@@ -242,7 +243,7 @@
       media?.addEventListener('change',reduced);paint({animate:false});
       return Object.freeze({selectRegion:chooseRegion,selectTopic:chooseTopic,showConnections,zoom,getState:()=>({...state,camera:follower.current()}),destroy(){if(destroyed)return;destroyed=true;observer?.disconnect();if(!observer&&typeof window!=='undefined')window.removeEventListener('resize',resize);neighborhood?.destroy();follower.destroy();if(gesture&&canvas.hasPointerCapture?.(gesture.id))canvas.releasePointerCapture(gesture.id);gesture=null;host.removeEventListener('click',action);host.removeEventListener('keydown',action);host.removeEventListener('keydown',keys);host.removeEventListener('change',change);host.removeEventListener('input',searchInput);host.removeEventListener('focusin',focusIn);canvas.removeEventListener('pointerdown',pointerDown);canvas.removeEventListener('pointermove',pointerMove);canvas.removeEventListener('pointerup',pointerEnd);canvas.removeEventListener('pointercancel',pointerEnd);canvas.removeEventListener('pointerleave',pointerLeave);media?.removeEventListener('change',reduced);}});
     }
-    return Object.freeze({areas,connections,stateFromPath,pathForState,pathForCard,markup,panelMarkup,mount});
+    return Object.freeze({areas,get connections(){return connections();},stateFromPath,pathForState,pathForCard,markup,panelMarkup,mount});
   }
   return Object.freeze({create,cameraBox,scaleCamera,fitCamera});
 });

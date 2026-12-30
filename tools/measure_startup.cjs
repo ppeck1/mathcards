@@ -299,6 +299,17 @@ function components({ profile = false } = {}) {
   };
 }
 
+// Include header search and both deferred storage factories. The first
+// view-specific state comes next, outside this Node-only measurement.
+function bootstrapBoundary(app) {
+  const token = 'const activeStudios=';
+  const position = app.indexOf(token);
+  if (position <= 0 || position !== app.lastIndexOf(token)) {
+    throw new Error('Built app or bootstrap boundary is stale or ambiguous.');
+  }
+  return position;
+}
+
 function productionPrefix(html, app) {
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   if (scripts.length !== 1)
@@ -306,8 +317,8 @@ function productionPrefix(html, app) {
   const code = scripts[0][1],
     normalizedApp = app.replace(/\r\n/g, '\n'),
     offset = code.lastIndexOf(normalizedApp),
-    boundary = normalizedApp.indexOf('let storage;');
-  if (offset < 0 || boundary < 0 || code.slice(offset + normalizedApp.length).trim())
+    boundary = bootstrapBoundary(normalizedApp);
+  if (offset < 0 || code.slice(offset + normalizedApp.length).trim())
     throw new Error('Built app or bootstrap boundary is stale or ambiguous.');
   const guard =
     '\n{const api=globalThis.AtlasMathIndex;globalThis.AtlasMathIndex=Object.freeze({...api,create(){throw new Error("Runtime reference compilation");},compile(){throw new Error("Runtime reference compilation");}});}\n';
@@ -341,7 +352,7 @@ function production() {
     sourceBytes: bytes(source),
     runtimeCompilationGuard: true,
     scope:
-      'Built concatenated inline script prefix through header search, before storage and main-view mounting; Node/V8 diagnostic, not the acceptance gate or browser qualification.'
+      'Built inline script through deferred storage setup, before the first view mounts. Node/V8 diagnostic only.'
   };
 }
 
@@ -520,6 +531,7 @@ else
     summarize,
     qualification,
     exitCodeFor,
+    bootstrapBoundary,
     productionPrefix,
     options
   };

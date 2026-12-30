@@ -53,6 +53,20 @@
   const normalize=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const unique=records=>[...new Map(records.map(record=>[record.id,record])).values()];
   const routes=new Map((Routes?.records||[]).map(record=>[record.slug,record]));
+  // A lesson link needs only its own topic, without building the full map and search index.
+  function pathForCard(card){
+    if(!card||typeof card.slug!=='string')return[];
+    const {slug}=card;
+    const words=value=>String(value).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(word=>word.length>2).map(word=>word.replace(/s$/,''));
+    const terms=new Set(words(card.title+' '+slug.replace(/-/g,' ')));
+    let best=-1,path=[];
+    for(const region of definitions)for(const topic of region.topics){
+      if(!topic.refs.includes(slug))continue;
+      const score=words(topic.title+' '+topic.aliases.join(' ')).reduce((sum,word)=>sum+(terms.has(word)?1:0),0);
+      if(score>best){best=score;path=['map',region.id,topic.id];}
+    }
+    return path;
+  }
   function create({cards=[],coverage=[]}={}){
     if(!Array.isArray(cards)||!Array.isArray(coverage))throw new TypeError('Map cards and coverage must be arrays.');
     const cardById=new Map(),coverageById=new Map(),regionById=new Map(),topicById=new Map(),conceptById=new Map();
@@ -96,5 +110,5 @@
     }
     return Object.freeze({regions:freeze(regions),topics:freeze(topics),availableCount:unique(topics.flatMap(topic=>topic.availableCards)).length,introducedCount:unique(topics.flatMap(topic=>topic.introducedConcepts)).length,plannedCount:unique(topics.flatMap(topic=>topic.plannedConcepts)).length,getRegion:id=>typeof id==='string'?regionById.get(id)||null:null,getTopic:id=>typeof id==='string'?topicById.get(id)||null:null,getConcept:id=>typeof id==='string'?conceptById.get(id)||null:null,search});
   }
-  return Object.freeze({create});
+  return Object.freeze({create,pathForCard});
 });

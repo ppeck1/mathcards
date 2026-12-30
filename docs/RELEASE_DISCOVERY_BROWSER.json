@@ -1,0 +1,640 @@
+{
+  "startedAt": "2026-12-23T22:48:55.466Z",
+  "artifactSHA256": "3f524eabefe9848b2e4969298845273e2c9ab4ef2c718336fd040cb71f767b2f",
+  "protocol": {
+    "freshContexts": true,
+    "userProfile": false,
+    "externalRequests": "blocked",
+    "serviceWorkers": "blocked",
+    "layouts": [
+      1365,
+      390,
+      320,
+      "683 CSS pixels at device scale 2"
+    ],
+    "magnification": "The 200% reflow-equivalent case uses a 683 CSS-pixel viewport at device scale 2, corresponding to half a 1365-pixel desktop viewport. This does not test browser-chrome zoom shortcuts."
+  },
+  "limitations": [
+    "Headless Chrome does not qualify physical-phone touch, Safari, or actual assistive-technology speech."
+  ],
+  "cases": [
+    {
+      "width": 1365,
+      "zoom": 1,
+      "checks": [
+        {
+          "name": "Native learning-path disclosure, start and next links work with keyboard and Back restores disclosure",
+          "pass": true,
+          "details": {
+            "suggestedPaths": 6,
+            "focus": {
+              "tag": "H2",
+              "text": "Find your corner of the atlas.",
+              "href": null,
+              "connected": true,
+              "visible": true
+            }
+          }
+        },
+        {
+          "name": "Experience filters retain the live query and honest capabilities; lesson Back restores the exact card",
+          "pass": true,
+          "details": {
+            "slug": "function-composition",
+            "focus": {
+              "tag": "A",
+              "text": "Try the model ↗",
+              "href": "#card/function-composition",
+              "connected": true,
+              "visible": true
+            }
+          }
+        },
+        {
+          "name": "Global search follows question text to an existing lesson and keeps native keyboard result navigation",
+          "pass": true,
+          "details": {
+            "focus": {
+              "tag": "A",
+              "text": "Download the offline atlas",
+              "href": "standalone.html",
+              "connected": true,
+              "visible": true
+            },
+            "question": "At a library desk, half the check-ins return one book. Among the other half, increase the two-book share from "
+          }
+        },
+        {
+          "name": "#explore readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 1365,
+              "scrollWidth": 1365,
+              "zoom": "1"
+            },
+            "stops": [
+              "INPUT:",
+              "BUTTON:Jump to results ↓",
+              "SELECT:All lessonsInteractive models · 175",
+              "SUMMARY:Follow a short learning path",
+              "BUTTON:Browse all 367 ideas →",
+              "BUTTON:01FoundationsThe language used to s",
+              "BUTTON:02NumbersNumber systems, comparison",
+              "BUTTON:03Algebra and structureRules for tr",
+              "BUTTON:04Shape and spaceLengths, angles, g",
+              "BUTTON:05Change and motionApproaching valu",
+              "BUTTON:06Chance and inferenceProbabilities",
+              "BUTTON:07ComputationNetworks, procedures, "
+            ]
+          }
+        },
+        {
+          "name": "#atlas readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 1365,
+              "scrollWidth": 1365,
+              "zoom": "1"
+            },
+            "stops": [
+              "BUTTON:Map",
+              "BUTTON:Concept connections",
+              "A:#explore/section/cards",
+              "INPUT:",
+              "SUMMARY:Find a place",
+              "DIV:A map of mathematicsSummit height i",
+              "g:",
+              "g:",
+              "g:",
+              "g:",
+              "g:",
+              "g:"
+            ]
+          }
+        },
+        {
+          "name": "#index/addition readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 1365,
+              "scrollWidth": 1365,
+              "zoom": "1"
+            },
+            "stops": [
+              "A:#atlas",
+              "INPUT:",
+              "SELECT:All fieldsNumbers & operations (119",
+              "BUTTON:All entries",
+              "BUTTON:Symbols & notation",
+              "BUTTON:A–Z",
+              "SUMMARY:All symbols & notation1475 forms · ",
+              "BUTTON:+AdditionNumbers & operations239",
+              "BUTTON:← Previous",
+              "BUTTON:Next →",
+              "A:#card/circle-manifold",
+              "A:#card/covariance-matrix"
+            ]
+          }
+        },
+        {
+          "name": "#search/entropy readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 1365,
+              "scrollWidth": 1365,
+              "zoom": "1"
+            },
+            "stops": [
+              "INPUT:",
+              "BUTTON:Clear search",
+              "BUTTON:Everything",
+              "BUTTON:Definitions",
+              "BUTTON:Lessons",
+              "BUTTON:Map areas",
+              "BUTTON:Subjects",
+              "A:#index/entropy",
+              "A:standalone.html"
+            ]
+          }
+        },
+        {
+          "name": "No runtime errors or external requests",
+          "pass": true,
+          "details": true
+        }
+      ],
+      "errors": [],
+      "blocked": [],
+      "pass": true,
+      "screenshot": "<repo>\\qa-ready-discovery-proofs\\explore-1365-zoom-1.png"
+    },
+    {
+      "width": 390,
+      "zoom": 1,
+      "checks": [
+        {
+          "name": "Native learning-path disclosure, start and next links work with keyboard and Back restores disclosure",
+          "pass": true,
+          "details": {
+            "suggestedPaths": 6,
+            "focus": {
+              "tag": "H2",
+              "text": "Find your corner of the atlas.",
+              "href": null,
+              "connected": true,
+              "visible": true
+            }
+          }
+        },
+        {
+          "name": "Experience filters retain the live query and honest capabilities; lesson Back restores the exact card",
+          "pass": true,
+          "details": {
+            "slug": "function-composition",
+            "focus": {
+              "tag": "A",
+              "text": "Try the model ↗",
+              "href": "#card/function-composition",
+              "connected": true,
+              "visible": true
+            }
+          }
+        },
+        {
+          "name": "Global search follows question text to an existing lesson and keeps native keyboard result navigation",
+          "pass": true,
+          "details": {
+            "focus": {
+              "tag": "A",
+              "text": "Download the offline atlas",
+              "href": "standalone.html",
+              "connected": true,
+              "visible": true
+            },
+            "question": "At a library desk, half the check-ins return one book. Among the other half, increase the two-book share from "
+          }
+        },
+        {
+          "name": "#explore readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 390,
+              "scrollWidth": 390,
+              "zoom": "1"
+            },
+            "stops": [
+              "INPUT:",
+              "BUTTON:Jump to results ↓",
+              "SELECT:All lessonsInteractive models · 175",
+              "SUMMARY:Follow a short learning path",
+              "BUTTON:Browse all 367 ideas →",
+              "BUTTON:01FoundationsThe language used to s",
+              "BUTTON:02NumbersNumber systems, comparison",
+              "BUTTON:03Algebra and structureRules for tr",
+              "BUTTON:04Shape and spaceLengths, angles, g",
+              "BUTTON:05Change and motionApproaching valu",
+              "BUTTON:06Chance and inferenceProbabilities",
+              "BUTTON:07ComputationNetworks, procedures, "
+            ]
+          }
+        },
+        {
+          "name": "#atlas readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 390,
+              "scrollWidth": 390,
+              "zoom": "1"
+            },
+            "stops": [
+              "BUTTON:Map",
+              "BUTTON:Concept connections",
+              "A:#explore/section/cards",
+              "INPUT:",
+              "SUMMARY:Find a place",
+              "DIV:A map of mathematicsSummit height i",
+              "g:",
+              "g:",
+              "g:",
+              "g:",
+              "g:",
+              "g:"
+            ]
+          }
+        },
+        {
+          "name": "#index/addition readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 390,
+              "scrollWidth": 390,
+              "zoom": "1"
+            },
+            "stops": [
+              "A:#atlas",
+              "INPUT:",
+              "SELECT:All fieldsNumbers & operations (119",
+              "BUTTON:All entries",
+              "BUTTON:Symbols & notation",
+              "BUTTON:A–Z",
+              "SUMMARY:All symbols & notation1475 forms · ",
+              "BUTTON:+AdditionNumbers & operations239",
+              "BUTTON:← Previous",
+              "BUTTON:Next →",
+              "A:#card/circle-manifold",
+              "A:#card/covariance-matrix"
+            ]
+          }
+        },
+        {
+          "name": "#search/entropy readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 390,
+              "scrollWidth": 390,
+              "zoom": "1"
+            },
+            "stops": [
+              "INPUT:",
+              "BUTTON:Clear search",
+              "BUTTON:Everything",
+              "BUTTON:Definitions",
+              "BUTTON:Lessons",
+              "BUTTON:Map areas",
+              "BUTTON:Subjects",
+              "A:#index/entropy",
+              "A:standalone.html"
+            ]
+          }
+        },
+        {
+          "name": "No runtime errors or external requests",
+          "pass": true,
+          "details": true
+        }
+      ],
+      "errors": [],
+      "blocked": [],
+      "pass": true,
+      "screenshot": "<repo>\\qa-ready-discovery-proofs\\explore-390-zoom-1.png"
+    },
+    {
+      "width": 320,
+      "zoom": 1,
+      "checks": [
+        {
+          "name": "Native learning-path disclosure, start and next links work with keyboard and Back restores disclosure",
+          "pass": true,
+          "details": {
+            "suggestedPaths": 6,
+            "focus": {
+              "tag": "H2",
+              "text": "Find your corner of the atlas.",
+              "href": null,
+              "connected": true,
+              "visible": true
+            }
+          }
+        },
+        {
+          "name": "Experience filters retain the live query and honest capabilities; lesson Back restores the exact card",
+          "pass": true,
+          "details": {
+            "slug": "function-composition",
+            "focus": {
+              "tag": "A",
+              "text": "Try the model ↗",
+              "href": "#card/function-composition",
+              "connected": true,
+              "visible": true
+            }
+          }
+        },
+        {
+          "name": "Global search follows question text to an existing lesson and keeps native keyboard result navigation",
+          "pass": true,
+          "details": {
+            "focus": {
+              "tag": "A",
+              "text": "Download the offline atlas",
+              "href": "standalone.html",
+              "connected": true,
+              "visible": true
+            },
+            "question": "At a library desk, half the check-ins return one book. Among the other half, increase the two-book share from "
+          }
+        },
+        {
+          "name": "#explore readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 320,
+              "scrollWidth": 320,
+              "zoom": "1"
+            },
+            "stops": [
+              "INPUT:",
+              "BUTTON:Jump to results ↓",
+              "SELECT:All lessonsInteractive models · 175",
+              "SUMMARY:Follow a short learning path",
+              "BUTTON:Browse all 367 ideas →",
+              "BUTTON:01FoundationsThe language used to s",
+              "BUTTON:02NumbersNumber systems, comparison",
+              "BUTTON:03Algebra and structureRules for tr",
+              "BUTTON:04Shape and spaceLengths, angles, g",
+              "BUTTON:05Change and motionApproaching valu",
+              "BUTTON:06Chance and inferenceProbabilities",
+              "BUTTON:07ComputationNetworks, procedures, "
+            ]
+          }
+        },
+        {
+          "name": "#atlas readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 320,
+              "scrollWidth": 320,
+              "zoom": "1"
+            },
+            "stops": [
+              "BUTTON:Map",
+              "BUTTON:Concept connections",
+              "A:#explore/section/cards",
+              "INPUT:",
+              "SUMMARY:Find a place",
+              "DIV:A map of mathematicsSummit height i",
+              "g:",
+              "g:",
+              "g:",
+              "g:",
+              "g:",
+              "g:"
+            ]
+          }
+        },
+        {
+          "name": "#index/addition readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 320,
+              "scrollWidth": 320,
+              "zoom": "1"
+            },
+            "stops": [
+              "A:#atlas",
+              "INPUT:",
+              "SELECT:All fieldsNumbers & operations (119",
+              "BUTTON:All entries",
+              "BUTTON:Symbols & notation",
+              "BUTTON:A–Z",
+              "SUMMARY:All symbols & notation1475 forms · ",
+              "BUTTON:+AdditionNumbers & operations239",
+              "BUTTON:← Previous",
+              "BUTTON:Next →",
+              "A:#card/circle-manifold",
+              "A:#card/covariance-matrix"
+            ]
+          }
+        },
+        {
+          "name": "#search/entropy readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 320,
+              "scrollWidth": 320,
+              "zoom": "1"
+            },
+            "stops": [
+              "INPUT:",
+              "BUTTON:Clear search",
+              "BUTTON:Everything",
+              "BUTTON:Definitions",
+              "BUTTON:Lessons",
+              "BUTTON:Map areas",
+              "BUTTON:Subjects",
+              "A:#index/entropy",
+              "A:standalone.html"
+            ]
+          }
+        },
+        {
+          "name": "No runtime errors or external requests",
+          "pass": true,
+          "details": true
+        }
+      ],
+      "errors": [],
+      "blocked": [],
+      "pass": true,
+      "screenshot": "<repo>\\qa-ready-discovery-proofs\\explore-320-zoom-1.png"
+    },
+    {
+      "width": 1365,
+      "zoom": 2,
+      "checks": [
+        {
+          "name": "Native learning-path disclosure, start and next links work with keyboard and Back restores disclosure",
+          "pass": true,
+          "details": {
+            "suggestedPaths": 6,
+            "focus": {
+              "tag": "H2",
+              "text": "Find your corner of the atlas.",
+              "href": null,
+              "connected": true,
+              "visible": true
+            }
+          }
+        },
+        {
+          "name": "Experience filters retain the live query and honest capabilities; lesson Back restores the exact card",
+          "pass": true,
+          "details": {
+            "slug": "function-composition",
+            "focus": {
+              "tag": "A",
+              "text": "Try the model ↗",
+              "href": "#card/function-composition",
+              "connected": true,
+              "visible": true
+            }
+          }
+        },
+        {
+          "name": "Global search follows question text to an existing lesson and keeps native keyboard result navigation",
+          "pass": true,
+          "details": {
+            "focus": {
+              "tag": "A",
+              "text": "Download the offline atlas",
+              "href": "standalone.html",
+              "connected": true,
+              "visible": true
+            },
+            "question": "At a library desk, half the check-ins return one book. Among the other half, increase the two-book share from "
+          }
+        },
+        {
+          "name": "#explore readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 683,
+              "scrollWidth": 683,
+              "zoom": "1"
+            },
+            "stops": [
+              "INPUT:",
+              "BUTTON:Jump to results ↓",
+              "SELECT:All lessonsInteractive models · 175",
+              "SUMMARY:Follow a short learning path",
+              "BUTTON:Browse all 367 ideas →",
+              "BUTTON:01FoundationsThe language used to s",
+              "BUTTON:02NumbersNumber systems, comparison",
+              "BUTTON:03Algebra and structureRules for tr",
+              "BUTTON:04Shape and spaceLengths, angles, g",
+              "BUTTON:05Change and motionApproaching valu",
+              "BUTTON:06Chance and inferenceProbabilities",
+              "BUTTON:07ComputationNetworks, procedures, "
+            ]
+          }
+        },
+        {
+          "name": "#atlas readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 683,
+              "scrollWidth": 683,
+              "zoom": "1"
+            },
+            "stops": [
+              "BUTTON:Map",
+              "BUTTON:Concept connections",
+              "A:#explore/section/cards",
+              "INPUT:",
+              "SUMMARY:Find a place",
+              "DIV:A map of mathematicsSummit height i",
+              "g:",
+              "g:",
+              "g:",
+              "g:",
+              "g:",
+              "g:"
+            ]
+          }
+        },
+        {
+          "name": "#index/addition readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 683,
+              "scrollWidth": 683,
+              "zoom": "1"
+            },
+            "stops": [
+              "A:#atlas",
+              "INPUT:",
+              "SELECT:All fieldsNumbers & operations (119",
+              "BUTTON:All entries",
+              "BUTTON:Symbols & notation",
+              "BUTTON:A–Z",
+              "SUMMARY:All symbols & notation1475 forms · ",
+              "BUTTON:+AdditionNumbers & operations239",
+              "BUTTON:← Previous",
+              "BUTTON:Next →",
+              "A:#card/circle-manifold",
+              "A:#card/covariance-matrix"
+            ]
+          }
+        },
+        {
+          "name": "#search/entropy readable reflow and visible connected Tab targets",
+          "pass": true,
+          "details": {
+            "geometry": {
+              "width": 683,
+              "scrollWidth": 683,
+              "zoom": "1"
+            },
+            "stops": [
+              "INPUT:",
+              "BUTTON:Clear search",
+              "BUTTON:Everything",
+              "BUTTON:Definitions",
+              "BUTTON:Lessons",
+              "BUTTON:Map areas",
+              "BUTTON:Subjects",
+              "A:#index/entropy",
+              "A:standalone.html"
+            ]
+          }
+        },
+        {
+          "name": "No runtime errors or external requests",
+          "pass": true,
+          "details": true
+        }
+      ],
+      "errors": [],
+      "blocked": [],
+      "pass": true,
+      "screenshot": "<repo>\\qa-ready-discovery-proofs\\explore-1365-zoom-2.png"
+    }
+  ],
+  "pass": true,
+  "finishedAt": "2026-12-23T22:49:08.719Z"
+}

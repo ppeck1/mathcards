@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:oral-communication:case-3", "id": "math:example:oral-communication:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:oral-communication", "example_id": "math:example:oral-communication:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "12ee2126485a5c420ddb6ab1147b90138a55c6f82e99ee5aa6c4de7e20d9ec8d"}, "purpose": "How can repetition and clarification help a spoken message?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "12ee2126485a5c420ddb6ab1147b90138a55c6f82e99ee5aa6c4de7e20d9ec8d", "status": "draft", "title": "Correct one wrong repetition", "topics": ["mathematics", "information", "oral communication"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:oral-communication:case-3", "id": "math:example:oral-communication:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:oral-communication", "example_id": "math:example:oral-communication:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "6c66d8a1d72e322e6351595aa58f24d893e6ce1557d189bc044a232247ceae98"}, "purpose": "How can repetition and clarification help a spoken message?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "6c66d8a1d72e322e6351595aa58f24d893e6ce1557d189bc044a232247ceae98", "status": "draft", "title": "Correct one wrong repetition", "topics": ["mathematics", "information", "oral communication"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Correct one wrong repetition
@@ -8,7 +8,7 @@ Parent card: math:concept:oral-communication; revision 0.1.0-draft. Original wor
 
 Definition unit math:concept:oral-communication; revision 0.1.0-draft. Setting: Two hikers agree that yes means take the bridge and no means take the trail. Compare one spoken choice, repeated votes, and a clarifying question when the words are ambiguous. Expression: $M=2^b$. Conditions required for a defined value (a case may test their violation): Counting examples use a finite agreed message set. The three-repeat correction example assumes at most one binary substitution error. No measured human hearing or language error rates are asserted. Scope: A binary substitution model omits pronunciation, attention, social context, and semantic misunderstandings. No historical origin of speech or general human communication-capacity claim is made.
 
-Case unit math:example:oral-communication:case-3. Setting: Two hikers agree that yes means take the bridge and no means take the trail. Compare one spoken choice, repeated votes, and a clarifying question when the words are ambiguous. Inputs: {"description": "Send111; receive101; at most one substitution error."}. Result: {"conclusion": "Original1 is recovered."}. Limits: A binary substitution model omits pronunciation, attention, social context, and semantic misunderstandings. No historical origin of speech or general human communication-capacity claim is made.
+Case unit math:example:oral-communication:case-3. Setting: Two hikers agree that yes means take the bridge and no means take the trail. Compare one spoken choice, repeated votes, and a clarifying question when the words are ambiguous. Inputs: {"description": "Send111; receive101; at most one substitution error."}. Result: {"conclusion": "Original 1 is recovered."}. Limits: A binary substitution model omits pronunciation, attention, social context, and semantic misunderstandings. No historical origin of speech or general human communication-capacity claim is made.
 
 ## Complete worked case
 
@@ -31,11 +31,11 @@ Case unit math:example:oral-communication:case-3. Setting: Two hikers agree that
     - expression: Majority chooses1
     - reason: The stated one-error limit guarantees two correct copies.
 - result:
-  - conclusion: Original1 is recovered.
+  - conclusion: Original 1 is recovered.
 - interpretation: This correction guarantee depends on the error bound and encoding rule.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Original1 is recovered.
+  - expected: Original 1 is recovered.
 - limits: A binary substitution model omits pronunciation, attention, social context, and semantic misunderstandings. No historical origin of speech or general human communication-capacity claim is made.
 - preset: null
 - provenance:

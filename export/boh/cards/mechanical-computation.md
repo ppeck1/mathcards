@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:mechanical-computation", "id": "math:concept:mechanical-computation", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:mechanical-computation", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f0334c1e01070896c74c567083c6a38b33f970a29c6de9ade982def67713c43e"}, "purpose": "How can a physical state carry an arithmetic operation?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f0334c1e01070896c74c567083c6a38b33f970a29c6de9ade982def67713c43e", "status": "draft", "title": "Mechanical computation", "topics": ["mathematics", "computation", "mechanical computation"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:mechanical-computation", "id": "math:concept:mechanical-computation", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:mechanical-computation", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "c300c7bae214f8477d6270dcdc12c6f9d5c4b5211f398984f85ba25f71c25ce4"}, "purpose": "How can a physical state carry an arithmetic operation?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "c300c7bae214f8477d6270dcdc12c6f9d5c4b5211f398984f85ba25f71c25ce4", "status": "draft", "title": "Mechanical computation", "topics": ["mathematics", "computation", "mechanical computation"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Mechanical computation
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:mechanical-computation; revision 0.1.0-draft. Setting: A counter has decimal wheels for units, tens, and hundreds. Follow one incoming turn as it changes a wheel and, when necessary, travels to the next wheel as a carry. Expression: $n=10q+r,\qquad 0\le r<10$. Conditions required for a defined value (a case may test their violation): Wheel positions represent decimal digits exactly in this toy mechanism. Carries and borrows propagate correctly between adjacent positions. Friction, tolerance, timing, wear, and device-specific construction are outside the model. Scope: A correct abstract carry rule does not validate an actual mechanical implementation. Historical attribution, dates, and device genealogy require original-source review.
+Definition unit math:concept:mechanical-computation; revision 0.1.0-draft. Setting: A counter has one decimal wheel for each place. Compare adding one to nine with subtracting one from a thousand and look for the carries and borrows between wheels. Expression: $n=10q+r,\qquad 0\le r<10$. Conditions required for a defined value (a case may test their violation): Wheel positions represent decimal digits exactly in this toy mechanism. Carries and borrows propagate correctly between adjacent positions. Friction, tolerance, timing, wear, and device-specific construction are outside the model. Scope: A correct abstract carry rule does not validate an actual mechanical implementation. Historical attribution, dates, and device genealogy require original-source review.
 
 ## Schema Version
 
@@ -83,7 +83,7 @@ A mechanical calculator represents discrete values with physical positions and u
 
 ## Definition
 
-- setting: A counter has decimal wheels for units, tens, and hundreds. Follow one incoming turn as it changes a wheel and, when necessary, travels to the next wheel as a carry.
+- setting: A counter has one decimal wheel for each place. Compare adding one to nine with subtracting one from a thousand and look for the carries and borrows between wheels.
 - formal latex: n=10q+r,\qquad 0\le r<10
 - signature:
   - n: total represented by a digit operation
@@ -175,7 +175,7 @@ A mechanical calculator represents discrete values with physical positions and u
   - title: The first carry
   - role: original_guided_example
   - question: The first carry
-  - setting: A counter has decimal wheels for units, tens, and hundreds. Follow one incoming turn as it changes a wheel and, when necessary, travels to the next wheel as a carry.
+  - setting: A counter has one decimal wheel for each place. Compare adding one to nine with subtracting one from a thousand and look for the carries and borrows between wheels.
   - assumptions:
     - Use exactly the stated case givens: Units wheel at 9; add 1.
   - inputs:
@@ -211,7 +211,7 @@ A mechanical calculator represents discrete values with physical positions and u
   - title: Carry into tens
   - role: original_guided_example
   - question: Carry into tens
-  - setting: A counter has decimal wheels for units, tens, and hundreds. Follow one incoming turn as it changes a wheel and, when necessary, travels to the next wheel as a carry.
+  - setting: A counter has one decimal wheel for each place. Compare adding one to nine with subtracting one from a thousand and look for the carries and borrows between wheels.
   - assumptions:
     - Use exactly the stated case givens: Start at 48; add 7.
   - inputs:
@@ -247,7 +247,7 @@ A mechanical calculator represents discrete values with physical positions and u
   - title: Borrow across zeroes
   - role: original_guided_example
   - question: Borrow across zeroes
-  - setting: A counter has decimal wheels for units, tens, and hundreds. Follow one incoming turn as it changes a wheel and, when necessary, travels to the next wheel as a carry.
+  - setting: A counter has one decimal wheel for each place. Compare adding one to nine with subtracting one from a thousand and look for the carries and borrows between wheels.
   - assumptions:
     - Use exactly the stated case givens: Start at 1000; subtract 1.
   - inputs:
@@ -283,7 +283,7 @@ A mechanical calculator represents discrete values with physical positions and u
   - title: Repeated addition
   - role: original_guided_example
   - question: Repeated addition
-  - setting: A counter has decimal wheels for units, tens, and hundreds. Follow one incoming turn as it changes a wheel and, when necessary, travels to the next wheel as a carry.
+  - setting: A counter has one decimal wheel for each place. Compare adding one to nine with subtracting one from a thousand and look for the carries and borrows between wheels.
   - assumptions:
     - Use exactly the stated case givens: Add 3 four times, starting at zero.
   - inputs:
@@ -319,7 +319,7 @@ A mechanical calculator represents discrete values with physical positions and u
   - title: Quotient and remainder
   - role: original_guided_example
   - question: Quotient and remainder
-  - setting: A counter has decimal wheels for units, tens, and hundreds. Follow one incoming turn as it changes a wheel and, when necessary, travels to the next wheel as a carry.
+  - setting: A counter has one decimal wheel for each place. Compare adding one to nine with subtracting one from a thousand and look for the carries and borrows between wheels.
   - assumptions:
     - Use exactly the stated case givens: Divide 17 into groups of 5.
   - inputs:

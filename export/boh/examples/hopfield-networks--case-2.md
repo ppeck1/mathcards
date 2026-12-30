@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:hopfield-networks:case-2", "id": "math:example:hopfield-networks:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:hopfield-networks", "example_id": "math:example:hopfield-networks:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "58276e4ec1c92cb1c236ab5f1bd94587ee4f3e743aed5e57f0e64de3db3db572"}, "purpose": "Why can one-at-a-time updates settle a small network?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "58276e4ec1c92cb1c236ab5f1bd94587ee4f3e743aed5e57f0e64de3db3db572", "status": "draft", "title": "Keep an aligned pattern", "topics": ["mathematics", "computation", "hopfield networks"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:hopfield-networks:case-2", "id": "math:example:hopfield-networks:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:hopfield-networks", "example_id": "math:example:hopfield-networks:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "d7c0aec1b87fd56597dd0df06cc09444b555612331cb93402089f474fa3d389c"}, "purpose": "Why can one-at-a-time updates settle a small network?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "d7c0aec1b87fd56597dd0df06cc09444b555612331cb93402089f474fa3d389c", "status": "draft", "title": "Keep an aligned pattern", "topics": ["mathematics", "computation", "hopfield networks"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Keep an aligned pattern
 
 Parent card: math:concept:hopfield-networks; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:hopfield-networks; revision 0.1.0-draft. Setting: Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously. Expression: $E(\mathbf s)=-\frac12\sum_{i,j}w_{ij}s_i s_j,\qquad s_i\in\{-1,1\}$. Conditions required for a defined value (a case may test their violation): Weights are symmetric; diagonal weights are zero; thresholds are zero here. Update one unit at a time to the sign of its local weighted sum. At a zero local field, retain the current state. Scope: Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.
+Definition unit math:concept:hopfield-networks; revision 0.1.0-draft. Setting: Two workshop indicators can agree or disagree. Compare a case where one indicator updates first with the case where both respond to the same starting pattern. Expression: $E(\mathbf s)=-\frac12\sum_{i,j}w_{ij}s_i s_j,\qquad s_i\in\{-1,1\}$. Conditions required for a defined value (a case may test their violation): Weights are symmetric; diagonal weights are zero; thresholds are zero here. Update one unit at a time to the sign of its local weighted sum. At a zero local field, retain the current state. Scope: Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.
 
-Case unit math:example:hopfield-networks:case-2. Setting: Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously. Inputs: {"description": "Same weights; state (1,1)."}. Result: {"conclusion": "State remains (1,1)."}. Limits: Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.
+Case unit math:example:hopfield-networks:case-2. Setting: Two workshop indicators can agree or disagree. Compare a case where one indicator updates first with the case where both respond to the same starting pattern. Inputs: {"description": "Two units have w12 = w21 = 1 and start in state (1, 1). Update one unit at a time."}. Result: {"conclusion": "State remains (1,1)."}. Limits: Energy descent does not guarantee retrieval of a chosen target or a unique minimum. These binary toy units do not reproduce membrane dynamics or establish biological implementation.
 
 ## Complete worked case
 
@@ -16,11 +16,11 @@ Case unit math:example:hopfield-networks:case-2. Setting: Two workshop indicator
 - title: Keep an aligned pattern
 - role: original_guided_example
 - question: Keep an aligned pattern
-- setting: Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.
+- setting: Two workshop indicators can agree or disagree. Compare a case where one indicator updates first with the case where both respond to the same starting pattern.
 - assumptions:
-  - Use exactly the stated case givens: Same weights; state (1,1).
+  - Use exactly the stated case givens: Two units have w12 = w21 = 1 and start in state (1, 1). Update one unit at a time.
 - inputs:
-  - description: Same weights; state (1,1).
+  - description: Two units have w12 = w21 = 1 and start in state (1, 1). Update one unit at a time.
 - steps:
   - Item:
     - index: 1

@@ -42,7 +42,7 @@ test('the public workspace format fixture imports and restores its graph, pin an
 });
 
 test('workspace storage loads offline as a classic script without a document or storage access',()=>{
-  const context=vm.createContext({AtlasWorkspaceLinks:Links});
+  const context=vm.createContext({AtlasWorkspaceLinks:Links,AtlasPrivateStorage:require('../src/private-storage.js')});
   vm.runInContext(fs.readFileSync(new URL('../src/workspace-store.js',import.meta.url),'utf8'),context);
   assert.equal(typeof context.AtlasWorkspaceStore.createStore,'function');
   const book=context.AtlasWorkspaceStore.createStore({storage:null,modules:Modules});
@@ -66,6 +66,22 @@ test('both slots, view, camera, pin and exact parameters survive save, fresh-sto
   const exposed=book.list();exposed[0].slots[0].parameters.x=99;
   assert.notEqual(book.get(workspace.id).slots[0].parameters.x,99);
   assert.equal(book.exportRecovery(),null);
+});
+
+test('large valid workspace backups remain within the import limit after export',async()=>{
+  const source=fresh(),seed=saved(source),data=JSON.parse(source.exportBackup()),limit=8*1024*1024;
+  seed.slots[0].module_version='older';
+  seed.slots[0].parameters={legacy:'π'.repeat(20000),extra:''};
+  data.workspaces=Array.from({length:200},(_,i)=>({...seed,id:'workspace:large-'+i}));
+  seed.slots[0].parameters.extra='x'.repeat(Math.floor((limit-Buffer.byteLength(JSON.stringify(data)))/data.workspaces.length));
+  assert.ok(Buffer.byteLength(JSON.stringify(data,null,2))>limit);
+  const loaded=source.importBackup(data,{mode:'replace'});
+  assert.equal(loaded.ok,true,loaded.error);
+  const raw=source.exportBackup(),restored=fresh();
+  assert.ok(Buffer.byteLength(raw)<=limit);
+  const result=await restored.importBackupAsync(raw);
+  assert.equal(result.ok,true,result.error);
+  assert.equal(restored.exportBackup(),raw);
 });
 
 test('structurally valid undefined calculations and matching comparison pins remain saveable',()=>{

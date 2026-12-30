@@ -88,6 +88,11 @@
           vy: 2,
           vz: -1
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'The cross product has length equal to the parallelogram area. For nonparallel edges it points perpendicular to both, and reversing their order reverses the normal.',
+        conclusionTemplate:
+          'The normal is ({{nx}}, {{ny}}, {{nz}}). Its length gives the parallelogram area, so the triangle covers {{triangleArea}} m². Parallel edges give no unique normal.',
         timeline: {
           key: 'vz',
           from: -2,
@@ -137,7 +142,7 @@
             to: 1.0,
             focus: 'output',
             title: 'Read the area',
-            body: 'A normal can have three nonzero components.',
+            body: 'The ordered edges give a perpendicular normal when they span a panel. Half the parallelogram area gives the triangular panel area.',
             formula: 'A = {{area}} m²; triangle = {{triangleArea}} m²',
             focusLabel: 'Read the area',
             focusDescription:
@@ -229,6 +234,7 @@
           height: 1,
           shear: 1
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'height',
           from: -2,
@@ -371,6 +377,11 @@
           y: 1,
           angle: 30
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'Rotating the axes changes how the coordinates are read. The world vector and its length stay fixed.',
+        conclusionTemplate:
+          'The rotated frame reads ({{first}}, {{second}}) m. Turning the axes leaves the displacement and its length of {{norm}} m unchanged.',
         timeline: {
           key: 'angle',
           from: -180,
@@ -420,7 +431,7 @@
             to: 1.0,
             focus: 'output',
             title: 'Check the unchanged length',
-            body: 'Both component readings change, while the gold world arrow stays fixed.',
+            body: 'Turning the axes changes the readings of a nonzero vector while the gold world arrow stays fixed.',
             formula: 'length = {{norm}} m',
             focusLabel: 'Check the unchanged length',
             focusDescription:
@@ -532,6 +543,7 @@
           vy: 1,
           vz: 0
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'ux',
           from: -2,
@@ -674,6 +686,11 @@
           radius: 1,
           omega: 1.5
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'At fixed radius and angular velocity, the speed stays constant as the tangent turns. A stationary point has zero speed.',
+        conclusionTemplate:
+          'The tangent velocity is ({{velocityX}}, {{velocityY}}) m/s. Its direction turns with the wheel while its length stays at {{output}} m/s. At rest the speed is zero.',
         timeline: {
           key: 'time',
           from: 0,
@@ -723,7 +740,7 @@
             to: 1.0,
             focus: 'output',
             title: 'Read tangent and speed',
-            body: 'The angle is 1.5 rad and the speed is 1.5 m/s.',
+            body: 'The angle is {{angle}} rad and the speed is {{output}} m/s.',
             formula: 'velocity = ({{velocityX}}, {{velocityY}}) m/s; speed = {{output}} m/s',
             focusLabel: 'Read tangent and speed',
             focusDescription:
@@ -762,6 +779,7 @@
         title: 'What changes when the same cart velocity belongs to a heavier cart?',
         eyebrow: 'A constructed geometry and mechanics model',
         presentation: {
+          playLabel: 'Increase the cart mass',
           compact: true,
           controlHint:
             'Use one control per quantity. Follow its text, formula and exact marked vector or component.'
@@ -769,18 +787,9 @@
         summary:
           'Multiply each velocity component by the positive mass in the same frame. The Euclidean norm of the momentum pair is its nonnegative magnitude.',
         context:
-          'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.',
+          'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.',
         question: 'What changes when the same cart velocity belongs to a heavier cart?',
         variables: [
-          {
-            key: 'vx',
-            label: 'Velocity x component',
-            unit: 'm/s',
-            min: -3,
-            max: 3,
-            step: 0.05,
-            symbol: 'v_x'
-          },
           {
             key: 'mass',
             label: 'Cart mass m',
@@ -789,6 +798,15 @@
             max: 5,
             step: 0.05,
             symbol: 'm'
+          },
+          {
+            key: 'vx',
+            label: 'Velocity x component',
+            unit: 'm/s',
+            min: -3,
+            max: 3,
+            step: 0.05,
+            symbol: 'v_x'
           },
           {
             key: 'vy',
@@ -805,10 +823,13 @@
           vx: 1,
           vy: 1
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'At fixed velocity, doubling the mass doubles both momentum components. A cart at rest has zero momentum for any mass.',
         timeline: {
-          key: 'vx',
-          from: -3,
-          to: 3,
+          key: 'mass',
+          from: 2,
+          to: 4,
           durationMs: 18000
         },
         steps: [
@@ -822,19 +843,19 @@
             formula: 'p = m v; |p| = m|v|',
             focusLabel: 'Keep the stated frame',
             focusDescription:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           },
           {
             id: '2',
             from: 0.25,
             to: 0.5,
             focus: 'input',
-            title: 'Choose the horizontal velocity',
-            body: 'Change Velocity x component and follow its actual mark.',
-            formula: 'v_x = {{vx}} m/s',
-            focusLabel: 'Choose the horizontal velocity',
+            title: 'Load the cart',
+            body: 'At {{mass}} kg the violet disk shows the load. Keep the cyan velocity arrow fixed and watch the gold momentum arrow.',
+            formula: 'm = {{mass}} kg',
+            focusLabel: 'Load the cart',
             focusDescription:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           },
           {
             id: '3',
@@ -846,7 +867,7 @@
             formula: 'momentum = ({{px}}, {{py}}) kg·m/s',
             focusLabel: 'Scale both components by mass',
             focusDescription:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           },
           {
             id: '4',
@@ -854,20 +875,20 @@
             to: 1.0,
             focus: 'output',
             title: 'Read the magnitude',
-            body: 'The momentum pair is (2,2) kg·m/s.',
+            body: 'The momentum pair is ({{px}}, {{py}}) kg·m/s.',
             formula: 'momentum magnitude = {{output}} kg·m/s',
             focusLabel: 'Read the magnitude',
             focusDescription:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           }
         ],
         calculation: [
           {
             role: 'input',
-            label: 'Choose the horizontal velocity',
-            template: 'v_x = {{vx}} m/s',
+            label: 'Load the cart',
+            template: 'm = {{mass}} kg',
             description:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           },
           {
             role: 'intermediate',
@@ -881,7 +902,7 @@
             label: 'Read the magnitude',
             template: 'momentum magnitude = {{output}} kg·m/s',
             description:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           }
         ]
       }
@@ -1422,36 +1443,36 @@
         ]
       },
       'linear-momentum': {
-        variableKey: 'vx',
-        symbol: 'v_x',
-        variableLabel: 'Velocity x component',
-        unit: 'm/s',
+        variableKey: 'mass',
+        symbol: 'm',
+        variableLabel: 'Cart mass m',
+        unit: 'kg',
         effectLabel:
-          'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.',
+          'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.',
         steps: [
           {
             focus: 'reference',
             label: 'Keep the stated frame',
             description:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           },
           {
             focus: 'input',
-            label: 'Choose the horizontal velocity',
+            label: 'Load the cart',
             description:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           },
           {
             focus: 'intermediate',
             label: 'Scale both components by mass',
             description:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           },
           {
             focus: 'output',
             label: 'Read the magnitude',
             description:
-              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. The momentum arrow keeps the velocity direction but responds to both mass and speed. The two arrows use separate scales because their units differ.'
+              'A warehouse cart has a stated mass and planar velocity. Keep the velocity fixed while changing its mass, then change direction without changing speed. For a moving cart, the momentum arrow follows velocity and its length responds to both mass and speed. The two arrows use separate scales because their units differ.'
           }
         ]
       }

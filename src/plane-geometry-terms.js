@@ -14,7 +14,7 @@
         tokens: [],
         aliases: ['triangle area and shear', 'triangle measurement'],
         definition:
-          'A triangle has area A equal to half its base b times its perpendicular height h. Slide the third corner sideways while keeping b and h fixed: the triangle changes shape and its sloping sides change length, but its area stays the same. The signed shift s places that corner relative to the base midpoint.',
+          'A triangle has area A equal to half its base b times its perpendicular height h. With b and h fixed, moving the third corner sideways can change the perimeter while the area stays the same. The signed shift s places that corner relative to the base midpoint.',
         example:
           'Half of 4×2 is 4 square metres. The central top corner makes equal sloping sides.',
         readAs: 'Triangle area and shear',
@@ -33,7 +33,7 @@
         aliases: [],
         wordMatches: [],
         definition:
-          'Base length in metres. Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.',
+          'Base length in metres. At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
         example:
           'Half of 4×2 is 4 square metres. The central top corner makes equal sloping sides.',
         readAs: 'Base length in metres',
@@ -52,7 +52,7 @@
         aliases: [],
         wordMatches: [],
         definition:
-          'Perpendicular height above the base line in metres. Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.',
+          'Perpendicular height above the base line in metres. At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
         example:
           'Half of 4×2 is 4 square metres. The central top corner makes equal sloping sides.',
         readAs: 'Perpendicular height above the base line in metres',
@@ -71,7 +71,7 @@
         aliases: [],
         wordMatches: [],
         definition:
-          'Signed shift of the upper corner from the base midpoint, in metres. Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.',
+          'Signed shift of the upper corner from the base midpoint, in metres. At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
         example:
           'Half of 4×2 is 4 square metres. The central top corner makes equal sloping sides.',
         readAs: 'Signed shift of the upper corner from the base midpoint, in metres',
@@ -90,7 +90,7 @@
         aliases: [],
         wordMatches: [],
         definition:
-          'Upper corner horizontal coordinate measured from the left anchor, in metres. Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.',
+          'Upper corner horizontal coordinate measured from the left anchor, in metres. At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
         example:
           'Half of 4×2 is 4 square metres. The central top corner makes equal sloping sides.',
         readAs: 'Upper corner horizontal coordinate measured from the left anchor, in metres',
@@ -109,7 +109,7 @@
         aliases: [],
         wordMatches: [],
         definition:
-          'Enclosed triangular area in square metres. Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.',
+          'Enclosed triangular area in square metres. At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
         example:
           'Half of 4×2 is 4 square metres. The central top corner makes equal sloping sides.',
         readAs: 'Enclosed triangular area in square metres',
@@ -128,7 +128,7 @@
         aliases: [],
         wordMatches: [],
         definition:
-          'Total triangle boundary length in metres. Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.',
+          'Total triangle boundary length in metres. At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
         example:
           'Half of 4×2 is 4 square metres. The central top corner makes equal sloping sides.',
         readAs: 'Total triangle boundary length in metres',

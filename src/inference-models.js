@@ -702,12 +702,11 @@
       `<g class="scene-handle" role="slider" tabindex="0" style="cursor:ew-resize;touch-action:none" data-drag-param="${c.key}" data-drag-min="${c.min}" data-drag-max="${c.max}" data-drag-x0="${left}" data-drag-x1="${right}" data-drag-step="${c.step}" aria-label="${esc(c.label)}. Drag or use arrow keys." aria-valuemin="${c.min}" aria-valuemax="${c.max}" aria-valuenow="${p[c.key]}">${line(left, y, right, y, C.muted, 'stroke-width="3"')}${circle(x, y, 22, 'transparent', 'pointer-events="all"')}${circle(x, y, 7, C.cyan)}${text(w / 2, y + 27, c.label + ' = ' + fmt(p[c.key]), C.cyan, 15, 'text-anchor="middle"')}</g>`
     );
   }
-  function headline(slug, r, o) {
-    const w = o.compact ? 360 : 760;
+  function headline(slug, r, o, calculationSize = o.compact ? 13 : 17) {
     return (
       text(22, 32, definition(slug).primaryLabel, C.muted, o.compact ? 16 : 21) +
       group('output', 'output', text(22, 72, r.outputLabel, C.gold, o.compact ? 29 : 33)) +
-      text(22, 102, r.calculationLabel, C.ink, o.compact ? 13 : 17)
+      text(22, 102, r.calculationLabel, C.ink, calculationSize)
     );
   }
   function bars(slug, p, r, o) {
@@ -942,21 +941,32 @@
   }
   function cellsGeometry(slug, p, r, o) {
     const w = o.compact ? 360 : 760,
-      left = 30,
-      cellW = (w - 80) / 2,
+      narrow = o.compact && o.sceneControl === false,
+      counts = slug === 'chi-square-association',
+      left = narrow ? 94 : 30,
+      cellW = narrow ? 115 : (w - 80) / 2,
       ys = [163, 249],
-      xs = [left, left + cellW + 20];
-    let b = headline(slug, r, o);
+      xs = [left, left + cellW + (narrow ? 16 : 20)],
+      labelSize = narrow ? 16 : 14;
+    let b = headline(slug, r, o, narrow ? 16 : undefined);
+    // Name both axes of the table where the reader compares the cell bars.
+    if (narrow) {
+      const rows = counts ? ['Desk A', 'Desk B'] : ['Guide off', 'Guide on'];
+      rows.forEach((label, i) => {
+        b += text(left - 12, ys[i] + 31, label, C.muted, 15, 'text-anchor="end"');
+      });
+    }
     r.cells.forEach((v, i) => {
       const x = xs[i % 2],
         y = ys[Math.floor(i / 2)],
         color = i === 3 ? C.gold : C.cyan,
-        max = slug === 'chi-square-association' ? 20 : 14;
+        max = counts ? 20 : 14,
+        effect = narrow && !counts ? (i < 2 ? ' without' : ' withGuide') : '';
       b += group(
-        (slug === 'chi-square-association'
+        (counts
           ? 'diagonal cells contributions statistic'
-          : 'cells difference' + (i === 3 ? ' combined' : '')) + ' output',
-        'intermediate',
+          : 'cells difference' + (i === 3 ? ' combined' : '') + effect) + ' output',
+        narrow && (counts || i === 3) ? 'input intermediate' : 'intermediate',
         rect(x, y, cellW, 63, C.grid) +
           rect(
             x,
@@ -966,43 +976,53 @@
             color,
             `data-role="cell-value" data-cell="${i}" data-value="${v}"`
           ) +
-          text(x + cellW / 2, y + 31, v, color, 25, 'text-anchor="middle"')
+          text(x + cellW / 2, y + 31, narrow ? fmt(v) : v, color, 25, 'text-anchor="middle"')
       );
     });
     b +=
       text(
         xs[0] + cellW / 2,
         145,
-        slug === 'chi-square-association' ? 'Paper' : 'Tool off',
+        counts ? 'Paper' : 'Tool off',
         C.muted,
-        14,
+        labelSize,
         'text-anchor="middle"'
       ) +
       text(
         xs[1] + cellW / 2,
         145,
-        slug === 'chi-square-association' ? 'Digital' : 'Tool on',
+        counts ? 'Digital' : 'Tool on',
         C.muted,
-        14,
+        labelSize,
         'text-anchor="middle"'
       ) +
       text(
         w / 2,
         344,
-        slug === 'chi-square-association'
-          ? 'Each expected count: 10 readers'
-          : 'Top: guide off · bottom: guide on',
+        counts
+          ? 'Each expected count: ' + r.expected + ' readers'
+          : narrow
+            ? 'Tool effect without guide: ' + fmt(r.without) + ' min'
+            : 'Top: guide off · bottom: guide on',
         C.muted,
-        14,
-        'text-anchor="middle"'
+        labelSize,
+        narrow
+          ? `text-anchor="middle" data-quantity="${counts ? 'expected' : 'without'}" data-story-part="intermediate"`
+          : 'text-anchor="middle"'
       ) +
       text(
         w / 2,
         374,
-        slug === 'chi-square-association' ? 'All margins stay fixed at 20' : r.summaryLabel,
+        counts
+          ? 'All margins stay fixed at 20'
+          : narrow
+            ? 'Tool effect with guide: ' + fmt(r.withGuide) + ' min'
+            : r.summaryLabel,
         C.mint,
-        o.compact ? 12 : 17,
-        'text-anchor="middle"'
+        narrow ? 16 : o.compact ? 12 : 17,
+        narrow && !counts
+          ? 'text-anchor="middle" data-quantity="withGuide" data-story-part="intermediate"'
+          : 'text-anchor="middle"'
       ) +
       rail(slug, p, o, 408);
     return frame(

@@ -1,0 +1,400 @@
+{
+  "scope": "Local isolated browser profiles and synthetic data. No release, human mathematical signoff, device or speech claims.",
+  "version": "0.35.0-rc.1",
+  "artifacts": {
+    "web": "699952a499fde7069f574809e285821104d5ea90dadfb7d96d003ec0a06c260b",
+    "offline": "50d6aede53369e61aa66ef4758cdff1ed97973048a96f2aabb60f3461f41ac1c",
+    "canonical": "38f47f4d5d8456eb7698fb9818981fe2bd9889ee13ac135a7733c60b680bd389",
+    "currentAssets": 17,
+    "retainedAssets": 6
+  },
+  "validation": {
+    "node": "v24.11.1",
+    "python": "3.11.9",
+    "functionalTests": 2089,
+    "bootstrapBudgetMs": 1500,
+    "bootstrapDuringParallelChecksMs": 3332.6,
+    "finalBootstrapMs": 515.8,
+    "pipelineTests": 66,
+    "counts": {
+      "cards": 367,
+      "fields": 112870,
+      "occurrences": 166610,
+      "uniqueTokens": 2357,
+      "resolved": 166610,
+      "unresolved": 0,
+      "formatting": 7883,
+      "review": 0
+    },
+    "scenes": {
+      "fragments": 3331,
+      "viewFragments": 2964,
+      "strictSVGs": 3335,
+      "parsedFragments": 3331,
+      "ids": 8633,
+      "references": 8070,
+      "previewFragments": 367,
+      "slotPairs": 1482
+    },
+    "syntax": {
+      "check": "authored source syntax and whitespace",
+      "files": 331,
+      "scope": "src JavaScript/CSS and tools Python; generated/vendor excluded",
+      "pass": true,
+      "errors": []
+    },
+    "format": true,
+    "integrity": true,
+    "archiveRebuild": {
+      "version": "0.35.0-rc.1",
+      "files": 3913,
+      "current_assets": 17,
+      "cards": 367,
+      "web": "699952a499fde7069f574809e285821104d5ea90dadfb7d96d003ec0a06c260b",
+      "offline": "50d6aede53369e61aa66ef4758cdff1ed97973048a96f2aabb60f3461f41ac1c"
+    }
+  },
+  "browser": {
+    "version": "159.0.8154.113",
+    "date": "2026-12-28T17:45:05.684Z",
+    "passed": 76,
+    "errors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "checks": [
+      "The first lesson fits the opening 320 by 568 screen",
+      "Two extra bowls add 150 g to the original 300 g",
+      "The first Story inherits the preview and shows the same amount",
+      "Back retains the preview and identifies the returning lesson",
+      "An earlier Story setting takes priority over a new preview",
+      "All learning paths focuses six first lessons with the later steps folded",
+      "Later lessons remain available by keyboard",
+      "Explore and global search offer the same six starting lessons",
+      "The Subjects suggestion returns to the same Story settings",
+      "Six suggested paths are available",
+      "Hero reading is not a second live channel",
+      "Native path activation enters the lesson",
+      "Native Story input responds",
+      "Saving creates one synthetic observation",
+      "Reopen restores the visible Story value",
+      "Revealing relationships retains focus in the revealed section",
+      "A fallback explanation survives its programmatic focus handoff",
+      "The next native keyboard intent dismisses passive feedback",
+      "The header fits with a doubled root font",
+      "A tall story panel keeps its focused playback control visible",
+      "Workbench uses one visual host",
+      "Timeline reading keeps its live channel off",
+      "Expanded playground is a modal dialog",
+      "Escape restores the Focus control",
+      "Index keeps its result page bounded",
+      "Closed symbol catalog has no glyph controls",
+      "Definition search returns entries",
+      "An unavailable definition link never displays an unrelated definition",
+      "A long unavailable-link explanation fits the phone viewport",
+      "An explicit search recovers an unavailable definition link",
+      "A title word that doubles as notation follows the Explore learning order",
+      "A broad search surfaces its introductory lesson alongside definitions",
+      "Returning from the keyboard-selected result restores the lesson page",
+      "The entropy example plays to an equal mixture and recognizes the maximum",
+      "The empty preparation explains why there is no unique maximum",
+      "#subjects opens",
+      "#atlas opens",
+      "#search/entropy opens",
+      "#card/triangle-measurement has no page overflow at 320 CSS pixels",
+      "#workbench has no page overflow at 320 CSS pixels",
+      "#index has no page overflow at 320 CSS pixels",
+      "#search/entropy has no page overflow at 320 CSS pixels",
+      "Compare carries the graph, pin and camera to A",
+      "Notebook identifies the chosen lesson and connection",
+      "The note reopens the recorded order and graph independently of later edits",
+      "Earlier lesson settings survive Notebook replay",
+      "Notebook leaves the current unsaved B intact",
+      "Resuming focuses the selected module in one playground",
+      "Resuming restores shared x, active B and the overlay preference",
+      "A paused shared input remains editable",
+      "Correcting the blank updates the peer again",
+      "Releasing shared x recovers both independent inputs",
+      "A saved workspace opens at its saved input",
+      "Resuming focuses the selected module in one playground",
+      "The unsaved pair retains its latest edit and working title",
+      "The previous pair still has a working quantity link",
+      "Trying a first lesson preserves the unsaved comparison, title and active module",
+      "The quantity link survives discovery",
+      "Notebook JSON contains both synthetic snapshots and the saved connection",
+      "Markdown includes the saved observation",
+      "A second Notebook tab warns about a change and can export its prior copy",
+      "Explicit reload refreshes the second tab without discarding the other note",
+      "Import merges the missing entry, restores focus and survives a second-tab reload",
+      "Conflicting imports leave every observation and snapshot unchanged",
+      "Notebook recovery keeps the edited linked pair and overlay preference",
+      "Workspace JSON contains the saved pair separately from the unfinished edit",
+      "Workspace import restores the saved record without activating it",
+      "The unfinished quantity link still responds after both imports",
+      "Story labels fit at 390 CSS pixels",
+      "Story labels fit at 320 CSS pixels",
+      "Story labels fit at 375 CSS pixels",
+      "Story labels fit at 430 CSS pixels",
+      "Every question reaches a visible answer or a guided result",
+      "No unexpected runtime errors",
+      "No failed local requests",
+      "No outside requests"
+    ],
+    "lessons": {
+      "width": 320,
+      "quantitative": 175,
+      "targets": 72,
+      "explorations": 103,
+      "guides": 192,
+      "examples": 960,
+      "stages": 2880,
+      "issues": []
+    },
+    "phoneLabels": [
+      {
+        "width": 390,
+        "opened": 367,
+        "diagrams": 53,
+        "issues": []
+      },
+      {
+        "width": 320,
+        "opened": 367,
+        "diagrams": 53,
+        "issues": []
+      },
+      {
+        "width": 375,
+        "opened": 53,
+        "diagrams": 53,
+        "issues": []
+      },
+      {
+        "width": 430,
+        "opened": 53,
+        "diagrams": 53,
+        "issues": []
+      }
+    ],
+    "coldStarts": [
+      {
+        "route": "#explore",
+        "trial": 1,
+        "readyMs": 689.3,
+        "framesMs": 812.8
+      },
+      {
+        "route": "#explore",
+        "trial": 2,
+        "readyMs": 574.4,
+        "framesMs": 781.7
+      },
+      {
+        "route": "#explore",
+        "trial": 3,
+        "readyMs": 662.4,
+        "framesMs": 796.4
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "readyMs": 865.4,
+        "framesMs": 960.7
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "readyMs": 737.9,
+        "framesMs": 763.8
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "readyMs": 741.4,
+        "framesMs": 761.6
+      },
+      {
+        "route": "#workbench",
+        "trial": 1,
+        "readyMs": 873.5,
+        "framesMs": 1076.8
+      },
+      {
+        "route": "#workbench",
+        "trial": 2,
+        "readyMs": 906.3,
+        "framesMs": 1061.2
+      },
+      {
+        "route": "#workbench",
+        "trial": 3,
+        "readyMs": 812.4,
+        "framesMs": 960.4
+      }
+    ]
+  },
+  "constrainedDelivery": {
+    "version": "159.0.8154.113",
+    "date": "2026-12-28T17:40:40.866Z",
+    "passed": 17,
+    "errors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "profile": {
+      "downloadMbps": 10,
+      "uploadMbps": 2,
+      "latencyMs": 80
+    },
+    "measurements": [
+      {
+        "route": "#explore",
+        "assets": 17,
+        "encodedBytes": 4608233,
+        "progressMs": 2084,
+        "readyMs": 4295,
+        "framesMs": 4476
+      },
+      {
+        "route": "#card/ratio-scale",
+        "assets": 17,
+        "encodedBytes": 4608233,
+        "progressMs": 2037,
+        "readyMs": 4383,
+        "framesMs": 4403
+      },
+      {
+        "route": "#workbench",
+        "assets": 17,
+        "encodedBytes": 4608233,
+        "progressMs": 1973,
+        "readyMs": 4506,
+        "framesMs": 4678
+      }
+    ],
+    "interrupted": [
+      "app.js",
+      "styles.css"
+    ],
+    "checks": [
+      "#explore fetched the declared assets at a constrained rate",
+      "#explore showed loading progress before readiness and cleared it",
+      "#explore opened at the candidate version",
+      "#card/ratio-scale fetched the declared assets at a constrained rate",
+      "#card/ratio-scale showed loading progress before readiness and cleared it",
+      "#card/ratio-scale opened at the candidate version",
+      "#workbench fetched the declared assets at a constrained rate",
+      "#workbench showed loading progress before readiness and cleared it",
+      "#workbench opened at the candidate version",
+      "app.js recovery fits at 320 px and has touch-sized actions",
+      "app.js interruption produced an explicit recovery action",
+      "The recovery download matches the verified standalone file",
+      "app.js retry restored the lesson at its original address",
+      "styles.css recovery fits at 320 px and has touch-sized actions",
+      "styles.css interruption produced an explicit recovery action",
+      "styles.css retry restored the lesson at its original address",
+      "No unexpected failed requests, external requests or runtime errors"
+    ]
+  },
+  "accessibility": {
+    "runs": [
+      {
+        "browser": "chrome",
+        "engine": "chromium",
+        "version": "159.0.8154.113",
+        "date": "2026-12-28T17:41:10.735Z",
+        "passed": 30,
+        "errors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      },
+      {
+        "browser": "edge",
+        "engine": "chromium",
+        "version": "159.0.4402.78",
+        "date": "2026-12-28T17:41:20.520Z",
+        "passed": 30,
+        "errors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      },
+      {
+        "browser": "firefox",
+        "engine": "firefox",
+        "version": "159.0",
+        "date": "2026-12-28T17:41:41.221Z",
+        "passed": 24,
+        "errors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      },
+      {
+        "browser": "webkit",
+        "engine": "webkit",
+        "version": "27.2",
+        "date": "2026-12-28T17:41:31.543Z",
+        "passed": 24,
+        "errors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      }
+    ],
+    "common": [
+      "Explore fits 320 CSS pixels with doubled root text",
+      "The preview slider names both quantities",
+      "A tap opens six choices, with the path heading in view",
+      "The path chooser collapses by keyboard",
+      "The learning path reveals the focused Ratio heading",
+      "Ratio exposes a named slider with units",
+      "The Story value responds to a keyboard endpoint",
+      "The capture dialog has a name and reveals its observation field",
+      "Connection fields fit the short landscape dialog",
+      "A Notebook connection reveals the focused lesson title",
+      "Full search reveals its input after a keyboard handoff",
+      "function-composition fits with doubled text",
+      "real-logarithm fits with doubled text",
+      "pseudocomplements fits with doubled text",
+      "Workbench controls fit with doubled text",
+      "Rotation retains the selected B, its pin and shared input",
+      "Expanded playground exposes a named dialog",
+      "Tab stays in the expanded playground",
+      "Escape restores the visible Focus control",
+      "Resume focuses a heading naming the selected module",
+      "One playground resumes with B pinned and x still shared",
+      "Both original x values survive the detour",
+      "This run kept the enlarged text setting",
+      "No outside requests or runtime errors"
+    ],
+    "chromiumAdditional": [
+      "Cancelling a graph drag releases the handle and ignores hover",
+      "Graph arrow keys update the same input and keep handle focus",
+      "Forced colors retain an underline for the selected module and view",
+      "Exposed Workbench controls have names",
+      "The accessible graph value matches the edited number",
+      "Changing the motion preference stops playback and leaves the value stable"
+    ]
+  },
+  "standalone": {
+    "hash": "699952a499fde7069f574809e285821104d5ea90dadfb7d96d003ec0a06c260b",
+    "scope": "Isolated Chrome, 320 px, START_HERE.html offline with synthetic data",
+    "errors": [],
+    "browser": "159.0.8154.113",
+    "offlineHash": "50d6aede53369e61aa66ef4758cdff1ed97973048a96f2aabb60f3461f41ac1c",
+    "checked": [
+      "Recipe handoff",
+      "Synthetic note survives reload",
+      "Workbench B retains edited x after visiting the paths",
+      "No external requests"
+    ]
+  },
+  "readerCompatibility": {
+    "oldReader": "334289d3",
+    "earlierNumericNotes": true,
+    "rejectedByEarlierReader": [
+      "graph",
+      "story"
+    ],
+    "workspaceRoundTrip": true,
+    "oldNotesUnchanged": true,
+    "currentReaderRoundTrips": true
+  },
+  "publication": "Local changes remain uncommitted. The generated file check requiring Git parity remains open."
+}

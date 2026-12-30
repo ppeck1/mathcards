@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:scientific-publishing", "id": "math:concept:scientific-publishing", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:scientific-publishing", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "92c6a6bffa0f8af919961048b4b00e9fc3939ff5bab097a36500200f09a2884b"}, "purpose": "What must a published claim include for someone else to check it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "92c6a6bffa0f8af919961048b4b00e9fc3939ff5bab097a36500200f09a2884b", "status": "draft", "title": "Scientific publishing", "topics": ["mathematics", "history", "scientific publishing"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:scientific-publishing", "id": "math:concept:scientific-publishing", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:scientific-publishing", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "fb6ed5905db128bc9b993cc8dfa9e2aa67f1b8377e99bcfaa6bbb77ffd8da35b"}, "purpose": "What must a published claim include for someone else to check it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "fb6ed5905db128bc9b993cc8dfa9e2aa67f1b8377e99bcfaa6bbb77ffd8da35b", "status": "draft", "title": "Scientific publishing", "topics": ["mathematics", "history", "scientific publishing"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Scientific publishing
@@ -286,11 +286,11 @@ Scientific publishing records and communicates claims together with their suppor
       - expression: The exact sum is 1; rounded to two decimal places, it is 1.00
       - reason: Exact addition followed by rounding differs.
   - result:
-    - conclusion: Reported outputs0.99 and1.00.
+    - conclusion: Reported outputs0.99 and 1.00.
   - interpretation: A computation record should specify relevant numerical conventions.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Reported outputs0.99 and1.00.
+    - expected: Reported outputs0.99 and 1.00.
   - limits: No current publisher policy, peer-review guarantee, date, or priority claim is asserted. A checkable record can still contain an error; disclosure makes evaluation possible rather than guaranteeing truth.
   - preset: null
   - provenance:

@@ -82,12 +82,27 @@
       pending={clientX:latest.clientX,clientY:latest.clientY};
       if(frame===null)frame=request(flush);
     }
+    function cancelActive(event) {
+      if(!active||event.pointerId!==active.pointerId)return;
+      if(frame!==null)cancel(frame);frame=null;pending=null;
+      const pointerId=active.pointerId;active=null;delete stage.dataset.dragging;
+      if(stage.hasPointerCapture?.(pointerId))stage.releasePointerCapture(pointerId);
+      options.onEnd?.({source:'pointer'});
+    }
+    const move=event=>{
+      if(!active||event.pointerId!==active.pointerId)return;
+      // Capture can be lost when focus leaves the browser. A later hover is
+      // not a continuation of that drag and must never edit the expression.
+      if(event.buttons===0){cancelActive(event);return;}
+      update(event);
+    };
     const stop=event=>{
       if(!active||event.pointerId!==active.pointerId)return;
       if(event.type!=='pointercancel')update(event);
       if(frame!==null)cancel(frame);frame=null;flush();
+      active=null;delete stage.dataset.dragging;
       if(stage.hasPointerCapture?.(event.pointerId))stage.releasePointerCapture(event.pointerId);
-      active=null;delete stage.dataset.dragging;options.onEnd?.({source:'pointer'});
+      options.onEnd?.({source:'pointer'});
     };
     const keyboard=event=>{
       // Leave browser, assistive-technology, and composition shortcuts alone.
@@ -101,14 +116,16 @@
       if(value===current)return;
       options.onStart?.({source:'keyboard'});options.onChange(spec.key,value,{source:'keyboard'});options.onEnd?.({source:'keyboard'});
     };
-    stage.addEventListener('pointerdown',start);stage.addEventListener('pointermove',update);
+    stage.addEventListener('pointerdown',start);stage.addEventListener('pointermove',move);
     stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);stage.addEventListener('keydown',keyboard);
+    stage.addEventListener('lostpointercapture',cancelActive);
     return {destroy(){
       if(frame!==null)cancel(frame);frame=null;pending=null;
-      if(active&&stage.hasPointerCapture?.(active.pointerId))stage.releasePointerCapture(active.pointerId);
-      active=null;delete stage.dataset.dragging;
-      stage.removeEventListener('pointerdown',start);stage.removeEventListener('pointermove',update);
+      const pointerId=active?.pointerId;active=null;delete stage.dataset.dragging;
+      if(pointerId!==undefined&&stage.hasPointerCapture?.(pointerId))stage.releasePointerCapture(pointerId);
+      stage.removeEventListener('pointerdown',start);stage.removeEventListener('pointermove',move);
       stage.removeEventListener('pointerup',stop);stage.removeEventListener('pointercancel',stop);stage.removeEventListener('keydown',keyboard);
+      stage.removeEventListener('lostpointercapture',cancelActive);
     }};
   }
   return Object.freeze({dragValue,pointerValue,keyValue,bind});

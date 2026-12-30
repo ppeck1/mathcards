@@ -24,7 +24,7 @@
     "relate",
     "reason"
   ],
-  "purpose": "Why does energy carried by a flowing stream use enthalpy?",
+  "purpose": "How do heat, shaft work and speed changes affect a steady stream’s outlet enthalpy?",
   "meaning": "A steady-flow energy balance accounts for energy transported by mass as well as heat and shaft work. Flow work combines with internal energy into enthalpy; neglecting kinetic and potential changes gives a compact per-unit-mass one-inlet/one-outlet relation.",
   "prerequisites": {
     "required": [],
@@ -160,7 +160,7 @@
       "result": {
         "conclusion": "Outlet specific enthalpy 90 kJ/kg."
       },
-      "interpretation": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "interpretation": "The stream delivers 30 kJ/kg of work and gains 20 kJ/kg of heat. Its enthalpy falls by the difference of 10 kJ/kg.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Outlet specific enthalpy 90 kJ/kg."
@@ -205,7 +205,7 @@
       "result": {
         "conclusion": "Outlet specific enthalpy 75 kJ/kg."
       },
-      "interpretation": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "interpretation": "With no heat entering, the 25 kJ/kg delivered as shaft work comes entirely from the drop in enthalpy.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Outlet specific enthalpy 75 kJ/kg."
@@ -250,7 +250,7 @@
       "result": {
         "conclusion": "Outlet specific enthalpy 110 kJ/kg."
       },
-      "interpretation": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "interpretation": "The stream does no shaft work. All 10 kJ/kg of added heat goes into the increase in enthalpy.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Outlet specific enthalpy 110 kJ/kg."
@@ -579,7 +579,7 @@
   },
   "prompts": [
     {
-      "prompt": "Why does energy carried by a flowing stream use enthalpy?",
+      "prompt": "How do heat, shaft work and speed changes affect a steady stream’s outlet enthalpy?",
       "answer": "A steady-flow energy balance accounts for energy transported by mass as well as heat and shaft work. Flow work combines with internal energy into enthalpy; neglecting kinetic and potential changes gives a compact per-unit-mass one-inlet/one-outlet relation."
     },
     {
@@ -590,14 +590,14 @@
   "applications": [
     {
       "context": "Heat 20, outward shaft work 30 kJ/kg",
-      "mapping": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "mapping": "The stream delivers 30 kJ/kg of work and gains 20 kJ/kg of heat. Its enthalpy falls by the difference of 10 kJ/kg.",
       "limitations": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
       "evidence_kind": "constructed_example",
       "example_ref": "math:example:flow-processes:case-1"
     },
     {
       "context": "Heat 0, outward shaft work 25 kJ/kg",
-      "mapping": "Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.",
+      "mapping": "With no heat entering, the 25 kJ/kg delivered as shaft work comes entirely from the drop in enthalpy.",
       "limitations": "This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.",
       "evidence_kind": "constructed_example",
       "example_ref": "math:example:flow-processes:case-2"

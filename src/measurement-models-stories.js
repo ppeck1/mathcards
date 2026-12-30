@@ -19,6 +19,8 @@
   const content = {
     'dimensional-analysis': {
       question: 'Why does changing a square from centimetres to metres need two factors of 100?',
+      conclusionTemplate:
+        'Each side converts from centimetres to metres by dividing by 100. For area the two factors multiply to 10,000, giving about {{output}} m².',
       summary:
         'The side and area describe one square, using different numerical units. Convert each length before forming its area.',
       context:
@@ -50,6 +52,8 @@
     },
     'measurement-error': {
       question: 'Does a negative error mean a negative distance?',
+      conclusionTemplate:
+        'No. A negative error places the reading below the reference. Here the signed error is {{signedError}} m and the separation is {{absoluteError}} m.',
       summary:
         'Keep direction and magnitude separate: subtract a stipulated reference from a reading, then take the absolute value for separation.',
       context:
@@ -81,6 +85,8 @@
     },
     'uncertainty-propagation': {
       question: 'How wide can a panel’s area range be when both side lengths have bounds?',
+      conclusionTemplate:
+        'The smallest area is {{minimumArea}} m² and the largest is {{maximumArea}} m². Their difference, {{output}} m², spans all permitted areas.',
       summary:
         'Use the smallest and largest permitted positive sides to obtain exact attainable area limits. The shaded shell measures their full difference.',
       context:
@@ -217,6 +223,7 @@
         .map(v => ({ ...v, symbol: symbols[slug][v.key] })),
       choices: [],
       parameters: M.defaults(slug),
+      goal: { kind: 'exploration' },
       timeline: { key: c.key, from: c.from, to: c.to, durationMs: c.durationMs },
       steps,
       calculation: c.stages.map(([label, description, template], i) => ({
@@ -227,7 +234,8 @@
       })),
       assumptions: [spec.limits],
       sourceRefs: ['source:measurement-models:' + slug],
-      conclusion: c.conclusion
+      conclusion: c.conclusion,
+      conclusionTemplate: c.conclusionTemplate
     };
   });
   freeze({ stories, quantities, links });

@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:electronic-computation", "id": "math:concept:electronic-computation", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:electronic-computation", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "0c6eeffa86ccee67afe482d558aab48db7ddea3fb93293ce5777126811abc1c1"}, "purpose": "How do binary logic rules build a larger addition?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "0c6eeffa86ccee67afe482d558aab48db7ddea3fb93293ce5777126811abc1c1", "status": "draft", "title": "Electronic computation", "topics": ["mathematics", "computation", "electronic computation"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:electronic-computation", "id": "math:concept:electronic-computation", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:electronic-computation", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "cdb356e6c53ed24460ec2841b46f23fdef7d3878e3fa60db603d5f568f46d100"}, "purpose": "How do binary logic rules build a larger addition?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "cdb356e6c53ed24460ec2841b46f23fdef7d3878e3fa60db603d5f568f46d100", "status": "draft", "title": "Electronic computation", "topics": ["mathematics", "computation", "electronic computation"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Electronic computation
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:electronic-computation; revision 0.1.0-draft. Setting: A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp. Expression: $s=(a+b+c)\bmod2,\qquad k=\left\lfloor\frac{a+b+c}{2}\right\rfloor$. Conditions required for a defined value (a case may test their violation): All inputs are either zero or one. The ideal logic is evaluated after signals have settled. A chained adder connects each carry output to the next place’s carry input. Scope: Ideal bits omit noise margins, power consumption, propagation delay, and semiconductor physics. This lesson makes no chronology or inventor claims about electronic computers.
+Definition unit math:concept:electronic-computation; revision 0.1.0-draft. Setting: A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place. Expression: $s=(a+b+c)\bmod2,\qquad k=\left\lfloor\frac{a+b+c}{2}\right\rfloor$. Conditions required for a defined value (a case may test their violation): All inputs are either zero or one. The ideal logic is evaluated after signals have settled. A chained adder connects each carry output to the next place’s carry input. Scope: Ideal bits omit noise margins, power consumption, propagation delay, and semiconductor physics. This lesson makes no chronology or inventor claims about electronic computers.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Electronic computing devices can implement discrete logic using physical signals
 
 ## Definition
 
-- setting: A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.
+- setting: A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.
 - formal latex: s=(a+b+c)\bmod2,\qquad k=\left\lfloor\frac{a+b+c}{2}\right\rfloor
 - signature:
   - a: first input bit
@@ -186,7 +186,7 @@ Electronic computing devices can implement discrete logic using physical signals
   - title: All inputs off
   - role: original_guided_example
   - question: All inputs off
-  - setting: A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.
+  - setting: A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.
   - assumptions:
     - Use exactly the stated case givens: a=0,b=0,c=0.
   - inputs:
@@ -222,7 +222,7 @@ Electronic computing devices can implement discrete logic using physical signals
   - title: One input on
   - role: original_guided_example
   - question: One input on
-  - setting: A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.
+  - setting: A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.
   - assumptions:
     - Use exactly the stated case givens: a=1,b=0,c=0.
   - inputs:
@@ -258,7 +258,7 @@ Electronic computing devices can implement discrete logic using physical signals
   - title: Two inputs on
   - role: original_guided_example
   - question: Two inputs on
-  - setting: A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.
+  - setting: A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.
   - assumptions:
     - Use exactly the stated case givens: a=1,b=1,c=0.
   - inputs:
@@ -294,7 +294,7 @@ Electronic computing devices can implement discrete logic using physical signals
   - title: All inputs on
   - role: original_guided_example
   - question: All inputs on
-  - setting: A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.
+  - setting: A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.
   - assumptions:
     - Use exactly the stated case givens: a=1,b=1,c=1.
   - inputs:
@@ -330,7 +330,7 @@ Electronic computing devices can implement discrete logic using physical signals
   - title: Chain two places
   - role: original_guided_example
   - question: Chain two places
-  - setting: A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.
+  - setting: A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.
   - assumptions:
     - Use exactly the stated case givens: Add binary 11 and 01, starting with carry zero.
   - inputs:

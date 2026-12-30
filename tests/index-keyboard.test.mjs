@@ -92,9 +92,9 @@ class Control {
     return this.children;
   }
 }
-function fixture(options = {}) {
+function fixture({ compact = false, ...options } = {}) {
   const host = {
-    ownerDocument: { body: {} },
+    ownerDocument: { body: {}, defaultView: { matchMedia: () => ({ matches: compact }) } },
     nodes: {},
     writes: 0,
     listeners: new Map(),
@@ -122,6 +122,7 @@ function fixture(options = {}) {
     set innerHTML(value) {
       this.html = value;
       this.writes++;
+      this.nodes.view.setAttribute('data-index-view', /data-index-view="(\w+)"/.exec(value)[1]);
       this.nodes.list.innerHTML = /<nav class="index-entry-list"[^>]*>([\s\S]*?)<\/nav>/.exec(
         value
       )[1];
@@ -141,8 +142,14 @@ function fixture(options = {}) {
   };
   for (const name of ['search', 'category', 'list', 'detail', 'status', 'letters', 'symbols'])
     host.nodes[name] = new Control(host);
+  host.nodes.view = new Control(host);
+  host.nodes.filters = new Control(host, { 'data-index-filters': '', 'aria-expanded': 'false' });
+  host.nodes.options = new Control(host);
+  host.nodes.summary = new Control(host);
+  host.nodes.list.scrollTop = 0;
   host.ownerDocument.activeElement = host.ownerDocument.body;
   host.modes = ['all', 'symbols', 'az'].map(mode => new Control(host, { 'data-index-mode': mode }));
+  host.nodes.options.children = [host.nodes.category, ...host.modes, host.nodes.letters];
   host.nodes.letters.children = ['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(
     letter => new Control(host, { 'data-index-letter': letter }, host.nodes.letters)
   );
@@ -176,17 +183,117 @@ function fixture(options = {}) {
   };
 }
 
-test('default markup has one result Tab stop and one stop per complete symbol group', () => {
+test('default markup has one result Tab stop and defers symbol groups until opened', () => {
   const markup = index.markup({ entryId: 'multiplication' });
   const resultButtons = [...markup.matchAll(/<button[^>]*data-index-entry="([^"]+)"[^>]*>/g)];
   assert.equal(resultButtons.length, 4);
   assert.equal(resultButtons.filter(x => x[0].includes('tabindex="0"')).length, 1);
   assert.ok(resultButtons.find(x => x[1] === 'multiplication')[0].includes('tabindex="0"'));
   const groups = [...markup.matchAll(/<div class="index-symbol-grid"[^>]*>([\s\S]*?)<\/div>/g)];
-  assert.equal(groups.length, 2);
-  for (const group of groups) assert.equal((group[1].match(/tabindex="0"/g) || []).length, 1);
+  assert.equal(groups.length, 0);
+  assert.match(markup, /data-index-symbol-container><\/div>/);
+  assert.equal(
+    index.symbolCatalog().groups.length,
+    2,
+    'The complete catalog remains available as data'
+  );
   assert.match(markup, /role="region" aria-label="Multiplication definition"/);
   assert.match(markup, /role="status" aria-live="polite" aria-atomic="true"/);
+});
+
+test('compact Index opens explicit links on the definition and ordinary searches on results', () => {
+  const linked = index.markup({ entryId: 'addition', id: 'linked' });
+  assert.match(linked, /data-index-view="definition"/);
+  assert.match(linked, /data-index-results>← Results/);
+  assert.match(
+    linked,
+    /data-index-filters aria-expanded="false" aria-controls="math-index-linked-filters"/
+  );
+  assert.match(linked, /data-index-summary>All fields · All entries/);
+  const [controls, catalog] = linked.split('<details class="index-symbol-catalog"');
+  assert.match(controls, /data-index-options id="math-index-linked-filters"/);
+  assert.match(controls, /data-index-category[\s\S]*data-index-letters[\s\S]*index-keyboard-help/);
+  assert.ok(controls.endsWith('</div></div>'));
+  assert.match(catalog, /data-index-symbols/);
+  assert.match(index.markup({ entryId: 'addition', browse: true }), /data-index-view="results"/);
+  assert.match(index.markup({ query: 'delta', browse: false }), /data-index-view="results"/);
+  assert.match(index.markup({ entryId: 'unknown' }), /data-index-view="definition"/);
+});
+
+test('compact results restore the selected row, scroll and filters without changing the route', () => {
+  const f = fixture({ compact: true, entryId: 'addition' });
+  const { view, filters, summary, category, search, list, detail } = f.host.nodes;
+  assert.equal(view.getAttribute('data-index-view'), 'definition');
+  f.key(search, 'Enter');
+  assert.equal(f.host.ownerDocument.activeElement, f.result('addition'));
+  assert.equal(view.getAttribute('data-index-view'), 'results');
+  f.host.emit('click', filters);
+  assert.equal(filters.getAttribute('aria-expanded'), 'true');
+  category.value = 'operations';
+  f.host.emit('change', category);
+  assert.equal(summary.textContent, 'Numbers & operations · All entries');
+  assert.equal(f.key(category, 'Escape').defaultPrevented, true);
+  assert.equal(filters.getAttribute('aria-expanded'), 'false');
+  assert.equal(f.host.ownerDocument.activeElement, filters);
+  search.value = 'tion';
+  f.host.emit('input', search);
+  f.key(search, 'Enter');
+  f.key(f.host.ownerDocument.activeElement, 'End');
+  assert.equal(view.getAttribute('data-index-view'), 'results');
+  const selected = f.controller.getState().entryId;
+  list.scrollTop = 143;
+  f.host.emit('click', f.result(selected), { detail: 0 });
+  assert.equal(view.getAttribute('data-index-view'), 'definition');
+  assert.equal(f.host.ownerDocument.activeElement, detail);
+  const before = f.navigation.length;
+  list.scrollTop = 0;
+  f.host.emit('click', new Control(f.host, { 'data-index-results': '' }));
+  assert.equal(f.navigation.length, before);
+  assert.equal(view.getAttribute('data-index-view'), 'results');
+  assert.equal(list.scrollTop, 143);
+  assert.equal(search.value, 'tion');
+  assert.equal(category.value, 'operations');
+  assert.equal(f.result(selected).getAttribute('aria-pressed'), 'true');
+  assert.equal(f.host.ownerDocument.activeElement, f.result(selected));
+});
+
+test('compact A–Z filters describe the active letter and recover from an empty list', () => {
+  const f = fixture({ compact: true });
+  const { filters, letters, summary, view, list, detail } = f.host.nodes;
+  f.host.emit('click', filters);
+  f.host.emit('click', f.host.modes[2]);
+  f.host.emit('click', letters.children.at(-1));
+  assert.equal(summary.textContent, 'All fields · A–Z · Z');
+  assert.equal(view.getAttribute('data-index-view'), 'definition');
+  assert.match(detail.innerHTML, /No matching entry/);
+  assert.equal(f.key(letters.children.at(-1), 'Escape').defaultPrevented, true);
+  assert.equal(f.host.ownerDocument.activeElement, filters);
+  f.host.emit('click', filters);
+  f.host.emit('click', f.host.modes[0]);
+  assert.equal(summary.textContent, 'All fields · All entries');
+  assert.equal(view.getAttribute('data-index-view'), 'results');
+  assert.equal(list.children.length, rows.length);
+});
+
+test('compact symbol choices open their definition and typing resumes browsing', () => {
+  const f = fixture({ compact: true, browse: true, entryId: 'addition' });
+  const { view, filters, symbols, detail, search } = f.host.nodes;
+  assert.equal(view.getAttribute('data-index-view'), 'results');
+  f.host.emit('click', filters);
+  symbols.open = true;
+  f.host.emit(
+    'click',
+    f.host.symbolButtons.find(button => button.getAttribute('data-index-symbol') === 'δ')
+  );
+  assert.equal(filters.getAttribute('aria-expanded'), 'false');
+  assert.equal(symbols.open, false);
+  assert.equal(view.getAttribute('data-index-view'), 'definition');
+  assert.equal(f.host.ownerDocument.activeElement, detail);
+  assert.equal(detail.getAttribute('aria-label'), 'Delta definition');
+  search.value = '';
+  f.host.emit('input', search);
+  assert.equal(view.getAttribute('data-index-view'), 'results');
+  assert.equal(f.host.nodes.list.children.length, rows.length);
 });
 
 test('result arrows and endpoints browse exact entries while leaving one reachable result and its definition', () => {
@@ -305,4 +412,56 @@ test('filter resets and pointer choices synchronize roving stops without resetti
     [0, -1, -1]
   );
   assert.equal(f.host.ownerDocument.activeElement, f.host.nodes.detail);
+});
+
+test('an unavailable link preserves its query and stays unselected until search or a real choice recovers it', () => {
+  const f = fixture({ entryId: 'unknown-fixture', query: 'delta' });
+  assert.equal(f.controller.getState().entryId, null);
+  assert.equal(f.controller.getState().unavailableId, 'unknown-fixture');
+  assert.equal(f.controller.getState().query, 'delta');
+  assert.equal(f.navigation.length, 0, 'Mounting must preserve the requested URL.');
+  assert.equal(f.host.nodes.list.children.filter(node => node.tabIndex === 0).length, 1);
+  assert.equal(f.result('delta').getAttribute('aria-pressed'), 'false');
+  f.host.nodes.search.focus();
+  f.key(f.host.nodes.search, 'Enter');
+  assert.equal(f.controller.getState().unavailableId, undefined);
+  assert.equal(f.controller.getState().entryId, 'delta');
+  assert.equal(f.host.ownerDocument.activeElement, f.result('delta'));
+  assert.equal(f.navigation.at(-1).reason, 'search');
+  assert.match(f.host.nodes.detail.innerHTML, /Delta fixture definition/);
+  f.controller.destroy();
+
+  const choice = fixture({ unavailableId: '%E0%A4%A' });
+  assert.equal(choice.controller.select('missing-again'), false);
+  assert.equal(choice.controller.getState().entryId, null);
+  choice.result('multiplication').focus();
+  choice.host.emit('click', choice.result('multiplication'), { detail: 0 });
+  assert.equal(choice.controller.getState().unavailableId, undefined);
+  assert.equal(choice.controller.getState().entryId, 'multiplication');
+  assert.equal(choice.host.ownerDocument.activeElement, choice.result('multiplication'));
+  assert.equal(choice.navigation.at(-1).entryId, 'multiplication');
+  choice.controller.destroy();
+});
+
+test('typing, clearing and changing field recover from a missing entry through normal bounded search', () => {
+  for (const action of ['input', 'clear', 'filter']) {
+    const f = fixture({ entryId: 'unknown-fixture', query: 'delta' });
+    if (action === 'input') {
+      f.host.nodes.search.value = 'addition';
+      f.host.emit('input', f.host.nodes.search);
+    } else if (action === 'clear') {
+      f.host.emit('click', new Control(f.host, { 'data-index-clear': '' }));
+    } else {
+      f.host.nodes.category.value = 'operations';
+      f.host.emit('change', f.host.nodes.category);
+    }
+    assert.equal(f.controller.getState().unavailableId, undefined);
+    assert.equal(f.host.nodes.detail.innerHTML.includes('data-index-unavailable'), false);
+    assert.equal(f.navigation.length, 1);
+    assert.equal(
+      f.host.nodes.list.children.filter(node => node.tabIndex === 0).length,
+      f.host.nodes.list.children.length ? 1 : 0
+    );
+    f.controller.destroy();
+  }
 });

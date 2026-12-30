@@ -244,7 +244,7 @@ process.stdout.write(JSON.stringify({pass:true}));"""
             self.assertEqual(ma['application_version'],version)
             self.assertEqual(load_catalog()['build_version'],version)
             source=(ROOT/'src/index.html').read_text(encoding='utf-8')
-            self.assertEqual(set(re.findall(r'[?&]v=([0-9.]+)',source)),{version})
+            self.assertEqual(set(re.findall(r'[?&]v=([^"&\s]+)',source)),{version})
             self.assertIn('data-application-version>'+version+'<',source)
             html=(a/'index.html').read_text(encoding='utf-8')
             import hashlib

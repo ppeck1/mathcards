@@ -44,6 +44,7 @@
         }
       ],
       parameters: { excitation: 0.6, inhibition: 0.4 },
+      goal: { kind: 'exploration' },
       timeline: { key: 'excitation', from: 0, to: 1, durationMs: 18000 },
       steps: [
         {
@@ -130,8 +131,8 @@
       slug: 'receptive-field',
       scene: 'receptive-field-neural-bridge-scene',
       unit: 'dimensionless',
-      title: 'Why can a bright center stand out while a uniform panel cancels?',
-      question: 'Why can a bright center stand out while a uniform panel cancels?',
+      title: 'When do the center and surround cancel, and when does the center stand out?',
+      question: 'When do the center and surround cancel, and when does the center stand out?',
       eyebrow: 'Weighted inputs, visible contributions',
       presentation: {
         compact: true,
@@ -172,6 +173,7 @@
         }
       ],
       parameters: { center: 0.8, surround: 0.3, gain: 1 },
+      goal: { kind: 'exploration' },
       timeline: { key: 'center', from: 0, to: 1, durationMs: 18000 },
       steps: [
         {
@@ -252,7 +254,9 @@
       ],
       sourceRefs: ['source:neural-bridge:receptive-field'],
       conclusion:
-        'Multiply each displayed tile setting by its spatial weight. Four equal surrounding contributions add to −gs; combining them with the center gives c−gs.'
+        'Multiply each displayed tile setting by its spatial weight. Four equal surrounding contributions add to −gs; combining them with the center gives c−gs.',
+      conclusionTemplate:
+        'The response is about {{output}}. Cancellation requires the center to match the weighted surround, {{surroundTotal}}. A uniform panel cancels at gain 1.'
     }
   ];
   const quantities = {

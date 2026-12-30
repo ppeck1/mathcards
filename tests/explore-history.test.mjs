@@ -12,6 +12,8 @@ const Order = require('../src/learning-order.js');
 const Navigation = require('../src/explore-navigation.js');
 const Card = require('../src/explore-card.js');
 const Lesson = require('../src/lesson-navigation.js');
+const Paths = require('../src/learning-paths.js');
+const Challenges = require('../src/experiments.js');
 const source = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 const cards = Order.order(
   fs
@@ -21,7 +23,11 @@ const cards = Order.order(
       JSON.parse(fs.readFileSync(new URL('../content/cards/' + name, import.meta.url), 'utf8'))
     )
 );
-const collection = Collection.create({ cards, areas: Regions.create({ cards }) });
+const collection = Collection.create({
+  cards,
+  areas: Regions.create({ cards }),
+  challengeCounts: slug => Challenges.forSlug(slug).length
+});
 const matchingSlugs = query =>
   cards
     .filter(card => card.title.toLowerCase().includes(query.toLowerCase()))
@@ -273,10 +279,13 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     main,
     ...boundary,
     exploreCollection: collection,
+    learningPaths: Paths.create({ cards }),
     exploreNavigation: Navigation.create({ collection, search: matchingSlugs }),
     exploreController: null,
     lastRoutedHash: null,
     pendingHeaderTarget: null,
+    captureJob: null,
+    capture: null,
     headerSearch: { close() {} },
     lessonHandoff: null,
     activeStudios: new Set(),
@@ -287,6 +296,7 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     mini: () => '<svg aria-hidden="true"></svg>',
     AtlasExploreBrowser: Browser,
     AtlasExploreCard: Card,
+    AtlasExperiments: Challenges,
     AtlasLessonNavigation: Lesson,
     searchData: {
       search(query) {
@@ -417,7 +427,9 @@ function browserFixture(t, initialHash = '#explore', initialState = null) {
     assert.ok(link, 'Lesson is rendered in this actual collection: ' + slug);
     assert.equal(
       link.getAttribute('aria-label'),
-      'Play the story: ' + cards.find(card => card.slug === slug).title,
+      (cards.find(card => card.slug === slug).interactive.mode === 'guided'
+        ? 'Follow the reasoning: '
+        : 'Try the model: ') + cards.find(card => card.slug === slug).title,
       'The actual tile renderer names the opened lesson.'
     );
     const event = {
@@ -628,7 +640,9 @@ test('expanded cards survive lesson opening and browser Back with exact focus re
   assert.equal(restoredLink.focusCalls.length, 1);
   assert.equal(
     restoredLink.getAttribute('aria-label'),
-    'Play the story: ' + cards.find(card => card.slug === slug).title,
+    (cards.find(card => card.slug === slug).interactive.mode === 'guided'
+      ? 'Follow the reasoning: '
+      : 'Try the model: ') + cards.find(card => card.slug === slug).title,
     'The returned focus target retains its specific lesson name.'
   );
   assert.deepEqual(restoredLink.scrollCalls, [{ block: 'center', behavior: 'auto' }]);
@@ -964,4 +978,14 @@ test('modified lesson clicks stay native and direct or stale lesson contexts do 
   const unrelated = browserFixture(t, '#card/' + slug, stale);
   assert.doesNotMatch(unrelated.main.innerHTML, /data-explore-return/);
   assert.match(unrelated.main.innerHTML, /← All ideas/);
+});
+
+test('a queued Explore disclosure change cannot overwrite a departed native lesson link', t => {
+  const browser = browserFixture(t);
+  const slug = cards[0].slug;
+  browser.context.history.pushState(null, '', '#card/' + slug);
+  const writes = browser.writes.length;
+  browser.context.navigateExplore([], { mode: 'overview', pathsOpen: true }, { kind: 'paths' });
+  assert.equal(browser.location.hash, '#card/' + slug);
+  assert.equal(browser.writes.length, writes);
 });

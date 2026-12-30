@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:vestibulo-ocular-reflex:case-4", "id": "math:example:vestibulo-ocular-reflex:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:vestibulo-ocular-reflex", "example_id": "math:example:vestibulo-ocular-reflex:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "6c031097c341cfaa92adddf7e5b66d306ecfc1a84afa5bdcf1fdd8186652a93e"}, "purpose": "How can opposite eye motion stabilize a gaze direction?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "6c031097c341cfaa92adddf7e5b66d306ecfc1a84afa5bdcf1fdd8186652a93e", "status": "draft", "title": "No head motion", "topics": ["mathematics", "computational-neuroscience", "vestibulo ocular reflex"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:vestibulo-ocular-reflex:case-4", "id": "math:example:vestibulo-ocular-reflex:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:vestibulo-ocular-reflex", "example_id": "math:example:vestibulo-ocular-reflex:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "9ceebbc95f23753a412e4f95a37b0e783295699a23d330a698f2d94870683f6d"}, "purpose": "How can opposite eye motion stabilize a gaze direction?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "9ceebbc95f23753a412e4f95a37b0e783295699a23d330a698f2d94870683f6d", "status": "draft", "title": "No head motion", "topics": ["mathematics", "computational-neuroscience", "vestibulo ocular reflex"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # No head motion
 
 Parent card: math:concept:vestibulo-ocular-reflex; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:vestibulo-ocular-reflex; revision 0.1.0-draft. Setting: A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse. Expression: $g=h+e,\qquad e=-kh,\qquad g=(1-k)h$. Conditions required for a defined value (a case may test their violation): All velocities are one-dimensional and share a sign convention and units. The gain is a teaching parameter, not a diagnostic reference value. No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled. Scope: The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.
+Definition unit math:concept:vestibulo-ocular-reflex; revision 0.1.0-draft. Setting: When the head turns, the eyes can turn the other way. Compare the head and eye velocities in each example to find whether the gaze stays steady, drifts or reverses direction. Expression: $g=h+e,\qquad e=-kh,\qquad g=(1-k)h$. Conditions required for a defined value (a case may test their violation): All velocities are one-dimensional and share a sign convention and units. The gain is a teaching parameter, not a diagnostic reference value. No delay, eye-position limit, adaptation, or full vestibular dynamics is modeled. Scope: The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.
 
-Case unit math:example:vestibulo-ocular-reflex:case-4. Setting: A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse. Inputs: {"description": "h=0,k=0.8."}. Result: {"conclusion": "Residual0."}. Limits: The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.
+Case unit math:example:vestibulo-ocular-reflex:case-4. Setting: When the head turns, the eyes can turn the other way. Compare the head and eye velocities in each example to find whether the gaze stays steady, drifts or reverses direction. Inputs: {"description": "h=0,k=0.8."}. Result: {"conclusion": "Residual 0."}. Limits: The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.
 
 ## Complete worked case
 
@@ -16,7 +16,7 @@ Case unit math:example:vestibulo-ocular-reflex:case-4. Setting: A head arrow tur
 - title: No head motion
 - role: original_guided_example
 - question: No head motion
-- setting: A head arrow turns right while an eye arrow turns left. Adjust a model compensation gain and watch the remaining gaze arrow grow, vanish, or reverse.
+- setting: When the head turns, the eyes can turn the other way. Compare the head and eye velocities in each example to find whether the gaze stays steady, drifts or reverses direction.
 - assumptions:
   - Use exactly the stated case givens: h=0,k=0.8.
 - inputs:
@@ -31,11 +31,11 @@ Case unit math:example:vestibulo-ocular-reflex:case-4. Setting: A head arrow tur
     - expression: g=0+0=0
     - reason: Both modeled contributions vanish.
 - result:
-  - conclusion: Residual0.
+  - conclusion: Residual 0.
 - interpretation: The rule omits other sources of eye movement.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Residual0.
+  - expected: Residual 0.
 - limits: The reflex is not fully described by a constant gain or this one-dimensional geometry. The examples cannot diagnose vestibular function or establish normal physiological values.
 - preset: null
 - provenance:

@@ -27,6 +27,47 @@ const cards = fs
   );
 const browser = Inventory.create({ data, cards });
 
+function starter(inventory, options = {}) {
+  return inventory.markup(options).match(/data-subject-starter href="#card\/([^"]+)"/)?.[1] || null;
+}
+
+test('Subjects offers a live first lesson in every area and respects the chosen book', () => {
+  const learningPaths = require('../src/learning-paths.js').create({ cards });
+  const view = Inventory.create({ data, cards, learningPaths });
+  assert.equal(starter(view), learningPaths.paths[0].steps[0].slug);
+  assert.equal(starter(view, { subject: 'geometry' }), 'sphere-measurement');
+  assert.equal(starter(view, { subject: 'dynamics' }), 'fractal-geometry');
+  for (const { id: subject } of view.subjects) {
+    for (const book of ['all', ...view.books.map(item => item.id)]) {
+      const ids = view
+        .search('', { subject, book, status: 'draft-introduction' })
+        .flatMap(row => row.cards);
+      const slug = starter(view, { subject, book });
+      if (book === 'all') assert.ok(slug, subject);
+      if (ids.length) assert.ok(ids.includes(slug), subject + ' / ' + book);
+      else assert.equal(slug, null);
+    }
+  }
+  assert.equal(starter(view, { query: 'ratio' }), 'ratio-scale');
+  assert.equal(starter(view, { query: 'entropy', subject: 'information' }), 'entropy');
+  assert.equal(starter(view, { query: 'entropy', subject: 'thermodynamics' }), 'heat-balance');
+  assert.equal(starter(view, { query: 'no possible result' }), null);
+  assert.equal(starter(view, { selected: 'fractals' }), null);
+});
+
+test('a planned or preparatory scope never appears as the recommended introduction', () => {
+  const rows = [
+    { ...data.concepts[0], status: 'planned', cards: [] },
+    { ...data.concepts[1], status: 'precursor', cards: ['ratio-scale'] }
+  ];
+  const learningPaths = require('../src/learning-paths.js').create({ cards });
+  const view = Inventory.create({ data: { ...data, concepts: rows }, cards, learningPaths });
+  assert.equal(starter(view), null);
+  assert.equal(starter(view, { query: 'ratio' }), null);
+  assert.match(view.markup(), /Preparation only/);
+  assert.match(view.markup(), /#card\/ratio-scale/);
+});
+
 test('all 295 imported subjects remain individually searchable under all 18 domains and eight books', () => {
   assert.equal(browser.counts.total, 295);
   assert.equal(browser.counts.subjects, 18);
@@ -219,6 +260,11 @@ test('actual mount filters, paging and cleanup keep a single set of scoped liste
   const mounted = browser.mount(host);
   assert.equal(handlers.size, 4);
   assert.match(host.innerHTML, /showing 12/);
+  const suggestion = controls.get('[data-subject-start]');
+  const area = { value: 'dynamics', matches: selector => selector === '[data-subject-area]' };
+  handlers.get('change')({ target: area });
+  assert.match(suggestion.innerHTML, /#card\/fractal-geometry/);
+  handlers.get('change')({ target: { ...area, value: 'all' } });
   handlers.get('click')({
     target: { closest: selector => (selector === '[data-subject-more]' ? {} : null) }
   });
@@ -231,6 +277,8 @@ test('actual mount filters, paging and cleanup keep a single set of scoped liste
   assert.equal(mounted.getState().limit, 12);
   assert.match(results.innerHTML, /lattice/i);
   assert.doesNotMatch(results.innerHTML, /Subject functions/);
+  handlers.get('input')({ target: { ...target, value: 'no possible result' } });
+  assert.equal(suggestion.innerHTML, '');
   mounted.destroy();
   mounted.destroy();
   assert.equal(handlers.size, 0);

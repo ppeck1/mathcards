@@ -136,6 +136,19 @@
   function frame(id, title, body, caption, compact, shortCaption=caption) {
     return `<figure class="visualization-frame discovery-frame"${compact ? ' data-compact="true"' : ''}><svg class="visual-scene discovery-scene" viewBox="0 0 760 420" role="group" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">${esc(title)}</title><desc id="${id}-description">${esc(caption)}</desc><defs><linearGradient id="${id}-fill" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.cyan}" stop-opacity=".12"/><stop offset="1" stop-color="${C.violet}" stop-opacity=".55"/></linearGradient><linearGradient id="${id}-gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="${C.gold}" stop-opacity=".15"/><stop offset="1" stop-color="${C.mint}" stop-opacity=".5"/></linearGradient></defs><rect width="760" height="420" rx="20" fill="${C.bg}"/><g font-family="Inter,system-ui,sans-serif">${body}</g></svg><figcaption class="visual-caption">${esc(shortCaption)}</figcaption></figure>`;
   }
+  function gapHistory(r,px,gy) {
+    const gaps=[];
+    r.orbitA.forEach((value,i)=>{
+      const difference=value-r.orbitB[i];
+      if(i){
+        const previous=r.orbitA[i-1]-r.orbitB[i-1];
+        // The interpolated difference reaches zero wherever the paths cross.
+        if(previous*difference<0)gaps.push([px(i-1+previous/(previous-difference)),gy(0)]);
+      }
+      gaps.push([px(i),gy(Math.abs(difference))]);
+    });
+    return gaps;
+  }
   function chaos(r, id, pin, options={}) {
     const p=r.parameters,px=g=>75+g/36*465,py=v=>225-v*135,gy=v=>322-v*50,playX=px(p.generation);
     let body=text(35,32,'NEARLY IDENTICAL STARTS. DIFFERENT PATHS.',C.mint,12);
@@ -149,17 +162,7 @@
       body+=mark('intermediate',`<path data-role="logistic-orbit" data-quantity="${quantity} rate" d="${d}" fill="none" stroke="${color}" stroke-width="2.5" clip-path="url(#${id}-past)"/>`);
     }
     if(pin)body+=`<path data-role="baseline-orbit" d="${path(pin.orbitA.map((value,i)=>[px(i),py(value)]))}" fill="none" stroke="${C.orange}" stroke-dasharray="5 4" stroke-opacity=".55"/>`;
-    const gaps=[];
-    r.orbitA.forEach((value,i)=>{
-      const difference=value-r.orbitB[i];
-      if(i){
-        const previous=r.orbitA[i-1]-r.orbitB[i-1];
-        // The displayed orbits are linear between iterates. Their absolute
-        // difference has a corner at a crossing, not a straight positive chord.
-        if(previous*difference<0)gaps.push([px(i-1+previous/(previous-difference)),gy(0)]);
-      }
-      gaps.push([px(i),gy(Math.abs(difference))]);
-    });
+    const gaps=gapHistory(r,px,gy);
     body+=text(75,263,'ABSOLUTE GAP |A − B| · fixed 0–1 scale',C.gold,10)+line(75,322,540,322,C.grid);
     body+=`<path data-role="future-gap" d="${path(gaps)}" fill="none" stroke="${C.gold}" stroke-opacity=".14"/>`;
     body+=mark('output',`<path data-role="gap-history" data-quantity="output" d="${path(gaps)}" fill="none" stroke="${C.gold}" stroke-width="2" clip-path="url(#${id}-past)"/>`+circle(playX,gy(r.output),4,C.gold,'data-role="gap-history-cursor" data-quantity="output" data-value="'+r.output+'"'));
@@ -191,12 +194,17 @@
     return pieces.join('');
   }
   const SIERPINSKI = sierpinski();
-  function fractal(r,id,pin,options={}) {
-    const p=r.parameters,points=kochPoints(p.depth),scale=230,tx=140,ty=143,zoom=Lens?Lens.normalize(options.lens).zoom:1;
-    let body=text(35,32,'KEEP THE RULE. LOOK CLOSER.',C.mint,12)+text(35,56,'Koch snowflake · finite refinement',C.white,13);
+  function kochGeometry(r,id) {
+    const points=kochPoints(r.parameters.depth),scale=230,tx=140,ty=143;
     const geometry=`<path data-story-part="reference" d="${path([[tx,ty],[tx+scale,ty],[tx+scale/2,ty+scale*Math.sqrt(3)/2]])}Z" fill="none" stroke="${C.muted}" stroke-dasharray="4 5" stroke-opacity=".5" vector-effect="non-scaling-stroke"/>`+
       `<path data-story-part="input intermediate output" data-role="koch-contour" data-quantity="depth output" data-value="${r.output}" d="${path(points.map(([x,y])=>[tx+x*scale,ty+y*scale]))}Z" fill="url(#${id}-fill)" stroke="${C.gold}" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
     const geometryId=id+'-koch-geometry',reused=`<use data-quantity="depth output" href="#${geometryId}"/>`;
+    return {geometryId,geometry,reused};
+  }
+  function fractal(r,id,pin,options={}) {
+    const p=r.parameters,zoom=Lens?Lens.normalize(options.lens).zoom:1;
+    let body=text(35,32,'KEEP THE RULE. LOOK CLOSER.',C.mint,12)+text(35,56,'Koch snowflake · finite refinement',C.white,13);
+    const {geometryId,geometry,reused}=kochGeometry(r,id);
     body+=Lens?`<defs><g id="${geometryId}">${geometry}</g></defs>`+Lens.wrap(reused,{id,zoom}):geometry;
     body+=text(495,84,'WHOLE PERIMETER',C.gold,10)+text(495,113,`${fmt(r.output)} m`,C.gold,25,'data-quantity="output" data-story-part="output"');
     body+=text(495,141,`side ${fmt(p.length)} m`,C.cyan,12,'data-quantity="length" data-story-part="input"')+text(625,141,`level ${fmt(p.depth)}`,C.cyan,12,'data-quantity="depth" data-story-part="input"')+text(495,163,`completed levels: ${r.completedDepth}`,C.violet,11,'data-quantity="completedDepth" data-story-part="intermediate"')+text(495,190,'Camera view · whole perimeter unchanged',C.muted,10);
@@ -282,5 +290,5 @@
     const baselineCaption = pin ? ` Pinned comparison: ${definition(slug).primaryLabel.toLowerCase()} ${fmt(pin.output)} ${pin.unit}.` : '';
     return frame(id, definition(slug).title, scene.body + rail(slug, result.parameters), scene.caption + baselineCaption, options.compact, (scene.shortCaption||scene.caption)+baselineCaption)+(scene.supplement||'');
   }
-  return Object.freeze({ has, defaults, controls, specs, validateParams, evaluate, curveValue, render, orbit, kochPoints, kochPerimeter });
+  return Object.freeze({ has, defaults, controls, specs, validateParams, evaluate, curveValue, render, orbit, gapHistory, kochPoints, kochPerimeter, kochGeometry, sierpinskiInset: SIERPINSKI });
 });

@@ -21,6 +21,13 @@
         ? 'g(f(x))'
         : '';
   }
+  function moduleName(slot) {
+    if (slot.module.id === 'function-composition') {
+      if (slot.parameters.order === 'f_after_g') return 'g first, then f';
+      if (slot.parameters.order === 'g_after_f') return 'f first, then g';
+    }
+    return slot.module.title;
+  }
   function comparisonIntro(slots) {
     if (slots.length !== 2 || slots.some(slot => slot.module.id !== 'function-composition'))
       return '';
@@ -34,12 +41,9 @@
     )
       return '';
     const standard = keys.every((key, index) => a[key] === [1, 0, 0, 2, 1][index]);
-    return (
-      (standard
-        ? 'Compare f(x) = x² and g(x) = 2x + 1 in opposite orders. '
-        : 'Compare the same two functions in opposite orders. ') +
-      'Inspect either module and change its input; each keeps its own settings.'
-    );
+    return standard
+      ? 'Try f(x) = x² and g(x) = 2x + 1 in both orders.'
+      : 'Compare the same two functions in opposite orders.';
   }
-  return Object.freeze({ compositionPair, resultLabel, comparisonIntro });
+  return Object.freeze({ compositionPair, resultLabel, comparisonIntro, moduleName });
 });

@@ -147,10 +147,10 @@
       "question": "One ideal cycle",
       "setting": "An ideal engine records whether a particle is on the left or right, extracts work using that record, then asks how to restore the controller to its initial state. Use one shared energy unit to compare both sides of the cycle.",
       "assumptions": [
-        "Use exactly the stated case givens: Work output at mostu; unbiased one-bit reset work at leastu."
+        "Use exactly the stated case givens: Let u = kBT ln 2. The engine delivers at most u of work. Resetting one unbiased bit requires at least u."
       ],
       "inputs": {
-        "description": "Work output at mostu; unbiased one-bit reset work at leastu."
+        "description": "Let u = kBT ln 2. The engine delivers at most u of work. Resetting one unbiased bit requires at least u."
       },
       "steps": [
         {
@@ -192,10 +192,10 @@
       "question": "Two independent records",
       "setting": "An ideal engine records whether a particle is on the left or right, extracts work using that record, then asks how to restore the controller to its initial state. Use one shared energy unit to compare both sides of the cycle.",
       "assumptions": [
-        "Use exactly the stated case givens: Two unbiased independent binary records must both be reset."
+        "Use exactly the stated case givens: Let u = kBT ln 2. Reset two independent unbiased bits at temperature T, with minimum work u per bit."
       ],
       "inputs": {
-        "description": "Two unbiased independent binary records must both be reset."
+        "description": "Let u = kBT ln 2. Reset two independent unbiased bits at temperature T, with minimum work u per bit."
       },
       "steps": [
         {
@@ -327,10 +327,10 @@
       "question": "An inefficient controller",
       "setting": "An ideal engine records whether a particle is on the left or right, extracts work using that record, then asks how to restore the controller to its initial state. Use one shared energy unit to compare both sides of the cycle.",
       "assumptions": [
-        "Use exactly the stated case givens: Declared Wout=0.8u and reset work=1.2u."
+        "Use exactly the stated case givens: In units of u = kBT ln 2, the engine delivers 0.8u of work and resetting costs 1.2u."
       ],
       "inputs": {
-        "description": "Declared Wout=0.8u and reset work=1.2u."
+        "description": "In units of u = kBT ln 2, the engine delivers 0.8u of work and resetting costs 1.2u."
       },
       "steps": [
         {

@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:order-diagrams", "id": "math:concept:order-diagrams", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:order-diagrams", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "a00b44d4ae748dde2664bec17469af45d3751cbfd4c955d5661afb47efc20007"}, "purpose": "Which edges show an order without redrawing every transitive comparison?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "a00b44d4ae748dde2664bec17469af45d3751cbfd4c955d5661afb47efc20007", "status": "draft", "title": "Order diagrams", "topics": ["mathematics", "order-theory", "order diagrams"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:order-diagrams", "id": "math:concept:order-diagrams", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:order-diagrams", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "245a2d5f8dd89690e5e8ebf3cd8f71a606f5f34d1759fab5c586aba0bf36355d"}, "purpose": "Which edges show an order without redrawing every transitive comparison?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "245a2d5f8dd89690e5e8ebf3cd8f71a606f5f34d1759fab5c586aba0bf36355d", "status": "draft", "title": "Order diagrams", "topics": ["mathematics", "order-theory", "order diagrams"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Order diagrams
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:order-diagrams; revision 0.1.0-draft. Setting: A tool organizer orders the divisors of six by divisibility. One and six anchor the bottom and top, while two and three remain incomparable. Every shown connection is a necessary cover. Expression: $a\prec b\iff a<b\text{ and there is no }z\text{ with }a<z<b$. Conditions required for a defined value (a case may test their violation): The diagrammed posets are finite. Edges point from smaller toward larger in the declared order; a conventional Hasse drawing places larger elements higher. A cover requires no intermediate element. The absence of a direct edge does not by itself mean incomparability; paths must also be checked. Scope: This finite cover construction does not claim that every infinite order can be recovered from finite cover paths; dense orders can have no covers.
+Definition unit math:concept:order-diagrams; revision 0.1.0-draft. Setting: A tool organizer orders the divisors of six by divisibility. Decide which comparisons need a direct edge and which can already be read by following a path through another divisor. Expression: $a\prec b\iff a<b\text{ and there is no }z\text{ with }a<z<b$. Conditions required for a defined value (a case may test their violation): The diagrammed posets are finite. Edges point from smaller toward larger in the declared order; a conventional Hasse drawing places larger elements higher. A cover requires no intermediate element. The absence of a direct edge does not by itself mean incomparability; paths must also be checked. Scope: This finite cover construction does not claim that every infinite order can be recovered from finite cover paths; dense orders can have no covers.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A Hasse diagram of a finite partially ordered set draws its cover relations: a i
 
 ## Definition
 
-- setting: A tool organizer orders the divisors of six by divisibility. One and six anchor the bottom and top, while two and three remain incomparable. Every shown connection is a necessary cover.
+- setting: A tool organizer orders the divisors of six by divisibility. Decide which comparisons need a direct edge and which can already be read by following a path through another divisor.
 - formal latex: a\prec b\iff a<b\text{ and there is no }z\text{ with }a<z<b
 - signature:
   - \prec: cover relation in this card, not an arbitrary strict-order symbol
@@ -197,7 +197,7 @@ A Hasse diagram of a finite partially ordered set draws its cover relations: a i
   - title: A divisor diamond
   - role: original_guided_example
   - question: A divisor diamond
-  - setting: A tool organizer orders the divisors of six by divisibility. One and six anchor the bottom and top, while two and three remain incomparable. Every shown connection is a necessary cover.
+  - setting: A tool organizer orders the divisors of six by divisibility. Decide which comparisons need a direct edge and which can already be read by following a path through another divisor.
   - assumptions:
     - Use exactly the stated case givens: Poset is {1,2,3,6} ordered by divisibility.
   - inputs:
@@ -234,7 +234,7 @@ A Hasse diagram of a finite partially ordered set draws its cover relations: a i
   - title: A three-level chain
   - role: original_guided_example
   - question: A three-level chain
-  - setting: A tool organizer orders the divisors of six by divisibility. One and six anchor the bottom and top, while two and three remain incomparable. Every shown connection is a necessary cover.
+  - setting: A tool organizer orders the divisors of six by divisibility. Decide which comparisons need a direct edge and which can already be read by following a path through another divisor.
   - assumptions:
     - Use exactly the stated case givens: Poset is 0 < a < 1.
   - inputs:
@@ -271,7 +271,7 @@ A Hasse diagram of a finite partially ordered set draws its cover relations: a i
   - title: Three unrelated items
   - role: original_guided_example
   - question: Three unrelated items
-  - setting: A tool organizer orders the divisors of six by divisibility. One and six anchor the bottom and top, while two and three remain incomparable. Every shown connection is a necessary cover.
+  - setting: A tool organizer orders the divisors of six by divisibility. Decide which comparisons need a direct edge and which can already be read by following a path through another divisor.
   - assumptions:
     - Use exactly the stated case givens: Poset has distinct a,b,c with only reflexive comparisons.
   - inputs:
@@ -308,7 +308,7 @@ A Hasse diagram of a finite partially ordered set draws its cover relations: a i
   - title: A subset diamond
   - role: original_guided_example
   - question: A subset diamond
-  - setting: A tool organizer orders the divisors of six by divisibility. One and six anchor the bottom and top, while two and three remain incomparable. Every shown connection is a necessary cover.
+  - setting: A tool organizer orders the divisors of six by divisibility. Decide which comparisons need a direct edge and which can already be read by following a path through another divisor.
   - assumptions:
     - Use exactly the stated case givens: Use all subsets of {r,s} under inclusion.
   - inputs:
@@ -345,7 +345,7 @@ A Hasse diagram of a finite partially ordered set draws its cover relations: a i
   - title: A directed cycle is not a poset order
   - role: original_guided_example
   - question: A directed cycle is not a poset order
-  - setting: A tool organizer orders the divisors of six by divisibility. One and six anchor the bottom and top, while two and three remain incomparable. Every shown connection is a necessary cover.
+  - setting: A tool organizer orders the divisors of six by divisibility. Decide which comparisons need a direct edge and which can already be read by following a path through another divisor.
   - assumptions:
     - Use exactly the stated case givens: Propose distinct a,b,c with a < b < c < a.
   - inputs:

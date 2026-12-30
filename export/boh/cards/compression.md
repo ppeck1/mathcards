@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:compression", "id": "math:concept:compression", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:compression", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "349f6b1bbe96e31722edcfedaeff8ab81625430cc200b98b42e018032b8ce08b"}, "purpose": "When can a shorter representation still recover every original exactly?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "349f6b1bbe96e31722edcfedaeff8ab81625430cc200b98b42e018032b8ce08b", "status": "draft", "title": "Compression", "topics": ["mathematics", "information", "compression"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:compression", "id": "math:concept:compression", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:compression", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "aa6c9d594e4b525ce592722b7624910e2a16aed439004f4ca117249e7fce15e7"}, "purpose": "When can a shorter representation still recover every original exactly?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "aa6c9d594e4b525ce592722b7624910e2a16aed439004f4ca117249e7fce15e7", "status": "draft", "title": "Compression", "topics": ["mathematics", "information", "compression"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Compression
@@ -224,9 +224,9 @@ Lossless compression uses a uniquely decodable representation to recover an orig
   - question: Alternation expands
   - setting: A label archive tests run-length encoding on repeated letters and alternating letters. Count both the saved characters and the bookkeeping before claiming a smaller file.
   - assumptions:
-    - Use exactly the stated case givens: OriginalABAB; same run-length format.
+    - Use exactly the stated case givens: Encode ABAB by writing each run’s symbol followed by its single-digit count.
   - inputs:
-    - description: OriginalABAB; same run-length format.
+    - description: Encode ABAB by writing each run’s symbol followed by its single-digit count.
   - steps:
     - Item:
       - index: 1

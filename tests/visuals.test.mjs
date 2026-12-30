@@ -130,6 +130,16 @@ test('both views handle signed secants, collapsed steps, corners, and logarithm 
   }
 });
 
+test('logarithm bases on either side of one never display as one', () => {
+  assert.equal(visuals.formatNumber(1), '1');
+  for (const base of [0.999996, 1 - Number.EPSILON, 1 + Number.EPSILON, 1.00001, 1.00004]) {
+    assert.equal(visuals.formatNumber(base), String(base));
+    const html = render('real-logarithm', { base, argument: 8 });
+    assert.ok(html.includes(`>${base} raised to `), 'SVG equation preserves the base');
+    assert.ok(html.includes(`log base ${base} of 8`), 'caption agrees with the equation');
+  }
+});
+
 test('invalid parameters and logarithm domains cannot leave a stale magnitude picture', () => {
   const cases = [
     ['function-composition', { x: NaN }],

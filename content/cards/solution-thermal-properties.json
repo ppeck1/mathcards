@@ -24,7 +24,7 @@
     "relate",
     "reason"
   ],
-  "purpose": "Can the same composition pattern represent heat absorbed or released?",
+  "purpose": "How does the composition of a two-liquid mixture affect its enthalpy of mixing?",
   "meaning": "Thermal properties of solutions require information beyond their composition fractions. A declared excess-enthalpy function illustrates how a mixing contribution can be endothermic, exothermic or zero without changing the composition arithmetic.",
   "prerequisites": {
     "required": [],
@@ -167,7 +167,7 @@
       "result": {
         "conclusion": "Mixing enthalpy 1 kJ in this model."
       },
-      "interpretation": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "interpretation": "At equal fractions, the product of the two fractions reaches its maximum of one quarter. With this positive coefficient, mixing requires the most heat here at constant pressure with only pressure-volume work.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Mixing enthalpy 1 kJ in this model."
@@ -212,7 +212,7 @@
       "result": {
         "conclusion": "Mixing enthalpy 0.75 kJ in this model."
       },
-      "interpretation": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "interpretation": "At a fraction of one quarter, the predicted enthalpy of mixing is three quarters of its value at equal fractions.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Mixing enthalpy 0.75 kJ in this model."
@@ -257,7 +257,7 @@
       "result": {
         "conclusion": "Mixing enthalpy 0.75 kJ in this model."
       },
-      "interpretation": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "interpretation": "Exchanging the fractions leaves their product unchanged. The model gives the same enthalpy of mixing at one quarter and three quarters.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
         "expected": "Mixing enthalpy 0.75 kJ in this model."
@@ -327,10 +327,10 @@
       "question": "Check a pure endpoint",
       "setting": "A fictional binary-liquid model gives its excess enthalpy as a symmetric composition curve. The sign of an assigned interaction parameter changes whether the mixing ledger absorbs or releases heat.",
       "assumptions": [
-        "Use exactly the stated case givens: Take n=2 mol, assigned A=−4 kJ/mol and x=1 in the same excess-enthalpy reference."
+        "Use exactly the stated case givens: Use the symmetric excess-enthalpy model with n = 2 mol, A = −4 kJ/mol and composition x = 1."
       ],
       "inputs": {
-        "description": "Take n=2 mol, assigned A=−4 kJ/mol and x=1 in the same excess-enthalpy reference."
+        "description": "Use the symmetric excess-enthalpy model with n = 2 mol, A = −4 kJ/mol and composition x = 1."
       },
       "steps": [
         {
@@ -595,7 +595,7 @@
   },
   "prompts": [
     {
-      "prompt": "Can the same composition pattern represent heat absorbed or released?",
+      "prompt": "How does the composition of a two-liquid mixture affect its enthalpy of mixing?",
       "answer": "Thermal properties of solutions require information beyond their composition fractions. A declared excess-enthalpy function illustrates how a mixing contribution can be endothermic, exothermic or zero without changing the composition arithmetic."
     },
     {
@@ -606,14 +606,14 @@
   "applications": [
     {
       "context": "Composition 0.5, interaction parameter 4",
-      "mapping": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "mapping": "At equal fractions, the product of the two fractions reaches its maximum of one quarter. With this positive coefficient, mixing requires the most heat here at constant pressure with only pressure-volume work.",
       "limitations": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
       "evidence_kind": "constructed_example",
       "example_ref": "math:example:solution-thermal-properties:case-1"
     },
     {
       "context": "Composition 0.25, interaction parameter 4",
-      "mapping": "Positive mixing enthalpy would require heat into the system at constant pressure with only pressure-volume work.",
+      "mapping": "At a fraction of one quarter, the predicted enthalpy of mixing is three quarters of its value at equal fractions.",
       "limitations": "This enthalpy function alone cannot establish Gibbs-energy stability, activity coefficients or actual material temperatures during unregulated mixing.",
       "evidence_kind": "constructed_example",
       "example_ref": "math:example:solution-thermal-properties:case-2"

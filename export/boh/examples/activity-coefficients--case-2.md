@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:activity-coefficients:case-2", "id": "math:example:activity-coefficients:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:activity-coefficients", "example_id": "math:example:activity-coefficients:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e3c4cdb15c29058b4d828f7899251f024a1d9bea6a73e843e92ac44657a91dc5"}, "purpose": "How large is the thermodynamic departure from an ideal composition model?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e3c4cdb15c29058b4d828f7899251f024a1d9bea6a73e843e92ac44657a91dc5", "status": "draft", "title": "Composition 0.1, activity 0.2", "topics": ["mathematics", "thermodynamics", "activity coefficients"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:activity-coefficients:case-2", "id": "math:example:activity-coefficients:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:activity-coefficients", "example_id": "math:example:activity-coefficients:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ddaa7e48559a6cd300a08cb50564177503acba8afd80569bf6d723f80bc4958c"}, "purpose": "How large is the thermodynamic departure from an ideal composition model?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ddaa7e48559a6cd300a08cb50564177503acba8afd80569bf6d723f80bc4958c", "status": "draft", "title": "Composition 0.1, activity 0.2", "topics": ["mathematics", "thermodynamics", "activity coefficients"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Composition 0.1, activity 0.2
@@ -8,7 +8,7 @@ Parent card: math:concept:activity-coefficients; revision 0.1.0-draft. Original 
 
 Definition unit math:concept:activity-coefficients; revision 0.1.0-draft. Setting: A fictional solution reference table supplies activities and mole fractions. The reader recovers each coefficient and converts it into an excess chemical-potential contribution. Expression: $\gamma=a/x,\qquad \mu-\mu_{\mathrm{ideal}}=RT\ln\gamma$. Conditions required for a defined value (a case may test their violation): Activity and mole fraction refer to the same state and standard-state convention. Positive x and a are required for these ratios and logarithms. No complete composition-dependent coefficient curve is supplied. Scope: Five independent assigned states do not define a thermodynamically consistent activity-coefficient function over all compositions or temperatures.
 
-Case unit math:example:activity-coefficients:case-2. Setting: A fictional solution reference table supplies activities and mole fractions. The reader recovers each coefficient and converts it into an excess chemical-potential contribution. Inputs: {"description": "Same mole-fraction standard-state convention throughout; supplied x=0.1, a=0.2, RT=2.5 kJ/mol."}. Result: {"conclusion": "γ=2; departure ≈1.73287 kJ/mol."}. Limits: Five independent assigned states do not define a thermodynamically consistent activity-coefficient function over all compositions or temperatures.
+Case unit math:example:activity-coefficients:case-2. Setting: A fictional solution reference table supplies activities and mole fractions. The reader recovers each coefficient and converts it into an excess chemical-potential contribution. Inputs: {"description": "Use a mole-fraction standard state with x = 0.1, a = 0.2 and RT = 2.5 kJ/mol."}. Result: {"conclusion": "γ=2; departure ≈1.73287 kJ/mol."}. Limits: Five independent assigned states do not define a thermodynamically consistent activity-coefficient function over all compositions or temperatures.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:activity-coefficients:case-2. Setting: A fictional soluti
 - question: Composition 0.1, activity 0.2
 - setting: A fictional solution reference table supplies activities and mole fractions. The reader recovers each coefficient and converts it into an excess chemical-potential contribution.
 - assumptions:
-  - Use exactly the stated case givens: Same mole-fraction standard-state convention throughout; supplied x=0.1, a=0.2, RT=2.5 kJ/mol.
+  - Use exactly the stated case givens: Use a mole-fraction standard state with x = 0.1, a = 0.2 and RT = 2.5 kJ/mol.
 - inputs:
-  - description: Same mole-fraction standard-state convention throughout; supplied x=0.1, a=0.2, RT=2.5 kJ/mol.
+  - description: Use a mole-fraction standard state with x = 0.1, a = 0.2 and RT = 2.5 kJ/mol.
 - steps:
   - Item:
     - index: 1

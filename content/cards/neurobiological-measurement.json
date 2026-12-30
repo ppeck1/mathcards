@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+    "setting": "A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.",
     "formal_latex": "y=ax+b+\\varepsilon",
     "signature": {
       "y": "recorded value",
@@ -151,7 +151,7 @@
       "title": "Known calibration",
       "role": "original_guided_example",
       "question": "Known calibration",
-      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "setting": "A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.",
       "assumptions": [
         "Use exactly the stated case givens: x=3,a=2,b=1,error0."
       ],
@@ -171,12 +171,12 @@
         }
       ],
       "result": {
-        "conclusion": "Source3 is recovered in the noiseless model."
+        "conclusion": "Source 3 is recovered in the noiseless model."
       },
       "interpretation": "A reading has meaning through calibration.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Source3 is recovered in the noiseless model."
+        "expected": "Source 3 is recovered in the noiseless model."
       },
       "limits": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
       "preset": null,
@@ -196,12 +196,12 @@
       "title": "Unknown calibration",
       "role": "original_guided_example",
       "question": "Unknown calibration",
-      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "setting": "A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.",
       "assumptions": [
-        "Use exactly the stated case givens: Observed y=7; error0."
+        "Use exactly the stated case givens: The observed reading is y = 7 with zero error. Both the gain and the offset are unknown."
       ],
       "inputs": {
-        "description": "Observed y=7; error0."
+        "description": "The observed reading is y = 7 with zero error. Both the gain and the offset are unknown."
       },
       "steps": [
         {
@@ -241,7 +241,7 @@
       "title": "Two opposite errors",
       "role": "original_guided_example",
       "question": "Two opposite errors",
-      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "setting": "A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.",
       "assumptions": [
         "Use exactly the stated case givens: True noiseless readout7; errors−1 and+1."
       ],
@@ -261,12 +261,12 @@
         }
       ],
       "result": {
-        "conclusion": "Average7 for this pair."
+        "conclusion": "Average 7 for this pair."
       },
       "interpretation": "Cancellation in one constructed pair does not guarantee all repeated measurements cancel.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Average7 for this pair."
+        "expected": "Average 7 for this pair."
       },
       "limits": "No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.",
       "preset": null,
@@ -286,7 +286,7 @@
       "title": "An uninformative sensor",
       "role": "original_guided_example",
       "question": "An uninformative sensor",
-      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "setting": "A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.",
       "assumptions": [
         "Use exactly the stated case givens: Gain a=0,offset1,error0."
       ],
@@ -331,7 +331,7 @@
       "title": "Sampling can miss change",
       "role": "original_guided_example",
       "question": "Sampling can miss change",
-      "setting": "An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.",
+      "setting": "A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.",
       "assumptions": [
         "Use exactly the stated case givens: Signal cos(2πt); sample only at integer times."
       ],

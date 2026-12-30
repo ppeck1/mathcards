@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.",
+    "setting": "A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.",
     "formal_latex": "y=\\max\\left(0,\\sum_i w_i x_i+b\\right)",
     "signature": {
       "y": "nonnegative output of the declared toy unit",
@@ -157,7 +157,7 @@
       "title": "Below the offset threshold",
       "role": "original_guided_example",
       "question": "Below the offset threshold",
-      "setting": "A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.",
+      "setting": "A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.",
       "assumptions": [
         "Use exactly the stated case givens: One input x=1,w=1,b=−2."
       ],
@@ -202,7 +202,7 @@
       "title": "Above the offset threshold",
       "role": "original_guided_example",
       "question": "Above the offset threshold",
-      "setting": "A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.",
+      "setting": "A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.",
       "assumptions": [
         "Use exactly the stated case givens: One input x=3,w=1,b=−2."
       ],
@@ -247,7 +247,7 @@
       "title": "A negative influence",
       "role": "original_guided_example",
       "question": "A negative influence",
-      "setting": "A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.",
+      "setting": "A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.",
       "assumptions": [
         "Use exactly the stated case givens: One input x=3,w=−1,b=4."
       ],
@@ -292,7 +292,7 @@
       "title": "Offset without signal",
       "role": "original_guided_example",
       "question": "Offset without signal",
-      "setting": "A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.",
+      "setting": "A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.",
       "assumptions": [
         "Use exactly the stated case givens: One input x=0,w=5,b=2."
       ],
@@ -337,7 +337,7 @@
       "title": "Combine two paths",
       "role": "original_guided_example",
       "question": "Combine two paths",
-      "setting": "A toy unit receives two signal bars. Follow their signed contributions into a summed drive, add the chosen offset, and display only its nonnegative part.",
+      "setting": "A model unit adds its weighted inputs and an offset. It reports zero whenever the sum is negative. Compare an input below the threshold with one above it.",
       "assumptions": [
         "Use exactly the stated case givens: Inputs2 and3; weights1 and−1; offset2."
       ],

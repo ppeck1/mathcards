@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:unbalanced-designs", "id": "math:concept:unbalanced-designs", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:unbalanced-designs", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "3a0f3f7731e84e1ce9951051838cf5d2f38d0fec24e66afa158f9c0931c9caf2"}, "purpose": "What does a grand mean weigh when group sizes differ?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "3a0f3f7731e84e1ce9951051838cf5d2f38d0fec24e66afa158f9c0931c9caf2", "status": "draft", "title": "Unbalanced designs", "topics": ["mathematics", "experimental-design", "unbalanced designs"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:unbalanced-designs", "id": "math:concept:unbalanced-designs", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:unbalanced-designs", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "98b3c02d315100998537dfaf2645f211e27508e7b587b01197aa597293740df6"}, "purpose": "What does a grand mean weigh when group sizes differ?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "98b3c02d315100998537dfaf2645f211e27508e7b587b01197aa597293740df6", "status": "draft", "title": "Unbalanced designs", "topics": ["mathematics", "experimental-design", "unbalanced designs"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Unbalanced designs
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:unbalanced-designs; revision 0.1.0-draft. Setting: A fictional delivery log has different numbers of records from two depots. Their depot means are known, and a combined observation mean is needed. Expression: $\bar y=\frac{\sum_g n_g\bar y_g}{\sum_g n_g}$. Conditions required for a defined value (a case may test their violation): Group counts and means describe disjoint observations in a common outcome unit. The intended target here gives equal weight to each recorded observation. Scope: Weighted descriptive means do not solve missing-data bias or specify the correct inferential sums of squares for a multifactor unbalanced design.
+Definition unit math:concept:unbalanced-designs; revision 0.1.0-draft. Setting: Two depots report their average delivery times and the number of deliveries. Compare the average across all deliveries with the average across the two depots. Expression: $\bar y=\frac{\sum_g n_g\bar y_g}{\sum_g n_g}$. Conditions required for a defined value (a case may test their violation): Group counts and means describe disjoint observations in a common outcome unit. The intended target here gives equal weight to each recorded observation. Scope: Weighted descriptive means do not solve missing-data bias or specify the correct inferential sums of squares for a multifactor unbalanced design.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ An unbalanced design has unequal numbers of observations in its treatment combin
 
 ## Definition
 
-- setting: A fictional delivery log has different numbers of records from two depots. Their depot means are known, and a combined observation mean is needed.
+- setting: Two depots report their average delivery times and the number of deliveries. Compare the average across all deliveries with the average across the two depots.
 - formal latex: \bar y=\frac{\sum_g n_g\bar y_g}{\sum_g n_g}
 - signature:
   - n g: number of observations in group g
@@ -190,7 +190,7 @@ An unbalanced design has unequal numbers of observations in its treatment combin
   - title: Group sizes 1 and 1
   - role: original_guided_example
   - question: Group sizes 1 and 1
-  - setting: A fictional delivery log has different numbers of records from two depots. Their depot means are known, and a combined observation mean is needed.
+  - setting: Two depots report their average delivery times and the number of deliveries. Compare the average across all deliveries with the average across the two depots.
   - assumptions:
     - Use exactly the stated case givens: Group A mean 10 with nA=1; group B mean 20 with nB=1.
   - inputs:
@@ -225,7 +225,7 @@ An unbalanced design has unequal numbers of observations in its treatment combin
   - title: Group sizes 3 and 1
   - role: original_guided_example
   - question: Group sizes 3 and 1
-  - setting: A fictional delivery log has different numbers of records from two depots. Their depot means are known, and a combined observation mean is needed.
+  - setting: Two depots report their average delivery times and the number of deliveries. Compare the average across all deliveries with the average across the two depots.
   - assumptions:
     - Use exactly the stated case givens: Group A mean 10 with nA=3; group B mean 20 with nB=1.
   - inputs:
@@ -260,7 +260,7 @@ An unbalanced design has unequal numbers of observations in its treatment combin
   - title: Group sizes 1 and 3
   - role: original_guided_example
   - question: Group sizes 1 and 3
-  - setting: A fictional delivery log has different numbers of records from two depots. Their depot means are known, and a combined observation mean is needed.
+  - setting: Two depots report their average delivery times and the number of deliveries. Compare the average across all deliveries with the average across the two depots.
   - assumptions:
     - Use exactly the stated case givens: Group A mean 10 with nA=1; group B mean 20 with nB=3.
   - inputs:
@@ -295,7 +295,7 @@ An unbalanced design has unequal numbers of observations in its treatment combin
   - title: Recover a missing group mean
   - role: original_guided_example
   - question: Recover a missing group mean
-  - setting: A fictional delivery log has different numbers of records from two depots. Their depot means are known, and a combined observation mean is needed.
+  - setting: Two depots report their average delivery times and the number of deliveries. Compare the average across all deliveries with the average across the two depots.
   - assumptions:
     - Use exactly the stated case givens: Group A has three observations and mean 10; group B has one observation; combined observation mean is 12.5.
   - inputs:
@@ -330,7 +330,7 @@ An unbalanced design has unequal numbers of observations in its treatment combin
   - title: Two different target populations
   - role: original_guided_example
   - question: Two different target populations
-  - setting: A fictional delivery log has different numbers of records from two depots. Their depot means are known, and a combined observation mean is needed.
+  - setting: Two depots report their average delivery times and the number of deliveries. Compare the average across all deliveries with the average across the two depots.
   - assumptions:
     - Use exactly the stated case givens: Recorded group counts are nA=9, nB=1, means 10 and 20; an editorial comparison instead targets depots equally.
   - inputs:

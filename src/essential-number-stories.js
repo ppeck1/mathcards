@@ -16,6 +16,8 @@
   const data = {
     constant: {
       question: 'Why does a longer workshop visit leave this entry fee unchanged?',
+      conclusionTemplate:
+        'The entry fee stays at {{output}} credits for every permitted visit length. Only changing the fee itself moves the bar.',
       summary:
         'The chosen entry fee applies once. Moving the visit input changes the hour marker, while the measured credit bar stays fixed. Editing the fee chooses another rule.',
       symbols: { x: 'x', c: 'c' },
@@ -63,6 +65,8 @@
     },
     'natural-number': {
       question: 'How do whole counters show a successor, a sum and equal groups?',
+      conclusionTemplate:
+        '{{operationLabel}} gives {{rule}}. Each filled dot represents exactly one counter.',
       summary:
         'Choose an operation on whole counts. Successor appends one, addition appends the other count, and multiplication arranges equal groups. Zero is an allowed count here.',
       symbols: { count: 'n', second: 'm' },
@@ -122,7 +126,9 @@
       }
     },
     integer: {
-      question: 'Where does the cart finish when the second move reverses direction?',
+      question: 'Where does the cart finish, and how far does it travel?',
+      conclusionTemplate:
+        'The cart finishes at {{output}}. It travels {{distance}} steps in all. Moves in opposite directions cancel in the final position.',
       summary:
         'Trace the signed first move, then start the second arrow at that endpoint. The final coordinate is the sum; overlapping opposite steps cancel in displacement.',
       symbols: { a: 'a', b: 'b' },
@@ -183,7 +189,9 @@
       }
     },
     polynomial: {
-      question: 'Which term moves the point, and which edit changes the whole curve?',
+      question: 'Which control moves the point, and which edits change the whole curve?',
+      conclusionTemplate:
+        'At x = {{x}}, the signed terms add to about {{output}}. Changing x moves the point along this curve. Editing a coefficient changes the rule itself.',
       summary:
         'At one input, evaluate the square term, linear term and fixed offset. Their signed sum is the marked curve value. Editing any coefficient selects a new polynomial.',
       symbols: { a: 'a', b: 'b', c: 'c', x: 'x' },
@@ -315,6 +323,7 @@
         .filter(c => c.type !== 'select')
         .map(c => ({ ...c, symbol: d.symbols[c.key] })),
       parameters: M.defaults(slug),
+      goal: { kind: 'exploration' },
       timeline: { key: spec.axis, from: axis.min, to: axis.max, durationMs: 18000 },
       steps: stages.map((stage, i) => ({
         id: stage.focus,
@@ -325,7 +334,8 @@
       calculation: d.calculation,
       assumptions: [spec.limits],
       sourceRefs: ['source:essential-number:' + slug],
-      conclusion: d.summary
+      conclusion: d.summary,
+      conclusionTemplate: d.conclusionTemplate
     };
   });
   const quantities = Object.fromEntries(

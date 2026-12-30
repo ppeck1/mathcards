@@ -76,7 +76,7 @@ test('the introduction follows current functions and does not imply linked input
   const intro = () => Starters.comparisonIntro(slots(pair));
   assert.match(intro(), /f\(x\) = x² and g\(x\) = 2x \+ 1/);
   pair[0].parameters.x = 3.125;
-  assert.match(intro(), /each keeps its own settings/);
+  assert.match(intro(), /in both orders/);
   assert.doesNotMatch(intro(), /same input|linked|49|19/);
   pair[0].parameters.a = 2;
   assert.equal(intro(), '', 'The two slots no longer represent the same two functions.');
@@ -94,6 +94,15 @@ test('the introduction follows current functions and does not imply linked input
   assert.equal(intro(), '');
   assert.equal(Starters.comparisonIntro([]), '');
   assert.equal(Starters.comparisonIntro([{ module: { id: 'linear-model' } }]), '');
+});
+
+test('selectors follow changes to composition order and keep other module titles', () => {
+  const [a, b] = slots(Starters.compositionPair(Models));
+  assert.equal(Starters.moduleName(a), 'g first, then f');
+  assert.equal(Starters.moduleName(b), 'f first, then g');
+  b.parameters.order = 'f_after_g';
+  assert.equal(Starters.moduleName(b), Starters.moduleName(a));
+  assert.equal(Starters.moduleName({ module: { id: 'vector', title: 'Vector' } }), 'Vector');
 });
 
 test('the source loads as a browser classic script without DOM or Node capabilities', () => {

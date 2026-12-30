@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.",
+    "setting": "A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.",
     "formal_latex": "w'=\\min(1,\\max(0,w+\\eta xy))",
     "signature": {
       "w": "current model connection weight between zero and one",
@@ -170,7 +170,7 @@
       "title": "A strengthening pair",
       "role": "original_guided_example",
       "question": "A strengthening pair",
-      "setting": "A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.",
+      "setting": "A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.",
       "assumptions": [
         "Use exactly the stated case givens: w=0.2,update scale0.1,x=1,y=2."
       ],
@@ -216,7 +216,7 @@
       "title": "No presynaptic activity",
       "role": "original_guided_example",
       "question": "No presynaptic activity",
-      "setting": "A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.",
+      "setting": "A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.",
       "assumptions": [
         "Use exactly the stated case givens: w=0.2,scale0.1,x=0,y=2."
       ],
@@ -262,7 +262,7 @@
       "title": "Freeze the update scale",
       "role": "original_guided_example",
       "question": "Freeze the update scale",
-      "setting": "A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.",
+      "setting": "A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.",
       "assumptions": [
         "Use exactly the stated case givens: w=0.2,scale0,x=1,y=2."
       ],
@@ -308,7 +308,7 @@
       "title": "Reach the upper bound",
       "role": "original_guided_example",
       "question": "Reach the upper bound",
-      "setting": "A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.",
+      "setting": "A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.",
       "assumptions": [
         "Use exactly the stated case givens: w=0.9,scale0.2,x=1,y=2."
       ],
@@ -354,7 +354,7 @@
       "title": "Same averages, different pairing",
       "role": "original_guided_example",
       "question": "Same averages, different pairing",
-      "setting": "A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.",
+      "setting": "A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.",
       "assumptions": [
         "Use exactly the stated case givens: Start w=0,scale0.1; compare pairs (1,0),(0,1) with pairs (1,1),(0,0)."
       ],

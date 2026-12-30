@@ -12,7 +12,7 @@
     );
 
   // index is the one-based learner number, not the position in a filtered list.
-  function render(card, { index = 1, preview = '', summary } = {}) {
+  function render(card, { index = 1, preview = '', summary, challengeCount = 0 } = {}) {
     if (
       !card ||
       typeof card !== 'object' ||
@@ -28,7 +28,13 @@
       throw new RangeError('The learner number must be a positive integer.');
     if (typeof preview !== 'string')
       throw new TypeError('An Explore preview must be trusted generated markup.');
-    const titleId = 'explore-card-title-' + card.slug,
+    if (!Number.isInteger(challengeCount) || challengeCount < 0)
+      throw new RangeError('A challenge count must be a nonnegative integer.');
+    const guided = card.interactive?.mode === 'guided',
+      model = !!card.interactive && !guided,
+      action = guided ? 'Follow the reasoning' : model ? 'Try the model' : 'Open the lesson',
+      capability = guided ? 'Worked guide' : model ? 'Interactive model' : 'Lesson',
+      titleId = 'explore-card-title-' + card.slug,
       title = esc(card.title),
       branches = Array.isArray(card.branches) ? card.branches.join(' · ') : '',
       examples = Array.isArray(card.examples) ? card.examples.length : 0;
@@ -41,7 +47,19 @@
       esc(branches) +
       '</span>' +
       preview +
-      '</div><div class="tile-content"><div><h3 id="' +
+      '</div><div class="tile-content"><div><div class="tile-capabilities"><span class="tile-capability" data-lesson-kind="' +
+      (guided ? 'guided' : model ? 'interactive' : 'reference') +
+      '">' +
+      capability +
+      '</span>' +
+      (model && challengeCount
+        ? '<span class="tile-challenge-count">' +
+          challengeCount +
+          ' prediction' +
+          (challengeCount === 1 ? '' : 's') +
+          '</span>'
+        : '') +
+      '</div><h3 id="' +
       titleId +
       '">' +
       title +
@@ -51,9 +69,13 @@
       card.slug +
       '" data-explore-card="' +
       card.slug +
-      '" aria-label="Play the story: ' +
+      '" aria-label="' +
+      action +
+      ': ' +
       title +
-      '">Play the story <span aria-hidden="true">↗</span></a><span>' +
+      '">' +
+      action +
+      ' <span aria-hidden="true">↗</span></a><span>' +
       examples +
       ' worked example' +
       (examples === 1 ? '' : 's') +

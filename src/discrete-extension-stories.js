@@ -50,6 +50,7 @@
           palette: 2,
           diagonal: 0
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'palette',
           from: 1,
@@ -134,7 +135,9 @@
         ],
         sourceRefs: ['source:discrete-extension:coloring'],
         conclusion:
-          'Assign one numbered time slot to each session. A proper assignment gives different slots to every conflicting pair. Count proper assignments for the selected palette; the smallest palette with a proper assignment is the chromatic number.'
+          'Assign one numbered time slot to each session. A proper assignment gives different slots to every conflicting pair. Count proper assignments for the selected palette; the smallest palette with a proper assignment is the chromatic number.',
+        conclusionTemplate:
+          'There are {{output}} valid schedules with the selected slots. The smallest working slot count is {{chromatic}}.'
       },
       {
         id: 'story:discrete-extension:inclusion-exclusion',
@@ -190,6 +193,7 @@
           wood: 7,
           repair: 6
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'overlap',
           from: 0,
@@ -272,7 +276,9 @@
         ],
         sourceRefs: ['source:discrete-extension:inclusion'],
         conclusion:
-          'Add the sizes of two finite lists, then subtract their shared people once. The overlap was included in both lists, while a distinct attendee needs only one chair.'
+          'Add the sizes of two finite lists, then subtract their shared people once. The overlap was included in both lists, while a distinct attendee needs only one chair.',
+        conclusionTemplate:
+          'The chair count is {{output}}. Subtract the overlap of {{overlap}} once to give each attendee one seat.'
       }
     ],
     quantities: {

@@ -1,0 +1,433 @@
+{
+  "date": "2026-12-28T14:00:33.395Z",
+  "browser": "159.0.8154.113",
+  "scope": "Local isolated Chromium and synthetic notes. No user profile, actual speech, physical phone or Safari review.",
+  "artifacts": {
+    "web": "aa372bb2d2b2a4996d2fd17d2ae080bfcd0a8ace36cdfc92944f98d1da6cb9a0",
+    "offline": "b8193b35308a19c5dda95766cd166993e3029b5546aaf458a29d28aad84ad9c6",
+    "canonical": "62885f294ea03461db433fb2ce017e93b2a6915c7e03e3e2e86a25cee8075723"
+  },
+  "measure": "Computed SVG font size multiplied by the length of the transformed vertical unit vector. Hidden and empty labels excluded. Per-lesson sizes are rounded to 0.01 px.",
+  "checks": 40,
+  "passed": true,
+  "startupBudgetMs": 1500,
+  "startup": [
+    {
+      "route": "#explore",
+      "trial": 1,
+      "framesMs": 1264.3
+    },
+    {
+      "route": "#explore",
+      "trial": 2,
+      "framesMs": 1250.3
+    },
+    {
+      "route": "#explore",
+      "trial": 3,
+      "framesMs": 1030.7
+    },
+    {
+      "route": "#card/ratio-scale",
+      "trial": 1,
+      "framesMs": 882.8
+    },
+    {
+      "route": "#card/ratio-scale",
+      "trial": 2,
+      "framesMs": 1102.9
+    },
+    {
+      "route": "#card/ratio-scale",
+      "trial": 3,
+      "framesMs": 992.6
+    },
+    {
+      "route": "#workbench",
+      "trial": 1,
+      "framesMs": 1415
+    },
+    {
+      "route": "#workbench",
+      "trial": 2,
+      "framesMs": 1104.8
+    },
+    {
+      "route": "#workbench",
+      "trial": 3,
+      "framesMs": 1066.2
+    }
+  ],
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "outsideRequests": [],
+  "sweep": [
+    {
+      "width": 320,
+      "openingRoutes": 367,
+      "openingLabelsUnder8": 0,
+      "openingLabelsUnder10": 0,
+      "compactLessons": 53,
+      "compactStates": 360,
+      "compactLabels": 4804,
+      "compactMinimumPx": 12,
+      "issues": []
+    },
+    {
+      "width": 375,
+      "openingRoutes": 53,
+      "openingLabelsUnder8": 0,
+      "openingLabelsUnder10": 0,
+      "compactLessons": 53,
+      "compactStates": 360,
+      "compactLabels": 4804,
+      "compactMinimumPx": 14.06,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "openingRoutes": 367,
+      "openingLabelsUnder8": 0,
+      "openingLabelsUnder10": 0,
+      "compactLessons": 53,
+      "compactStates": 360,
+      "compactLabels": 4803,
+      "compactMinimumPx": 14.62,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "openingRoutes": 53,
+      "openingLabelsUnder8": 0,
+      "openingLabelsUnder10": 0,
+      "compactLessons": 53,
+      "compactStates": 360,
+      "compactLabels": 4804,
+      "compactMinimumPx": 16.12,
+      "issues": []
+    }
+  ],
+  "phoneRoundTrip": {
+    "widths": [
+      320,
+      1366,
+      320
+    ],
+    "unchanged": 21,
+    "checks": [
+      "parameters",
+      "result",
+      "step",
+      "story focus"
+    ],
+    "identicalReopens": [
+      {
+        "slug": "artificial-neuron",
+        "inputs": {
+          "signal": "-0.3",
+          "weight": "0.2",
+          "bias": "0.6"
+        },
+        "result": "0.631812 activation"
+      },
+      {
+        "slug": "countability",
+        "inputs": {
+          "index": "5"
+        },
+        "result": "3"
+      },
+      {
+        "slug": "expected-value",
+        "inputs": {
+          "twoShare": "0.45"
+        },
+        "result": "0.95 books"
+      },
+      {
+        "slug": "ideal-mixing-entropy",
+        "inputs": {
+          "fraction": "0.45",
+          "moles": "2.2",
+          "temperature": "477.5"
+        },
+        "result": "12.5873 J/K"
+      },
+      {
+        "slug": "open-set",
+        "inputs": {
+          "center": "-0.3"
+        },
+        "result": "1.7 cm"
+      },
+      {
+        "slug": "torque",
+        "inputs": {
+          "angle": "-18"
+        },
+        "result": "−2.47214 N·m"
+      }
+    ],
+    "offline320": {
+      "checked": 21,
+      "problems": [],
+      "failures": []
+    }
+  },
+  "baseline": "PHASE_2_BROWSER.json#otherLessonsAt320",
+  "additionalChecks": "Separate 288 px panel sweep of the 21 drawings at discrete steps and sampled continuous values, including boundaries. No text collisions or clipping detected.",
+  "lessons": [
+    {
+      "slug": "artificial-neuron",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 3,
+      "additionalStates320": 145,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "boltzmann-populations",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 5,
+      "additionalStates320": 94,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "chi-square-association",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 1,
+      "additionalStates320": 21,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "conditional-probability",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 2,
+      "additionalStates320": 46,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "countability",
+      "beforeMin320": 8.8,
+      "beforeUnder10": 26,
+      "additionalStates320": 13,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.62,
+        "430": 16.12
+      }
+    },
+    {
+      "slug": "entropy",
+      "beforeMin320": 8.8,
+      "beforeUnder10": 3,
+      "additionalStates320": 44,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.62,
+        "430": 16.12
+      }
+    },
+    {
+      "slug": "expected-value",
+      "beforeMin320": 8.8,
+      "beforeUnder10": 5,
+      "additionalStates320": 44,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "factorial-interaction",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 1,
+      "additionalStates320": 44,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "finite-state-machine",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 3,
+      "additionalStates320": 9,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.62,
+        "430": 16.12
+      }
+    },
+    {
+      "slug": "hebbian-learning",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 3,
+      "additionalStates320": 132,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "ideal-mixing-entropy",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 4,
+      "additionalStates320": 133,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "inference",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 1,
+      "additionalStates320": 47,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.62,
+        "430": 16.12
+      }
+    },
+    {
+      "slug": "joint-distribution",
+      "beforeMin320": 8.8,
+      "beforeUnder10": 8,
+      "additionalStates320": 44,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.62,
+        "430": 16.12
+      }
+    },
+    {
+      "slug": "open-set",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 10,
+      "additionalStates320": 51,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "probability-distribution",
+      "beforeMin320": 8.8,
+      "beforeUnder10": 3,
+      "additionalStates320": 44,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.62,
+        "430": 16.12
+      }
+    },
+    {
+      "slug": "quantifier-scope",
+      "beforeMin320": 8.8,
+      "beforeUnder10": 3,
+      "additionalStates320": 47,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.62,
+        "430": 16.12
+      }
+    },
+    {
+      "slug": "quantifier",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 2,
+      "additionalStates320": 47,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "relation",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 1,
+      "additionalStates320": 47,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    },
+    {
+      "slug": "stability",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 11,
+      "additionalStates320": 45,
+      "minPx": {
+        "320": 12.8,
+        "375": 15,
+        "390": 15.6,
+        "430": 17.2
+      }
+    },
+    {
+      "slug": "torque",
+      "beforeMin320": 9.6,
+      "beforeUnder10": 2,
+      "additionalStates320": 51,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.62,
+        "430": 16.12
+      }
+    },
+    {
+      "slug": "variance",
+      "beforeMin320": 8.8,
+      "beforeUnder10": 7,
+      "additionalStates320": 46,
+      "minPx": {
+        "320": 12,
+        "375": 14.06,
+        "390": 14.63,
+        "430": 16.13
+      }
+    }
+  ]
+}

@@ -22,7 +22,7 @@
         summary:
           'Compare B with A within each of three days, then average those paired differences. An additive day offset moves both methods together and cancels from their same-day comparison. Day is the blocking factor; the within-block contrast compares B with A on that same day.',
         context:
-          'A packing workshop plans two similar parcels on each of three days. Randomly assign the two methods within each day before measuring. For this teaching construction, method A takes 10−b, 10 and 10+b minutes; method B adds d−1, d and d+1 minutes. Slide the common shift d or the day offset b, and keep each day’s pair together.',
+          'A packing workshop plans two similar parcels on each of three days. Each day gets both methods. Compare two possible assignments within days. For this teaching construction, method A takes 10−b, 10 and 10+b minutes; method B adds d−1, d and d+1 minutes. Slide the common shift d or the day offset b, and keep each day’s pair together.',
         question: 'Can we compare two packing methods without confusing them with a busy day?',
         variables: [
           {
@@ -49,6 +49,7 @@
           blockSpread: 3,
           assignment: 'alternating'
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'change',
           from: -4,
@@ -62,7 +63,7 @@
             to: 0.25,
             focus: 'reference',
             title: 'Begin with the declared study',
-            body: 'A packing workshop plans two similar parcels on each of three days. Randomly assign the two methods within each day before measuring. For this teaching construction, method A takes 10−b, 10 and 10+b minutes; method B adds d−1, d and d+1 minutes. Slide the common shift d or the day offset b, and keep each day’s pair together.',
+            body: 'A packing workshop plans two similar parcels on each of three days. Each day gets both methods. Compare two possible assignments within days. For this teaching construction, method A takes 10−b, 10 and 10+b minutes; method B adds d−1, d and d+1 minutes. Slide the common shift d or the day offset b, and keep each day’s pair together.',
             formula: 'd_j=B_j-A_j,\\quad \\bar{d}=\\frac{d_1+d_2+d_3}{3}.',
             focusLabel: 'The declared model',
             focusDescription:
@@ -133,7 +134,9 @@
         ],
         sourceRefs: ['source:estimation-extensions:blocks'],
         conclusion:
-          'Compare B with A within each of three days, then average those paired differences. An additive day offset moves both methods together and cancels from their same-day comparison. Day is the blocking factor; the within-block contrast compares B with A on that same day.'
+          'Compare B with A within each of three days, then average those paired differences. An additive day offset moves both methods together and cancels from their same-day comparison. Day is the blocking factor; the within-block contrast compares B with A on that same day.',
+        conclusionTemplate:
+          'The average difference, B minus A, is {{output}} min. A busy day affects both parcels and cancels from the within-day comparison.'
       },
       {
         id: 'story:estimation-extension:normal-mean-interval',
@@ -187,6 +190,7 @@
           mean: 0.5,
           sigma: 1
         },
+        goal: { kind: 'exploration' },
         timeline: {
           key: 'sampleSize',
           from: 1,
@@ -272,7 +276,9 @@
         ],
         sourceRefs: ['source:estimation-extensions:normal-interval'],
         conclusion:
-          'Divide the known population standard deviation by the square root of the whole-number sample size. Multiply that standard error by the standard normal 0.975 quantile, then place the resulting margin of error on each side of the observed mean.'
+          'Divide the known population standard deviation by the square root of the whole-number sample size. Multiply that standard error by the standard normal 0.975 quantile, then place the resulting margin of error on each side of the observed mean.',
+        conclusionTemplate:
+          'The 95% interval runs from about {{lower}} to {{upper}} mm. At fixed spread, quadrupling the reading count halves the margin of error.'
       }
     ],
     quantities: {

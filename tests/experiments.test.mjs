@@ -8,14 +8,26 @@ const require = createRequire(import.meta.url);
 const models = require('../src/models.js');
 const experiments = require('../src/experiments.js');
 const slugs = ['function-composition', 'real-logarithm', 'derivative'];
-const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10, `${actual} ≈ ${expected}`);
+const near = (actual, expected) =>
+  assert.ok(Math.abs(actual - expected) < 1e-10, `${actual} ≈ ${expected}`);
 
 test('guided experiments load as an independent offline classic script', () => {
   const context = vm.createContext({});
-  vm.runInContext(fs.readFileSync(new URL('../src/experiments.js', import.meta.url), 'utf8'), context);
+  for (const name of ['core-challenges', 'geometry-challenges', 'chance-challenges'])
+    vm.runInContext(
+      fs.readFileSync(new URL('../src/' + name + '.js', import.meta.url), 'utf8'),
+      context
+    );
+  vm.runInContext(
+    fs.readFileSync(new URL('../src/experiments.js', import.meta.url), 'utf8'),
+    context
+  );
   assert.equal(context.AtlasExperiments.forSlug('function-composition').length, 3);
   assert.equal(context.AtlasExperiments.find('derivative', 'corner-disagreement').sweep, null);
-  assert.equal(context.AtlasExperiments.outcome('real-logarithm', 'doubling-step', 'add-one').correct, true);
+  assert.equal(
+    context.AtlasExperiments.outcome('real-logarithm', 'doubling-step', 'add-one').correct,
+    true
+  );
 });
 
 test('each card has three complete, valid, immutable exploration stories', () => {
@@ -37,7 +49,11 @@ test('each card has three complete, valid, immutable exploration stories', () =>
       assert.equal(new Set(story.prediction.map(choice => choice.id)).size, 3);
       assert.equal(story.prediction.filter(choice => choice.id === story.answerId).length, 1);
       for (const state of [story.start, story.finish]) {
-        assert.deepEqual(Object.keys(state).sort(), Object.keys(models.defaults(slug)).sort(), 'Endpoints specify every parameter');
+        assert.deepEqual(
+          Object.keys(state).sort(),
+          Object.keys(models.defaults(slug)).sort(),
+          'Endpoints specify every parameter'
+        );
         const result = models.evaluate(slug, state);
         assert.equal(result.valid, true, `${slug}/${story.id} endpoint`);
         assert.ok(Number.isFinite(result.output));
@@ -63,7 +79,7 @@ test('every animated story has valid intermediate states and changes only its sw
       const { [key]: finishValue, ...finishRest } = story.finish;
       assert.deepEqual(startRest, finishRest);
       for (let step = 0; step <= 100; step++) {
-        const parameters = { ...story.start, [key]: from + (to - from) * step / 100 };
+        const parameters = { ...story.start, [key]: from + ((to - from) * step) / 100 };
         const result = models.evaluate(slug, parameters);
         assert.equal(result.valid, true, `${slug}/${story.id} frame ${step}`);
         assert.ok(Number.isFinite(result.output));
@@ -82,12 +98,18 @@ test('composition stories expose nonlinear amplification, order, and a hidden si
   assert.deepEqual([amplifyStart.intermediate, amplifyEnd.intermediate], [3, 7]);
   assert.deepEqual([amplifyStart.output, amplifyEnd.output], [9, 49]);
   assert.ok(amplifyEnd.output > 3 * amplifyStart.output);
-  assert.deepEqual(endpoints('reverse-machines').map(result => result.output), [49, 19]);
+  assert.deepEqual(
+    endpoints('reverse-machines').map(result => result.output),
+    [49, 19]
+  );
   assert.equal(experiments.find(slug, 'reverse-machines').sweep, null);
   const [mirrorStart, mirrorEnd] = endpoints('sign-mirror');
   assert.deepEqual([mirrorStart.intermediate, mirrorEnd.intermediate], [-3, 3]);
   assert.deepEqual([mirrorStart.output, mirrorEnd.output], [9, 9]);
-  assert.equal(models.evaluate(slug, { ...experiments.find(slug, 'sign-mirror').start, x: -0.5 }).output, 0);
+  assert.equal(
+    models.evaluate(slug, { ...experiments.find(slug, 'sign-mirror').start, x: -0.5 }).output,
+    0
+  );
 });
 
 test('logarithm stories preserve multiplication steps, reversed direction, and fractional powers', () => {
@@ -142,13 +164,19 @@ test('prediction outcomes are deterministic, validated, and do not alter the aut
       for (const choice of story.prediction) {
         const outcome = experiments.outcome(slug, story.id, choice.id);
         assert.equal(outcome.correct, choice.id === story.answerId);
-        assert.equal(outcome.explanation, story.explanation);
+        assert.equal(outcome.explanation, choice.feedback);
+        assert.equal(outcome.summary, story.explanation);
+        assert.deepEqual(outcome.connection, story.connection);
         assert.equal(outcome.insight, story.insight);
         assert.deepEqual(outcome, experiments.outcome(slug, story.id, choice.id));
       }
       assert.equal(JSON.stringify(story), before);
-      assert.throws(() => { story.start.x = 500; }, TypeError);
-      assert.throws(() => { story.prediction[0].label = 'changed'; }, TypeError);
+      assert.throws(() => {
+        story.start.x = 500;
+      }, TypeError);
+      assert.throws(() => {
+        story.prediction[0].label = 'changed';
+      }, TypeError);
     }
   }
   assert.deepEqual(experiments.forSlug('unknown'), []);

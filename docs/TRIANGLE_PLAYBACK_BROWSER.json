@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-23T23:47:50.904Z",
+  "artifact": {
+    "application_version": "0.34.0",
+    "atlas_presentation": "lesson-count topography; overview fits all territories",
+    "boh_documents": 2206,
+    "boh_scope": "Static metadata only. Live ingestion and retrieval unverified.",
+    "canonical_content_sha256": "62885f294ea03461db433fb2ce017e93b2a6915c7e03e3e2e86a25cee8075723",
+    "cards": 367,
+    "examples": 1839,
+    "index_sha256": "4402716330332daafc74d43890a8d466da89572851ce41f78916d23a89a9c11e",
+    "offline": "All app code and content are embedded in index.html.",
+    "review_status": "Draft specimens; historical research and independent review remain incomplete.",
+    "schema_version": "0.1.0"
+  },
+  "checks": [
+    "Play selects the authored sideways-shift endpoint",
+    "Base and height remain fixed",
+    "Area remains4squaremetres",
+    "The actual triangle changes shape",
+    "The boundary length changes",
+    "Completion remains exploratory",
+    "Primary slider exposes the sideways quantity"
+  ],
+  "before": {
+    "values": {
+      "skew": 0,
+      "height": 2,
+      "base": 4
+    },
+    "result": {
+      "valid": true,
+      "parameters": {
+        "height": 2,
+        "base": 4,
+        "skew": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "status": "valid",
+      "output": 4,
+      "area": 4,
+      "apex": 2,
+      "leftSide": 2.8284271247461903,
+      "rightSide": 2.8284271247461903,
+      "perimeter": 9.65685424949238,
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "points": "284,247 412,247 348,183",
+    "answer": "Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height."
+  },
+  "after": {
+    "values": {
+      "skew": 2,
+      "height": 2,
+      "base": 4
+    },
+    "result": {
+      "valid": true,
+      "parameters": {
+        "height": 2,
+        "base": 4,
+        "skew": 2
+      },
+      "errors": [],
+      "warnings": [],
+      "status": "valid",
+      "output": 4,
+      "area": 4,
+      "apex": 4,
+      "leftSide": 4.47213595499958,
+      "rightSide": 2,
+      "perimeter": 10.47213595499958,
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "points": "284,247 412,247 412,183",
+    "answer": "Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height."
+  }
+}

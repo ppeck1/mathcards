@@ -202,7 +202,7 @@
       "id": "powers-and-subscripts",
       "title": "Powers and subscripts",
       "domain": "notation",
-      "question": "Which raised numbers multiply a value, and which lowered numbers label it?",
+      "question": "How does an exponent change a value, and how does a subscript identify it?",
       "meaning": "An exponent specifies a power of a base; a subscript usually labels an indexed member or a locally defined quantity. Their positions carry different grammar. A negative integer exponent denotes a reciprocal power and requires a nonzero base.",
       "setting": "A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.",
       "formal": "b^3=b\\cdot b\\cdot b,\\qquad a_i=\\text{reading at index }i",
@@ -337,7 +337,7 @@
         },
         {
           "title": "Both marks together",
-          "inputs": "Use the same reading list and compute the square of its second entry.",
+          "inputs": "Readings 1 through 3 are (2, 5, 9). Square the second reading.",
           "steps": [
             {
               "expression": "(a_2)^2=5\\cdot5",
@@ -802,7 +802,7 @@
       "id": "prime-conjectures",
       "title": "Prime conjectures",
       "domain": "numbers",
-      "question": "What can examples establish about a statement concerning every prime?",
+      "question": "What can a few examples tell us about a conjecture involving primes?",
       "meaning": "A prime-number claim may quantify over infinitely many integers. A successful finite test verifies its tested cases, while one counterexample disproves a universal statement. This card examines even-sum and twin-prime claims without asserting their present resolution status or supplying a general proof.",
       "setting": "A number club records candidate evidence in two columns: the precise claim and what was actually checked. A separate deliberately overbroad prime-exponent claim shows how a factorization can settle a false universal assertion.",
       "formal": "\\text{Even-sum claim: }\\forall n\\in2\\mathbb Z,\\ n\\ge4\\implies\\exists p,q\\in\\mathbb P:\\ n=p+q",
@@ -889,7 +889,7 @@
       "examples": [
         {
           "title": "The first even case",
-          "inputs": "Test the even-sum claim at n = 4.",
+          "inputs": "Test whether the even integer 4 can be written as a sum of two primes. Repeated primes are allowed.",
           "steps": [
             {
               "expression": "4=2+2,\\quad2\\in\\mathbb P",
@@ -905,7 +905,7 @@
         },
         {
           "title": "A larger even case",
-          "inputs": "Test n = 28 using 5 and 23.",
+          "inputs": "Test whether 5 and 23 express the even integer 28 as a sum of two primes.",
           "steps": [
             {
               "expression": "28=5+23,\\quad23\\not\\equiv0\\pmod2,\\quad23\\not\\equiv0\\pmod3",
@@ -921,7 +921,7 @@
         },
         {
           "title": "One twin pair",
-          "inputs": "Test 11 and 13.",
+          "inputs": "Test whether 11 and 13 are both prime and differ by 2.",
           "steps": [
             {
               "expression": "13-11=2,\\quad11,13\\in\\mathbb P",
@@ -937,7 +937,7 @@
         },
         {
           "title": "A later twin pair",
-          "inputs": "Test 17 and 19.",
+          "inputs": "Test whether 17 and 19 are both prime and differ by 2.",
           "steps": [
             {
               "expression": "19-17=2,\\quad17,19\\in\\mathbb P",
@@ -1678,7 +1678,7 @@
       "domain": "geometry",
       "question": "How can a space specify which distinctions count as neighborhoods?",
       "meaning": "A topology is a collection of subsets called open sets that includes the empty set and the whole space, is closed under arbitrary unions, and under finite intersections. Continuity means that preimages of open sets are open. Finite examples make these rules exact without pretending that every topology comes from a distance.",
-      "setting": "A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.",
+      "setting": "A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.",
       "formal": "\\varnothing,X\\in\\mathcal T,\\quad\\bigcup_{i\\in I}U_i\\in\\mathcal T,\\quad U\\cap V\\in\\mathcal T",
       "symbols": [
         {
@@ -1921,7 +1921,7 @@
       "domain": "analysis",
       "question": "How are an instantaneous rate and an accumulated change connected?",
       "meaning": "Calculus studies limits, local rates, and accumulation. The fundamental theorem connects a continuous rate with an antiderivative: its definite integral over an interval equals the antiderivative’s endpoint difference. A signed accumulation can cancel even when motion occurs throughout the interval.",
-      "setting": "A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.",
+      "setting": "A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.",
       "formal": "F^{\\prime}(t)=v(t),\\qquad\\int_a^b v(t)\\,dt=F(b)-F(a)",
       "symbols": [
         {
@@ -2076,7 +2076,7 @@
         },
         {
           "title": "The local rate of the rate",
-          "inputs": "v(t)=1+2t in the same time units.",
+          "inputs": "The velocity is v(t) = 1 + 2t metres per second with t in seconds. Find the acceleration.",
           "steps": [
             {
               "expression": "\\frac{v(t+h)-v(t)}h=\\frac{2h}h=2\\quad(h\\ne0)",
@@ -2092,7 +2092,7 @@
         },
         {
           "title": "Motion that cancels",
-          "inputs": "v(t)=t-1 on times 0 through 2.",
+          "inputs": "The velocity is v(t) = t − 1 metres per second for t from 0 to 2 seconds. Compare displacement and distance.",
           "steps": [
             {
               "expression": "\\int_0^2(t-1)\\,dt=[t^2/2-t]_0^2=0",
@@ -2166,7 +2166,7 @@
       "domain": "analysis",
       "question": "How do a field’s uphill direction, local expansion, and local turning differ?",
       "meaning": "Vector calculus differentiates scalar and vector fields over space. Where a gradient is nonzero, its direction gives the fastest scalar increase in the Euclidean metric. Divergence measures local outflow density, while the planar curl component measures local circulation density. These operations answer different questions about a specified field.",
-      "setting": "A workshop floor has a declared scalar potential and several alternative flow fields. Keep their maps in the same coordinate space while distinguishing a scalar landscape from a vector pointing at every location.",
+      "setting": "A workshop floor has a landscape described by a scalar potential and several possible flow patterns. Compare the direction of steepest ascent with the expansion and rotation of a flow at a point.",
       "formal": "\\nabla\\phi=(\\partial\\phi/\\partial x,\\partial\\phi/\\partial y),\\quad\\nabla\\cdot F=\\partial F_1/\\partial x+\\partial F_2/\\partial y",
       "symbols": [
         {
@@ -3146,7 +3146,7 @@
       "domain": "order",
       "question": "Which edges show an order without redrawing every transitive comparison?",
       "meaning": "A Hasse diagram of a finite partially ordered set draws its cover relations: a is connected toward b when a is strictly below b and no intermediate element lies between. Reflexive loops and transitive shortcut edges are omitted. Following directed cover paths recovers the full order.",
-      "setting": "A tool organizer orders the divisors of six by divisibility. One and six anchor the bottom and top, while two and three remain incomparable. Every shown connection is a necessary cover.",
+      "setting": "A tool organizer orders the divisors of six by divisibility. Decide which comparisons need a direct edge and which can already be read by following a path through another divisor.",
       "formal": "a\\prec b\\iff a<b\\text{ and there is no }z\\text{ with }a<z<b",
       "symbols": [
         {

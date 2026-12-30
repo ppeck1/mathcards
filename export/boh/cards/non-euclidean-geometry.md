@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:non-euclidean-geometry", "id": "math:concept:non-euclidean-geometry", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:non-euclidean-geometry", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "660a22a5105bdedebb34617dff89ef453053ceb921d40dd60244a1bba3a448e1"}, "purpose": "What changes when the shortest local paths lie on a sphere?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "660a22a5105bdedebb34617dff89ef453053ceb921d40dd60244a1bba3a448e1", "status": "draft", "title": "Non-Euclidean geometry", "topics": ["mathematics", "geometry", "non euclidean geometry"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:non-euclidean-geometry", "id": "math:concept:non-euclidean-geometry", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:non-euclidean-geometry", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "58e31d3f62355180b19d386d9cfbbf43904881c5b7bb06107b746694abcf0e6a"}, "purpose": "What changes when the shortest local paths lie on a sphere?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "58e31d3f62355180b19d386d9cfbbf43904881c5b7bb06107b746694abcf0e6a", "status": "draft", "title": "Non-Euclidean geometry", "topics": ["mathematics", "geometry", "non euclidean geometry"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Non-Euclidean geometry
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:non-euclidean-geometry; revision 0.1.0-draft. Setting: A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles. Expression: $A=R^2(\alpha+\beta+\gamma-\pi)=R^2\theta$. Conditions required for a defined value (a case may test their violation): Angles are in radians. Use a sphere of radius R > 0 and longitude separation 0 < theta < pi. The edges are the shorter great-circle arcs in the stated construction. This is spherical geometry, not a model of all possible non-Euclidean geometries. Scope: No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.
+Definition unit math:concept:non-euclidean-geometry; revision 0.1.0-draft. Setting: Two routes run from the north pole to different points on the equator. The equator closes the triangle. Compare triangles with two right angles at the equator and different angles at the pole. Expression: $A=R^2(\alpha+\beta+\gamma-\pi)=R^2\theta$. Conditions required for a defined value (a case may test their violation): Angles are in radians. Use a sphere of radius R > 0 and longitude separation 0 < theta < pi. The edges are the shorter great-circle arcs in the stated construction. This is spherical geometry, not a model of all possible non-Euclidean geometries. Scope: No claim is made that a sphere is a hyperbolic plane or that these ideal routes exactly model terrain on Earth.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A curved surface can have intrinsic geometry different from a flat plane. On a s
 
 ## Definition
 
-- setting: A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.
+- setting: Two routes run from the north pole to different points on the equator. The equator closes the triangle. Compare triangles with two right angles at the equator and different angles at the pole.
 - formal latex: A=R^2(\alpha+\beta+\gamma-\pi)=R^2\theta
 - signature:
   - R: positive sphere radius
@@ -177,7 +177,7 @@ A curved surface can have intrinsic geometry different from a flat plane. On a s
   - title: An octant triangle
   - role: original_guided_example
   - question: An octant triangle
-  - setting: A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.
+  - setting: Two routes run from the north pole to different points on the equator. The equator closes the triangle. Compare triangles with two right angles at the equator and different angles at the pole.
   - assumptions:
     - Use exactly the stated case givens: R = 1, longitude separation pi/2.
   - inputs:
@@ -214,7 +214,7 @@ A curved surface can have intrinsic geometry different from a flat plane. On a s
   - title: A narrower wedge
   - role: original_guided_example
   - question: A narrower wedge
-  - setting: A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.
+  - setting: Two routes run from the north pole to different points on the equator. The equator closes the triangle. Compare triangles with two right angles at the equator and different angles at the pole.
   - assumptions:
     - Use exactly the stated case givens: R = 1, separation pi/3.
   - inputs:
@@ -251,7 +251,7 @@ A curved surface can have intrinsic geometry different from a flat plane. On a s
   - title: A still narrower wedge
   - role: original_guided_example
   - question: A still narrower wedge
-  - setting: A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.
+  - setting: Two routes run from the north pole to different points on the equator. The equator closes the triangle. Compare triangles with two right angles at the equator and different angles at the pole.
   - assumptions:
     - Use exactly the stated case givens: R = 1, separation pi/6.
   - inputs:
@@ -288,7 +288,7 @@ A curved surface can have intrinsic geometry different from a flat plane. On a s
   - title: Double the radius
   - role: original_guided_example
   - question: Double the radius
-  - setting: A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.
+  - setting: Two routes run from the north pole to different points on the equator. The equator closes the triangle. Compare triangles with two right angles at the equator and different angles at the pole.
   - assumptions:
     - Use exactly the stated case givens: R = 2, separation pi/2.
   - inputs:
@@ -325,7 +325,7 @@ A curved surface can have intrinsic geometry different from a flat plane. On a s
   - title: A larger pole angle
   - role: original_guided_example
   - question: A larger pole angle
-  - setting: A route joins the north pole to two equatorial markers and returns along the equator. Vary the longitude separation while keeping the two meridian corners right angles.
+  - setting: Two routes run from the north pole to different points on the equator. The equator closes the triangle. Compare triangles with two right angles at the equator and different angles at the pole.
   - assumptions:
     - Use exactly the stated case givens: R = 3, separation 2pi/3.
   - inputs:

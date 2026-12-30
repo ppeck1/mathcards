@@ -8,6 +8,8 @@
   const specs = {
     'least-common-multiple': {
       title: 'When do the two maintenance bells next ring together?',
+      conclusionTemplate:
+        'Both bells first ring together again at minute {{output}}. The completed cycle counts are {{firstCycles}} for A and {{secondCycles}} for B.',
       unit: 'min',
       context:
         'Two maintenance bells start together at minute zero. Bell A repeats every a minutes and bell B every b minutes. Change either whole-minute interval. Follow their separate ticks to the first shared tick after the start.',
@@ -62,6 +64,8 @@
     },
     'perfect-number': {
       title: 'Can the proper-divisor strips match the original tile count?',
+      conclusionTemplate:
+        'The proper divisors sum to {{divisorSum}}, so {{number}} is {{classification}}. Only a zero balance makes a perfect number.',
       unit: 'tiles',
       context:
         'A workshop exhibit begins with n tiles. For each positive divisor smaller than n, build one strip containing that many tiles. Change the whole tile count, then compare all the strip tiles with the original n. Six makes strips of one, two and three tiles: their sum matches six.',
@@ -244,6 +248,7 @@
       context: spec.context,
       variables: spec.variables,
       parameters: spec.parameters,
+      goal: { kind: 'exploration' },
       timeline: {
         key: spec.variables[0].key,
         from: spec.variables[0].min,
@@ -277,7 +282,8 @@
       calculation,
       assumptions: spec.assumptions,
       sourceRefs: spec.sourceRefs,
-      conclusion: spec.summary
+      conclusion: spec.summary,
+      conclusionTemplate: spec.conclusionTemplate
     };
   });
   const quantities = Object.fromEntries(

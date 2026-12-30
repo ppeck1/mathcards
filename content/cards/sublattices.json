@@ -185,10 +185,10 @@
       "question": "Only none or all",
       "setting": "A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.",
       "assumptions": [
-        "Use exactly the stated case givens: S = {empty,{r,s}} in the same ambient lattice."
+        "Use exactly the stated case givens: In the power set of {r, s}, let S contain only the empty set and {r, s}."
       ],
       "inputs": {
-        "description": "S = {empty,{r,s}} in the same ambient lattice."
+        "description": "In the power set of {r, s}, let S contain only the empty set and {r, s}."
       },
       "steps": [
         {
@@ -320,10 +320,10 @@
       "question": "A menu that fails",
       "setting": "A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.",
       "assumptions": [
-        "Use exactly the stated case givens: S = {{r},{s}}."
+        "Use exactly the stated case givens: In the power set of {r, s}, let S contain only the two singleton sets {r} and {s}."
       ],
       "inputs": {
-        "description": "S = {{r},{s}}."
+        "description": "In the power set of {r, s}, let S contain only the two singleton sets {r} and {s}."
       },
       "steps": [
         {

@@ -1,0 +1,943 @@
+{
+  "scope": "Local web preview only, fresh headless Chrome profiles and synthetic records. The offline check ran from a file with networking disabled.",
+  "artifacts": {
+    "version": "0.35.0-rc.1",
+    "web": "807327a37971f6c757fcd2cb34f2675b55a35ce8cbdc23f99975ece6ebc1f020",
+    "offline": "62243e256ab45426b1134079e5d02b24a49c4566f70df57d8289b887f04740ad",
+    "canonical": "38f47f4d5d8456eb7698fb9818981fe2bd9889ee13ac135a7733c60b680bd389",
+    "initialAssets": 4,
+    "currentAssets": 25,
+    "retainedAssets": 25,
+    "rawInitialAssetBytes": 9810786
+  },
+  "validation": {
+    "focusedNodeChecks": 278,
+    "pythonDeliveryAndPreviewTests": 26,
+    "integrity": true
+  },
+  "startup": {
+    "budgetMs": 1500,
+    "measure": "Navigation through the second requestAnimationFrame after route readiness, with route content present. Four sequential --startup runs, 1365 x 900, one fresh Chrome process per trial.",
+    "previewPrepareMs": 1016,
+    "passed": 36,
+    "total": 36,
+    "medianMs": 699.6,
+    "p95Ms": 846.6,
+    "slowestMs": 875.4,
+    "routes": {
+      "#explore": {
+        "passed": 12,
+        "total": 12,
+        "medianMs": 658.1,
+        "p95Ms": 846.6,
+        "slowestMs": 846.6
+      },
+      "#card/ratio-scale": {
+        "passed": 12,
+        "total": 12,
+        "medianMs": 733.85,
+        "p95Ms": 875.4,
+        "slowestMs": 875.4
+      },
+      "#workbench": {
+        "passed": 12,
+        "total": 12,
+        "medianMs": 699.6,
+        "p95Ms": 810.3,
+        "slowestMs": 810.3
+      }
+    },
+    "runs": [
+      {
+        "date": "2026-12-28T20:05:57.815Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "passed": 9,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "documentMs": 22.9,
+            "lastAssetMs": 116.3,
+            "requestMs": 70.5,
+            "firstByteMs": 79,
+            "serverMs": 2.64,
+            "readyMs": 337.2,
+            "firstFrameMs": 460.2,
+            "framesMs": 745.4,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "documentMs": 11.4,
+            "lastAssetMs": 96,
+            "requestMs": 51,
+            "firstByteMs": 57.3,
+            "serverMs": 4.89,
+            "readyMs": 304.1,
+            "firstFrameMs": 622.3,
+            "framesMs": 693.7,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "documentMs": 15.3,
+            "lastAssetMs": 148.6,
+            "requestMs": 69.6,
+            "firstByteMs": 106.7,
+            "serverMs": 1.75,
+            "readyMs": 413.3,
+            "firstFrameMs": 549,
+            "framesMs": 846.6,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "documentMs": 12,
+            "lastAssetMs": 104.8,
+            "requestMs": 51.5,
+            "firstByteMs": 57.8,
+            "serverMs": 1.59,
+            "readyMs": 620,
+            "firstFrameMs": 625.2,
+            "framesMs": 875.4,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "documentMs": 9.4,
+            "lastAssetMs": 99,
+            "requestMs": 42.8,
+            "firstByteMs": 51.5,
+            "serverMs": 1.55,
+            "readyMs": 585.2,
+            "firstFrameMs": 647.4,
+            "framesMs": 718.3,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "documentMs": 14.5,
+            "lastAssetMs": 102.3,
+            "requestMs": 57.4,
+            "firstByteMs": 66.8,
+            "serverMs": 5.09,
+            "readyMs": 585.5,
+            "firstFrameMs": 589.3,
+            "framesMs": 833.9,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "documentMs": 13.8,
+            "lastAssetMs": 94,
+            "requestMs": 50.3,
+            "firstByteMs": 56.3,
+            "serverMs": 3.49,
+            "readyMs": 393.4,
+            "firstFrameMs": 562.2,
+            "framesMs": 794.9,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "documentMs": 12.1,
+            "lastAssetMs": 94.4,
+            "requestMs": 50,
+            "firstByteMs": 60.1,
+            "serverMs": 2.13,
+            "readyMs": 391.1,
+            "firstFrameMs": 563.2,
+            "framesMs": 810.3,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "documentMs": 13.4,
+            "lastAssetMs": 93.2,
+            "requestMs": 49.6,
+            "firstByteMs": 57.1,
+            "serverMs": 1.91,
+            "readyMs": 342.9,
+            "firstFrameMs": 615.9,
+            "framesMs": 695.1,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28T20:06:24.568Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "passed": 9,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "documentMs": 16.1,
+            "lastAssetMs": 105.8,
+            "requestMs": 57.9,
+            "firstByteMs": 64.2,
+            "serverMs": 4.63,
+            "readyMs": 323.3,
+            "firstFrameMs": 477.6,
+            "framesMs": 622.5,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "documentMs": 10,
+            "lastAssetMs": 92.8,
+            "requestMs": 48.5,
+            "firstByteMs": 53,
+            "serverMs": 1.57,
+            "readyMs": 307.7,
+            "firstFrameMs": 565.9,
+            "framesMs": 621,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "documentMs": 11.8,
+            "lastAssetMs": 115.3,
+            "requestMs": 71.6,
+            "firstByteMs": 78.8,
+            "serverMs": 1.56,
+            "readyMs": 393.6,
+            "firstFrameMs": 528,
+            "framesMs": 836.5,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "documentMs": 15.5,
+            "lastAssetMs": 141.7,
+            "requestMs": 64.8,
+            "firstByteMs": 68.4,
+            "serverMs": 2.18,
+            "readyMs": 626.3,
+            "firstFrameMs": 695.3,
+            "framesMs": 757.3,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "documentMs": 11.6,
+            "lastAssetMs": 98.4,
+            "requestMs": 46.7,
+            "firstByteMs": 52.5,
+            "serverMs": 3.36,
+            "readyMs": 591.5,
+            "firstFrameMs": 594.1,
+            "framesMs": 824.3,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "documentMs": 15.9,
+            "lastAssetMs": 118.5,
+            "requestMs": 53,
+            "firstByteMs": 71.2,
+            "serverMs": 4.67,
+            "readyMs": 547.1,
+            "firstFrameMs": 549.6,
+            "framesMs": 777.4,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "documentMs": 10.3,
+            "lastAssetMs": 115.1,
+            "requestMs": 44.6,
+            "firstByteMs": 62.1,
+            "serverMs": 7.2,
+            "readyMs": 448.8,
+            "firstFrameMs": 677.6,
+            "framesMs": 719.5,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "documentMs": 10.9,
+            "lastAssetMs": 95,
+            "requestMs": 54.2,
+            "firstByteMs": 60.9,
+            "serverMs": 3.98,
+            "readyMs": 377.7,
+            "firstFrameMs": 640.3,
+            "framesMs": 704.1,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "documentMs": 9.7,
+            "lastAssetMs": 84.1,
+            "requestMs": 46.1,
+            "firstByteMs": 52,
+            "serverMs": 1.31,
+            "readyMs": 332.2,
+            "firstFrameMs": 596.7,
+            "framesMs": 658,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28T20:06:50.176Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "passed": 9,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "documentMs": 17.9,
+            "lastAssetMs": 107.8,
+            "requestMs": 63.3,
+            "firstByteMs": 75.2,
+            "serverMs": 6.89,
+            "readyMs": 355.3,
+            "firstFrameMs": 613,
+            "framesMs": 622.3,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "documentMs": 15.7,
+            "lastAssetMs": 120,
+            "requestMs": 65.6,
+            "firstByteMs": 79.1,
+            "serverMs": 1.64,
+            "readyMs": 346.1,
+            "firstFrameMs": 464.8,
+            "framesMs": 751.3,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "documentMs": 10.6,
+            "lastAssetMs": 86.5,
+            "requestMs": 46.9,
+            "firstByteMs": 55.6,
+            "serverMs": 2.91,
+            "readyMs": 310.1,
+            "firstFrameMs": 424.4,
+            "framesMs": 710.3,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "documentMs": 9.7,
+            "lastAssetMs": 96,
+            "requestMs": 50.5,
+            "firstByteMs": 54.4,
+            "serverMs": 2.3,
+            "readyMs": 525.9,
+            "firstFrameMs": 528.1,
+            "framesMs": 749.4,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "documentMs": 21.6,
+            "lastAssetMs": 103.8,
+            "requestMs": 54.3,
+            "firstByteMs": 60.7,
+            "serverMs": 1.98,
+            "readyMs": 531,
+            "firstFrameMs": 574.3,
+            "framesMs": 626.9,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "documentMs": 13.2,
+            "lastAssetMs": 90.2,
+            "requestMs": 43.8,
+            "firstByteMs": 51,
+            "serverMs": 2.85,
+            "readyMs": 532.5,
+            "firstFrameMs": 569.3,
+            "framesMs": 625.8,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "documentMs": 13.4,
+            "lastAssetMs": 94.4,
+            "requestMs": 51.7,
+            "firstByteMs": 56.2,
+            "serverMs": 3.38,
+            "readyMs": 346.1,
+            "firstFrameMs": 572.1,
+            "framesMs": 628.4,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "documentMs": 10.8,
+            "lastAssetMs": 122.5,
+            "requestMs": 56.2,
+            "firstByteMs": 61.5,
+            "serverMs": 2.75,
+            "readyMs": 375.2,
+            "firstFrameMs": 745.9,
+            "framesMs": 758.6,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "documentMs": 11.6,
+            "lastAssetMs": 90.4,
+            "requestMs": 49.1,
+            "firstByteMs": 55.4,
+            "serverMs": 1.88,
+            "readyMs": 328.9,
+            "firstFrameMs": 554.8,
+            "framesMs": 608.7,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28T20:07:13.432Z",
+        "version": "159.0.8154.113",
+        "functionalPassed": 71,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "passed": 9,
+        "attempts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "documentMs": 17,
+            "lastAssetMs": 93.9,
+            "requestMs": 56.8,
+            "firstByteMs": 61.1,
+            "serverMs": 3.45,
+            "readyMs": 303.3,
+            "firstFrameMs": 514,
+            "framesMs": 569.8,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "documentMs": 13.3,
+            "lastAssetMs": 92.3,
+            "requestMs": 52.5,
+            "firstByteMs": 59.5,
+            "serverMs": 1.72,
+            "readyMs": 285.4,
+            "firstFrameMs": 535.4,
+            "framesMs": 585.3,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "documentMs": 10.2,
+            "lastAssetMs": 103.6,
+            "requestMs": 46.2,
+            "firstByteMs": 51.5,
+            "serverMs": 1.76,
+            "readyMs": 293.7,
+            "firstFrameMs": 554.4,
+            "framesMs": 607.7,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "documentMs": 11.8,
+            "lastAssetMs": 93.1,
+            "requestMs": 46.9,
+            "firstByteMs": 56.2,
+            "serverMs": 3.87,
+            "readyMs": 518.2,
+            "firstFrameMs": 577.6,
+            "framesMs": 630.2,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "documentMs": 10.1,
+            "lastAssetMs": 77.9,
+            "requestMs": 45,
+            "firstByteMs": 48,
+            "serverMs": 1.78,
+            "readyMs": 485.8,
+            "firstFrameMs": 558.3,
+            "framesMs": 613.7,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "documentMs": 10.9,
+            "lastAssetMs": 93.7,
+            "requestMs": 44.4,
+            "firstByteMs": 56,
+            "serverMs": 6.52,
+            "readyMs": 499.2,
+            "firstFrameMs": 558.7,
+            "framesMs": 607.2,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "documentMs": 10,
+            "lastAssetMs": 96.5,
+            "requestMs": 49.6,
+            "firstByteMs": 54.2,
+            "serverMs": 3.44,
+            "readyMs": 392.9,
+            "firstFrameMs": 555.3,
+            "framesMs": 790.5,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "documentMs": 11,
+            "lastAssetMs": 88.7,
+            "requestMs": 46.8,
+            "firstByteMs": 51.5,
+            "serverMs": 4.05,
+            "readyMs": 317.5,
+            "firstFrameMs": 518.7,
+            "framesMs": 571.7,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "documentMs": 9.5,
+            "lastAssetMs": 83.4,
+            "requestMs": 41.4,
+            "firstByteMs": 46.6,
+            "serverMs": 3.94,
+            "readyMs": 298.4,
+            "firstFrameMs": 494.9,
+            "framesMs": 543.3,
+            "contentAtReady": true,
+            "totalBytes": 1821115
+          }
+        ]
+      }
+    ]
+  },
+  "delivery": {
+    "date": "2026-12-28T20:05:23.931Z",
+    "version": "159.0.8154.113",
+    "functionalPassed": 49,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "profile": {
+      "downloadMbps": 10,
+      "uploadMbps": 2,
+      "latencyMs": 80
+    },
+    "measurements": [
+      {
+        "route": "#explore",
+        "assets": 4,
+        "encodedBytes": 1815066,
+        "htmlBytes": 6049,
+        "contentAtReady": true,
+        "progressMs": 1508,
+        "readyMs": 2153,
+        "framesMs": 2319,
+        "totalBytes": 1821115,
+        "budgetBytes": 3100000
+      },
+      {
+        "route": "#card/ratio-scale",
+        "assets": 4,
+        "encodedBytes": 1815066,
+        "htmlBytes": 6049,
+        "contentAtReady": true,
+        "progressMs": 1505,
+        "readyMs": 2262,
+        "framesMs": 2304,
+        "totalBytes": 1821115,
+        "budgetBytes": 3100000
+      },
+      {
+        "route": "#workbench",
+        "assets": 4,
+        "encodedBytes": 1815066,
+        "htmlBytes": 6049,
+        "contentAtReady": true,
+        "progressMs": 1501,
+        "readyMs": 1973,
+        "framesMs": 2174,
+        "totalBytes": 1821115,
+        "budgetBytes": 3100000
+      },
+      {
+        "route": "#card/stereo-vision",
+        "assets": 5,
+        "encodedBytes": 1872049,
+        "htmlBytes": 6049,
+        "contentAtReady": true,
+        "progressMs": 1503,
+        "readyMs": 2302,
+        "framesMs": 2315,
+        "totalBytes": 1878098,
+        "budgetBytes": 3350000
+      },
+      {
+        "route": "#index/absolute-value",
+        "assets": 5,
+        "encodedBytes": 2971243,
+        "htmlBytes": 6049,
+        "contentAtReady": true,
+        "progressMs": 1508,
+        "readyMs": 3307,
+        "framesMs": 3437,
+        "totalBytes": 2977292,
+        "budgetBytes": 4200000
+      }
+    ],
+    "interrupted": [
+      "app.js",
+      "styles.css"
+    ]
+  },
+  "sweep": {
+    "date": "2026-12-28T20:07:35.193Z",
+    "version": "159.0.8154.113",
+    "functionalPassed": 76,
+    "runtimeErrors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "lessons": {
+      "width": 320,
+      "quantitative": 175,
+      "targets": 72,
+      "explorations": 103,
+      "guides": 192,
+      "examples": 960,
+      "stages": 2880,
+      "issues": []
+    },
+    "storyLabels": [
+      {
+        "width": 390,
+        "opened": 367,
+        "compactDrawings": 53,
+        "issues": []
+      },
+      {
+        "width": 320,
+        "opened": 367,
+        "compactDrawings": 53,
+        "issues": []
+      },
+      {
+        "width": 375,
+        "opened": 53,
+        "compactDrawings": 53,
+        "issues": []
+      },
+      {
+        "width": 430,
+        "opened": 53,
+        "compactDrawings": 53,
+        "issues": []
+      }
+    ]
+  },
+  "browserSearch": {
+    "matchingLessons": 367,
+    "matchingExamples": 1839,
+    "eagerRequests": 4,
+    "extraSearchRequests": 1
+  },
+  "offline": {
+    "hash": "807327a37971f6c757fcd2cb34f2675b55a35ce8cbdc23f99975ece6ebc1f020",
+    "scope": "Isolated Chrome, 320 px, START_HERE.html offline with synthetic data",
+    "errors": [],
+    "browser": "159.0.8154.113",
+    "chooser": {
+      "n": 367,
+      "same": true
+    },
+    "offlineHash": "62243e256ab45426b1134079e5d02b24a49c4566f70df57d8289b887f04740ad",
+    "checked": [
+      "Recipe handoff",
+      "Synthetic note survives reload",
+      "Workbench B retains edited x after visiting the paths",
+      "Stereo vision and Absolute value available offline",
+      "Both Workbench pickers match all 367 full definitions in order",
+      "No external requests"
+    ]
+  },
+  "beforePreload": {
+    "web": "cca5de77b16d068c0a83c56ecbb228432e2015c499c26e8526796621e5282735",
+    "scope": "Navigation-based progress timer without preload links. Same assets, same clock and same server.",
+    "passed": 33,
+    "total": 36,
+    "medianMs": 743.75,
+    "p95Ms": 1648.1,
+    "slowestMs": 1929.7,
+    "misses": [
+      {
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "documentMs": 131.1,
+        "lastAssetMs": 511,
+        "requestMs": 352.9,
+        "firstByteMs": 357.6,
+        "serverMs": 1.67,
+        "readyMs": 1300.8,
+        "firstFrameMs": 1305.1,
+        "framesMs": 1648.1,
+        "contentAtReady": true,
+        "totalBytes": 1821052
+      },
+      {
+        "route": "#workbench",
+        "trial": 3,
+        "documentMs": 184,
+        "lastAssetMs": 442,
+        "requestMs": 219.7,
+        "firstByteMs": 252.4,
+        "serverMs": 17.89,
+        "readyMs": 1090.4,
+        "firstFrameMs": 1604.9,
+        "framesMs": 1929.7,
+        "contentAtReady": true,
+        "totalBytes": 1821052
+      },
+      {
+        "route": "#explore",
+        "trial": 1,
+        "documentMs": 165.1,
+        "lastAssetMs": 580.4,
+        "requestMs": 368,
+        "firstByteMs": 565.3,
+        "serverMs": 1.83,
+        "readyMs": 1037.1,
+        "firstFrameMs": 1260.3,
+        "framesMs": 1629.2,
+        "contentAtReady": true,
+        "totalBytes": 1821052
+      }
+    ],
+    "runs": [
+      {
+        "framesMs": [
+          1083.7,
+          1186.3,
+          1101.5,
+          1648.1,
+          1021.6,
+          1016.3,
+          1164.2,
+          1013.2,
+          1929.7
+        ],
+        "functionalPassed": 71,
+        "passed": 7
+      },
+      {
+        "framesMs": [
+          1629.2,
+          1065.9,
+          717,
+          936.6,
+          698.1,
+          753,
+          736.2,
+          757.8,
+          806.4
+        ],
+        "functionalPassed": 71,
+        "passed": 8
+      },
+      {
+        "framesMs": [
+          604.1,
+          751.3,
+          679.1,
+          762.1,
+          624.5,
+          698.4,
+          718.6,
+          619.2,
+          604.4
+        ],
+        "functionalPassed": 71,
+        "passed": 9
+      },
+      {
+        "framesMs": [
+          663.9,
+          603.1,
+          784.5,
+          620.6,
+          625.7,
+          625.5,
+          734,
+          596.9,
+          665
+        ],
+        "functionalPassed": 71,
+        "passed": 9
+      }
+    ]
+  },
+  "earlierEntry": {
+    "web": "f085898f4e56b5c1270128437c63e6ce8ddc353a1e7c32b68f0a4a0a6bb81631",
+    "scope": "Initial four batches on the same assets and offline file. The timer was corrected to include the wait for styles. Preload hints followed in a separate build. Every revision ran a fixed 36 launches.",
+    "failedCheck": "#explore showed loading progress before readiness and cleared it",
+    "firstMeasurement": {
+      "route": "#explore",
+      "assets": 4,
+      "encodedBytes": 1815066,
+      "htmlBytes": 5910,
+      "contentAtReady": true,
+      "progressMs": null,
+      "readyMs": 1855,
+      "framesMs": 1963,
+      "totalBytes": 1820976,
+      "budgetBytes": 3100000
+    },
+    "runs": [
+      {
+        "framesMs": [
+          840.1,
+          663.6,
+          773.1,
+          981.2,
+          928.8,
+          997.2,
+          976.5,
+          1018.7,
+          961
+        ],
+        "functionalPassed": 71,
+        "passed": 9
+      },
+      {
+        "framesMs": [
+          1105.2,
+          988.3,
+          990.3,
+          858.9,
+          886.4,
+          982.1,
+          907.3,
+          894.9,
+          1004
+        ],
+        "functionalPassed": 71,
+        "passed": 9
+      },
+      {
+        "framesMs": [
+          1152.8,
+          932.1,
+          982.4,
+          1099.5,
+          826.2,
+          1033.8,
+          976.1,
+          1043.2,
+          651.4
+        ],
+        "functionalPassed": 71,
+        "passed": 9
+      },
+      {
+        "framesMs": [
+          529.7,
+          668.3,
+          589.9,
+          563,
+          581.9,
+          531.8,
+          544.4,
+          654.3,
+          684.3
+        ],
+        "functionalPassed": 71,
+        "passed": 9
+      }
+    ]
+  }
+}

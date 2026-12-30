@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:space-filling-curves", "id": "math:concept:space-filling-curves", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:space-filling-curves", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "8c67c8b4801839c1a79e47acca1fd1bd5e73dcc0c0219507e023feae625e0960"}, "purpose": "How can successively finer paths lead to a curve covering a square?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "8c67c8b4801839c1a79e47acca1fd1bd5e73dcc0c0219507e023feae625e0960", "status": "draft", "title": "Space-filling curves", "topics": ["mathematics", "geometry", "space filling curves"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:space-filling-curves", "id": "math:concept:space-filling-curves", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:space-filling-curves", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f82179d2e0823c59f4e8fe815e951f6e9e214fd9b0168a40b8378988bc10cea8"}, "purpose": "How do the number of visits and the length of a Hilbert path grow as the grid gets finer?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f82179d2e0823c59f4e8fe815e951f6e9e214fd9b0168a40b8378988bc10cea8", "status": "draft", "title": "Space-filling curves", "topics": ["mathematics", "geometry", "space filling curves"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Space-filling curves
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:space-filling-curves; revision 0.1.0-draft. Setting: A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve. Expression: $2^n\times2^n\text{ cells},\quad N_n=4^n,\quad L_n=(4^n-1)2^{-n}$. Conditions required for a defined value (a case may test their violation): The unit square is subdivided into equal square cells. The Hilbert ordering visits each cell once with successive centers sharing a cell edge. The displayed path length counts center-to-center links only. Onto-ness and continuity of the limiting construction require proofs beyond counting cells. Scope: The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.
+Definition unit math:concept:space-filling-curves; revision 0.1.0-draft. Setting: A scanner visits each cell center once in a square grid. Compare the number of short links and their total length on successively finer grids. Each example still describes a finite path. Expression: $2^n\times2^n\text{ cells},\quad N_n=4^n,\quad L_n=(4^n-1)2^{-n}$. Conditions required for a defined value (a case may test their violation): The unit square is subdivided into equal square cells. The Hilbert ordering visits each cell once with successive centers sharing a cell edge. The displayed path length counts center-to-center links only. Onto-ness and continuity of the limiting construction require proofs beyond counting cells. Scope: The finite cell counts do not prove the existence or continuity of a space-filling limit, nor do they make any finite path have positive planar area.
 
 ## Schema Version
 
@@ -66,7 +66,7 @@ Local author-derived definitions, scenarios and examples. The user-supplied inve
 
 ## Purpose
 
-How can successively finer paths lead to a curve covering a square?
+How do the number of visits and the length of a Hilbert path grow as the grid gets finer?
 
 ## Meaning
 
@@ -84,7 +84,7 @@ A space-filling curve is a continuous map from an interval onto a two-dimensiona
 
 ## Definition
 
-- setting: A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.
+- setting: A scanner visits each cell center once in a square grid. Compare the number of short links and their total length on successively finer grids. Each example still describes a finite path.
 - formal latex: 2^n\times2^n\text{ cells},\quad N_n=4^n,\quad L_n=(4^n-1)2^{-n}
 - signature:
   - n: nonnegative refinement level
@@ -177,7 +177,7 @@ A space-filling curve is a continuous map from an interval onto a two-dimensiona
   - title: A single cell
   - role: original_guided_example
   - question: A single cell
-  - setting: A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.
+  - setting: A scanner visits each cell center once in a square grid. Compare the number of short links and their total length on successively finer grids. Each example still describes a finite path.
   - assumptions:
     - Use exactly the stated case givens: Level n = 0 has a 1 by 1 grid.
   - inputs:
@@ -214,7 +214,7 @@ A space-filling curve is a continuous map from an interval onto a two-dimensiona
   - title: A two-by-two grid
   - role: original_guided_example
   - question: A two-by-two grid
-  - setting: A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.
+  - setting: A scanner visits each cell center once in a square grid. Compare the number of short links and their total length on successively finer grids. Each example still describes a finite path.
   - assumptions:
     - Use exactly the stated case givens: Level n = 1 uses cell width 1/2.
   - inputs:
@@ -251,7 +251,7 @@ A space-filling curve is a continuous map from an interval onto a two-dimensiona
   - title: A four-by-four grid
   - role: original_guided_example
   - question: A four-by-four grid
-  - setting: A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.
+  - setting: A scanner visits each cell center once in a square grid. Compare the number of short links and their total length on successively finer grids. Each example still describes a finite path.
   - assumptions:
     - Use exactly the stated case givens: Level n = 2 uses cell width 1/4.
   - inputs:
@@ -288,7 +288,7 @@ A space-filling curve is a continuous map from an interval onto a two-dimensiona
   - title: An eight-by-eight grid
   - role: original_guided_example
   - question: An eight-by-eight grid
-  - setting: A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.
+  - setting: A scanner visits each cell center once in a square grid. Compare the number of short links and their total length on successively finer grids. Each example still describes a finite path.
   - assumptions:
     - Use exactly the stated case givens: Level n = 3 uses cell width 1/8.
   - inputs:
@@ -325,7 +325,7 @@ A space-filling curve is a continuous map from an interval onto a two-dimensiona
   - title: A sixteen-by-sixteen grid
   - role: original_guided_example
   - question: A sixteen-by-sixteen grid
-  - setting: A scanner visits the center of every small cell in a square grid. Refine the grid and connect neighboring cell centers in a recursively compatible Hilbert order; distinguish the growing finite visit list from the limiting continuous curve.
+  - setting: A scanner visits each cell center once in a square grid. Compare the number of short links and their total length on successively finer grids. Each example still describes a finite path.
   - assumptions:
     - Use exactly the stated case givens: Level n = 4 uses cell width 1/16.
   - inputs:
@@ -551,7 +551,7 @@ A space-filling curve is a continuous map from an interval onto a two-dimensiona
 ## Prompts
 
 - Item:
-  - prompt: How can successively finer paths lead to a curve covering a square?
+  - prompt: How do the number of visits and the length of a Hilbert path grow as the grid gets finer?
   - answer: A space-filling curve is a continuous map from an interval onto a two-dimensional region such as the unit square. Recursive grid paths can illustrate approximations to a Hilbert-type construction. No finite polygonal approximation fills the square, and the limiting map cannot be one-to-one.
 - Item:
   - prompt: What does the stage control change?

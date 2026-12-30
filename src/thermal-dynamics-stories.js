@@ -184,6 +184,7 @@
       variables: fields.map(v => ({ ...v, symbol: symbols[v.key] })),
       choices: [],
       parameters: M.defaults(slug),
+      goal: { kind: 'exploration' },
       timeline: { key: c.key, from: fields[0].min, to: fields[0].max, durationMs: 22000 },
       steps,
       calculation: c.stages.map(([label, description, template], i) => ({
@@ -194,6 +195,10 @@
       })),
       assumptions: [meta.limits],
       sourceRefs: ['source:thermal-dynamics:' + slug],
+      conclusionTemplate:
+        slug === 'heat-conduction'
+          ? 'At a difference of {{deltaT}} K, heat passes through the panel at about {{output}} W. Doubling the difference doubles the rate for the same wall.'
+          : 'Of {{heatInput}} J absorbed, about {{output}} J becomes work and {{rejectedHeat}} J goes to the cold reservoir. The reversible limit sets the highest possible work fraction.',
       conclusion:
         slug === 'heat-conduction'
           ? 'The heat rate follows the maintained difference and the wall geometry.'

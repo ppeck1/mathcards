@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:multiway-classification", "id": "math:concept:multiway-classification", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:multiway-classification", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "8734da5645451036bf7d1cffc867fceaabada5631d8966639043196a957dbe61"}, "purpose": "How do crossed category labels become cells and margins?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "8734da5645451036bf7d1cffc867fceaabada5631d8966639043196a957dbe61", "status": "draft", "title": "Multiway classification", "topics": ["mathematics", "experimental-design", "multiway classification"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:multiway-classification", "id": "math:concept:multiway-classification", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:multiway-classification", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "c89fd1c60883e28095ec02089e21aba41be0ee5f1e89ed976439f8da877b29a6"}, "purpose": "How do crossed category labels become cells and margins?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "c89fd1c60883e28095ec02089e21aba41be0ee5f1e89ed976439f8da877b29a6", "status": "draft", "title": "Multiway classification", "topics": ["mathematics", "experimental-design", "multiway classification"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Multiway classification
@@ -234,9 +234,9 @@ Multiway classification assigns observations simultaneously to several factors. 
   - question: Read a column margin
   - setting: A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation.
   - assumptions:
-    - Use exactly the stated case givens: Same rows A=(2,1,1), B=(1,2,3); focus on class 3.
+    - Use exactly the stated case givens: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Find the share in class 3.
   - inputs:
-    - description: Same rows A=(2,1,1), B=(1,2,3); focus on class 3.
+    - description: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Find the share in class 3.
   - steps:
     - Item:
       - index: 1
@@ -270,9 +270,9 @@ Multiway classification assigns observations simultaneously to several factors. 
   - question: Keep a joint cell
   - setting: A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation.
   - assumptions:
-    - Use exactly the stated case givens: Same table; focus on shelf A together with class 3.
+    - Use exactly the stated case givens: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). What share of all items are both on shelf A and in class 3?
   - inputs:
-    - description: Same table; focus on shelf A together with class 3.
+    - description: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). What share of all items are both on shelf A and in class 3?
   - steps:
     - Item:
       - index: 1
@@ -342,9 +342,9 @@ Multiway classification assigns observations simultaneously to several factors. 
   - question: Add an independence reference model
   - setting: A fictional inventory crosses shelf row A/B with package class 1/2/3. Its two-by-three count table supports joint shares, marginal shares and one explicitly conditional independence calculation.
   - assumptions:
-    - Use exactly the stated case givens: Same table has row-A total 4, column-1 total 3 and grand total 10; explicitly assume independence for a reference expected count.
+    - Use exactly the stated case givens: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Under independence, find the expected count on shelf A in class 1.
   - inputs:
-    - description: Same table has row-A total 4, column-1 total 3 and grand total 10; explicitly assume independence for a reference expected count.
+    - description: Counts for classes 1 through 3 are A = (2, 1, 1) and B = (1, 2, 3). Under independence, find the expected count on shelf A in class 1.
   - steps:
     - Item:
       - index: 1

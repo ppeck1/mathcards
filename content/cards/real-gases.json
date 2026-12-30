@@ -295,10 +295,10 @@
       "question": "Recover a local virial coefficient",
       "setting": "A fictional gas ledger supplies a second virial coefficient at one temperature. Molar volume feeds the compressibility factor and then pressure, with an explicit failed extrapolation at much smaller volume.",
       "assumptions": [
-        "Use exactly the stated case givens: Assigned approximate state has Z=0.95 and Vm=0.4 L/mol under the same one-correction model."
+        "Use exactly the stated case givens: Use the first correction Z ≈ 1 + B/Vm with Z = 0.95 and Vm = 0.4 L/mol. Find B."
       ],
       "inputs": {
-        "description": "Assigned approximate state has Z=0.95 and Vm=0.4 L/mol under the same one-correction model."
+        "description": "Use the first correction Z ≈ 1 + B/Vm with Z = 0.95 and Vm = 0.4 L/mol. Find B."
       },
       "steps": [
         {

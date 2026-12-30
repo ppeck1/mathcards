@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:competitive-learning", "id": "math:concept:competitive-learning", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:competitive-learning", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b8e01a10024c25c3821360c7f57f873edf18ff89cba36261046ebabb86f13d51"}, "purpose": "What changes when only the nearest prototype learns?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b8e01a10024c25c3821360c7f57f873edf18ff89cba36261046ebabb86f13d51", "status": "draft", "title": "Competitive learning", "topics": ["mathematics", "computation", "competitive learning"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:competitive-learning", "id": "math:concept:competitive-learning", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:competitive-learning", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "58cc535df2b058c9e0468c294980c631656db400b55027ade6be31f361492321"}, "purpose": "What changes when only the nearest prototype learns?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "58cc535df2b058c9e0468c294980c631656db400b55027ade6be31f361492321", "status": "draft", "title": "Competitive learning", "topics": ["mathematics", "computation", "competitive learning"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Competitive learning
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:competitive-learning; revision 0.1.0-draft. Setting: A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap. Expression: $j=\operatorname{argmin}_i\lVert x-w_i\rVert,\qquad w_j^{new}=w_j+\eta(x-w_j)$. Conditions required for a defined value (a case may test their violation): The examples use one-dimensional Euclidean distance. The learning fraction is between zero and one. Ties choose the smaller prototype index; all losing prototypes stay fixed. Scope: This online rule does not guarantee an optimal clustering for arbitrary data or update schedules. A nearest prototype is not automatically a meaningful biological category.
+Definition unit math:concept:competitive-learning; revision 0.1.0-draft. Setting: A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it. Expression: $j=\operatorname{argmin}_i\lVert x-w_i\rVert,\qquad w_j^{new}=w_j+\eta(x-w_j)$. Conditions required for a defined value (a case may test their violation): The examples use one-dimensional Euclidean distance. The learning fraction is between zero and one. Ties choose the smaller prototype index; all losing prototypes stay fixed. Scope: This online rule does not guarantee an optimal clustering for arbitrary data or update schedules. A nearest prototype is not automatically a meaningful biological category.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A simple competitive learning rule finds the prototype nearest an input and move
 
 ## Definition
 
-- setting: A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.
+- setting: A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.
 - formal latex: j=\operatorname{argmin}_i\lVert x-w_i\rVert,\qquad w_j^{new}=w_j+\eta(x-w_j)
 - signature:
   - x: input measurement
@@ -181,7 +181,7 @@ A simple competitive learning rule finds the prototype nearest an input and move
   - title: Move the left marker
   - role: original_guided_example
   - question: Move the left marker
-  - setting: A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.
+  - setting: A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.
   - assumptions:
     - Use exactly the stated case givens: Prototypes 0 and 4; input 1; learning fraction 0.5.
   - inputs:
@@ -217,7 +217,7 @@ A simple competitive learning rule finds the prototype nearest an input and move
   - title: Move the right marker
   - role: original_guided_example
   - question: Move the right marker
-  - setting: A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.
+  - setting: A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.
   - assumptions:
     - Use exactly the stated case givens: Prototypes 0 and 4; input 3; fraction 0.5.
   - inputs:
@@ -253,7 +253,7 @@ A simple competitive learning rule finds the prototype nearest an input and move
   - title: Freeze learning
   - role: original_guided_example
   - question: Freeze learning
-  - setting: A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.
+  - setting: A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.
   - assumptions:
     - Use exactly the stated case givens: Prototypes 0 and 4; input 1; fraction 0.
   - inputs:
@@ -289,7 +289,7 @@ A simple competitive learning rule finds the prototype nearest an input and move
   - title: Copy the input
   - role: original_guided_example
   - question: Copy the input
-  - setting: A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.
+  - setting: A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.
   - assumptions:
     - Use exactly the stated case givens: Prototypes 0 and 4; input 3; fraction 1.
   - inputs:
@@ -325,7 +325,7 @@ A simple competitive learning rule finds the prototype nearest an input and move
   - title: Resolve a tie
   - role: original_guided_example
   - question: Resolve a tie
-  - setting: A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.
+  - setting: A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.
   - assumptions:
     - Use exactly the stated case givens: Prototypes 0 and 4; input 2; fraction 0.5.
   - inputs:

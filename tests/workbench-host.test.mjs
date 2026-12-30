@@ -35,7 +35,8 @@ function harness(phase = 'linked', reverse = false) {
     targetPortId: 'input:width'
   };
   const context = vm.createContext({
-    workspaceLinker: { getState: () => ({ phase, connection }) }
+    workspaceLinker: { getState: () => ({ phase, connection }) },
+    workspaceSharedX: null
   });
   vm.runInContext(
     source.slice(
@@ -178,6 +179,7 @@ test('route cleanup captures both module views before destroying the shared host
   const context = vm.createContext({
     work: [],
     activeLesson: null,
+    workspaceSharedX: null,
     main: { querySelector: () => null },
     workspaceActiveSlot: 'work-0',
     workspaceSession: {
@@ -242,6 +244,53 @@ test('route cleanup captures both module views before destroying the shared host
   );
   context.clearStudios();
   assert.equal(events.length, 3, 'Later route cleanup cannot erase the retained views.');
+});
+
+test('failed shared-input shutdown retains independent recovery parameters and current views', () => {
+  const recovery = [{ id: 'work-0', module_id: 'sample', parameters: { x: 2, a: 7 } }];
+  const events = [];
+  const context = vm.createContext({
+    workspaceSharedX: { destroy: () => ({ valid: false, recovery }) },
+    syncWork: () => events.push('capture'),
+    work: [
+      {
+        slug: 'sample',
+        parameters: { x: 5, a: 7 },
+        viewState: { view: 'graph', camera: 0.4 },
+        draft: ['old']
+      }
+    ],
+    message: () => events.push('recovery message'),
+    activeLesson: null,
+    headerSearch: { close() {} },
+    subjectController: null,
+    notebookController: null,
+    indexController: null,
+    searchController: null,
+    atlasController: null,
+    workspaceLibrary: null,
+    workspaceRuntime: null,
+    workspaceLinker: null,
+    workspaceSession: { destroy: () => events.push('destroy') },
+    workspaceLastPaint: null,
+    activeStudios: new Set(),
+    exploreController: null,
+    lessonHandoff: null
+  });
+  vm.runInContext(
+    source.slice(source.indexOf('function clearStudios('), source.indexOf('\nlet observe=')),
+    context
+  );
+  context.clearStudios();
+  assert.deepEqual(events, ['capture', 'recovery message', 'destroy']);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.work[0])), {
+    slug: 'sample',
+    parameters: { x: 2, a: 7 },
+    viewState: { view: 'graph', camera: 0.4 },
+    draft: null
+  });
+  context.work[0].parameters.x = 9;
+  assert.equal(recovery[0].parameters.x, 2);
 });
 
 test('explicit saved restoration mounts its full configuration and retains the inspected slot', () => {

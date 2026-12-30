@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:calculus:case-4", "id": "math:example:calculus:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:calculus", "example_id": "math:example:calculus:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "db5a6de1428c4a092639961c9887bc032fc4c4d48c7640e6b6522e911870f975"}, "purpose": "How are an instantaneous rate and an accumulated change connected?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "db5a6de1428c4a092639961c9887bc032fc4c4d48c7640e6b6522e911870f975", "status": "draft", "title": "Motion that cancels", "topics": ["mathematics", "analysis", "calculus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:calculus:case-4", "id": "math:example:calculus:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:calculus", "example_id": "math:example:calculus:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "329e6d3a8f0390983b02722455c5f790646008bf42d41de1543311caeb44975c"}, "purpose": "How are an instantaneous rate and an accumulated change connected?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "329e6d3a8f0390983b02722455c5f790646008bf42d41de1543311caeb44975c", "status": "draft", "title": "Motion that cancels", "topics": ["mathematics", "analysis", "calculus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Motion that cancels
 
 Parent card: math:concept:calculus; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:calculus; revision 0.1.0-draft. Setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve. Expression: $F^{\prime}(t)=v(t),\qquad\int_a^b v(t)\,dt=F(b)-F(a)$. Conditions required for a defined value (a case may test their violation): For the stated fundamental-theorem application, v is continuous on [a,b], F is continuous on [a,b] and differentiable on (a,b), and its derivative equals v on (a,b). Instantaneous acceleration is used only where v is differentiable. Distance integrates absolute velocity, while displacement integrates signed velocity. Units must be compatible. Scope: The stated continuous case does not settle integration of arbitrary discontinuous functions or justify exchanging limits without further conditions.
+Definition unit math:concept:calculus; revision 0.1.0-draft. Setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement. Expression: $F^{\prime}(t)=v(t),\qquad\int_a^b v(t)\,dt=F(b)-F(a)$. Conditions required for a defined value (a case may test their violation): For the stated fundamental-theorem application, v is continuous on [a,b], F is continuous on [a,b] and differentiable on (a,b), and its derivative equals v on (a,b). Instantaneous acceleration is used only where v is differentiable. Distance integrates absolute velocity, while displacement integrates signed velocity. Units must be compatible. Scope: The stated continuous case does not settle integration of arbitrary discontinuous functions or justify exchanging limits without further conditions.
 
-Case unit math:example:calculus:case-4. Setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve. Inputs: {"description": "v(t)=t-1 on times 0 through 2."}. Result: {"conclusion": "\\int_0^2|t-1|\\,dt=1/2+1/2=1"}. Limits: The stated continuous case does not settle integration of arbitrary discontinuous functions or justify exchanging limits without further conditions.
+Case unit math:example:calculus:case-4. Setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement. Inputs: {"description": "The velocity is v(t) = t − 1 metres per second for t from 0 to 2 seconds. Compare displacement and distance."}. Result: {"conclusion": "\\int_0^2|t-1|\\,dt=1/2+1/2=1"}. Limits: The stated continuous case does not settle integration of arbitrary discontinuous functions or justify exchanging limits without further conditions.
 
 ## Complete worked case
 
@@ -16,11 +16,11 @@ Case unit math:example:calculus:case-4. Setting: A cart’s speed meter follows 
 - title: Motion that cancels
 - role: original_guided_example
 - question: Motion that cancels
-- setting: A cart’s speed meter follows a declared smooth rule. Read the acceleration from its local slope and the displacement from the signed area under the velocity curve.
+- setting: A cart travels along a straight track. Its signed velocity records both speed and direction. Use the slope to find acceleration and the accumulated signed area to find displacement.
 - assumptions:
-  - Use exactly the stated case givens: v(t)=t-1 on times 0 through 2.
+  - Use exactly the stated case givens: The velocity is v(t) = t − 1 metres per second for t from 0 to 2 seconds. Compare displacement and distance.
 - inputs:
-  - description: v(t)=t-1 on times 0 through 2.
+  - description: The velocity is v(t) = t − 1 metres per second for t from 0 to 2 seconds. Compare displacement and distance.
 - steps:
   - Item:
     - index: 1

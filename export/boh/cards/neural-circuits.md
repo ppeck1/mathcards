@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neural-circuits", "id": "math:concept:neural-circuits", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neural-circuits", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "07bd577f20017eb79e4139880ad9fd9cfece7c9c1554efcc5c6a23d3f9583f91"}, "purpose": "How does a pathway’s arrangement change its combined effect?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "07bd577f20017eb79e4139880ad9fd9cfece7c9c1554efcc5c6a23d3f9583f91", "status": "draft", "title": "Neural circuits", "topics": ["mathematics", "computational-neuroscience", "neural circuits"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neural-circuits", "id": "math:concept:neural-circuits", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neural-circuits", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "6b531caf7b4fb82db7028b576a97072abe9537cd28d76ac4407a5dbb11aac779"}, "purpose": "How does a pathway’s arrangement change its combined effect?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "6b531caf7b4fb82db7028b576a97072abe9537cd28d76ac4407a5dbb11aac779", "status": "draft", "title": "Neural circuits", "topics": ["mathematics", "computational-neuroscience", "neural circuits"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Neural circuits
@@ -206,11 +206,11 @@ A circuit model specifies which units influence which other units and how those 
       - expression: y=3×2=6
       - reason: Apply the second connection.
   - result:
-    - conclusion: Output6.
+    - conclusion: Output 6.
   - interpretation: Two serial gains multiply.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Output6.
+    - expected: Output 6.
   - limits: Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.
   - preset: null
   - provenance:
@@ -278,11 +278,11 @@ A circuit model specifies which units influence which other units and how those 
       - expression: Direct contribution=−2×3=−6; y=0
       - reason: The paths cancel exactly in this linear case.
   - result:
-    - conclusion: Output0.
+    - conclusion: Output 0.
   - interpretation: No output does not imply no internal activity.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Output0.
+    - expected: Output 0.
   - limits: Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.
   - preset: null
   - provenance:
@@ -314,11 +314,11 @@ A circuit model specifies which units influence which other units and how those 
       - expression: y=(−3)(−2)=6
       - reason: A second negative influence reverses it again.
   - result:
-    - conclusion: Output6.
+    - conclusion: Output 6.
   - interpretation: Two negative path gains have a positive product.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Output6.
+    - expected: Output 6.
   - limits: Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.
   - preset: null
   - provenance:
@@ -350,11 +350,11 @@ A circuit model specifies which units influence which other units and how those 
       - expression: y=5×0+1×2=2
       - reason: The direct path still contributes.
   - result:
-    - conclusion: Output2.
+    - conclusion: Output 2.
   - interpretation: Circuit arrangement determines which signals remain after a connection is removed.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Output2.
+    - expected: Output 2.
   - limits: Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.
   - preset: null
   - provenance:

@@ -15,14 +15,16 @@
       eyebrow: 'One rule, measured shapes',
       presentation: {
         compact: true,
+        playLabel: 'Slide the upper anchor',
         controlHint:
           'Follow the selected quantity from the story through the calculation into its colored geometric mark. Pause to read a value.'
       },
       summary:
-        'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.',
+        'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
       context:
         'A triangular shade sail has two anchors along a base b metres long. Its third anchor sits h metres above the line through that base, shifted s metres from its midpoint. Change the height or slide the upper anchor sideways. The dashed height stays perpendicular to the anchor line, even when its foot lies beyond a base endpoint.',
       variables: [
+        { key: 'skew', label: 'Apex shift s', symbol: 's', min: -2, max: 2, step: 0.05, unit: 'm' },
         {
           key: 'height',
           label: 'Perpendicular height h',
@@ -32,11 +34,11 @@
           step: 0.05,
           unit: 'm'
         },
-        { key: 'base', label: 'Anchor base b', symbol: 'b', min: 1, max: 6, step: 0.05, unit: 'm' },
-        { key: 'skew', label: 'Apex shift s', symbol: 's', min: -2, max: 2, step: 0.05, unit: 'm' }
+        { key: 'base', label: 'Anchor base b', symbol: 'b', min: 1, max: 6, step: 0.05, unit: 'm' }
       ],
       parameters: { height: 2, base: 4, skew: 0 },
-      timeline: { key: 'height', to: 4, durationMs: 18000, from: 0.5 },
+      goal: { kind: 'exploration' },
+      timeline: { key: 'skew', to: 2, durationMs: 18000, from: 0 },
       steps: [
         {
           id: 'reference',
@@ -47,7 +49,7 @@
           formula: 'x=b/2+s,\\quad A=\\frac{bh}{2},\\quad P=b+\\sqrt{x^2+h^2}+\\sqrt{(b-x)^2+h^2}.',
           focusLabel: 'The geometric model',
           focusDescription:
-            'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.',
+            'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
           from: 0
         },
         {
@@ -55,11 +57,11 @@
           to: 0.5,
           focus: 'input',
           title: 'Set the anchor line and perpendicular height',
-          body: 'Cyan marks the anchored base. Green marks the perpendicular height, which is different from either sloping edge.',
+          body: 'The green height meets the line through the cyan base at a right angle. When the top anchor sits directly above a base endpoint, the height runs along that side.',
           formula: 'b = {{base}} m; h = {{height}} m; s = {{skew}} m',
           focusLabel: 'Set the anchor line and perpendicular height',
           focusDescription:
-            'Cyan marks the anchored base. Green marks the perpendicular height, which is different from either sloping edge.',
+            'The green height meets the line through the cyan base at a right angle. When the top anchor sits directly above a base endpoint, the height runs along that side.',
           from: 0.25
         },
         {
@@ -79,11 +81,11 @@
           to: 1.0,
           focus: 'output',
           title: 'Measure the covered floor area',
-          body: 'Half the base-height rectangle has the same area as this triangle. The gold region changes shape as the corner slides, while the area reading stays fixed at a fixed height.',
+          body: 'Half the base-height rectangle has the same area as this triangle. The gold region changes shape as the corner slides, while the area stays the same if the base and height are fixed.',
           formula: 'A ≈ {{base}} × {{height}} / 2 ≈ {{output}} m²',
           focusLabel: 'Measure the covered floor area',
           focusDescription:
-            'Half the base-height rectangle has the same area as this triangle. The gold region changes shape as the corner slides, while the area reading stays fixed at a fixed height.',
+            'Half the base-height rectangle has the same area as this triangle. The gold region changes shape as the corner slides, while the area stays the same if the base and height are fixed.',
           from: 0.75
         }
       ],
@@ -93,7 +95,7 @@
           label: 'Set the anchor line and perpendicular height',
           template: 'b = {{base}} m; h = {{height}} m; s = {{skew}} m',
           description:
-            'Cyan marks the anchored base. Green marks the perpendicular height, which is different from either sloping edge.'
+            'The green height meets the line through the cyan base at a right angle. When the top anchor sits directly above a base endpoint, the height runs along that side.'
         },
         {
           role: 'intermediate',
@@ -107,23 +109,25 @@
           label: 'Measure the covered floor area',
           template: 'A ≈ {{base}} × {{height}} / 2 ≈ {{output}} m²',
           description:
-            'Half the base-height rectangle has the same area as this triangle. The gold region changes shape as the corner slides, while the area reading stays fixed at a fixed height.'
+            'Half the base-height rectangle has the same area as this triangle. The gold region changes shape as the corner slides, while the area stays the same if the base and height are fixed.'
         }
       ],
       assumptions: [
-        'Use base 1–6 m, perpendicular height 0.5–4 m and signed apex shift−2–2 m. The triangle is planar and nondegenerate; the height is perpendicular to the entire line through the base. This ideal shade sail is a planar triangle. The height is a perpendicular distance, not a sloping edge. Its foot may lie outside the base segment. The model reports geometric area and perimeter, without fabric stretch, folds or construction allowances.'
+        'Use a base of 1–6 m, a perpendicular height of 0.5–4 m and a sideways shift of −2 to 2 m. Measure the height to the line through the base, even when it meets the line outside the segment. The sail is flat. Measurements exclude folds, stretch and seams.'
       ],
       sourceRefs: ['source:plane-geometry:triangle-measurement'],
       conclusion:
-        'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.'
+        'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
+      conclusionTemplate:
+        'This sail covers about {{output}} m². Sliding the top anchor sideways preserves both base and perpendicular height, so the area stays fixed.'
     },
     {
       id: 'story:plane-geometry:similar-triangles',
       slug: 'similar-triangles',
       scene: 'similar-triangles-plane-geometry-scene',
       unit: 'm²',
-      title: 'How much more material does an enlarged triangular panel need?',
-      question: 'How much more material does an enlarged triangular panel need?',
+      title: 'How does resizing a triangular panel change the material it needs?',
+      question: 'How does resizing a triangular panel change the material it needs?',
       eyebrow: 'One rule, measured shapes',
       presentation: {
         compact: true,
@@ -146,6 +150,7 @@
         }
       ],
       parameters: { scale: 1.25 },
+      goal: { kind: 'exploration' },
       timeline: { key: 'scale', to: 2, durationMs: 18000, from: 0.25 },
       steps: [
         {
@@ -225,7 +230,9 @@
       ],
       sourceRefs: ['source:plane-geometry:similar-triangles'],
       conclusion:
-        'Use the same factor for every corresponding length. The base and height each gain one factor k, so their product gives the square factor k² in area.'
+        'Use the same factor for every corresponding length. The base and height each gain one factor k, so their product gives the square factor k² in area.',
+      conclusionTemplate:
+        'At scale {{scale}} the area is about {{output}} m². The ratio to the original area is {{areaFactor}} because both base and height scale together.'
     },
     {
       id: 'story:plane-geometry:perpendicular-bisector',
@@ -265,6 +272,7 @@
         }
       ],
       parameters: { radius: 3, distance: 4 },
+      goal: { kind: 'exploration' },
       timeline: { key: 'radius', to: 4, durationMs: 18000, from: 2 },
       steps: [
         {
@@ -351,8 +359,8 @@
       slug: 'ellipse-section',
       scene: 'ellipse-section-plane-geometry-scene',
       unit: 'm²',
-      title: 'How does a fixed string-length rule shape an elliptical garden?',
-      question: 'How does a fixed string-length rule shape an elliptical garden?',
+      title: 'How does changing the total string length change an elliptical garden?',
+      question: 'How does changing the total string length change an elliptical garden?',
       eyebrow: 'One rule, measured shapes',
       presentation: {
         compact: true,
@@ -360,7 +368,7 @@
           'Follow the selected quantity from the story through the calculation into its colored geometric mark. Pause to read a value.'
       },
       summary:
-        'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.',
+        'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.',
       context:
         'A garden designer marks two fixed foci, each c metres from the center. A moving boundary marker must keep the total length of its two straight strings to those foci equal to 2 a metres. Change the long half-axis a or focus spacing c, then drag the point parameter t to see the same distance-sum rule at different places on the garden boundary.',
       variables: [
@@ -393,6 +401,7 @@
         }
       ],
       parameters: { major: 4, focus: 2, angle: 1.0471975511965976 },
+      goal: { kind: 'exploration' },
       timeline: { key: 'major', to: 5, durationMs: 18000, from: 3 },
       steps: [
         {
@@ -405,7 +414,7 @@
             'b=\\sqrt{a^2-c^2},\\quad x=a\\cos t,\\quad y=b\\sin t,\\quad d_1=\\sqrt{(x+c)^2+y^2},\\quad d_2=\\sqrt{(x-c)^2+y^2},\\quad d_1+d_2=2a,\\quad A=\\pi ab.',
           focusLabel: 'The geometric model',
           focusDescription:
-            'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.',
+            'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.',
           from: 0
         },
         {
@@ -437,12 +446,12 @@
           to: 1.0,
           focus: 'output',
           title: 'Check the distance sum and enclosed area',
-          body: 'The colored strings share the fixed total 2 a. Moving the point changes each part, while the gold region has areaπab. Focus spacing reshapes that region without changing its semimajor axis.',
+          body: 'Changing a sets a new total string length 2a. At each setting, moving the marker keeps that sum fixed. The garden covers πab square metres.',
           formula:
             'd₁ + d₂ ≈ {{firstDistance}} + {{secondDistance}} ≈ {{distanceSum}} m; A ≈ {{output}} m²',
           focusLabel: 'Check the distance sum and enclosed area',
           focusDescription:
-            'The colored strings share the fixed total 2 a. Moving the point changes each part, while the gold region has areaπab. Focus spacing reshapes that region without changing its semimajor axis.',
+            'Changing a sets a new total string length 2a. At each setting, moving the marker keeps that sum fixed. The garden covers πab square metres.',
           from: 0.75
         }
       ],
@@ -467,7 +476,7 @@
           template:
             'd₁ + d₂ ≈ {{firstDistance}} + {{secondDistance}} ≈ {{distanceSum}} m; A ≈ {{output}} m²',
           description:
-            'The colored strings share the fixed total 2 a. Moving the point changes each part, while the gold region has areaπab. Focus spacing reshapes that region without changing its semimajor axis.'
+            'Changing a sets a new total string length 2a. At each setting, moving the marker keeps that sum fixed. The garden covers πab square metres.'
         }
       ],
       assumptions: [
@@ -475,7 +484,9 @@
       ],
       sourceRefs: ['source:plane-geometry:ellipse-section'],
       conclusion:
-        'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+        'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.',
+      conclusionTemplate:
+        'The distances add to {{distanceSum}} m. With fixed foci, increasing the total length increases both half-axes. The garden now covers about {{output}} m².'
     }
   ];
   const quantities = {
@@ -506,42 +517,42 @@
         role: 'output',
         unit: 'm²',
         description:
-          'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.'
+          'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.'
       },
       area: {
         label: 'area',
         role: 'output',
         unit: 'm²',
         description:
-          'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.'
+          'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.'
       },
       apex: {
         label: 'Upper corner horizontal coordinate measured from the left anchor, in metres',
         role: 'intermediate',
         unit: '',
         description:
-          'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.'
+          'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.'
       },
       leftSide: {
         label: 'left side',
         role: 'intermediate',
         unit: '',
         description:
-          'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.'
+          'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.'
       },
       rightSide: {
         label: 'right side',
         role: 'intermediate',
         unit: '',
         description:
-          'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.'
+          'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.'
       },
       perimeter: {
         label: 'Total triangle boundary length in metres',
         role: 'intermediate',
         unit: '',
         description:
-          'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.'
+          'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.'
       },
       vertices: {
         label: 'Triangle vertices',
@@ -723,100 +734,100 @@
         role: 'output',
         unit: 'm²',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       area: {
         label: 'area',
         role: 'output',
         unit: 'm²',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       minor: {
         label: 'Semiminor axis in metres, half the shortest ellipse diameter',
         role: 'intermediate',
         unit: '',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       pointX: {
         label: 'Horizontal boundary-point coordinate in metres',
         role: 'intermediate',
         unit: '',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       pointY: {
         label: 'Vertical boundary-point coordinate in metres',
         role: 'intermediate',
         unit: '',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       firstDistance: {
         label: 'Distance from the point to the left focus in metres',
         role: 'intermediate',
         unit: '',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       secondDistance: {
         label: 'Distance from the point to the right focus in metres',
         role: 'intermediate',
         unit: '',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       distanceSum: {
         label: 'distanceSum',
         role: 'intermediate',
         unit: '',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       stringLength: {
         label: 'string length',
         role: 'intermediate',
         unit: '',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       eccentricity: {
         label: 'eccentricity',
         role: 'intermediate',
         unit: '',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       },
       pi: {
         label: 'Euclidean circle constant pi',
         role: 'intermediate',
         unit: '',
         description:
-          'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+          'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
       }
     }
   };
   const links = {
     'triangle-measurement': {
-      variableKey: 'height',
-      symbol: 'h',
-      variableLabel: 'Perpendicular height h',
+      variableKey: 'skew',
+      symbol: 's',
+      variableLabel: 'Apex shift s',
       unit: 'm',
       effectLabel:
-        'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.',
+        'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.',
       steps: [
         {
           focus: 'reference',
           label: 'The geometric model',
           description:
-            'Measure the perpendicular height, multiply by the base, and take half. A sideways shift changes shape and boundary length while preserving area at the same height.'
+            'At a fixed base and height, sliding the top corner keeps the area the same. The perimeter can change. Equal shifts to opposite sides give matching perimeters.'
         },
         {
           focus: 'input',
           label: 'Set the anchor line and perpendicular height',
           description:
-            'Cyan marks the anchored base. Green marks the perpendicular height, which is different from either sloping edge.'
+            'The green height meets the line through the cyan base at a right angle. When the top anchor sits directly above a base endpoint, the height runs along that side.'
         },
         {
           focus: 'intermediate',
@@ -828,7 +839,7 @@
           focus: 'output',
           label: 'Measure the covered floor area',
           description:
-            'Half the base-height rectangle has the same area as this triangle. The gold region changes shape as the corner slides, while the area reading stays fixed at a fixed height.'
+            'Half the base-height rectangle has the same area as this triangle. The gold region changes shape as the corner slides, while the area stays the same if the base and height are fixed.'
         }
       ]
     },
@@ -906,13 +917,13 @@
       variableLabel: 'Semimajor axis a',
       unit: 'm',
       effectLabel:
-        'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.',
+        'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.',
       steps: [
         {
           focus: 'reference',
           label: 'The geometric model',
           description:
-            'Use the fixed total distance to find the shorter half-axis, then multiply the two half-axes and pi for enclosed area. The moving marker changes each focus distance while preserving their sum.'
+            'At a fixed focus spacing, a longer string increases both half-axes and the garden area. Moving the marker alone keeps the total distance unchanged.'
         },
         {
           focus: 'input',
@@ -930,7 +941,7 @@
           focus: 'output',
           label: 'Check the distance sum and enclosed area',
           description:
-            'The colored strings share the fixed total 2 a. Moving the point changes each part, while the gold region has areaπab. Focus spacing reshapes that region without changing its semimajor axis.'
+            'Changing a sets a new total string length 2a. At each setting, moving the marker keeps that sum fixed. The garden covers πab square metres.'
         }
       ]
     }

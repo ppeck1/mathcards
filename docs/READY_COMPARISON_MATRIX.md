@@ -3,6 +3,9 @@
 Date: 2026-12-01. Mathcards parent: `890cdbea`.
 Portfolio parent: `714459f` in `ppeck1/ppeck1.github.io`.
 
+Next local checkpoint: [experiment and interaction consolidation](CONSOLIDATION_MATRIX.md).
+The measurements below retain their original artifact and review scope.
+
 This is a 0.34.0 presentation follow-up. The 367 cards, mathematical models,
 global defaults, 1,839 examples, 3,613 reference entries and portable data schemas
 are unchanged. Earlier release and state receipts retain their own artifact hashes.

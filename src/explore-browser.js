@@ -35,15 +35,24 @@
     );
   }
   function stateFromPath(path = []) {
+    if (Array.isArray(path) && path.length === 1 && path[0] === 'paths')
+      return { ...stateFromPath(), pathsOpen: true };
     if (!Array.isArray(path) || path[0] !== 'browse')
       return { mode: 'overview', sectionId: 'all', topicId: null, query: '', limit: pageSize };
     try {
       const parts = path.map(part => decodeURIComponent(String(part)));
       let cursor = 2,
         topicId = null,
+        kind = null,
         limit = pageSize;
-      if (parts[cursor] && parts[cursor] !== 'page' && parts[cursor] !== 'search')
+      if (parts[cursor] && !['page', 'search', 'type'].includes(parts[cursor]))
         topicId = parts[cursor++];
+      if (parts[cursor] === 'type') {
+        kind = ['interactive', 'guided', 'challenges'].includes(parts[cursor + 1])
+          ? parts[cursor + 1]
+          : null;
+        cursor += 2;
+      }
       if (parts[cursor] === 'page') {
         const count = parts[cursor + 1];
         if (/^[1-9]\d{0,3}$/.test(count || '') && Number(count) <= 1000)
@@ -62,6 +71,7 @@
         mode: 'list',
         sectionId: parts[1] || 'all',
         topicId,
+        ...(kind ? { kind } : {}),
         query,
         limit
       };
@@ -75,6 +85,7 @@
       'browse',
       state.sectionId || 'all',
       ...(state.topicId ? [state.topicId] : []),
+      ...(['interactive', 'guided', 'challenges'].includes(state.kind) ? ['type', state.kind] : []),
       ...(Number.isFinite(state.limit) && state.limit > pageSize
         ? ['page', String(Math.ceil(state.limit / pageSize))]
         : []),
@@ -82,9 +93,10 @@
     ];
   }
   function normalize(collection, input = {}) {
+    input = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
     const scope = collection.normalize(input);
     const query = String(input.query || '').slice(0, 160),
-      mode = input.mode === 'list' || query.trim() ? 'list' : 'overview',
+      mode = input.mode === 'list' || query.trim() || scope.kind ? 'list' : 'overview',
       lastPageLimit = Math.max(pageSize, Math.ceil(collection.total / pageSize) * pageSize),
       requestedLimit = Number.isFinite(input.limit)
         ? Math.max(pageSize, Math.ceil(input.limit / pageSize) * pageSize)
@@ -93,6 +105,7 @@
       ...(mode === 'overview' ? { sectionId: 'all', topicId: null } : scope),
       mode,
       query,
+      ...(mode === 'overview' && input.pathsOpen === true ? { pathsOpen: true } : {}),
       limit:
         requestedLimit > lastPageLimit
           ? pageSize
@@ -145,13 +158,54 @@
       : 'Showing ' + visible.length + ' of ' + selection.total + ' matching ideas';
     return { selection, visible, title, description, count, overview };
   }
+  function pathLink(step, prefix = '') {
+    const href = /^#card\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(step.href || '') ? step.href : '#explore';
+    return (
+      '<a data-explore-path-link href="' + esc(href) + '">' + prefix + esc(step.title) + '</a>'
+    );
+  }
+  function pathMarkup(path) {
+    const [first, ...rest] = path.steps;
+    if (!first) return '';
+    const more = rest.length
+      ? '<details><summary>Next ' +
+        rest.length +
+        ' lessons</summary><ol start="2">' +
+        rest.map(step => '<li>' + pathLink(step) + '</li>').join('') +
+        '</ol></details>'
+      : '';
+    return (
+      '<article class="learning-path"><h3>' +
+      esc(path.title) +
+      '</h3><p class="learning-path-question">' +
+      esc(path.question) +
+      '</p>' +
+      pathLink(first, 'Start: ') +
+      more +
+      '</article>'
+    );
+  }
+  function learningPathsMarkup(learningPaths, open = false) {
+    if (!Array.isArray(learningPaths?.paths) || !learningPaths.paths.length) return '';
+    return (
+      '<details class="explore-learning-paths" data-explore-paths' +
+      (open ? ' open' : '') +
+      '><summary>Choose a learning path</summary><h2 class="sr-only">Suggested learning paths</h2><p>Pick a question that interests you. Try the first lesson or see what comes next.</p><div class="learning-path-grid">' +
+      learningPaths.paths.map(pathMarkup).join('') +
+      '</div></details>'
+    );
+  }
   function scopeText(collection, state) {
     const section = collection.getSection(state.sectionId),
       topic = section?.topics.find(item => item.id === state.topicId);
     return {
-      description: section
-        ? section.title + (topic ? ' · ' + topic.title : '')
-        : 'Across the whole atlas',
+      description:
+        (section ? section.title + (topic ? ' · ' + topic.title : '') : 'Across the whole atlas') +
+        ({
+          interactive: ' · Interactive models',
+          guided: ' · Worked guides',
+          challenges: ' · Prediction challenges'
+        }[state.kind] || ''),
       placeholder:
         'Search ' + (topic?.title || section?.title || 'all ' + collection.total + ' ideas') + '…'
     };
@@ -159,7 +213,8 @@
   function content(collection, state, options, view = results(collection, state, options)) {
     const { selection, visible, overview } = view;
     const scope = overview
-      ? '<div class="explore-directory-head"><div><p class="eyebrow">Browse by field</p><h2 id="explore-directory-title" tabindex="-1">Find your corner of the atlas.</h2><p>Choose a section, then narrow it down to a smaller collection.</p></div><button type="button" class="button secondary" data-explore-section="all">Browse all ' +
+      ? learningPathsMarkup(options.learningPaths, state.pathsOpen) +
+        '<div class="explore-directory-head"><div><p class="eyebrow">Browse by field</p><h2 id="explore-directory-title" tabindex="-1">Find your corner of the atlas.</h2><p>Choose a section, then narrow it down to a smaller collection.</p></div><button type="button" class="button secondary" data-explore-section="all">Browse all ' +
         collection.total +
         ' ideas →</button></div>' +
         directory(collection)
@@ -226,6 +281,9 @@
           (state.query ? 'Search all ideas' : 'Browse all ideas') +
           '</button>'
         : '') +
+      (options.learningPaths?.paths?.length
+        ? '<a class="button secondary" href="#explore/paths">Choose a learning path</a>'
+        : '') +
       '</div>';
     const cards = visible.length
       ? '<div class="cards" id="cards">' + visible.map(options.renderCard).join('') + '</div>'
@@ -267,6 +325,7 @@
   function markup({
     collection,
     initialState = {},
+    learningPaths = null,
     search = () => [],
     renderCard = card =>
       '<a data-explore-card="' +
@@ -278,7 +337,7 @@
       '</a>'
   }) {
     const state = normalize(collection, initialState);
-    return shell(collection, state, { search, renderCard });
+    return shell(collection, state, { search, renderCard, learningPaths });
   }
   function shell(collection, state, rendering, view = results(collection, state, rendering)) {
     const scope = scopeText(collection, state);
@@ -289,7 +348,26 @@
       esc(state.query) +
       '" aria-describedby="explore-search-scope" aria-controls="explore-results"><button type="button" class="explore-results-jump" data-explore-action="results" aria-controls="explore-results">Jump to results <span aria-hidden="true">↓</span></button><span id="explore-search-scope" data-explore-search-scope>' +
       esc(scope.description) +
-      '</span></div></div><p class="sr-only" data-explore-status role="status" aria-live="polite" aria-atomic="true"></p><div data-explore-content>' +
+      '</span><label class="explore-kind-label">Lesson experience<select data-explore-kind aria-label="Lesson experience"><option value="all">All lessons</option>' +
+      [
+        ['interactive', 'Interactive models'],
+        ['guided', 'Worked guides'],
+        ['challenges', 'Prediction challenges']
+      ]
+        .map(
+          ([id, label]) =>
+            '<option value="' +
+            id +
+            '"' +
+            (state.kind === id ? ' selected' : '') +
+            '>' +
+            label +
+            ' · ' +
+            (collection.capabilityCounts?.[id] || 0) +
+            '</option>'
+        )
+        .join('') +
+      '</select></label></div></div><p class="sr-only" data-explore-status role="status" aria-live="polite" aria-atomic="true"></p><div data-explore-content>' +
       content(collection, state, rendering, view) +
       '</div></section>'
     );
@@ -309,7 +387,8 @@
           esc(card.slug) +
           '">' +
           esc(card.title) +
-          '</a>')
+          '</a>'),
+      learningPaths: options.learningPaths || null
     };
     let view = results(collection, state, rendering);
     host.innerHTML = shell(collection, state, rendering, view);
@@ -317,6 +396,7 @@
       body = host.querySelector('[data-explore-content]'),
       status = host.querySelector('[data-explore-status]'),
       scope = host.querySelector('[data-explore-search-scope]');
+    const kindSelect = host.querySelector('[data-explore-kind]');
     const timers = options.announcements || globalThis,
       schedule = timers.setTimeout.bind(timers),
       unschedule = timers.clearTimeout.bind(timers);
@@ -350,6 +430,11 @@
     function paint({ focus = false, previousCount = null, kind } = {}) {
       if (!alive) return;
       state = normalize(collection, state);
+      if (state.query.trim() && options.waitForIndex?.(body, () => paint({ focus, kind }), query)) {
+        cancelAnnouncement();
+        writeAnnouncement('');
+        return;
+      }
       view = results(collection, state, rendering);
       body.innerHTML = content(collection, state, rendering, view);
       announce(view.count + '. ' + view.title, kind);
@@ -357,6 +442,7 @@
       scope.textContent = scopeDescription.description;
       query.placeholder = scopeDescription.placeholder;
       if (query.value !== state.query) query.value = state.query;
+      if (kindSelect.value !== (state.kind || 'all')) kindSelect.value = state.kind || 'all';
       options.onNavigate?.(pathForState(state), { ...state }, { kind });
       if (previousCount !== null)
         body.querySelectorAll('.card-tile')[previousCount]?.querySelector('a')?.focus();
@@ -369,6 +455,28 @@
       }
     }
     function click(event) {
+      if (!alive) return;
+      const pathLink = event.target.closest('[data-explore-path-link]');
+      if (pathLink && host.contains(pathLink)) {
+        const target = pathLink.getAttribute('target');
+        if (
+          state.mode !== 'overview' ||
+          event.defaultPrevented ||
+          (event.button !== undefined && event.button !== 0) ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey ||
+          pathLink.hasAttribute('download') ||
+          (target && target.toLowerCase() !== '_self')
+        )
+          return;
+        // Native details toggle events may arrive after the link's hash change.
+        // Save its live presentation before allowing ordinary link navigation.
+        const disclosure = pathLink.closest('[data-explore-paths]');
+        if (disclosure) rememberPaths(disclosure.open);
+        return;
+      }
       const target = event.target.closest(
         '[data-explore-section], [data-explore-topic], [data-explore-action]'
       );
@@ -414,6 +522,11 @@
       paint({ kind: 'search' });
     }
     function change(event) {
+      if (event.target.matches('[data-explore-kind]') && alive) {
+        state = { ...state, mode: 'list', kind: event.target.value, limit: pageSize };
+        paint({ kind: 'kind' });
+        return;
+      }
       if (!event.target.matches('[data-explore-select]') || !alive) return;
       state = {
         ...state,
@@ -424,9 +537,21 @@
       };
       paint({ focus: true, kind: 'section' });
     }
+    function rememberPaths(open) {
+      if (!!state.pathsOpen === !!open) return;
+      const { pathsOpen, ...base } = state;
+      state = open ? { ...base, pathsOpen: true } : base;
+      options.onNavigate?.(pathForState(state), { ...state }, { kind: 'paths' });
+    }
+    function toggle(event) {
+      if (!alive || state.mode !== 'overview' || !event.target.matches('[data-explore-paths]'))
+        return;
+      rememberPaths(event.target.open);
+    }
     host.addEventListener('click', click);
     host.addEventListener('input', input);
     host.addEventListener('change', change);
+    host.addEventListener('toggle', toggle, true);
     return {
       getState: () => ({ ...state }),
       focusCard(slug, { scroll = true } = {}) {
@@ -446,6 +571,7 @@
         host.removeEventListener('click', click);
         host.removeEventListener('input', input);
         host.removeEventListener('change', change);
+        host.removeEventListener('toggle', toggle, true);
       }
     };
   }

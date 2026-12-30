@@ -180,10 +180,10 @@
       "question": "A shared location",
       "setting": "A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied.",
       "assumptions": [
-        "Use exactly the stated case givens: Same entries; harbor cue (1,0,0)."
+        "Use exactly the stated case givens: In harbor, rain, music order, A = (1, 1, 0) and B = (1, 0, 1). The harbor cue is (1, 0, 0)."
       ],
       "inputs": {
-        "description": "Same entries; harbor cue (1,0,0)."
+        "description": "In harbor, rain, music order, A = (1, 1, 0) and B = (1, 0, 1). The harbor cue is (1, 0, 0)."
       },
       "steps": [
         {
@@ -225,10 +225,10 @@
       "question": "An absent cue",
       "setting": "A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied.",
       "assumptions": [
-        "Use exactly the stated case givens: Same entries; cue (0,0,0)."
+        "Use exactly the stated case givens: Score the empty cue (0, 0, 0) against entries A = (1, 1, 0) and B = (1, 0, 1)."
       ],
       "inputs": {
-        "description": "Same entries; cue (0,0,0)."
+        "description": "Score the empty cue (0, 0, 0) against entries A = (1, 1, 0) and B = (1, 0, 1)."
       },
       "steps": [
         {
@@ -270,10 +270,10 @@
       "question": "Context narrows candidates",
       "setting": "A toy travel journal represents an episode with three tags: harbor, rain, and music. Compare two entries and see when a partial cue selects one entry or leaves them tied.",
       "assumptions": [
-        "Use exactly the stated case givens: Candidate list is A and B; require both harbor and rain."
+        "Use exactly the stated case givens: Entry A has harbor and rain. Entry B has harbor and music. Require both harbor and rain."
       ],
       "inputs": {
-        "description": "Candidate list is A and B; require both harbor and rain."
+        "description": "Entry A has harbor and rain. Entry B has harbor and music. Require both harbor and rain."
       },
       "steps": [
         {

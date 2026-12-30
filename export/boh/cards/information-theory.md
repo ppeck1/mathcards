@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:information-theory", "id": "math:concept:information-theory", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:information-theory", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ad228c9f7cf6b9c543e0a650e20b33394e862265c018a0adfc59882a9b8bc51c"}, "purpose": "How much does a received signal tell us about the source?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ad228c9f7cf6b9c543e0a650e20b33394e862265c018a0adfc59882a9b8bc51c", "status": "draft", "title": "Information theory", "topics": ["mathematics", "information", "information theory"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:information-theory", "id": "math:concept:information-theory", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:information-theory", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "088cf1f332bfa96a2e3d34f6f032fa6edbce64efa0a7303630ce7a15f0b4c2b8"}, "purpose": "How much does a received signal tell us about the source?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "088cf1f332bfa96a2e3d34f6f032fa6edbce64efa0a7303630ce7a15f0b4c2b8", "status": "draft", "title": "Information theory", "topics": ["mathematics", "information", "information theory"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Information theory
@@ -203,9 +203,9 @@ Information theory supplies mathematical models of sources, signals, uncertainty
   - question: A noiseless status
   - setting: A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.
   - assumptions:
-    - Use exactly the stated case givens: The receiver sees exactly the sent bit.
+    - Use exactly the stated case givens: The source sends a fair bit. The receiver sees that bit exactly.
   - inputs:
-    - description: The receiver sees exactly the sent bit.
+    - description: The source sends a fair bit. The receiver sees that bit exactly.
   - steps:
     - Item:
       - index: 1
@@ -239,9 +239,9 @@ Information theory supplies mathematical models of sources, signals, uncertainty
   - question: A constant output
   - setting: A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.
   - assumptions:
-    - Use exactly the stated case givens: The receiver always sees zero, whatever was sent.
+    - Use exactly the stated case givens: The source sends a fair bit. The receiver always sees zero.
   - inputs:
-    - description: The receiver always sees zero, whatever was sent.
+    - description: The source sends a fair bit. The receiver always sees zero.
   - steps:
     - Item:
       - index: 1
@@ -275,9 +275,9 @@ Information theory supplies mathematical models of sources, signals, uncertainty
   - question: A fully random replacement
   - setting: A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.
   - assumptions:
-    - Use exactly the stated case givens: Output is an independent fair bit.
+    - Use exactly the stated case givens: The source sends a fair bit. The receiver sees an independent fair bit.
   - inputs:
-    - description: Output is an independent fair bit.
+    - description: The source sends a fair bit. The receiver sees an independent fair bit.
   - steps:
     - Item:
       - index: 1
@@ -311,9 +311,9 @@ Information theory supplies mathematical models of sources, signals, uncertainty
   - question: Always invert the bit
   - setting: A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.
   - assumptions:
-    - Use exactly the stated case givens: Y=1−X, and the receiver knows this rule.
+    - Use exactly the stated case givens: A fair bit X is always inverted so Y = 1 − X. The receiver knows this rule.
   - inputs:
-    - description: Y=1−X, and the receiver knows this rule.
+    - description: A fair bit X is always inverted so Y = 1 − X. The receiver knows this rule.
   - steps:
     - Item:
       - index: 1
@@ -347,9 +347,9 @@ Information theory supplies mathematical models of sources, signals, uncertainty
   - question: An explicit erasure
   - setting: A workshop transmits one equally likely door status, zero or one. Follow its source uncertainty through a declared channel and compare the receiver’s remaining uncertainty.
   - assumptions:
-    - Use exactly the stated case givens: Independently erase with probability0.25; otherwise deliver X exactly; the erasure is visibly marked.
+    - Use exactly the stated case givens: A fair bit X is erased independently with probability 0.25. The receiver sees either an erasure mark or the exact bit.
   - inputs:
-    - description: Independently erase with probability0.25; otherwise deliver X exactly; the erasure is visibly marked.
+    - description: A fair bit X is erased independently with probability 0.25. The receiver sees either an erasure mark or the exact bit.
   - steps:
     - Item:
       - index: 1

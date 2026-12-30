@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.",
+    "setting": "A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.",
     "formal_latex": "\\hat x=wz+(1-w)p,\\qquad u=K\\cdot(r-\\hat x)",
     "signature": {
       "\\hat x": "estimated position",
@@ -163,7 +163,7 @@
       "title": "Equal weighting",
       "role": "original_guided_example",
       "question": "Equal weighting",
-      "setting": "A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.",
+      "setting": "A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.",
       "assumptions": [
         "Use exactly the stated case givens: p=6,z=8,w=0.5,r=10,K=1."
       ],
@@ -183,12 +183,12 @@
         }
       ],
       "result": {
-        "conclusion": "Correction3."
+        "conclusion": "Correction 3."
       },
       "interpretation": "The controller acts on the integrated estimate.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Correction3."
+        "expected": "Correction 3."
       },
       "limits": "This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.",
       "preset": null,
@@ -208,12 +208,12 @@
       "title": "Trust only the measurement",
       "role": "original_guided_example",
       "question": "Trust only the measurement",
-      "setting": "A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.",
+      "setting": "A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.",
       "assumptions": [
-        "Use exactly the stated case givens: Same values but w=1."
+        "Use exactly the stated case givens: Prediction p = 6, measurement z = 8, target r = 10 and gain K = 1. Give the measurement weight w = 1."
       ],
       "inputs": {
-        "description": "Same values but w=1."
+        "description": "Prediction p = 6, measurement z = 8, target r = 10 and gain K = 1. Give the measurement weight w = 1."
       },
       "steps": [
         {
@@ -228,12 +228,12 @@
         }
       ],
       "result": {
-        "conclusion": "Correction2."
+        "conclusion": "Correction 2."
       },
       "interpretation": "Changing the weight changes the action without changing either input.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Correction2."
+        "expected": "Correction 2."
       },
       "limits": "This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.",
       "preset": null,
@@ -253,12 +253,12 @@
       "title": "Trust only prediction",
       "role": "original_guided_example",
       "question": "Trust only prediction",
-      "setting": "A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.",
+      "setting": "A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.",
       "assumptions": [
-        "Use exactly the stated case givens: Same values but w=0."
+        "Use exactly the stated case givens: Prediction p = 6, measurement z = 8, target r = 10 and gain K = 1. Give the measurement weight w = 0."
       ],
       "inputs": {
-        "description": "Same values but w=0."
+        "description": "Prediction p = 6, measurement z = 8, target r = 10 and gain K = 1. Give the measurement weight w = 0."
       },
       "steps": [
         {
@@ -273,12 +273,12 @@
         }
       ],
       "result": {
-        "conclusion": "Correction4."
+        "conclusion": "Correction 4."
       },
       "interpretation": "Ignoring a sensor is a model choice, not an automatically correct strategy.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Correction4."
+        "expected": "Correction 4."
       },
       "limits": "This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.",
       "preset": null,
@@ -298,7 +298,7 @@
       "title": "Change control gain",
       "role": "original_guided_example",
       "question": "Change control gain",
-      "setting": "A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.",
+      "setting": "A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.",
       "assumptions": [
         "Use exactly the stated case givens: p=6,z=8,w=0.5,r=10; K=2."
       ],
@@ -318,12 +318,12 @@
         }
       ],
       "result": {
-        "conclusion": "Correction6."
+        "conclusion": "Correction 6."
       },
       "interpretation": "Estimator weights and controller gains have different roles.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Correction6."
+        "expected": "Correction 6."
       },
       "limits": "This single-step arithmetic does not establish closed-loop stability or a biological integration law. The toy command is not a prescription for human movement or a safe robot controller.",
       "preset": null,
@@ -343,7 +343,7 @@
       "title": "A biased sensor",
       "role": "original_guided_example",
       "question": "A biased sensor",
-      "setting": "A toy reaching indicator predicts position6 and senses position8 while aiming for10. Move the sensory weight and follow the estimate into the remaining error and control arrow.",
+      "setting": "A reaching model predicts position 6 and senses position 8 on the way to a target at 10. Compare the remaining error when the model trusts the prediction, the measurement or a blend of both.",
       "assumptions": [
         "Use exactly the stated case givens: p=6,z=10,w=0.5,r=10,K=1; true position declared6."
       ],

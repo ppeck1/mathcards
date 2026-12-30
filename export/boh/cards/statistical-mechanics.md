@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:statistical-mechanics", "id": "math:concept:statistical-mechanics", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:statistical-mechanics", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "2495636490db112cf0750ee915c47d3ab1fe8e45d23df16e2310694231f61f64"}, "purpose": "How do microscopic energy choices produce an average thermal energy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "2495636490db112cf0750ee915c47d3ab1fe8e45d23df16e2310694231f61f64", "status": "draft", "title": "Statistical mechanics", "topics": ["mathematics", "physics", "statistical mechanics"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:statistical-mechanics", "id": "math:concept:statistical-mechanics", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:statistical-mechanics", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "462488e7fdb6c9500d1dd5afe26825f80eec7cdba431d6aa433287d27b8219a4"}, "purpose": "How do microscopic energy choices produce an average thermal energy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "462488e7fdb6c9500d1dd5afe26825f80eec7cdba431d6aa433287d27b8219a4", "status": "draft", "title": "Statistical mechanics", "topics": ["mathematics", "physics", "statistical mechanics"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Statistical mechanics
@@ -222,7 +222,7 @@ Statistical mechanics connects a declared microscopic state model with macroscop
       - reason: Normalize the excited weight and compute energy relative to ε.
   - result:
     - conclusion: Excited-state probability ≈0.5; U≈0.5ε.
-  - interpretation: The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.
+  - interpretation: Both levels are equally likely in this limit. The mean energy is halfway between 0 and ε.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
     - expected: Excited-state probability ≈0.5; U≈0.5ε.
@@ -258,7 +258,7 @@ Statistical mechanics connects a declared microscopic state model with macroscop
       - reason: Normalize the excited weight and compute energy relative to ε.
   - result:
     - conclusion: Excited-state probability ≈0.377541; U≈0.377541ε.
-  - interpretation: The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.
+  - interpretation: The upper level is occupied about 38% of the time in this model. Its energy ε contributes that fraction of ε to the mean.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
     - expected: Excited-state probability ≈0.377541; U≈0.377541ε.
@@ -294,7 +294,7 @@ Statistical mechanics connects a declared microscopic state model with macroscop
       - reason: Normalize the excited weight and compute energy relative to ε.
   - result:
     - conclusion: Excited-state probability ≈0.268941; U≈0.268941ε.
-  - interpretation: The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.
+  - interpretation: Increasing the ratio from 0.5 to 1 makes the upper level less likely, lowering the mean energy from about 0.378ε to 0.269ε.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
     - expected: Excited-state probability ≈0.268941; U≈0.268941ε.
@@ -585,13 +585,13 @@ Statistical mechanics connects a declared microscopic state model with macroscop
 
 - Item:
   - context: Thermal energy ratio βε=0
-  - mapping: The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.
+  - mapping: Both levels are equally likely in this limit. The mean energy is halfway between 0 and ε.
   - limitations: The toy microscopic spectrum is not a real-material model. Shannon entropy is dimensionless or measured in information units, whereas thermodynamic entropy includes a physical entropy scale.
   - evidence kind: constructed_example
   - example ref: math:example:statistical-mechanics:case-1
 - Item:
   - context: Thermal energy ratio βε=0.5
-  - mapping: The result is a thermal probability in this two-state model. Thermodynamic entropy would carry kB and physical units; a probability by itself is not an entropy.
+  - mapping: The upper level is occupied about 38% of the time in this model. Its energy ε contributes that fraction of ε to the mean.
   - limitations: The toy microscopic spectrum is not a real-material model. Shannon entropy is dimensionless or measured in information units, whereas thermodynamic entropy includes a physical entropy scale.
   - evidence kind: constructed_example
   - example ref: math:example:statistical-mechanics:case-2

@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:ideal-solutions", "id": "math:concept:ideal-solutions", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:ideal-solutions", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ab598b089f3363841cbcc7c3cf5793b1e67d4d880ecda579f6912ed9d9322316"}, "purpose": "What makes an ideal mixture favor mixing?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ab598b089f3363841cbcc7c3cf5793b1e67d4d880ecda579f6912ed9d9322316", "status": "draft", "title": "Ideal solutions", "topics": ["mathematics", "thermodynamics", "ideal solutions"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:ideal-solutions", "id": "math:concept:ideal-solutions", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:ideal-solutions", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "910805abe01aecbc43040d544c99c18690ccfe8d941b4809a54de0b8ecb6ca5c"}, "purpose": "What makes an ideal mixture favor mixing?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "910805abe01aecbc43040d544c99c18690ccfe8d941b4809a54de0b8ecb6ca5c", "status": "draft", "title": "Ideal solutions", "topics": ["mathematics", "thermodynamics", "ideal solutions"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Ideal solutions
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:ideal-solutions; revision 0.1.0-draft. Setting: Two hypothetical liquids form a one-mole ideal solution. The composition bar feeds the logarithmic mixing terms, whose sum becomes the free-energy change. Expression: $\mu_i=\mu_i^*+RT\ln x_i,\qquad \Delta G_{\mathrm{mix}}=nRT\sum_i x_i\ln x_i$. Conditions required for a defined value (a case may test their violation): One homogeneous ideal solution with consistent pure-component standard states. Positive fractions for individual chemical-potential logarithms; mixing energy uses the continuous 0 ln 0 limit at pure endpoints. No material identity or real mixture ideality is claimed. Scope: Real solutions can exhibit nonzero enthalpy of mixing and nonideal activities. Pure-endpoint component chemical potentials are not evaluated by taking ln 0 as a finite value.
+Definition unit math:concept:ideal-solutions; revision 0.1.0-draft. Setting: Two liquids can stay separate or form an ideal solution. Compare the free energy of mixing at different compositions, including a pure liquid and an equal mixture. Expression: $\mu_i=\mu_i^*+RT\ln x_i,\qquad \Delta G_{\mathrm{mix}}=nRT\sum_i x_i\ln x_i$. Conditions required for a defined value (a case may test their violation): One homogeneous ideal solution with consistent pure-component standard states. Positive fractions for individual chemical-potential logarithms; mixing energy uses the continuous 0 ln 0 limit at pure endpoints. No material identity or real mixture ideality is claimed. Scope: Real solutions can exhibit nonzero enthalpy of mixing and nonideal activities. Pure-endpoint component chemical potentials are not evaluated by taking ln 0 as a finite value.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ An ideal solution assigns each component activity equal to its mole fraction und
 
 ## Definition
 
-- setting: Two hypothetical liquids form a one-mole ideal solution. The composition bar feeds the logarithmic mixing terms, whose sum becomes the free-energy change.
+- setting: Two liquids can stay separate or form an ideal solution. Compare the free energy of mixing at different compositions, including a pure liquid and an equal mixture.
 - formal latex: \mu_i=\mu_i^*+RT\ln x_i,\qquad \Delta G_{\mathrm{mix}}=nRT\sum_i x_i\ln x_i
 - signature:
   - \mu i: component chemical potential
@@ -196,7 +196,7 @@ An ideal solution assigns each component activity equal to its mole fraction und
   - title: Composition xA=0
   - role: original_guided_example
   - question: Composition xA=0
-  - setting: Two hypothetical liquids form a one-mole ideal solution. The composition bar feeds the logarithmic mixing terms, whose sum becomes the free-energy change.
+  - setting: Two liquids can stay separate or form an ideal solution. Compare the free energy of mixing at different compositions, including a pure liquid and an equal mixture.
   - assumptions:
     - Use exactly the stated case givens: One mole of a hypothetical ideal binary solution, RT=2.5 kJ/mol, xA=0; compare with separated pure components at the same T and p.
   - inputs:
@@ -232,7 +232,7 @@ An ideal solution assigns each component activity equal to its mole fraction und
   - title: Composition xA=0.25
   - role: original_guided_example
   - question: Composition xA=0.25
-  - setting: Two hypothetical liquids form a one-mole ideal solution. The composition bar feeds the logarithmic mixing terms, whose sum becomes the free-energy change.
+  - setting: Two liquids can stay separate or form an ideal solution. Compare the free energy of mixing at different compositions, including a pure liquid and an equal mixture.
   - assumptions:
     - Use exactly the stated case givens: One mole of a hypothetical ideal binary solution, RT=2.5 kJ/mol, xA=0.25; compare with separated pure components at the same T and p.
   - inputs:
@@ -268,7 +268,7 @@ An ideal solution assigns each component activity equal to its mole fraction und
   - title: Composition xA=0.5
   - role: original_guided_example
   - question: Composition xA=0.5
-  - setting: Two hypothetical liquids form a one-mole ideal solution. The composition bar feeds the logarithmic mixing terms, whose sum becomes the free-energy change.
+  - setting: Two liquids can stay separate or form an ideal solution. Compare the free energy of mixing at different compositions, including a pure liquid and an equal mixture.
   - assumptions:
     - Use exactly the stated case givens: One mole of a hypothetical ideal binary solution, RT=2.5 kJ/mol, xA=0.5; compare with separated pure components at the same T and p.
   - inputs:
@@ -304,7 +304,7 @@ An ideal solution assigns each component activity equal to its mole fraction und
   - title: Recover the total amount from a mixing energy
   - role: original_guided_example
   - question: Recover the total amount from a mixing energy
-  - setting: Two hypothetical liquids form a one-mole ideal solution. The composition bar feeds the logarithmic mixing terms, whose sum becomes the free-energy change.
+  - setting: Two liquids can stay separate or form an ideal solution. Compare the free energy of mixing at different compositions, including a pure liquid and an equal mixture.
   - assumptions:
     - Use exactly the stated case givens: Ideal equimolar binary mixture at RT=2.5 kJ/mol has supplied ΔGmix=−5 ln 2 kJ.
   - inputs:
@@ -340,7 +340,7 @@ An ideal solution assigns each component activity equal to its mole fraction und
   - title: An absent component and a finite mixing limit
   - role: original_guided_example
   - question: An absent component and a finite mixing limit
-  - setting: Two hypothetical liquids form a one-mole ideal solution. The composition bar feeds the logarithmic mixing terms, whose sum becomes the free-energy change.
+  - setting: Two liquids can stay separate or form an ideal solution. Compare the free energy of mixing at different compositions, including a pure liquid and an equal mixture.
   - assumptions:
     - Use exactly the stated case givens: Approach a pure A endpoint, xB→0⁺, with ideal component expression μB=μB*+RT ln xB.
   - inputs:

@@ -98,7 +98,7 @@
       `<svg x="${n(mini.x + padding)}" y="${n(mini.y + padding)}" width="${n(mini.width - padding * 2)}" height="${n(mini.height - padding * 2)}" viewBox="${n(box.x)} ${n(box.y)} ${n(box.width)} ${n(box.height)}" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-hidden="true">` +
       `<defs><clipPath id="${id}-clip"><rect x="${n(box.x)}" y="${n(box.y)}" width="${n(box.width)}" height="${n(box.height)}"/></clipPath></defs>` +
       `<g clip-path="url(#${id}-clip)">${String(markup ?? '')}<rect data-role="fractal-camera-window" x="${n(source.x)}" y="${n(source.y)}" width="${n(source.width)}" height="${n(source.height)}" fill="#f5cf78" fill-opacity=".12" stroke="#f5cf78" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g></svg>` +
-      `<text x="${n(mini.x + mini.width / 2)}" y="${n(mini.y + mini.height + 19)}" fill="#98afbd" font-size="10" text-anchor="middle">Whole outline · gold = current view</text></g>`;
+      (settings.stacked ? '' : `<text x="${n(mini.x + mini.width / 2)}" y="${n(mini.y + mini.height + 19)}" fill="#98afbd" font-size="10" text-anchor="middle">Whole outline · gold = current view</text>`) + '</g>';
   }
 
   // Once geometry is mounted, move just the camera and its locator. Rebuilding
@@ -150,7 +150,8 @@
     const description = 'Three windows show parts of the same finite Koch drawing at equal viewing width. ' + regions.map(region => `Edge length ${fractions[region.level]}: ${region.detailLabel.toLowerCase()}.`).join(' ') + ' Magnification does not add refinement or change perimeter.';
     const windows = regions.map(region => {
       const { level, panelX, clipBox } = region, clipId = id + '-' + level;
-      return `<g data-role="fractal-motif-window" data-motif-level="${level}" data-source-scale="${n(region.sourceRegion.scale)}" role="group" aria-label="${attr(names[level] + ', length ' + fractions[level] + '. ' + region.detailLabel)}">` +
+      const position = settings.stacked ? ` transform="translate(${8-panelX} ${level*156})"` : '';
+      return `<g data-role="fractal-motif-window" data-motif-level="${level}" data-source-scale="${n(region.sourceRegion.scale)}"${position} role="group" aria-label="${attr(names[level] + ', length ' + fractions[level] + '. ' + region.detailLabel)}">` +
         `<rect x="${panelX}" y="8" width="232" height="144" rx="9" fill="#142735" stroke="#45616f"/>` +
         `<text x="${panelX + 14}" y="29" fill="#e0eae9" font-size="12">${names[level]}</text>` +
         `<text x="${panelX + 218}" y="29" fill="#96e0e9" font-size="12" text-anchor="end">${fractions[level]}</text>` +
@@ -158,7 +159,8 @@
         `<g clip-path="url(#${clipId})" aria-hidden="true"><g data-role="fractal-motif-camera" transform="${region.transform}">${String(markup ?? '')}</g></g>` +
         `<text x="${panelX + 116}" y="137" fill="#acc1c5" font-size="11" text-anchor="middle">${attr(region.detailLabel)}</text></g>`;
     }).join('');
-    return `<svg class="fractal-motif-comparison" data-role="fractal-motif-comparison" viewBox="0 0 760 160" role="group" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">The same Koch edge at three scales</title><desc id="${id}-description">${attr(description)}</desc><g font-family="Inter,system-ui,sans-serif">${windows}</g></svg>`;
+    const bounds = settings.stacked ? '248 472' : '760 160';
+    return `<svg class="fractal-motif-comparison" data-role="fractal-motif-comparison" viewBox="0 0 ${bounds}" role="group" aria-labelledby="${id}-title ${id}-description" xmlns="http://www.w3.org/2000/svg"><title id="${id}-title">The same Koch edge at three scales</title><desc id="${id}-description">${attr(description)}</desc><g font-family="Inter,system-ui,sans-serif">${windows}</g></svg>`;
   }
 
   return Object.freeze({ MAX_ZOOM, MAX_LEVEL, DEFAULT_BOX, DEFAULT_GEOMETRY, DEFAULT_MINI_BOX, normalize, selfSimilarRegion, viewport, project, wrap, minimap, paint, comparisonRegions, comparison });

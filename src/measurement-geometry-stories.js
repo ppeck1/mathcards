@@ -19,6 +19,8 @@
   const data = {
     'euclidean-distance': {
       question: 'How far apart are the two floor marks?',
+      conclusionTemplate:
+        'The marks are about {{output}} m apart. Squaring the signed coordinate differences keeps the distance the same when the endpoints swap.',
       summary:
         'Follow two locations into signed coordinate changes, then into one nonnegative diagonal length.',
       symbols: { px: 'x₁', py: 'y₁', qx: 'x₂', qy: 'y₂' },
@@ -60,6 +62,8 @@
     },
     'metric-space': {
       question: 'Which locations lie inside the chosen neighborhood?',
+      conclusionTemplate:
+        'The point is {{membership}}. Its {{metricLabel}} distance is about {{output}} m. Only distances strictly below {{radius}} m qualify.',
       summary:
         'Choose a distance rule, locate the point and compare distance strictly with the radius.',
       symbols: { x: 'x', y: 'y', radius: 'r' },
@@ -100,6 +104,8 @@
     },
     'polar-coordinate': {
       question: 'Where does the turning inspection arm place its endpoint?',
+      conclusionTemplate:
+        'At radius {{radius}} m the endpoint moves around the origin. Cosine sets its horizontal position and sine sets its vertical position. At zero radius it stays at the origin.',
       summary:
         'Follow radius and angle through cosine and sine into separate horizontal and vertical projections.',
       symbols: { radius: 'r', angle: 'θ' },
@@ -215,12 +221,14 @@
           .filter(c => c.type !== 'select')
           .map(c => ({ ...c, symbol: d.symbols[c.key] })),
         parameters: M.defaults(slug),
+        goal: { kind: 'exploration' },
         timeline: { key: s.axis, from: axis.min, to: axis.max, durationMs: 18000 },
         steps: stages.map((v, i) => ({ id: v.focus, from: i / 4, to: (i + 1) / 4, ...v })),
         calculation: d.calculation,
         assumptions: [s.limits],
         sourceRefs: ['source:measurement-geometry:' + slug],
-        conclusion: d.summary
+        conclusion: d.summary,
+        conclusionTemplate: d.conclusionTemplate
       };
     });
   const links = Object.fromEntries(

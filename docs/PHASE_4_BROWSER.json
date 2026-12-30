@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-28T15:48:12.079Z",
+  "scope": "Local isolated Chromium and synthetic notes. No user profile, actual speech, physical phone or Safari review.",
+  "browser": "159.0.8154.113",
+  "artifacts": {
+    "web": "77d42f9161755d9f7d1ca57604af0b1939dc30219c4181650446f2e957d607e2",
+    "offline": "7e41fcafccd5fc3420939ce1b4a284bf131bf02eceee3b655f768cf62dd3f261",
+    "canonical": "7d22b0880835eaf2cfe9ca5aed4600a0ad91277fc50cf1ef7f82d6618b3f70df"
+  },
+  "passed": true,
+  "checks": 55,
+  "errors": [],
+  "outside": [],
+  "failedRequests": [],
+  "continuity": {
+    "checks": [
+      "Compare carries the graph, pin and camera to A",
+      "Notebook identifies the chosen lesson and connection",
+      "The note reopens the recorded order and graph independently of later edits",
+      "Earlier lesson settings survive Notebook replay",
+      "Notebook leaves the current unsaved B intact",
+      "Resuming focuses the selected module in one playground",
+      "Resuming restores shared x, active B and the overlay preference",
+      "A paused shared input remains editable",
+      "Correcting the blank updates the peer again",
+      "Releasing shared x recovers both independent inputs",
+      "A saved workspace opens at its saved input",
+      "Resuming focuses the selected module in one playground",
+      "The unsaved pair retains its latest edit and working title",
+      "The previous pair still has a working quantity link"
+    ],
+    "runs": [
+      {
+        "width": 1365,
+        "height": 900,
+        "touchEmulation": false,
+        "passed": 14,
+        "connectionNavigation": true,
+        "documentWidth": 1365,
+        "minimumTargetHeight": 44
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "touchEmulation": true,
+        "passed": 14,
+        "connectionNavigation": true,
+        "documentWidth": 390,
+        "minimumTargetHeight": 44
+      },
+      {
+        "width": 320,
+        "height": 740,
+        "touchEmulation": true,
+        "passed": 14,
+        "connectionNavigation": true,
+        "documentWidth": 320,
+        "minimumTargetHeight": 44
+      }
+    ],
+    "errors": []
+  },
+  "alignment": {
+    "width": 320,
+    "quantitative": 175,
+    "targets": 72,
+    "explorations": 103,
+    "guides": 192,
+    "examples": 960,
+    "stages": 2880,
+    "issues": []
+  },
+  "compact": [
+    {
+      "width": 390,
+      "opened": 367,
+      "diagrams": 53,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "opened": 367,
+      "diagrams": 53,
+      "issues": []
+    },
+    {
+      "width": 375,
+      "opened": 53,
+      "diagrams": 53,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "opened": 53,
+      "diagrams": 53,
+      "issues": []
+    }
+  ],
+  "startup": {
+    "budgetMs": 1500,
+    "passed": true,
+    "trials": [
+      {
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 786.9
+      },
+      {
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 757.3
+      },
+      {
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 774.9
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 824
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 876.9
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 818.4
+      },
+      {
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 897.4
+      },
+      {
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 935.8
+      },
+      {
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 929.8
+      }
+    ]
+  }
+}

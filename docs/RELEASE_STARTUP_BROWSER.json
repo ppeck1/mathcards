@@ -1,0 +1,1325 @@
+{
+  "date": "2026-12-23T22:53:56.044Z",
+  "artifacts": {
+    "offline": {
+      "application_version": "0.34.0",
+      "atlas_presentation": "lesson-count topography; overview fits all territories",
+      "boh_documents": 2206,
+      "boh_scope": "Static metadata only. Live ingestion and retrieval unverified.",
+      "canonical_content_sha256": "62885f294ea03461db433fb2ce017e93b2a6915c7e03e3e2e86a25cee8075723",
+      "cards": 367,
+      "examples": 1839,
+      "index_sha256": "c36e46c0192b97d8d5032527317311cbdf8c0065257073dcef477b5e1de34734",
+      "offline": "All app code and content are embedded in index.html.",
+      "review_status": "Draft specimens; historical research and independent review remain incomplete.",
+      "schema_version": "0.1.0"
+    },
+    "web": {
+      "application_version": "0.34.0",
+      "assets": [
+        {
+          "bytes": 201768,
+          "kind": "style",
+          "path": "assets/styles-1caf4cd355b506f6870b1e679300acf3600b9f202f3b7aba9866996c9c3a2bce.css",
+          "sha256": "1caf4cd355b506f6870b1e679300acf3600b9f202f3b7aba9866996c9c3a2bce",
+          "sources": [
+            "styles.css",
+            "formula.css",
+            "experience.css",
+            "explore-browser.css",
+            "studio.css",
+            "duel.css",
+            "strategy.css",
+            "motion.css",
+            "life-story.css",
+            "story-stage.css",
+            "calculation-flow.css",
+            "scene-inspector.css",
+            "semantic-links.css",
+            "workspace-panel.css",
+            "workspace-library.css",
+            "notebook-view.css",
+            "card-previews.css",
+            "model-data.css",
+            "concept-atlas.css",
+            "atlas-landscape.css",
+            "atlas-explorer.css",
+            "math-index.css",
+            "atlas-search.css",
+            "subject-inventory.css"
+          ]
+        },
+        {
+          "bytes": 519175,
+          "kind": "script",
+          "path": "assets/runtime-000-3d7323ade65b6a3ac0f5c2bdfa501f6de2d80ea4128a0bdbc9524faf9c137f0b.js",
+          "sha256": "3d7323ade65b6a3ac0f5c2bdfa501f6de2d80ea4128a0bdbc9524faf9c137f0b",
+          "sources": [
+            "everyday.js",
+            "fractal-lens.js",
+            "chaos-trace.js",
+            "discovery.js",
+            "frontier.js",
+            "plot-view.js",
+            "foundations.js",
+            "linear-algebra.js",
+            "linear-workflows.js",
+            "calculus-fields.js",
+            "local-change.js",
+            "atlas-gaps.js",
+            "data-iteration.js",
+            "book-foundations.js",
+            "reasoning.js",
+            "structures.js",
+            "chance-information.js",
+            "information-links.js",
+            "computation.js"
+          ]
+        },
+        {
+          "bytes": 501718,
+          "kind": "script",
+          "path": "assets/runtime-001-cdd84d8400d9f2addd797b066ba56fbe302b033a3bc449ee6b630542d70ab471.js",
+          "sha256": "cdd84d8400d9f2addd797b066ba56fbe302b033a3bc449ee6b630542d70ab471",
+          "sources": [
+            "legacy-models.js",
+            "systems-models.js",
+            "inference-models.js",
+            "number-foundations.js",
+            "spatial-foundations.js",
+            "dynamics-extensions.js",
+            "algebra-extensions.js",
+            "algorithm-extensions.js",
+            "distribution-extensions.js",
+            "analysis-extensions.js",
+            "discrete-extensions.js",
+            "estimation-extensions.js",
+            "sampling-extensions.js",
+            "design-extensions.js",
+            "comparison-extensions.js",
+            "number-extensions.js",
+            "geometry-extensions.js",
+            "number-insights.js"
+          ]
+        },
+        {
+          "bytes": 425539,
+          "kind": "script",
+          "path": "assets/runtime-002-58be5ad401ffa6635f4c962ce1f29fe8bfff0904351c1b2fc336b75d9201a620.js",
+          "sha256": "58be5ad401ffa6635f4c962ce1f29fe8bfff0904351c1b2fc336b75d9201a620",
+          "sources": [
+            "plane-geometry.js",
+            "spatial-insights.js",
+            "neural-bridges.js",
+            "information-bridges.js",
+            "physics-bridges.js",
+            "essential-number.js",
+            "essential-space.js",
+            "essential-change.js",
+            "measurement-geometry.js",
+            "measurement-models.js",
+            "duel-visuals.js",
+            "sponge-duel.js",
+            "strategy-visuals.js",
+            "strategic-games.js",
+            "thermal-dynamics.js",
+            "neural-dynamics.js",
+            "order-structures.js",
+            "statistical-physics.js"
+          ]
+        },
+        {
+          "bytes": 860353,
+          "kind": "script",
+          "path": "assets/runtime-003-336768f0e347a0ccd991ef284cca6193452a62b1146fa23bb39aee5ac55c4f9f.js",
+          "sha256": "336768f0e347a0ccd991ef284cca6193452a62b1146fa23bb39aee5ac55c4f9f",
+          "sources": [
+            "local-completion-data.js"
+          ]
+        },
+        {
+          "bytes": 24796,
+          "kind": "script",
+          "path": "assets/runtime-004-ee19e8703ee89113cb8b41d68c84b355111287cb46dbab688ad6e9f15ae1d2b4.js",
+          "sha256": "ee19e8703ee89113cb8b41d68c84b355111287cb46dbab688ad6e9f15ae1d2b4",
+          "sources": [
+            "local-completion.js",
+            "model-registry.js",
+            "models.js"
+          ]
+        },
+        {
+          "bytes": 9868207,
+          "kind": "script",
+          "path": "assets/runtime-005-a65d9b809eda754a9e59af71086d1b7487ad922e04c6f5a8733c4a2752e1c822.js",
+          "sha256": "a65d9b809eda754a9e59af71086d1b7487ad922e04c6f5a8733c4a2752e1c822",
+          "sources": [
+            "catalog.js"
+          ]
+        },
+        {
+          "bytes": 510515,
+          "kind": "script",
+          "path": "assets/runtime-006-3bca28f00ee3f803cd919b380730a0cb1216c1a3d88c311c12acaaa6d74e9563.js",
+          "sha256": "3bca28f00ee3f803cd919b380730a0cb1216c1a3d88c311c12acaaa6d74e9563",
+          "sources": [
+            "private-storage.js",
+            "notebook.js",
+            "notebook-view.js",
+            "visuals.js",
+            "spatial.js",
+            "remaining-numeric-graphs.js",
+            "remaining-structured-graphs.js",
+            "module-graphs.js",
+            "life-stories.js",
+            "discovery-stories.js",
+            "frontier-stories.js",
+            "foundation-stories.js",
+            "linear-algebra-stories.js",
+            "linear-workflow-stories.js",
+            "calculus-field-stories.js",
+            "local-change-stories.js",
+            "atlas-gap-stories.js",
+            "data-iteration-stories.js",
+            "book-foundation-stories.js",
+            "reasoning-stories.js"
+          ]
+        },
+        {
+          "bytes": 508819,
+          "kind": "script",
+          "path": "assets/runtime-007-24626f22c57d9c449ba4a2ff2358ecdf6fa8c9dd74227df11e12d1d06903bcfd.js",
+          "sha256": "24626f22c57d9c449ba4a2ff2358ecdf6fa8c9dd74227df11e12d1d06903bcfd",
+          "sources": [
+            "structure-stories.js",
+            "chance-information-stories.js",
+            "information-link-stories.js",
+            "computation-stories.js",
+            "systems-stories.js",
+            "inference-stories.js",
+            "number-foundation-stories.js",
+            "spatial-foundation-stories.js",
+            "dynamics-extension-stories.js"
+          ]
+        },
+        {
+          "bytes": 521863,
+          "kind": "script",
+          "path": "assets/runtime-008-d30ab1a6542fef343624edf66486fb4dabfed04a74429cbda56fa29f97725bab.js",
+          "sha256": "d30ab1a6542fef343624edf66486fb4dabfed04a74429cbda56fa29f97725bab",
+          "sources": [
+            "algebra-extension-stories.js",
+            "algorithm-extension-stories.js",
+            "distribution-extension-stories.js",
+            "analysis-extension-stories.js",
+            "discrete-extension-stories.js",
+            "estimation-extension-stories.js",
+            "sampling-extension-stories.js",
+            "design-extension-stories.js",
+            "comparison-extension-stories.js",
+            "number-extension-stories.js",
+            "geometry-extension-stories.js",
+            "number-insight-stories.js",
+            "plane-geometry-stories.js",
+            "spatial-insight-stories.js",
+            "neural-bridge-stories.js",
+            "information-bridge-stories.js",
+            "physics-bridge-stories.js",
+            "essential-number-stories.js",
+            "essential-space-stories.js",
+            "essential-change-stories.js",
+            "measurement-geometry-stories.js",
+            "measurement-models-stories.js",
+            "duel-stories.js"
+          ]
+        },
+        {
+          "bytes": 482058,
+          "kind": "script",
+          "path": "assets/runtime-009-b38806c01b353a6603ec712e45cb354b898b33c992ab3c10f95c6be963204507.js",
+          "sha256": "b38806c01b353a6603ec712e45cb354b898b33c992ab3c10f95c6be963204507",
+          "sources": [
+            "strategy-stories.js",
+            "thermal-dynamics-stories.js",
+            "neural-dynamics-stories.js",
+            "order-structures-stories.js",
+            "statistical-physics-stories.js",
+            "story-library.js",
+            "core-challenges.js",
+            "geometry-challenges.js",
+            "chance-challenges.js",
+            "experiments.js",
+            "scene-input.js",
+            "motion.js",
+            "readable-values.js",
+            "scene-inspector.js",
+            "module-registry.js",
+            "semantic-links.js",
+            "continuation-metadata.js",
+            "inference-bindings.js",
+            "expansion-bindings.js",
+            "symbol-bindings.js"
+          ]
+        },
+        {
+          "bytes": 523363,
+          "kind": "script",
+          "path": "assets/runtime-010-68f3bdb5eb7e8fbde2ba490e49acf03231796dc50f210994ec65f6491d975f10.js",
+          "sha256": "68f3bdb5eb7e8fbde2ba490e49acf03231796dc50f210994ec65f6491d975f10",
+          "sources": [
+            "module-ports.js",
+            "duel-tools.js",
+            "scene-tools.js",
+            "playground-modules.js",
+            "model-data.js",
+            "experiment-panel.js",
+            "playground.js",
+            "workspace-links.js",
+            "workspace-shared-x.js",
+            "workspace-panel.js",
+            "workspace-store.js",
+            "workspace-runtime.js",
+            "workspace-session.js",
+            "workspace-starters.js",
+            "workspace-overlay.js",
+            "workspace-library.js",
+            "story-links.js",
+            "story-stage-tools.js",
+            "story-cost-stage.js",
+            "story-geometry-stage.js",
+            "story-vector-stage.js",
+            "story-stage.js",
+            "story-scenes.js",
+            "story-journey.js",
+            "calculation-flow.js",
+            "life-story.js",
+            "inference-previews.js",
+            "number-foundation-previews.js",
+            "spatial-foundation-previews.js",
+            "dynamics-extension-previews.js",
+            "algebra-extension-previews.js",
+            "algorithm-extension-previews.js",
+            "distribution-extension-previews.js",
+            "analysis-extension-previews.js",
+            "discrete-extension-previews.js",
+            "estimation-extension-previews.js",
+            "sampling-extension-previews.js",
+            "design-extension-previews.js",
+            "comparison-extension-previews.js"
+          ]
+        },
+        {
+          "bytes": 406431,
+          "kind": "script",
+          "path": "assets/runtime-011-f68f788bfb62220171999f32d9eade82d872cc7a9bc9dbe26246dc43306ad068.js",
+          "sha256": "f68f788bfb62220171999f32d9eade82d872cc7a9bc9dbe26246dc43306ad068",
+          "sources": [
+            "number-extension-previews.js",
+            "geometry-extension-previews.js",
+            "number-insight-previews.js",
+            "plane-geometry-previews.js",
+            "spatial-insight-previews.js",
+            "neural-bridge-previews.js",
+            "information-bridge-previews.js",
+            "physics-bridge-previews.js",
+            "essential-number-previews.js",
+            "essential-space-previews.js",
+            "essential-change-previews.js",
+            "measurement-geometry-previews.js",
+            "measurement-models-previews.js",
+            "duel-previews.js",
+            "strategy-previews.js",
+            "thermal-dynamics-previews.js",
+            "neural-dynamics-previews.js",
+            "order-structures-previews.js",
+            "statistical-physics-previews.js",
+            "card-previews.js",
+            "concept-atlas.js",
+            "atlas-concept-routes.js",
+            "atlas-regions.js",
+            "atlas-topography.js",
+            "atlas-landscape.js",
+            "atlas-explorer.js",
+            "math-notation.js",
+            "math-index.js"
+          ]
+        },
+        {
+          "bytes": 8638879,
+          "kind": "script",
+          "path": "assets/runtime-012-b40bd2f3d675f16862dd2550d20e92771c3648cbaedcbe8a99d69ea533eefc49.js",
+          "sha256": "b40bd2f3d675f16862dd2550d20e92771c3648cbaedcbe8a99d69ea533eefc49",
+          "sources": [
+            "math-index-data.js"
+          ]
+        },
+        {
+          "bytes": 284602,
+          "kind": "script",
+          "path": "assets/runtime-013-244338a8b881549e5365fa6a17e9b3a09ffcb6b583cd73413fe2cc0218c9eebf.js",
+          "sha256": "244338a8b881549e5365fa6a17e9b3a09ffcb6b583cd73413fe2cc0218c9eebf",
+          "sources": [
+            "runtime-resources.js",
+            "atlas-search.js",
+            "learning-order.js",
+            "explore-collection.js",
+            "learning-paths.js",
+            "explore-browser.js",
+            "explore-navigation.js",
+            "explore-card.js",
+            "lesson-experiment.js",
+            "lesson-navigation.js",
+            "subject-inventory-data.js",
+            "subject-inventory.js",
+            "math-display.js"
+          ]
+        },
+        {
+          "bytes": 3296468,
+          "kind": "script",
+          "path": "assets/runtime-014-a888c1fa1c8fca623e3cd5caca5cd032fe8ddd4eb630111e200e315089efd9d7.js",
+          "sha256": "a888c1fa1c8fca623e3cd5caca5cd032fe8ddd4eb630111e200e315089efd9d7",
+          "sources": [
+            "formula-data.js"
+          ]
+        },
+        {
+          "bytes": 76020,
+          "kind": "script",
+          "path": "assets/runtime-015-ca970421f0c700920c39cd1a206810a6218e111abebffeaa6f6f7d479d469062.js",
+          "sha256": "ca970421f0c700920c39cd1a206810a6218e111abebffeaa6f6f7d479d469062",
+          "sources": [
+            "app.js"
+          ]
+        }
+      ],
+      "chunk_target_bytes": 524288,
+      "delivery": "ordered-external-assets",
+      "format_version": 1,
+      "index_sha256": "3f524eabefe9848b2e4969298845273e2c9ab4ef2c718336fd040cb71f767b2f",
+      "offline_path": "standalone.html",
+      "offline_sha256": "c36e46c0192b97d8d5032527317311cbdf8c0065257073dcef477b5e1de34734",
+      "retained_assets": [
+        {
+          "bytes": 283620,
+          "kind": "script",
+          "path": "assets/runtime-013-bec6d2b498c60d26e1bff8365ac62445c7dc7b79cefc680dde35ee73892ef56f.js",
+          "sha256": "bec6d2b498c60d26e1bff8365ac62445c7dc7b79cefc680dde35ee73892ef56f",
+          "sources": [
+            "runtime-resources.js",
+            "atlas-search.js",
+            "learning-order.js",
+            "explore-collection.js",
+            "learning-paths.js",
+            "explore-browser.js",
+            "explore-navigation.js",
+            "explore-card.js",
+            "lesson-experiment.js",
+            "lesson-navigation.js",
+            "subject-inventory-data.js",
+            "subject-inventory.js",
+            "math-display.js"
+          ]
+        }
+      ]
+    }
+  },
+  "machine": {
+    "platform": "win32",
+    "cpus": "AMD Ryzen 5 4600G with Radeon Graphics"
+  },
+  "scope": "Nine predetermined fresh isolated Chrome launches; cold browser cache and loopback web delivery. readyMs is the app mark. paintMs is recorded inside the browser on the second native animation frame after the ready mutation; automationObservedMs separately retains test-driver scheduling. No network throttling or user profile. The earlier automation-overhead diagnostic is preserved separately.",
+  "startup": [
+    {
+      "hash": "#explore",
+      "trial": 1,
+      "readyMs": 676.3000000119209,
+      "paintMs": 773.8000000119209,
+      "automationObservedMs": 784.6999999880791,
+      "created": {},
+      "entryBytes": 3686,
+      "resources": [
+        {
+          "bytes": 41560,
+          "duration": 60.29999998211861
+        },
+        {
+          "bytes": 135212,
+          "duration": 69.90000000596046
+        },
+        {
+          "bytes": 97732,
+          "duration": 103.7000000178814
+        },
+        {
+          "bytes": 119678,
+          "duration": 114.7000000178814
+        },
+        {
+          "bytes": 215815,
+          "duration": 120
+        },
+        {
+          "bytes": 7256,
+          "duration": 52.80000001192093
+        },
+        {
+          "bytes": 1180535,
+          "duration": 457
+        },
+        {
+          "bytes": 127040,
+          "duration": 106.10000002384186
+        },
+        {
+          "bytes": 64109,
+          "duration": 109.59999999403954
+        },
+        {
+          "bytes": 79251,
+          "duration": 151
+        },
+        {
+          "bytes": 94065,
+          "duration": 145.90000000596046
+        },
+        {
+          "bytes": 130130,
+          "duration": 183.90000000596046
+        },
+        {
+          "bytes": 106036,
+          "duration": 169.09999999403954
+        },
+        {
+          "bytes": 735847,
+          "duration": 432.80000001192093
+        },
+        {
+          "bytes": 57363,
+          "duration": 175.5
+        },
+        {
+          "bytes": 173389,
+          "duration": 351.40000000596046
+        },
+        {
+          "bytes": 22543,
+          "duration": 184.40000000596046
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 641.6999999880791,
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "hash": "#explore",
+      "trial": 2,
+      "readyMs": 680.3000000119209,
+      "paintMs": 779.2000000178814,
+      "automationObservedMs": 786.7000000178814,
+      "created": {},
+      "entryBytes": 3686,
+      "resources": [
+        {
+          "bytes": 41560,
+          "duration": 43.400000005960464
+        },
+        {
+          "bytes": 135212,
+          "duration": 66.90000000596046
+        },
+        {
+          "bytes": 119678,
+          "duration": 98.69999998807907
+        },
+        {
+          "bytes": 97732,
+          "duration": 92.80000001192093
+        },
+        {
+          "bytes": 215815,
+          "duration": 106.30000001192093
+        },
+        {
+          "bytes": 7256,
+          "duration": 46.5
+        },
+        {
+          "bytes": 1180535,
+          "duration": 464.09999999403954
+        },
+        {
+          "bytes": 127040,
+          "duration": 89.09999999403954
+        },
+        {
+          "bytes": 64109,
+          "duration": 104.2999999821186
+        },
+        {
+          "bytes": 79251,
+          "duration": 128.59999999403954
+        },
+        {
+          "bytes": 94065,
+          "duration": 131.2000000178814
+        },
+        {
+          "bytes": 106036,
+          "duration": 150
+        },
+        {
+          "bytes": 130130,
+          "duration": 145.5
+        },
+        {
+          "bytes": 735847,
+          "duration": 412
+        },
+        {
+          "bytes": 57363,
+          "duration": 153.09999999403954
+        },
+        {
+          "bytes": 173389,
+          "duration": 341.19999998807907
+        },
+        {
+          "bytes": 22543,
+          "duration": 171.59999999403954
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 644.9000000059605,
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "hash": "#explore",
+      "trial": 3,
+      "readyMs": 674.1000000238419,
+      "paintMs": 771.6000000238419,
+      "automationObservedMs": 780.6000000238419,
+      "created": {},
+      "entryBytes": 3686,
+      "resources": [
+        {
+          "bytes": 41560,
+          "duration": 43.19999998807907
+        },
+        {
+          "bytes": 135212,
+          "duration": 59.900000005960464
+        },
+        {
+          "bytes": 119678,
+          "duration": 100.10000002384186
+        },
+        {
+          "bytes": 97732,
+          "duration": 90.2999999821186
+        },
+        {
+          "bytes": 7256,
+          "duration": 44.69999998807907
+        },
+        {
+          "bytes": 215815,
+          "duration": 108.09999999403954
+        },
+        {
+          "bytes": 1180535,
+          "duration": 463.09999999403954
+        },
+        {
+          "bytes": 127040,
+          "duration": 95.09999999403954
+        },
+        {
+          "bytes": 64109,
+          "duration": 98.90000000596046
+        },
+        {
+          "bytes": 79251,
+          "duration": 123.5
+        },
+        {
+          "bytes": 94065,
+          "duration": 134.7000000178814
+        },
+        {
+          "bytes": 130130,
+          "duration": 159.40000000596046
+        },
+        {
+          "bytes": 106036,
+          "duration": 161.89999997615814
+        },
+        {
+          "bytes": 735847,
+          "duration": 447
+        },
+        {
+          "bytes": 57363,
+          "duration": 155.40000000596046
+        },
+        {
+          "bytes": 22543,
+          "duration": 180.09999999403954
+        },
+        {
+          "bytes": 173389,
+          "duration": 344.59999999403954
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 639.5,
+          "duration": 119
+        }
+      ]
+    },
+    {
+      "hash": "#card/ratio-scale",
+      "trial": 1,
+      "readyMs": 797.3999999761581,
+      "paintMs": 811.3999999761581,
+      "automationObservedMs": 818.6999999880791,
+      "created": {},
+      "entryBytes": 3686,
+      "resources": [
+        {
+          "bytes": 41560,
+          "duration": 43.69999998807907
+        },
+        {
+          "bytes": 135212,
+          "duration": 70.80000001192093
+        },
+        {
+          "bytes": 97732,
+          "duration": 103.2999999821186
+        },
+        {
+          "bytes": 119678,
+          "duration": 131.90000000596046
+        },
+        {
+          "bytes": 7256,
+          "duration": 56.599999994039536
+        },
+        {
+          "bytes": 215815,
+          "duration": 114.90000000596046
+        },
+        {
+          "bytes": 1180535,
+          "duration": 460.80000001192093
+        },
+        {
+          "bytes": 127040,
+          "duration": 108.80000001192093
+        },
+        {
+          "bytes": 64109,
+          "duration": 108.30000001192093
+        },
+        {
+          "bytes": 79251,
+          "duration": 135.89999997615814
+        },
+        {
+          "bytes": 94065,
+          "duration": 150.69999998807907
+        },
+        {
+          "bytes": 130130,
+          "duration": 179.59999999403954
+        },
+        {
+          "bytes": 106036,
+          "duration": 172.40000000596046
+        },
+        {
+          "bytes": 57363,
+          "duration": 176.40000000596046
+        },
+        {
+          "bytes": 735847,
+          "duration": 452.19999998807907
+        },
+        {
+          "bytes": 22543,
+          "duration": 194.90000000596046
+        },
+        {
+          "bytes": 173389,
+          "duration": 386.40000000596046
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 639.7999999821186,
+          "duration": 159
+        }
+      ]
+    },
+    {
+      "hash": "#card/ratio-scale",
+      "trial": 2,
+      "readyMs": 801.9000000059605,
+      "paintMs": 816.5999999940395,
+      "automationObservedMs": 824.3000000119209,
+      "created": {},
+      "entryBytes": 3686,
+      "resources": [
+        {
+          "bytes": 41560,
+          "duration": 41.19999998807907
+        },
+        {
+          "bytes": 135212,
+          "duration": 69.69999998807907
+        },
+        {
+          "bytes": 119678,
+          "duration": 106.09999999403954
+        },
+        {
+          "bytes": 97732,
+          "duration": 92.80000001192093
+        },
+        {
+          "bytes": 7256,
+          "duration": 47.599999994039536
+        },
+        {
+          "bytes": 215815,
+          "duration": 102.19999998807907
+        },
+        {
+          "bytes": 1180535,
+          "duration": 457
+        },
+        {
+          "bytes": 127040,
+          "duration": 98
+        },
+        {
+          "bytes": 64109,
+          "duration": 110
+        },
+        {
+          "bytes": 79251,
+          "duration": 130.59999999403954
+        },
+        {
+          "bytes": 94065,
+          "duration": 135.19999998807907
+        },
+        {
+          "bytes": 130130,
+          "duration": 167.2000000178814
+        },
+        {
+          "bytes": 106036,
+          "duration": 152.30000001192093
+        },
+        {
+          "bytes": 57363,
+          "duration": 158.90000000596046
+        },
+        {
+          "bytes": 735847,
+          "duration": 432.30000001192093
+        },
+        {
+          "bytes": 173389,
+          "duration": 350
+        },
+        {
+          "bytes": 22543,
+          "duration": 184
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 649.7000000178814,
+          "duration": 153
+        }
+      ]
+    },
+    {
+      "hash": "#card/ratio-scale",
+      "trial": 3,
+      "readyMs": 789.8000000119209,
+      "paintMs": 804.9000000059605,
+      "automationObservedMs": 812.0999999940395,
+      "created": {},
+      "entryBytes": 3686,
+      "resources": [
+        {
+          "bytes": 41560,
+          "duration": 54.400000005960464
+        },
+        {
+          "bytes": 135212,
+          "duration": 65.90000000596046
+        },
+        {
+          "bytes": 119678,
+          "duration": 102.59999999403954
+        },
+        {
+          "bytes": 97732,
+          "duration": 91.59999999403954
+        },
+        {
+          "bytes": 215815,
+          "duration": 104.59999999403954
+        },
+        {
+          "bytes": 7256,
+          "duration": 46
+        },
+        {
+          "bytes": 127040,
+          "duration": 94.60000002384186
+        },
+        {
+          "bytes": 1180535,
+          "duration": 453.90000000596046
+        },
+        {
+          "bytes": 64109,
+          "duration": 106.39999997615814
+        },
+        {
+          "bytes": 94065,
+          "duration": 131.39999997615814
+        },
+        {
+          "bytes": 79251,
+          "duration": 136.09999999403954
+        },
+        {
+          "bytes": 130130,
+          "duration": 177.89999997615814
+        },
+        {
+          "bytes": 106036,
+          "duration": 150.5
+        },
+        {
+          "bytes": 735847,
+          "duration": 419.5
+        },
+        {
+          "bytes": 57363,
+          "duration": 158.19999998807907
+        },
+        {
+          "bytes": 173389,
+          "duration": 360.5
+        },
+        {
+          "bytes": 22543,
+          "duration": 182.60000002384186
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 630.6999999880791,
+          "duration": 160
+        }
+      ]
+    },
+    {
+      "hash": "#workbench",
+      "trial": 1,
+      "readyMs": 782.2000000178814,
+      "paintMs": 912.2000000178814,
+      "automationObservedMs": 920.9000000059605,
+      "created": {},
+      "entryBytes": 3686,
+      "resources": [
+        {
+          "bytes": 41560,
+          "duration": 41.20000001788139
+        },
+        {
+          "bytes": 135212,
+          "duration": 65
+        },
+        {
+          "bytes": 119678,
+          "duration": 98
+        },
+        {
+          "bytes": 97732,
+          "duration": 95.7000000178814
+        },
+        {
+          "bytes": 215815,
+          "duration": 109.7000000178814
+        },
+        {
+          "bytes": 7256,
+          "duration": 46.19999998807907
+        },
+        {
+          "bytes": 127040,
+          "duration": 88.19999998807907
+        },
+        {
+          "bytes": 1180535,
+          "duration": 466.09999999403954
+        },
+        {
+          "bytes": 64109,
+          "duration": 103.09999999403954
+        },
+        {
+          "bytes": 79251,
+          "duration": 126.40000000596046
+        },
+        {
+          "bytes": 94065,
+          "duration": 131.5
+        },
+        {
+          "bytes": 130130,
+          "duration": 151.80000001192093
+        },
+        {
+          "bytes": 106036,
+          "duration": 174.5
+        },
+        {
+          "bytes": 735847,
+          "duration": 429.7999999821186
+        },
+        {
+          "bytes": 57363,
+          "duration": 153.19999998807907
+        },
+        {
+          "bytes": 173389,
+          "duration": 344.90000000596046
+        },
+        {
+          "bytes": 22543,
+          "duration": 179.09999999403954
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 647.6000000238419,
+          "duration": 252
+        }
+      ]
+    },
+    {
+      "hash": "#workbench",
+      "trial": 2,
+      "readyMs": 781.3000000119209,
+      "paintMs": 909.5,
+      "automationObservedMs": 919.5,
+      "created": {},
+      "entryBytes": 3686,
+      "resources": [
+        {
+          "bytes": 41560,
+          "duration": 44.20000001788139
+        },
+        {
+          "bytes": 135212,
+          "duration": 67.5
+        },
+        {
+          "bytes": 119678,
+          "duration": 99.40000000596046
+        },
+        {
+          "bytes": 97732,
+          "duration": 109
+        },
+        {
+          "bytes": 7256,
+          "duration": 46.900000005960464
+        },
+        {
+          "bytes": 215815,
+          "duration": 115.5
+        },
+        {
+          "bytes": 127040,
+          "duration": 97.39999997615814
+        },
+        {
+          "bytes": 1180535,
+          "duration": 471.09999999403954
+        },
+        {
+          "bytes": 64109,
+          "duration": 112
+        },
+        {
+          "bytes": 79251,
+          "duration": 135.80000001192093
+        },
+        {
+          "bytes": 94065,
+          "duration": 139.90000000596046
+        },
+        {
+          "bytes": 106036,
+          "duration": 174.90000000596046
+        },
+        {
+          "bytes": 130130,
+          "duration": 184.5
+        },
+        {
+          "bytes": 735847,
+          "duration": 436
+        },
+        {
+          "bytes": 57363,
+          "duration": 168
+        },
+        {
+          "bytes": 22543,
+          "duration": 186.89999997615814
+        },
+        {
+          "bytes": 173389,
+          "duration": 376.89999997615814
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 649.0999999940395,
+          "duration": 248
+        }
+      ]
+    },
+    {
+      "hash": "#workbench",
+      "trial": 3,
+      "readyMs": 762.5999999940395,
+      "paintMs": 888.0999999940395,
+      "automationObservedMs": 896.8999999761581,
+      "created": {},
+      "entryBytes": 3686,
+      "resources": [
+        {
+          "bytes": 41560,
+          "duration": 42.900000005960464
+        },
+        {
+          "bytes": 135212,
+          "duration": 69.5
+        },
+        {
+          "bytes": 97732,
+          "duration": 97.5
+        },
+        {
+          "bytes": 119678,
+          "duration": 124.80000001192093
+        },
+        {
+          "bytes": 7256,
+          "duration": 53.89999997615814
+        },
+        {
+          "bytes": 215815,
+          "duration": 103.09999999403954
+        },
+        {
+          "bytes": 1180535,
+          "duration": 453.59999999403954
+        },
+        {
+          "bytes": 127040,
+          "duration": 93.80000001192093
+        },
+        {
+          "bytes": 64109,
+          "duration": 105.19999998807907
+        },
+        {
+          "bytes": 79251,
+          "duration": 127.59999999403954
+        },
+        {
+          "bytes": 94065,
+          "duration": 140.59999999403954
+        },
+        {
+          "bytes": 130130,
+          "duration": 161.2000000178814
+        },
+        {
+          "bytes": 106036,
+          "duration": 147.59999999403954
+        },
+        {
+          "bytes": 735847,
+          "duration": 425.7999999821186
+        },
+        {
+          "bytes": 57363,
+          "duration": 183
+        },
+        {
+          "bytes": 173389,
+          "duration": 368.69999998807907
+        },
+        {
+          "bytes": 22543,
+          "duration": 178.09999999403954
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 635,
+          "duration": 240
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "#explore 1: optional stores and Index remain unopened",
+    "#explore 1: usable within 1500 ms",
+    "#explore 1: first keyboard input responds",
+    "#explore 2: optional stores and Index remain unopened",
+    "#explore 2: usable within 1500 ms",
+    "#explore 2: first keyboard input responds",
+    "#explore 3: optional stores and Index remain unopened",
+    "#explore 3: usable within 1500 ms",
+    "#explore 3: first keyboard input responds",
+    "#card/ratio-scale 1: optional stores and Index remain unopened",
+    "#card/ratio-scale 1: usable within 1500 ms",
+    "#card/ratio-scale 1: first keyboard input responds",
+    "#card/ratio-scale 2: optional stores and Index remain unopened",
+    "#card/ratio-scale 2: usable within 1500 ms",
+    "#card/ratio-scale 2: first keyboard input responds",
+    "#card/ratio-scale 3: optional stores and Index remain unopened",
+    "#card/ratio-scale 3: usable within 1500 ms",
+    "#card/ratio-scale 3: first keyboard input responds",
+    "#workbench 1: optional stores and Index remain unopened",
+    "#workbench 1: usable within 1500 ms",
+    "#workbench 1: first numeric input responds",
+    "#workbench 2: optional stores and Index remain unopened",
+    "#workbench 2: usable within 1500 ms",
+    "#workbench 2: first numeric input responds",
+    "#workbench 3: optional stores and Index remain unopened",
+    "#workbench 3: usable within 1500 ms",
+    "#workbench 3: first numeric input responds",
+    "1365 #card/ratio-scale: no horizontal overflow",
+    "1365 #card/ratio-scale: visual starts within first screen",
+    "1365 #card/sphere-measurement: no horizontal overflow",
+    "1365 #card/sphere-measurement: visual starts within first screen",
+    "1365 #workbench: no horizontal overflow",
+    "1365 #workbench: visual starts within first screen",
+    "1365 #index: no horizontal overflow",
+    "390 #card/ratio-scale: no horizontal overflow",
+    "390 #card/ratio-scale: visual starts within first screen",
+    "390 #card/sphere-measurement: no horizontal overflow",
+    "390 #card/sphere-measurement: visual starts within first screen",
+    "390 #workbench: no horizontal overflow",
+    "390 #workbench: visual starts within first screen",
+    "390 #index: no horizontal overflow",
+    "320 #card/ratio-scale: no horizontal overflow",
+    "320 #card/ratio-scale: visual starts within first screen",
+    "320 #card/sphere-measurement: no horizontal overflow",
+    "320 #card/sphere-measurement: visual starts within first screen",
+    "320 #workbench: no horizontal overflow",
+    "320 #workbench: visual starts within first screen",
+    "320 #index: no horizontal overflow",
+    "no runtime errors"
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "width": 1365,
+      "hash": "#card/ratio-scale",
+      "overflow": false,
+      "sceneTop": 425.5
+    },
+    {
+      "width": 1365,
+      "hash": "#card/sphere-measurement",
+      "overflow": false,
+      "sceneTop": 440.09375
+    },
+    {
+      "width": 1365,
+      "hash": "#workbench",
+      "overflow": false,
+      "sceneTop": 611.453125
+    },
+    {
+      "width": 1365,
+      "hash": "#index",
+      "overflow": false,
+      "sceneTop": 117
+    },
+    {
+      "width": 390,
+      "hash": "#card/ratio-scale",
+      "overflow": false,
+      "sceneTop": 561.28125
+    },
+    {
+      "width": 390,
+      "hash": "#card/sphere-measurement",
+      "overflow": false,
+      "sceneTop": 605.28125
+    },
+    {
+      "width": 390,
+      "hash": "#workbench",
+      "overflow": false,
+      "sceneTop": 674.4375
+    },
+    {
+      "width": 390,
+      "hash": "#index",
+      "overflow": false,
+      "sceneTop": 206
+    },
+    {
+      "width": 320,
+      "hash": "#card/ratio-scale",
+      "overflow": false,
+      "sceneTop": 625.28125
+    },
+    {
+      "width": 320,
+      "hash": "#card/sphere-measurement",
+      "overflow": false,
+      "sceneTop": 699.28125
+    },
+    {
+      "width": 320,
+      "hash": "#workbench",
+      "overflow": false,
+      "sceneTop": 786.53125
+    },
+    {
+      "width": 320,
+      "hash": "#index",
+      "overflow": false,
+      "sceneTop": 252
+    }
+  ]
+}

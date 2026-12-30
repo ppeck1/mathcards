@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.",
+    "setting": "A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.",
     "formal_latex": "j=\\operatorname{argmin}_i\\lVert x-w_i\\rVert,\\qquad w_j^{new}=w_j+\\eta(x-w_j)",
     "signature": {
       "x": "input measurement",
@@ -145,7 +145,7 @@
       "title": "Move the left marker",
       "role": "original_guided_example",
       "question": "Move the left marker",
-      "setting": "A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.",
+      "setting": "A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.",
       "assumptions": [
         "Use exactly the stated case givens: Prototypes 0 and 4; input 1; learning fraction 0.5."
       ],
@@ -190,7 +190,7 @@
       "title": "Move the right marker",
       "role": "original_guided_example",
       "question": "Move the right marker",
-      "setting": "A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.",
+      "setting": "A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.",
       "assumptions": [
         "Use exactly the stated case givens: Prototypes 0 and 4; input 3; fraction 0.5."
       ],
@@ -235,7 +235,7 @@
       "title": "Freeze learning",
       "role": "original_guided_example",
       "question": "Freeze learning",
-      "setting": "A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.",
+      "setting": "A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.",
       "assumptions": [
         "Use exactly the stated case givens: Prototypes 0 and 4; input 1; fraction 0."
       ],
@@ -280,7 +280,7 @@
       "title": "Copy the input",
       "role": "original_guided_example",
       "question": "Copy the input",
-      "setting": "A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.",
+      "setting": "A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.",
       "assumptions": [
         "Use exactly the stated case givens: Prototypes 0 and 4; input 3; fraction 1."
       ],
@@ -325,7 +325,7 @@
       "title": "Resolve a tie",
       "role": "original_guided_example",
       "question": "Resolve a tie",
-      "setting": "A sorter has two movable reference markers on a ruler. Place a new parcel measurement on the ruler, highlight the closer marker, and move that marker part of the gap.",
+      "setting": "A parcel sorter has two reference sizes. For each parcel, compare its distance from both sizes and calculate how far the nearer reference shifts toward it.",
       "assumptions": [
         "Use exactly the stated case givens: Prototypes 0 and 4; input 2; fraction 0.5."
       ],

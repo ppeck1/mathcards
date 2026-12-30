@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:bits", "id": "math:concept:bits", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:bits", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b163284ac5fc1ec0f3184dd777004ed088fc4d75fe7206413d7474209e9b72ee"}, "purpose": "Is a stored binary digit always one bit of uncertainty?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b163284ac5fc1ec0f3184dd777004ed088fc4d75fe7206413d7474209e9b72ee", "status": "draft", "title": "Bits", "topics": ["mathematics", "information", "bits"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:bits", "id": "math:concept:bits", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:bits", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e18ed14c7efd18a6f61e3c89f7e923f5554548c13698629d8d9bca1c14a7c697"}, "purpose": "Is a stored binary digit always one bit of uncertainty?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e18ed14c7efd18a6f61e3c89f7e923f5554548c13698629d8d9bca1c14a7c697", "status": "draft", "title": "Bits", "topics": ["mathematics", "information", "bits"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Bits
@@ -207,11 +207,11 @@ A binary digit has two allowed values, while a bit as an information unit measur
       - expression: All patterns from000 through111 fit
       - reason: Every fixed three-position binary pattern is permitted.
   - result:
-    - conclusion: Capacity8 labels.
+    - conclusion: Capacity 8 labels.
   - interpretation: Capacity counts possible representations before probabilities are specified.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Capacity8 labels.
+    - expected: Capacity 8 labels.
   - limits: The counts do not specify physical memory size, file overhead, channel coding, or the probabilities of an actual device’s states.
   - preset: null
   - provenance:
@@ -244,11 +244,11 @@ A binary digit has two allowed values, while a bit as an information unit measur
       - expression: 2³=8
       - reason: Three positions distinguish every locker.
   - result:
-    - conclusion: Minimum3 positions.
+    - conclusion: Minimum 3 positions.
   - interpretation: A full power-of-two label set fits exactly.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Minimum3 positions.
+    - expected: Minimum 3 positions.
   - limits: The counts do not specify physical memory size, file overhead, channel coding, or the probabilities of an actual device’s states.
   - preset: null
   - provenance:
@@ -281,11 +281,11 @@ A binary digit has two allowed values, while a bit as an information unit measur
       - expression: ceil(log2(10))=4
       - reason: Round the required real-valued logarithm upward.
   - result:
-    - conclusion: Minimum4 positions.
+    - conclusion: Minimum 4 positions.
   - interpretation: Unused binary patterns are normal when the label count is not a power of two.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Minimum4 positions.
+    - expected: Minimum 4 positions.
   - limits: The counts do not specify physical memory size, file overhead, channel coding, or the probabilities of an actual device’s states.
   - preset: null
   - provenance:

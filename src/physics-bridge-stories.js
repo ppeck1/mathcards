@@ -34,7 +34,8 @@
         }
       ],
       parameters: { wavelength: 550 },
-      timeline: { key: 'wavelength', from: 400, to: 800, durationMs: 18000 },
+      goal: { kind: 'exploration' },
+      timeline: { key: 'wavelength', from: 800, to: 400, durationMs: 18000 },
       steps: [
         {
           id: 'reference',
@@ -113,7 +114,9 @@
       ],
       sourceRefs: ['source:physics-bridge:si-constants', 'source:physics-bridge:photon-energy'],
       conclusion:
-        'Convert the same vacuum wavelength to metres, divide c by it for frequency, then multiply by h and convert joules to electronvolts. A shorter spacing gives a higher energy bar.'
+        'Convert the same vacuum wavelength to metres, divide c by it for frequency, then multiply by h and convert joules to electronvolts. A shorter spacing gives a higher energy bar.',
+      conclusionTemplate:
+        'At {{wavelength}} nm one photon carries about {{output}} eV. Halving the wavelength doubles both frequency and energy.'
     },
     {
       id: 'story:physics-bridge:time-dilation',
@@ -153,6 +156,7 @@
         }
       ],
       parameters: { speedFraction: 0.6, properDuration: 4 },
+      goal: { kind: 'exploration' },
       timeline: { key: 'speedFraction', from: 0, to: 0.95, durationMs: 18000 },
       steps: [
         {
@@ -233,7 +237,9 @@
       ],
       sourceRefs: ['source:physics-bridge:si-constants', 'source:physics-bridge:time-dilation'],
       conclusion:
-        'Express the relative speed as a fraction of c, compute the Lorentz factor, then multiply the chosen proper interval. Increasing speed lengthens the laboratory interval without changing the selected clock interval.'
+        'Express the relative speed as a fraction of c, compute the Lorentz factor, then multiply the chosen proper interval. Increasing speed lengthens the laboratory interval without changing the selected clock interval.',
+      conclusionTemplate:
+        'For {{properDuration}} s on the spacecraft clock, the laboratory measures about {{output}} s. At zero relative speed both clocks agree.'
     }
   ];
   const quantities = {

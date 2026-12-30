@@ -1,0 +1,68 @@
+{
+  "target": "file:///<repo>/START_HERE.html",
+  "checks": [
+    {
+      "forceSecurityError": false,
+      "naturalLock": {
+        "supported": true,
+        "value": true
+      },
+      "notebook": {
+        "count": 1,
+        "status": {
+          "persistence": "local",
+          "warning": null,
+          "count": 1,
+          "preservedCount": 0,
+          "recoveryAvailable": false,
+          "externalChanged": false,
+          "writeSafety": "web-locks"
+        }
+      },
+      "workspace": {
+        "count": 1,
+        "status": {
+          "persistence": "local",
+          "warning": null,
+          "count": 1,
+          "preservedCount": 0,
+          "recoveryAvailable": false,
+          "externalChanged": false,
+          "writeSafety": "web-locks"
+        }
+      }
+    },
+    {
+      "forceSecurityError": true,
+      "naturalLock": {
+        "supported": false,
+        "name": "SecurityError"
+      },
+      "notebook": {
+        "count": 1,
+        "status": {
+          "persistence": "local",
+          "warning": null,
+          "count": 1,
+          "preservedCount": 0,
+          "recoveryAvailable": false,
+          "externalChanged": false,
+          "writeSafety": "stale-check"
+        }
+      },
+      "workspace": {
+        "count": 1,
+        "status": {
+          "persistence": "local",
+          "warning": null,
+          "count": 1,
+          "preservedCount": 0,
+          "recoveryAvailable": false,
+          "externalChanged": false,
+          "writeSafety": "stale-check"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

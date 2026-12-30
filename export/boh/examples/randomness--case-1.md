@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:randomness:case-1", "id": "math:example:randomness:case-1", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:randomness", "example_id": "math:example:randomness:case-1", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ea0709b39ff225e697f63e19363f2298be3c20663f4e8f8096e42ebec023de42"}, "purpose": "Can one observed pattern prove that its source was random?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ea0709b39ff225e697f63e19363f2298be3c20663f4e8f8096e42ebec023de42", "status": "draft", "title": "One specified string", "topics": ["mathematics", "information", "randomness"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:randomness:case-1", "id": "math:example:randomness:case-1", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:randomness", "example_id": "math:example:randomness:case-1", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "0dfab481837e17b75145206fcc1aad4c9385a5ad9f89f86bf1012625f48b680b"}, "purpose": "Can one observed pattern prove that its source was random?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "0dfab481837e17b75145206fcc1aad4c9385a5ad9f89f86bf1012625f48b680b", "status": "draft", "title": "One specified string", "topics": ["mathematics", "information", "randomness"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # One specified string
 
 Parent card: math:concept:randomness; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:randomness; revision 0.1.0-draft. Setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic. Expression: $P(x_1,\ldots,x_n)=2^{-n}\quad\text{for independent fair bits}$. Conditions required for a defined value (a case may test their violation): The equal-probability expression assumes independent fair bits. All strings have the same stated fixed length. No statistical test can establish every property of an unknown source from four outcomes. Scope: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
+Definition unit math:concept:randomness; revision 0.1.0-draft. Setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule. Expression: $P(x_1,\ldots,x_n)=2^{-n}\quad\text{for independent fair bits}$. Conditions required for a defined value (a case may test their violation): The equal-probability expression assumes independent fair bits. All strings have the same stated fixed length. No statistical test can establish every property of an unknown source from four outcomes. Scope: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
 
-Case unit math:example:randomness:case-1. Setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic. Inputs: {"description": "Four independent fair bits; event0101."}. Result: {"conclusion": "Probability1/16."}. Limits: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
+Case unit math:example:randomness:case-1. Setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule. Inputs: {"description": "Four independent fair bits; event0101."}. Result: {"conclusion": "Probability 1/16."}. Limits: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
 
 ## Complete worked case
 
@@ -16,7 +16,7 @@ Case unit math:example:randomness:case-1. Setting: A display shows four bits. Co
 - title: One specified string
 - role: original_guided_example
 - question: One specified string
-- setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic.
+- setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule.
 - assumptions:
   - Use exactly the stated case givens: Four independent fair bits; event0101.
 - inputs:
@@ -31,11 +31,11 @@ Case unit math:example:randomness:case-1. Setting: A display shows four bits. Co
     - expression: (1/2)⁴=1/16
     - reason: Multiply by independence.
 - result:
-  - conclusion: Probability1/16.
+  - conclusion: Probability 1/16.
 - interpretation: An orderly-looking individual string is allowed under the model.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Probability1/16.
+  - expected: Probability 1/16.
 - limits: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
 - preset: null
 - provenance:

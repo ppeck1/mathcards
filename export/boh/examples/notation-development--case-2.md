@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:notation-development:case-2", "id": "math:example:notation-development:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:notation-development", "example_id": "math:example:notation-development:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "699f634b94f8f22e4223fdd6d29d78087476a7ceed33a4b5391980755e683f96"}, "purpose": "How can a new notation preserve an idea while changing how we work with it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "699f634b94f8f22e4223fdd6d29d78087476a7ceed33a4b5391980755e683f96", "status": "draft", "title": "Grouping changes meaning", "topics": ["mathematics", "history", "notation development"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:notation-development:case-2", "id": "math:example:notation-development:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:notation-development", "example_id": "math:example:notation-development:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "d08f44c6a87881eff05122d554bf3c459ac9ee6b3ea1bf51c6ca01975ff3d7e2"}, "purpose": "How can a new notation preserve an idea while changing how we work with it?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "d08f44c6a87881eff05122d554bf3c459ac9ee6b3ea1bf51c6ca01975ff3d7e2", "status": "draft", "title": "Grouping changes meaning", "topics": ["mathematics", "history", "notation development"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Grouping changes meaning
@@ -8,7 +8,7 @@ Parent card: math:concept:notation-development; revision 0.1.0-draft. Original w
 
 Definition unit math:concept:notation-development; revision 0.1.0-draft. Setting: A translation desk receives a sentence, an algebraic expression, and a prefix command for the same calculation. Trace what stays fixed when the representation changes. Expression: $\mathrm{expression}\xrightarrow{\mathrm{interpretation}}\mathrm{mathematical\ meaning}$. Conditions required for a defined value (a case may test their violation): All conventions used in an example are declared locally. Equivalent expressions refer to the same domain and operations. No date, inventor, or origin of a notation is established here. Scope: Generic translation examples do not establish a historical sequence of notation adoption. A modern rewrite can conceal original assumptions; historical readings require the original context and source.
 
-Case unit math:example:notation-development:case-2. Setting: A translation desk receives a sentence, an algebraic expression, and a prefix command for the same calculation. Trace what stays fixed when the representation changes. Inputs: {"description": "Compare 2(x+3) and 2x+3 at x=1."}. Result: {"conclusion": "Values8 and5."}. Limits: Generic translation examples do not establish a historical sequence of notation adoption. A modern rewrite can conceal original assumptions; historical readings require the original context and source.
+Case unit math:example:notation-development:case-2. Setting: A translation desk receives a sentence, an algebraic expression, and a prefix command for the same calculation. Trace what stays fixed when the representation changes. Inputs: {"description": "Compare 2(x+3) and 2x+3 at x=1."}. Result: {"conclusion": "Values 8 and 5."}. Limits: Generic translation examples do not establish a historical sequence of notation adoption. A modern rewrite can conceal original assumptions; historical readings require the original context and source.
 
 ## Complete worked case
 
@@ -31,11 +31,11 @@ Case unit math:example:notation-development:case-2. Setting: A translation desk 
     - expression: 2×1+3=5
     - reason: The second form adds after scaling.
 - result:
-  - conclusion: Values8 and5.
+  - conclusion: Values 8 and 5.
 - interpretation: A change in marks can change mathematical structure, not merely style.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Values8 and5.
+  - expected: Values 8 and 5.
 - limits: Generic translation examples do not establish a historical sequence of notation adoption. A modern rewrite can conceal original assumptions; historical readings require the original context and source.
 - preset: null
 - provenance:

@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:arithmetic-operators", "id": "math:concept:arithmetic-operators", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:arithmetic-operators", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "23cb293db1d0d2b9d702228aa43a04245a01014cd821221c70ae7ae61027efa3"}, "purpose": "What instruction does each arithmetic sign give?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "23cb293db1d0d2b9d702228aa43a04245a01014cd821221c70ae7ae61027efa3", "status": "draft", "title": "Arithmetic operators", "topics": ["mathematics", "mathematical-language", "arithmetic operators"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:arithmetic-operators", "id": "math:concept:arithmetic-operators", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:arithmetic-operators", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ddf654dce4faaae7de6da9780e5b74e36c555049255e4885c4934dbfc8a0350a"}, "purpose": "What instruction does each arithmetic sign give?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ddf654dce4faaae7de6da9780e5b74e36c555049255e4885c4934dbfc8a0350a", "status": "draft", "title": "Arithmetic operators", "topics": ["mathematics", "mathematical-language", "arithmetic operators"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Arithmetic operators
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:arithmetic-operators; revision 0.1.0-draft. Setting: A snack stall counts boxes of apples, removes damaged fruit, and splits what remains equally among bags. Reading the operators in order prevents a plausible-looking but different count. Expression: $(3\times4-2)\div2=5$. Conditions required for a defined value (a case may test their violation): Numbers and operations are real unless a narrower domain is stated. A division denominator must be nonzero. Parentheses override default operation precedence. Scope: The operators can have other defined meanings for matrices or other objects; their real-number rules must not be transferred without checking.
+Definition unit math:concept:arithmetic-operators; revision 0.1.0-draft. Setting: A snack stall counts apples in baskets and boxes. Compare the totals when the same numbers are grouped in different ways, then check which divisions make sense. Expression: $(3\times4-2)\div2=5$. Conditions required for a defined value (a case may test their violation): Numbers and operations are real unless a narrower domain is stated. A division denominator must be nonzero. Parentheses override default operation precedence. Scope: The operators can have other defined meanings for matrices or other objects; their real-number rules must not be transferred without checking.
 
 ## Schema Version
 
@@ -83,7 +83,7 @@ Addition, subtraction, multiplication, and division combine numbers according to
 
 ## Definition
 
-- setting: A snack stall counts boxes of apples, removes damaged fruit, and splits what remains equally among bags. Reading the operators in order prevents a plausible-looking but different count.
+- setting: A snack stall counts apples in baskets and boxes. Compare the totals when the same numbers are grouped in different ways, then check which divisions make sense.
 - formal latex: (3\times4-2)\div2=5
 - signature:
   - +: addition
@@ -180,7 +180,7 @@ Addition, subtraction, multiplication, and division combine numbers according to
   - title: Add the counts
   - role: original_guided_example
   - question: Add the counts
-  - setting: A snack stall counts boxes of apples, removes damaged fruit, and splits what remains equally among bags. Reading the operators in order prevents a plausible-looking but different count.
+  - setting: A snack stall counts apples in baskets and boxes. Compare the totals when the same numbers are grouped in different ways, then check which divisions make sense.
   - assumptions:
     - Use exactly the stated case givens: Two baskets contain 7 and 5 apples.
   - inputs:
@@ -216,7 +216,7 @@ Addition, subtraction, multiplication, and division combine numbers according to
   - title: Several equal groups
   - role: original_guided_example
   - question: Several equal groups
-  - setting: A snack stall counts boxes of apples, removes damaged fruit, and splits what remains equally among bags. Reading the operators in order prevents a plausible-looking but different count.
+  - setting: A snack stall counts apples in baskets and boxes. Compare the totals when the same numbers are grouped in different ways, then check which divisions make sense.
   - assumptions:
     - Use exactly the stated case givens: Three boxes contain four apples each.
   - inputs:
@@ -252,7 +252,7 @@ Addition, subtraction, multiplication, and division combine numbers according to
   - title: Default precedence
   - role: original_guided_example
   - question: Default precedence
-  - setting: A snack stall counts boxes of apples, removes damaged fruit, and splits what remains equally among bags. Reading the operators in order prevents a plausible-looking but different count.
+  - setting: A snack stall counts apples in baskets and boxes. Compare the totals when the same numbers are grouped in different ways, then check which divisions make sense.
   - assumptions:
     - Use exactly the stated case givens: Read 2 + 3 times 4.
   - inputs:
@@ -288,7 +288,7 @@ Addition, subtraction, multiplication, and division combine numbers according to
   - title: A changed grouping
   - role: original_guided_example
   - question: A changed grouping
-  - setting: A snack stall counts boxes of apples, removes damaged fruit, and splits what remains equally among bags. Reading the operators in order prevents a plausible-looking but different count.
+  - setting: A snack stall counts apples in baskets and boxes. Compare the totals when the same numbers are grouped in different ways, then check which divisions make sense.
   - assumptions:
     - Use exactly the stated case givens: Read (2 + 3) times 4.
   - inputs:
@@ -324,7 +324,7 @@ Addition, subtraction, multiplication, and division combine numbers according to
   - title: A forbidden divisor
   - role: original_guided_example
   - question: A forbidden divisor
-  - setting: A snack stall counts boxes of apples, removes damaged fruit, and splits what remains equally among bags. Reading the operators in order prevents a plausible-looking but different count.
+  - setting: A snack stall counts apples in baskets and boxes. Compare the totals when the same numbers are grouped in different ways, then check which divisions make sense.
   - assumptions:
     - Use exactly the stated case givens: Try to interpret 5 divided by zero as a real number q.
   - inputs:

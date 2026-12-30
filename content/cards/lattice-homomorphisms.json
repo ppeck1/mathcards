@@ -198,10 +198,10 @@
       "question": "A binary membership summary",
       "setting": "A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.",
       "assumptions": [
-        "Use exactly the stated case givens: Define h(A)=1 if r is in A, and 0 otherwise."
+        "Use exactly the stated case givens: For subsets A of {r, s}, let h(A) be 1 if A contains r and 0 otherwise. Test preservation of intersection."
       ],
       "inputs": {
-        "description": "Define h(A)=1 if r is in A, and 0 otherwise."
+        "description": "For subsets A of {r, s}, let h(A) be 1 if A contains r and 0 otherwise. Test preservation of intersection."
       },
       "steps": [
         {
@@ -333,10 +333,10 @@
       "question": "A monotone map that fails",
       "setting": "A permissions summary keeps only whether permission r is present. Test whether summarizing before or after combining permissions gives the same answer.",
       "assumptions": [
-        "Use exactly the stated case givens: Map a subset A to 1 when nonempty and to 0 when empty."
+        "Use exactly the stated case givens: For subsets of {r, s}, let h send nonempty sets to 1 and the empty set to 0. Test the pair {r} and {s}."
       ],
       "inputs": {
-        "description": "Map a subset A to 1 when nonempty and to 0 when empty."
+        "description": "For subsets of {r, s}, let h send nonempty sets to 1 and the empty set to 0. Test the pair {r} and {s}."
       },
       "steps": [
         {

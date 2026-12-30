@@ -9,10 +9,36 @@ build manifest and validation records rather than in architectural contracts.
 
 Mathcards uses classic JavaScript, HTML, CSS and SVG. It has no runtime package
 installation, framework, CDN, API key or server database. The source entry is
-`src/index.html`. `python tools/build.py` generates an inert catalog and embeds
-scripts, styles and content in `dist/index.html` and `START_HERE.html`. That
-standalone file works offline. A validated push to `main` publishes `dist/`;
-feature branches do not change the live site.
+`src/index.html`. `tools/asset_manifest.py` declares the ordered `CSS_ASSETS`
+and `JS_ASSETS` once. `python tools/build.py` uses that order to synchronize the
+source page's development tags and produce both delivery formats:
+
+| Artifact | Purpose |
+|---|---|
+| `dist/index.html` and `START_HERE.html` | Byte-identical standalone application with embedded styles, scripts and content; opens directly and works offline |
+| `dist/web/index.html` | Small HTTP entry with one stylesheet and ordered classic deferred scripts |
+| `dist/web/assets/` | Content-hashed CSS and JavaScript, with SHA-256 Subresource Integrity on the entry's tags |
+| `dist/web/standalone.html` | Exact copy of the offline application, offered by the web entry's download link |
+
+`tools/web_delivery.py` groups JavaScript at source-file boundaries with a
+512 KiB target. An individual larger file remains intact. This changes delivery
+and cache reuse; it does not introduce another runtime, model registry or lesson
+collection. Deferred classic scripts retain the manifest's dependency order.
+Reference compilation and other generated-data work still happen at build time.
+The hosted entry needs its adjacent assets over HTTP; the downloaded standalone
+document is the portable offline form.
+
+The web manifest records entry/download hashes and each asset's path, hash,
+byte count and source basenames. It retains assets from one previous different
+build so cached prior HTML can finish loading after an update. Rebuilding
+identical HTML and assets does not consume that retention generation. Cleanup
+only removes older manifest-owned hash assets; unknown files are left untouched
+by the builder and rejected by the package integrity gate. Individual generated
+writes are atomic; a complete multi-file build is not a filesystem transaction.
+
+The Pages workflow uploads only the validated `dist/web/` package on an eligible
+`main` run. Feature branches and local builds do not change the live site. See
+the [deployment guide](DEPLOYMENT.md) for preview commands and release checks.
 
 Canonical TeX is compiled at build time by the pinned MIT-licensed Temml tool in
 `tools/vendor/temml/`. Native MathML and its original TeX annotation ship in
@@ -139,6 +165,34 @@ Story text, calculation stages and scene marks use declared quantity keys via
 `story-links.js`, `story-scenes.js`, `calculation-flow.js` and `semantic-links.js`.
 An operator or logical binder need not have an invented geometric counterpart.
 The host's readable-value pacer keeps numbers legible while the scene changes.
+
+For a scene narrower than 480 CSS pixels, `story-scenes.js` can pass the same
+evaluated result to `story-phone.js`. Its four families cover everyday examples,
+linear algebra, discovery and change. A drawing supplies a title, SVG marks,
+a caption and a height on a 320-unit grid. Use at least 14 units for labels,
+keep positions independent of the length of a number and use `mark` for the
+same quantity keys and focus roles as the full scene. Unsupported cases fall
+through to the usual renderer. Providers with their own 360-unit narrow
+drawings use at least 15 units for text, which renders at 12 CSS pixels
+in the 288 px panel on a 320 px screen. List these cases in
+[`compact_story_cases.json`](../tools/compact_story_cases.json) for both
+the markup tests and the rendered phone sweep. The sliders, playback clock, inspector
+and saved view belong to the existing player. A resize redraws the diagram
+without remounting them. See [phone checks](BROWSER_REVIEW.md) for verification.
+
+The Story player reuses a model's independent select controls for open
+explorations. A fixed question keeps its authored choices. Trial replay stays
+in the sandbox. If one input limits how far another can play, set
+`timeline.maxKey` to the limiting parameter. Both playback and the progress
+indicator use that bound. For example, a team can contain at most the available
+number of people.
+
+Guided lessons keep the selected example and stage as their only player state.
+Each step displays the selected case's expression and reason together.
+An optional case question can narrow the overall lesson question. Stereo Vision
+also carries the camera measurements in each authored case so its bars use a
+common depth scale. Guided figures bypass rounding for moving numeric labels,
+preserving the authored precision of formulas and prose.
 
 An authored story may opt into `presentation.stage: 'spatial'`. The pure
 `src/story-stage.js` adapter uses existing model results and field geometry for

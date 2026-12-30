@@ -24,7 +24,7 @@
     "relate",
     "reason"
   ],
-  "purpose": "Which raised numbers multiply a value, and which lowered numbers label it?",
+  "purpose": "How does an exponent change a value, and how does a subscript identify it?",
   "meaning": "An exponent specifies a power of a base; a subscript usually labels an indexed member or a locally defined quantity. Their positions carry different grammar. A negative integer exponent denotes a reciprocal power and requires a nonzero base.",
   "prerequisites": {
     "required": [],
@@ -276,10 +276,10 @@
       "question": "Both marks together",
       "setting": "A sensor logs successive readings. The second reading is named by its index, while squaring that reading is a separate operation applied after it has been selected.",
       "assumptions": [
-        "Use exactly the stated case givens: Use the same reading list and compute the square of its second entry."
+        "Use exactly the stated case givens: Readings 1 through 3 are (2, 5, 9). Square the second reading."
       ],
       "inputs": {
-        "description": "Use the same reading list and compute the square of its second entry."
+        "description": "Readings 1 through 3 are (2, 5, 9). Square the second reading."
       },
       "steps": [
         {
@@ -644,7 +644,7 @@
   },
   "prompts": [
     {
-      "prompt": "Which raised numbers multiply a value, and which lowered numbers label it?",
+      "prompt": "How does an exponent change a value, and how does a subscript identify it?",
       "answer": "An exponent specifies a power of a base; a subscript usually labels an indexed member or a locally defined quantity. Their positions carry different grammar. A negative integer exponent denotes a reciprocal power and requires a nonzero base."
     },
     {

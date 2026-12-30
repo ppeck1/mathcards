@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:parallel-postulate:case-2", "id": "math:example:parallel-postulate:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:parallel-postulate", "example_id": "math:example:parallel-postulate:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "52e8fcb5f45087b0f9528398750365eef8143dcc6ac86cd8e8b5a2e906390d48"}, "purpose": "How does a plane’s geometry determine the line that stays parallel?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "52e8fcb5f45087b0f9528398750365eef8143dcc6ac86cd8e8b5a2e906390d48", "status": "draft", "title": "A positive tilt", "topics": ["mathematics", "geometry", "parallel postulate"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:parallel-postulate:case-2", "id": "math:example:parallel-postulate:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:parallel-postulate", "example_id": "math:example:parallel-postulate:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "23e408d68ff5c2b3603582bdab2cd60be3b0960cfd6d3b4d9a1064361be5e548"}, "purpose": "How does a plane’s geometry determine the line that stays parallel?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "23e408d68ff5c2b3603582bdab2cd60be3b0960cfd6d3b4d9a1064361be5e548", "status": "draft", "title": "A positive tilt", "topics": ["mathematics", "geometry", "parallel postulate"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A positive tilt
@@ -8,7 +8,7 @@ Parent card: math:concept:parallel-postulate; revision 0.1.0-draft. Original wor
 
 Definition unit math:concept:parallel-postulate; revision 0.1.0-draft. Setting: On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road. Expression: $\ell:y=0,\quad P=(0,1),\quad m:y=1$. Conditions required for a defined value (a case may test their violation): The model is the Euclidean coordinate plane. Parallel lines are distinct coplanar straight lines with no intersection. A line segment that misses another segment need not extend to a parallel line. Scope: The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.
 
-Case unit math:example:parallel-postulate:case-2. Setting: On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road. Inputs: {"description": "Candidate y = x + 1 through (0,1)."}. Result: {"conclusion": "(x,y)=(-1,0)"}. Limits: The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.
+Case unit math:example:parallel-postulate:case-2. Setting: On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road. Inputs: {"description": "The road is y = 0. Test whether the path y = x + 1 through (0, 1) crosses it."}. Result: {"conclusion": "(x,y)=(-1,0)"}. Limits: The coordinate examples illustrate the Euclidean parallel rule; they do not derive it without Euclidean assumptions or classify non-Euclidean models.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:parallel-postulate:case-2. Setting: On a flat plan, a new
 - question: A positive tilt
 - setting: On a flat plan, a new path must pass through a marker one unit above a horizontal road. Compare a horizontal path with tilted candidates and see which ones eventually cross the road.
 - assumptions:
-  - Use exactly the stated case givens: Candidate y = x + 1 through (0,1).
+  - Use exactly the stated case givens: The road is y = 0. Test whether the path y = x + 1 through (0, 1) crosses it.
 - inputs:
-  - description: Candidate y = x + 1 through (0,1).
+  - description: The road is y = 0. Test whether the path y = x + 1 through (0, 1) crosses it.
 - steps:
   - Item:
     - index: 1

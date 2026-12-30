@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neurobiological-measurement", "id": "math:concept:neurobiological-measurement", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neurobiological-measurement", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "db0df30fa5393b00ab05e30027d7997e37e48018b3ac7b68ad0e240b5b80d342"}, "purpose": "What can a recorded signal tell us about its hidden source?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "db0df30fa5393b00ab05e30027d7997e37e48018b3ac7b68ad0e240b5b80d342", "status": "draft", "title": "Neurobiological measurement", "topics": ["mathematics", "computational-neuroscience", "neurobiological measurement"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:neurobiological-measurement", "id": "math:concept:neurobiological-measurement", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neurobiological-measurement", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "50bf50f33a371518d0b7491c87884c6bef06a170f3d83da4563e113dcb02a96c"}, "purpose": "What can a recorded signal tell us about its hidden source?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "50bf50f33a371518d0b7491c87884c6bef06a170f3d83da4563e113dcb02a96c", "status": "draft", "title": "Neurobiological measurement", "topics": ["mathematics", "computational-neuroscience", "neurobiological measurement"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Neurobiological measurement
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:neurobiological-measurement; revision 0.1.0-draft. Setting: An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source. Expression: $y=ax+b+\varepsilon$. Conditions required for a defined value (a case may test their violation): The linear observation law is a declared illustration. An inverse requires known nonzero gain and a known offset. Averaging error is justified only under additional stated error assumptions. Scope: No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.
+Definition unit math:concept:neurobiological-measurement; revision 0.1.0-draft. Setting: A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading. Expression: $y=ax+b+\varepsilon$. Conditions required for a defined value (a case may test their violation): The linear observation law is a declared illustration. An inverse requires known nonzero gain and a known offset. Averaging error is justified only under additional stated error assumptions. Scope: No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A measurement is produced by both a biological source and an instrument or obser
 
 ## Definition
 
-- setting: An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.
+- setting: A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.
 - formal latex: y=ax+b+\varepsilon
 - signature:
   - y: recorded value
@@ -186,7 +186,7 @@ A measurement is produced by both a biological source and an instrument or obser
   - title: Known calibration
   - role: original_guided_example
   - question: Known calibration
-  - setting: An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.
+  - setting: A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.
   - assumptions:
     - Use exactly the stated case givens: x=3,a=2,b=1,error0.
   - inputs:
@@ -201,11 +201,11 @@ A measurement is produced by both a biological source and an instrument or obser
       - expression: (7−1)/2=3
       - reason: Invert the known nonzero gain.
   - result:
-    - conclusion: Source3 is recovered in the noiseless model.
+    - conclusion: Source 3 is recovered in the noiseless model.
   - interpretation: A reading has meaning through calibration.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Source3 is recovered in the noiseless model.
+    - expected: Source 3 is recovered in the noiseless model.
   - limits: No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.
   - preset: null
   - provenance:
@@ -222,11 +222,11 @@ A measurement is produced by both a biological source and an instrument or obser
   - title: Unknown calibration
   - role: original_guided_example
   - question: Unknown calibration
-  - setting: An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.
+  - setting: A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.
   - assumptions:
-    - Use exactly the stated case givens: Observed y=7; error0.
+    - Use exactly the stated case givens: The observed reading is y = 7 with zero error. Both the gain and the offset are unknown.
   - inputs:
-    - description: Observed y=7; error0.
+    - description: The observed reading is y = 7 with zero error. Both the gain and the offset are unknown.
   - steps:
     - Item:
       - index: 1
@@ -258,7 +258,7 @@ A measurement is produced by both a biological source and an instrument or obser
   - title: Two opposite errors
   - role: original_guided_example
   - question: Two opposite errors
-  - setting: An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.
+  - setting: A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.
   - assumptions:
     - Use exactly the stated case givens: True noiseless readout7; errors−1 and+1.
   - inputs:
@@ -273,11 +273,11 @@ A measurement is produced by both a biological source and an instrument or obser
       - expression: (6+8)/2=7
       - reason: This particular pair cancels exactly.
   - result:
-    - conclusion: Average7 for this pair.
+    - conclusion: Average 7 for this pair.
   - interpretation: Cancellation in one constructed pair does not guarantee all repeated measurements cancel.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Average7 for this pair.
+    - expected: Average 7 for this pair.
   - limits: No real instrument accuracy, signal modality, biological parameter, or experimental result is specified. Association between a recording and behavior alone does not establish a causal mechanism.
   - preset: null
   - provenance:
@@ -294,7 +294,7 @@ A measurement is produced by both a biological source and an instrument or obser
   - title: An uninformative sensor
   - role: original_guided_example
   - question: An uninformative sensor
-  - setting: An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.
+  - setting: A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.
   - assumptions:
     - Use exactly the stated case givens: Gain a=0,offset1,error0.
   - inputs:
@@ -330,7 +330,7 @@ A measurement is produced by both a biological source and an instrument or obser
   - title: Sampling can miss change
   - role: original_guided_example
   - question: Sampling can miss change
-  - setting: An ideal sensor converts a source level into a displayed value. Trace a known calibration through the display, then remove the calibration to see why the same reading no longer identifies one source.
+  - setting: A sensor reports a reading of 7. Compare a case with a known gain and offset with one where the calibration is missing to see which sources could give the same reading.
   - assumptions:
     - Use exactly the stated case givens: Signal cos(2πt); sample only at integer times.
   - inputs:

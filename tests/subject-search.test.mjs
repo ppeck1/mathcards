@@ -43,7 +43,7 @@ test('completed live subjects keep separate readable roadmap and lesson destinat
   const html = model.resultsMarkup('Galois theory');
   assert.match(html, /Reading roadmap/);
   assert.match(html, /Draft introduction/);
-  assert.match(html, /Interactive cards/);
+  assert.match(html, /<h2>Lessons<\/h2>/);
   assert.match(html, /href="#subjects\/galois-theory"/);
   assert.match(html, /href="#card\/galois-theory"/);
   assert.match(model.markup(), /data-search-kind="subject"/);
@@ -82,7 +82,7 @@ test('future planned subjects retain a roadmap URL without fabricating a live ca
   assert.match(html, /Reading roadmap/);
   assert.match(html, /Planned lesson/);
   assert.match(html, /href="#subjects\/future-galois-extension"/);
-  assert.doesNotMatch(html, /Interactive cards|href="#card\//);
+  assert.doesNotMatch(html, /<h2>Lessons<\/h2>|href="#card\//);
   assert.match(
     fixture.markup({ selected: 'future-galois-extension' }),
     /no executable lesson linked yet/

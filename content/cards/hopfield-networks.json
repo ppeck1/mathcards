@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+    "setting": "Two workshop indicators can agree or disagree. Compare a case where one indicator updates first with the case where both respond to the same starting pattern.",
     "formal_latex": "E(\\mathbf s)=-\\frac12\\sum_{i,j}w_{ij}s_i s_j,\\qquad s_i\\in\\{-1,1\\}",
     "signature": {
       "E": "the energy function of the declared binary network state",
@@ -139,7 +139,7 @@
       "title": "Repair a disagreement",
       "role": "original_guided_example",
       "question": "Repair a disagreement",
-      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "setting": "Two workshop indicators can agree or disagree. Compare a case where one indicator updates first with the case where both respond to the same starting pattern.",
       "assumptions": [
         "Use exactly the stated case givens: Two units: w12=w21=1; state (1,−1)."
       ],
@@ -184,12 +184,12 @@
       "title": "Keep an aligned pattern",
       "role": "original_guided_example",
       "question": "Keep an aligned pattern",
-      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "setting": "Two workshop indicators can agree or disagree. Compare a case where one indicator updates first with the case where both respond to the same starting pattern.",
       "assumptions": [
-        "Use exactly the stated case givens: Same weights; state (1,1)."
+        "Use exactly the stated case givens: Two units have w12 = w21 = 1 and start in state (1, 1). Update one unit at a time."
       ],
       "inputs": {
-        "description": "Same weights; state (1,1)."
+        "description": "Two units have w12 = w21 = 1 and start in state (1, 1). Update one unit at a time."
       },
       "steps": [
         {
@@ -229,12 +229,12 @@
       "title": "Observe a simultaneous cycle",
       "role": "original_guided_example",
       "question": "Observe a simultaneous cycle",
-      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "setting": "Two workshop indicators can agree or disagree. Compare a case where one indicator updates first with the case where both respond to the same starting pattern.",
       "assumptions": [
-        "Use exactly the stated case givens: Same weights; start (1,−1), update both at once."
+        "Use exactly the stated case givens: Two units have w12 = w21 = 1 and start in state (1, −1). Update both units at once."
       ],
       "inputs": {
-        "description": "Same weights; start (1,−1), update both at once."
+        "description": "Two units have w12 = w21 = 1 and start in state (1, −1). Update both units at once."
       },
       "steps": [
         {
@@ -274,7 +274,7 @@
       "title": "Reverse the preference",
       "role": "original_guided_example",
       "question": "Reverse the preference",
-      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "setting": "Two workshop indicators can agree or disagree. Compare a case where one indicator updates first with the case where both respond to the same starting pattern.",
       "assumptions": [
         "Use exactly the stated case givens: Two units with w12=w21=−1; start (1,1)."
       ],
@@ -319,7 +319,7 @@
       "title": "Handle a tie explicitly",
       "role": "original_guided_example",
       "question": "Handle a tie explicitly",
-      "setting": "Two workshop indicators prefer to agree. Change one indicator, inspect the mismatch energy, then let one unit follow the other. Compare that with updating both units simultaneously.",
+      "setting": "Two workshop indicators can agree or disagree. Compare a case where one indicator updates first with the case where both respond to the same starting pattern.",
       "assumptions": [
         "Use exactly the stated case givens: All weights zero; state (1,−1)."
       ],

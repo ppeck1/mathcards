@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "Four ideal sensors point east, north, west, and south. Brighten one sensor at a time and follow its arrow into the resultant arrow.",
+    "setting": "Four sensors point east, north, west and south. Subtract opposing responses to find the horizontal and vertical components. Compare a diagonal response with a pair that cancels.",
     "formal_latex": "\\mathbf v=\\sum_i r_i\\mathbf u_i=(r_E-r_W,\\ r_N-r_S)",
     "signature": {
       "\\mathbf v": "resultant vector",
@@ -139,7 +139,7 @@
       "title": "Mostly east",
       "role": "original_guided_example",
       "question": "Mostly east",
-      "setting": "Four ideal sensors point east, north, west, and south. Brighten one sensor at a time and follow its arrow into the resultant arrow.",
+      "setting": "Four sensors point east, north, west and south. Subtract opposing responses to find the horizontal and vertical components. Compare a diagonal response with a pair that cancels.",
       "assumptions": [
         "Use exactly the stated case givens: Responses (E,N,W,S)=(3,1,0,0)."
       ],
@@ -184,12 +184,12 @@
       "title": "Opposing signals",
       "role": "original_guided_example",
       "question": "Opposing signals",
-      "setting": "Four ideal sensors point east, north, west, and south. Brighten one sensor at a time and follow its arrow into the resultant arrow.",
+      "setting": "Four sensors point east, north, west and south. Subtract opposing responses to find the horizontal and vertical components. Compare a diagonal response with a pair that cancels.",
       "assumptions": [
-        "Use exactly the stated case givens: Responses (2,0,2,0)."
+        "Use exactly the stated case givens: The east, north, west and south responses are (2, 0, 2, 0), respectively."
       ],
       "inputs": {
-        "description": "Responses (2,0,2,0)."
+        "description": "The east, north, west and south responses are (2, 0, 2, 0), respectively."
       },
       "steps": [
         {
@@ -229,12 +229,12 @@
       "title": "A diagonal",
       "role": "original_guided_example",
       "question": "A diagonal",
-      "setting": "Four ideal sensors point east, north, west, and south. Brighten one sensor at a time and follow its arrow into the resultant arrow.",
+      "setting": "Four sensors point east, north, west and south. Subtract opposing responses to find the horizontal and vertical components. Compare a diagonal response with a pair that cancels.",
       "assumptions": [
-        "Use exactly the stated case givens: Responses (1,1,0,0)."
+        "Use exactly the stated case givens: The east, north, west and south responses are (1, 1, 0, 0), respectively."
       ],
       "inputs": {
-        "description": "Responses (1,1,0,0)."
+        "description": "The east, north, west and south responses are (1, 1, 0, 0), respectively."
       },
       "steps": [
         {
@@ -274,12 +274,12 @@
       "title": "Scale all responses",
       "role": "original_guided_example",
       "question": "Scale all responses",
-      "setting": "Four ideal sensors point east, north, west, and south. Brighten one sensor at a time and follow its arrow into the resultant arrow.",
+      "setting": "Four sensors point east, north, west and south. Subtract opposing responses to find the horizontal and vertical components. Compare a diagonal response with a pair that cancels.",
       "assumptions": [
-        "Use exactly the stated case givens: Start (1,1,0,0); multiply every response by3."
+        "Use exactly the stated case givens: Start with (E, N, W, S) = (1, 1, 0, 0). Multiply each response by 3."
       ],
       "inputs": {
-        "description": "Start (1,1,0,0); multiply every response by3."
+        "description": "Start with (E, N, W, S) = (1, 1, 0, 0). Multiply each response by 3."
       },
       "steps": [
         {
@@ -319,12 +319,12 @@
       "title": "Two patterns, one vector",
       "role": "original_guided_example",
       "question": "Two patterns, one vector",
-      "setting": "Four ideal sensors point east, north, west, and south. Brighten one sensor at a time and follow its arrow into the resultant arrow.",
+      "setting": "Four sensors point east, north, west and south. Subtract opposing responses to find the horizontal and vertical components. Compare a diagonal response with a pair that cancels.",
       "assumptions": [
-        "Use exactly the stated case givens: PatternA=(1,0,0,0), patternB=(3,0,2,0)."
+        "Use exactly the stated case givens: In east, north, west, south order, compare pattern A = (1, 0, 0, 0) with pattern B = (3, 0, 2, 0)."
       ],
       "inputs": {
-        "description": "PatternA=(1,0,0,0), patternB=(3,0,2,0)."
+        "description": "In east, north, west, south order, compare pattern A = (1, 0, 0, 0) with pattern B = (3, 0, 2, 0)."
       },
       "steps": [
         {

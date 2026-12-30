@@ -198,10 +198,10 @@
       "question": "Alternation expands",
       "setting": "A label archive tests run-length encoding on repeated letters and alternating letters. Count both the saved characters and the bookkeeping before claiming a smaller file.",
       "assumptions": [
-        "Use exactly the stated case givens: OriginalABAB; same run-length format."
+        "Use exactly the stated case givens: Encode ABAB by writing each run’s symbol followed by its single-digit count."
       ],
       "inputs": {
-        "description": "OriginalABAB; same run-length format."
+        "description": "Encode ABAB by writing each run’s symbol followed by its single-digit count."
       },
       "steps": [
         {

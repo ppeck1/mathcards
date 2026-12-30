@@ -136,7 +136,8 @@ function fixture() {
     removeEventListener(type, handler) {
       this.listeners.get(type)?.delete(handler);
     }
-    focus() {
+    focus(options) {
+      this.preventScroll = options?.preventScroll === true;
       this.focusCount++;
       document.activeElement = this;
     }
@@ -247,6 +248,9 @@ function fixture() {
   surface.lists.set('[data-view]', views);
   const focusButton = surface.querySelector('.focus-toggle');
   root.targets = [reset, ...views, focusButton, input, capture];
+  const mediaQueries = new Map(),
+    frames = new Map();
+  let nextFrame = 0;
   const globals = {
     AtlasModules: registry,
     AtlasMotion: Motion,
@@ -255,13 +259,17 @@ function fixture() {
     AtlasModelData: undefined,
     document,
     getComputedStyle: element => ({ visibility: element.visibility }),
-    matchMedia() {
+    matchMedia(query) {
       const media = new Element();
       media.matches = false;
+      mediaQueries.set(query, media);
       return media;
     },
-    requestAnimationFrame: () => 1,
-    cancelAnimationFrame() {}
+    requestAnimationFrame: callback => {
+      frames.set(++nextFrame, callback);
+      return nextFrame;
+    },
+    cancelAnimationFrame: id => frames.delete(id)
   };
   const before = Object.fromEntries(
     Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)])
@@ -295,6 +303,8 @@ function fixture() {
     wrapper,
     Element,
     key,
+    mediaQueries,
+    frames,
     restore() {
       host.destroy();
       for (const [name, descriptor] of Object.entries(before))
@@ -335,6 +345,7 @@ test('expanded focus enters the dialog and Escape restores focus, inert state an
     assert.equal(h.document.body.style.overflow, 'hidden');
     assert.equal(h.key('Escape').defaultPrevented, true);
     assert.equal(h.document.activeElement, h.outside);
+    assert.equal(h.outside.preventScroll, false);
     assert.equal(h.root.getAttribute('role'), 'region');
     assert.equal(h.root.getAttribute('aria-label'), 'Learner stage');
     assert.equal(h.root.getAttribute('aria-modal'), 'false');
@@ -347,6 +358,42 @@ test('expanded focus enters the dialog and Escape restores focus, inert state an
     assert.deepEqual(h.host.getViewState(), settings);
   } finally {
     h.restore();
+  }
+});
+
+test('enabling reduced motion pauses a running sweep without editing inputs, view or pin and never resumes implicitly', () => {
+  const h = fixture();
+  try {
+    h.views[1].onclick();
+    h.surface.querySelector('.pin-toggle').onclick();
+    const play = h.surface.querySelector('.motion-toggle');
+    play.onclick();
+    assert.equal(h.root.dataset.motion, 'playing');
+    assert.equal(h.frames.size, 1);
+    const values = h.host.getParameters(),
+      view = h.host.getViewState();
+    const media = h.mediaQueries.get('(prefers-reduced-motion:reduce)');
+    media.matches = true;
+    for (const listener of media.listeners.get('change')) listener();
+    assert.equal(h.root.dataset.motion, 'paused');
+    assert.equal(play.getAttribute('aria-pressed'), 'false');
+    assert.equal(h.frames.size, 0);
+    assert.deepEqual(h.host.getParameters(), values);
+    assert.deepEqual(h.host.getViewState(), view);
+    assert.equal(
+      h.surface.querySelector('.lab-status').textContent,
+      'Animation paused for reduced motion.'
+    );
+    media.matches = false;
+    for (const listener of media.listeners.get('change')) listener();
+    assert.equal(h.frames.size, 0);
+    assert.equal(h.root.dataset.motion, 'paused');
+    play.onclick();
+    assert.equal(h.root.dataset.motion, 'playing');
+    assert.equal(h.frames.size, 1);
+  } finally {
+    h.restore();
+    assert.equal(h.frames.size, 0);
   }
 });
 
@@ -391,8 +438,10 @@ test('modal Tab wraps around actual eligible controls, excluding closed disclosu
       summary,
       'A closed disclosure summary stays reachable; its child cannot become the trap endpoint.'
     );
+    assert.equal(summary.preventScroll, false, 'Reverse Tab can reveal the last control.');
     assert.equal(h.key('Tab').defaultPrevented, true);
     assert.equal(h.document.activeElement, h.reset);
+    assert.equal(h.reset.preventScroll, false, 'Forward Tab can reveal the first control.');
     details.open = true;
     h.reset.focus();
     h.key('Tab', true);
@@ -448,6 +497,21 @@ test('destroying an expanded host releases the page without stealing replacement
     assert.equal(h.root.listeners.get('keydown').size, 0);
     assert.deepEqual(h.host.getParameters(), parameters);
     assert.deepEqual(h.host.getViewState(), settings);
+  } finally {
+    h.restore();
+  }
+});
+
+test('the focus toggle reveals itself again after the expanded panel changes position', () => {
+  const h = fixture();
+  try {
+    const reveals = [];
+    h.focusButton.scrollIntoView = options => reveals.push(options.block);
+    h.focusButton.focus();
+    h.focusButton.onclick();
+    h.key('Escape');
+    assert.equal(h.document.activeElement, h.focusButton);
+    assert.deepEqual(reveals, ['nearest']);
   } finally {
     h.restore();
   }

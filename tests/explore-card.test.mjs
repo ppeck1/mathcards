@@ -36,7 +36,14 @@ test('all canonical Explore tiles have distinct title bindings and named story l
       href = html.match(/<a href="([^"]+)" data-explore-card="([^"]+)"/);
     assert.equal(heading[1], labelledBy);
     assert.equal(heading[2], esc(card.title));
-    assert.equal(name, 'Play the story: ' + esc(card.title));
+    assert.equal(
+      name,
+      (card.interactive.mode === 'guided' ? 'Follow the reasoning: ' : 'Try the model: ') +
+        esc(card.title)
+    );
+    assert.ok(
+      html.includes(card.interactive.mode === 'guided' ? 'Worked guide' : 'Interactive model')
+    );
     assert.equal(href[1], '#card/' + card.slug);
     assert.equal(href[2], card.slug);
     assert.ok(html.includes(preview), 'The generated preview is retained byte-for-byte.');
@@ -71,7 +78,7 @@ test('authored text stays escaped while an explicitly trusted preview remains ma
     html = Tiles.render(card, options);
   assert.doesNotMatch(html, /<script>|<img|onerror="bad"/);
   assert.ok(html.includes('<h3 id="explore-card-title-safe-card">' + esc(card.title) + '</h3>'));
-  assert.ok(html.includes('aria-label="Play the story: ' + esc(card.title) + '"'));
+  assert.ok(html.includes('aria-label="Open the lesson: ' + esc(card.title) + '"'));
   assert.ok(html.includes('<p>' + esc(summary) + '</p>'));
   assert.ok(html.includes(esc(card.branches.join(' · '))));
   assert.ok(html.includes(options.preview));

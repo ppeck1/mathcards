@@ -167,6 +167,7 @@
       variables: M.controls(slug).map(v => ({ ...v, symbol: c.symbols[v.key] })),
       choices: [],
       parameters: M.defaults(slug),
+      goal: { kind: 'exploration' },
       timeline: { key: 'time', from: 0, to: c.end, durationMs: 24000 },
       steps,
       calculation: c.stages.map(([label, description, template], i) => ({

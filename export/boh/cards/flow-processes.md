@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:flow-processes", "id": "math:concept:flow-processes", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:flow-processes", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "75b11af35c7687f8b8aa952d76bb45f7f84b98e456efab672f4e3c9aa150d3bc"}, "purpose": "Why does energy carried by a flowing stream use enthalpy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "75b11af35c7687f8b8aa952d76bb45f7f84b98e456efab672f4e3c9aa150d3bc", "status": "draft", "title": "Flow processes", "topics": ["mathematics", "physics", "flow processes"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:flow-processes", "id": "math:concept:flow-processes", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:flow-processes", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f41d1e58d35faece594d34102c02bca27d666d44817c4a9a461745c12105a277"}, "purpose": "How do heat, shaft work and speed changes affect a steady stream’s outlet enthalpy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f41d1e58d35faece594d34102c02bca27d666d44817c4a9a461745c12105a277", "status": "draft", "title": "Flow processes", "topics": ["mathematics", "physics", "flow processes"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Flow processes
@@ -66,7 +66,7 @@ Local author-derived definitions, scenarios and examples. The user-supplied inve
 
 ## Purpose
 
-Why does energy carried by a flowing stream use enthalpy?
+How do heat, shaft work and speed changes affect a steady stream’s outlet enthalpy?
 
 ## Meaning
 
@@ -191,7 +191,7 @@ A steady-flow energy balance accounts for energy transported by mass as well as 
       - reason: Add the specific enthalpy change to inlet specific enthalpy.
   - result:
     - conclusion: Outlet specific enthalpy 90 kJ/kg.
-  - interpretation: Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.
+  - interpretation: The stream delivers 30 kJ/kg of work and gains 20 kJ/kg of heat. Its enthalpy falls by the difference of 10 kJ/kg.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
     - expected: Outlet specific enthalpy 90 kJ/kg.
@@ -227,7 +227,7 @@ A steady-flow energy balance accounts for energy transported by mass as well as 
       - reason: Add the specific enthalpy change to inlet specific enthalpy.
   - result:
     - conclusion: Outlet specific enthalpy 75 kJ/kg.
-  - interpretation: Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.
+  - interpretation: With no heat entering, the 25 kJ/kg delivered as shaft work comes entirely from the drop in enthalpy.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
     - expected: Outlet specific enthalpy 75 kJ/kg.
@@ -263,7 +263,7 @@ A steady-flow energy balance accounts for energy transported by mass as well as 
       - reason: Add the specific enthalpy change to inlet specific enthalpy.
   - result:
     - conclusion: Outlet specific enthalpy 110 kJ/kg.
-  - interpretation: Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.
+  - interpretation: The stream does no shaft work. All 10 kJ/kg of added heat goes into the increase in enthalpy.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
     - expected: Outlet specific enthalpy 110 kJ/kg.
@@ -535,7 +535,7 @@ A steady-flow energy balance accounts for energy transported by mass as well as 
 ## Prompts
 
 - Item:
-  - prompt: Why does energy carried by a flowing stream use enthalpy?
+  - prompt: How do heat, shaft work and speed changes affect a steady stream’s outlet enthalpy?
   - answer: A steady-flow energy balance accounts for energy transported by mass as well as heat and shaft work. Flow work combines with internal energy into enthalpy; neglecting kinetic and potential changes gives a compact per-unit-mass one-inlet/one-outlet relation.
 - Item:
   - prompt: What does the stage control change?
@@ -545,13 +545,13 @@ A steady-flow energy balance accounts for energy transported by mass as well as 
 
 - Item:
   - context: Heat 20, outward shaft work 30 kJ/kg
-  - mapping: Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.
+  - mapping: The stream delivers 30 kJ/kg of work and gains 20 kJ/kg of heat. Its enthalpy falls by the difference of 10 kJ/kg.
   - limitations: This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.
   - evidence kind: constructed_example
   - example ref: math:example:flow-processes:case-1
 - Item:
   - context: Heat 0, outward shaft work 25 kJ/kg
-  - mapping: Negative shaft work means supplied work, so it raises outlet enthalpy when the stream is adiabatic. No actual device state or fluid identity is inferred.
+  - mapping: With no heat entering, the 25 kJ/kg delivered as shaft work comes entirely from the drop in enthalpy.
   - limitations: This reduced balance does not determine outlet temperature, phase, flow rate or device feasibility without additional properties and constraints.
   - evidence kind: constructed_example
   - example ref: math:example:flow-processes:case-2

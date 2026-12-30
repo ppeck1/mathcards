@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+    "setting": "An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.",
     "formal_latex": "d=x_L-x_R,\\qquad b=\\frac{x_L+x_R}{2}",
     "signature": {
       "d": "signed local brightness difference in the toy image",
@@ -151,7 +151,7 @@
       "title": "A left-bright edge",
       "role": "original_guided_example",
       "question": "A left-bright edge",
-      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "setting": "An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.",
       "assumptions": [
         "Use exactly the stated case givens: Left3,right1."
       ],
@@ -171,12 +171,12 @@
         }
       ],
       "result": {
-        "conclusion": "Difference2,mean2."
+        "conclusion": "Difference 2, mean 2."
       },
       "interpretation": "The features describe different properties of the same pair.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Difference2,mean2."
+        "expected": "Difference 2, mean 2."
       },
       "limits": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
       "preset": null,
@@ -196,12 +196,12 @@
       "title": "Add the same offset",
       "role": "original_guided_example",
       "question": "Add the same offset",
-      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "setting": "An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.",
       "assumptions": [
-        "Use exactly the stated case givens: Left8,right6, obtained by adding5 to each previous patch."
+        "Use exactly the stated case givens: Left and right brightness start at 3 and 1. Add 5 to both, giving 8 and 6."
       ],
       "inputs": {
-        "description": "Left8,right6, obtained by adding5 to each previous patch."
+        "description": "Left and right brightness start at 3 and 1. Add 5 to both, giving 8 and 6."
       },
       "steps": [
         {
@@ -241,7 +241,7 @@
       "title": "Reverse the order",
       "role": "original_guided_example",
       "question": "Reverse the order",
-      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "setting": "An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.",
       "assumptions": [
         "Use exactly the stated case givens: Left1,right3."
       ],
@@ -261,12 +261,12 @@
         }
       ],
       "result": {
-        "conclusion": "Difference−2,mean2."
+        "conclusion": "Difference−2, mean 2."
       },
       "interpretation": "A mean alone cannot identify edge orientation.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Difference−2,mean2."
+        "expected": "Difference−2, mean 2."
       },
       "limits": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
       "preset": null,
@@ -286,7 +286,7 @@
       "title": "Uniform brightness",
       "role": "original_guided_example",
       "question": "Uniform brightness",
-      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "setting": "An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.",
       "assumptions": [
         "Use exactly the stated case givens: Left4,right4."
       ],
@@ -306,12 +306,12 @@
         }
       ],
       "result": {
-        "conclusion": "Difference0,mean4."
+        "conclusion": "Difference 0, mean 4."
       },
       "interpretation": "No detected edge in this feature does not mean a dark image.",
       "independent_check": {
         "method": "Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.",
-        "expected": "Difference0,mean4."
+        "expected": "Difference 0, mean 4."
       },
       "limits": "Two-pixel arithmetic is not a complete account of vision, a clinical test, or evidence for a specific neural implementation. Noise, spatial context, illumination geometry, and learned interpretation are omitted.",
       "preset": null,
@@ -331,7 +331,7 @@
       "title": "Magnitude loses direction",
       "role": "original_guided_example",
       "question": "Magnitude loses direction",
-      "setting": "A tiny image strip has a left and a right patch. Move their brightness together or reverse their order, and compare the difference arrow with the average-brightness bar.",
+      "setting": "An image has a left patch and a right patch. Compare the mean brightness and the difference when both patches brighten equally, then when their positions are reversed.",
       "assumptions": [
         "Use exactly the stated case givens: Compare pairs (3,1) and (1,3)."
       ],

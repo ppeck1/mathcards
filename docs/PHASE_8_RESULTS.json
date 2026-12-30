@@ -1,0 +1,789 @@
+{
+  "scope": "Local test profiles with synthetic records. No deployment or review using real learner data.",
+  "version": "0.35.0-rc.1",
+  "artifacts": {
+    "web": "4d29db52d6a8eb46cdc9767073faf6bc8a6a3fa2cafac3b18bd45305df638250",
+    "offline": "6089e2ab180f0638bd1e150a7ab11904da2a139ca14793f6359c1981b089a930",
+    "canonical": "38f47f4d5d8456eb7698fb9818981fe2bd9889ee13ac135a7733c60b680bd389",
+    "currentAssets": 37,
+    "immediateAssets": 16,
+    "retainedAssets": 2
+  },
+  "delivery": {
+    "profile": {
+      "downloadMbps": 10,
+      "uploadMbps": 2,
+      "latencyMs": 80
+    },
+    "phase7AssetBytes": 4608233,
+    "runs": [
+      {
+        "version": "159.0.8154.113",
+        "date": "2026-12-28T18:55:44.072Z",
+        "passed": 47,
+        "errors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      },
+      {
+        "version": "159.0.8154.113",
+        "date": "2026-12-28T18:56:38.519Z",
+        "passed": 47,
+        "errors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      },
+      {
+        "version": "159.0.8154.113",
+        "date": "2026-12-28T18:57:26.972Z",
+        "passed": 47,
+        "errors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      }
+    ],
+    "measurements": [
+      {
+        "route": "#explore",
+        "assets": 16,
+        "assetBytes": 2601910,
+        "htmlBytes": 6992,
+        "totalBytes": 2608902,
+        "budgetBytes": 3100000,
+        "phase7FrameMs": 4476,
+        "medianMs": 2936,
+        "framesMs": [
+          2756,
+          2936,
+          3145
+        ],
+        "readyMs": [
+          2597,
+          2745,
+          3014
+        ]
+      },
+      {
+        "route": "#card/ratio-scale",
+        "assets": 16,
+        "assetBytes": 2601910,
+        "htmlBytes": 6992,
+        "totalBytes": 2608902,
+        "budgetBytes": 3100000,
+        "phase7FrameMs": 4403,
+        "medianMs": 3146,
+        "framesMs": [
+          2810,
+          3716,
+          3146
+        ],
+        "readyMs": [
+          2781,
+          3698,
+          3116
+        ]
+      },
+      {
+        "route": "#workbench",
+        "assets": 16,
+        "assetBytes": 2601910,
+        "htmlBytes": 6992,
+        "totalBytes": 2608902,
+        "budgetBytes": 3100000,
+        "phase7FrameMs": 4678,
+        "medianMs": 3043,
+        "framesMs": [
+          2787,
+          3043,
+          3527
+        ],
+        "readyMs": [
+          2573,
+          2823,
+          2938
+        ]
+      },
+      {
+        "route": "#card/stereo-vision",
+        "assets": 17,
+        "assetBytes": 2658893,
+        "htmlBytes": 6992,
+        "totalBytes": 2665885,
+        "budgetBytes": 3350000,
+        "medianMs": 3155,
+        "framesMs": [
+          2892,
+          3192,
+          3155
+        ],
+        "readyMs": [
+          2877,
+          3184,
+          3143
+        ]
+      },
+      {
+        "route": "#index/absolute-value",
+        "assets": 17,
+        "assetBytes": 3570386,
+        "htmlBytes": 6992,
+        "totalBytes": 3577378,
+        "budgetBytes": 4200000,
+        "medianMs": 4132,
+        "framesMs": [
+          4049,
+          4295,
+          4132
+        ],
+        "readyMs": [
+          3924,
+          4150,
+          3987
+        ]
+      }
+    ],
+    "checks": [
+      "#explore mounted the requested content before reporting readiness",
+      "#explore requested only its required assets",
+      "#explore stayed within its compressed transfer budget",
+      "#explore fetched the declared assets at a constrained rate",
+      "#explore showed loading progress before readiness and cleared it",
+      "#explore opened at the candidate version",
+      "#card/ratio-scale mounted the requested content before reporting readiness",
+      "#card/ratio-scale requested only its required assets",
+      "#card/ratio-scale stayed within its compressed transfer budget",
+      "#card/ratio-scale fetched the declared assets at a constrained rate",
+      "#card/ratio-scale showed loading progress before readiness and cleared it",
+      "#card/ratio-scale opened at the candidate version",
+      "#workbench mounted the requested content before reporting readiness",
+      "#workbench requested only its required assets",
+      "#workbench stayed within its compressed transfer budget",
+      "#workbench fetched the declared assets at a constrained rate",
+      "#workbench showed loading progress before readiness and cleared it",
+      "#workbench opened at the candidate version",
+      "#card/stereo-vision mounted the requested content before reporting readiness",
+      "#card/stereo-vision declares its requested data",
+      "#card/stereo-vision requested only its required assets",
+      "#card/stereo-vision stayed within its compressed transfer budget",
+      "#card/stereo-vision fetched the declared assets at a constrained rate",
+      "#card/stereo-vision showed loading progress before readiness and cleared it",
+      "#card/stereo-vision opened at the candidate version",
+      "#index/absolute-value mounted the requested content before reporting readiness",
+      "#index/absolute-value declares its requested data",
+      "#index/absolute-value requested only its required assets",
+      "#index/absolute-value stayed within its compressed transfer budget",
+      "#index/absolute-value fetched the declared assets at a constrained rate",
+      "#index/absolute-value showed loading progress before readiness and cleared it",
+      "#index/absolute-value opened at the candidate version",
+      "app.js recovery fits at 320 px and has touch-sized actions",
+      "app.js interruption produced an explicit recovery action",
+      "The recovery download matches the verified standalone file",
+      "app.js retry restored the lesson at its original address",
+      "styles.css recovery fits at 320 px and has touch-sized actions",
+      "styles.css interruption produced an explicit recovery action",
+      "styles.css retry restored the lesson at its original address",
+      "Interrupted lesson offers a local retry",
+      "Retry opens the requested guide in the same document",
+      "A late Index response leaves unsaved B, title, shared x and overlay alone",
+      "The edited pair is still linked",
+      "Header and Explore share one download, respect Escape and use the latest query",
+      "Return restores the filtered lesson list",
+      "Keyboard retry keeps the suggestions open, focus in search and the lesson edit intact",
+      "No unexpected failed requests, external requests or runtime errors"
+    ]
+  },
+  "browser": {
+    "version": "159.0.8154.113",
+    "date": "2026-12-28T18:58:02.641Z",
+    "passed": 71,
+    "errors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "checks": [
+      "The first lesson fits the opening 320 by 568 screen",
+      "Two extra bowls add 150 g to the original 300 g",
+      "The first Story inherits the preview and shows the same amount",
+      "Back retains the preview and identifies the returning lesson",
+      "An earlier Story setting takes priority over a new preview",
+      "All learning paths focuses six first lessons with the later steps folded",
+      "Later lessons remain available by keyboard",
+      "Explore and global search offer the same six starting lessons",
+      "The Subjects suggestion returns to the same Story settings",
+      "Six suggested paths are available",
+      "Hero reading is not a second live channel",
+      "Native path activation enters the lesson",
+      "Native Story input responds",
+      "Saving creates one synthetic observation",
+      "Reopen restores the visible Story value",
+      "Revealing relationships retains focus in the revealed section",
+      "A fallback explanation survives its programmatic focus handoff",
+      "The next native keyboard intent dismisses passive feedback",
+      "The header fits with a doubled root font",
+      "A tall story panel keeps its focused playback control visible",
+      "Workbench uses one visual host",
+      "Timeline reading keeps its live channel off",
+      "Expanded playground is a modal dialog",
+      "Escape restores the Focus control",
+      "Index keeps its result page bounded",
+      "Closed symbol catalog has no glyph controls",
+      "Definition search returns entries",
+      "An unavailable definition link never displays an unrelated definition",
+      "A long unavailable-link explanation fits the phone viewport",
+      "An explicit search recovers an unavailable definition link",
+      "A title word that doubles as notation follows the Explore learning order",
+      "A broad search surfaces its introductory lesson alongside definitions",
+      "Returning from the keyboard-selected result restores the lesson page",
+      "The entropy example plays to an equal mixture and recognizes the maximum",
+      "The empty preparation explains why there is no unique maximum",
+      "#subjects opens",
+      "#atlas opens",
+      "#search/entropy opens",
+      "#card/triangle-measurement has no page overflow at 320 CSS pixels",
+      "#workbench has no page overflow at 320 CSS pixels",
+      "#index has no page overflow at 320 CSS pixels",
+      "#search/entropy has no page overflow at 320 CSS pixels",
+      "Compare carries the graph, pin and camera to A",
+      "Notebook identifies the chosen lesson and connection",
+      "The note reopens the recorded order and graph independently of later edits",
+      "Earlier lesson settings survive Notebook replay",
+      "Notebook leaves the current unsaved B intact",
+      "Resuming focuses the selected module in one playground",
+      "Resuming restores shared x, active B and the overlay preference",
+      "A paused shared input remains editable",
+      "Correcting the blank updates the peer again",
+      "Releasing shared x recovers both independent inputs",
+      "A saved workspace opens at its saved input",
+      "Resuming focuses the selected module in one playground",
+      "The unsaved pair retains its latest edit and working title",
+      "The previous pair still has a working quantity link",
+      "Trying a first lesson preserves the unsaved comparison, title and active module",
+      "The quantity link survives discovery",
+      "Notebook JSON contains both synthetic snapshots and the saved connection",
+      "Markdown includes the saved observation",
+      "A second Notebook tab warns about a change and can export its prior copy",
+      "Explicit reload refreshes the second tab without discarding the other note",
+      "Import merges the missing entry, restores focus and survives a second-tab reload",
+      "Conflicting imports leave every observation and snapshot unchanged",
+      "Notebook recovery keeps the edited linked pair and overlay preference",
+      "Workspace JSON contains the saved pair separately from the unfinished edit",
+      "Workspace import restores the saved record without activating it",
+      "The unfinished quantity link still responds after both imports",
+      "No unexpected runtime errors",
+      "No failed local requests",
+      "No outside requests"
+    ],
+    "budgetMs": 1500,
+    "budgetPassed": false,
+    "coldStarts": [
+      {
+        "route": "#explore",
+        "trial": 1,
+        "readyMs": 950.6,
+        "framesMs": 1151
+      },
+      {
+        "route": "#explore",
+        "trial": 2,
+        "readyMs": 986,
+        "framesMs": 1493
+      },
+      {
+        "route": "#explore",
+        "trial": 3,
+        "readyMs": 563.9,
+        "framesMs": 827.2
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "readyMs": 1220.3,
+        "framesMs": 1277.8
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "readyMs": 2059.8,
+        "framesMs": 2074.3
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "readyMs": 1325,
+        "framesMs": 1676.6
+      },
+      {
+        "route": "#workbench",
+        "trial": 1,
+        "readyMs": 1933.1,
+        "framesMs": 2196.5
+      },
+      {
+        "route": "#workbench",
+        "trial": 2,
+        "readyMs": 1355.7,
+        "framesMs": 1685.4
+      },
+      {
+        "route": "#workbench",
+        "trial": 3,
+        "readyMs": 1663.4,
+        "framesMs": 1998.9
+      }
+    ]
+  },
+  "standalone": {
+    "hash": "4d29db52d6a8eb46cdc9767073faf6bc8a6a3fa2cafac3b18bd45305df638250",
+    "scope": "Isolated Chrome, 320 px, START_HERE.html offline with synthetic data",
+    "errors": [],
+    "browser": "159.0.8154.113",
+    "chooser": {
+      "n": 367,
+      "same": true
+    },
+    "offlineHash": "6089e2ab180f0638bd1e150a7ab11904da2a139ca14793f6359c1981b089a930",
+    "checked": [
+      "Recipe handoff",
+      "Synthetic note survives reload",
+      "Workbench B retains edited x after visiting the paths",
+      "Stereo vision and Absolute value available offline",
+      "Both Workbench pickers match all 367 full definitions in order",
+      "No external requests"
+    ]
+  },
+  "beforePickerOptimization": {
+    "scope": "Isolated local candidate, synthetic records. Device, speech, independent review and publication remain open.",
+    "version": "0.35.0-rc.1",
+    "artifacts": {
+      "web": "2ca7bd5f3a3300abe0717a3c93a7b1b9b70bf2ef6b928f285841b07df7c208e1",
+      "offline": "d782d06e7433ad32d6fc8cfcee118304479552b66e7e3d077063b0208b379292",
+      "canonical": "38f47f4d5d8456eb7698fb9818981fe2bd9889ee13ac135a7733c60b680bd389",
+      "currentAssets": 37,
+      "immediateAssets": 16,
+      "retainedAssets": 3
+    },
+    "validation": {
+      "node": "v24.11.1",
+      "python": "3.11.9",
+      "targetedTests": 369,
+      "webPipelineTests": 21,
+      "syntax": {
+        "check": "authored source syntax and whitespace",
+        "files": 333,
+        "scope": "src JavaScript/CSS and tools Python; generated/vendor excluded",
+        "pass": true,
+        "errors": []
+      },
+      "formatChangedModules": true,
+      "integrity": true
+    },
+    "delivery": {
+      "profile": {
+        "downloadMbps": 10,
+        "uploadMbps": 2,
+        "latencyMs": 80
+      },
+      "runs": [
+        {
+          "version": "159.0.8154.113",
+          "date": "2026-12-28T18:39:00.750Z",
+          "passed": 47,
+          "errors": 0,
+          "failedRequests": 0,
+          "outsideRequests": 0
+        },
+        {
+          "version": "159.0.8154.113",
+          "date": "2026-12-28T18:46:01.068Z",
+          "passed": 47,
+          "errors": 0,
+          "failedRequests": 0,
+          "outsideRequests": 0
+        },
+        {
+          "version": "159.0.8154.113",
+          "date": "2026-12-28T18:46:53.618Z",
+          "passed": 47,
+          "errors": 0,
+          "failedRequests": 0,
+          "outsideRequests": 0
+        }
+      ],
+      "measurements": [
+        {
+          "route": "#explore",
+          "requests": 16,
+          "encodedBytes": 2601761,
+          "htmlBytes": 6998,
+          "totalBytes": 2608759,
+          "budgetBytes": 3100000,
+          "phase7FrameMs": 4476,
+          "medianMs": 3794,
+          "ms": [
+            3322,
+            3902,
+            3794
+          ],
+          "readyMs": [
+            3161,
+            3656,
+            3468
+          ]
+        },
+        {
+          "route": "#card/ratio-scale",
+          "requests": 16,
+          "encodedBytes": 2601761,
+          "htmlBytes": 6998,
+          "totalBytes": 2608759,
+          "budgetBytes": 3100000,
+          "phase7FrameMs": 4403,
+          "medianMs": 3015,
+          "ms": [
+            2841,
+            3440,
+            3015
+          ],
+          "readyMs": [
+            2827,
+            3409,
+            2994
+          ]
+        },
+        {
+          "route": "#workbench",
+          "requests": 16,
+          "encodedBytes": 2601761,
+          "htmlBytes": 6998,
+          "totalBytes": 2608759,
+          "budgetBytes": 3100000,
+          "phase7FrameMs": 4678,
+          "medianMs": 3571,
+          "ms": [
+            3074,
+            3571,
+            4245
+          ],
+          "readyMs": [
+            2838,
+            3144,
+            3496
+          ]
+        },
+        {
+          "route": "#card/stereo-vision",
+          "requests": 17,
+          "encodedBytes": 2658744,
+          "htmlBytes": 6998,
+          "totalBytes": 2665742,
+          "budgetBytes": 3350000,
+          "medianMs": 3292,
+          "ms": [
+            2971,
+            3292,
+            4231
+          ],
+          "readyMs": [
+            2962,
+            3275,
+            4222
+          ]
+        },
+        {
+          "route": "#index/absolute-value",
+          "requests": 17,
+          "encodedBytes": 3570237,
+          "htmlBytes": 6998,
+          "totalBytes": 3577235,
+          "budgetBytes": 4200000,
+          "medianMs": 4408,
+          "ms": [
+            4086,
+            4408,
+            5202
+          ],
+          "readyMs": [
+            3971,
+            4271,
+            5047
+          ]
+        }
+      ],
+      "checks": [
+        "#explore mounted the requested content before reporting readiness",
+        "#explore requested only its required assets",
+        "#explore stayed within its compressed transfer budget",
+        "#explore fetched the declared assets at a constrained rate",
+        "#explore showed loading progress before readiness and cleared it",
+        "#explore opened at the candidate version",
+        "#card/ratio-scale mounted the requested content before reporting readiness",
+        "#card/ratio-scale requested only its required assets",
+        "#card/ratio-scale stayed within its compressed transfer budget",
+        "#card/ratio-scale fetched the declared assets at a constrained rate",
+        "#card/ratio-scale showed loading progress before readiness and cleared it",
+        "#card/ratio-scale opened at the candidate version",
+        "#workbench mounted the requested content before reporting readiness",
+        "#workbench requested only its required assets",
+        "#workbench stayed within its compressed transfer budget",
+        "#workbench fetched the declared assets at a constrained rate",
+        "#workbench showed loading progress before readiness and cleared it",
+        "#workbench opened at the candidate version",
+        "#card/stereo-vision mounted the requested content before reporting readiness",
+        "#card/stereo-vision declares its requested data",
+        "#card/stereo-vision requested only its required assets",
+        "#card/stereo-vision stayed within its compressed transfer budget",
+        "#card/stereo-vision fetched the declared assets at a constrained rate",
+        "#card/stereo-vision showed loading progress before readiness and cleared it",
+        "#card/stereo-vision opened at the candidate version",
+        "#index/absolute-value mounted the requested content before reporting readiness",
+        "#index/absolute-value declares its requested data",
+        "#index/absolute-value requested only its required assets",
+        "#index/absolute-value stayed within its compressed transfer budget",
+        "#index/absolute-value fetched the declared assets at a constrained rate",
+        "#index/absolute-value showed loading progress before readiness and cleared it",
+        "#index/absolute-value opened at the candidate version",
+        "app.js recovery fits at 320 px and has touch-sized actions",
+        "app.js interruption produced an explicit recovery action",
+        "The recovery download matches the verified standalone file",
+        "app.js retry restored the lesson at its original address",
+        "styles.css recovery fits at 320 px and has touch-sized actions",
+        "styles.css interruption produced an explicit recovery action",
+        "styles.css retry restored the lesson at its original address",
+        "Interrupted lesson offers a local retry",
+        "Retry opens the requested guide in the same document",
+        "A late Index response leaves unsaved B, title, shared x and overlay alone",
+        "The edited pair is still linked",
+        "Header and Explore share one download, respect Escape and use the latest query",
+        "Return restores the filtered lesson list",
+        "Keyboard retry keeps the suggestions open, focus in search and the lesson edit intact",
+        "No unexpected failed requests, external requests or runtime errors"
+      ],
+      "phase7AssetBytes": 4608233
+    },
+    "browser": {
+      "version": "159.0.8154.113",
+      "date": "2026-12-28T18:39:53.765Z",
+      "passed": 76,
+      "errors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0,
+      "lessons": {
+        "width": 320,
+        "quantitative": 175,
+        "targets": 72,
+        "explorations": 103,
+        "guides": 192,
+        "examples": 960,
+        "stages": 2880,
+        "issues": []
+      },
+      "phoneLabels": [
+        {
+          "width": 390,
+          "opened": 367,
+          "diagrams": 53,
+          "issues": []
+        },
+        {
+          "width": 320,
+          "opened": 367,
+          "diagrams": 53,
+          "issues": []
+        },
+        {
+          "width": 375,
+          "opened": 53,
+          "diagrams": 53,
+          "issues": []
+        },
+        {
+          "width": 430,
+          "opened": 53,
+          "diagrams": 53,
+          "issues": []
+        }
+      ],
+      "startupBudgetMs": 1500,
+      "initialColdStarts": [
+        {
+          "route": "#explore",
+          "trial": 1,
+          "readyMs": 2413.4,
+          "framesMs": 2659.8
+        },
+        {
+          "route": "#explore",
+          "trial": 2,
+          "readyMs": 1768.3,
+          "framesMs": 1951.2
+        },
+        {
+          "route": "#explore",
+          "trial": 3,
+          "readyMs": 1844.3,
+          "framesMs": 2181.7
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 1,
+          "readyMs": 1648.6,
+          "framesMs": 1671.2
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 2,
+          "readyMs": 1814.4,
+          "framesMs": 2127.4
+        },
+        {
+          "route": "#card/ratio-scale",
+          "trial": 3,
+          "readyMs": 1211.4,
+          "framesMs": 1459.5
+        },
+        {
+          "route": "#workbench",
+          "trial": 1,
+          "readyMs": 765.2,
+          "framesMs": 1057
+        },
+        {
+          "route": "#workbench",
+          "trial": 2,
+          "readyMs": 1027.6,
+          "framesMs": 1296.9
+        },
+        {
+          "route": "#workbench",
+          "trial": 3,
+          "readyMs": 1036.3,
+          "framesMs": 1409.2
+        }
+      ],
+      "isolated": {
+        "version": "159.0.8154.113",
+        "date": "2026-12-28T18:47:39.772Z",
+        "passed": 71,
+        "errors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0,
+        "coldStarts": [
+          {
+            "route": "#explore",
+            "trial": 1,
+            "readyMs": 1185.2,
+            "framesMs": 1367
+          },
+          {
+            "route": "#explore",
+            "trial": 2,
+            "readyMs": 1307.2,
+            "framesMs": 1478.3
+          },
+          {
+            "route": "#explore",
+            "trial": 3,
+            "readyMs": 1133.1,
+            "framesMs": 1450.4
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 1,
+            "readyMs": 2090.6,
+            "framesMs": 2103.5
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 2,
+            "readyMs": 2128.3,
+            "framesMs": 2157.4
+          },
+          {
+            "route": "#card/ratio-scale",
+            "trial": 3,
+            "readyMs": 1436.5,
+            "framesMs": 1468.3
+          },
+          {
+            "route": "#workbench",
+            "trial": 1,
+            "readyMs": 1737.7,
+            "framesMs": 2490.9
+          },
+          {
+            "route": "#workbench",
+            "trial": 2,
+            "readyMs": 2311,
+            "framesMs": 3133.4
+          },
+          {
+            "route": "#workbench",
+            "trial": 3,
+            "readyMs": 2181.7,
+            "framesMs": 2541.7
+          }
+        ]
+      }
+    },
+    "standalone": {
+      "hash": "2ca7bd5f3a3300abe0717a3c93a7b1b9b70bf2ef6b928f285841b07df7c208e1",
+      "scope": "Isolated Chrome, 320 px, START_HERE.html offline with synthetic data",
+      "errors": [],
+      "browser": "159.0.8154.113",
+      "offlineHash": "d782d06e7433ad32d6fc8cfcee118304479552b66e7e3d077063b0208b379292",
+      "checked": [
+        "Recipe handoff",
+        "Synthetic note survives reload",
+        "Workbench B retains edited x after visiting the paths",
+        "Stereo vision and Absolute value available offline",
+        "No external requests"
+      ]
+    },
+    "publication": "Local changes remain uncommitted. Clean-source CI and hosted smoke checks depend on publication approval.",
+    "profile": [
+      {
+        "route": "#explore",
+        "html": 72,
+        "lastAsset": 836,
+        "ready": 934,
+        "frames": 1213,
+        "longTasks": [
+          [
+            895,
+            240
+          ]
+        ]
+      },
+      {
+        "route": "#card/ratio-scale",
+        "html": 29,
+        "lastAsset": 956,
+        "ready": 2048,
+        "frames": 2079,
+        "longTasks": [
+          [
+            1422,
+            635
+          ]
+        ]
+      },
+      {
+        "route": "#workbench",
+        "html": 48,
+        "lastAsset": 794,
+        "ready": 1231,
+        "frames": 1537,
+        "longTasks": [
+          [
+            361,
+            77
+          ],
+          [
+            875,
+            644
+          ]
+        ]
+      }
+    ]
+  },
+  "publication": "Local candidate only. Physical and independent reviews, clean-source validation, approval and hosted checks remain open."
+}

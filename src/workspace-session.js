@@ -149,19 +149,22 @@
       const state = viewFor(slot.module, live.getViewState());
       setParameters(slot, parameters);
       slot.viewState = state;
+      slot.experimentState = copy(live.getExperimentState?.() ?? null);
     }
     function snapshot(slot) {
       return {
         id: slot.id,
         module_id: slot.module.id,
         parameters: copy(slot.parameters),
-        viewState: copy(slot.viewState)
+        viewState: copy(slot.viewState),
+        ...(slot.experimentState ? { experimentState: copy(slot.experimentState) } : {})
       };
     }
     function restoreRecord(slot, saved) {
       slot.module = moduleFor(saved.module_id);
       setParameters(slot, saved.parameters);
       slot.viewState = copy(saved.viewState);
+      slot.experimentState = copy(saved.experimentState ?? null);
     }
     function mountSlot(slot) {
       // The caller must clean up a partially created host if mount itself throws.
@@ -191,6 +194,12 @@
           throw new Error(
             restored?.errors?.[0]?.message || 'The module view could not be restored.'
           );
+        // Challenge progress is transient presentation state, outside portable
+        // workspace schemas. Stale challenge IDs must not block valid math.
+        if (slot.experimentState && controller.restoreExperimentState) {
+          const restoredExperiment = controller.restoreExperimentState(copy(slot.experimentState));
+          if (!restoredExperiment?.valid) slot.experimentState = null;
+        }
         return controller;
       } catch (error) {
         try {
@@ -331,6 +340,15 @@
         getBaseline() {
           return this.getViewState().baseline;
         },
+        getExperimentState() {
+          if (disposed) throw new Error('This workspace session is closed.');
+          if (activeId === slot.id && live)
+            slot.experimentState = copy(live.getExperimentState?.() ?? null);
+          return copy(slot.experimentState);
+        },
+        openExperiments() {
+          return !disposed && activeId === slot.id ? live?.openExperiments?.() || false : false;
+        },
         restoreViewState(input) {
           if (!available()) return failure('This workspace session is closed or switching.');
           let state;
@@ -407,6 +425,7 @@
         module,
         parameters,
         viewState: initialView(module),
+        experimentState: copy(input.experimentState ?? null),
         controller: null
       };
       const state = own(input, 'viewState')

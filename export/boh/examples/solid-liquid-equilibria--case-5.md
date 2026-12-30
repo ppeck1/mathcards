@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:solid-liquid-equilibria:case-5", "id": "math:example:solid-liquid-equilibria:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:solid-liquid-equilibria", "example_id": "math:example:solid-liquid-equilibria:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ee77e0b884eaaeca1bd225767cb002b54bbe9df67276109ebc12b158aebc012b"}, "purpose": "Where do a solid and a liquid have equal chemical potential?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ee77e0b884eaaeca1bd225767cb002b54bbe9df67276109ebc12b158aebc012b", "status": "draft", "title": "A warmer phase comparison", "topics": ["mathematics", "thermodynamics", "solid liquid equilibria"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:solid-liquid-equilibria:case-5", "id": "math:example:solid-liquid-equilibria:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:solid-liquid-equilibria", "example_id": "math:example:solid-liquid-equilibria:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ff18f1470fef8f3379ce2f926380e20a35012e18b0568b1ded3b591d3d534a8a"}, "purpose": "Where do a solid and a liquid have equal chemical potential?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ff18f1470fef8f3379ce2f926380e20a35012e18b0568b1ded3b591d3d534a8a", "status": "draft", "title": "A warmer phase comparison", "topics": ["mathematics", "thermodynamics", "solid liquid equilibria"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A warmer phase comparison
@@ -8,7 +8,7 @@ Parent card: math:concept:solid-liquid-equilibria; revision 0.1.0-draft. Origina
 
 Definition unit math:concept:solid-liquid-equilibria; revision 0.1.0-draft. Setting: A fictional substance has an assigned 300 K melting temperature and fusion enthalpy. The reader follows temperature into a phase free-energy difference without modeling nucleation. Expression: $\mu_{\mathrm{liq}}=\mu_{\mathrm{sol}}\ \text{at coexistence},\qquad \Delta G_{\mathrm{fus}}\approx\Delta H_{\mathrm{fus}}(1-T/T_m)$. Conditions required for a defined value (a case may test their violation): Pure substance at fixed pressure near its assigned melting point. Fusion enthalpy is treated as constant; heat-capacity differences are neglected. Phase kinetic barriers and metastability are outside this equilibrium comparison. Scope: The approximate free-energy curve is not a measured phase diagram or a prediction of freezing time, crystal structure or supercooling.
 
-Case unit math:example:solid-liquid-equilibria:case-5. Setting: A fictional substance has an assigned 300 K melting temperature and fusion enthalpy. The reader follows temperature into a phase free-energy difference without modeling nucleation. Inputs: {"description": "Use the same hypothetical Tm=300 K and ΔHfus=6 kJ/mol at T=330 K."}. Result: {"conclusion": "Liquid lower by approximately 0.6 kJ/mol."}. Limits: The approximate free-energy curve is not a measured phase diagram or a prediction of freezing time, crystal structure or supercooling.
+Case unit math:example:solid-liquid-equilibria:case-5. Setting: A fictional substance has an assigned 300 K melting temperature and fusion enthalpy. The reader follows temperature into a phase free-energy difference without modeling nucleation. Inputs: {"description": "Use a melting temperature of 300 K and a molar fusion enthalpy of 6 kJ/mol. Compare the phases at 330 K."}. Result: {"conclusion": "Liquid lower by approximately 0.6 kJ/mol."}. Limits: The approximate free-energy curve is not a measured phase diagram or a prediction of freezing time, crystal structure or supercooling.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:solid-liquid-equilibria:case-5. Setting: A fictional subs
 - question: A warmer phase comparison
 - setting: A fictional substance has an assigned 300 K melting temperature and fusion enthalpy. The reader follows temperature into a phase free-energy difference without modeling nucleation.
 - assumptions:
-  - Use exactly the stated case givens: Use the same hypothetical Tm=300 K and ΔHfus=6 kJ/mol at T=330 K.
+  - Use exactly the stated case givens: Use a melting temperature of 300 K and a molar fusion enthalpy of 6 kJ/mol. Compare the phases at 330 K.
 - inputs:
-  - description: Use the same hypothetical Tm=300 K and ΔHfus=6 kJ/mol at T=330 K.
+  - description: Use a melting temperature of 300 K and a molar fusion enthalpy of 6 kJ/mol. Compare the phases at 330 K.
 - steps:
   - Item:
     - index: 1

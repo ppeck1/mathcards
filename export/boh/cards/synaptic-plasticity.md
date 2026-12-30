@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:synaptic-plasticity", "id": "math:concept:synaptic-plasticity", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:synaptic-plasticity", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b6ba82c04fec538e2e99ebde8d8e4a8f5357cc63104ae742b7d13e30489be188"}, "purpose": "How does a bounded co-activity rule change a model connection?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b6ba82c04fec538e2e99ebde8d8e4a8f5357cc63104ae742b7d13e30489be188", "status": "draft", "title": "Synaptic plasticity", "topics": ["mathematics", "computational-neuroscience", "synaptic plasticity"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:synaptic-plasticity", "id": "math:concept:synaptic-plasticity", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:synaptic-plasticity", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "9c7213725fd7f7c436e4bc2f68f0ba9e6d4f8595264c466e6c769487dfaffd04"}, "purpose": "How does a bounded co-activity rule change a model connection?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "9c7213725fd7f7c436e4bc2f68f0ba9e6d4f8595264c466e6c769487dfaffd04", "status": "draft", "title": "Synaptic plasticity", "topics": ["mathematics", "computational-neuroscience", "synaptic plasticity"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Synaptic plasticity
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:synaptic-plasticity; revision 0.1.0-draft. Setting: A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary. Expression: $w'=\min(1,\max(0,w+\eta xy))$. Conditions required for a defined value (a case may test their violation): Weights are restricted to the closed interval from zero to one. Activities and update scale are nonnegative. For a sequence, apply the update to each pair in the stated order. The rule is a toy co-activity rule, not a calibrated physiological law. Scope: This rule omits weakening, spike timing, biochemical mechanisms, and cell-type differences. It is not evidence that a measured synapse learns from this product or saturates at the chosen numerical bound.
+Definition unit math:concept:synaptic-plasticity; revision 0.1.0-draft. Setting: A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit. Expression: $w'=\min(1,\max(0,w+\eta xy))$. Conditions required for a defined value (a case may test their violation): Weights are restricted to the closed interval from zero to one. Activities and update scale are nonnegative. For a sequence, apply the update to each pair in the stated order. The rule is a toy co-activity rule, not a calibrated physiological law. Scope: This rule omits weakening, spike timing, biochemical mechanisms, and cell-type differences. It is not evidence that a measured synapse learns from this product or saturates at the chosen numerical bound.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Synaptic plasticity concerns changes in the efficacy or properties of synaptic i
 
 ## Definition
 
-- setting: A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.
+- setting: A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.
 - formal latex: w'=\min(1,\max(0,w+\eta xy))
 - signature:
   - w: current model connection weight between zero and one
@@ -202,7 +202,7 @@ Synaptic plasticity concerns changes in the efficacy or properties of synaptic i
   - title: A strengthening pair
   - role: original_guided_example
   - question: A strengthening pair
-  - setting: A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.
+  - setting: A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.
   - assumptions:
     - Use exactly the stated case givens: w=0.2,update scale0.1,x=1,y=2.
   - inputs:
@@ -239,7 +239,7 @@ Synaptic plasticity concerns changes in the efficacy or properties of synaptic i
   - title: No presynaptic activity
   - role: original_guided_example
   - question: No presynaptic activity
-  - setting: A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.
+  - setting: A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.
   - assumptions:
     - Use exactly the stated case givens: w=0.2,scale0.1,x=0,y=2.
   - inputs:
@@ -276,7 +276,7 @@ Synaptic plasticity concerns changes in the efficacy or properties of synaptic i
   - title: Freeze the update scale
   - role: original_guided_example
   - question: Freeze the update scale
-  - setting: A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.
+  - setting: A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.
   - assumptions:
     - Use exactly the stated case givens: w=0.2,scale0,x=1,y=2.
   - inputs:
@@ -313,7 +313,7 @@ Synaptic plasticity concerns changes in the efficacy or properties of synaptic i
   - title: Reach the upper bound
   - role: original_guided_example
   - question: Reach the upper bound
-  - setting: A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.
+  - setting: A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.
   - assumptions:
     - Use exactly the stated case givens: w=0.9,scale0.2,x=1,y=2.
   - inputs:
@@ -350,7 +350,7 @@ Synaptic plasticity concerns changes in the efficacy or properties of synaptic i
   - title: Same averages, different pairing
   - role: original_guided_example
   - question: Same averages, different pairing
-  - setting: A toy connection has a strength bar from zero to one. Pair two activity pulses, follow their product into an update, and watch clipping stop the bar at its allowed boundary.
+  - setting: A model connection has a strength between zero and one. Compare pairs of activity readings and calculate the proposed increase, including a case that reaches the upper limit.
   - assumptions:
     - Use exactly the stated case givens: Start w=0,scale0.1; compare pairs (1,0),(0,1) with pairs (1,1),(0,0).
   - inputs:

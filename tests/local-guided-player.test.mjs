@@ -171,7 +171,7 @@ function harness(id = 'chemical-potential', { reducedMotion = false } = {}) {
   host.groups.set('[data-story-choice]', [choice]);
   host.groups.set('input[type=range]', [slider]);
   host.groups.set(
-    '[data-step]',
+    'button[data-step]',
     story.steps.map((_, index) => host.querySelector('[data-step="' + index + '"]'))
   );
   const request = callback => {

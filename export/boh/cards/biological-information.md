@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:biological-information", "id": "math:concept:biological-information", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:biological-information", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "57686c41579a45b4dd023a4ce6d00fe932814cf4ec0cc95f0216e4d32de90e13"}, "purpose": "What can a sequence count tell us, and what does function still require?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "57686c41579a45b4dd023a4ce6d00fe932814cf4ec0cc95f0216e4d32de90e13", "status": "draft", "title": "Biological information", "topics": ["mathematics", "information", "biological information"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:biological-information", "id": "math:concept:biological-information", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:biological-information", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "be57f6c21a302ece6c5f8cb469377043cae80fa95083bf0a38eda2b37148f0a9"}, "purpose": "What can a sequence count tell us, and what does function still require?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "be57f6c21a302ece6c5f8cb469377043cae80fa95083bf0a38eda2b37148f0a9", "status": "draft", "title": "Biological information", "topics": ["mathematics", "information", "biological information"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Biological information
@@ -196,11 +196,11 @@ Biological information can refer to sequence patterns, statistical dependence, o
       - expression: log2(64)=6
       - reason: Apply the declared uniform string model.
   - result:
-    - conclusion: 64 possibilities and6 bits of model entropy.
+    - conclusion: 64 possibilities and 6 bits of model entropy.
   - interpretation: This count is not a count of biological functions.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: 64 possibilities and6 bits of model entropy.
+    - expected: 64 possibilities and 6 bits of model entropy.
   - limits: Sequence capacity is not a measure of organismal complexity, biological value, or clinical effect. No empirical genome distribution, mutation outcome, or biological causal mechanism is validated.
   - preset: null
   - provenance:
@@ -232,11 +232,11 @@ Biological information can refer to sequence patterns, statistical dependence, o
       - expression: H=−1×log2(1)=0
       - reason: There is no uncertainty under this model.
   - result:
-    - conclusion: Entropy0 despite a length-three representation.
+    - conclusion: Entropy 0 despite a length-three representation.
   - interpretation: Symbol count and uncertainty are different quantities.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Entropy0 despite a length-three representation.
+    - expected: Entropy 0 despite a length-three representation.
   - limits: Sequence capacity is not a measure of organismal complexity, biological value, or clinical effect. No empirical genome distribution, mutation outcome, or biological causal mechanism is validated.
   - preset: null
   - provenance:

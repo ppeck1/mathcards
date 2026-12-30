@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:events", "id": "math:concept:events", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:events", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ee88703d8f405cc949ba903e81bb41be7792210055e931a475487899998ffc08"}, "purpose": "How do overlapping outcome sets combine?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ee88703d8f405cc949ba903e81bb41be7792210055e931a475487899998ffc08", "status": "draft", "title": "Events", "topics": ["mathematics", "probability", "events"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:events", "id": "math:concept:events", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:events", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "010848a186c48f9d1d0a79c0f55a8e1c581be631e18fdab08f416d4151364d75"}, "purpose": "How do overlapping outcome sets combine?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "010848a186c48f9d1d0a79c0f55a8e1c581be631e18fdab08f416d4151364d75", "status": "draft", "title": "Events", "topics": ["mathematics", "probability", "events"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Events
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:events; revision 0.1.0-draft. Setting: A hypothetical six-position selector gives each position equal weight. Two label rules highlight overlapping positions and link those marks to union and intersection probabilities. Expression: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$. Conditions required for a defined value (a case may test their violation): Both events belong to the same probability model. The numeric selector examples explicitly use six equally likely positions. Scope: The union identity does not assume independence. The probabilities must refer to compatible events in the same model.
+Definition unit math:concept:events; revision 0.1.0-draft. Setting: A selector has six equally likely positions. One event includes the even numbers and another includes the three highest numbers. Count the shared positions before combining the two sets. Expression: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$. Conditions required for a defined value (a case may test their violation): Both events belong to the same probability model. The numeric selector examples explicitly use six equally likely positions. Scope: The union identity does not assume independence. The probabilities must refer to compatible events in the same model.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ An event is a subset of a sample space. Combining events uses set operations: an
 
 ## Definition
 
-- setting: A hypothetical six-position selector gives each position equal weight. Two label rules highlight overlapping positions and link those marks to union and intersection probabilities.
+- setting: A selector has six equally likely positions. One event includes the even numbers and another includes the three highest numbers. Count the shared positions before combining the two sets.
 - formal latex: P(A\cup B)=P(A)+P(B)-P(A\cap B)
 - signature:
   - P: probability of its event argument
@@ -185,7 +185,7 @@ An event is a subset of a sample space. Combining events uses set operations: an
   - title: Even or high
   - role: original_guided_example
   - question: Even or high
-  - setting: A hypothetical six-position selector gives each position equal weight. Two label rules highlight overlapping positions and link those marks to union and intersection probabilities.
+  - setting: A selector has six equally likely positions. One event includes the even numbers and another includes the three highest numbers. Count the shared positions before combining the two sets.
   - assumptions:
     - Use exactly the stated case givens: Equal positions 1 through 6; A={2,4,6}, B={4,5,6}.
   - inputs:
@@ -220,7 +220,7 @@ An event is a subset of a sample space. Combining events uses set operations: an
   - title: Disjoint label groups
   - role: original_guided_example
   - question: Disjoint label groups
-  - setting: A hypothetical six-position selector gives each position equal weight. Two label rules highlight overlapping positions and link those marks to union and intersection probabilities.
+  - setting: A selector has six equally likely positions. One event includes the even numbers and another includes the three highest numbers. Count the shared positions before combining the two sets.
   - assumptions:
     - Use exactly the stated case givens: Equal positions 1 through 6; A={1,2}, B={5,6}.
   - inputs:
@@ -255,7 +255,7 @@ An event is a subset of a sample space. Combining events uses set operations: an
   - title: One event inside another
   - role: original_guided_example
   - question: One event inside another
-  - setting: A hypothetical six-position selector gives each position equal weight. Two label rules highlight overlapping positions and link those marks to union and intersection probabilities.
+  - setting: A selector has six equally likely positions. One event includes the even numbers and another includes the three highest numbers. Count the shared positions before combining the two sets.
   - assumptions:
     - Use exactly the stated case givens: Equal positions 1 through 6; A={2}, B={2,4,6}.
   - inputs:
@@ -290,7 +290,7 @@ An event is a subset of a sample space. Combining events uses set operations: an
   - title: Recover the overlap
   - role: original_guided_example
   - question: Recover the overlap
-  - setting: A hypothetical six-position selector gives each position equal weight. Two label rules highlight overlapping positions and link those marks to union and intersection probabilities.
+  - setting: A selector has six equally likely positions. One event includes the even numbers and another includes the three highest numbers. Count the shared positions before combining the two sets.
   - assumptions:
     - Use exactly the stated case givens: Supplied P(A)=0.6, P(B)=0.5, P(A∪B)=0.8 in one valid probability model.
   - inputs:
@@ -325,7 +325,7 @@ An event is a subset of a sample space. Combining events uses set operations: an
   - title: An impossible event ledger
   - role: original_guided_example
   - question: An impossible event ledger
-  - setting: A hypothetical six-position selector gives each position equal weight. Two label rules highlight overlapping positions and link those marks to union and intersection probabilities.
+  - setting: A selector has six equally likely positions. One event includes the even numbers and another includes the three highest numbers. Count the shared positions before combining the two sets.
   - assumptions:
     - Use exactly the stated case givens: Proposed P(A)=0.7, P(B)=0.6 and P(A∩B)=0.1.
   - inputs:

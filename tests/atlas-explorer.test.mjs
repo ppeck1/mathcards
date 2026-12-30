@@ -24,6 +24,22 @@ test('explorer loads offline and composes the pure map and existing connection p
   assert.deepEqual(JSON.parse(JSON.stringify(browser.stateFromPath([]))),model.stateFromPath([]));
 });
 
+test('lesson and map links do not build the connections graph and first use builds it once',()=>{
+  let builds=0;
+  const provider={create(input){builds++;return Concepts.create(input);}};
+  const context=vm.createContext({AtlasRegions:Regions,AtlasLandscape:Landscape,AtlasConceptAtlas:provider,AtlasMotion:Motion});
+  vm.runInContext(fs.readFileSync(new URL('../src/atlas-explorer.js',import.meta.url),'utf8'),context);
+  const explorer=context.AtlasExplorer.create({cards,sources,coverage});
+  const path=explorer.pathForCard('ratio-scale');
+  assert.equal(path[0],'map');
+  assert.equal(explorer.stateFromPath(path).topicId,path.slice(1).join(':'));
+  assert.equal(explorer.stateFromPath(['ratio-scale']).selectedSlug,'ratio-scale');
+  assert.equal(builds,0);
+  assert.equal(explorer.connections.node('ratio-scale').slug,'ratio-scale');
+  assert.equal(explorer.connections,explorer.connections);
+  assert.equal(builds,1);
+});
+
 test('plain atlas opens the landscape while every old concept link retains its connections view',()=>{
   assert.equal(model.stateFromPath([]).mode,'map');
   assert.deepEqual(model.pathForState(model.stateFromPath([])),[]);
@@ -56,12 +72,14 @@ test('region/topic URLs round-trip through validated map identities without conf
 test('each card can open a mapped area that actually contains that available lesson',()=>{
   for(const card of cards){
     const path=model.pathForCard(card.slug),state=model.stateFromPath(path);
+    assert.deepEqual(Regions.pathForCard(card),path);
     assert.ok(model.areas.getTopic(state.topicId).availableCards.some(item=>item.slug===card.slug),card.slug);
   }
   assert.deepEqual(model.pathForCard('function-composition'),['map','foundations','function-rules']);
   assert.deepEqual(model.pathForCard('real-logarithm'),['map','numbers','powers-and-logs']);
   assert.deepEqual(model.pathForCard('derivative'),['map','change','calculus']);
   assert.deepEqual(model.pathForCard('missing'),[]);
+  assert.deepEqual(Regions.pathForCard(undefined),[]);
 });
 
 test('map and area markup provide native alternatives and genuine available-card links',()=>{

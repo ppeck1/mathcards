@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+    "setting": "A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.",
     "formal_latex": "L=\\sum_i p_i\\ell_i",
     "signature": {
       "L": "average code length per symbol",
@@ -151,7 +151,7 @@
       "title": "Decode two symbols",
       "role": "original_guided_example",
       "question": "Decode two symbols",
-      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "setting": "A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.",
       "assumptions": [
         "Use exactly the stated case givens: CodeA=0,B=10,C=11; stream010."
       ],
@@ -196,12 +196,12 @@
       "title": "Decode in another order",
       "role": "original_guided_example",
       "question": "Decode in another order",
-      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "setting": "A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.",
       "assumptions": [
-        "Use exactly the stated case givens: Same code; stream110."
+        "Use exactly the stated case givens: A is 0, B is 10 and C is 11. Decode the pulse stream 110."
       ],
       "inputs": {
-        "description": "Same code; stream110."
+        "description": "A is 0, B is 10 and C is 11. Decode the pulse stream 110."
       },
       "steps": [
         {
@@ -241,12 +241,12 @@
       "title": "An ambiguous code",
       "role": "original_guided_example",
       "question": "An ambiguous code",
-      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "setting": "A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.",
       "assumptions": [
-        "Use exactly the stated case givens: Replace code by A=0,B=00; receive00."
+        "Use exactly the stated case givens: A is 0 and B is 00. Decode 00 without a separator."
       ],
       "inputs": {
-        "description": "Replace code by A=0,B=00; receive00."
+        "description": "A is 0 and B is 00. Decode 00 without a separator."
       },
       "steps": [
         {
@@ -286,7 +286,7 @@
       "title": "Use an explicit separator",
       "role": "original_guided_example",
       "question": "Use an explicit separator",
-      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "setting": "A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.",
       "assumptions": [
         "Use exactly the stated case givens: CodeA=0,B=00; transmitted string0|00, with|reserved as delimiter."
       ],
@@ -331,12 +331,12 @@
       "title": "Average code length",
       "role": "original_guided_example",
       "question": "Average code length",
-      "setting": "A three-status transmitter assigns A to0, B to10, and C to11. Follow each arriving pulse through a decoding tree, then compare the ambiguity of a different code without clear boundaries.",
+      "setting": "A transmitter sends A as 0, B as 10 and C as 11. Compare a pulse stream that has a unique reading with a different code where the same pulses can be read two ways.",
       "assumptions": [
-        "Use exactly the stated case givens: Original code; probabilitiesA=0.5,B=0.25,C=0.25."
+        "Use exactly the stated case givens: A is 0, B is 10 and C is 11. Their probabilities are 0.5, 0.25 and 0.25, respectively."
       ],
       "inputs": {
-        "description": "Original code; probabilitiesA=0.5,B=0.25,C=0.25."
+        "description": "A is 0, B is 10 and C is 11. Their probabilities are 0.5, 0.25 and 0.25, respectively."
       },
       "steps": [
         {

@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:sublattices", "id": "math:concept:sublattices", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:sublattices", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "5b0fd4fcef65c5e1299a64cc4a0f1c7482398705badbfa64029946276534a871"}, "purpose": "When does a selection of lattice elements retain both original operations?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "5b0fd4fcef65c5e1299a64cc4a0f1c7482398705badbfa64029946276534a871", "status": "draft", "title": "Sublattices", "topics": ["mathematics", "order-theory", "sublattices"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:sublattices", "id": "math:concept:sublattices", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:sublattices", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "1d352e85ec8b44ebff2e9d042d80d735a7b873a7c3f8c2c97f473d68f134f239"}, "purpose": "When does a selection of lattice elements retain both original operations?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "1d352e85ec8b44ebff2e9d042d80d735a7b873a7c3f8c2c97f473d68f134f239", "status": "draft", "title": "Sublattices", "topics": ["mathematics", "order-theory", "sublattices"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Sublattices
@@ -213,9 +213,9 @@ A nonempty subset is a sublattice when the meet and join of any two of its eleme
   - question: Only none or all
   - setting: A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.
   - assumptions:
-    - Use exactly the stated case givens: S = {empty,{r,s}} in the same ambient lattice.
+    - Use exactly the stated case givens: In the power set of {r, s}, let S contain only the empty set and {r, s}.
   - inputs:
-    - description: S = {empty,{r,s}} in the same ambient lattice.
+    - description: In the power set of {r, s}, let S contain only the empty set and {r, s}.
   - steps:
     - Item:
       - index: 1
@@ -321,9 +321,9 @@ A nonempty subset is a sublattice when the meet and join of any two of its eleme
   - question: A menu that fails
   - setting: A permissions tool offers only some subsets of {r,s}. Test whether users can combine or intersect any two offered permissions without leaving the menu.
   - assumptions:
-    - Use exactly the stated case givens: S = {{r},{s}}.
+    - Use exactly the stated case givens: In the power set of {r, s}, let S contain only the two singleton sets {r} and {s}.
   - inputs:
-    - description: S = {{r},{s}}.
+    - description: In the power set of {r, s}, let S contain only the two singleton sets {r} and {s}.
   - steps:
     - Item:
       - index: 1

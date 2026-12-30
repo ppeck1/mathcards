@@ -50,6 +50,11 @@
           total: 23,
           modulus: 6
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'After packing every full tray, the remainder is always smaller than one tray. A zero remainder means every counter fits.',
+        conclusionTemplate:
+          'Of {{total}} counters, {{packed}} fit into full trays. That leaves {{output}} loose, fewer than the {{modulus}} needed for another tray.',
         timeline: {
           key: 'total',
           from: 0,
@@ -170,6 +175,10 @@
           first: 24,
           second: 18
         },
+        goal: { kind: 'exploration' },
+        conclusion: 'The last nonzero divisor is the longest cut that divides both ribbons evenly.',
+        conclusionTemplate:
+          'The longest cut is {{output}} cm. The last nonzero divisor divides both {{first}} cm and {{second}} cm exactly.',
         timeline: {
           key: 'first',
           from: 1,
@@ -280,6 +289,11 @@
         parameters: {
           number: 84
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'Multiply all the prime factors, including repeats, to recover the pack size. A pack of one needs no prime factors.',
+        conclusionTemplate:
+          'For a pack of {{number}}, the product is {{factorText}}. Count repeats separately. A pack of one needs no prime factors.',
         timeline: {
           key: 'number',
           from: 1,
@@ -400,6 +414,11 @@
           numerator: 6,
           denominator: 8
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'Dividing both terms by their greatest common divisor preserves the position on the line.',
+        conclusionTemplate:
+          'Dividing both terms of {{numerator}}/{{denominator}} by {{gcd}} gives {{fractionLabel}}. Both fractions describe the same point.',
         timeline: {
           key: 'numerator',
           from: -12,
@@ -492,19 +511,9 @@
         summary:
           'Use digits from zero through one less than the base, multiply each digit by its positional power of the base, and add the contributions.',
         context:
-          'A counter holds a fixed number of items. Grouping by a chosen base changes its place weights and digits. Switch between binary, ternary and decimal while the weighted contributions still add to the same item count.',
+          'Set the item count once. Play moves the base from 2 to 10. Watch the digits regroup while the gold bars still add to the same total.',
         question: 'What changes when the same counter is written in another base?',
         variables: [
-          {
-            key: 'value',
-            symbol: 'n',
-            label: 'Item count n',
-            unit: 'items',
-            min: 0,
-            max: 63,
-            step: 1,
-            discrete: true
-          },
           {
             key: 'base',
             symbol: 'b',
@@ -514,16 +523,31 @@
             max: 10,
             step: 1,
             discrete: true
+          },
+          {
+            key: 'value',
+            symbol: 'n',
+            label: 'Item count n',
+            unit: 'items',
+            min: 0,
+            max: 63,
+            step: 1,
+            discrete: true
           }
         ],
         parameters: {
           value: 27,
           base: 2
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'The base determines what each place is worth. Add the weighted digits to recover the original count.',
+        conclusionTemplate:
+          'The counter reads {{representation}}. Its weighted digits add to {{output}}, the same item count in every base.',
         timeline: {
-          key: 'value',
-          from: 0,
-          to: 63,
+          key: 'base',
+          from: 2,
+          to: 10,
           durationMs: 16000
         },
         steps: [
@@ -545,7 +569,7 @@
             to: 0.5,
             focus: 'input',
             title: 'Keep the quantity fixed',
-            body: 'The choice of base changes the representation, not n.',
+            body: 'In base {{base}}, each place is worth {{base}} times the place to its right. The item count stays at {{value}}.',
             formula: 'n = {{value}}; b = {{base}}',
             focusLabel: 'Keep the quantity fixed',
             focusDescription:
@@ -569,7 +593,7 @@
             to: 1,
             focus: 'output',
             title: 'Reconstruct the count',
-            body: 'Geometry and Graph show the same weighted-place calculation.',
+            body: 'Read {{representation}} from the largest place to the smallest. The contributions add to {{output}}.',
             formula: '{{representation}}; sum = {{output}}',
             focusLabel: 'Reconstruct the count',
             focusDescription:
@@ -593,7 +617,7 @@
             role: 'output',
             label: 'Reconstruct the count',
             template: '{{representation}}; sum = {{output}}',
-            description: 'Geometry and Graph show the same weighted-place calculation.'
+            description: 'Add the contributions to recover the item count.'
           }
         ]
       },
@@ -640,8 +664,14 @@
           available: 5,
           slots: 3
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'Switching two people between different roles creates a new assignment. Each filled role leaves one fewer choice for the next.',
+        conclusionTemplate:
+          'With {{available}} volunteers and {{slots}} roles, the number of assignments is {{output}}. Each filled role leaves one fewer choice for the next.',
         timeline: {
           key: 'slots',
+          maxKey: 'available',
           from: 0,
           to: 5,
           durationMs: 16000
@@ -760,8 +790,14 @@
           available: 6,
           chosen: 3
         },
+        goal: { kind: 'exploration' },
+        conclusion:
+          'Each team of k people appears in k! orders. Dividing the ordered count by k! keeps one copy of each team.',
+        conclusionTemplate:
+          'Each team appears in {{ordersPerTeam}} orders. Divide {{orderedCount}} ordered selections by {{ordersPerTeam}} to get the team count of {{output}}.',
         timeline: {
           key: 'chosen',
+          maxKey: 'available',
           from: 0,
           to: 6,
           durationMs: 16000
@@ -1307,10 +1343,10 @@
         ]
       },
       'numeral-system': {
-        variableKey: 'value',
-        symbol: 'n',
-        variableLabel: 'Item count n',
-        unit: 'items',
+        variableKey: 'base',
+        symbol: 'b',
+        variableLabel: 'Representation base b',
+        unit: 'dimensionless',
         effectLabel:
           'Use digits from zero through one less than the base, multiply each digit by its positional power of the base, and add the contributions.',
         steps: [

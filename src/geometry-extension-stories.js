@@ -8,6 +8,8 @@
   const specs = {
     'regular-polygon': {
       title: 'How much floor do equal pavilion panels enclose?',
+      conclusionTemplate:
+        'The {{sides}} equal panels cover about {{output}} m² in total. For a fixed number of sides, doubling the radius quadruples that area.',
       unit: 'm²',
       context:
         'A pavilion floor has n equal straight sides, with every corner R metres from its center. Join the center to adjacent corners to make n equal triangular panels. Change the corner radius R or the whole side count n, then follow each panel into the total floor area.',
@@ -61,12 +63,15 @@
     },
     'sphere-measurement': {
       title: 'How does a spherical tank’s radius change its capacity?',
+      conclusionTemplate:
+        'At radius {{radius}} m the tank holds about {{output}} m³. Doubling the radius doubles each of three length factors, so capacity grows eightfold.',
       unit: 'm³',
       context:
         'An ideal spherical tank is completely full. Change its inner radius r, measured from center to the modeled spherical surface. A circle shows the great-circle cross-section on a fixed metre scale; a separate volume bar measures the tank’s capacity. Follow the same radius into diameter, spherical surface area and volume.',
       summary:
         'Double the radius to obtain diameter, square it for the surface-area law and cube it for the volume law. Keep the great-circle area, spherical surface area and tank volume in their own units.',
       parameters: { radius: 2 },
+      timeline: { from: 1, to: 2 },
       variables: [
         {
           key: 'radius',
@@ -237,6 +242,7 @@
       unit: spec.unit,
       title: spec.title,
       question: spec.title,
+      goal: { kind: 'exploration' },
       eyebrow: 'One dimension, connected measurements',
       presentation:
         slug === 'sphere-measurement'
@@ -256,8 +262,8 @@
       parameters: spec.parameters,
       timeline: {
         key: spec.variables[0].key,
-        from: spec.variables[0].min,
-        to: spec.variables[0].max,
+        from: spec.timeline?.from ?? spec.variables[0].min,
+        to: spec.timeline?.to ?? spec.variables[0].max,
         durationMs: 18000
       },
       steps: [
@@ -287,7 +293,8 @@
       calculation,
       assumptions: spec.assumptions,
       sourceRefs: spec.sourceRefs,
-      conclusion: spec.summary
+      conclusion: spec.summary,
+      conclusionTemplate: spec.conclusionTemplate
     };
   });
   const quantities = Object.fromEntries(

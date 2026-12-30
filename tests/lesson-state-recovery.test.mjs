@@ -254,6 +254,240 @@ function harness(withControl = false, moduleOptions = {}) {
   };
 }
 
+function predictionHarness({ reduced = true, canRunExperiment, moduleOptions = {} } = {}) {
+  const story = {
+    id: 'grow-square',
+    title: 'Grow a square',
+    kicker: 'Side and area',
+    question: 'Does area triple?',
+    prediction: [
+      { id: 'no', label: 'Area grows ninefold', feedback: 'Area has two side factors.' },
+      { id: 'yes', label: 'Area triples', feedback: 'That follows side length, not its square.' }
+    ],
+    answerId: 'no',
+    start: { q: 1 },
+    finish: { q: 3 },
+    sweep: { key: 'q', from: 1, to: 3, durationMs: 300 },
+    view: 'geometry',
+    explanation: 'Area grows from one to nine.',
+    insight: 'Keep side and area separate.',
+    connection: {
+      formula: '3² = 9',
+      focus: ['q', 'output'],
+      visual: 'Follow the side into the square.',
+      transfer: { question: 'Double the side?', answer: 'Four times the area.' }
+    }
+  };
+  const h = harness(true, { experiments: [story], ...moduleOptions });
+  h.media.length = 0;
+  const semanticBefore = Object.getOwnPropertyDescriptor(globalThis, 'AtlasSemanticLinks');
+  const highlights = [];
+  globalThis.AtlasSemanticLinks = {
+    paint(_stage, keys) {
+      highlights.push([...keys]);
+      return keys.length;
+    }
+  };
+  const content = h.surface.querySelector('.story-content');
+  for (const selector of [
+    '[data-experiment-return]',
+    '[data-challenge-scene]',
+    '[data-transfer-reveal]',
+    '.challenge-transfer'
+  ])
+    content.selectors.set(
+      selector,
+      new Element(selector.includes('transfer') ? 'details' : 'button')
+    );
+  const prediction = new Element('button');
+  prediction.dataset.prediction = 'yes';
+  content.matches.set('[data-prediction]', [prediction]);
+  const host = Playground.mount(h.root, {
+    slug: 'static-test',
+    parameters: h.parameters,
+    canRunExperiment
+  });
+  h.media[1].matches = reduced;
+  return {
+    ...h,
+    host,
+    story,
+    content,
+    prediction,
+    highlights,
+    restore() {
+      host.destroy();
+      h.restore();
+      if (semanticBefore) Object.defineProperty(globalThis, 'AtlasSemanticLinks', semanticBefore);
+      else delete globalThis.AtlasSemanticLinks;
+    }
+  };
+}
+
+test('prediction and feedback controls leave the experiment untouched, and Return restores parameters, view, camera and pin', () => {
+  const h = predictionHarness();
+  try {
+    h.host.applyParameters({ q: 2.5 }, { immediate: true });
+    h.host.restoreViewState({ view: 'table', camera: 0.42, baseline: { q: 2 }, inspector: null });
+    h.host.selectQuantities(['original-mark']);
+    const before = { parameters: h.host.getParameters(), view: h.host.getViewState() };
+    h.prediction.onclick();
+    assert.deepEqual(h.host.getParameters(), before.parameters);
+    assert.deepEqual(h.host.getViewState(), before.view);
+    h.content.querySelector('.story-run').onclick();
+    assert.equal(h.host.getParameters().q, 3);
+    assert.equal(
+      h.host.getViewState().view,
+      'table',
+      'Trying a challenge preserves an explicitly chosen representation'
+    );
+    assert.equal(h.host.getExperimentState().phase, 'complete');
+    assert.match(h.content.innerHTML, /That follows side length/);
+    h.content.querySelector('[data-challenge-scene]').onclick();
+    assert.deepEqual(h.highlights.at(-1), ['q', 'output']);
+    assert.equal(
+      h.host.getViewState().view,
+      'geometry',
+      'The named visual action explicitly adopts the authored representation'
+    );
+    assert.equal(
+      h.host.getParameters().q,
+      3,
+      'Choosing the visual leaves the calculation untouched'
+    );
+    h.content.querySelector('[data-transfer-reveal]').onclick();
+    assert.equal(h.host.getExperimentState().transferRevealed, true);
+    assert.equal(h.host.getParameters().q, 3, 'Revealing reasoning never loads another example');
+    assert.equal(
+      h.host.getExperimentState().phase,
+      'complete',
+      'A view-only change keeps feedback valid'
+    );
+    h.content.querySelector('[data-experiment-return]').onclick();
+    assert.deepEqual(h.host.getParameters(), before.parameters);
+    assert.deepEqual(h.host.getViewState(), before.view);
+    assert.deepEqual(h.highlights.at(-1), ['original-mark']);
+    assert.equal(h.host.getExperimentState().backup, null);
+  } finally {
+    h.restore();
+  }
+});
+
+test('transient challenge restore changes presentation only, preserves the return snapshot and rejects invalid cached state', () => {
+  const h = predictionHarness();
+  try {
+    h.host.applyParameters({ q: 2.5 }, { immediate: true });
+    h.host.restoreViewState({ view: 'table', camera: 0.42, baseline: { q: 2 }, inspector: null });
+    h.content.querySelector('.story-run').onclick();
+    const state = h.host.getExperimentState();
+    h.host.restoreViewState({ view: 'geometry', camera: 0.7, baseline: null, inspector: null });
+    const current = h.host.getViewState();
+    assert.equal(h.host.restoreExperimentState(state).valid, true);
+    assert.deepEqual(h.host.getViewState(), current);
+    assert.equal(h.host.getParameters().q, 3);
+    const invalid = {
+      ...state,
+      backup: { ...state.backup, viewState: { ...state.backup.viewState, camera: 99 } }
+    };
+    assert.equal(h.host.restoreExperimentState(invalid).valid, false);
+    assert.equal(h.host.getParameters().q, 3);
+    h.content.querySelector('[data-experiment-return]').onclick();
+    assert.equal(h.host.getParameters().q, 2.5);
+    assert.equal(h.host.getViewState().view, 'table');
+    assert.equal(h.host.getViewState().camera, 0.42);
+    state.backup.parameters.q = 7;
+    assert.equal(h.host.getParameters().q, 2.5, 'Returned parameters own their data');
+  } finally {
+    h.restore();
+  }
+});
+
+test('a connection guard blocks Run and Return without replacing settings or the return snapshot', () => {
+  let allowed = false;
+  const actions = [];
+  const h = predictionHarness({
+    canRunExperiment: action => {
+      actions.push(action);
+      return { valid: allowed, reason: 'Turn off shared x first.' };
+    }
+  });
+  try {
+    h.content.querySelector('.story-run').onclick();
+    assert.equal(h.host.getParameters().q, 2);
+    assert.equal(h.host.getExperimentState().backup, null);
+    assert.match(h.content.innerHTML, /Turn off shared x first/);
+    allowed = true;
+    h.content.querySelector('.story-run').onclick();
+    assert.equal(h.host.getParameters().q, 3);
+    allowed = false;
+    h.content.querySelector('[data-experiment-return]').onclick();
+    assert.equal(h.host.getParameters().q, 3);
+    assert.equal(h.host.getExperimentState().backup.parameters.q, 2);
+    allowed = true;
+    h.content.querySelector('[data-experiment-return]').onclick();
+    assert.equal(h.host.getParameters().q, 2);
+    assert.deepEqual(actions, ['run', 'run', 'return', 'return']);
+  } finally {
+    h.restore();
+  }
+});
+
+test('a challenge owns its declared animation path even when the free animator has no matching sweep', t => {
+  let now = 0;
+  t.mock.method(globalThis.performance, 'now', () => now);
+  const h = predictionHarness({ reduced: false });
+  try {
+    h.content.querySelector('.story-run').onclick();
+    assert.equal(h.host.getParameters().q, 1);
+    assert.equal(h.host.getExperimentState().phase, 'running');
+    let processed = 0;
+    for (let step = 0; step < 4; step++) {
+      now += 100;
+      const until = h.frames.length;
+      for (; processed < until; processed++)
+        if (!h.cancelledFrames.has(processed + 1)) h.frames[processed](now);
+    }
+    assert.equal(h.host.getParameters().q, 3);
+    assert.equal(h.host.getExperimentState().phase, 'complete');
+  } finally {
+    h.restore();
+  }
+});
+
+test('an unfinished numeric edit cannot be replaced by Run, including after an earlier challenge', () => {
+  const h = predictionHarness();
+  try {
+    assert.equal(h.host.openExperiments(), true);
+    assert.equal(h.host.getParameters().q, 2);
+    h.content.querySelector('.story-run').onclick();
+    const input = h.root.querySelectorAll('[data-param]')[0];
+    input.value = '';
+    input.oninput();
+    assert.equal(Number.isNaN(h.host.getParameters().q), true);
+    h.content.querySelector('.story-run').onclick();
+    assert.equal(Number.isNaN(h.host.getParameters().q), true);
+    assert.equal(h.host.getExperimentState().backup.parameters.q, 2);
+    assert.match(h.content.innerHTML, /your settings have been kept/);
+    h.content.querySelector('[data-experiment-return]').onclick();
+    assert.equal(h.host.getParameters().q, 2);
+  } finally {
+    h.restore();
+  }
+});
+
+test('a registry boolean inspector validator supports prediction backup and Return', () => {
+  const h = predictionHarness({ moduleOptions: { validateInspectorState: () => true } });
+  try {
+    h.content.querySelector('.story-run').onclick();
+    assert.equal(h.host.getParameters().q, 3);
+    h.content.querySelector('[data-experiment-return]').onclick();
+    assert.equal(h.host.getParameters().q, 2);
+    assert.equal(h.host.getExperimentState().backup, null);
+  } finally {
+    h.restore();
+  }
+});
+
 test('destroy releases native controls and retained callbacks cannot rewrite the removed module or reopen focus', () => {
   const h = harness(true);
   let host,

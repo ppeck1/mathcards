@@ -107,6 +107,12 @@
     return pending||registered||declared;
   }
   function list(){installAll();return Object.freeze([...order].map(id=>registry.get(id)));}
+  // The Workbench picker needs names, not hundreds of evaluated definitions.
+  // Already registered modules (including replacements) own their titles.
+  function choices(){
+    const titles=new Map((Catalog?.cards||[]).map(card=>[card.slug,card.title]));
+    return [...order].map(id=>({id,title:(factories.has(id)&&titles.get(id))||get(id).title}));
+  }
   function createInstance(id,options={}){get(id);return registry.createInstance(id,options);}
-  return Object.freeze({...registry,register,get,has:id=>order.has(id),list,unregister,createInstance,symbolKeys});
+  return Object.freeze({...registry,register,get,has:id=>order.has(id),list,choices,unregister,createInstance,symbolKeys});
 });

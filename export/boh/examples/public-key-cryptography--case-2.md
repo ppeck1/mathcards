@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:public-key-cryptography:case-2", "id": "math:example:public-key-cryptography:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:public-key-cryptography", "example_id": "math:example:public-key-cryptography:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "9c10ff895ba3aa7d10ef519bb2093e41b66add662c97b2e7981e81dc15d1a7ef"}, "purpose": "How can a public operation have a separately held inverse?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "9c10ff895ba3aa7d10ef519bb2093e41b66add662c97b2e7981e81dc15d1a7ef", "status": "draft", "title": "Encrypt two", "topics": ["mathematics", "computation", "public key cryptography"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:public-key-cryptography:case-2", "id": "math:example:public-key-cryptography:case-2", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:public-key-cryptography", "example_id": "math:example:public-key-cryptography:case-2", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "1b8b80398e68fdfe41e05e21e54c42dd4606a7c4b55773040b0a05139df1d2c8"}, "purpose": "How can a public operation have a separately held inverse?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "1b8b80398e68fdfe41e05e21e54c42dd4606a7c4b55773040b0a05139df1d2c8", "status": "draft", "title": "Encrypt two", "topics": ["mathematics", "computation", "public key cryptography"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Encrypt two
@@ -8,7 +8,7 @@ Parent card: math:concept:public-key-cryptography; revision 0.1.0-draft. Origina
 
 Definition unit math:concept:public-key-cryptography; revision 0.1.0-draft. Setting: A puzzle mailbox publishes a cubing rule modulo 33. A sender transforms a number using that public rule; the receiver uses a private exponent to recover the original residue. Expression: $n=33,\quad e=3,\quad d=7,\qquad c=m^e\bmod n,\quad m=c^d\bmod n$. Conditions required for a defined value (a case may test their violation): The toy modulus is the product of distinct primes 3 and 11. The exponents satisfy 3×7=21≡1 modulo 20. Raw deterministic RSA with these tiny parameters provides no practical security. Scope: The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.
 
-Case unit math:example:public-key-cryptography:case-2. Setting: A puzzle mailbox publishes a cubing rule modulo 33. A sender transforms a number using that public rule; the receiver uses a private exponent to recover the original residue. Inputs: {"description": "Same key; message2."}. Result: {"conclusion": "Ciphertext8 recovers2."}. Limits: The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.
+Case unit math:example:public-key-cryptography:case-2. Setting: A puzzle mailbox publishes a cubing rule modulo 33. A sender transforms a number using that public rule; the receiver uses a private exponent to recover the original residue. Inputs: {"description": "Same key; message2."}. Result: {"conclusion": "Ciphertext 8 recovers 2."}. Limits: The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.
 
 ## Complete worked case
 
@@ -31,11 +31,11 @@ Case unit math:example:public-key-cryptography:case-2. Setting: A puzzle mailbox
     - expression: 8⁷ mod33=2
     - reason: The inverse exponent returns the message.
 - result:
-  - conclusion: Ciphertext8 recovers2.
+  - conclusion: Ciphertext 8 recovers 2.
 - interpretation: The rule applies to another residue without a new key.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Ciphertext8 recovers2.
+  - expected: Ciphertext 8 recovers 2.
 - limits: The arithmetic is a teaching example, not a security proof, implementation, or deployment guide. Knowledge of the small factors makes this private exponent easy to reconstruct; no equivalence between factoring and every RSA attack is asserted.
 - preset: null
 - provenance:

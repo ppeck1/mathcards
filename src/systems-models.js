@@ -456,8 +456,8 @@
     mint: '#c6f276',
     violet: '#b8a1ff'
   };
-  const text = (x, y, t, color = C.ink, size = 16) =>
-    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}">${esc(t)}</text>`;
+  const text = (x, y, t, color = C.ink, size = 16, centered = false) =>
+    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}"${centered ? ' text-anchor="middle"' : ''}>${esc(t)}</text>`;
   const line = (x, y, xx, yy, c = C.grid) =>
     `<line x1="${x}" y1="${y}" x2="${xx}" y2="${yy}" stroke="${c}" stroke-width="2"/>`;
   const circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
@@ -626,7 +626,8 @@
         ) +
         text(left, 300, fmt(p.volume) + ' L · ' + fmt(p.temperature) + ' K', C.muted, 17);
     } else if (s === 'artificial-neuron' || s === 'hebbian-learning') {
-      const xs = [left + 20, mid, right - 20],
+      const narrow = o.compact && o.sceneControl === false,
+        xs = narrow ? [60, mid, 300] : [left + 20, mid, right - 20],
         maxima = s === 'artificial-neuron' ? [3, 8, 1] : [1, 1, 0.4],
         vals = s === 'artificial-neuron' ? [p.signal, r.z, r.output] : [p.pre, r.product, r.output],
         labels =
@@ -634,7 +635,9 @@
             ? ['Input', 'Weighted + bias', 'Activation']
             : ['Activity u', 'Activity product', 'New weight'];
       xs.forEach((x, i) => {
-        if (i < 2) b += arrow(x + 18, 185, xs[i + 1] - 18, 185, C.muted);
+        // Reserve the maximum circle radius so arrows never cross a growing node.
+        const inset = narrow ? 35 : 18;
+        if (i < 2) b += arrow(x + inset, 185, xs[i + 1] - inset, 185, C.muted);
         b += group(
           i === 0
             ? s === 'artificial-neuron'
@@ -651,12 +654,28 @@
             30 * Math.sqrt(Math.abs(vals[i]) / maxima[i]),
             [C.cyan, C.violet, C.gold][i]
           ) +
-            text(Math.max(left, x - 22), 235, fmt(vals[i]), C.ink, 18) +
-            text(Math.max(left, x - 25), 270, labels[i], C.muted, o.compact ? 12 : 15),
+            text(
+              narrow ? x : Math.max(left, x - 22),
+              narrow ? 239 : 235,
+              fmt(vals[i]),
+              C.ink,
+              narrow ? 16 : 18,
+              narrow
+            ) +
+            text(
+              narrow ? x : Math.max(left, x - 25),
+              270,
+              labels[i],
+              C.muted,
+              o.compact && !narrow ? 12 : 15,
+              narrow
+            ),
           i === 0 ? 'input' : i === 2 ? 'output' : 'intermediate'
         );
       });
-      b += text(left, 313, 'Circle area: magnitude on fixed stage scales', C.muted, 13);
+      b += narrow
+        ? text(mid, 310, 'Area shows magnitude on each scale', C.muted, 15, true)
+        : text(left, 313, 'Circle area: magnitude on fixed stage scales', C.muted, 13);
     } else {
       const scale = (w - 80) / 22000;
       [p.enthalpy, -r.thermalTerm, r.output].forEach(
@@ -765,7 +784,7 @@
               ? r.output
                 ? 'True · A ⊆ B'
                 : 'False · A ⊈ B'
-              : fmt(r.output) + ' ' + d.unit,
+              : fmt(r.output) + ' ' + (d.unit === 'tools' && r.output === 1 ? 'tool' : d.unit),
             C.gold,
             27
           ),

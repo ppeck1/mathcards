@@ -109,7 +109,7 @@
     const changeSource=()=>{session.disconnect('Source quantity changed. Choose Connect to start the new link.');populate(true);paint(true);options.onChange?.();};
     const changeTarget=()=>{session.disconnect('Receiving input changed. Choose Connect to start the new link.');paint(true);options.onChange?.();};
     function handoff(wasFocused,...targets){if(wasFocused)targets.find(node=>!node.hidden&&!node.disabled)?.focus({preventScroll:true});}
-    const start=()=>{const wasFocused=element.ownerDocument.activeElement===connect;session.connect(descriptor());paint(true);handoff(wasFocused,disconnect,connect,sourceSelect,direction);options.onChange?.();};
+    const start=()=>{const wasFocused=element.ownerDocument.activeElement===connect;if(options.beforeConnect?.()===false)return;session.connect(descriptor());paint(true);handoff(wasFocused,disconnect,connect,sourceSelect,direction);options.onChange?.();};
     const stop=()=>{const wasFocused=element.ownerDocument.activeElement===disconnect;session.disconnect('Disconnected. Both modules are independent.');paint(true);handoff(wasFocused,connect,sourceSelect,direction);options.onChange?.();};
     const events=[[direction,'change',changeDirection],[sourceSelect,'change',changeSource],[targetSelect,'change',changeTarget],[connect,'click',start],[disconnect,'click',stop]];
     for(const[node,event,handler]of events)node.addEventListener(event,handler);

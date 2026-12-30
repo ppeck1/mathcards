@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:experimental-design", "id": "math:concept:experimental-design", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:experimental-design", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "82cbb67e505a844aa8da56fad71b46dd6e29af92950eb310b3c2f2658715695d"}, "purpose": "What rule makes a comparison interpretable before outcomes are inspected?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "82cbb67e505a844aa8da56fad71b46dd6e29af92950eb310b3c2f2658715695d", "status": "draft", "title": "Experimental design", "topics": ["mathematics", "experimental-design", "experimental design"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:experimental-design", "id": "math:concept:experimental-design", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:experimental-design", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "7591125d6f891156adee8a299bf5ff8206f0884d64a19612c3ddf22939aceb75"}, "purpose": "What rule makes a comparison interpretable before outcomes are inspected?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "7591125d6f891156adee8a299bf5ff8206f0884d64a19612c3ddf22939aceb75", "status": "draft", "title": "Experimental design", "topics": ["mathematics", "experimental-design", "experimental design"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Experimental design
@@ -234,9 +234,9 @@ Experimental design declares the units, treatment assignments and comparison bef
   - question: Mix low and high responses
   - setting: Four fictional test objects have fixed null-model response values 2,4,6,8. A complete randomized assignment sends exactly two objects to a label T and the rest to C, making the assignment distribution of a mean contrast hand-checkable.
   - assumptions:
-    - Use exactly the stated case givens: Same fixed values; T receives units 1 and 3, C receives 2 and 4.
+    - Use exactly the stated case givens: Units 1 through 4 have fixed responses (2, 4, 6, 8). Assign 1 and 3 to T and 2 and 4 to C.
   - inputs:
-    - description: Same fixed values; T receives units 1 and 3, C receives 2 and 4.
+    - description: Units 1 through 4 have fixed responses (2, 4, 6, 8). Assign 1 and 3 to T and 2 and 4 to C.
   - steps:
     - Item:
       - index: 1
@@ -270,9 +270,9 @@ Experimental design declares the units, treatment assignments and comparison bef
   - question: Enumerate the design distribution
   - setting: Four fictional test objects have fixed null-model response values 2,4,6,8. A complete randomized assignment sends exactly two objects to a label T and the rest to C, making the assignment distribution of a mean contrast hand-checkable.
   - assumptions:
-    - Use exactly the stated case givens: The six T subsets are {1,2},{1,3},{1,4},{2,3},{2,4},{3,4}.
+    - Use exactly the stated case givens: Units 1 through 4 have fixed responses (2, 4, 6, 8). Assign two to T and the rest to C, with each of the six assignments equally likely.
   - inputs:
-    - description: The six T subsets are {1,2},{1,3},{1,4},{2,3},{2,4},{3,4}.
+    - description: Units 1 through 4 have fixed responses (2, 4, 6, 8). Assign two to T and the rest to C, with each of the six assignments equally likely.
   - steps:
     - Item:
       - index: 1
@@ -306,9 +306,9 @@ Experimental design declares the units, treatment assignments and comparison bef
   - question: Recover an allocation for a target contrast
   - setting: Four fictional test objects have fixed null-model response values 2,4,6,8. A complete randomized assignment sends exactly two objects to a label T and the rest to C, making the assignment distribution of a mean contrast hand-checkable.
   - assumptions:
-    - Use exactly the stated case givens: Same four responses total 20; each group has two units; target T-minus-C difference is 2.
+    - Use exactly the stated case givens: Units 1 through 4 have fixed responses (2, 4, 6, 8). Assign two units to each group for a T-minus-C mean difference of 2.
   - inputs:
-    - description: Same four responses total 20; each group has two units; target T-minus-C difference is 2.
+    - description: Units 1 through 4 have fixed responses (2, 4, 6, 8). Assign two units to each group for a T-minus-C mean difference of 2.
   - steps:
     - Item:
       - index: 1
@@ -342,9 +342,9 @@ Experimental design declares the units, treatment assignments and comparison bef
   - question: A deterministic label rule
   - setting: Four fictional test objects have fixed null-model response values 2,4,6,8. A complete randomized assignment sends exactly two objects to a label T and the rest to C, making the assignment distribution of a mean contrast hand-checkable.
   - assumptions:
-    - Use exactly the stated case givens: Instead of randomizing, always label the two largest fixed responses T.
+    - Use exactly the stated case givens: Units 1 through 4 have fixed responses (2, 4, 6, 8). Always assign the two largest responses to T and the other two to C.
   - inputs:
-    - description: Instead of randomizing, always label the two largest fixed responses T.
+    - description: Units 1 through 4 have fixed responses (2, 4, 6, 8). Always assign the two largest responses to T and the other two to C.
   - steps:
     - Item:
       - index: 1

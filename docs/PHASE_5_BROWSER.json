@@ -1,0 +1,186 @@
+{
+  "scope": "Local isolated browsers with synthetic notes. Touch, viewport and enlarged text emulation. No physical phone, spoken feedback or Safari verification.",
+  "artifacts": {
+    "web": "026799aef2f5d6c69d21bc8f3a4cd735f8137b67f42702c423110298f5d2f82d",
+    "offline": "4f338e76d1872678bb13e2fccb7b03ab8a2d6991478a151df11a0a4c43dae52b",
+    "canonical": "7d22b0880835eaf2cfe9ca5aed4600a0ad91277fc50cf1ef7f82d6618b3f70df"
+  },
+  "common": [
+    "Explore fits 320 CSS pixels with doubled root text",
+    "The learning path reveals the focused Ratio heading",
+    "Ratio exposes a named slider with units",
+    "The Story value responds to a keyboard endpoint",
+    "The capture dialog has a name and reveals its observation field",
+    "Connection fields fit the short landscape dialog",
+    "A Notebook connection reveals the focused lesson title",
+    "Full search reveals its input after a keyboard handoff",
+    "function-composition fits with doubled text",
+    "real-logarithm fits with doubled text",
+    "pseudocomplements fits with doubled text",
+    "Workbench controls fit with doubled text",
+    "Rotation retains the selected B, its pin and shared input",
+    "Expanded playground exposes a named dialog",
+    "Tab stays in the expanded playground",
+    "Escape restores the visible Focus control",
+    "Resume focuses a heading naming the selected module",
+    "One playground resumes with B pinned and x still shared",
+    "Both original x values survive the detour",
+    "This run kept the enlarged text setting"
+  ],
+  "chromiumAdditional": [
+    "Cancelling a graph drag releases the handle and ignores hover",
+    "Graph arrow keys update the same input and keep handle focus",
+    "Forced colors retain an underline for the selected module and view",
+    "Exposed Workbench controls have names",
+    "The accessible graph value matches the edited number",
+    "Changing the motion preference stops playback and leaves the value stable"
+  ],
+  "allEngines": "No outside requests or runtime errors",
+  "browsers": [
+    {
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "engine": "chromium",
+      "date": "2026-12-28T16:26:14.014Z",
+      "passed": 27,
+      "checks": 27,
+      "errors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    {
+      "browser": "edge",
+      "version": "159.0.4402.78",
+      "engine": "chromium",
+      "date": "2026-12-28T16:26:14.487Z",
+      "passed": 27,
+      "checks": 27,
+      "errors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "engine": "firefox",
+      "date": "2026-12-28T16:25:38.500Z",
+      "passed": 21,
+      "checks": 21,
+      "errors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "engine": "webkit",
+      "date": "2026-12-28T16:24:55.226Z",
+      "passed": 21,
+      "checks": 21,
+      "errors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    }
+  ],
+  "openingSweep": {
+    "engine": "Chrome",
+    "width": 320,
+    "height": 740,
+    "rootFont": "200%",
+    "opened": 367,
+    "pageOverflow": [],
+    "shortTargets": [],
+    "errors": []
+  },
+  "regression": {
+    "date": "2026-12-28T16:27:16.298Z",
+    "passed": true,
+    "checks": 55,
+    "errors": 0,
+    "failedRequests": 0,
+    "outsideRequests": 0,
+    "lessons": {
+      "width": 320,
+      "quantitative": 175,
+      "targets": 72,
+      "explorations": 103,
+      "guides": 192,
+      "examples": 960,
+      "stages": 2880,
+      "issues": []
+    },
+    "labels": [
+      {
+        "width": 390,
+        "diagrams": 53,
+        "opened": 367,
+        "issues": []
+      },
+      {
+        "width": 320,
+        "diagrams": 53,
+        "opened": 367,
+        "issues": []
+      },
+      {
+        "width": 375,
+        "diagrams": 53,
+        "opened": 53,
+        "issues": []
+      },
+      {
+        "width": 430,
+        "diagrams": 53,
+        "opened": 53,
+        "issues": []
+      }
+    ],
+    "coldStarts": [
+      {
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 841.5
+      },
+      {
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 901.2
+      },
+      {
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 848.3
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 950
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 898.3
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 867.5
+      },
+      {
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 1081.6
+      },
+      {
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 945.7
+      },
+      {
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 950.8
+      }
+    ]
+  }
+}

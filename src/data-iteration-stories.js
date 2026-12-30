@@ -44,7 +44,7 @@
         {role:'intermediate',label:'Follow its deviation and square',template:'x−μ = {{deviation4}} cm; (x−μ)² = {{square4}} cm²',description:'A signed difference becomes a nonnegative area on the shared square-area scale.'},
         {role:'output',label:'Average all four square areas',template:'σ² = {{sumSquaredDeviations}}/4 = {{variance}} cm²; σ = {{standardDeviation}} cm',description:'Variance averages all four squared deviations; the root gives standard deviation in centimetres.'}
       ],
-      conclusion:'At x=14 cm, the mean is 11 cm and the squared deviations are 9,1,1,9 cm², so the population variance is 5 cm². At x=10 cm, the mean is 10 cm and the squares are 4,0,4,0 cm², so variance is 2 cm² and standard deviation is √2 cm.',
+      conclusion:'Shortening the last strap from 14 cm to 10 cm moves the mean from 11 cm to 10 cm. The squared deviations now sum to 8 cm² instead of 20 cm². Dividing by four gives a drop in population variance from 5 cm² to 2 cm². Standard deviation falls from √5 cm to √2 cm.',
       assumptions:['The four lengths are an originally stipulated complete group, not a random sample used to estimate an unknown population.','Population variance divides by four; no sample-estimator correction is applied.','The first three lengths remain 8,10,12 cm. Their inequality prevents this one-parameter family from reaching zero variance.','Length bars use one centimetre scale, while deviation squares use a separate common area scale. Variance is in cm² and standard deviation in cm.'],sourceRefs:['source:openstax:statistics-spread','source:openstax:statistics-mean']
     },
     {

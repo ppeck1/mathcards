@@ -1,3 +1,41 @@
+# 0.35.0 — Public beta (2026-12-30)
+
+- Keep logarithm bases close to one distinct from an invalid base of one.
+- Give the conclusion when the last step finishes, including with reduced motion.
+- Keep a status region ready for save feedback and suppress duplicate notices.
+- Add a local 108-launch check and record the results of all three runs in
+  [the review matrix](docs/PHASE_18_READINESS_MATRIX.md).
+
+# 0.35.0-rc.3 — Local startup pass (2026-12-29)
+
+- Start web lessons with only the model, story and illustration families they use.
+  One startup script keeps the other families available without another request.
+- Load secondary definition fields with search and keep comparison fields available.
+- Open browser storage on first use and avoid redrawing unchanged flat scenes
+  when layout settles.
+
+# 0.35.0-rc.2 — Local corrective build (2026-12-29)
+
+- Show the selected order of composition, the logarithm's inverse check and
+  the difference between a finite secant and an analytic derivative.
+- Pause a playing Story when reduced motion is requested. Keep its current
+  inputs and let the reader choose when to resume.
+- Reopen saved inputs outside a Story's assumptions in the Playground
+  without rewriting the observation or losing the previous experiment.
+- Mark rounded vector lengths as approximate and explain that a sliding
+  triangle keeps its area when both the base and the height stay fixed.
+
+# 0.35.0-rc.1 — Local release candidate (2026-12-28)
+
+- Start with the recipe, choose a short learning path or find a lesson
+  through Subjects and search. The 367 draft lessons retain their existing
+  links. The shade sail now explains when its height lies along a side.
+- Carry lesson settings and unfinished comparisons across views. Explain
+  conflicting Notebook imports without offering an unavailable action.
+- Show progress during slow web loads and offer a retry or offline copy
+  after a failed download. Preserve the previous assets across edits to
+  the entry page. See the [local readiness matrix](docs/PHASE_7_READINESS_MATRIX.md).
+
 # 0.34.0 — Eight-book expansion and consolidation (2026-12-01)
 
 - Open the Workbench with the same quadratic/affine functions in opposite

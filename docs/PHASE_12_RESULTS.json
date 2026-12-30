@@ -1,0 +1,504 @@
+{
+  "scope": "Local candidate. Fresh headless Chrome processes with separate profiles and synthetic records. Independent file check with networking disabled.",
+  "artifacts": {
+    "version": "0.35.0-rc.1",
+    "web": "c2c63e91b4acff206f5568cac049c1e3d8fc883a7b1459aa550e174d04d6d6cf",
+    "offline": "187449410f22f68a24c51f5c3c90f934b70a8a1c5369c3a023c0e9d90b768df4",
+    "canonical": "38f47f4d5d8456eb7698fb9818981fe2bd9889ee13ac135a7733c60b680bd389",
+    "cards": 367,
+    "examples": 1839
+  },
+  "baseline": {
+    "phase": 11,
+    "web": "0a9b0e781e5afa15288e65f790c9dd55354c6fa6a82275152b88f9c87542f759",
+    "attempts": 36,
+    "underBudget": 35,
+    "medianMs": 957.3,
+    "p95Ms": 1276.5,
+    "maximumMs": 1611.8
+  },
+  "validation": {
+    "focusedNodePassed": 246,
+    "bootstrapMs": 913.1,
+    "integrity": true,
+    "source": true,
+    "format": true
+  },
+  "browser": {
+    "version": "159.0.8154.113",
+    "smokeWithStartup": [
+      {
+        "date": "2026-12-29T14:56:35.697Z",
+        "passed": true,
+        "passedChecks": 81,
+        "totalChecks": 81,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      },
+      {
+        "date": "2026-12-29T14:57:07.801Z",
+        "passed": true,
+        "passedChecks": 81,
+        "totalChecks": 81,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      },
+      {
+        "date": "2026-12-29T14:57:33.682Z",
+        "passed": true,
+        "passedChecks": 81,
+        "totalChecks": 81,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      },
+      {
+        "date": "2026-12-29T14:58:01.415Z",
+        "passed": true,
+        "passedChecks": 81,
+        "totalChecks": 81,
+        "runtimeErrors": 0,
+        "failedRequests": 0,
+        "outsideRequests": 0
+      }
+    ],
+    "delivery": {
+      "date": "2026-12-29T14:58:44.183Z",
+      "passed": true,
+      "passedChecks": 49,
+      "totalChecks": 49,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    },
+    "lessons": {
+      "date": "2026-12-29T14:59:13.362Z",
+      "passed": true,
+      "passedChecks": 82,
+      "totalChecks": 82,
+      "runtimeErrors": 0,
+      "failedRequests": 0,
+      "outsideRequests": 0
+    }
+  },
+  "standalone": {
+    "checks": [
+      "shortcut keeps the workspace title and focuses it",
+      "save identifies B",
+      "one notebook entry with readable date",
+      "unsaved name, active B, x=4, shared x and hidden overlay survived route change",
+      "note survived offline reload",
+      "no offline page errors"
+    ],
+    "logs": []
+  },
+  "playback": {
+    "width": 320,
+    "quantitative": 175,
+    "targets": 72,
+    "explorations": 103,
+    "guides": 192,
+    "examples": 960,
+    "stages": 2880,
+    "issues": []
+  },
+  "startup": {
+    "budgetMs": 1500,
+    "method": "Four successive --startup runs. One local preview, fresh Chrome processes at 1365 x 900. Navigation through two animation frames after route readiness.",
+    "serverPreparationMs": 1908,
+    "overall": {
+      "attempts": 36,
+      "underBudget": 36,
+      "medianMs": 904.6,
+      "p95Ms": 1355.1,
+      "maximumMs": 1463.3
+    },
+    "routes": {
+      "#explore": {
+        "attempts": 12,
+        "underBudget": 12,
+        "medianMs": 876.85,
+        "p95Ms": 1041.8,
+        "maximumMs": 1041.8
+      },
+      "#card/ratio-scale": {
+        "attempts": 12,
+        "underBudget": 12,
+        "medianMs": 893.65,
+        "p95Ms": 1463.3,
+        "maximumMs": 1463.3
+      },
+      "#workbench": {
+        "attempts": 12,
+        "underBudget": 12,
+        "medianMs": 970.9,
+        "p95Ms": 1109.2,
+        "maximumMs": 1109.2
+      }
+    },
+    "observations": [
+      {
+        "batch": 1,
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 709.7,
+        "readyMs": 335.8,
+        "firstFrameMs": 439.4,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 817,
+        "readyMs": 342.3,
+        "firstFrameMs": 454.7,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 1041.8,
+        "readyMs": 484.3,
+        "firstFrameMs": 645.1,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 896.9,
+        "readyMs": 766.9,
+        "firstFrameMs": 770.3,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 992,
+        "readyMs": 770,
+        "firstFrameMs": 784,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 1000.3,
+        "readyMs": 813.4,
+        "firstFrameMs": 818.3,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 994.1,
+        "readyMs": 581.1,
+        "firstFrameMs": 809.2,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 913.3,
+        "readyMs": 519.4,
+        "firstFrameMs": 773.7,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 1,
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 1109.2,
+        "readyMs": 652,
+        "firstFrameMs": 878.2,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 987.8,
+        "readyMs": 460.7,
+        "firstFrameMs": 607.6,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 727,
+        "readyMs": 399.9,
+        "firstFrameMs": 712.2,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 581.3,
+        "readyMs": 300.6,
+        "firstFrameMs": 437.9,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 649.4,
+        "readyMs": 466.4,
+        "firstFrameMs": 469.4,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 571.1,
+        "readyMs": 457.5,
+        "firstFrameMs": 521.3,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 655.5,
+        "readyMs": 463,
+        "firstFrameMs": 465.5,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 681.4,
+        "readyMs": 359.6,
+        "firstFrameMs": 493.7,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 592,
+        "readyMs": 305.9,
+        "firstFrameMs": 420.3,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 2,
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 518.4,
+        "readyMs": 258.1,
+        "firstFrameMs": 473.6,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 889.1,
+        "readyMs": 490,
+        "firstFrameMs": 700.5,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 857.2,
+        "readyMs": 476.5,
+        "firstFrameMs": 666.3,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 912.3,
+        "readyMs": 463.1,
+        "firstFrameMs": 613.7,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 844.9,
+        "readyMs": 651.6,
+        "firstFrameMs": 656,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 890.4,
+        "readyMs": 682.6,
+        "firstFrameMs": 685.9,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 884.5,
+        "readyMs": 841,
+        "firstFrameMs": 849.1,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 1026.4,
+        "readyMs": 694.2,
+        "firstFrameMs": 1014.7,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 961.8,
+        "readyMs": 597.9,
+        "firstFrameMs": 842.5,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 3,
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 980,
+        "readyMs": 554.6,
+        "firstFrameMs": 752.6,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 869.8,
+        "readyMs": 499.1,
+        "firstFrameMs": 655,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 883.9,
+        "readyMs": 507.5,
+        "firstFrameMs": 686.4,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 916.5,
+        "readyMs": 489.2,
+        "firstFrameMs": 900.6,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 922,
+        "readyMs": 707.3,
+        "firstFrameMs": 712.6,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 1355.1,
+        "readyMs": 941.9,
+        "firstFrameMs": 944.9,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 1463.3,
+        "readyMs": 1054.2,
+        "firstFrameMs": 1060.9,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 983,
+        "readyMs": 602.9,
+        "firstFrameMs": 971.2,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 944.7,
+        "readyMs": 558.7,
+        "firstFrameMs": 828.3,
+        "bytes": 1825324,
+        "complete": true
+      },
+      {
+        "batch": 4,
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 1050.3,
+        "readyMs": 618.1,
+        "firstFrameMs": 834.4,
+        "bytes": 1825324,
+        "complete": true
+      }
+    ]
+  }
+}

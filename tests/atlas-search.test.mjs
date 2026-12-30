@@ -31,6 +31,27 @@ test('search adapter loads offline without DOM, storage or model evaluation',()=
   assert.equal(typeof context.AtlasSearch.create,'function');assert.ok(Object.isFrozen(Search));
 });
 
+test('deferred example and symbol text yield the same ranked results as full lessons',()=>{
+  const full=[...cards,{slug:'example',title:'Example lesson',grammar:{symbols:[{meaning:'aperture'}]},
+    examples:[{id:'a',title:'snowfall',setting:'cabins',interpretation:'freeze'}]}];
+  const original=Search.create({cards:full,index});
+  const summaries=[...cards,{slug:'example',title:'Example lesson',examples:[{id:'a'}]}];
+  let reads=0;
+  const web=Search.create({cards:summaries,index,searchDetails:card=>{
+    reads++;
+    return full.find(source=>source.slug===card.slug);
+  }});
+  web.search('');
+  web.search('plus',{kind:'term'});
+  assert.equal(reads,0);
+  for(const word of ['aperture','snowfall','cabins','freeze','function']){
+    const expected=original.search(word,{kind:'card'});
+    assert.ok(expected.length);
+    assert.deepEqual(web.search(word,{kind:'card'}),expected);
+  }
+  assert.equal(reads,full.length);
+});
+
 test('card search text is prepared once only for a nonempty card or combined query',()=>{
   const context=vm.createContext({});
   vm.runInContext(`globalThis.normalizedInputs=[];const originalNormalize=String.prototype.normalize;String.prototype.normalize=function(...args){normalizedInputs.push(String(this));return originalNormalize.apply(this,args);};`,context);
@@ -79,8 +100,57 @@ test('lazy card rows preserve recursive text coverage, ranking, symbol scope and
   const symbol=Search.create({cards:rankedCards,index:{search:()=>[{...entry,symbols:['δ'],usedBy:[{slug:'fallback'}]}],isNotation:()=>true}});
   assert.deepEqual(symbol.search('δ',{kind:'card'}).map(hit=>hit.id),['fallback'],'Notation uses exact linked evidence rather than unrelated prose.');
   const many=Search.create({cards:Array.from({length:305},(_,i)=>({slug:'card-'+i,title:'Target '+String(i).padStart(3,'0')})),index:emptyIndex});
-  assert.equal(many.search('target',{kind:'card',limit:10000}).length,300);
+  assert.equal(many.search('target',{kind:'card',limit:10000}).length,305,'Explore can retrieve the entire matching collection');
   assert.equal(many.search('target',{kind:'card',limit:1.5}).length,100);
+});
+
+test('ordinary title words and scoped notation can share a query without hiding either destination',()=>{
+  const context=vm.createContext({});
+  vm.runInContext(fs.readFileSync(new URL('../src/math-index-data.js',import.meta.url),'utf8'),context);
+  const reference=MathIndex.hydrate(context.AtlasMathIndexData);
+  const cards=require('../src/learning-order.js').order(realCards);
+  const local=Search.create({cards,index:reference});
+  for(const [word,slug] of [['point','derivative'],['area','triangle-measurement'],['real','real-logarithm'],['ratio','ratio-scale'],['mean','sampling-distribution']]){
+    const hits=local.search(word,{kind:'card',limit:cards.length});
+    const expected=cards.filter(card=>card.title.toLowerCase().split(/[^a-z]+/).includes(word));
+    for(const card of expected)assert.ok(hits.some(hit=>hit.id===card.slug),word+' finds '+card.slug);
+    for(const compact of [true,false]){
+      const html=local.resultsMarkup(word,{compact});
+      assert.ok(html.includes('href="#card/'+slug+'"'),word+' shows a top lesson immediately');
+      assert.match(html,/href="#index\//);
+    }
+  }
+  assert.equal(local.search('ratio',{kind:'card'})[0].id,'ratio-scale','ratio leads with the named lesson, ahead of enumeration');
+  const terms=local.search('point',{kind:'term'});
+  assert.ok(terms.some(hit=>hit.href.endsWith('/search/point')),'The local unit keeps its exact lookup');
+  assert.ok(terms.some(hit=>hit.title.toLowerCase().includes('point')&&!hit.href.endsWith('/search/point')),'Title matches open outside the scoped filter');
+});
+
+test('large groups expose exact counts, reachable pages and a bounded preview for each result kind',()=>{
+  const terms=Array.from({length:407},(_,i)=>({id:'subject-'+i,title:'Term '+i,definition:'Meaning'}));
+  const cards=Array.from({length:367},(_,i)=>({slug:'lesson-'+i,title:'Sample lesson '+i}));
+  const local=Search.create({cards,index:{search:()=>terms}});
+  const html=local.resultsMarkup('sample');
+  assert.match(html,/774 results · Showing 8/);
+  assert.match(html,/See all 367 lessons/);
+  assert.match(html,/See all 407 definitions/);
+  assert.match(local.resultsMarkup('sample',{compact:true}),/774 results · Showing 6/);
+  assert.equal(local.search('sample',{kind:'card',limit:cards.length}).length,367);
+  assert.deepEqual(local.search('sample',{limit:2}).map(hit=>hit.kind),['term','card']);
+  for(const [kind,count] of [['term',407],['card',367]]){
+    const seen=new Set();
+    for(let page=1;page<=Math.ceil(count/25);page++){
+      const pageHtml=local.resultsMarkup('sample',{kind,page});
+      assert.ok(pageHtml.includes('Page '+page+' of '+Math.ceil(count/25)));
+      assert.equal((pageHtml.match(/tabindex="0"/g)||[]).length,1);
+      const anchors=Array.from(pageHtml.matchAll(/data-search-hit href="([^"]+)"/g));
+      assert.ok(anchors.length<=25);
+      for(const [,href] of anchors)seen.add(href);
+    }
+    assert.equal(seen.size,count);
+  }
+  assert.match(local.resultsMarkup('sample',{kind:'card',page:999}),/Showing 351–367/);
+  assert.match(local.resultsMarkup('sample',{kind:'card',page:-4}),/Showing 1–25/);
 });
 
 test('the first combined query prepares both complete lazy providers and later queries reuse them',()=>{
@@ -142,7 +212,8 @@ test('results and search markup stay accessible and escape authored text',()=>{
   assert.match(html,/Search all mathematics/);assert.match(html,/type="search"/);
   assert.doesNotMatch(html,/<script>|id=".*<unsafe>/);
   assert.match(model.resultsMarkup('+'),/Definitions & notation/);
-  assert.match(model.resultsMarkup('+'),/Interactive cards/);
+  assert.match(model.resultsMarkup('+'),/<h2>Lessons<\/h2>/);
+  assert.doesNotMatch(model.resultsMarkup('+'),/Interactive cards/);
   assert.match(model.resultsMarkup('linear'),/Atlas areas/);
   assert.match(model.resultsMarkup('nothing'),/No matches yet/);
 });

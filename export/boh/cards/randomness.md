@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:randomness", "id": "math:concept:randomness", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:randomness", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ea0709b39ff225e697f63e19363f2298be3c20663f4e8f8096e42ebec023de42"}, "purpose": "Can one observed pattern prove that its source was random?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ea0709b39ff225e697f63e19363f2298be3c20663f4e8f8096e42ebec023de42", "status": "draft", "title": "Randomness", "topics": ["mathematics", "information", "randomness"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:randomness", "id": "math:concept:randomness", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:randomness", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "0dfab481837e17b75145206fcc1aad4c9385a5ad9f89f86bf1012625f48b680b"}, "purpose": "Can one observed pattern prove that its source was random?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "0dfab481837e17b75145206fcc1aad4c9385a5ad9f89f86bf1012625f48b680b", "status": "draft", "title": "Randomness", "topics": ["mathematics", "information", "randomness"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Randomness
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:randomness; revision 0.1.0-draft. Setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic. Expression: $P(x_1,\ldots,x_n)=2^{-n}\quad\text{for independent fair bits}$. Conditions required for a defined value (a case may test their violation): The equal-probability expression assumes independent fair bits. All strings have the same stated fixed length. No statistical test can establish every property of an unknown source from four outcomes. Scope: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
+Definition unit math:concept:randomness; revision 0.1.0-draft. Setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule. Expression: $P(x_1,\ldots,x_n)=2^{-n}\quad\text{for independent fair bits}$. Conditions required for a defined value (a case may test their violation): The equal-probability expression assumes independent fair bits. All strings have the same stated fixed length. No statistical test can establish every property of an unknown source from four outcomes. Scope: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Randomness may describe a probability model, unpredictability relative to availa
 
 ## Definition
 
-- setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic.
+- setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule.
 - formal latex: P(x_1,\ldots,x_n)=2^{-n}\quad\text{for independent fair bits}
 - signature:
   - x i: one observed zero-or-one outcome
@@ -176,7 +176,7 @@ Randomness may describe a probability model, unpredictability relative to availa
   - title: One specified string
   - role: original_guided_example
   - question: One specified string
-  - setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic.
+  - setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule.
   - assumptions:
     - Use exactly the stated case givens: Four independent fair bits; event0101.
   - inputs:
@@ -191,11 +191,11 @@ Randomness may describe a probability model, unpredictability relative to availa
       - expression: (1/2)⁴=1/16
       - reason: Multiply by independence.
   - result:
-    - conclusion: Probability1/16.
+    - conclusion: Probability 1/16.
   - interpretation: An orderly-looking individual string is allowed under the model.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Probability1/16.
+    - expected: Probability 1/16.
   - limits: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
   - preset: null
   - provenance:
@@ -212,11 +212,11 @@ Randomness may describe a probability model, unpredictability relative to availa
   - title: Another specified string
   - role: original_guided_example
   - question: Another specified string
-  - setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic.
+  - setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule.
   - assumptions:
-    - Use exactly the stated case givens: Same model; event0000.
+    - Use exactly the stated case givens: Four independent fair bits are generated. Find the probability of the exact string 0000.
   - inputs:
-    - description: Same model; event0000.
+    - description: Four independent fair bits are generated. Find the probability of the exact string 0000.
   - steps:
     - Item:
       - index: 1
@@ -227,11 +227,11 @@ Randomness may describe a probability model, unpredictability relative to availa
       - expression: (1/2)⁴=1/16
       - reason: Use the same independent product.
   - result:
-    - conclusion: Probability1/16.
+    - conclusion: Probability 1/16.
   - interpretation: These two individual strings have equal model probability, though classes of patterns can differ.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Probability1/16.
+    - expected: Probability 1/16.
   - limits: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
   - preset: null
   - provenance:
@@ -248,11 +248,11 @@ Randomness may describe a probability model, unpredictability relative to availa
   - title: Count a broader event
   - role: original_guided_example
   - question: Count a broader event
-  - setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic.
+  - setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule.
   - assumptions:
-    - Use exactly the stated case givens: Same four-bit model; exactly two ones.
+    - Use exactly the stated case givens: Four independent fair bits are generated. Find the probability of exactly two ones.
   - inputs:
-    - description: Same four-bit model; exactly two ones.
+    - description: Four independent fair bits are generated. Find the probability of exactly two ones.
   - steps:
     - Item:
       - index: 1
@@ -263,11 +263,11 @@ Randomness may describe a probability model, unpredictability relative to availa
       - expression: 6×1/16=3/8
       - reason: Sum disjoint equal-probability strings.
   - result:
-    - conclusion: Probability3/8.
+    - conclusion: Probability 3/8.
   - interpretation: A class probability differs from the probability of one chosen string.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Probability3/8.
+    - expected: Probability 3/8.
   - limits: No finite display proves an unknown generator is fair, independent, or algorithmically random. A probability of one observed string is not automatically a meaningful hypothesis-test result.
   - preset: null
   - provenance:
@@ -284,7 +284,7 @@ Randomness may describe a probability model, unpredictability relative to availa
   - title: A deterministic balanced source
   - role: original_guided_example
   - question: A deterministic balanced source
-  - setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic.
+  - setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule.
   - assumptions:
     - Use exactly the stated case givens: The generator outputs010101… by rule.
   - inputs:
@@ -320,7 +320,7 @@ Randomness may describe a probability model, unpredictability relative to availa
   - title: A fixed-seed algorithm
   - role: original_guided_example
   - question: A fixed-seed algorithm
-  - setting: A display shows four bits. Compare the alternating string0101 with0000 under a fair independent generator, then ask what changes if the generator is deterministic.
+  - setting: A display shows four bits. Compare the chances of 0101 and 0000 under a fair independent generator, then consider a generator whose output follows a fixed rule.
   - assumptions:
     - Use exactly the stated case givens: An algorithm and its seed are both fully known.
   - inputs:

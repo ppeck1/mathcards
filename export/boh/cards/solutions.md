@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:solutions", "id": "math:concept:solutions", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:solutions", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "92b42813c0ddbf6c2d4876940c3f37990eaeb7382a868385fe93789a2e888b41"}, "purpose": "How can a mixture describe composition without confusing mass and moles?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "92b42813c0ddbf6c2d4876940c3f37990eaeb7382a868385fe93789a2e888b41", "status": "draft", "title": "Solutions", "topics": ["mathematics", "thermodynamics", "solutions"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:solutions", "id": "math:concept:solutions", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:solutions", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "9382ffd877e0ce2910dd4ff65e6bbb356ebd1b0fe5dbda831ad210bead4844e3"}, "purpose": "How can a mixture describe composition without confusing mass and moles?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "9382ffd877e0ce2910dd4ff65e6bbb356ebd1b0fe5dbda831ad210bead4844e3", "status": "draft", "title": "Solutions", "topics": ["mathematics", "thermodynamics", "solutions"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Solutions
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:solutions; revision 0.1.0-draft. Setting: A hypothetical two-component liquid ledger counts moles of A and B, then gives each a proportional share of a composition bar. Expression: $x_A=\frac{n_A}{n_A+n_B},\qquad x_B=1-x_A$. Conditions required for a defined value (a case may test their violation): Positive total mole amount; each component amount is nonnegative. A homogeneous phase is declared for the mixtures, not established by the fraction calculation. Pure endpoints are limiting compositions rather than two-component solutions. Scope: Composition arithmetic does not determine solubility, miscibility, reaction, density or ideality.
+Definition unit math:concept:solutions; revision 0.1.0-draft. Setting: A mixture contains two liquids. Use their amounts in moles to find each liquid’s share of the total. Compare equal amounts in moles with equal masses. Expression: $x_A=\frac{n_A}{n_A+n_B},\qquad x_B=1-x_A$. Conditions required for a defined value (a case may test their violation): Positive total mole amount; each component amount is nonnegative. A homogeneous phase is declared for the mixtures, not established by the fraction calculation. Pure endpoints are limiting compositions rather than two-component solutions. Scope: Composition arithmetic does not determine solubility, miscibility, reaction, density or ideality.
 
 ## Schema Version
 
@@ -83,7 +83,7 @@ A solution is a homogeneous phase containing more than one component. Mole fract
 
 ## Definition
 
-- setting: A hypothetical two-component liquid ledger counts moles of A and B, then gives each a proportional share of a composition bar.
+- setting: A mixture contains two liquids. Use their amounts in moles to find each liquid’s share of the total. Compare equal amounts in moles with equal masses.
 - formal latex: x_A=\frac{n_A}{n_A+n_B},\qquad x_B=1-x_A
 - signature:
   - n A,n B: mole amounts of the two components
@@ -175,7 +175,7 @@ A solution is a homogeneous phase containing more than one component. Mole fract
   - title: 1 mol A with 1 mol B
   - role: original_guided_example
   - question: 1 mol A with 1 mol B
-  - setting: A hypothetical two-component liquid ledger counts moles of A and B, then gives each a proportional share of a composition bar.
+  - setting: A mixture contains two liquids. Use their amounts in moles to find each liquid’s share of the total. Compare equal amounts in moles with equal masses.
   - assumptions:
     - Use exactly the stated case givens: Declared homogeneous binary state with nA=1 mol and nB=1 mol.
   - inputs:
@@ -211,7 +211,7 @@ A solution is a homogeneous phase containing more than one component. Mole fract
   - title: 1 mol A with 3 mol B
   - role: original_guided_example
   - question: 1 mol A with 3 mol B
-  - setting: A hypothetical two-component liquid ledger counts moles of A and B, then gives each a proportional share of a composition bar.
+  - setting: A mixture contains two liquids. Use their amounts in moles to find each liquid’s share of the total. Compare equal amounts in moles with equal masses.
   - assumptions:
     - Use exactly the stated case givens: Declared homogeneous binary state with nA=1 mol and nB=3 mol.
   - inputs:
@@ -247,7 +247,7 @@ A solution is a homogeneous phase containing more than one component. Mole fract
   - title: 3 mol A with 1 mol B
   - role: original_guided_example
   - question: 3 mol A with 1 mol B
-  - setting: A hypothetical two-component liquid ledger counts moles of A and B, then gives each a proportional share of a composition bar.
+  - setting: A mixture contains two liquids. Use their amounts in moles to find each liquid’s share of the total. Compare equal amounts in moles with equal masses.
   - assumptions:
     - Use exactly the stated case givens: Declared homogeneous binary state with nA=3 mol and nB=1 mol.
   - inputs:
@@ -283,7 +283,7 @@ A solution is a homogeneous phase containing more than one component. Mole fract
   - title: Equal masses do not mean equal mole fractions
   - role: original_guided_example
   - question: Equal masses do not mean equal mole fractions
-  - setting: A hypothetical two-component liquid ledger counts moles of A and B, then gives each a proportional share of a composition bar.
+  - setting: A mixture contains two liquids. Use their amounts in moles to find each liquid’s share of the total. Compare equal amounts in moles with equal masses.
   - assumptions:
     - Use exactly the stated case givens: Hypothetical components have molar masses MA=20 g/mol, MB=40 g/mol; take 20 g of each and assume one homogeneous phase.
   - inputs:
@@ -319,7 +319,7 @@ A solution is a homogeneous phase containing more than one component. Mole fract
   - title: Choose amounts for a target composition
   - role: original_guided_example
   - question: Choose amounts for a target composition
-  - setting: A hypothetical two-component liquid ledger counts moles of A and B, then gives each a proportional share of a composition bar.
+  - setting: A mixture contains two liquids. Use their amounts in moles to find each liquid’s share of the total. Compare equal amounts in moles with equal masses.
   - assumptions:
     - Use exactly the stated case givens: Target xA=0.2 in total amount n=5 mol; the binary-state amounts must be nonnegative.
   - inputs:

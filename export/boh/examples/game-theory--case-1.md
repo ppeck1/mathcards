@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:game-theory:case-1", "id": "math:example:game-theory:case-1", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:game-theory", "example_id": "math:example:game-theory:case-1", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e5b1b2f162a51d8315c54d142a154c9f77760f533f178856a57182c5c4fbd744"}, "purpose": "When can individually stable choices leave both players worse off?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e5b1b2f162a51d8315c54d142a154c9f77760f533f178856a57182c5c4fbd744", "status": "draft", "title": "Mutual sharing", "topics": ["mathematics", "dynamics", "game theory"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:game-theory:case-1", "id": "math:example:game-theory:case-1", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:game-theory", "example_id": "math:example:game-theory:case-1", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "f49013e966f16654ade824c4541cc9fe931e92ac09b88afe60f71ed0cdc6ba99"}, "purpose": "When can individually stable choices leave both players worse off?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "f49013e966f16654ade824c4541cc9fe931e92ac09b88afe60f71ed0cdc6ba99", "status": "draft", "title": "Mutual sharing", "topics": ["mathematics", "dynamics", "game theory"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Mutual sharing
@@ -8,7 +8,7 @@ Parent card: math:concept:game-theory; revision 0.1.0-draft. Original worked dra
 
 Definition unit math:concept:game-theory; revision 0.1.0-draft. Setting: Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping. Expression: $u(C,C)=(2,2),\quad u(C,D)=(0,3),\quad u(D,C)=(3,0),\quad u(D,D)=(1,1)$. Conditions required for a defined value (a case may test their violation): Each player maximizes its own displayed score. Choices occur in one round with the stated common payoff table. The model does not assert actual human preferences or behavior. Mixed-strategy calculations assume independent randomization. Scope: This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.
 
-Case unit math:example:game-theory:case-1. Setting: Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping. Inputs: {"description": "Action profile (C,C)."}. Result: {"conclusion": "(C,C)\\text{ is not a Nash equilibrium}"}. Limits: This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.
+Case unit math:example:game-theory:case-1. Setting: Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping. Inputs: {"description": "Both teams share (C, C) and score 2 each. A team that keeps (D) while the other shares scores 3."}. Result: {"conclusion": "(C,C)\\text{ is not a Nash equilibrium}"}. Limits: This invented one-round game does not determine outcomes under repetition, communication, altered incentives, or different preferences.
 
 ## Complete worked case
 
@@ -18,9 +18,9 @@ Case unit math:example:game-theory:case-1. Setting: Two workshop teams may share
 - question: Mutual sharing
 - setting: Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.
 - assumptions:
-  - Use exactly the stated case givens: Action profile (C,C).
+  - Use exactly the stated case givens: Both teams share (C, C) and score 2 each. A team that keeps (D) while the other shares scores 3.
 - inputs:
-  - description: Action profile (C,C).
+  - description: Both teams share (C, C) and score 2 each. A team that keeps (D) while the other shares scores 3.
 - steps:
   - Item:
     - index: 1

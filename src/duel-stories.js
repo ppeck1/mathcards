@@ -187,7 +187,7 @@
     ]
   ];
   const context =
-    'Two friends, A and B, meet for a sponge game on a lane marked in board steps. Choose different accuracy scales, then inspect a decision or replay a recorded first throw. The comparison follows the current player’s options while the main probability always names Player A.';
+    'Two friends, A and B, meet for a sponge game on a lane marked in board steps. Set the two accuracy scales and the first turn. In the interactive sandbox, step closer or throw and replay the decision. The comparison follows the current player’s options while the main probability always names Player A.';
   const story = {
     id: 'story:duel:sponge-duel',
     slug,
@@ -200,7 +200,7 @@
       compact: true,
       playgroundFirst: true,
       controlHint:
-        'Change one accuracy scale, follow its probability curve, then compare the two action values. The separate play controls reveal actions.'
+        'Change one accuracy scale and compare the two actions. Use the interactive sandbox for a trial or replay.'
     },
     summary:
       'Work backward from certain contact success. At each gap compare an immediate throw with the opponent’s best response after a step. Read A’s optimal chance separately from a seeded trial outcome.',
@@ -219,6 +219,7 @@
         }[c.key]
       })),
     choices: [],
+    goal: { kind: 'exploration' },
     timeline: { key: 'rA', from: 1, to: 6, durationMs: 18000 },
     steps: [
       {
@@ -259,7 +260,9 @@
     ],
     sourceRefs: ['source:duel:yale-handout', 'source:duel:original-model'],
     conclusion:
-      'A more accurate immediate throw need not be the best current choice: stepping changes both distance and whose turn it is. Backward induction compares those consequences before a trial outcome is known.'
+      'A more accurate immediate throw need not be the best current choice: stepping changes both distance and whose turn it is. Backward induction compares those consequences before a trial outcome is known.',
+    conclusionTemplate:
+      'Stepping is better when the chance left after the opponent’s best reply exceeds the current throw chance. At contact the only action is a certain hit. A’s best-play chance here is about {{output}}.'
   };
   const links = {
     variableKey: 'rA',

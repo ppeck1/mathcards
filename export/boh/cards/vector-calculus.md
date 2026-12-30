@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:vector-calculus", "id": "math:concept:vector-calculus", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:vector-calculus", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "09d45c44db807e4069040fabcc1fe4f550a9dc69dfb06b222728992acbf2bc06"}, "purpose": "How do a field’s uphill direction, local expansion, and local turning differ?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "09d45c44db807e4069040fabcc1fe4f550a9dc69dfb06b222728992acbf2bc06", "status": "draft", "title": "Vector calculus", "topics": ["mathematics", "analysis", "vector calculus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:vector-calculus", "id": "math:concept:vector-calculus", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:vector-calculus", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "87601ec3b24ba79b6b64b31ce87e1c1d04f765cfbb50dda7fc28dd009c97a2fa"}, "purpose": "How do a field’s uphill direction, local expansion, and local turning differ?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "87601ec3b24ba79b6b64b31ce87e1c1d04f765cfbb50dda7fc28dd009c97a2fa", "status": "draft", "title": "Vector calculus", "topics": ["mathematics", "analysis", "vector calculus"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Vector calculus
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:vector-calculus; revision 0.1.0-draft. Setting: A workshop floor has a declared scalar potential and several alternative flow fields. Keep their maps in the same coordinate space while distinguishing a scalar landscape from a vector pointing at every location. Expression: $\nabla\phi=(\partial\phi/\partial x,\partial\phi/\partial y),\quad\nabla\cdot F=\partial F_1/\partial x+\partial F_2/\partial y$. Conditions required for a defined value (a case may test their violation): Fields have continuous first partial derivatives on an open region containing the calculation points. The coordinates are Cartesian and the metric Euclidean. For the potential line-integral example, the entire piecewise smooth path lies in the domain of the stated scalar potential. A scalar potential and an independently chosen flow field are different model inputs. Scope: A zero curl does not imply a global potential without domain conditions. No general divergence or Stokes theorem is proved, and no measured physical flow is inferred from these invented fields.
+Definition unit math:concept:vector-calculus; revision 0.1.0-draft. Setting: A workshop floor has a landscape described by a scalar potential and several possible flow patterns. Compare the direction of steepest ascent with the expansion and rotation of a flow at a point. Expression: $\nabla\phi=(\partial\phi/\partial x,\partial\phi/\partial y),\quad\nabla\cdot F=\partial F_1/\partial x+\partial F_2/\partial y$. Conditions required for a defined value (a case may test their violation): Fields have continuous first partial derivatives on an open region containing the calculation points. The coordinates are Cartesian and the metric Euclidean. For the potential line-integral example, the entire piecewise smooth path lies in the domain of the stated scalar potential. A scalar potential and an independently chosen flow field are different model inputs. Scope: A zero curl does not imply a global potential without domain conditions. No general divergence or Stokes theorem is proved, and no measured physical flow is inferred from these invented fields.
 
 ## Schema Version
 
@@ -85,7 +85,7 @@ Vector calculus differentiates scalar and vector fields over space. Where a grad
 
 ## Definition
 
-- setting: A workshop floor has a declared scalar potential and several alternative flow fields. Keep their maps in the same coordinate space while distinguishing a scalar landscape from a vector pointing at every location.
+- setting: A workshop floor has a landscape described by a scalar potential and several possible flow patterns. Compare the direction of steepest ascent with the expansion and rotation of a flow at a point.
 - formal latex: \nabla\phi=(\partial\phi/\partial x,\partial\phi/\partial y),\quad\nabla\cdot F=\partial F_1/\partial x+\partial F_2/\partial y
 - signature:
   - x: horizontal Euclidean coordinate
@@ -253,7 +253,7 @@ Vector calculus differentiates scalar and vector fields over space. Where a grad
   - title: Find the uphill vector
   - role: original_guided_example
   - question: Find the uphill vector
-  - setting: A workshop floor has a declared scalar potential and several alternative flow fields. Keep their maps in the same coordinate space while distinguishing a scalar landscape from a vector pointing at every location.
+  - setting: A workshop floor has a landscape described by a scalar potential and several possible flow patterns. Compare the direction of steepest ascent with the expansion and rotation of a flow at a point.
   - assumptions:
     - Use exactly the stated case givens: φ(x,y)=x squared + y squared at point (1,2).
   - inputs:
@@ -290,7 +290,7 @@ Vector calculus differentiates scalar and vector fields over space. Where a grad
   - title: An expanding field
   - role: original_guided_example
   - question: An expanding field
-  - setting: A workshop floor has a declared scalar potential and several alternative flow fields. Keep their maps in the same coordinate space while distinguishing a scalar landscape from a vector pointing at every location.
+  - setting: A workshop floor has a landscape described by a scalar potential and several possible flow patterns. Compare the direction of steepest ascent with the expansion and rotation of a flow at a point.
   - assumptions:
     - Use exactly the stated case givens: F(x,y)=(x,y).
   - inputs:
@@ -327,7 +327,7 @@ Vector calculus differentiates scalar and vector fields over space. Where a grad
   - title: A rotating field
   - role: original_guided_example
   - question: A rotating field
-  - setting: A workshop floor has a declared scalar potential and several alternative flow fields. Keep their maps in the same coordinate space while distinguishing a scalar landscape from a vector pointing at every location.
+  - setting: A workshop floor has a landscape described by a scalar potential and several possible flow patterns. Compare the direction of steepest ascent with the expansion and rotation of a flow at a point.
   - assumptions:
     - Use exactly the stated case givens: G(x,y)=(-y,x).
   - inputs:
@@ -364,7 +364,7 @@ Vector calculus differentiates scalar and vector fields over space. Where a grad
   - title: Uniform translation
   - role: original_guided_example
   - question: Uniform translation
-  - setting: A workshop floor has a declared scalar potential and several alternative flow fields. Keep their maps in the same coordinate space while distinguishing a scalar landscape from a vector pointing at every location.
+  - setting: A workshop floor has a landscape described by a scalar potential and several possible flow patterns. Compare the direction of steepest ascent with the expansion and rotation of a flow at a point.
   - assumptions:
     - Use exactly the stated case givens: H(x,y)=(2,0).
   - inputs:
@@ -401,7 +401,7 @@ Vector calculus differentiates scalar and vector fields over space. Where a grad
   - title: Accumulate a potential gradient
   - role: original_guided_example
   - question: Accumulate a potential gradient
-  - setting: A workshop floor has a declared scalar potential and several alternative flow fields. Keep their maps in the same coordinate space while distinguishing a scalar landscape from a vector pointing at every location.
+  - setting: A workshop floor has a landscape described by a scalar potential and several possible flow patterns. Compare the direction of steepest ascent with the expansion and rotation of a flow at a point.
   - assumptions:
     - Use exactly the stated case givens: φ(x,y)=x+y; path C goes from (0,0) to (2,3).
   - inputs:

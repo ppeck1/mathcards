@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:historical-cryptography", "id": "math:concept:historical-cryptography", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:historical-cryptography", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "69860e2575f658622771fb36f6d0583b9440ce42f8a43954d0aeba266eaf87ce"}, "purpose": "What can a simple substitution hide, and what does it expose?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "69860e2575f658622771fb36f6d0583b9440ce42f8a43954d0aeba266eaf87ce", "status": "draft", "title": "Historical cryptography", "topics": ["mathematics", "computation", "historical cryptography"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:historical-cryptography", "id": "math:concept:historical-cryptography", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:historical-cryptography", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "349b69c5b84f5a6616de6b4529247724f81692be52bdabb4fa65f6477418e394"}, "purpose": "What can a simple substitution hide, and what does it expose?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "349b69c5b84f5a6616de6b4529247724f81692be52bdabb4fa65f6477418e394", "status": "draft", "title": "Historical cryptography", "topics": ["mathematics", "computation", "historical cryptography"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Historical cryptography
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:historical-cryptography; revision 0.1.0-draft. Setting: A puzzle desk rotates a 26-letter alphabet ring. Move the key marker, follow a plaintext letter to its shifted symbol, then reverse the motion to decode it. Expression: $c=(m+k)\bmod26,\qquad m=(c-k)\bmod26$. Conditions required for a defined value (a case may test their violation): Only the declared uppercase 26-letter alphabet is encoded. Sender and receiver use the same indexing and key. This is an insecure educational cipher, not a recommendation for protecting information. Scope: No historical date, attribution, or universal account of past cryptography is asserted. The small key space and preserved patterns make this cipher unsuitable for real confidentiality.
+Definition unit math:concept:historical-cryptography; revision 0.1.0-draft. Setting: A puzzle desk uses an alphabet ring with 26 letters. Compare the original and substituted letters in each worked example and look for features of the message that stay the same. Expression: $c=(m+k)\bmod26,\qquad m=(c-k)\bmod26$. Conditions required for a defined value (a case may test their violation): Only the declared uppercase 26-letter alphabet is encoded. Sender and receiver use the same indexing and key. This is an insecure educational cipher, not a recommendation for protecting information. Scope: No historical date, attribution, or universal account of past cryptography is asserted. The small key space and preserved patterns make this cipher unsuitable for real confidentiality.
 
 ## Schema Version
 
@@ -83,7 +83,7 @@ A substitution rule replaces symbols according to a key. A shift cipher makes th
 
 ## Definition
 
-- setting: A puzzle desk rotates a 26-letter alphabet ring. Move the key marker, follow a plaintext letter to its shifted symbol, then reverse the motion to decode it.
+- setting: A puzzle desk uses an alphabet ring with 26 letters. Compare the original and substituted letters in each worked example and look for features of the message that stay the same.
 - formal latex: c=(m+k)\bmod26,\qquad m=(c-k)\bmod26
 - signature:
   - m: plaintext letter encoded A=0 through Z=25
@@ -175,7 +175,7 @@ A substitution rule replaces symbols according to a key. A shift cipher makes th
   - title: Shift forward
   - role: original_guided_example
   - question: Shift forward
-  - setting: A puzzle desk rotates a 26-letter alphabet ring. Move the key marker, follow a plaintext letter to its shifted symbol, then reverse the motion to decode it.
+  - setting: A puzzle desk uses an alphabet ring with 26 letters. Compare the original and substituted letters in each worked example and look for features of the message that stay the same.
   - assumptions:
     - Use exactly the stated case givens: A has index0; key3.
   - inputs:
@@ -211,7 +211,7 @@ A substitution rule replaces symbols according to a key. A shift cipher makes th
   - title: Wrap around
   - role: original_guided_example
   - question: Wrap around
-  - setting: A puzzle desk rotates a 26-letter alphabet ring. Move the key marker, follow a plaintext letter to its shifted symbol, then reverse the motion to decode it.
+  - setting: A puzzle desk uses an alphabet ring with 26 letters. Compare the original and substituted letters in each worked example and look for features of the message that stay the same.
   - assumptions:
     - Use exactly the stated case givens: Z has index25; key3.
   - inputs:
@@ -247,7 +247,7 @@ A substitution rule replaces symbols according to a key. A shift cipher makes th
   - title: Decode the message
   - role: original_guided_example
   - question: Decode the message
-  - setting: A puzzle desk rotates a 26-letter alphabet ring. Move the key marker, follow a plaintext letter to its shifted symbol, then reverse the motion to decode it.
+  - setting: A puzzle desk uses an alphabet ring with 26 letters. Compare the original and substituted letters in each worked example and look for features of the message that stay the same.
   - assumptions:
     - Use exactly the stated case givens: Ciphertext C has index2; key3.
   - inputs:
@@ -283,7 +283,7 @@ A substitution rule replaces symbols according to a key. A shift cipher makes th
   - title: Compose keys
   - role: original_guided_example
   - question: Compose keys
-  - setting: A puzzle desk rotates a 26-letter alphabet ring. Move the key marker, follow a plaintext letter to its shifted symbol, then reverse the motion to decode it.
+  - setting: A puzzle desk uses an alphabet ring with 26 letters. Compare the original and substituted letters in each worked example and look for features of the message that stay the same.
   - assumptions:
     - Use exactly the stated case givens: Letter H has index7; apply key5 then key8.
   - inputs:
@@ -319,7 +319,7 @@ A substitution rule replaces symbols according to a key. A shift cipher makes th
   - title: Observe leakage
   - role: original_guided_example
   - question: Observe leakage
-  - setting: A puzzle desk rotates a 26-letter alphabet ring. Move the key marker, follow a plaintext letter to its shifted symbol, then reverse the motion to decode it.
+  - setting: A puzzle desk uses an alphabet ring with 26 letters. Compare the original and substituted letters in each worked example and look for features of the message that stay the same.
   - assumptions:
     - Use exactly the stated case givens: Plaintext A A B; key3.
   - inputs:

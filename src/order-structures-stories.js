@@ -76,6 +76,7 @@
         bTwos: 1,
         bThrees: 2
       },
+      goal: { kind: 'exploration' },
       timeline: {
         key: 'aTwos',
         from: 0,
@@ -124,7 +125,7 @@
           to: 1.0,
           focus: 'output',
           title: 'Read bundle and batch',
-          body: 'A bundle of {{output}} fits whole times inside either tray. The green join at {{join}} is the first positive batch filled by either tray size.',
+          body: 'A bundle of {{output}} divides both tray sizes evenly. The green join at {{join}} is the smallest positive batch that either tray can fill exactly.',
           formula: 'a ∧ b = {{output}}; a ∨ b = {{join}}',
           focusLabel: 'Read bundle and batch',
           focusDescription: 'The current output is the actual gold divisor result.'
@@ -150,7 +151,7 @@
           role: 'output',
           label: 'Read bundle and batch',
           description:
-            'A bundle of {{output}} fits whole times inside either tray. The green join at {{join}} is the first positive batch filled by either tray size.',
+            'A bundle of {{output}} divides both tray sizes evenly. The green join at {{join}} is the smallest positive batch that either tray can fill exactly.',
           template: 'a ∧ b = {{output}}; a ∨ b = {{join}}'
         }
       ],
@@ -161,7 +162,9 @@
         'source:order-structures:divisibility-lattice',
         'source:order-structures:pixley-gcd-lcm'
       ],
-      conclusion: 'Both lattice operations preserve their explicit divisor meanings.'
+      conclusion: 'Both lattice operations preserve their explicit divisor meanings.',
+      conclusionTemplate:
+        'The largest common bundle size is {{output}}. Each extra factor of 2 doubles it only until the first tray has as many twos as the second.'
     },
     {
       id: 'story:order-structures:lattice-projection',
@@ -232,6 +235,7 @@
         bTwos: 1,
         bThrees: 2
       },
+      goal: { kind: 'exploration' },
       timeline: {
         key: 'aTwos',
         from: 0,
@@ -320,7 +324,9 @@
         'source:order-structures:pixley-gcd-lcm',
         'source:order-structures:mathlib-projection'
       ],
-      conclusion: 'Both routes agree even though each label forgets the source power of 3.'
+      conclusion: 'Both routes agree even though each label forgets the source power of 3.',
+      conclusionTemplate:
+        'The first label is {{projectedA}} and the common label is {{output}}. Another factor of 2 doubles the first label. The common label stops growing at the second label, {{projectedB}}.'
     }
   ];
   const quantities = {},

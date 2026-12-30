@@ -159,10 +159,10 @@
       "question": "Mutual sharing",
       "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
       "assumptions": [
-        "Use exactly the stated case givens: Action profile (C,C)."
+        "Use exactly the stated case givens: Both teams share (C, C) and score 2 each. A team that keeps (D) while the other shares scores 3."
       ],
       "inputs": {
-        "description": "Action profile (C,C)."
+        "description": "Both teams share (C, C) and score 2 each. A team that keeps (D) while the other shares scores 3."
       },
       "steps": [
         {
@@ -205,10 +205,10 @@
       "question": "Only the first shares",
       "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
       "assumptions": [
-        "Use exactly the stated case givens: Action profile (C,D)."
+        "Use exactly the stated case givens: Team 1 shares (C) and team 2 keeps (D), scoring (0, 3). If both keep, each scores 1."
       ],
       "inputs": {
-        "description": "Action profile (C,D)."
+        "description": "Team 1 shares (C) and team 2 keeps (D), scoring (0, 3). If both keep, each scores 1."
       },
       "steps": [
         {
@@ -251,10 +251,10 @@
       "question": "Only the second shares",
       "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
       "assumptions": [
-        "Use exactly the stated case givens: Action profile (D,C)."
+        "Use exactly the stated case givens: Team 1 keeps (D) and team 2 shares (C), scoring (3, 0). If both keep, each scores 1."
       ],
       "inputs": {
-        "description": "Action profile (D,C)."
+        "description": "Team 1 keeps (D) and team 2 shares (C), scoring (3, 0). If both keep, each scores 1."
       },
       "steps": [
         {
@@ -297,10 +297,10 @@
       "question": "Mutual keeping",
       "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
       "assumptions": [
-        "Use exactly the stated case givens: Action profile (D,D)."
+        "Use exactly the stated case givens: Both teams keep (D, D) and score 1 each. A team that switches alone to sharing (C) scores 0."
       ],
       "inputs": {
-        "description": "Action profile (D,D)."
+        "description": "Both teams keep (D, D) and score 1 each. A team that switches alone to sharing (C) scores 0."
       },
       "steps": [
         {
@@ -343,10 +343,10 @@
       "question": "An uncertain opponent",
       "setting": "Two workshop teams may share a useful tool or keep it. An invented one-round payoff table gives each team a higher personal score for keeping, even though mutual sharing would score both more than mutual keeping.",
       "assumptions": [
-        "Use exactly the stated case givens: The opponent chooses C and D with equal probability."
+        "Use exactly the stated case givens: The opponent shares or keeps with equal probability. Against those two choices, sharing earns 2 or 0 and keeping earns 3 or 1, respectively."
       ],
       "inputs": {
-        "description": "The opponent chooses C and D with equal probability."
+        "description": "The opponent shares or keeps with equal probability. Against those two choices, sharing earns 2 or 0 and keeping earns 3 or 1, respectively."
       },
       "steps": [
         {

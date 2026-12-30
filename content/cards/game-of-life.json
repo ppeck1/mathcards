@@ -34,7 +34,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.",
+    "setting": "An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.",
     "formal_latex": "s_{t+1}=1\\iff(n_t=3)\\ \\text{or}\\ (s_t=1\\text{ and }n_t=2)",
     "signature": {
       "s_t": "binary cell-state function at time t when supplied grid coordinates; s_t alone denotes the selected cell state",
@@ -139,7 +139,7 @@
       "title": "An isolated lamp",
       "role": "original_guided_example",
       "question": "An isolated lamp",
-      "setting": "An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.",
+      "setting": "An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.",
       "assumptions": [
         "Use exactly the stated case givens: Only cell (0,0) is live."
       ],
@@ -185,7 +185,7 @@
       "title": "A stable block",
       "role": "original_guided_example",
       "question": "A stable block",
-      "setting": "An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.",
+      "setting": "An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.",
       "assumptions": [
         "Use exactly the stated case givens: Live cells are (0,0),(1,0),(0,1),(1,1)."
       ],
@@ -231,7 +231,7 @@
       "title": "A blinker turns",
       "role": "original_guided_example",
       "question": "A blinker turns",
-      "setting": "An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.",
+      "setting": "An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.",
       "assumptions": [
         "Use exactly the stated case givens: Live cells are (-1,0),(0,0),(1,0)."
       ],
@@ -277,7 +277,7 @@
       "title": "The blinker returns",
       "role": "original_guided_example",
       "question": "The blinker returns",
-      "setting": "An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.",
+      "setting": "An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.",
       "assumptions": [
         "Use exactly the stated case givens: Live cells are (0,-1),(0,0),(0,1)."
       ],
@@ -323,7 +323,7 @@
       "title": "An empty board",
       "role": "original_guided_example",
       "question": "An empty board",
-      "setting": "An LED board applies one update rule to a starting pattern. Follow the neighborhood counts before allowing any lamp to change, so the update is genuinely simultaneous.",
+      "setting": "An LED board updates all its lamps at once. For each starting pattern, count the lit neighbors on the original board to work out which lamps are lit next.",
       "assumptions": [
         "Use exactly the stated case givens: No cells are live."
       ],

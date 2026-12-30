@@ -36,9 +36,31 @@
     provisional_book_mapping: 'Book mapping provisional',
     proposed_bridge: 'Editorial bridge'
   };
+  // Editorial suggestions, never additional subject-to-card associations.
+  // A suggestion must still appear in the filtered list of introductions.
+  const firstLessons = {
+    notation: 'variables',
+    numbers: 'ratio-scale',
+    algebra: 'function',
+    geometry: 'sphere-measurement',
+    analysis: 'limit',
+    discrete: 'permutation-count',
+    logic: 'set',
+    order: 'partial-order',
+    probability: 'probability-distribution',
+    statistics: 'population-sample',
+    design: 'experimental-design',
+    information: 'bits',
+    computation: 'turing-machine',
+    dynamics: 'fractal-geometry',
+    neuroscience: 'stereo-vision',
+    thermodynamics: 'heat-balance',
+    history: 'notation-development',
+    physics: 'photon-energy'
+  };
   let nextId = 0;
 
-  function create({ data, cards = [] } = {}) {
+  function create({ data, cards = [], learningPaths } = {}) {
     if (
       data?.formatVersion !== 1 ||
       !Array.isArray(data.concepts) ||
@@ -105,6 +127,37 @@
             words.every(word => row.text.includes(word))
         )
         .map(row => row.concept);
+    }
+    function starterMarkup(state) {
+      if (state.selected) return '';
+      const available = search(state.query, state)
+        .filter(row => row.status === 'draft-introduction')
+        .flatMap(row => row.lessons);
+      if (!available.length) return '';
+      const query = fold(state.query);
+      const preferred =
+        state.subject === 'all'
+          ? learningPaths?.paths[0]?.steps[0]?.slug
+          : firstLessons[state.subject];
+      // A partial word can occur in unrelated book or scope notes. For a
+      // typed query, suggest only a matching lesson title or identity.
+      const lesson = query
+        ? available.find(card => fold(card.slug) === query || fold(card.title) === query) ||
+          available.find(card => fold(card.title).startsWith(query + ' ')) ||
+          available.find(card => fold(card.title).startsWith(query)) ||
+          available.find(card => fold(card.title).includes(' ' + query))
+        : available.find(card => card.slug === preferred) || available[0];
+      if (!lesson) return '';
+      const purpose = cards.find(card => card.slug === lesson.slug)?.purpose;
+      return (
+        '<a class="subject-starter" data-subject-starter href="#card/' +
+        esc(lesson.slug) +
+        '"><span><small>Try a lesson</small><strong>' +
+        esc(lesson.title) +
+        '</strong>' +
+        (purpose && purpose.length <= 150 ? '<span>' + esc(purpose) + '</span>' : '') +
+        '</span><span aria-hidden="true">→</span></a>'
+      );
     }
     function evidenceMarkup(concept) {
       return (
@@ -226,21 +279,9 @@
       return (
         '<section class="subject-browser" aria-labelledby="' +
         scope +
-        '-title"><p class="eyebrow">An expanding reading map</p><h1 id="' +
+        '-title"><p class="eyebrow">Browse by topic</p><h1 id="' +
         scope +
-        '-title">Follow a subject.</h1><p>Browse ' +
-        counts.total +
-        ' planning subjects across ' +
-        counts.subjects +
-        ' subject areas and ' +
-        counts.books +
-        ' books. Open an available introduction, or see where further lessons are needed.</p><p class="subject-boundary">Subject areas organize the reading roadmap; the atlas keeps its eight geographic territories. An imported subject is not a completed lesson.</p><div class="subject-overview"><span><strong>' +
-        counts['draft-introduction'] +
-        '</strong> draft introductions</span><span><strong>' +
-        counts.precursor +
-        '</strong> preparation links</span><span><strong>' +
-        counts.planned +
-        '</strong> planned lessons</span></div><div class="subject-controls"><label class="subject-query" for="' +
+        '-title">Follow a subject.</h1><p>Choose a subject area to find a first lesson, or search for a topic you already have in mind.</p><div class="subject-controls"><label class="subject-query" for="' +
         scope +
         '-query">Search subjects<input id="' +
         scope +
@@ -267,7 +308,9 @@
               '</option>'
           )
           .join('') +
-        '</select></label><label for="' +
+        '</select></label><div data-subject-start>' +
+        starterMarkup(state) +
+        '</div><label for="' +
         scope +
         '-book">Book<select id="' +
         scope +
@@ -310,6 +353,18 @@
         '-results" data-subject-results role="region" aria-label="Subject results">' +
         resultsMarkup(state) +
         '</div><details class="subject-source-policy"><summary>About this reading roadmap</summary><p>' +
+        counts.total +
+        ' planning subjects span ' +
+        counts.subjects +
+        ' subject areas and ' +
+        counts.books +
+        ' books. The atlas groups lessons into eight territories. An imported subject is not a completed lesson.</p><div class="subject-overview"><span><strong>' +
+        counts['draft-introduction'] +
+        '</strong> draft introductions</span><span><strong>' +
+        counts.precursor +
+        '</strong> preparation links</span><span><strong>' +
+        counts.planned +
+        '</strong> planned lessons</span></div><p>' +
         esc(copy.provenance || 'Attributed planning data.') +
         '</p><p>The source inventory includes ' +
         esc(copy.counts?.concepts_with_confirmed_scope ?? '') +
@@ -325,6 +380,7 @@
         destroyed = false;
       host.innerHTML = markup({ ...options, id: 'mount-' + ++nextId });
       const results = host.querySelector('[data-subject-results]'),
+        starter = host.querySelector('[data-subject-start]'),
         count = host.querySelector('[data-subject-count]'),
         controls = {
           query: host.querySelector('[data-subject-query]'),
@@ -344,6 +400,7 @@
       }
       function paint() {
         if (destroyed) return;
+        if (starter) starter.innerHTML = starterMarkup(state);
         results.innerHTML = resultsMarkup(state);
         announce();
       }

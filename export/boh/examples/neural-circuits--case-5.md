@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:neural-circuits:case-5", "id": "math:example:neural-circuits:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neural-circuits", "example_id": "math:example:neural-circuits:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "07bd577f20017eb79e4139880ad9fd9cfece7c9c1554efcc5c6a23d3f9583f91"}, "purpose": "How does a pathway’s arrangement change its combined effect?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "07bd577f20017eb79e4139880ad9fd9cfece7c9c1554efcc5c6a23d3f9583f91", "status": "draft", "title": "Remove one path", "topics": ["mathematics", "computational-neuroscience", "neural circuits"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:neural-circuits:case-5", "id": "math:example:neural-circuits:case-5", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:neural-circuits", "example_id": "math:example:neural-circuits:case-5", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "6b531caf7b4fb82db7028b576a97072abe9537cd28d76ac4407a5dbb11aac779"}, "purpose": "How does a pathway’s arrangement change its combined effect?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "6b531caf7b4fb82db7028b576a97072abe9537cd28d76ac4407a5dbb11aac779", "status": "draft", "title": "Remove one path", "topics": ["mathematics", "computational-neuroscience", "neural circuits"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Remove one path
@@ -8,7 +8,7 @@ Parent card: math:concept:neural-circuits; revision 0.1.0-draft. Original worked
 
 Definition unit math:concept:neural-circuits; revision 0.1.0-draft. Setting: A laboratory sketch has a sensory input, an intermediate unit, and an output indicator. Trace one positive path and one negative path to see how the final signal can reinforce or cancel. Expression: $h=ax,\qquad y=bh+cx=(ab+c)x$. Conditions required for a defined value (a case may test their violation): Signals add linearly and there are no delays or saturation. Negative gains represent inhibitory influence in this abstract model. No parameter is claimed to be a measured synaptic strength. Scope: Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.
 
-Case unit math:example:neural-circuits:case-5. Setting: A laboratory sketch has a sensory input, an intermediate unit, and an output indicator. Trace one positive path and one negative path to see how the final signal can reinforce or cancel. Inputs: {"description": "x=2,a=0,b=5,c=1."}. Result: {"conclusion": "Output2."}. Limits: Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.
+Case unit math:example:neural-circuits:case-5. Setting: A laboratory sketch has a sensory input, an intermediate unit, and an output indicator. Trace one positive path and one negative path to see how the final signal can reinforce or cancel. Inputs: {"description": "x=2,a=0,b=5,c=1."}. Result: {"conclusion": "Output 2."}. Limits: Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.
 
 ## Complete worked case
 
@@ -31,11 +31,11 @@ Case unit math:example:neural-circuits:case-5. Setting: A laboratory sketch has 
     - expression: y=5×0+1×2=2
     - reason: The direct path still contributes.
 - result:
-  - conclusion: Output2.
+  - conclusion: Output 2.
 - interpretation: Circuit arrangement determines which signals remain after a connection is removed.
 - independent check:
   - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-  - expected: Output2.
+  - expected: Output 2.
 - limits: Real neural activity includes spiking, nonlinear responses, delays, and many cell types; this diagram establishes none of those details. Changing a model connection is not evidence that the same intervention in tissue would have the predicted effect.
 - preset: null
 - provenance:

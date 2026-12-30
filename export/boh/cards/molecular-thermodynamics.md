@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:molecular-thermodynamics", "id": "math:concept:molecular-thermodynamics", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:molecular-thermodynamics", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e7da55fcb0157680f8de470b1e301c0450e571d610afce4ef4a9af01b71aad82"}, "purpose": "How can molecular state weights produce a physical free energy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e7da55fcb0157680f8de470b1e301c0450e571d610afce4ef4a9af01b71aad82", "status": "draft", "title": "Molecular thermodynamics", "topics": ["mathematics", "thermodynamics", "molecular thermodynamics"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:molecular-thermodynamics", "id": "math:concept:molecular-thermodynamics", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:molecular-thermodynamics", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ee5927d3e59f62678036a1d5c7d165229ead204c86d3f1aabfecc6f07b2c15f4"}, "purpose": "How can molecular state weights produce a physical free energy?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ee5927d3e59f62678036a1d5c7d165229ead204c86d3f1aabfecc6f07b2c15f4", "status": "draft", "title": "Molecular thermodynamics", "topics": ["mathematics", "thermodynamics", "molecular thermodynamics"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Molecular thermodynamics
@@ -317,9 +317,9 @@ Molecular thermodynamics relates a declared microscopic state model to thermodyn
   - question: Recover the fixed-site unit count
   - setting: A hypothetical array has fixed distinguishable sites, each carrying a two-state internal degree of freedom. Their state weights feed a product partition function and then an additive internal free-energy contribution.
   - assumptions:
-    - Use exactly the stated case givens: The same two-level internal model with ε/(kBT)=1 has supplied Fint=−3kBT ln(1+e⁻¹).
+    - Use exactly the stated case givens: Each independent, distinguishable fixed site has levels 0 and ε with ε/(kBT) = 1. Given Fint = −3kBT ln(1 + e⁻¹), find the site count.
   - inputs:
-    - description: The same two-level internal model with ε/(kBT)=1 has supplied Fint=−3kBT ln(1+e⁻¹).
+    - description: Each independent, distinguishable fixed site has levels 0 and ε with ε/(kBT) = 1. Given Fint = −3kBT ln(1 + e⁻¹), find the site count.
   - steps:
     - Item:
       - index: 1

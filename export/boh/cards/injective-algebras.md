@@ -1,5 +1,5 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:injective-algebras", "id": "math:concept:injective-algebras", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:injective-algebras", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "e8f8d250a857b67684aac9bfe3987c44dd9e224e569912a22fdb7cd8493f5a90"}, "purpose": "When can a map on an embedded algebra always extend to the larger one?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "e8f8d250a857b67684aac9bfe3987c44dd9e224e569912a22fdb7cd8493f5a90", "status": "draft", "title": "Injective algebras", "topics": ["mathematics", "order-theory", "injective algebras"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:injective-algebras", "id": "math:concept:injective-algebras", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:injective-algebras", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "8acad147c02c9284ee160c969a1fc42c85d70747c331d66b3ed60dbc21358626"}, "purpose": "When can a map on an embedded algebra always extend to the larger one?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "8acad147c02c9284ee160c969a1fc42c85d70747c331d66b3ed60dbc21358626", "status": "draft", "title": "Injective algebras", "topics": ["mathematics", "order-theory", "injective algebras"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Injective algebras
@@ -251,9 +251,9 @@ Injectivity is relative to a category and a class of embeddings. An object J is 
   - question: The same extension need not be unique
   - setting: A binary permission test is already defined on a coarse Boolean menu. A larger menu splits a basic permission into finer atoms; extend the test by selecting one finer atom beneath the previously selected coarse atom.
   - assumptions:
-    - Use exactly the stated case givens: Use the preceding embedding but evaluate membership at q instead.
+    - Use exactly the stated case givens: Embed 0 as the empty set and 1 as {p, q}. For f fixing 0 and 1, compare extensions that test membership at p or q.
   - inputs:
-    - description: Use the preceding embedding but evaluate membership at q instead.
+    - description: Embed 0 as the empty set and 1 as {p, q}. For f fixing 0 and 1, compare extensions that test membership at p or q.
   - steps:
     - Item:
       - index: 1
@@ -325,9 +325,9 @@ Injectivity is relative to a category and a class of embeddings. An object J is 
   - question: Choose the other refinement
   - setting: A binary permission test is already defined on a coarse Boolean menu. A larger menu splits a basic permission into finer atoms; extend the test by selecting one finer atom beneath the previously selected coarse atom.
   - assumptions:
-    - Use exactly the stated case givens: Use the same embedding and f selecting a; now evaluate at a2.
+    - Use exactly the stated case givens: Embed atoms a and b as {a1, a2} and {b1}. The test f selects a. Check the extension that tests membership at a2.
   - inputs:
-    - description: Use the same embedding and f selecting a; now evaluate at a2.
+    - description: Embed atoms a and b as {a1, a2} and {b1}. The test f selects a. Check the extension that tests membership at a2.
   - steps:
     - Item:
       - index: 1
@@ -362,9 +362,9 @@ Injectivity is relative to a category and a class of embeddings. An object J is 
   - question: Select the unsplit atom
   - setting: A binary permission test is already defined on a coarse Boolean menu. A larger menu splits a basic permission into finer atoms; extend the test by selecting one finer atom beneath the previously selected coarse atom.
   - assumptions:
-    - Use exactly the stated case givens: Use the same embedding but let f select source atom b.
+    - Use exactly the stated case givens: Embed atoms a and b as {a1, a2} and {b1}. The test f selects b. Find an extension of f.
   - inputs:
-    - description: Use the same embedding but let f select source atom b.
+    - description: Embed atoms a and b as {a1, a2} and {b1}. The test f selects b. Find an extension of f.
   - steps:
     - Item:
       - index: 1

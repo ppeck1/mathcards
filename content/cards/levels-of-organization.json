@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+    "setting": "A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.",
     "formal_latex": "y=F(x),\\qquad z=G(y),\\qquad z=(G\\circ F)(x)",
     "signature": {
       "x": "detailed state",
@@ -151,7 +151,7 @@
       "title": "One active unit",
       "role": "original_guided_example",
       "question": "One active unit",
-      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "setting": "A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.",
       "assumptions": [
         "Use exactly the stated case givens: State (1,0,0); summary is the active count."
       ],
@@ -196,7 +196,7 @@
       "title": "Compose summaries",
       "role": "original_guided_example",
       "question": "Compose summaries",
-      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "setting": "A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.",
       "assumptions": [
         "Use exactly the stated case givens: State (1,1,0); F counts, G reports whether the count is positive."
       ],
@@ -241,7 +241,7 @@
       "title": "Cannot invert a count",
       "role": "original_guided_example",
       "question": "Cannot invert a count",
-      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "setting": "A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.",
       "assumptions": [
         "Use exactly the stated case givens: Observed count1 for three binary units."
       ],
@@ -286,7 +286,7 @@
       "title": "Same units, different wiring",
       "role": "original_guided_example",
       "question": "Same units, different wiring",
-      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "setting": "A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.",
       "assumptions": [
         "Use exactly the stated case givens: Both circuits have state (1,0,0); circuitA connects1→2, circuitB connects1→3."
       ],
@@ -331,7 +331,7 @@
       "title": "Observation versus intervention",
       "role": "original_guided_example",
       "question": "Observation versus intervention",
-      "setting": "A tiny circuit has three on-or-off units. A dashboard displays only the count of active units. Move the active unit and notice that the dashboard can stay unchanged while the detailed pattern changes.",
+      "setting": "A circuit has three units, each on or off. Its dashboard reports only the number switched on. Compare different patterns that give the same count.",
       "assumptions": [
         "Use exactly the stated case givens: An observed circuit count rises when an action occurs; no intervention is performed."
       ],

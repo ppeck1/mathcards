@@ -37,7 +37,7 @@ function timers(t){
   return {pending,cancelled,flush(){now+=250;for(const[id,item]of [...pending]){pending.delete(id);item.callback();}}};
 }
 
-function fixture({sourceType='length',targetType=sourceType,sourceUnit='m',targetUnit=sourceUnit,value=4,targetValue=1,max=10}={}){
+function fixture({sourceType='length',targetType=sourceType,sourceUnit='m',targetUnit=sourceUnit,value=4,targetValue=1,max=10,beforeConnect}={}){
   const selectors=['data-link-direction','data-link-source','data-link-target','data-connect','data-disconnect','data-source-label','data-target-label','data-link-status','data-source-meaning','data-target-meaning','data-source-reading','data-target-reading'];
   const nodes=Object.fromEntries(selectors.map(name=>[name,new Node(name.startsWith('data-link-')&&!name.endsWith('status')?'select':name==='data-connect'||name==='data-disconnect'?'button':'span')]));
   const direction=nodes['data-link-direction'];
@@ -58,9 +58,21 @@ function fixture({sourceType='length',targetType=sourceType,sourceUnit='m',targe
     {id:'b',label:'B',module:target,parameters:{width:targetValue},motion:'paused',indicator:new Node()}
   ];
   slots[1].controller={applyParameters(parameters){const checked=target.validateParams(parameters);if(checked.valid){applies++;slots[1].parameters={...checked.parameters};}return checked;}};
-  const panel=Panel.mount(host,{getSlots:()=>slots,onChange:()=>{changes++;}});
+  const panel=Panel.mount(host,{getSlots:()=>slots,beforeConnect,onChange:()=>{changes++;}});
   return {host,nodes,slots,panel,get applies(){return applies;},get changes(){return changes;},connect(){nodes['data-connect'].trigger('click');}};
 }
+
+test('a connection waits for the previous comparison to release and reads restored inputs',t=>{
+  let allowed=false,view;
+  view=fixture({beforeConnect:()=>{if(!allowed)return false;view.slots[0].parameters.value=7;return true;}});
+  t.after(()=>view.panel.destroy());
+  view.connect();
+  assert.equal(view.panel.getState().phase,'idle');
+  assert.equal(view.applies,0);
+  allowed=true;view.connect();
+  assert.equal(view.panel.getState().phase,'linked');
+  assert.equal(view.slots[1].parameters.width,7);
+});
 
 test('an explicit connection propagates source changes and shows sending/receiving badges',t=>{
   const view=fixture();t.after(()=>view.panel.destroy());

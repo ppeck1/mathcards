@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:topology", "id": "math:concept:topology", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:topology", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "335b507eba2ccce0c8478e1d01f0c9632676550807721ff26a4cb79cf7bc0678"}, "purpose": "How can a space specify which distinctions count as neighborhoods?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "335b507eba2ccce0c8478e1d01f0c9632676550807721ff26a4cb79cf7bc0678", "status": "draft", "title": "Topology", "topics": ["mathematics", "geometry", "topology"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:topology", "id": "math:concept:topology", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:topology", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b498726f0eaff74f04d4841a77b35e22b8b0712e6ac1c797195f78b0b74078d6"}, "purpose": "How can a space specify which distinctions count as neighborhoods?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b498726f0eaff74f04d4841a77b35e22b8b0712e6ac1c797195f78b0b74078d6", "status": "draft", "title": "Topology", "topics": ["mathematics", "geometry", "topology"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Topology
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:topology; revision 0.1.0-draft. Setting: A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them. Expression: $\varnothing,X\in\mathcal T,\quad\bigcup_{i\in I}U_i\in\mathcal T,\quad U\cap V\in\mathcal T$. Conditions required for a defined value (a case may test their violation): Arbitrary unions and finite intersections must both be checked. In a finite example, every possible union reduces to one of finitely many distinct subfamilies. Preimage notation does not assume the map is invertible. The sensor story is an abstract state model rather than a claim about metric physical neighborhoods. Scope: These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.
+Definition unit math:concept:topology; revision 0.1.0-draft. Setting: A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states. Expression: $\varnothing,X\in\mathcal T,\quad\bigcup_{i\in I}U_i\in\mathcal T,\quad U\cap V\in\mathcal T$. Conditions required for a defined value (a case may test their violation): Arbitrary unions and finite intersections must both be checked. In a finite example, every possible union reduces to one of finitely many distinct subfamilies. Preimage notation does not assume the map is invertible. The sensor story is an abstract state model rather than a claim about metric physical neighborhoods. Scope: These finite checks do not classify surfaces or prove general representation theorems. A topology need not come from a metric.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A topology is a collection of subsets called open sets that includes the empty s
 
 ## Definition
 
-- setting: A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.
+- setting: A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.
 - formal latex: \varnothing,X\in\mathcal T,\quad\bigcup_{i\in I}U_i\in\mathcal T,\quad U\cap V\in\mathcal T
 - signature:
   - X: underlying point set
@@ -232,7 +232,7 @@ A topology is a collection of subsets called open sets that includes the empty s
   - title: A discrete two-point space
   - role: original_guided_example
   - question: A discrete two-point space
-  - setting: A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.
+  - setting: A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.
   - assumptions:
     - Use exactly the stated case givens: X={a,b}; declare every subset open.
   - inputs:
@@ -269,7 +269,7 @@ A topology is a collection of subsets called open sets that includes the empty s
   - title: An indiscrete two-point space
   - role: original_guided_example
   - question: An indiscrete two-point space
-  - setting: A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.
+  - setting: A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.
   - assumptions:
     - Use exactly the stated case givens: X={a,b}; declare only empty and X open.
   - inputs:
@@ -306,7 +306,7 @@ A topology is a collection of subsets called open sets that includes the empty s
   - title: Nested observations
   - role: original_guided_example
   - question: Nested observations
-  - setting: A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.
+  - setting: A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.
   - assumptions:
     - Use exactly the stated case givens: X={a,b,c}; use empty,{a},{a,b},X.
   - inputs:
@@ -343,7 +343,7 @@ A topology is a collection of subsets called open sets that includes the empty s
   - title: A proposed topology fails
   - role: original_guided_example
   - question: A proposed topology fails
-  - setting: A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.
+  - setting: A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.
   - assumptions:
     - Use exactly the stated case givens: X={a,b,c}; candidate collection empty,{a},{b},X.
   - inputs:
@@ -380,7 +380,7 @@ A topology is a collection of subsets called open sets that includes the empty s
   - title: A continuous coarse map
   - role: original_guided_example
   - question: A continuous coarse map
-  - setting: A sensor distinguishes three possible states. Its declared observable groups act as open sets; test whether combining observations gives another allowed group and how a map between state spaces respects them.
+  - setting: A sensor has two or three possible states. Each case lists the groups of states it can distinguish. Check whether these groups form a topology and how a coarser reading relates to the original states.
   - assumptions:
     - Use exactly the stated case givens: Source X={a,b} has the discrete topology; target Y={0,1} has only empty and Y open; f(a)=0,f(b)=1.
   - inputs:

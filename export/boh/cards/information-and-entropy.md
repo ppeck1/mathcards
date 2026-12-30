@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:information-and-entropy", "id": "math:concept:information-and-entropy", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:information-and-entropy", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "b2ca0ca8f0b35f52661aabbd0694240b680c4c867bee47aefbe8faa6c01a1d51"}, "purpose": "When do uncertainty in bits and physical entropy describe the same count?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "b2ca0ca8f0b35f52661aabbd0694240b680c4c867bee47aefbe8faa6c01a1d51", "status": "draft", "title": "Information and entropy", "topics": ["mathematics", "information", "information and entropy"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:information-and-entropy", "id": "math:concept:information-and-entropy", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:information-and-entropy", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "08361b0ef0f27521e802cea84b54d284ba7516e53cabc0afeed678eda41e64a5"}, "purpose": "When do uncertainty in bits and physical entropy describe the same count?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "08361b0ef0f27521e802cea84b54d284ba7516e53cabc0afeed678eda41e64a5", "status": "draft", "title": "Information and entropy", "topics": ["mathematics", "information", "information and entropy"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Information and entropy
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:information-and-entropy; revision 0.1.0-draft. Setting: An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels. Expression: $H=-\sum_i p_i\log_2p_i,\qquad S=k_{\mathrm B}\ln\Omega\ \text{for the stated equal-microstate model}$. Conditions required for a defined value (a case may test their violation): Probabilities are nonnegative and sum to one; a zero-probability contribution is defined as zero. The physical relation is restricted to the declared equal-microstate counting model. Labels alone supply no physical energies, temperature, accessibility, or entropy measurement. Scope: The card does not equate all uses of the word entropy, derive thermodynamics from a message count, or establish the validity of a microstate model for a real substance.
+Definition unit math:concept:information-and-entropy; revision 0.1.0-draft. Setting: An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates. Expression: $H=-\sum_i p_i\log_2p_i,\qquad S=k_{\mathrm B}\ln\Omega\ \text{for the stated equal-microstate model}$. Conditions required for a defined value (a case may test their violation): Probabilities are nonnegative and sum to one; a zero-probability contribution is defined as zero. The physical relation is restricted to the declared equal-microstate counting model. Labels alone supply no physical energies, temperature, accessibility, or entropy measurement. Scope: The card does not equate all uses of the word entropy, derive thermodynamics from a message count, or establish the validity of a microstate model for a real substance.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ Shannon entropy measures uncertainty in a declared probability model. Thermodyna
 
 ## Definition
 
-- setting: An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.
+- setting: An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.
 - formal latex: H=-\sum_i p_i\log_2p_i,\qquad S=k_{\mathrm B}\ln\Omega\ \text{for the stated equal-microstate model}
 - signature:
   - H: Shannon entropy in bits for the specified distribution
@@ -191,7 +191,7 @@ Shannon entropy measures uncertainty in a declared probability model. Thermodyna
   - title: Four uniform labels
   - role: original_guided_example
   - question: Four uniform labels
-  - setting: An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.
+  - setting: An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.
   - assumptions:
     - Use exactly the stated case givens: Four outcomes each have probability1/4.
   - inputs:
@@ -227,7 +227,7 @@ Shannon entropy measures uncertainty in a declared probability model. Thermodyna
   - title: A biased choice
   - role: original_guided_example
   - question: A biased choice
-  - setting: An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.
+  - setting: An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.
   - assumptions:
     - Use exactly the stated case givens: Probabilities are0.75 and0.25.
   - inputs:
@@ -263,7 +263,7 @@ Shannon entropy measures uncertainty in a declared probability model. Thermodyna
   - title: A certain label
   - role: original_guided_example
   - question: A certain label
-  - setting: An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.
+  - setting: An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.
   - assumptions:
     - Use exactly the stated case givens: One outcome has probability1 and all others0.
   - inputs:
@@ -278,11 +278,11 @@ Shannon entropy measures uncertainty in a declared probability model. Thermodyna
       - expression: Zero-probability terms contribute0; H=0
       - reason: Use the declared continuous-limit convention.
   - result:
-    - conclusion: Entropy0.
+    - conclusion: Entropy 0.
   - interpretation: Unused possibilities do not add uncertainty to this distribution.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Entropy0.
+    - expected: Entropy 0.
   - limits: The card does not equate all uses of the word entropy, derive thermodynamics from a message count, or establish the validity of a microstate model for a real substance.
   - preset: null
   - provenance:
@@ -299,7 +299,7 @@ Shannon entropy measures uncertainty in a declared probability model. Thermodyna
   - title: Merge outcomes
   - role: original_guided_example
   - question: Merge outcomes
-  - setting: An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.
+  - setting: An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.
   - assumptions:
     - Use exactly the stated case givens: Four uniform labels are grouped into two equally sized visible categories.
   - inputs:
@@ -335,7 +335,7 @@ Shannon entropy measures uncertainty in a declared probability model. Thermodyna
   - title: Declare physical microstates
   - role: original_guided_example
   - question: Declare physical microstates
-  - setting: An archive lists possible four-state records. First vary their probabilities and compute uncertainty; then explicitly declare when those alternatives represent physical microstates rather than ordinary labels.
+  - setting: An archive tracks possible records and their probabilities. Compare equally likely labels with a biased choice, then ask what must be known to count physical microstates.
   - assumptions:
     - Use exactly the stated case givens: Exactly four equally weighted accessible microstates; use the stated counting model.
   - inputs:

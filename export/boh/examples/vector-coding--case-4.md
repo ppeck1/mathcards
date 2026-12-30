@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:vector-coding:case-4", "id": "math:example:vector-coding:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:vector-coding", "example_id": "math:example:vector-coding:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "86a3ff287caab00383d73d45cf1243edc0294403fdb05226a225ad6375c522cf"}, "purpose": "How do several directional responses combine into one vector?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "86a3ff287caab00383d73d45cf1243edc0294403fdb05226a225ad6375c522cf", "status": "draft", "title": "Scale all responses", "topics": ["mathematics", "computational-neuroscience", "vector coding"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:vector-coding:case-4", "id": "math:example:vector-coding:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:vector-coding", "example_id": "math:example:vector-coding:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "3f07fdfcdeb6f9febace176af5b2d561d96ccc26fe08d8b1b897514c671f0260"}, "purpose": "How do several directional responses combine into one vector?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "3f07fdfcdeb6f9febace176af5b2d561d96ccc26fe08d8b1b897514c671f0260", "status": "draft", "title": "Scale all responses", "topics": ["mathematics", "computational-neuroscience", "vector coding"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Scale all responses
 
 Parent card: math:concept:vector-coding; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:vector-coding; revision 0.1.0-draft. Setting: Four ideal sensors point east, north, west, and south. Brighten one sensor at a time and follow its arrow into the resultant arrow. Expression: $\mathbf v=\sum_i r_i\mathbf u_i=(r_E-r_W,\ r_N-r_S)$. Conditions required for a defined value (a case may test their violation): Preferred directions are the four cardinal unit vectors. Responses are nonnegative declared weights. This is a chosen linear decoder, not a measured motor or sensory decoding law. Scope: Weights, tuning curves, and neural noise would require a different declared model. The chosen decoder does not prove how a biological population encodes movement or perception.
+Definition unit math:concept:vector-coding; revision 0.1.0-draft. Setting: Four sensors point east, north, west and south. Subtract opposing responses to find the horizontal and vertical components. Compare a diagonal response with a pair that cancels. Expression: $\mathbf v=\sum_i r_i\mathbf u_i=(r_E-r_W,\ r_N-r_S)$. Conditions required for a defined value (a case may test their violation): Preferred directions are the four cardinal unit vectors. Responses are nonnegative declared weights. This is a chosen linear decoder, not a measured motor or sensory decoding law. Scope: Weights, tuning curves, and neural noise would require a different declared model. The chosen decoder does not prove how a biological population encodes movement or perception.
 
-Case unit math:example:vector-coding:case-4. Setting: Four ideal sensors point east, north, west, and south. Brighten one sensor at a time and follow its arrow into the resultant arrow. Inputs: {"description": "Start (1,1,0,0); multiply every response by3."}. Result: {"conclusion": "Magnitude triples; direction stays northeast."}. Limits: Weights, tuning curves, and neural noise would require a different declared model. The chosen decoder does not prove how a biological population encodes movement or perception.
+Case unit math:example:vector-coding:case-4. Setting: Four sensors point east, north, west and south. Subtract opposing responses to find the horizontal and vertical components. Compare a diagonal response with a pair that cancels. Inputs: {"description": "Start with (E, N, W, S) = (1, 1, 0, 0). Multiply each response by 3."}. Result: {"conclusion": "Magnitude triples; direction stays northeast."}. Limits: Weights, tuning curves, and neural noise would require a different declared model. The chosen decoder does not prove how a biological population encodes movement or perception.
 
 ## Complete worked case
 
@@ -16,11 +16,11 @@ Case unit math:example:vector-coding:case-4. Setting: Four ideal sensors point e
 - title: Scale all responses
 - role: original_guided_example
 - question: Scale all responses
-- setting: Four ideal sensors point east, north, west, and south. Brighten one sensor at a time and follow its arrow into the resultant arrow.
+- setting: Four sensors point east, north, west and south. Subtract opposing responses to find the horizontal and vertical components. Compare a diagonal response with a pair that cancels.
 - assumptions:
-  - Use exactly the stated case givens: Start (1,1,0,0); multiply every response by3.
+  - Use exactly the stated case givens: Start with (E, N, W, S) = (1, 1, 0, 0). Multiply each response by 3.
 - inputs:
-  - description: Start (1,1,0,0); multiply every response by3.
+  - description: Start with (E, N, W, S) = (1, 1, 0, 0). Multiply each response by 3.
 - steps:
   - Item:
     - index: 1

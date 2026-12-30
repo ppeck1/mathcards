@@ -57,7 +57,7 @@ function browserFixture(t,initialHash='#atlas'){
     forward(){return travel(cursor+1);}
   };
   const context={
-    main,location,history,atlasController:null,capture:null,lastRoutedHash:null,lessonHandoff:null,pendingHeaderTarget:null,
+    main,location,history,atlasController:null,capture:null,captureJob:null,lastRoutedHash:null,lessonHandoff:null,pendingHeaderTarget:null,
     document:{title:'',querySelectorAll:()=>[],getElementById:()=>new Element()},
     window:{scrollTo(){},addEventListener(name,listener){if(!events.has(name))events.set(name,new Set());events.get(name).add(listener);}},
     updateCount(){},

@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-28T14:55:04.006Z",
+  "scope": "Local isolated Chromium and synthetic notes. No user profile, actual speech, physical phone or Safari review.",
+  "browser": "159.0.8154.113",
+  "artifacts": {
+    "web": "9e82b44d1ecf1601d19c307fc51d50183cd520cf89170d66f7fa1971ffd90cc5",
+    "offline": "d517fc13e79cc7a9a5f1e5bf9f46adba0765a7575b9adb33e482c576aac29cff",
+    "canonical": "7d22b0880835eaf2cfe9ca5aed4600a0ad91277fc50cf1ef7f82d6618b3f70df"
+  },
+  "alignment": {
+    "width": 320,
+    "quantitative": 175,
+    "targets": 72,
+    "explorations": 103,
+    "guides": 192,
+    "examples": 960,
+    "stages": 2880,
+    "issues": []
+  },
+  "checks": 41,
+  "passed": true,
+  "errors": [],
+  "outside": [],
+  "failedRequests": [],
+  "compact": [
+    {
+      "width": 390,
+      "openingRoutes": 367,
+      "openingLabelsBelow10": 0,
+      "lessons": 53,
+      "minimum": 14.62,
+      "states": 360,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "openingRoutes": 367,
+      "openingLabelsBelow10": 0,
+      "lessons": 53,
+      "minimum": 12,
+      "states": 360,
+      "issues": []
+    },
+    {
+      "width": 375,
+      "openingRoutes": 53,
+      "openingLabelsBelow10": 0,
+      "lessons": 53,
+      "minimum": 14.06,
+      "states": 360,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "openingRoutes": 53,
+      "openingLabelsBelow10": 0,
+      "lessons": 53,
+      "minimum": 16.12,
+      "states": 360,
+      "issues": []
+    }
+  ],
+  "guidedCopy": {
+    "changedGuides": 88,
+    "settings": 50,
+    "questions": 7,
+    "exampleInputs": 90,
+    "exampleInterpretations": 16,
+    "exampleResults": 46,
+    "originalIdentityAndSettingsSHA256": "102294598855f1e78454a2d882e32212f1428ff72be0f207076f2d1cc499bcb0"
+  },
+  "normalMotion": {
+    "stereoViewport": 390,
+    "photonViewport": 1280,
+    "stereo": [
+      {
+        "tag": "1",
+        "formula": "fB = 2 × 3 = 6",
+        "step": "0",
+        "focus": "input",
+        "bar": 0
+      },
+      {
+        "tag": "2",
+        "formula": "Z = 6 / 2 = 3",
+        "step": "1",
+        "focus": "intermediate",
+        "bar": 0
+      },
+      {
+        "tag": "3",
+        "formula": "Depth = 3 length units.",
+        "step": "2",
+        "focus": "output",
+        "bar": 74
+      }
+    ],
+    "photonEnergyWavelengths": [
+      800,
+      649.996,
+      400
+    ],
+    "photonAnswer": "At 400 nm one photon carries about 3.0996 eV. Halving the wavelength doubles both frequency and energy."
+  },
+  "notebook": {
+    "width": 320,
+    "verified": [
+      "settings",
+      "step",
+      "answer",
+      "active expression",
+      "case question"
+    ],
+    "reopens": [
+      {
+        "slug": "stereo-vision",
+        "inputs": {
+          "example": "case-2",
+          "stage": "2"
+        },
+        "exact": true
+      },
+      {
+        "slug": "stereo-vision",
+        "inputs": {
+          "example": "case-4",
+          "stage": "3"
+        },
+        "exact": true
+      },
+      {
+        "slug": "hysteresis",
+        "inputs": {
+          "history": "down-up",
+          "steps": "60"
+        },
+        "exact": true
+      },
+      {
+        "slug": "meet-join",
+        "inputs": {
+          "operation": "join",
+          "a": "2",
+          "b": "5"
+        },
+        "exact": true
+      },
+      {
+        "slug": "binomial-coefficient",
+        "inputs": {
+          "chosen": "2",
+          "available": "2"
+        },
+        "exact": true
+      },
+      {
+        "slug": "numeral-system",
+        "inputs": {
+          "base": "10",
+          "value": "37"
+        },
+        "exact": true
+      }
+    ]
+  },
+  "offlineStereo": [
+    "Depth = 6 length units.",
+    "Depth = 3 length units.",
+    "Depth = 12 length units.",
+    "No finite depth.",
+    "No supported depth estimate."
+  ],
+  "notation": {
+    "entries": 3613,
+    "checked": 166610,
+    "unresolved": 0
+  },
+  "earlierRuns": [
+    "The first browser audit exposed changes to written decimal precision and a check that treated a legitimate undefined value as an error. Worked examples now retain their exact text, and the check compares against the authored answer.",
+    "The initial combined run kept zero moles from a prior boundary test. Reloading the isolated page before the default-case review separates those checks.",
+    "Tests caught noninteger SVG heights and an old guide snapshot. Restored integer heights, verified prior controls and identities, and locked the reviewed content and the unchanged settings separately."
+  ],
+  "quantitativeSamples": {
+    "method": "41 positions per timeline, both endpoints per variable, and start, middle and end for every Story selector option. Settings outside the tested variable retained at their authored values.",
+    "counts": {
+      "lessons": 175,
+      "sampled": 7956,
+      "available": 7941,
+      "unavailable": 15,
+      "choices": 17,
+      "expandedChoices": 14,
+      "liveConclusions": 96
+    },
+    "boundaries": {
+      "relative-entropy": 2,
+      "permutation-count": 2,
+      "binomial-coefficient": 2,
+      "circle-manifold": 1,
+      "sphere-manifold": 1,
+      "inclusion-exclusion": 3,
+      "path-cycle": 3,
+      "ideal-mixing-entropy": 1
+    },
+    "issues": [],
+    "failures": 0
+  },
+  "startup": {
+    "date": "2026-12-28T14:58:55.375Z",
+    "budgetMs": 1500,
+    "passed": true,
+    "measurements": [
+      {
+        "route": "#explore",
+        "trial": 1,
+        "framesMs": 822.7
+      },
+      {
+        "route": "#explore",
+        "trial": 2,
+        "framesMs": 760.3
+      },
+      {
+        "route": "#explore",
+        "trial": 3,
+        "framesMs": 819.8
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 1,
+        "framesMs": 789.9
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 2,
+        "framesMs": 787.1
+      },
+      {
+        "route": "#card/ratio-scale",
+        "trial": 3,
+        "framesMs": 796.4
+      },
+      {
+        "route": "#workbench",
+        "trial": 1,
+        "framesMs": 888.7
+      },
+      {
+        "route": "#workbench",
+        "trial": 2,
+        "framesMs": 878.2
+      },
+      {
+        "route": "#workbench",
+        "trial": 3,
+        "framesMs": 883.1
+      }
+    ]
+  }
+}

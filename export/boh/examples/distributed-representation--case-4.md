@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:distributed-representation:case-4", "id": "math:example:distributed-representation:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:distributed-representation", "example_id": "math:example:distributed-representation:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "1e8ca5f0302cc0467a209d1db749bbaa917e604e7262a7f56c3818d50600d3db"}, "purpose": "How can a pattern represent a feature without one exclusive unit?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "1e8ca5f0302cc0467a209d1db749bbaa917e604e7262a7f56c3818d50600d3db", "status": "draft", "title": "Combined features", "topics": ["mathematics", "computational-neuroscience", "distributed representation"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:distributed-representation:case-4", "id": "math:example:distributed-representation:case-4", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:distributed-representation", "example_id": "math:example:distributed-representation:case-4", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "4e217b4649abc23a747c81828ad652f2aaf2677b42673a95676da0015ad430db"}, "purpose": "How can a pattern represent a feature without one exclusive unit?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "4e217b4649abc23a747c81828ad652f2aaf2677b42673a95676da0015ad430db", "status": "draft", "title": "Combined features", "topics": ["mathematics", "computational-neuroscience", "distributed representation"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Combined features
 
 Parent card: math:concept:distributed-representation; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:distributed-representation; revision 0.1.0-draft. Setting: A toy archive stores two objects as three-feature vectors. Highlight the coordinates used by a cue, then compare how much each stored pattern overlaps the cue. Expression: $\mathrm{score}(q,v)=q^{\mathsf T}v$. Conditions required for a defined value (a case may test their violation): The examples use explicitly defined binary features. Dot-product overlap is the chosen score; vectors are not automatically normalized. Ties remain unresolved unless additional evidence or a tie rule is supplied. Scope: A toy code does not establish how real neurons represent objects. This overlap rule has no error-correction guarantee and can produce ties or misleading scores.
+Definition unit math:concept:distributed-representation; revision 0.1.0-draft. Setting: A toy archive records three features for each of two objects. Count the features each record shares with a cue and compare a clear match with a tie. Expression: $\mathrm{score}(q,v)=q^{\mathsf T}v$. Conditions required for a defined value (a case may test their violation): The examples use explicitly defined binary features. Dot-product overlap is the chosen score; vectors are not automatically normalized. Ties remain unresolved unless additional evidence or a tie rule is supplied. Scope: A toy code does not establish how real neurons represent objects. This overlap rule has no error-correction guarantee and can produce ties or misleading scores.
 
-Case unit math:example:distributed-representation:case-4. Setting: A toy archive stores two objects as three-feature vectors. Highlight the coordinates used by a cue, then compare how much each stored pattern overlaps the cue. Inputs: {"description": "Same patterns; query=(0,1,1)."}. Result: {"conclusion": "Scores tie despite different matching features."}. Limits: A toy code does not establish how real neurons represent objects. This overlap rule has no error-correction guarantee and can produce ties or misleading scores.
+Case unit math:example:distributed-representation:case-4. Setting: A toy archive records three features for each of two objects. Count the features each record shares with a cue and compare a clear match with a tie. Inputs: {"description": "Compare A = (1, 1, 0) and B = (1, 0, 1) with the query (0, 1, 1)."}. Result: {"conclusion": "Scores tie despite different matching features."}. Limits: A toy code does not establish how real neurons represent objects. This overlap rule has no error-correction guarantee and can produce ties or misleading scores.
 
 ## Complete worked case
 
@@ -16,11 +16,11 @@ Case unit math:example:distributed-representation:case-4. Setting: A toy archive
 - title: Combined features
 - role: original_guided_example
 - question: Combined features
-- setting: A toy archive stores two objects as three-feature vectors. Highlight the coordinates used by a cue, then compare how much each stored pattern overlaps the cue.
+- setting: A toy archive records three features for each of two objects. Count the features each record shares with a cue and compare a clear match with a tie.
 - assumptions:
-  - Use exactly the stated case givens: Same patterns; query=(0,1,1).
+  - Use exactly the stated case givens: Compare A = (1, 1, 0) and B = (1, 0, 1) with the query (0, 1, 1).
 - inputs:
-  - description: Same patterns; query=(0,1,1).
+  - description: Compare A = (1, 1, 0) and B = (1, 0, 1) with the query (0, 1, 1).
 - steps:
   - Item:
     - index: 1

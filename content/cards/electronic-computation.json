@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.",
+    "setting": "A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.",
     "formal_latex": "s=(a+b+c)\\bmod2,\\qquad k=\\left\\lfloor\\frac{a+b+c}{2}\\right\\rfloor",
     "signature": {
       "a": "first input bit",
@@ -151,7 +151,7 @@
       "title": "All inputs off",
       "role": "original_guided_example",
       "question": "All inputs off",
-      "setting": "A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.",
+      "setting": "A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.",
       "assumptions": [
         "Use exactly the stated case givens: a=0,b=0,c=0."
       ],
@@ -196,7 +196,7 @@
       "title": "One input on",
       "role": "original_guided_example",
       "question": "One input on",
-      "setting": "A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.",
+      "setting": "A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.",
       "assumptions": [
         "Use exactly the stated case givens: a=1,b=0,c=0."
       ],
@@ -241,7 +241,7 @@
       "title": "Two inputs on",
       "role": "original_guided_example",
       "question": "Two inputs on",
-      "setting": "A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.",
+      "setting": "A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.",
       "assumptions": [
         "Use exactly the stated case givens: a=1,b=1,c=0."
       ],
@@ -286,7 +286,7 @@
       "title": "All inputs on",
       "role": "original_guided_example",
       "question": "All inputs on",
-      "setting": "A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.",
+      "setting": "A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.",
       "assumptions": [
         "Use exactly the stated case givens: a=1,b=1,c=1."
       ],
@@ -331,7 +331,7 @@
       "title": "Chain two places",
       "role": "original_guided_example",
       "question": "Chain two places",
-      "setting": "A two-lamp panel adds three one-bit inputs. Highlight each active input, count the total, then split that total into a units lamp and a carry lamp.",
+      "setting": "A two-lamp panel adds three one-bit inputs. Count the inputs that are on, then split that total into a units digit and a carry for the next place.",
       "assumptions": [
         "Use exactly the stated case givens: Add binary 11 and 01, starting with carry zero."
       ],

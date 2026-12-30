@@ -24,7 +24,7 @@
     "relate",
     "reason"
   ],
-  "purpose": "When does a running average depart from a stable reference model?",
+  "purpose": "When does a subgroup mean fall outside the control limits for a stable process?",
   "meaning": "A control chart compares a process summary against limits derived from a declared stable model. For independent normal measurements with known mean and standard deviation, a subgroup mean has standard error σ/√n, making its limits depend on subgroup size.",
   "prerequisites": {
     "required": [],
@@ -35,7 +35,7 @@
     "depth": []
   },
   "definition": {
-    "setting": "A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.",
+    "setting": "A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.",
     "formal_latex": "\\mathrm{LCL}=\\mu-3\\sigma/\\sqrt n,\\qquad \\mathrm{UCL}=\\mu+3\\sigma/\\sqrt n",
     "signature": {
       "\\mu": "known stable reference mean",
@@ -175,7 +175,7 @@
       "title": "Mean of 1 items",
       "role": "original_guided_example",
       "question": "Mean of 1 items",
-      "setting": "A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.",
+      "setting": "A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.",
       "assumptions": [
         "Use exactly the stated case givens: Known stable reference μ=100 units, individual σ=6 units; independent normal observations; subgroup size 1, observed mean 110."
       ],
@@ -220,7 +220,7 @@
       "title": "Mean of 4 items",
       "role": "original_guided_example",
       "question": "Mean of 4 items",
-      "setting": "A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.",
+      "setting": "A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.",
       "assumptions": [
         "Use exactly the stated case givens: Known stable reference μ=100 units, individual σ=6 units; independent normal observations; subgroup size 4, observed mean 111."
       ],
@@ -265,7 +265,7 @@
       "title": "Mean of 9 items",
       "role": "original_guided_example",
       "question": "Mean of 9 items",
-      "setting": "A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.",
+      "setting": "A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.",
       "assumptions": [
         "Use exactly the stated case givens: Known stable reference μ=100 units, individual σ=6 units; independent normal observations; subgroup size 9, observed mean 95."
       ],
@@ -310,7 +310,7 @@
       "title": "Choose subgroup size from a limit width",
       "role": "original_guided_example",
       "question": "Choose subgroup size from a limit width",
-      "setting": "A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.",
+      "setting": "A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.",
       "assumptions": [
         "Use exactly the stated case givens: Known independent normal reference μ=100, σ=6; require three-standard-error half-width 3 units."
       ],
@@ -355,7 +355,7 @@
       "title": "Perfect dependence breaks √n scaling",
       "role": "original_guided_example",
       "question": "Perfect dependence breaks √n scaling",
-      "setting": "A fictional archive follows block-mass subgroup means against an assigned historical model. The card illustrates a signal calculation without prescribing manufacturing actions.",
+      "setting": "A team weighs groups of reference blocks. The examples compare the mean weight of each group with limits calculated from a stable process model.",
       "assumptions": [
         "Use exactly the stated case givens: Four measurements are exact copies of one normal reading with standard deviation 6, rather than four independent readings."
       ],
@@ -625,7 +625,7 @@
   },
   "prompts": [
     {
-      "prompt": "When does a running average depart from a stable reference model?",
+      "prompt": "When does a subgroup mean fall outside the control limits for a stable process?",
       "answer": "A control chart compares a process summary against limits derived from a declared stable model. For independent normal measurements with known mean and standard deviation, a subgroup mean has standard error σ/√n, making its limits depend on subgroup size."
     },
     {

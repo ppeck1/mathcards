@@ -8,6 +8,8 @@
   const specs = {
     'student-mean-interval': {
       title: 'How much uncertainty remains when the spread is estimated too?',
+      conclusionTemplate:
+        'The 95% interval runs from about {{lower}} to {{upper}} mm. More independent readings at the same measured spread narrow this interval.',
       unit: 'mm',
       context:
         'A calibration workshop measures cutting errors and records a sample mean x̄ and sample standard deviation s. The population spread is unknown. Keep those entered summaries visible while changing the number n of independent readings.',
@@ -69,6 +71,8 @@
     },
     'randomization-distribution': {
       title: 'Could the allocation alone produce a score difference this large?',
+      conclusionTemplate:
+        'Under the no-effect model, {{tailCount}} of {{assignmentCount}} allocations produce a difference at least this far from zero. That gives a two-sided probability of about {{output}}.',
       unit: '',
       context:
         'Eight learners complete a workshop challenge. Their constructed scores are 1, 2, 3, 4, 5, 6, 7 and v points. Four receive instruction A and four instruction B. Change the eighth score v, or select the observed allocation, then compare that observed B−A mean difference with every possible four-versus-four allocation.',
@@ -112,6 +116,8 @@
     },
     'one-way-anova': {
       title: 'How large are the method differences beside variation within each method?',
+      conclusionTemplate:
+        'The ratio of between-method to within-method mean squares is about {{output}}. With the same within-method spread, doubling the mean gap quadruples this ratio.',
       unit: '',
       context:
         'A packing workshop compares three methods with three constructed timings per method. Their means are 10−g, 10 and 10+g minutes; each method has timings w minutes below its mean, at its mean and w minutes above. Move the mean gap g or the within-method offset w and watch the nine timings separate.',
@@ -187,6 +193,7 @@
       question: s.title,
       variables: s.variables,
       parameters: s.parameters,
+      goal: { kind: 'exploration' },
       timeline: {
         key: s.variables[0].key,
         from: s.variables[0].min,
@@ -220,7 +227,8 @@
       calculation,
       assumptions: s.assumptions,
       sourceRefs: s.sourceRefs,
-      conclusion: s.summary
+      conclusion: s.summary,
+      conclusionTemplate: s.conclusionTemplate
     };
   });
   const q = (label, role, unit, description) => ({ label, role, unit, description });

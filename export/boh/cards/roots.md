@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:roots", "id": "math:concept:roots", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:roots", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "91e30bb8b20adf86232d18ebe230328a8ef037f0f0b26e805c2e4f0539bfb31a"}, "purpose": "How is a root of an equation different from a principal radical?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "91e30bb8b20adf86232d18ebe230328a8ef037f0f0b26e805c2e4f0539bfb31a", "status": "draft", "title": "Roots", "topics": ["mathematics", "analysis", "roots"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:roots", "id": "math:concept:roots", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:roots", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ba711a53ffb8862353f6964434fbfd6e2f0f4585061e1dceb4fe758f1e8156aa"}, "purpose": "How is a root of an equation different from a principal radical?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ba711a53ffb8862353f6964434fbfd6e2f0f4585061e1dceb4fe758f1e8156aa", "status": "draft", "title": "Roots", "topics": ["mathematics", "analysis", "roots"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Roots
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:roots; revision 0.1.0-draft. Setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution. Expression: $x^2=9\iff x\in\{-3,3\},\qquad\sqrt9=3$. Conditions required for a defined value (a case may test their violation): State whether solutions are sought over the reals or the complex numbers. A principal real square root has nonnegative input and output. Multiplicity counts repeated factors, rather than distinct values. Scope: The examples use solvable small equations; they do not give a general algorithm for arbitrary functions.
+Definition unit math:concept:roots; revision 0.1.0-draft. Setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution. Expression: $x^2=9\iff x\in\{-3,3\},\qquad\sqrt9=3$. Conditions required for a defined value (a case may test their violation): State whether solutions are sought over the reals or the complex numbers. A principal real square root has nonnegative input and output. Multiplicity counts repeated factors, rather than distinct values. Scope: The examples use solvable small equations; they do not give a general algorithm for arbitrary functions.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A root of a function is an input where the function equals zero. A polynomial ma
 
 ## Definition
 
-- setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution.
+- setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution.
 - formal latex: x^2=9\iff x\in\{-3,3\},\qquad\sqrt9=3
 - signature:
   - \sqrt{a}: principal nonnegative real square root when a is nonnegative
@@ -171,7 +171,7 @@ A root of a function is an input where the function equals zero. A polynomial ma
   - title: Two algebraic answers
   - role: original_guided_example
   - question: Two algebraic answers
-  - setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution.
+  - setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution.
   - assumptions:
     - Use exactly the stated case givens: Solve x squared = 9 over the reals.
   - inputs:
@@ -207,7 +207,7 @@ A root of a function is an input where the function equals zero. A polynomial ma
   - title: One principal radical
   - role: original_guided_example
   - question: One principal radical
-  - setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution.
+  - setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution.
   - assumptions:
     - Use exactly the stated case givens: Evaluate the real radical square root of nine.
   - inputs:
@@ -243,7 +243,7 @@ A root of a function is an input where the function equals zero. A polynomial ma
   - title: A domain change
   - role: original_guided_example
   - question: A domain change
-  - setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution.
+  - setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution.
   - assumptions:
     - Use exactly the stated case givens: Solve x squared = -1.
   - inputs:
@@ -279,7 +279,7 @@ A root of a function is an input where the function equals zero. A polynomial ma
   - title: An odd power
   - role: original_guided_example
   - question: An odd power
-  - setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution.
+  - setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution.
   - assumptions:
     - Use exactly the stated case givens: Solve x cubed = -8 over the reals.
   - inputs:
@@ -315,7 +315,7 @@ A root of a function is an input where the function equals zero. A polynomial ma
   - title: A repeated zero
   - role: original_guided_example
   - question: A repeated zero
-  - setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution.
+  - setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution.
   - assumptions:
     - Use exactly the stated case givens: Solve (x - 2) squared = 0.
   - inputs:

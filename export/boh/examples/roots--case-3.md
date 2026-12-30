@@ -1,14 +1,14 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:roots:case-3", "id": "math:example:roots:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:roots", "example_id": "math:example:roots:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "91e30bb8b20adf86232d18ebe230328a8ef037f0f0b26e805c2e4f0539bfb31a"}, "purpose": "How is a root of an equation different from a principal radical?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "91e30bb8b20adf86232d18ebe230328a8ef037f0f0b26e805c2e4f0539bfb31a", "status": "draft", "title": "A domain change", "topics": ["mathematics", "analysis", "roots"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:example:roots:case-3", "id": "math:example:roots:case-3", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:roots", "example_id": "math:example:roots:case-3", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "ba711a53ffb8862353f6964434fbfd6e2f0f4585061e1dceb4fe758f1e8156aa"}, "purpose": "How is a root of an equation different from a principal radical?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "ba711a53ffb8862353f6964434fbfd6e2f0f4585061e1dceb4fe758f1e8156aa", "status": "draft", "title": "A domain change", "topics": ["mathematics", "analysis", "roots"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # A domain change
 
 Parent card: math:concept:roots; revision 0.1.0-draft. Original worked draft; independent review pending.
 
-Definition unit math:concept:roots; revision 0.1.0-draft. Setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution. Expression: $x^2=9\iff x\in\{-3,3\},\qquad\sqrt9=3$. Conditions required for a defined value (a case may test their violation): State whether solutions are sought over the reals or the complex numbers. A principal real square root has nonnegative input and output. Multiplicity counts repeated factors, rather than distinct values. Scope: The examples use solvable small equations; they do not give a general algorithm for arbitrary functions.
+Definition unit math:concept:roots; revision 0.1.0-draft. Setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution. Expression: $x^2=9\iff x\in\{-3,3\},\qquad\sqrt9=3$. Conditions required for a defined value (a case may test their violation): State whether solutions are sought over the reals or the complex numbers. A principal real square root has nonnegative input and output. Multiplicity counts repeated factors, rather than distinct values. Scope: The examples use solvable small equations; they do not give a general algorithm for arbitrary functions.
 
-Case unit math:example:roots:case-3. Setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution. Inputs: {"description": "Solve x squared = -1."}. Result: {"conclusion": "x\\in\\{-i,i\\}\\quad\\text{over }\\mathbb C"}. Limits: The examples use solvable small equations; they do not give a general algorithm for arbitrary functions.
+Case unit math:example:roots:case-3. Setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution. Inputs: {"description": "Solve x squared = -1."}. Result: {"conclusion": "x\\in\\{-i,i\\}\\quad\\text{over }\\mathbb C"}. Limits: The examples use solvable small equations; they do not give a general algorithm for arbitrary functions.
 
 ## Complete worked case
 
@@ -16,7 +16,7 @@ Case unit math:example:roots:case-3. Setting: A square planter needs an area of 
 - title: A domain change
 - role: original_guided_example
 - question: A domain change
-- setting: A square planter needs an area of nine units. A geometric side length uses the nonnegative square root, while the matching algebraic equation also has a negative real solution.
+- setting: A square planter covers nine square units. Its side length must be nonnegative. The equation for its area also has a negative solution.
 - assumptions:
   - Use exactly the stated case givens: Solve x squared = -1.
 - inputs:

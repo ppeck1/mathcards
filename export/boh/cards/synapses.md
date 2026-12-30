@@ -1,12 +1,12 @@
 ---
-boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:synapses", "id": "math:concept:synapses", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:synapses", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "dff04622b33a68de448e63886ab8a0075e7bcb3aec11bec88724c9dd9758da17"}, "purpose": "Why does a connection’s effect depend on both conductance and voltage?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "dff04622b33a68de448e63886ab8a0075e7bcb3aec11bec88724c9dd9758da17", "status": "draft", "title": "Synapses", "topics": ["mathematics", "computational-neuroscience", "synapses"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
+boh: {"authority_state": "non_authoritative", "canonical_layer": "supporting", "document_class": "reference", "document_id": "math:concept:synapses", "id": "math:concept:synapses", "project": "Mathematical Expression Atlas", "provenance": {"card_id": "math:concept:synapses", "exporter_version": "0.2.1", "hash_scope": "sorted compact Unicode card JSON; not generated Markdown bytes", "mode": "math_atlas_projection_v0_1", "source_registry_sha256": "724a757cf7c6ab9dbbc1c815bbed5a489f5de1232b14211254168a09f9903e81", "source_revision": "0.1.0-draft", "upstream_content_sha256": "0cd1eb40c07ee3bbc089a7285e7a1eb783a1043a37a2f023d1396bb358a562d7"}, "purpose": "Why does a connection’s effect depend on both conductance and voltage?", "review_state": "none", "rubrix": {"operator_intent": "capture", "operator_state": "observe"}, "source_hash": "0cd1eb40c07ee3bbc089a7285e7a1eb783a1043a37a2f023d1396bb358a562d7", "status": "draft", "title": "Synapses", "topics": ["mathematics", "computational-neuroscience", "synapses"], "type": "reference", "updated": "2026-11-10T00:00:00Z", "version": "0.1.0-draft"}
 ---
 
 # Synapses
 
 Draft teaching specimen. A registered interactive renderer is available in the accompanying application; retained source fields describe the original specimen and its pending review.
 
-Definition unit math:concept:synapses; revision 0.1.0-draft. Setting: A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow. Expression: $I=g(E-V)$. Conditions required for a defined value (a case may test their violation): The conductance is treated as an instantaneous ohmic element. The sign convention is explicitly inward-positive; another convention would reverse the formula’s sign. The declared values are normalized teaching units, not physiological reference values. Scope: The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell.
+Definition unit math:concept:synapses; revision 0.1.0-draft. Setting: A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself. Expression: $I=g(E-V)$. Conditions required for a defined value (a case may test their violation): The conductance is treated as an instantaneous ohmic element. The sign convention is explicitly inward-positive; another convention would reverse the formula’s sign. The declared values are normalized teaching units, not physiological reference values. Scope: The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell.
 
 ## Schema Version
 
@@ -84,7 +84,7 @@ A synapse is a site of interaction between a neuron and another cell. A simplifi
 
 ## Definition
 
-- setting: A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.
+- setting: A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.
 - formal latex: I=g(E-V)
 - signature:
   - I: model current, with inward current defined positive here
@@ -186,7 +186,7 @@ A synapse is a site of interaction between a neuron and another cell. A simplifi
   - title: Positive driving difference
   - role: original_guided_example
   - question: Positive driving difference
-  - setting: A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.
+  - setting: A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.
   - assumptions:
     - Use exactly the stated case givens: g=2,E=0,V=−3.
   - inputs:
@@ -222,7 +222,7 @@ A synapse is a site of interaction between a neuron and another cell. A simplifi
   - title: Negative driving difference
   - role: original_guided_example
   - question: Negative driving difference
-  - setting: A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.
+  - setting: A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.
   - assumptions:
     - Use exactly the stated case givens: g=2,E=−5,V=−3.
   - inputs:
@@ -258,7 +258,7 @@ A synapse is a site of interaction between a neuron and another cell. A simplifi
   - title: At reversal
   - role: original_guided_example
   - question: At reversal
-  - setting: A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.
+  - setting: A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.
   - assumptions:
     - Use exactly the stated case givens: g=5,E=V=−2.
   - inputs:
@@ -273,11 +273,11 @@ A synapse is a site of interaction between a neuron and another cell. A simplifi
       - expression: I=5×0=0
       - reason: A positive conductance can have zero current.
   - result:
-    - conclusion: Current0.
+    - conclusion: Current 0.
   - interpretation: A zero current does not prove the connection is absent.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Current0.
+    - expected: Current 0.
   - limits: The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell.
   - preset: null
   - provenance:
@@ -294,7 +294,7 @@ A synapse is a site of interaction between a neuron and another cell. A simplifi
   - title: Zero conductance
   - role: original_guided_example
   - question: Zero conductance
-  - setting: A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.
+  - setting: A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.
   - assumptions:
     - Use exactly the stated case givens: g=0,E=1,V=−2.
   - inputs:
@@ -309,11 +309,11 @@ A synapse is a site of interaction between a neuron and another cell. A simplifi
       - expression: I=0×3=0
       - reason: The zero conductance removes this contribution.
   - result:
-    - conclusion: Current0.
+    - conclusion: Current 0.
   - interpretation: Different parameter combinations can explain the same current reading.
   - independent check:
     - method: Pending independent mathematical review. The stated steps are an original author derivation, not an independent oracle.
-    - expected: Current0.
+    - expected: Current 0.
   - limits: The model omits transmitter release, receptor kinetics, short-term changes, spatial effects, and spikes. A current sign alone does not establish a complete excitatory or inhibitory effect on a living cell.
   - preset: null
   - provenance:
@@ -330,7 +330,7 @@ A synapse is a site of interaction between a neuron and another cell. A simplifi
   - title: Cross the reversal level
   - role: original_guided_example
   - question: Cross the reversal level
-  - setting: A toy membrane receives one conductance input. Change the membrane voltage relative to its declared reversal level and follow the signed current arrow.
+  - setting: A model connection carries current according to the gap between the membrane voltage and a reversal level. Compare cases on either side of that level and at the level itself.
   - assumptions:
     - Use exactly the stated case givens: Fix g=1,E=0; compare V=−2 and V=2.
   - inputs:
